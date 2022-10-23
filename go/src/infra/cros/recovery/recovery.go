@@ -400,6 +400,28 @@ func runDUTPlans(ctx context.Context, dut *tlw.Dut, c *config.Configuration, arg
 			return errors.Reason("run dut %q plans: plan %q not found in configuration", dut.Name, planName).Err()
 		}
 	}
+	// Creating metrics saver to save metrics by local context
+	// as place which create the action can have canceled or
+	// deadlined context.
+	metricSaver := func(metric *metrics.Action) error {
+		if args == nil || args.Metrics == nil || metric == nil {
+			// Skip attempt for test cases and when mitric is not provided.
+			return nil
+		}
+		// Set close time if not set before.
+		if metric.StopTime.IsZero() {
+			metric.StopTime = time.Now()
+		}
+		// Set status if not specified.
+		if metric.Status == metrics.ActionStatusUnspecified {
+			metric.Status = metrics.ActionStatusFail
+		}
+		// Set the task specific data.
+		metric.SwarmingTaskID = args.SwarmingTaskID
+		metric.BuildbucketID = args.BuildbucketID
+		err := args.Metrics.Create(ctx, metric)
+		return errors.Annotate(err, "metric saver").Err()
+	}
 	// Creating one run argument for each resource.
 	execArgs := &execs.RunArgs{
 		DUT:            dut,
@@ -442,7 +464,7 @@ func runDUTPlans(ctx context.Context, dut *tlw.Dut, c *config.Configuration, arg
 		} else {
 			// Closing plan always allowed to fail.
 			plan.AllowFail = true
-			if err := runSinglePlan(ctx, config.PlanClosing, plan, execArgs); err != nil {
+			if err := runSinglePlan(ctx, config.PlanClosing, plan, execArgs, metricSaver); err != nil {
 				log.Debugf(ctx, "Run plans: plan %q for %q finished with error: %s", config.PlanClosing, dut.Name, err)
 			} else {
 				log.Debugf(ctx, "Run plans: plan %q for %q finished successfully", config.PlanClosing, dut.Name)
@@ -458,7 +480,7 @@ func runDUTPlans(ctx context.Context, dut *tlw.Dut, c *config.Configuration, arg
 		if !ok {
 			return errors.Reason("run plans: plan %q: not found in configuration", planName).Err()
 		}
-		if err := runSinglePlan(ctx, planName, plan, execArgs); err != nil {
+		if err := runSinglePlan(ctx, planName, plan, execArgs, metricSaver); err != nil {
 			return errors.Annotate(err, "run plans").Err()
 		}
 	}
@@ -467,7 +489,7 @@ func runDUTPlans(ctx context.Context, dut *tlw.Dut, c *config.Configuration, arg
 }
 
 // runSinglePlan run single plan for all resources associated with plan.
-func runSinglePlan(ctx context.Context, planName string, plan *config.Plan, execArgs *execs.RunArgs) error {
+func runSinglePlan(ctx context.Context, planName string, plan *config.Plan, execArgs *execs.RunArgs, metricSaver metrics.MetricSaver) error {
 	log.Infof(ctx, "------====================-----")
 	log.Infof(ctx, "Run plan %q: starting...", planName)
 	log.Infof(ctx, "------====================-----")
@@ -480,7 +502,7 @@ func runSinglePlan(ctx context.Context, planName string, plan *config.Plan, exec
 		if len(resources) > 1 {
 			log.Infof(ctx, "Prepare plan %q for %q.", planName, resource)
 		}
-		if err := runDUTPlanPerResource(ctx, resource, planName, plan, execArgs); err != nil {
+		if err := runDUTPlanPerResource(ctx, resource, planName, plan, execArgs, metricSaver); err != nil {
 			log.Infof(ctx, "Run %q plan for %q: finished with error: %s.", planName, resource, err)
 			if plan.GetAllowFail() {
 				log.Debugf(ctx, "Run plan %q for %q: ignore error as allowed to fail.", planName, resource)
@@ -493,9 +515,9 @@ func runSinglePlan(ctx context.Context, planName string, plan *config.Plan, exec
 }
 
 // runDUTPlanPerResource runs a plan against the single resource of the DUT.
-func runDUTPlanPerResource(ctx context.Context, resource, planName string, plan *config.Plan, execArgs *execs.RunArgs) (rErr error) {
+func runDUTPlanPerResource(ctx context.Context, resource, planName string, plan *config.Plan, execArgs *execs.RunArgs, metricSaver metrics.MetricSaver) (rErr error) {
 	execArgs.ResourceName = resource
-	err := engine.Run(ctx, planName, plan, execArgs)
+	err := engine.Run(ctx, planName, plan, execArgs, metricSaver)
 	return errors.Annotate(err, "run plan %q for %q", planName, execArgs.ResourceName).Err()
 }
 
