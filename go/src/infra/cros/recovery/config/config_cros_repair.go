@@ -56,14 +56,16 @@ func crosRepairPlan() *Plan {
 			"lufa_keyboard_found",
 			"Verify servo keyboard firmware",
 			"Firmware validations",
-			// Critical actions above this line are linearized. See b:255051938 for details.
 			"Login UI is up",
 			"Can list RW VPD Keys",
 			"Verify keys of RW_VPD",
 			"Verify RO_VPD sku_number",
 			"Verify RO_VPD data on DUT",
 			"Update Servo NIC mac address",
+			"Match CrOS version with provision label",
+			"Match job_repo_url with provision label",
 			"Match provision labels",
+			// Critical actions above this line are linearized. See b:255051938 for details.
 			"Set state: ready",
 			"Update special device labels",
 			"Collect dmesg logs from DUT",
