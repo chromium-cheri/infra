@@ -400,6 +400,27 @@ func runDUTPlans(ctx context.Context, dut *tlw.Dut, c *config.Configuration, arg
 			return errors.Reason("run dut %q plans: plan %q not found in configuration", dut.Name, planName).Err()
 		}
 	}
+	// Creating metrics saver to save metrics by local context
+	// as place which create the action can have canceled or
+	// deadlined context.
+	metricSaver := func(metric *metrics.Action) error {
+		if metric == nil {
+			return nil
+		}
+		// Set close time if not set before.
+		if metric.StopTime.IsZero() {
+			metric.StopTime = time.Now()
+		}
+		// Set status if not specified.
+		if metric.Status == metrics.ActionStatusUnspecified {
+			metric.Status = metrics.ActionStatusFail
+		}
+		// Set the task specific data.
+		metric.SwarmingTaskID = args.SwarmingTaskID
+		metric.BuildbucketID = args.BuildbucketID
+		err := args.Metrics.Create(ctx, metric)
+		return errors.Annotate(err, "metric saver").Err()
+	}
 	// Creating one run argument for each resource.
 	execArgs := &execs.RunArgs{
 		DUT:            dut,
@@ -408,6 +429,7 @@ func runDUTPlans(ctx context.Context, dut *tlw.Dut, c *config.Configuration, arg
 		Logger:         args.Logger,
 		ShowSteps:      args.ShowSteps,
 		Metrics:        args.Metrics,
+		MetricSaver:    metricSaver,
 		SwarmingTaskID: args.SwarmingTaskID,
 		BuildbucketID:  args.BuildbucketID,
 		LogRoot:        args.LogRoot,

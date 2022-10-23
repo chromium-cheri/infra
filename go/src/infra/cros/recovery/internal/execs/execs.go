@@ -54,6 +54,8 @@ type RunArgs struct {
 	ShowSteps bool
 	// Metrics records actions and observations.
 	Metrics metrics.Metrics
+	// MetricSaver saves an action with parent context.
+	MetricSaver metrics.MetricSaver
 	// EnableRecovery tells if recovery actions are enabled.
 	EnableRecovery bool
 	// SwarmingTaskID is the ID of the swarming task we're running under.
