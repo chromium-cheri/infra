@@ -42,10 +42,15 @@ func crosRepairPlan() *Plan {
 			"Power is recognized by DUT",
 			"Battery is changing or have accepted level",
 			"Check power sources",
-			// Critical actions above this line are linearized. See b:255051938 for details.
 			"Check TPM statuses",
 			"Verify present of gsctool",
+			"Audit battery",
+			"Audit storage (SMART only)",
+			"Audit wifi",
+			"Audit bluetooth",
+			"Check DUT state and fail if needs replacement",
 			"Audit",
+			// Critical actions above this line are linearized. See b:255051938 for details.
 			"Firmware validations",
 			"Login UI is up",
 			"Can list RW VPD Keys",
