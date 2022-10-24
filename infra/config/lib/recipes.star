@@ -54,7 +54,7 @@ def simulation_tester(
         dimensions = {
             "os": "Ubuntu-18.04",
             "cpu": "x86-64",
-            "pool": "luci.flex.ci",
+            "pool": "luci.infra.ci",
         },
         service_account = infra.SERVICE_ACCOUNT_CI,
         build_numbers = True,
@@ -92,7 +92,7 @@ def roll_trybots(upstream, downstream, cq_group, os = "Ubuntu"):
             dimensions = {
                 "os": os,
                 "cpu": "x86-64",
-                "pool": "luci.flex.try",
+                "pool": "luci.infra.try",
             },
             service_account = infra.SERVICE_ACCOUNT_TRY,
         )
@@ -111,7 +111,7 @@ def led_recipes_tester(name, cq_group, repo_name):
         dimensions = {
             "os": "Ubuntu-18.04",
             "cpu": "x86-64",
-            "pool": "luci.flex.try",
+            "pool": "luci.infra.try",
         },
         service_account = "infra-try-recipes-tester@chops-service-accounts.iam.gserviceaccount.com",
         execution_timeout = 3 * time.hour,

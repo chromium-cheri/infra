@@ -59,7 +59,7 @@ def presubmit(
         dimensions = {
             "os": os or "Ubuntu-18.04",
             "cpu": "x86-64",
-            "pool": "luci.flex.try",
+            "pool": "luci.infra.try",
         },
         task_template_canary_percentage = 30,
     )
