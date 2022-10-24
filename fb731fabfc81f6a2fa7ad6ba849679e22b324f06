@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ffc12f8_4ffcffdd",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-24T18:24:47Z",
+      "side": 1,
+      "message": "typo: mitric -\u003e metric",
+      "range": {
+        "startLine": 727,
+        "startChar": 20,
+        "endLine": 727,
+        "endChar": 27
+      },
+      "revId": "fb731fabfc81f6a2fa7ad6ba849679e22b324f06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
