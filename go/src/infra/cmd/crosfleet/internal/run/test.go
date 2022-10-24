@@ -31,8 +31,7 @@ You must supply -board and -pool. If running via CFT, you must supply -harness.
 
 This command does not wait for the task to start running.
 
-This command's behavior is subject to change without notice.
-Do not build automation around this subcommand.`,
+This command's behavior is subject to change without notice.`,
 	CommandRun: func() subcommands.CommandRun {
 		c := &testRun{}
 		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
