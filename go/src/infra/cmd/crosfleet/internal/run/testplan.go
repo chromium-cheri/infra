@@ -37,8 +37,7 @@ https://chromium.googlesource.com/chromiumos/infra/proto/+/master/src/test_platf
 
 This command does not wait for the task to start running.
 
-This command's behavior is subject to change without notice.
-Do not build automation around this subcommand.`,
+This command's behavior is subject to change without notice.`,
 	CommandRun: func() subcommands.CommandRun {
 		c := &planRun{}
 		c.envFlags.Register(&c.Flags)
