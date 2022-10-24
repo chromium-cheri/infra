@@ -22,6 +22,30 @@
       },
       "revId": "36586d3c88eac458b43e2bd55a535a4a044de233",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba5b8fca_3cfadf89",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2022-10-24T21:21:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36490d04_020ae7e5",
+      "range": {
+        "startLine": 263,
+        "startChar": 23,
+        "endLine": 263,
+        "endChar": 47
+      },
+      "revId": "36586d3c88eac458b43e2bd55a535a4a044de233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
