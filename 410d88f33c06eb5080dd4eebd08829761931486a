@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca86adb7_d4b68719",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-10-24T18:32:04Z",
+      "side": 1,
+      "message": "If the change has multiple commits (patchsets), this will only count the changed files in the last one though, right?",
+      "revId": "410d88f33c06eb5080dd4eebd08829761931486a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
