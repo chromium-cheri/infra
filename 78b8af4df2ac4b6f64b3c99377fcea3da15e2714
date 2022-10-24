@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c1475756_1f1aa663",
+        "filename": "infra/config/main.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-24T19:11:05Z",
+      "side": 1,
+      "message": "\"infra\" is implicitly there, since the realm is defined in the configs for \"infra\" project now.",
+      "parentUuid": "36e2daf0_c8b0534c",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 6
+      },
+      "revId": "78b8af4df2ac4b6f64b3c99377fcea3da15e2714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fcbb8bc5_5b4aeceb",
         "filename": "infra/config/main.star",
         "patchSetId": 2

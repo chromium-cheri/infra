@@ -16,6 +16,29 @@
       "message": "Gentle ping. Please take another look",
       "revId": "b4ff25f6d6d200130f38e8709a4f555d9958fb6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45573123_5123a5a5",
+        "filename": "infra/config/lib/led.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-24T19:11:05Z",
+      "side": 1,
+      "message": "This is not necessary, `realm` can be a single realm or a list of realms already. Maybe just adjust the doc comment.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 13
+      },
+      "revId": "b4ff25f6d6d200130f38e8709a4f555d9958fb6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
