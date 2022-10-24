@@ -16,6 +16,29 @@
       "message": "ready for review",
       "revId": "09137757b3b536a925ef738836b8aaebb38cef3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e429092_e3ef861d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-24T17:37:45Z",
+      "side": 1,
+      "message": "I think we can simplify this by combining `metrics` and `additionalMetrics`.\n\nIf we do this, then the code will be smaller. I think that tradeoff is worth it.",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 80,
+        "endChar": 36
+      },
+      "revId": "09137757b3b536a925ef738836b8aaebb38cef3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
