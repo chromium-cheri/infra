@@ -16,6 +16,23 @@
       "message": "Merge conflict 😞",
       "revId": "8dbb1b1cb642a2e7f2b57f1faba35342a671b146",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "614b39ea_fd048fc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2022-10-24T23:34:19Z",
+      "side": 1,
+      "message": "Replaced with not-mergeconflicting and more comprehensive CL https://crrev.com/c/3976913 and I\u0027ll abandon this one.",
+      "revId": "8dbb1b1cb642a2e7f2b57f1faba35342a671b146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
