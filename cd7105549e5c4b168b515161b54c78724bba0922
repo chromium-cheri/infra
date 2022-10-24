@@ -105,6 +105,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f8b52ef_b659b573",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-10-24T20:45:08Z",
+      "side": 1,
+      "message": "nit: make it into a func as used in multiple places",
+      "range": {
+        "startLine": 273,
+        "startChar": 1,
+        "endLine": 277,
+        "endChar": 2
+      },
+      "revId": "cd7105549e5c4b168b515161b54c78724bba0922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58a9e47f_9be174fd",
         "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
         "patchSetId": 4
@@ -190,6 +213,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ef6f49b_1ae82aa3",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-10-24T20:45:08Z",
+      "side": 1,
+      "message": "nit: make the paths contants",
+      "range": {
+        "startLine": 300,
+        "startChar": 1,
+        "endLine": 301,
+        "endChar": 69
+      },
+      "revId": "cd7105549e5c4b168b515161b54c78724bba0922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "94e92bae_1f92e798",
         "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
         "patchSetId": 4
@@ -241,6 +287,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d638a64c_67530982",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-10-24T20:45:08Z",
+      "side": 1,
+      "message": "nit: \u0027\u003e\u003d\u0027 ?",
+      "range": {
+        "startLine": 308,
+        "startChar": 35,
+        "endLine": 308,
+        "endChar": 36
+      },
+      "revId": "cd7105549e5c4b168b515161b54c78724bba0922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd1c566b_78b33f82",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-10-24T20:45:08Z",
+      "side": 1,
+      "message": "nit: use better user strings maybe. \u0027is more than\u0027",
+      "range": {
+        "startLine": 309,
+        "startChar": 31,
+        "endLine": 309,
+        "endChar": 32
+      },
+      "revId": "cd7105549e5c4b168b515161b54c78724bba0922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8589efe0_06d79fec",
         "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
         "patchSetId": 4
@@ -252,6 +344,29 @@
       "writtenOn": "2022-10-24T18:52:49Z",
       "side": 1,
       "message": "nit:docstring",
+      "revId": "cd7105549e5c4b168b515161b54c78724bba0922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96ba871b_80f347c8",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-10-24T20:45:08Z",
+      "side": 1,
+      "message": "nit: constant",
+      "range": {
+        "startLine": 337,
+        "startChar": 47,
+        "endLine": 337,
+        "endChar": 66
+      },
       "revId": "cd7105549e5c4b168b515161b54c78724bba0922",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
