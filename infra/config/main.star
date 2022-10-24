@@ -152,7 +152,17 @@ luci.bucket(
     ],
 )
 
+# Config realms for infra pools.
+
 luci.realm(name = "pools/cron")
+
+luci.realm(
+    name = "pools/ci",
+)
+
+luci.realm(
+    name = "pools/try",
+)
 
 luci.notifier_template(
     name = "status",
@@ -173,6 +183,7 @@ led.users(
 led.users(
     groups = "flex-try-led-users",
     task_realm = "try",
+    pool_realm = ["pools/ci", "pools/try"],
 )
 
 led.users(
