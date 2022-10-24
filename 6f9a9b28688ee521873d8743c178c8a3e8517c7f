@@ -16,6 +16,23 @@
       "message": "PTAL.\n\nAs gatong@ mentioned in https://chrome-internal-review.googlesource.com/c/infradata/config/+/5040281/comments/3d1747cb_f4e89142, \nI should land this immediately after the CL of adding infra pools (https://chrome-internal-review.googlesource.com/c/infradata/config/+/5040281) lands.",
       "revId": "6f9a9b28688ee521873d8743c178c8a3e8517c7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbca5d63_2e3e0822",
+        "filename": "infra/config/generated/cr-buildbucket.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 1618,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-24T21:38:53Z",
+      "side": 1,
+      "message": "Please make full search in configs for \"luci.flex.try\" and \"luci.flex.ci\" and replace them with infra pools.",
+      "revId": "6f9a9b28688ee521873d8743c178c8a3e8517c7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
