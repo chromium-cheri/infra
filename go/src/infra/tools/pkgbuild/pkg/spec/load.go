@@ -30,11 +30,19 @@ type PackageDef struct {
 
 // DerivationName is a valid derivation name for using inside the pkgbuild.
 func (p *PackageDef) DerivationName() string {
-	return strings.ReplaceAll(p.packageName, "-", "_")
+	return "_" + strings.ReplaceAll(p.packageName, "-", "_")
 }
 
 // FullName is the package's name constructed by <pkg_prefix>/<package_name>.
 func (p *PackageDef) FullName() string {
+	upload := p.Spec.GetUpload()
+	if upload == nil {
+		return p.packageName
+	}
+	return path.Join(upload.PkgPrefix, p.packageName)
+}
+
+func (p *PackageDef) FullNameWithOverride() string {
 	upload := p.Spec.GetUpload()
 	if upload == nil {
 		return p.packageName
@@ -47,7 +55,7 @@ func (p *PackageDef) FullName() string {
 }
 
 func (p *PackageDef) CIPDPath(prefix, host string) string {
-	u := path.Join(prefix, p.FullName())
+	u := path.Join(prefix, p.FullNameWithOverride())
 	if !p.Spec.GetUpload().GetUniversal() {
 		u = path.Join(u, host)
 	}

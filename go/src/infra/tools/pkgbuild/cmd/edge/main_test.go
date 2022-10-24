@@ -14,6 +14,7 @@ import (
 	. "infra/libs/cipkg/utilities/testing"
 	"infra/tools/pkgbuild/pkg/spec"
 	"infra/tools/pkgbuild/pkg/stdenv"
+	"io/fs"
 	"log"
 	"os"
 	"runtime"
@@ -159,10 +160,13 @@ func TestBuildPackagesFromSpec(t *testing.T) {
 
 type MockSourceResolver struct{}
 
-func (*MockSourceResolver) ResolveGitSource(*spec.GitSource) (string, string, error) {
-	return "tag", "commit", nil
+func (*MockSourceResolver) ResolveGitSource(git *spec.GitSource) (spec.GitSourceInfo, error) {
+	return spec.GitSourceInfo{
+		Tag:    "tag",
+		Commit: "commit",
+	}, nil
 }
-func (*MockSourceResolver) ResolveScriptSource(*spec.ScriptSource) (string, error) {
+func (*MockSourceResolver) ResolveScriptSource(cipdHostPlatform string, dir fs.FS, script *spec.ScriptSource) (spec.ScriptSourceInfo, error) {
 	panic("not implemented")
 }
 
