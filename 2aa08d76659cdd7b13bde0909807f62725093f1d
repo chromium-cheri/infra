@@ -16,6 +16,24 @@
       "message": "i think we missing swarming data. do you think after rebase you can use the new method to create an action? then you do not need even save it.",
       "revId": "2aa08d76659cdd7b13bde0909807f62725093f1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "327d9673_ef955789",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-24T19:58:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "444c2bb2_82a8d27e",
+      "revId": "2aa08d76659cdd7b13bde0909807f62725093f1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
