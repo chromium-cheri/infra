@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9be740bf_119dbf7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-10-24T19:12:35Z",
+      "side": 1,
+      "message": "LGTM + nits",
+      "revId": "d4f63477340443f4a488c8833ca2129675c42d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00b126f3_c932a62d",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 2358,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-10-24T19:12:35Z",
+      "side": 1,
+      "message": "Add `[(google.api.field_behavior) \u003d REQUIRED]`. I don\u0027t think empty input makes sense for this API",
+      "range": {
+        "startLine": 2358,
+        "startChar": 2,
+        "endLine": 2358,
+        "endChar": 22
+      },
+      "revId": "d4f63477340443f4a488c8833ca2129675c42d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
