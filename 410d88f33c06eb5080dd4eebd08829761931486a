@@ -33,6 +33,42 @@
       "message": "Hmm looking at this https://crsrc.org/d/recipes/recipe_modules/tryserver/api.py;drc\u003d7298625c85355e802f21bca0168158b56bc6c34c;l\u003d249 it looks like this is what the recipe is doing though.",
       "revId": "410d88f33c06eb5080dd4eebd08829761931486a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b417947_097869a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-10-24T19:05:40Z",
+      "side": 1,
+      "message": "I\u0027m not sure what you mean, maybe just \"though\" is throwing me off. This change makes the RTS framework do what the recipe does to determine the changed files yeah.",
+      "parentUuid": "4f0e04f2_95fae2b4",
+      "revId": "410d88f33c06eb5080dd4eebd08829761931486a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb156382_2db174e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-10-24T19:05:40Z",
+      "side": 1,
+      "message": "Since it\u0027s doing the same thing as the recipe, no I don\u0027t believe so.",
+      "parentUuid": "ca86adb7_d4b68719",
+      "revId": "410d88f33c06eb5080dd4eebd08829761931486a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
