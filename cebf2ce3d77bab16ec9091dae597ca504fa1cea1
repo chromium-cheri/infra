@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee5b75df_dc411eee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-24T18:32:47Z",
+      "side": 1,
+      "message": "I would advice to split cl to the exec changes and plan changes so you can test plan changes by scheduling it",
+      "revId": "cebf2ce3d77bab16ec9091dae597ca504fa1cea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dbcaaf8_55a446d9",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-24T18:32:47Z",
+      "side": 1,
+      "message": "why do we need run it always in the scope of single run?",
+      "range": {
+        "startLine": 390,
+        "startChar": 27,
+        "endLine": 390,
+        "endChar": 49
+      },
+      "revId": "cebf2ce3d77bab16ec9091dae597ca504fa1cea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eb71c25_2451aa69",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-24T18:32:47Z",
+      "side": 1,
+      "message": "please keep the structure of the action in \n1) docs\n2) conditions\n3) dependencies\n4) exec name\n5) exec args\n6) exec timeout\n7) allowed to fail.\n\nthat is allowed to established the single steps and reading is faster :)",
+      "range": {
+        "startLine": 393,
+        "startChar": 2,
+        "endLine": 393,
+        "endChar": 15
+      },
+      "revId": "cebf2ce3d77bab16ec9091dae597ca504fa1cea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4d412e0_2d05c8fd",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-24T18:32:47Z",
+      "side": 1,
+      "message": "do we have plan to re-run backup several times?",
+      "range": {
+        "startLine": 398,
+        "startChar": 3,
+        "endLine": 398,
+        "endChar": 37
+      },
+      "revId": "cebf2ce3d77bab16ec9091dae597ca504fa1cea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "638d032d_0a0f6df5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cbi.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-24T18:32:47Z",
+      "side": 1,
+      "message": "nit: can we create runner once and reuse it.",
+      "range": {
+        "startLine": 76,
+        "startChar": 45,
+        "endLine": 76,
+        "endChar": 79
+      },
+      "revId": "cebf2ce3d77bab16ec9091dae597ca504fa1cea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
