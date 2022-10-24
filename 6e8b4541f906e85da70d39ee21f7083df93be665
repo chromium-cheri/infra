@@ -106,6 +106,24 @@
       "parentUuid": "f0597201_1bf1e516",
       "revId": "6e8b4541f906e85da70d39ee21f7083df93be665",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6053b426_6ad77f66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-10-24T22:23:23Z",
+      "side": 1,
+      "message": "Yea, I remember it, so for 2) IIUC:\n* We will still have DeepRepair and regular repair as separate task from CSA perspective.\n* For deep repair task, we will run two configuration, first [DeepRepairConfig](https://chromium.googlesource.com/infra/infra//+/HEAD/go/src/infra/cros/recovery/config/config_cros_deep_repair.go#13) and then [CrosRepairConfig](https://source.corp.google.com/chromium_infra/go/src/infra/cros/recovery/config/config_cros.go;l\u003d14)?",
+      "parentUuid": "6ce3fdc1_22ea7cbd",
+      "revId": "6e8b4541f906e85da70d39ee21f7083df93be665",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
