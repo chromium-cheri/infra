@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3ef9d85_d48d2286",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-10-24T18:58:03Z",
+      "side": 1,
+      "message": "Sure. SGTM!",
+      "parentUuid": "ee5b75df_dc411eee",
+      "revId": "cebf2ce3d77bab16ec9091dae597ca504fa1cea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1dbcaaf8_55a446d9",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-10-24T18:32:47Z",
       "side": 1,
       "message": "why do we need run it always in the scope of single run?",
+      "range": {
+        "startLine": 390,
+        "startChar": 27,
+        "endLine": 390,
+        "endChar": 49
+      },
+      "revId": "cebf2ce3d77bab16ec9091dae597ca504fa1cea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "defc91b7_78facfcd",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-10-24T18:58:03Z",
+      "side": 1,
+      "message": "Good question. My initial thought was that, unlike an action like \"CBI Is Present\" either the DUT supports CBI or it doesnt, that if we wanted to run this action twice, we shouldn\u0027t skip it the second time. However, I honestly can\u0027t imagine such a situation, so it would be best to just make sure it runs only once as a precaution.",
+      "parentUuid": "1dbcaaf8_55a446d9",
       "range": {
         "startLine": 390,
         "startChar": 27,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5d13ac5_c9561fba",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-10-24T18:58:03Z",
+      "side": 1,
+      "message": "Sounds good. I\u0027ve adjusted all existing CBI actions to follow this structure.",
+      "parentUuid": "0eb71c25_2451aa69",
+      "range": {
+        "startLine": 393,
+        "startChar": 2,
+        "endLine": 393,
+        "endChar": 15
+      },
+      "revId": "cebf2ce3d77bab16ec9091dae597ca504fa1cea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4d412e0_2d05c8fd",
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5543e23_c5ed0fe4",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-10-24T18:58:03Z",
+      "side": 1,
+      "message": "Nope. See above.",
+      "parentUuid": "c4d412e0_2d05c8fd",
+      "range": {
+        "startLine": 398,
+        "startChar": 3,
+        "endLine": 398,
+        "endChar": 37
+      },
+      "revId": "cebf2ce3d77bab16ec9091dae597ca504fa1cea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "638d032d_0a0f6df5",
@@ -100,6 +190,30 @@
       "writtenOn": "2022-10-24T18:32:47Z",
       "side": 1,
       "message": "nit: can we create runner once and reuse it.",
+      "range": {
+        "startLine": 76,
+        "startChar": 45,
+        "endLine": 76,
+        "endChar": 79
+      },
+      "revId": "cebf2ce3d77bab16ec9091dae597ca504fa1cea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4be5048_767c0474",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cbi.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-10-24T18:58:03Z",
+      "side": 1,
+      "message": "Good suggestion. Made this change in other existing locations as well.",
+      "parentUuid": "638d032d_0a0f6df5",
       "range": {
         "startLine": 76,
         "startChar": 45,
