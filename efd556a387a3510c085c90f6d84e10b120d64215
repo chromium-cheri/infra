@@ -39,6 +39,30 @@
       },
       "revId": "efd556a387a3510c085c90f6d84e10b120d64215",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cf7d56c_1ebc6858",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-24T02:21:23Z",
+      "side": 1,
+      "message": "No, I wasn\u0027t going to. The dependency list is useful information that we should keep track of explicitly.\n\nHere is what I am going to do:\n\n1) Add all the dependencies to the critical actions of the plan.\n2) Add a validation function to check whether the plan has explicit dependencies. This function will be similar to `verifyPlanAcyclic(...)`.\n3) Call the validation function and reject plans with implicit dependencies.",
+      "parentUuid": "50b89c82_376e48b7",
+      "range": {
+        "startLine": 93,
+        "startChar": 3,
+        "endLine": 96,
+        "endChar": 5
+      },
+      "revId": "efd556a387a3510c085c90f6d84e10b120d64215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
