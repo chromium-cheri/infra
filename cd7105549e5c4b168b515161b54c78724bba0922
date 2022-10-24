@@ -1,0 +1,293 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f965e7c_325fa2fd",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2022-10-24T18:52:49Z",
+      "side": 1,
+      "message": "DRY: This check with the message inside is repeated, and as such could be its own short method.",
+      "revId": "cd7105549e5c4b168b515161b54c78724bba0922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cebfa189_01eb0a2b",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2022-10-24T18:52:49Z",
+      "side": 1,
+      "message": "nit: For readability, we should probably make it \"Previously authenticated authorization token found. Skipping auth.\"",
+      "revId": "cd7105549e5c4b168b515161b54c78724bba0922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7bcf3ce_aa1353df",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2022-10-24T18:52:49Z",
+      "side": 1,
+      "message": "Is this the best place to put it? If we leverage temp it means that on a restart it should be clobbered, but here it could be reused from previous session.",
+      "revId": "cd7105549e5c4b168b515161b54c78724bba0922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cd9ce18_f25317df",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2022-10-24T18:52:49Z",
+      "side": 1,
+      "message": "nit: flock should be FLock, otherwise confused with \"flock\" (https://www.dictionary.com/browse/flock)",
+      "revId": "cd7105549e5c4b168b515161b54c78724bba0922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5e078a8_f76984b3",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2022-10-24T18:52:49Z",
+      "side": 1,
+      "message": "This unlock is quite long. We really only need it for gcloud steps. Could we move it there? It\u0027s important to keep the lock as short as possible as it will lock other executions, so if not required, it\u0027s better to relinquish",
+      "revId": "cd7105549e5c4b168b515161b54c78724bba0922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fbf2e8c_2eb2c0c6",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2022-10-24T18:52:49Z",
+      "side": 1,
+      "message": "nit: For readability, we should probably make it \"Previously authenticated authorization token found. Skipping auth.\"",
+      "revId": "cd7105549e5c4b168b515161b54c78724bba0922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58a9e47f_9be174fd",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2022-10-24T18:52:49Z",
+      "side": 1,
+      "message": "nit: docstring",
+      "revId": "cd7105549e5c4b168b515161b54c78724bba0922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "890f53a9_ce72bebb",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2022-10-24T18:52:49Z",
+      "side": 1,
+      "message": "nit: \"could not activate account last error: %s\" \u003d\u003e \"could not activate account: %s\"",
+      "revId": "cd7105549e5c4b168b515161b54c78724bba0922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b385e7f_52c61525",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2022-10-24T18:52:49Z",
+      "side": 1,
+      "message": "can we increase timeout here? gcloud auth can sometimes hang. Maybe 5 mins.",
+      "revId": "cd7105549e5c4b168b515161b54c78724bba0922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8386ef7d_3a32f3bd",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2022-10-24T18:52:49Z",
+      "side": 1,
+      "message": "better to have \"gcloud auth print-access-token\" be a var which is split in line 288 (or an array which is joined here), such that you only have one line to change in case the command changes",
+      "revId": "cd7105549e5c4b168b515161b54c78724bba0922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bae682aa_ae10450c",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2022-10-24T18:52:49Z",
+      "side": 1,
+      "message": "nit:docstring",
+      "revId": "cd7105549e5c4b168b515161b54c78724bba0922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94e92bae_1f92e798",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2022-10-24T18:52:49Z",
+      "side": 1,
+      "message": "nit: Some prints have been uppercase, others have not. I would keep a consistent set",
+      "revId": "cd7105549e5c4b168b515161b54c78724bba0922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9483c0e2_7386f20a",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2022-10-24T18:52:49Z",
+      "side": 1,
+      "message": "nit: modifiedtime -\u003e modifiedTime",
+      "revId": "cd7105549e5c4b168b515161b54c78724bba0922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65c657a8_cffb125d",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2022-10-24T18:52:49Z",
+      "side": 1,
+      "message": "t1 is only used here, so you could just do time.Now().Sub...\nWould make it more readable, since t1 isn\u0027t very telling of what is going on. Alternatively you can rename t1 to now",
+      "revId": "cd7105549e5c4b168b515161b54c78724bba0922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8589efe0_06d79fec",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2022-10-24T18:52:49Z",
+      "side": 1,
+      "message": "nit:docstring",
+      "revId": "cd7105549e5c4b168b515161b54c78724bba0922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a5f57e8_64ab7fc8",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2022-10-24T18:52:49Z",
+      "side": 1,
+      "message": "nit:docstring",
+      "revId": "cd7105549e5c4b168b515161b54c78724bba0922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05f11ce1_d844f947",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2022-10-24T18:52:49Z",
+      "side": 1,
+      "message": "likewise, woudl increase this since these can hang a bit",
+      "revId": "cd7105549e5c4b168b515161b54c78724bba0922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
