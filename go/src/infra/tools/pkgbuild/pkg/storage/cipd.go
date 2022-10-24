@@ -96,6 +96,7 @@ func cipdExport(serviceURL string, pkg cipkg.Package) error {
 		tag = t
 	}
 
+	fmt.Println(fmt.Sprintf("%s version:%s", key.Path, tag))
 	cmd := exec.Command(cipd, "export", "-service-url", serviceURL, "-root", rootDir, "-ensure-file", "-")
 	cmd.Stdin = strings.NewReader(fmt.Sprintf("%s version:%s", key.Path, tag))
 	if err := cmd.Run(); err != nil {

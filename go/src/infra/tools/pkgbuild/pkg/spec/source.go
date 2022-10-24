@@ -6,8 +6,13 @@ package spec
 import (
 	_ "embed"
 	"encoding/json"
+	"fmt"
+	"io"
+	"io/fs"
 	"os"
 	"os/exec"
+	"path/filepath"
+	"strings"
 )
 
 // SourceResolver can resolve the latest valid version from source definition.
@@ -15,14 +20,14 @@ import (
 // deterministic.
 // Resolver may include executing non-hermetic host binaries and scripts.
 type SourceResolver interface {
-	ResolveGitSource(git *GitSource) (tag, commit string, err error)
-	ResolveScriptSource(script *ScriptSource) (version string, err error)
+	ResolveGitSource(git *GitSource) (info GitSourceInfo, err error)
+	ResolveScriptSource(hostCipdPlatform string, dir fs.FS, script *ScriptSource) (info ScriptSourceInfo, err error)
 }
 
 //go:embed resolve_git.py
 var resolveGitScript string
 
-type tagInfo struct {
+type GitSourceInfo struct {
 	// Regulated semantic versioning tag e.g. 1.2.3
 	// This may not be the corresponding git tag.
 	Tag string
@@ -33,38 +38,112 @@ type tagInfo struct {
 
 type DefaultSourceResolver struct{}
 
-func (*DefaultSourceResolver) ResolveGitSource(git *GitSource) (tag, commit string, err error) {
+func (*DefaultSourceResolver) ResolveGitSource(git *GitSource) (info GitSourceInfo, err error) {
 	cmd := exec.Command("python3", "-I", "-c", resolveGitScript)
-	cmd.Env = []string{}
-	cmd.Stderr = os.Stderr
 
 	in, err := cmd.StdinPipe()
 	if err != nil {
-		return "", "", err
+		return GitSourceInfo{}, err
 	}
 	out, err := cmd.StdoutPipe()
 	if err := cmd.Start(); err != nil {
-		return "", "", err
+		return GitSourceInfo{}, err
 	}
 
 	if err := json.NewEncoder(in).Encode(git); err != nil {
-		return "", "", err
+		return GitSourceInfo{}, err
 	}
 	in.Close()
 
-	var info tagInfo
 	if err := json.NewDecoder(out).Decode(&info); err != nil {
-		return "", "", err
+		return GitSourceInfo{}, err
 	}
 	out.Close()
 
 	if err := cmd.Wait(); err != nil {
-		return "", "", err
+		return GitSourceInfo{}, err
 	}
 
-	return info.Tag, info.Commit, nil
+	return
 }
 
-func (*DefaultSourceResolver) ResolveScriptSource(script *ScriptSource) (version string, err error) {
-	panic("not implemented")
+type ScriptSourceInfo struct {
+	Version string
+
+	URL  []string
+	Name []string
+	Ext  string
+}
+
+func (*DefaultSourceResolver) ResolveScriptSource(hostCipdPlatform string, dir fs.FS, script *ScriptSource) (info ScriptSourceInfo, err error) {
+	scriptName := script.GetName()[0]
+	f, err := dir.Open(scriptName)
+	if err != nil {
+		return ScriptSourceInfo{}, err
+	}
+	s, err := io.ReadAll(f)
+	sourceScript := string(s)
+
+	// Get version
+	cmd := command(scriptName, sourceScript)
+	cmd.Args = append(cmd.Args, script.GetName()[1:]...)
+	cmd.Args = append(cmd.Args, "latest")
+	cmd.Env = append(cmd.Env, fmt.Sprintf("_3PP_PLATFORM=%s", hostCipdPlatform))
+
+	out, err := output(cmd)
+	if err != nil {
+		return ScriptSourceInfo{}, err
+	}
+	version := strings.TrimSpace(string(out))
+
+	if script.GetUseFetchCheckoutWorkflow() {
+		return
+	}
+
+	if script.GetUseFetchCheckoutWorkflow() {
+		// TODO: running checkout inside derivation
+		panic("not implemented")
+	}
+
+	// Get download urls
+	cmd = command(scriptName, sourceScript)
+	cmd.Args = append(cmd.Args, script.GetName()[1:]...)
+	cmd.Args = append(cmd.Args, "get_url")
+	cmd.Env = append(cmd.Env, fmt.Sprintf("_3PP_VERSION=%s", version))
+	cmd.Env = append(cmd.Env, fmt.Sprintf("_3PP_PLATFORM=%s", hostCipdPlatform))
+
+	out, err = output(cmd)
+	if err != nil {
+		return ScriptSourceInfo{}, err
+	}
+	if err := json.Unmarshal(out, &info); err != nil {
+		return ScriptSourceInfo{}, err
+	}
+	info.Version = version
+
+	return
+}
+
+func output(cmd *exec.Cmd) (out []byte, err error) {
+	out, err = cmd.Output()
+	if err != nil {
+		if e, ok := err.(*exec.ExitError); ok {
+			fmt.Fprintln(os.Stderr, string(e.Stderr))
+		}
+	}
+	return
+}
+
+func command(name, script string) *exec.Cmd {
+	var cmd *exec.Cmd
+	switch filepath.Ext(name) {
+	case ".py":
+		cmd = exec.Command("python3", "-I", "-c", script)
+	case ".sh":
+		cmd = exec.Command("bash", "-c", script, "--")
+	default:
+		panic("unknown script: " + name)
+	}
+	cmd.Env = []string{}
+	return cmd
 }
