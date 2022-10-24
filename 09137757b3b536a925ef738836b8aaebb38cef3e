@@ -63,6 +63,30 @@
       },
       "revId": "09137757b3b536a925ef738836b8aaebb38cef3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b5c2862_470a2f7d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-24T17:44:32Z",
+      "side": 1,
+      "message": "I agree. Because there is a visibility difference / API boundary difference, it makes sense to keep these two fields separate.",
+      "parentUuid": "c96162b0_85190cda",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 80,
+        "endChar": 36
+      },
+      "revId": "09137757b3b536a925ef738836b8aaebb38cef3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
