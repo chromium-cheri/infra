@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab1f87a0_19c20bb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-24T22:43:52Z",
+      "side": 1,
+      "message": "go.mod lgtm, but all other code is using github.com/danjacques/gofslock (which we can modify faster if necessary, the author is formerly from LUCI team). Consider using it as well.",
+      "revId": "628048f2b962208a2886ebe9fbf79a51061f7260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
