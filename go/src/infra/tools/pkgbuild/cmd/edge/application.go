@@ -17,6 +17,7 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/system/filesystem"
 )
 
 type Application struct {
@@ -180,7 +181,7 @@ func (b *PackageBuilder) Add(ctx context.Context, name string) (cipkg.Package, e
 
 // BuildAll(...) builds all added packages.
 func (b *PackageBuilder) BuildAll(ctx context.Context) error {
-	if err := os.RemoveAll(b.BuildTempDir); err != nil {
+	if err := filesystem.RemoveAll(b.BuildTempDir); err != nil {
 		return err
 	}
 	if err := os.Mkdir(b.BuildTempDir, os.ModePerm); err != nil {
@@ -189,6 +190,8 @@ func (b *PackageBuilder) BuildAll(ctx context.Context) error {
 
 	f := func(p cipkg.Package) error {
 		id := p.Derivation().ID()
+		logging.Infof(ctx, "build package %s", id)
+
 		d, err := os.MkdirTemp(b.BuildTempDir, fmt.Sprintf("%s-", id))
 		if err != nil {
 			return err
