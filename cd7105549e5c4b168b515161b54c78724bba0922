@@ -176,6 +176,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce4c338a_14b9982a",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2022-10-24T22:04:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "57ea4f53_abbc2cce",
+      "revId": "cd7105549e5c4b168b515161b54c78724bba0922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fbf2e8c_2eb2c0c6",
@@ -394,6 +412,24 @@
       "side": 1,
       "message": "this doesn\u0027t work as cleanly as you\u0027d think: eg\n\n\n```\n\tcmdArr :\u003d strings.Split(\"gcloud auth print-access-token\", \" \")\n\tcmd :\u003d exec.Command(cmdArr...)\n\n```\ndoesn\u0027t work as exec.Command is expecting\n\n\n```\nnot enough arguments in call to exec.Command\n\thave ([]string)\n\twant (string, ...string)\n```\n\nYou\u0027d have to change it to this:\n```\n\tcmd :\u003d exec.Command(\"gcloud\", strings.Split(\"auth print-access-token\", \" \")...)\n```\n\n\nwhich at that point, there isn\u0027t much to be saved, and its more complex to read/manage, unless you want option 3:\n\n```\n\tgcloudArgs :\u003d strings.Split(\"auth print-access-token\", \" \")\n\tcmd :\u003d exec.Command(\"gcloud\", gcloudArgs...)\n```\n\n\nfor now, I changed this to just not be an explicit callout to the cmd, as the logs will show the cmd run anyways,.",
       "parentUuid": "8386ef7d_3a32f3bd",
+      "revId": "cd7105549e5c4b168b515161b54c78724bba0922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57f92829_32f0ec4e",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2022-10-24T22:04:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "af7bf7ca_9e2bf6b8",
       "revId": "cd7105549e5c4b168b515161b54c78724bba0922",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
