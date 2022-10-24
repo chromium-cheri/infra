@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9477f6ab_f38ae1cf",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-24T23:08:25Z",
+      "side": 1,
+      "message": "do not think you need any control set for that.",
+      "range": {
+        "startLine": 393,
+        "startChar": 27,
+        "endLine": 393,
+        "endChar": 47
+      },
+      "revId": "0d5ff77b1f870f4673ac6bfc6e0d75c76aa55659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6304aff0_0a376bd4",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-24T23:08:25Z",
+      "side": 1,
+      "message": "is it now critical check? are we sure it is not failing in tha lab? @gregorynisbet@google.com could you help to get this data from Karte",
+      "range": {
+        "startLine": 396,
+        "startChar": 2,
+        "endLine": 396,
+        "endChar": 29
+      },
+      "revId": "0d5ff77b1f870f4673ac6bfc6e0d75c76aa55659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1851663_34617b5a",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-24T23:08:25Z",
+      "side": 1,
+      "message": "i think i missed that in my review. conditions cannot have conditions as if condition fail then action marked as passed. which probably not what you want to have.",
+      "range": {
+        "startLine": 410,
+        "startChar": 3,
+        "endLine": 412,
+        "endChar": 5
+      },
+      "revId": "0d5ff77b1f870f4673ac6bfc6e0d75c76aa55659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edb0551e_13916f8e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cbi.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-24T23:08:25Z",
+      "side": 1,
+      "message": "probably we can use runner here.",
+      "range": {
+        "startLine": 52,
+        "startChar": 41,
+        "endLine": 52,
+        "endChar": 75
+      },
+      "revId": "0d5ff77b1f870f4673ac6bfc6e0d75c76aa55659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
