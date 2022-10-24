@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a966101_57d5b25a",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-24T21:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "333b3d21_33bc12b2",
+      "revId": "2469416335fe32cd88e9c5fe9c8b6ecf66282538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1caab944_ae732cd1",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-10-24T00:46:30Z",
       "side": 1,
       "message": "can drop it now? as it does not have any value.",
+      "range": {
+        "startLine": 24,
+        "startChar": 3,
+        "endLine": 24,
+        "endChar": 29
+      },
+      "revId": "2469416335fe32cd88e9c5fe9c8b6ecf66282538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c03161c_b19b2b16",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-24T21:21:21Z",
+      "side": 1,
+      "message": "Added a TODO. Will drop in subsequent CL.",
+      "parentUuid": "1caab944_ae732cd1",
       "range": {
         "startLine": 24,
         "startChar": 3,
