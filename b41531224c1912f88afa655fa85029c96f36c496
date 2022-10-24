@@ -16,6 +16,24 @@
       "message": "We might still need to check that all slices are sent?",
       "revId": "b41531224c1912f88afa655fa85029c96f36c496",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4c5a1e2_dfe5a916",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-10-24T19:04:37Z",
+      "side": 1,
+      "message": "Not quite understanding the question. This is the Nginx log which shows the responds from Nginx to clients.",
+      "parentUuid": "59ff7724_bd9cda07",
+      "revId": "b41531224c1912f88afa655fa85029c96f36c496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
