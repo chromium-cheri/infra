@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6657c8db_944e7b0a",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-24T18:39:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ffc12f8_4ffcffdd",
+      "range": {
+        "startLine": 727,
+        "startChar": 20,
+        "endLine": 727,
+        "endChar": 27
+      },
+      "revId": "fb731fabfc81f6a2fa7ad6ba849679e22b324f06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01d920a1_ab657a65",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-10-24T18:28:07Z",
       "side": 1,
       "message": "Please add a comment here that we are intentionally closing over the `context` and extending its lifetime.",
+      "revId": "fb731fabfc81f6a2fa7ad6ba849679e22b324f06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9de03351_6c95dfda",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-24T18:39:22Z",
+      "side": 1,
+      "message": "rephrased.",
+      "parentUuid": "01d920a1_ab657a65",
       "revId": "fb731fabfc81f6a2fa7ad6ba849679e22b324f06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
