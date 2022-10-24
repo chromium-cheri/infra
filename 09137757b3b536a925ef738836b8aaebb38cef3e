@@ -39,6 +39,30 @@
       },
       "revId": "09137757b3b536a925ef738836b8aaebb38cef3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c96162b0_85190cda",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-24T17:42:40Z",
+      "side": 1,
+      "message": "the reason of that that additionalMetrics are available by api and exec developer can modify it at any time, and metric should not be modified by exec developer.",
+      "parentUuid": "3e429092_e3ef861d",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 80,
+        "endChar": 36
+      },
+      "revId": "09137757b3b536a925ef738836b8aaebb38cef3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
