@@ -22,6 +22,30 @@
       },
       "revId": "8031b9f409425ac0690c879de3cf21f8dd63c58e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b01b5d8c_98cfa20c",
+        "filename": "infra/config/main.star",
+        "patchSetId": 7
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-10-24T20:55:18Z",
+      "side": 1,
+      "message": "Ah... Why didn\u0027t I notice this... Thanks!",
+      "parentUuid": "f8aa8a97_46b0746d",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 1
+      },
+      "revId": "8031b9f409425ac0690c879de3cf21f8dd63c58e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
