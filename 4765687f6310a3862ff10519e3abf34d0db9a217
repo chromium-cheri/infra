@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec822add_4b2fe0c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-10-24T19:07:48Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "4765687f6310a3862ff10519e3abf34d0db9a217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03a2f681_e27fa05d",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/bot_ownership.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-10-24T19:07:48Z",
+      "side": 1,
+      "message": "Please remove line here.",
+      "revId": "4765687f6310a3862ff10519e3abf34d0db9a217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

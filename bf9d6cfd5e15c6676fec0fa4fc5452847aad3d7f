@@ -142,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63b038c7_0d67c140",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/bot_ownership_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-10-24T19:07:48Z",
+      "side": 1,
+      "message": "I\u0027m not sure if there\u0027s one that fixes them for our code bases, but they usually rearrange themselves on save for me IF they are in the correct blocks.",
+      "parentUuid": "483c553b_70a21dc0",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 44
+      },
+      "revId": "bf9d6cfd5e15c6676fec0fa4fc5452847aad3d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca5c0f12_6bb9a6cd",
