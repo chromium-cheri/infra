@@ -88,6 +88,24 @@
       "parentUuid": "1d6c8707_f8e3e4b0",
       "revId": "6e8b4541f906e85da70d39ee21f7083df93be665",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ce3fdc1_22ea7cbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-24T22:05:50Z",
+      "side": 1,
+      "message": "1) right\n2) that is not big change and i can lead or apply them.\n\nGarry we were talking once about that and the solution that time was to mix plans to run first deep plans and then repair plans on that setup. I think we can do it.",
+      "parentUuid": "f0597201_1bf1e516",
+      "revId": "6e8b4541f906e85da70d39ee21f7083df93be665",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
