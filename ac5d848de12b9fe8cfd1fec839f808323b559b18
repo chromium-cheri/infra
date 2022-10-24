@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "032d2dd5_8c3ae4e1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-24T18:00:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed8dd8f2_ae945de4",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 2
+      },
+      "revId": "ac5d848de12b9fe8cfd1fec839f808323b559b18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e71036a2_55418256",
@@ -72,6 +96,24 @@
       "side": 1,
       "message": "You are correct. It will create a new record in Karte. This function should give you back a closer and only create the metric there ... and do nothing immediately.\n\nHowever, if this function works that way, giving it a name like `createMetric` is misleading ... so that rename should be done at the same time.\n\nI will refactor this CL.",
       "parentUuid": "e71036a2_55418256",
+      "revId": "ac5d848de12b9fe8cfd1fec839f808323b559b18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7056753f_bd0bc706",
+        "filename": "go/src/infra/cros/recovery/internal/execs/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-24T18:00:31Z",
+      "side": 1,
+      "message": "I renamed the function and removed the extra create.",
+      "parentUuid": "6080ae25_804bbb8b",
       "revId": "ac5d848de12b9fe8cfd1fec839f808323b559b18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
