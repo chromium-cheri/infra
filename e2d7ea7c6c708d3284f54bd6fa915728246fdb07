@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bb714a1_65482b34",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2022-10-24T18:09:17Z",
+      "side": 1,
+      "message": "Oops, that was just a failure to amend my commit message. This patch set already uses logging. Commit message: updated.",
+      "parentUuid": "1fe779b7_b0ff3a34",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 40
+      },
+      "revId": "e2d7ea7c6c708d3284f54bd6fa915728246fdb07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0059dc06_a29f664a",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93b27e94_3939cb73",
+        "filename": "go/src/infra/cros/cmd/try/firmware.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2022-10-24T18:09:17Z",
+      "side": 1,
+      "message": "This was a sloppy UsageLine. It wasn\u0027t even accurate -- the branch is what gets specified, and the build target is implied from the upstream input props.\n\nAll the available flags get printed in the usage message. Here\u0027s what we see today:\n\n    ❯ go run . help firmware\n    usage:  try firmware --build-target/-b BUILD_TARGET\n      -branch string\n            specify the branch on which to run the builder\n      -production\n            run a production builder instead of a staging builder\n\nThat said, updated to reflect how `branch` is mandatory but `build-target` isn\u0027t. Also opportunistically updated the `release` UsageLine, which was out-of-date.",
+      "parentUuid": "0059dc06_a29f664a",
+      "range": {
+        "startLine": 21,
+        "startChar": 14,
+        "endLine": 21,
+        "endChar": 53
+      },
+      "revId": "e2d7ea7c6c708d3284f54bd6fa915728246fdb07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "318ffdfd_8b4d942d",
@@ -60,6 +108,24 @@
       "writtenOn": "2022-10-21T22:33:22Z",
       "side": 1,
       "message": "this should call the parent validate function for shared flag validation: https://source.corp.google.com/chromium_infra/go/src/infra/cros/cmd/try/release.go;rcl\u003d1b9adaa55dc4fdbacd26f41f48ba14392f6d1e78;l\u003d59",
+      "revId": "e2d7ea7c6c708d3284f54bd6fa915728246fdb07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28d97f5d_ff6ec617",
+        "filename": "go/src/infra/cros/cmd/try/firmware.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2022-10-24T18:09:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "318ffdfd_8b4d942d",
       "revId": "e2d7ea7c6c708d3284f54bd6fa915728246fdb07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -89,6 +155,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2f6ce5e2_49574ab1",
+        "filename": "go/src/infra/cros/cmd/try/firmware.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2022-10-24T18:09:17Z",
+      "side": 1,
+      "message": "I claim yes, at least today.",
+      "parentUuid": "8c0a9d63_5b4982e7",
+      "range": {
+        "startLine": 72,
+        "startChar": 12,
+        "endLine": 72,
+        "endChar": 113
+      },
+      "revId": "e2d7ea7c6c708d3284f54bd6fa915728246fdb07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "51f14ac8_d04d4bad",
         "filename": "go/src/infra/cros/cmd/try/util.go",
         "patchSetId": 2
@@ -100,6 +190,24 @@
       "writtenOn": "2022-10-21T22:33:22Z",
       "side": 1,
       "message": "I wonder if all these toy functions are worth moving into a dedicated util package, or if that would be too heavy duty.",
+      "revId": "e2d7ea7c6c708d3284f54bd6fa915728246fdb07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdb93b9a_a99fc65d",
+        "filename": "go/src/infra/cros/cmd/try/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2022-10-24T18:09:17Z",
+      "side": 1,
+      "message": "There\u0027s definitely an opportunity for cleanup here.",
+      "parentUuid": "51f14ac8_d04d4bad",
       "revId": "e2d7ea7c6c708d3284f54bd6fa915728246fdb07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
