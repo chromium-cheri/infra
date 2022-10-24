@@ -14,6 +14,7 @@ import (
 	. "infra/libs/cipkg/utilities/testing"
 	"infra/tools/pkgbuild/pkg/spec"
 	"infra/tools/pkgbuild/pkg/stdenv"
+	"io/fs"
 	"log"
 	"os"
 	"runtime"
@@ -82,7 +83,7 @@ func TestBuildPackagesFromSpec(t *testing.T) {
 			So(err, ShouldBeNil)
 
 			drv := pkg.Derivation()
-			So(drv.Name, ShouldEqual, "ninja")
+			So(drv.Name, ShouldEqual, "_ninja")
 			So(drv.Platform, ShouldEqual, buildPlatform.String())
 			So(builtins.GetEnv("_3PP_PLATFORM", drv.Env), ShouldEqual, cipdPlatform)
 		})
@@ -94,7 +95,7 @@ func TestBuildPackagesFromSpec(t *testing.T) {
 			So(err, ShouldBeNil)
 
 			drv := pkg.Derivation()
-			So(drv.Name, ShouldEqual, "curl")
+			So(drv.Name, ShouldEqual, "_curl")
 			So(drv.Platform, ShouldEqual, buildPlatform.String())
 			So(builtins.GetEnv("_3PP_PLATFORM", drv.Env), ShouldEqual, cipdPlatform)
 		})
@@ -133,7 +134,7 @@ func TestBuildPackagesFromSpec(t *testing.T) {
 			So(err, ShouldBeNil)
 
 			drv := pkg.Derivation()
-			So(drv.Name, ShouldEqual, "ninja")
+			So(drv.Name, ShouldEqual, "_ninja")
 			So(drv.Platform, ShouldEqual, buildPlatform.String())
 			So(builtins.GetEnv("_3PP_PLATFORM", drv.Env), ShouldEqual, cipdPlatform)
 		})
@@ -159,11 +160,18 @@ func TestBuildPackagesFromSpec(t *testing.T) {
 
 type MockSourceResolver struct{}
 
-func (*MockSourceResolver) ResolveGitSource(*spec.GitSource) (string, string, error) {
-	return "tag", "commit", nil
+func (*MockSourceResolver) ResolveGitSource(git *spec.GitSource) (spec.GitSourceInfo, error) {
+	return spec.GitSourceInfo{
+		Tag:    "tag",
+		Commit: "commit",
+	}, nil
 }
-func (*MockSourceResolver) ResolveScriptSource(*spec.ScriptSource) (string, error) {
-	panic("not implemented")
+func (*MockSourceResolver) ResolveScriptSource(cipdHostPlatform string, dir fs.FS, script *spec.ScriptSource) (spec.ScriptSourceInfo, error) {
+	return spec.ScriptSourceInfo{
+		Version: "version",
+		URL:     []string{"url"},
+		Name:    []string{"name"},
+	}, nil
 }
 
 func MockSpecLoaderConfig() *spec.SpecLoaderConfig {
