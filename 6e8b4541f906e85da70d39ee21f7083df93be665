@@ -70,6 +70,24 @@
       "parentUuid": "12e0bee2_b4a118f4",
       "revId": "6e8b4541f906e85da70d39ee21f7083df93be665",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0597201_1bf1e516",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-10-24T20:01:36Z",
+      "side": 1,
+      "message": "1. We haven\u0027t enable it to update state of DUT as it is right now, because it only doing things to recover a DUT back to sshable state, but not necessary `ready` by a strict means, e.g. DUT may still in dev mode or have other issues need regular repair to take care of.\n2. I feel have separate run probably better right now given we use different method to start servod(recovery mode v.s. non-recovery mode) and it makes different in many cases. Given the current PARIS architecture, I feel it require non-trivial changes to work with two different servo plan?\n\nMy proposal is to have a follow up regular repair after each deep-repair for now, or if we feeling like to invest more time on this we can support to run two configuration in one engine run. Let me know if you want to set up a sync to discuss this.",
+      "parentUuid": "1d6c8707_f8e3e4b0",
+      "revId": "6e8b4541f906e85da70d39ee21f7083df93be665",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
