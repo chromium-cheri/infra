@@ -34,6 +34,24 @@
       "parentUuid": "6136351e_046cb1f5",
       "revId": "643bca84235f56118e0b2d76375534f9a35a1af8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "090be049_765d256f",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-10-25T18:10:10Z",
+      "side": 1,
+      "message": "If CBI contents do not match, then yes the DUT is almost certainly in a very bad state, and will be failing most tests, that is, if the repair step fails.",
+      "parentUuid": "3663c262_46ca0d80",
+      "revId": "643bca84235f56118e0b2d76375534f9a35a1af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
