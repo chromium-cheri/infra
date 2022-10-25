@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d4f5b60_7e4f42d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-10-25T23:47:20Z",
+      "side": 1,
+      "message": "I will submit this CL since it has the required approvals.",
+      "revId": "9fceeba1a0840f147861312617385df83e3b88b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf394b2c_82ad2603",
@@ -48,6 +65,30 @@
       "writtenOn": "2022-10-25T23:34:46Z",
       "side": 1,
       "message": "do we use it already or not?",
+      "range": {
+        "startLine": 1818,
+        "startChar": 5,
+        "endLine": 1819,
+        "endChar": 32
+      },
+      "revId": "9fceeba1a0840f147861312617385df83e3b88b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "405ccf1d_edd1cfbe",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1819,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-10-25T23:47:20Z",
+      "side": 1,
+      "message": "If the badblocks_mode is auto, then yes, we use use ro timeout. But we don\u0027t yet use the rw timeout.",
+      "parentUuid": "cf394b2c_82ad2603",
       "range": {
         "startLine": 1818,
         "startChar": 5,
