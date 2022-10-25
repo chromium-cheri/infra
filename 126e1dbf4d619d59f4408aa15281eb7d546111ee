@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf327901_1a6561b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2022-10-25T16:23:09Z",
+      "side": 1,
+      "message": "Looks great! Let\u0027s run a non-prod run just to make sure it gets cherry-picked into the firmware branch as expected.",
+      "revId": "126e1dbf4d619d59f4408aa15281eb7d546111ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26d6c642_4449a83c",
+        "filename": "go/src/infra/cros/cmd/try/firmware.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2022-10-25T16:23:09Z",
+      "side": 1,
+      "message": "This comment is no longer relevant",
+      "revId": "126e1dbf4d619d59f4408aa15281eb7d546111ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6257d816_2f36abe0",
+        "filename": "go/src/infra/cros/cmd/try/util.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2022-10-25T16:23:09Z",
+      "side": 1,
+      "message": "It looks like this actually becomes `[\"-cl\", \"crrev.com/c/123456\"]` (two elements)",
+      "range": {
+        "startLine": 58,
+        "startChar": 130,
+        "endLine": 58,
+        "endChar": 157
+      },
+      "revId": "126e1dbf4d619d59f4408aa15281eb7d546111ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fc07a37_ce9dde91",
+        "filename": "go/src/infra/cros/cmd/try/util.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2022-10-25T16:23:09Z",
+      "side": 1,
+      "message": "nit: Per go/go-code-review-comments#Initialisms, initialisms like \"bb\" should always be in one case: so bb or BB, but never Bb.",
+      "range": {
+        "startLine": 59,
+        "startChar": 5,
+        "endLine": 59,
+        "endChar": 25
+      },
+      "revId": "126e1dbf4d619d59f4408aa15281eb7d546111ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
