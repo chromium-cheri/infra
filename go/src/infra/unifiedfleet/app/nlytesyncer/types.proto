@@ -1,0 +1,20 @@
+// Copyright 2022 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package nlytesyncer;
+
+option go_package = "infra/unifiedfleet/app/nlytesyncer";
+
+// Asset represents the structure that stores the field values of an asset record/entry.
+// Example:
+// Asset {
+//     asset_id: 505452,
+//     asset_type: "Server"
+// }
+message Asset {
+	int32 asset_id = 1;
+	string asset_type = 2;
+}
