@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "24e7be57_90c67e3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2022-10-25T18:44:14Z",
+      "side": 1,
+      "message": "ran: `go run . firmware --branch firmware-eve-9584.B --gerrit-patches crrev.com/c/3978931`\n\nhttps://ci.chromium.org/ui/p/chromeos/builders/staging/staging-firmware-eve-9584.B-branch/19/overview\n\n\"Changes provided, but builder does not apply changes\" - will cut a CL for recipe-side changes.",
+      "parentUuid": "bf327901_1a6561b8",
+      "revId": "126e1dbf4d619d59f4408aa15281eb7d546111ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "26d6c642_4449a83c",
         "filename": "go/src/infra/cros/cmd/try/firmware.go",
         "patchSetId": 4
@@ -48,6 +66,24 @@
       "writtenOn": "2022-10-25T16:23:09Z",
       "side": 1,
       "message": "This comment is no longer relevant",
+      "revId": "126e1dbf4d619d59f4408aa15281eb7d546111ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "250ca81c_ab39b927",
+        "filename": "go/src/infra/cros/cmd/try/firmware.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2022-10-25T18:44:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26d6c642_4449a83c",
       "revId": "126e1dbf4d619d59f4408aa15281eb7d546111ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18e205a8_328a945d",
+        "filename": "go/src/infra/cros/cmd/try/util.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2022-10-25T18:44:14Z",
+      "side": 1,
+      "message": "oops, you\u0027re right, thanks!",
+      "parentUuid": "6257d816_2f36abe0",
+      "range": {
+        "startLine": 58,
+        "startChar": 130,
+        "endLine": 58,
+        "endChar": 157
+      },
+      "revId": "126e1dbf4d619d59f4408aa15281eb7d546111ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fc07a37_ce9dde91",
@@ -88,6 +148,30 @@
       "writtenOn": "2022-10-25T16:23:09Z",
       "side": 1,
       "message": "nit: Per go/go-code-review-comments#Initialisms, initialisms like \"bb\" should always be in one case: so bb or BB, but never Bb.",
+      "range": {
+        "startLine": 59,
+        "startChar": 5,
+        "endLine": 59,
+        "endChar": 25
+      },
+      "revId": "126e1dbf4d619d59f4408aa15281eb7d546111ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4e5617e_15f0f194",
+        "filename": "go/src/infra/cros/cmd/try/util.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2022-10-25T18:44:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fc07a37_ce9dde91",
       "range": {
         "startLine": 59,
         "startChar": 5,
