@@ -16,6 +16,24 @@
       "message": "@otabek@chromium.org: \"is it now critical check? are we sure it is not failing in tha lab? @gregorynisbet@google.com\ncould you help to get this data from Karte\"",
       "revId": "643bca84235f56118e0b2d76375534f9a35a1af8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3663c262_46ca0d80",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-25T17:54:55Z",
+      "side": 1,
+      "message": "defer to Gregory.",
+      "parentUuid": "6136351e_046cb1f5",
+      "revId": "643bca84235f56118e0b2d76375534f9a35a1af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
