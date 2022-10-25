@@ -8,8 +8,6 @@ import (
 	"context"
 	"time"
 
-	"go.chromium.org/luci/common/errors"
-
 	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/logger/metrics"
 )
@@ -71,32 +69,6 @@ func (i *ExecInfo) GetAdditionalMetrics() []*metrics.Action {
 //	  }
 //	}()
 type CloserFunc = func(context.Context, error)
-
-// NewMetric takes a reference to an action and populates it as a new action of kind `kind`.
-// NewMetric mutates its argument action.
-func (a *RunArgs) NewMetric(ctx context.Context, kind string, action *metrics.Action) (CloserFunc, error) {
-	// Keep this function up to date with the call to args.Metrics.Create in recovery.go
-	if a == nil {
-		return nil, errors.Reason("new metrics: run args cannot be nil").Err()
-	}
-	if action == nil {
-		return nil, errors.Reason("new metrics: action cannot be nil").Err()
-	}
-	dutName := ""
-	if a.DUT != nil {
-		dutName = a.DUT.Name
-	}
-	startTime := time.Now()
-	*action = metrics.Action{
-		ActionKind:     kind,
-		StartTime:      startTime,
-		SwarmingTaskID: a.SwarmingTaskID,
-		BuildbucketID:  a.BuildbucketID,
-		Hostname:       dutName,
-	}
-	c := createDeferredMetric(ctx, a.Metrics, action)
-	return c, nil
-}
 
 // createDeferredMetric creates a metric with an actionKind, and a startTime.
 // It returns an action and a closer function.
