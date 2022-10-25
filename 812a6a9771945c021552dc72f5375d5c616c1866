@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "414859ec_94eff551",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-10-25T23:20:17Z",
+      "side": 0,
+      "message": "reading this fresh, we don\u0027t want to move the existing code.  I should have left a comment explaining why: we want to cancel the context and then wait for everything to terminate, hence we need to defer the wg first.\n\nAlternatively, we should move the waitgroup setup before the ctx setup.",
+      "revId": "812a6a9771945c021552dc72f5375d5c616c1866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
