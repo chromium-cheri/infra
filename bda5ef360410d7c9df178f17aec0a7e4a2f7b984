@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7b67089_b8f03100",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/nlytesyncer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-10-25T17:26:05Z",
+      "side": 1,
+      "message": "no need to put const in a separate file. Place it close to where it\u0027s used.",
+      "revId": "bda5ef360410d7c9df178f17aec0a7e4a2f7b984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8db93de_d3661519",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/query_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-10-25T17:26:05Z",
+      "side": 1,
+      "message": "copyright?\n\nalso need to add unittest",
+      "revId": "bda5ef360410d7c9df178f17aec0a7e4a2f7b984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "555b7088_0e9be50f",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/query_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-10-25T17:26:05Z",
+      "side": 1,
+      "message": "you need to create a client with UFS credentials? like https://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/app/external/interface_factory.go;l\u003d103?q\u003dauth.GetRPCTransport\u0026ss\u003dpiper%2FGoogle%2Fchromium_infra:go%2Fsrc%2Finfra%2Funifiedfleet%2F",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 19
+      },
+      "revId": "bda5ef360410d7c9df178f17aec0a7e4a2f7b984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
