@@ -23,11 +23,12 @@ var (
 		nil,
 		field.String("instance"),
 	)
-	agentCount = metric.NewInt(
+	agentCountMetric = metric.NewInt(
 		"chromeos/drone-queen/agent/count",
 		"count of drone agents",
 		nil,
 		field.String("hive"),
+		field.String("version"),
 	)
 	agentCapacity = metric.NewInt(
 		"chromeos/drone-queen/agent/capacity",
@@ -52,21 +53,27 @@ var (
 // agentLoad is a struct to record drone agent load info.
 type agentLoad struct {
 	hive          string
+	version       string
 	totalCapacity int
 	usedCapacity  int
 }
+
+type hiveToVersions map[string]map[string]int
 
 func init() {
 	tsmon.RegisterCallback(func(ctx context.Context) {
 		freeCapacityByHive := make(map[string]int)
 		usedCapacityByHive := make(map[string]int)
-		agentCountByHive := make(map[string]int)
+		agentCount := make(hiveToVersions)
 
 		agentLoadTrackerLock.Lock()
 		for _, al := range agentLoadTracker {
 			freeCapacityByHive[al.hive] += al.totalCapacity - al.usedCapacity
 			usedCapacityByHive[al.hive] += al.usedCapacity
-			agentCountByHive[al.hive]++
+			if _, ok := agentCount[al.hive]; !ok {
+				agentCount[al.hive] = make(map[string]int)
+			}
+			agentCount[al.hive][al.version]++
 		}
 		agentLoadTrackerLock.Unlock()
 
@@ -76,8 +83,10 @@ func init() {
 		for k, v := range usedCapacityByHive {
 			agentCapacity.Set(ctx, int64(v), k, "used")
 		}
-		for k, v := range agentCountByHive {
-			agentCount.Set(ctx, int64(v), k)
+		for hive, versions := range agentCount {
+			for version, v := range versions {
+				agentCountMetric.Set(ctx, int64(v), hive, version)
+			}
 		}
 	})
 

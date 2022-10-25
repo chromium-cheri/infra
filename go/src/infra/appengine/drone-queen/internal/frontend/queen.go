@@ -16,18 +16,24 @@ package frontend
 
 import (
 	"context"
+	"fmt"
+	"strconv"
 	"time"
 
 	"github.com/golang/protobuf/ptypes"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/grpc/grpcutil"
+	"google.golang.org/grpc/metadata"
 
 	"infra/appengine/drone-queen/api"
 	"infra/appengine/drone-queen/internal/config"
 	"infra/appengine/drone-queen/internal/entities"
 	"infra/appengine/drone-queen/internal/queries"
 )
+
+// last supported version of drone agent
+const lastSupportedVersion = 0
 
 // DroneQueenImpl implements service interfaces.
 type DroneQueenImpl struct {
@@ -43,6 +49,14 @@ func (q *DroneQueenImpl) ReportDrone(ctx context.Context, req *api.ReportDroneRe
 		Status: api.ReportDroneResponse_OK,
 	}
 	id := entities.DroneID(req.GetDroneUuid())
+
+	// Read drone agent version from context
+	// reject service if unsupported
+	version := getVersionFromContext(ctx)
+	if !isVersionSupported(version, lastSupportedVersion) {
+		return nil, errors.Reason("drone version not supported").Err()
+	}
+
 	// Assign a new UUID if needed.
 	if id == "" {
 		id, err = queries.CreateNewDrone(ctx, q.now())
@@ -67,6 +81,7 @@ func (q *DroneQueenImpl) ReportDrone(ctx context.Context, req *api.ReportDroneRe
 		d.Expiration = q.now().Add(config.AssignmentDuration(ctx)).UTC()
 		d.Description = req.GetDroneDescription()
 		d.Hive = req.GetHive()
+		d.Version = version
 		if err = datastore.Put(ctx, &d); err != nil {
 			return errors.Annotate(err, "refresh drone expiration").Err()
 		}
@@ -106,6 +121,37 @@ func (q *DroneQueenImpl) ReportDrone(ctx context.Context, req *api.ReportDroneRe
 		}
 	}
 	return res, nil
+}
+
+// getVersionFromContext reads drone-agent version from context metadata
+// and returns it
+func getVersionFromContext(ctx context.Context) string {
+	version := "unknown"
+	md, ok := metadata.FromIncomingContext(ctx)
+	if !ok {
+		fmt.Println("No metadata found in Report_drone incoming context")
+		return version
+	}
+	versions, ok := md["drone-agent-version"]
+	if !ok {
+		fmt.Println("Cannot read version from metadata")
+		return version
+	}
+	if versions[0] == "unknown" {
+		fmt.Println("Unknown drone agent version was found")
+		return version
+	}
+	return versions[0]
+}
+
+// isVersionSupported test if drone agent version is currently maintained
+func isVersionSupported(droneVersion string, threshold int) bool {
+	version, err := strconv.Atoi(droneVersion)
+	if err != nil {
+		fmt.Printf("%v \n", err)
+		return true
+	}
+	return version >= threshold
 }
 
 // ReleaseDuts implements service interfaces.
