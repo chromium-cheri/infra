@@ -33,6 +33,24 @@
       "message": "Please remove line here.",
       "revId": "4765687f6310a3862ff10519e3abf34d0db9a217",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58837de8_b1fd8d5b",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/bot_ownership.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-10-25T06:15:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03a2f681_e27fa05d",
+      "revId": "4765687f6310a3862ff10519e3abf34d0db9a217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
