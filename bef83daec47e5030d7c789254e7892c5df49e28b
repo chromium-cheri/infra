@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13a791b4_dff2ef35",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-10-25T17:22:59Z",
+      "side": 1,
+      "message": "We can run it twice, but there\u0027s no reason too. CBI Backup should only ever happen once, and that\u0027s the first time CBI repair is ran. The UFS does not contain CBI Contents prevents it from ever being ran again.",
+      "parentUuid": "5d847cd9_d1f3e2f3",
+      "range": {
+        "startLine": 404,
+        "startChar": 27,
+        "endLine": 404,
+        "endChar": 46
+      },
+      "revId": "bef83daec47e5030d7c789254e7892c5df49e28b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c15f7a4e_9ebf91ce",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-10-24T23:12:23Z",
       "side": 1,
       "message": "explained in another CL.",
+      "range": {
+        "startLine": 422,
+        "startChar": 3,
+        "endLine": 424,
+        "endChar": 5
+      },
+      "revId": "bef83daec47e5030d7c789254e7892c5df49e28b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d05221a_8293441b",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-10-25T17:22:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c15f7a4e_9ebf91ce",
       "range": {
         "startLine": 422,
         "startChar": 3,
