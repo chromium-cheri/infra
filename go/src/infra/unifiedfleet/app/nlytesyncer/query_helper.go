@@ -89,7 +89,7 @@ func fetchByUrl(ctx context.Context, url string) (*OData, error) {
 		return nil, err
 	}
 
-	if body.Count != 0 {
+	if body.GetCount() != 0 {
 		return &body, nil
 	}
 
