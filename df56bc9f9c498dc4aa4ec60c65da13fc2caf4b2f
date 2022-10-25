@@ -80,6 +80,24 @@
       "message": "i think this function used only in one place and we probably can drop it with example as we moving to new flow?",
       "revId": "df56bc9f9c498dc4aa4ec60c65da13fc2caf4b2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "517fa7e9_2187f5b6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-25T23:19:42Z",
+      "side": 1,
+      "message": "I think we can just delete this function entirely. I did it in another CL.\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/3980035",
+      "parentUuid": "97dba5fd_8e52d1d8",
+      "revId": "df56bc9f9c498dc4aa4ec60c65da13fc2caf4b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
