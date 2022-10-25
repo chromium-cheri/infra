@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c0561e9_436d631a",
+        "filename": "go/src/infra/libs/cipkg/builtins/fetchurl.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-10-25T22:24:48Z",
+      "side": 1,
+      "message": "Add a comment about how FetchURLsBuilder is used?",
+      "revId": "cabe2e987dd4d05cc394219ed6213dfd9c15519a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d095e068_0f2951ca",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec/build-support/setup-hook.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-10-25T22:24:48Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be True, as this is not a failure?",
+      "revId": "cabe2e987dd4d05cc394219ed6213dfd9c15519a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9c8126f_a76ca282",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/source.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-10-25T22:24:48Z",
+      "side": 1,
+      "message": "I wonder if it would be more readable to initialize info to empty GitSourceInfo{} at the start, then you can just \"return\" in the error cases?\n\n(same for ResolveScriptSource below)\n\nNot sure what the best practice is for this though.",
+      "revId": "cabe2e987dd4d05cc394219ed6213dfd9c15519a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c15cf59_67daacd0",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/source.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-10-25T22:24:48Z",
+      "side": 1,
+      "message": "Since this type is part of the SourceResolver interface, I\u0027d suggest moving its definition up near that interface.",
+      "revId": "cabe2e987dd4d05cc394219ed6213dfd9c15519a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "937a6639_ca16f43c",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/source.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-10-25T22:24:48Z",
+      "side": 1,
+      "message": "There are two things we need to consider here:\n\n1. On Linux, the old recipe executes the scripts within the docker container ( https://source.chromium.org/chromium/infra/infra/+/main:recipes/recipe_modules/support_3pp/run_script.py;l\u003d98;drc\u003dc19aaff02ad5a3aac31fefd02b2dfb9b7ad006de ).\n\n2. On non-linux platforms we run python scripts with vpython3: https://source.chromium.org/chromium/infra/infra/+/main:recipes/recipe_modules/support_3pp/run_script.py;l\u003d150;drc\u003dc19aaff02ad5a3aac31fefd02b2dfb9b7ad006de\n\nI don\u0027t really like this inconsistency between linux and non-linux, either. To me it seems unnecessary to use the docker container, as long as we consistently use vpython, since the environment will be isolated.\n\nWhat do you think?",
+      "revId": "cabe2e987dd4d05cc394219ed6213dfd9c15519a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0681f0a3_d6d8ba0e",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/common.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-10-25T22:24:48Z",
+      "side": 1,
+      "message": "Sorry I am not quite sure what is going on here with the srcs\u003d?\n\nDoes it need any escaping?",
+      "revId": "cabe2e987dd4d05cc394219ed6213dfd9c15519a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
