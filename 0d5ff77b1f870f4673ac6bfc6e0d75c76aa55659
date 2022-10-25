@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9a5cc3d_50229082",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-10-25T17:53:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9477f6ab_f38ae1cf",
+      "range": {
+        "startLine": 393,
+        "startChar": 27,
+        "endLine": 393,
+        "endChar": 47
+      },
+      "revId": "0d5ff77b1f870f4673ac6bfc6e0d75c76aa55659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6304aff0_0a376bd4",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06ea3544_22b616ec",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-10-25T17:53:36Z",
+      "side": 1,
+      "message": "Moved too https://chromium-review.googlesource.com/c/infra/infra/+/3976051",
+      "parentUuid": "6304aff0_0a376bd4",
+      "range": {
+        "startLine": 396,
+        "startChar": 2,
+        "endLine": 396,
+        "endChar": 29
+      },
+      "revId": "0d5ff77b1f870f4673ac6bfc6e0d75c76aa55659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1851663_34617b5a",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-10-24T23:08:25Z",
       "side": 1,
       "message": "i think i missed that in my review. conditions cannot have conditions as if condition fail then action marked as passed. which probably not what you want to have.",
+      "range": {
+        "startLine": 410,
+        "startChar": 3,
+        "endLine": 412,
+        "endChar": 5
+      },
+      "revId": "0d5ff77b1f870f4673ac6bfc6e0d75c76aa55659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b2fcf1d_bcfa027a",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-10-25T17:53:36Z",
+      "side": 1,
+      "message": "Ack. Removed nested conditions and instead added multiple conditions to Repair and Backup actions.",
+      "parentUuid": "d1851663_34617b5a",
       "range": {
         "startLine": 410,
         "startChar": 3,
