@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fafaf99e_28209c58",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/nlytesyncer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-25T17:51:14Z",
+      "side": 1,
+      "message": "he use scope of if to reuse url_template. \n\nwe can run requestUrlTemplateByTarget outside the if then we do not need else. totally up to you. but i will propose to keep it separate as you have another if inside (line 27).",
+      "parentUuid": "d9a24e35_c3a2b46d",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 9
+      },
+      "revId": "7fdff99cd905a5fa06991f00a7a9112396e84573",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e31360f9_63af3436",
         "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/nlytesyncer.go",
         "patchSetId": 1
@@ -60,6 +84,30 @@
       "writtenOn": "2022-10-25T17:29:02Z",
       "side": 1,
       "message": "error msg starts with lower-case, same for others.",
+      "range": {
+        "startLine": 40,
+        "startChar": 31,
+        "endLine": 40,
+        "endChar": 36
+      },
+      "revId": "7fdff99cd905a5fa06991f00a7a9112396e84573",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f72b36f6_800d7e74",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/nlytesyncer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-25T17:51:14Z",
+      "side": 1,
+      "message": "and please do not put period at the end of error messages. messages combine with using `:` between them and period can confuse a reader.",
+      "parentUuid": "864b1d47_b72fc578",
       "range": {
         "startLine": 40,
         "startChar": 31,
@@ -111,6 +159,29 @@
         "startChar": 3,
         "endLine": 43,
         "endChar": 9
+      },
+      "revId": "7fdff99cd905a5fa06991f00a7a9112396e84573",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b8c4db4_8da3f7c2",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/nlytesyncer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-25T17:51:14Z",
+      "side": 1,
+      "message": "possible simplification of the code. sorry for example.\n```\nurl_template, err :\u003d requestUrlTemplateByTarget(ctx, \"LastUpdatedTime\")\nif err !\u003d nil {\n\treturn nil, errors.Annotate(err, \"fetch last update time\").Err()\n}\nauditLogInfo, err :\u003d fetchByUrl(ctx, fmt.Sprintf(url_template, asset.GetAssetId(), asset.GetAssetType()))\nif err !\u003d nil {\n\treturn nil, errors.Annotate(err, \"fetch last update time\").Err()\n}\nif auditLogInfo.GetCount() \u003d\u003d 0 || len(auditLogInfo.GetRecords()) \u003d\u003d 0 {\n        return nil, nil\n}\nrecordEntry :\u003d auditLogInfo.GetRecords()[0]\nif value, ok :\u003d recordEntry.GetFieldValueMap()[\"RecordModified\"]; ok {\n\tif err :\u003d lastUpdatedTime.GobDecode(value.GetValue()); err !\u003d nil {\n\t        //no need print log here as you can print it later.\n\t        err :\u003d errors.Annotate(err, \"fetch last update time: fail decode record modifier\").Err()\n\t\treturn nil, err\n\t}\n}\nreturn nil, nil\n```",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 3
       },
       "revId": "7fdff99cd905a5fa06991f00a7a9112396e84573",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
