@@ -52,6 +52,24 @@
       "parentUuid": "3663c262_46ca0d80",
       "revId": "643bca84235f56118e0b2d76375534f9a35a1af8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11a58342_d48d8891",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-10-25T21:49:53Z",
+      "side": 1,
+      "message": "Spoke with Greg about this over a chat to understand what Karte is. I will add Karte support in a followup CL before this gets pushed to any production devices.",
+      "parentUuid": "090be049_765d256f",
+      "revId": "643bca84235f56118e0b2d76375534f9a35a1af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
