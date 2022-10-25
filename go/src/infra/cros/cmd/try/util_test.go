@@ -86,3 +86,23 @@ func TestParseEmailFromAuthInfo(t *testing.T) {
 	_, err = parseEmailFromAuthInfo("Logged in as sundar@.\n\nfoo...")
 	assert.NonNilError(t, err)
 }
+
+// TestPatchListToBbAddArgs tests patchListToBbAddArgs
+func TestPatchListToBbAddArgs(t *testing.T) {
+	t.Parallel()
+
+	patchSets := []string{"crrev.com/c/1234567"}
+	expectedBbAddArgs := []string{"-cl", "crrev.com/c/1234567"}
+	bbAddArgs := patchListToBbAddArgs(patchSets)
+	assert.StringArrsEqual(t, bbAddArgs, expectedBbAddArgs)
+
+	patchSets = []string{"crrev.com/c/1234567", "crrev.com/c/8675309"}
+	expectedBbAddArgs = []string{"-cl", "crrev.com/c/1234567", "-cl", "crrev.com/c/8675309"}
+	bbAddArgs = patchListToBbAddArgs(patchSets)
+	assert.StringArrsEqual(t, bbAddArgs, expectedBbAddArgs)
+
+	patchSets = []string{}
+	expectedBbAddArgs = []string{}
+	bbAddArgs = patchListToBbAddArgs(patchSets)
+	assert.StringArrsEqual(t, bbAddArgs, expectedBbAddArgs)
+}
