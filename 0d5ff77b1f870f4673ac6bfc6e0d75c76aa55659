@@ -91,6 +91,30 @@
       },
       "revId": "0d5ff77b1f870f4673ac6bfc6e0d75c76aa55659",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed3c3327_04897cae",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cbi.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-10-25T00:12:19Z",
+      "side": 1,
+      "message": "Good catch. Missed this earlier. Thanks!",
+      "parentUuid": "edb0551e_13916f8e",
+      "range": {
+        "startLine": 52,
+        "startChar": 41,
+        "endLine": 52,
+        "endChar": 75
+      },
+      "revId": "0d5ff77b1f870f4673ac6bfc6e0d75c76aa55659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
