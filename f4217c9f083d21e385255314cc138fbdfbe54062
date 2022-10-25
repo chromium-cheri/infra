@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78c86612_8eb6a1ef",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/nlyte_query.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-10-25T20:29:35Z",
+      "side": 1,
+      "message": "list",
+      "range": {
+        "startLine": 58,
+        "startChar": 7,
+        "endLine": 58,
+        "endChar": 17
+      },
+      "revId": "f4217c9f083d21e385255314cc138fbdfbe54062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93cd6b6a_02970b72",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/nlyte_query.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-10-25T20:29:35Z",
+      "side": 1,
+      "message": "similar comment\n\n// oneline\n//\n// explanations...",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 55
+      },
+      "revId": "f4217c9f083d21e385255314cc138fbdfbe54062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd7652a5_8783e321",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/types.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-10-25T20:29:35Z",
+      "side": 1,
+      "message": "// Asset .... (one-line)\n//\n// Example: ...",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 4
+      },
+      "revId": "f4217c9f083d21e385255314cc138fbdfbe54062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
