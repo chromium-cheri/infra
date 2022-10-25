@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2decdc1b_45cbafde",
+        "filename": "go/src/infra/appengine/drone-queen/internal/frontend/queen.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-10-25T23:52:22Z",
+      "side": 1,
+      "message": "since this is a global constant, no need to pass in as arg.\n\nesp since the name `isVersionSupported` implies it\u0027s using `lastSupportedVersion` anyway.\n\ne.g. if it was named `versionGreaterThan` then you would pass in, but no need for that since nothing else needs to reuse that logic.",
+      "range": {
+        "startLine": 56,
+        "startChar": 33,
+        "endLine": 56,
+        "endChar": 53
+      },
+      "revId": "7c1c6182913c65b91ccb70cb5d1e7dac748b4ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "668b7f0f_c087e1b5",
+        "filename": "go/src/infra/appengine/drone-queen/internal/frontend/queen.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-10-25T23:52:22Z",
+      "side": 1,
+      "message": "thinking about it, might be useful to have different strings to make it easier to tell why the version is unknown (e.g. file missing or client didn\u0027t attach it).",
+      "range": {
+        "startLine": 129,
+        "startChar": 13,
+        "endLine": 129,
+        "endChar": 20
+      },
+      "revId": "7c1c6182913c65b91ccb70cb5d1e7dac748b4ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c6c38bb_043fef9e",
+        "filename": "go/src/infra/appengine/drone-queen/internal/frontend/queen.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-10-25T23:52:22Z",
+      "side": 1,
+      "message": "I believe you need to check the length since it can still be empty but present (maybe? still better to check since the alternative is hard crash)",
+      "range": {
+        "startLine": 140,
+        "startChar": 4,
+        "endLine": 140,
+        "endChar": 12
+      },
+      "revId": "7c1c6182913c65b91ccb70cb5d1e7dac748b4ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c97df1d_e077cda3",
+        "filename": "go/src/infra/appengine/drone-queen/internal/queries/metrics.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-10-25T23:52:22Z",
+      "side": 1,
+      "message": "recommend rename agentCounter",
+      "range": {
+        "startLine": 61,
+        "startChar": 5,
+        "endLine": 61,
+        "endChar": 19
+      },
+      "revId": "7c1c6182913c65b91ccb70cb5d1e7dac748b4ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcf3599c_5439bd4a",
+        "filename": "go/src/infra/appengine/drone-queen/internal/queries/metrics.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-10-25T23:52:22Z",
+      "side": 1,
+      "message": "Better to make this a method on the type like\n\n    agentCount.increment(hive, version)\n    \neasier to read in context, less likely for someone to forget to initialize a map in the future if this needs to be extended.",
+      "revId": "7c1c6182913c65b91ccb70cb5d1e7dac748b4ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
