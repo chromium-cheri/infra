@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6a4c6e66_70346486",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/nlytesyncer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-25T17:31:27Z",
+      "side": 1,
+      "message": "same",
+      "revId": "bda5ef360410d7c9df178f17aec0a7e4a2f7b984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c7b67089_b8f03100",
         "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/nlytesyncer.go",
         "patchSetId": 2
@@ -37,6 +54,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5227a448_fa8903e1",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/query_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-25T17:31:27Z",
+      "side": 1,
+      "message": "please add copyrights",
+      "revId": "bda5ef360410d7c9df178f17aec0a7e4a2f7b984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fada423_1114dec8",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/query_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-25T17:31:27Z",
+      "side": 1,
+      "message": "Is it better do not create method for proto structures and instead of that cretae method which receive proto as params. like \n```\n\nfunc NlyteQueryParamsToQuery(p *NlyteQueryParams) string {\n ...\n}\n```",
+      "revId": "bda5ef360410d7c9df178f17aec0a7e4a2f7b984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "555b7088_0e9be50f",
         "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/query_helper.go",
         "patchSetId": 2
@@ -53,6 +104,52 @@
         "startChar": 0,
         "endLine": 72,
         "endChar": 19
+      },
+      "revId": "bda5ef360410d7c9df178f17aec0a7e4a2f7b984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a408fa02_f40f399c",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/query_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-25T17:31:27Z",
+      "side": 1,
+      "message": "please keep the scope if possible. like \n```\nif err :\u003d method(); err !\u003d nil {\n   ...\n}\n```\n\nthat will keep err var in the scope of the if and do not shadow it later.",
+      "range": {
+        "startLine": 80,
+        "startChar": 11,
+        "endLine": 80,
+        "endChar": 12
+      },
+      "revId": "bda5ef360410d7c9df178f17aec0a7e4a2f7b984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b31b35e8_59882e67",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/query_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-25T17:31:27Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 86,
+        "startChar": 8,
+        "endLine": 86,
+        "endChar": 9
       },
       "revId": "bda5ef360410d7c9df178f17aec0a7e4a2f7b984",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
