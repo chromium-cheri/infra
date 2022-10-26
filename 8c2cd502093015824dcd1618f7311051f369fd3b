@@ -39,6 +39,30 @@
       },
       "revId": "8c2cd502093015824dcd1618f7311051f369fd3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19d662b3_99af6653",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-10-26T21:32:16Z",
+      "side": 1,
+      "message": "Done. Also added \"UFS contains CBI contents\" dependency.",
+      "parentUuid": "dbd8d5af_896ff68d",
+      "range": {
+        "startLine": 411,
+        "startChar": 2,
+        "endLine": 411,
+        "endChar": 29
+      },
+      "revId": "8c2cd502093015824dcd1618f7311051f369fd3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
