@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01fd23de_57088010",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/nlyte_query.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1558807
+      },
+      "writtenOn": "2022-10-26T18:15:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78c86612_8eb6a1ef",
+      "range": {
+        "startLine": 58,
+        "startChar": 7,
+        "endLine": 58,
+        "endChar": 17
+      },
+      "revId": "f4217c9f083d21e385255314cc138fbdfbe54062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93cd6b6a_02970b72",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b23baaa0_36fa15cc",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/nlyte_query.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1558807
+      },
+      "writtenOn": "2022-10-26T18:15:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93cd6b6a_02970b72",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 55
+      },
+      "revId": "f4217c9f083d21e385255314cc138fbdfbe54062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd7652a5_8783e321",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-10-25T20:29:35Z",
       "side": 1,
       "message": "// Asset .... (one-line)\n//\n// Example: ...",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 4
+      },
+      "revId": "f4217c9f083d21e385255314cc138fbdfbe54062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1abb45c_90918c11",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/types.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1558807
+      },
+      "writtenOn": "2022-10-26T18:15:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd7652a5_8783e321",
       "range": {
         "startLine": 11,
         "startChar": 0,
