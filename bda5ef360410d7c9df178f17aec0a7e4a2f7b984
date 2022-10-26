@@ -143,6 +143,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fb206fce_6e1d6965",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/query_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1558807
+      },
+      "writtenOn": "2022-10-26T19:33:09Z",
+      "side": 1,
+      "message": "will comeback to add unittest once I figure out auth for Nlyte api",
+      "parentUuid": "c27dbc3a_e1323227",
+      "revId": "bda5ef360410d7c9df178f17aec0a7e4a2f7b984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8fada423_1114dec8",
         "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/query_helper.go",
         "patchSetId": 2
