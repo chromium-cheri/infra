@@ -7,6 +7,8 @@ package cbi
 import (
 	"reflect"
 	"testing"
+
+	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 )
 
 // TestBuildCBILocation tests that the BuildCBILocation function can correctly
@@ -14,6 +16,7 @@ import (
 // address of CBI on a DUT and return it as a CBILocation. Does not actually
 // invoke the `ectool locatechip` command.
 func TestBuildCBILocation(t *testing.T) {
+	t.Parallel()
 	testCases := []struct {
 		locateCBIOutput     string
 		expectedCBILocation *CBILocation
@@ -60,10 +63,10 @@ func TestBuildCBILocation(t *testing.T) {
 			nil,
 		},
 	}
-	t.Parallel()
 	for _, tt := range testCases {
 		tt := tt
 		t.Run(tt.locateCBIOutput, func(t *testing.T) {
+			t.Parallel()
 			cbiLocation, _ := buildCBILocation(tt.locateCBIOutput)
 			if !reflect.DeepEqual(cbiLocation, tt.expectedCBILocation) {
 				t.Errorf(
@@ -79,6 +82,7 @@ func TestBuildCBILocation(t *testing.T) {
 // `ectool i2cxfer` command can be properly broken down into a slice of hex
 // bytes. e.g. "0x43" or "00"
 func TestParseBytesFromCBIContents(t *testing.T) {
+	t.Parallel()
 	testCases := []struct {
 		cbiContents      string
 		numBytesToRead   int
@@ -105,16 +109,46 @@ func TestParseBytesFromCBIContents(t *testing.T) {
 			nil,
 		},
 	}
-	t.Parallel()
 	for _, tt := range testCases {
 		tt := tt
 		t.Run(tt.cbiContents, func(t *testing.T) {
+			t.Parallel()
 			hexBytes, _ := parseBytesFromCBIContents(tt.cbiContents, tt.numBytesToRead)
 			if !reflect.DeepEqual(hexBytes, tt.expectedHexBytes) {
 				t.Errorf(
 					"Expected Hex Bytes %+v\n but got %+v\n",
 					tt.expectedHexBytes,
 					hexBytes)
+			}
+		})
+	}
+}
+
+// TestContainsCBIMagic tests whether the RawContents of a CBI proto start with
+// the CBI magic bytes.
+func TestContainsCBIMagic(t *testing.T) {
+	t.Parallel()
+	testCases := []struct {
+		cbi          *labapi.Cbi
+		expectedBool bool
+	}{
+		{
+			&labapi.Cbi{RawContents: cbiMagic}, true,
+		},
+		{
+			&labapi.Cbi{RawContents: "junk"}, false,
+		},
+	}
+	for _, tt := range testCases {
+		tt := tt
+		t.Run(tt.cbi.GetRawContents(), func(t *testing.T) {
+			t.Parallel()
+			actualBool := ContainsCBIMagic(tt.cbi)
+			if actualBool != tt.expectedBool {
+				t.Errorf(
+					"Expected %t\n but got %t\n",
+					tt.expectedBool,
+					actualBool)
 			}
 		})
 	}
