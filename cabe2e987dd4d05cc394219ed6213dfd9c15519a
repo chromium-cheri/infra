@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b362aa7e_9aba0450",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec/build-support/setup-hook.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-10-26T19:02:02Z",
+      "side": 1,
+      "message": "I see, thanks.",
+      "parentUuid": "e2e48234_d83dfb79",
+      "revId": "cabe2e987dd4d05cc394219ed6213dfd9c15519a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9c8126f_a76ca282",
@@ -261,6 +279,24 @@
       "side": 1,
       "message": "BaseGenerator will use golang\u0027s text template to replace dependencies\u0027 derivation name (e.g. `posixUtils_import`, `stdenv_git`) by it\u0027s physical path during the generating.\n\nHere what it does is returning `fmt.Sprintf(\"srcs\u003d{{.%s_source}}\", g.Name)` and it will expanded to environment variable `srcs\u003d$PATH_TO_SOURCE`.\n\n`srcs` is used by execution.py to determine where the source file(s) located. See `SourceURLs` which support returning multiple source files.\n\nThe name should probably be escaped when spec is loaded. There is a DerivationName which returns a valid derivation name (e.g. `g.Name`). We haven\u0027t did that yet.\n\nThe reason this is required is, the path to the content of derivation includes the hash of the derivation, which can\u0027t be determined until all its dependencies have been generated.",
       "parentUuid": "0681f0a3_d6d8ba0e",
+      "revId": "cabe2e987dd4d05cc394219ed6213dfd9c15519a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92a2e9a5_f1a2b352",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/common.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-10-26T19:02:02Z",
+      "side": 1,
+      "message": "Ok, thanks. Some comments at the start of this function might be helpful.\n\nre: escaping, I\u0027m also thinking about the case below where multiple sources are passed in -- this might need to ensure that filepath.ListSeparator is escaped, or we have validated that it doesn\u0027t appear in any of the source names.",
+      "parentUuid": "79d45a7e_0b11880c",
       "revId": "cabe2e987dd4d05cc394219ed6213dfd9c15519a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
