@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c64fc1f_e952265f",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/source.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1379514
+      },
+      "writtenOn": "2022-10-26T04:56:32Z",
+      "side": 1,
+      "message": "By default info is initialized to empty. The problem is Decode(\u0026info) may change info and returns an error.\n\nMy understanding is when returning an error, other values should be zero value (except some special cases e.g. Write()). But I found from Go Style Decisions:\n\n\u003e If a function returns an error, callers must treat all non-error return values as unspecified unless explicitly documented otherwise. Commonly, the non-error return values are their zero values, but this cannot be assumed.\n\nI guess it\u0027s fine to return a half decoded info in this case? I will update the code to simplify return values.",
+      "parentUuid": "b9c8126f_a76ca282",
+      "revId": "cabe2e987dd4d05cc394219ed6213dfd9c15519a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c15cf59_67daacd0",
         "filename": "go/src/infra/tools/pkgbuild/pkg/spec/source.go",
         "patchSetId": 7
@@ -100,6 +118,24 @@
       "writtenOn": "2022-10-25T22:24:48Z",
       "side": 1,
       "message": "There are two things we need to consider here:\n\n1. On Linux, the old recipe executes the scripts within the docker container ( https://source.chromium.org/chromium/infra/infra/+/main:recipes/recipe_modules/support_3pp/run_script.py;l\u003d98;drc\u003dc19aaff02ad5a3aac31fefd02b2dfb9b7ad006de ).\n\n2. On non-linux platforms we run python scripts with vpython3: https://source.chromium.org/chromium/infra/infra/+/main:recipes/recipe_modules/support_3pp/run_script.py;l\u003d150;drc\u003dc19aaff02ad5a3aac31fefd02b2dfb9b7ad006de\n\nI don\u0027t really like this inconsistency between linux and non-linux, either. To me it seems unnecessary to use the docker container, as long as we consistently use vpython, since the environment will be isolated.\n\nWhat do you think?",
+      "revId": "cabe2e987dd4d05cc394219ed6213dfd9c15519a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae385a25_4e2a0b7a",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/source.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1379514
+      },
+      "writtenOn": "2022-10-26T04:56:32Z",
+      "side": 1,
+      "message": "Good catch. Actually I\u0027m testing using vpython3 here because `certifi` is not promised to be available in the host environment and we do want to have a consistent result.",
+      "parentUuid": "937a6639_ca16f43c",
       "revId": "cabe2e987dd4d05cc394219ed6213dfd9c15519a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
