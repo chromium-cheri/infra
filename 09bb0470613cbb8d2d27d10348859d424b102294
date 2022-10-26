@@ -16,6 +16,23 @@
       "message": "non-owner LGTM. Adding Brain for review.",
       "revId": "09bb0470613cbb8d2d27d10348859d424b102294",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30afd333_317f245b",
+        "filename": "3pp/zephyr_sdk/3pp.pb",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1379514
+      },
+      "writtenOn": "2022-10-26T01:02:28Z",
+      "side": 1,
+      "message": "Is the package only intended to be executed on x86_64? Maybe change the `platform_re` to `linux-amd64` if that\u0027s the case. Also not sure whether we can cross-compile the package with `no_docker_env` anyway. bryner@ can you verify this?",
+      "revId": "09bb0470613cbb8d2d27d10348859d424b102294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
