@@ -16,6 +16,24 @@
       "message": "Should we print this message and exit if we have any unexpected non-flag args (to cover `cros try release branch blah` for example)? I think think of a situation where we\u0027d exceed if `flag.NArg() \u003e 1`",
       "revId": "9082fab26a987e02509f92119aa3d59fdb1d9397",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3174c2b8_349dded0",
+        "filename": "go/src/infra/cros/cmd/try/release.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-10-26T17:02:44Z",
+      "side": 1,
+      "message": "The only complication with this is that NArg doesn\u0027t do what it says it does -- it prints all flags without removing those that have been \"processed\" above. So we\u0027d need to write some logic to parse flag.Args() and discard the flags that have been processed. WDYT?",
+      "parentUuid": "648b5a09_c4380679",
+      "revId": "9082fab26a987e02509f92119aa3d59fdb1d9397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
