@@ -125,7 +125,6 @@ func TestParseBytesFromCBIContents(t *testing.T) {
 // TestContainsCBIMagic tests whether the RawContents of a CBI proto start with
 // the CBI magic bytes.
 func TestContainsCBIMagic(t *testing.T) {
-	t.Parallel()
 	testCases := []struct {
 		cbi          *labapi.Cbi
 		expectedBool bool
@@ -137,10 +136,10 @@ func TestContainsCBIMagic(t *testing.T) {
 			&labapi.Cbi{RawContents: "junk"}, false,
 		},
 	}
+	t.Parallel()
 	for _, tt := range testCases {
 		tt := tt
 		t.Run(tt.cbi.GetRawContents(), func(t *testing.T) {
-			t.Parallel()
 			actualBool := ContainsCBIMagic(tt.cbi)
 			if actualBool != tt.expectedBool {
 				t.Errorf(
