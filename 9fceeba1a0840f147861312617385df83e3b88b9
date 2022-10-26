@@ -97,6 +97,30 @@
       },
       "revId": "9fceeba1a0840f147861312617385df83e3b88b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec3341b1_016ee532",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1819,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-26T00:03:44Z",
+      "side": 1,
+      "message": "not related to CL. just wonder if we mark device for replacement if we see the errors with the storage?",
+      "parentUuid": "405ccf1d_edd1cfbe",
+      "range": {
+        "startLine": 1818,
+        "startChar": 5,
+        "endLine": 1819,
+        "endChar": 32
+      },
+      "revId": "9fceeba1a0840f147861312617385df83e3b88b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
