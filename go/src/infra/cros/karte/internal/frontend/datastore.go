@@ -51,7 +51,8 @@ type ActionEntity struct {
 	SealTime       time.Time `gae:"seal_time"` // After the seal time has passed, no further modifications may be made.
 	Hostname       string    `gae:"hostname"`
 	// Count the number of times that an action entity was modified by a request.
-	ModificationCount int32 `gae:"modification_count"`
+	ModificationCount  int32  `gae:"modification_count"`
+	RootCriticalAction string `gae:"root_critical_action"`
 	// Deprecated fields!
 	ErrorReason string `gae:"error_reason"` // succeeded by "fail_reason'.
 }
@@ -74,19 +75,20 @@ func (e *ActionEntity) ConvertToAction() *kartepb.Action {
 		return nil
 	}
 	return &kartepb.Action{
-		Name:              e.ID,
-		Kind:              e.Kind,
-		SwarmingTaskId:    e.SwarmingTaskID,
-		BuildbucketId:     e.BuildbucketID,
-		AssetTag:          e.AssetTag,
-		StartTime:         scalars.ConvertTimeToTimestampPtr(e.StartTime),
-		StopTime:          scalars.ConvertTimeToTimestampPtr(e.StopTime),
-		CreateTime:        scalars.ConvertTimeToTimestampPtr(e.CreateTime),
-		Status:            scalars.ConvertInt32ToActionStatus(e.Status),
-		FailReason:        e.FailReason,
-		SealTime:          scalars.ConvertTimeToTimestampPtr(e.SealTime),
-		Hostname:          e.Hostname,
-		ModificationCount: e.ModificationCount,
+		Name:               e.ID,
+		Kind:               e.Kind,
+		SwarmingTaskId:     e.SwarmingTaskID,
+		BuildbucketId:      e.BuildbucketID,
+		AssetTag:           e.AssetTag,
+		StartTime:          scalars.ConvertTimeToTimestampPtr(e.StartTime),
+		StopTime:           scalars.ConvertTimeToTimestampPtr(e.StopTime),
+		CreateTime:         scalars.ConvertTimeToTimestampPtr(e.CreateTime),
+		Status:             scalars.ConvertInt32ToActionStatus(e.Status),
+		FailReason:         e.FailReason,
+		SealTime:           scalars.ConvertTimeToTimestampPtr(e.SealTime),
+		Hostname:           e.Hostname,
+		ModificationCount:  e.ModificationCount,
+		RootCriticalAction: e.RootCriticalAction,
 	}
 }
 
@@ -96,18 +98,19 @@ func (e *ActionEntity) ConvertToValueSaver() cloudBQ.ValueSaver {
 		return nil
 	}
 	return &kbqpb.Action{
-		Name:           e.ID,
-		Kind:           e.Kind,
-		SwarmingTaskId: e.SwarmingTaskID,
-		BuildbucketId:  e.BuildbucketID,
-		AssetTag:       e.AssetTag,
-		StartTime:      scalars.ConvertTimeToTimestampPtr(e.StartTime),
-		StopTime:       scalars.ConvertTimeToTimestampPtr(e.StopTime),
-		CreateTime:     scalars.ConvertTimeToTimestampPtr(e.CreateTime),
-		Status:         scalars.ConvertActionStatusIntToString(e.Status),
-		FailReason:     e.FailReason,
-		SealTime:       scalars.ConvertTimeToTimestampPtr(e.SealTime),
-		Hostname:       e.Hostname,
+		Name:               e.ID,
+		Kind:               e.Kind,
+		SwarmingTaskId:     e.SwarmingTaskID,
+		BuildbucketId:      e.BuildbucketID,
+		AssetTag:           e.AssetTag,
+		StartTime:          scalars.ConvertTimeToTimestampPtr(e.StartTime),
+		StopTime:           scalars.ConvertTimeToTimestampPtr(e.StopTime),
+		CreateTime:         scalars.ConvertTimeToTimestampPtr(e.CreateTime),
+		Status:             scalars.ConvertActionStatusIntToString(e.Status),
+		FailReason:         e.FailReason,
+		SealTime:           scalars.ConvertTimeToTimestampPtr(e.SealTime),
+		Hostname:           e.Hostname,
+		RootCriticalAction: e.RootCriticalAction,
 		// ModificationCount is intentionally absent from BigQuery table.
 	}
 }
