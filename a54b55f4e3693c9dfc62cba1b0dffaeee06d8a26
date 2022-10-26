@@ -68,6 +68,30 @@
       },
       "revId": "a54b55f4e3693c9dfc62cba1b0dffaeee06d8a26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc38cfec_39f0a193",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tlw.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-10-26T00:18:33Z",
+      "side": 1,
+      "message": "Alternatively prefix the envvar at least since envvar is a global namespace with poor self-documentation. e.g. TLW_CACHING.  You might end up doing a translation higher up in which case it doesn\u0027t help at all vs a flag.",
+      "parentUuid": "2de363e0_175526cc",
+      "range": {
+        "startLine": 41,
+        "startChar": 39,
+        "endLine": 41,
+        "endChar": 65
+      },
+      "revId": "a54b55f4e3693c9dfc62cba1b0dffaeee06d8a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
