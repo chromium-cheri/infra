@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7efdbbad_255d180a",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cbi/cros_cbi_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-26T16:55:08Z",
+      "side": 1,
+      "message": "Consider calling `t.Parallel()` at the top of the function.",
+      "revId": "b3a0ddbe183fd2982ef075e93a53a4aebad75bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fee3810_f18ce161",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cbi/cros_cbi_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-26T16:55:08Z",
+      "side": 1,
+      "message": "Please call `t.Parallel()` at the top of the callback body.",
+      "revId": "b3a0ddbe183fd2982ef075e93a53a4aebad75bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
