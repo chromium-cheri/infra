@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b9b4952_6bb56f4d",
+        "filename": "go/src/infra/libs/cipkg/builtins/fetchurl.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-10-26T06:43:16Z",
+      "side": 1,
+      "message": "Done...sort of.",
+      "parentUuid": "8c0561e9_436d631a",
+      "revId": "cabe2e987dd4d05cc394219ed6213dfd9c15519a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d095e068_0f2951ca",
@@ -88,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9817ac1c_ca595b51",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/source.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-10-26T06:43:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c64fc1f_e952265f",
+      "revId": "cabe2e987dd4d05cc394219ed6213dfd9c15519a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c15cf59_67daacd0",
@@ -101,6 +137,24 @@
       "writtenOn": "2022-10-25T22:24:48Z",
       "side": 1,
       "message": "Since this type is part of the SourceResolver interface, I\u0027d suggest moving its definition up near that interface.",
+      "revId": "cabe2e987dd4d05cc394219ed6213dfd9c15519a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4e9fe99_011be851",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/source.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-10-26T06:43:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c15cf59_67daacd0",
       "revId": "cabe2e987dd4d05cc394219ed6213dfd9c15519a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -136,6 +190,24 @@
       "side": 1,
       "message": "Good catch. Actually I\u0027m testing using vpython3 here because `certifi` is not promised to be available in the host environment and we do want to have a consistent result.",
       "parentUuid": "937a6639_ca16f43c",
+      "revId": "cabe2e987dd4d05cc394219ed6213dfd9c15519a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "340b8a9b_eb3dc413",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/source.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-10-26T06:43:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae385a25_4e2a0b7a",
       "revId": "cabe2e987dd4d05cc394219ed6213dfd9c15519a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
