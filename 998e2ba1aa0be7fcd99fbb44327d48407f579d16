@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a4b1646_92af7a73",
+        "filename": "go/src/infra/unifiedfleet/app/util/crons.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-10-26T05:06:30Z",
+      "side": 0,
+      "message": "Hey wondering was there any reason these were deleted? These cron jobs stopped running after they were deleted.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 63
+      },
+      "revId": "998e2ba1aa0be7fcd99fbb44327d48407f579d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
