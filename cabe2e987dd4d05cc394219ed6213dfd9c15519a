@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "444f5b38_c973ff07",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec/build-support/setup-hook.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-10-26T04:55:39Z",
+      "side": 1,
+      "message": "It need to be failed so the rest of unpack hooks can do their task. `execute_one_hook` in the execution.py will execute hooks until the first one succeeded.",
+      "parentUuid": "d095e068_0f2951ca",
+      "revId": "cabe2e987dd4d05cc394219ed6213dfd9c15519a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b9c8126f_a76ca282",
         "filename": "go/src/infra/tools/pkgbuild/pkg/spec/source.go",
         "patchSetId": 7
@@ -99,6 +117,24 @@
       "writtenOn": "2022-10-25T22:24:48Z",
       "side": 1,
       "message": "Sorry I am not quite sure what is going on here with the srcs\u003d?\n\nDoes it need any escaping?",
+      "revId": "cabe2e987dd4d05cc394219ed6213dfd9c15519a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79d45a7e_0b11880c",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/common.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-10-26T04:55:39Z",
+      "side": 1,
+      "message": "BaseGenerator will use golang\u0027s text template to replace dependencies\u0027 derivation name (e.g. `posixUtils_import`, `stdenv_git`) by it\u0027s physical path during the generating.\n\nHere what it does is returning `fmt.Sprintf(\"srcs\u003d{{.%s_source}}\", g.Name)` and it will expanded to environment variable `srcs\u003d$PATH_TO_SOURCE`.\n\n`srcs` is used by execution.py to determine where the source file(s) located. See `SourceURLs` which support returning multiple source files.\n\nThe name should probably be escaped when spec is loaded. There is a DerivationName which returns a valid derivation name (e.g. `g.Name`). We haven\u0027t did that yet.\n\nThe reason this is required is, the path to the content of derivation includes the hash of the derivation, which can\u0027t be determined until all its dependencies have been generated.",
+      "parentUuid": "0681f0a3_d6d8ba0e",
       "revId": "cabe2e987dd4d05cc394219ed6213dfd9c15519a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
