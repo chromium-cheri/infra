@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2e48234_d83dfb79",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec/build-support/setup-hook.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-10-26T06:57:29Z",
+      "side": 1,
+      "message": "To be clear, the return value is not an indication of error. We still use exception for errors. Return False means the hook failed to execute in an expected way (e.g. can\u0027t handle the type of input file). `execute_one_hook` will run hooks sequentially and `execute_all_hooks` will ensure all hooks are executed successfully. They are used in different cases:\n\nFor phase hooks (e.g. preBuildHook), we expect all hooks executed to maybe setup the build environment seperately for different tools. While unpackCmd will try each hook until one of the hook successfully unpack the code.\n\nThe design is similar to Nix\u0027s runHook and runOneHook. https://github.com/NixOS/nixpkgs/blob/2f1adfc02f72f3effea1ba2b38d9b309135615a5/pkgs/stdenv/generic/setup.sh#L22",
+      "parentUuid": "444f5b38_c973ff07",
+      "revId": "cabe2e987dd4d05cc394219ed6213dfd9c15519a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b9c8126f_a76ca282",
         "filename": "go/src/infra/tools/pkgbuild/pkg/spec/source.go",
         "patchSetId": 7
