@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad048bce_3746c2eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-26T17:10:03Z",
+      "side": 1,
+      "message": "LGTM % please test it with good/bad duts to verify that we do not reun repair if we do not need and we do not stop repair if CBI failed.",
+      "revId": "8c2cd502093015824dcd1618f7311051f369fd3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbd8d5af_896ff68d",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-26T17:10:03Z",
+      "side": 1,
+      "message": "please add dependency to \"CBI is present\"",
+      "range": {
+        "startLine": 411,
+        "startChar": 2,
+        "endLine": 411,
+        "endChar": 29
+      },
+      "revId": "8c2cd502093015824dcd1618f7311051f369fd3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
