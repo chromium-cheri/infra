@@ -16,6 +16,23 @@
       "message": "Please review but do not push this.",
       "revId": "bd707b4f978c3d4e17416572bafc142ac466b815",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13458dc8_64cfc105",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-26T22:24:56Z",
+      "side": 1,
+      "message": "This appears to be a clean removal of this functionality. LGTM.",
+      "revId": "bd707b4f978c3d4e17416572bafc142ac466b815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
