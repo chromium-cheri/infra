@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "417ff038_33ee1a81",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/nlytesyncer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1558807
+      },
+      "writtenOn": "2022-10-26T19:19:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a4c6e66_70346486",
+      "revId": "bda5ef360410d7c9df178f17aec0a7e4a2f7b984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7b67089_b8f03100",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-10-25T17:26:05Z",
       "side": 1,
       "message": "no need to put const in a separate file. Place it close to where it\u0027s used.",
+      "revId": "bda5ef360410d7c9df178f17aec0a7e4a2f7b984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31838241_d8af8ad6",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/nlytesyncer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1558807
+      },
+      "writtenOn": "2022-10-26T19:19:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7b67089_b8f03100",
       "revId": "bda5ef360410d7c9df178f17aec0a7e4a2f7b984",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +107,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c27dbc3a_e1323227",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/query_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1558807
+      },
+      "writtenOn": "2022-10-26T19:19:25Z",
+      "side": 1,
+      "message": "ack. working on it",
+      "parentUuid": "f8db93de_d3661519",
+      "revId": "bda5ef360410d7c9df178f17aec0a7e4a2f7b984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a7ed954_22adb0ae",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/query_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1558807
+      },
+      "writtenOn": "2022-10-26T19:19:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5227a448_fa8903e1",
+      "revId": "bda5ef360410d7c9df178f17aec0a7e4a2f7b984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8fada423_1114dec8",
         "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/query_helper.go",
         "patchSetId": 2
@@ -82,6 +154,24 @@
       "writtenOn": "2022-10-25T17:31:27Z",
       "side": 1,
       "message": "Is it better do not create method for proto structures and instead of that cretae method which receive proto as params. like \n```\n\nfunc NlyteQueryParamsToQuery(p *NlyteQueryParams) string {\n ...\n}\n```",
+      "revId": "bda5ef360410d7c9df178f17aec0a7e4a2f7b984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83e46ed9_cc1bef57",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/query_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1558807
+      },
+      "writtenOn": "2022-10-26T19:19:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fada423_1114dec8",
       "revId": "bda5ef360410d7c9df178f17aec0a7e4a2f7b984",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -132,6 +222,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32dcb04a_604f7fa7",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/query_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1558807
+      },
+      "writtenOn": "2022-10-26T19:19:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a408fa02_f40f399c",
+      "range": {
+        "startLine": 80,
+        "startChar": 11,
+        "endLine": 80,
+        "endChar": 12
+      },
+      "revId": "bda5ef360410d7c9df178f17aec0a7e4a2f7b984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b31b35e8_59882e67",
@@ -145,6 +259,30 @@
       "writtenOn": "2022-10-25T17:31:27Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 86,
+        "startChar": 8,
+        "endLine": 86,
+        "endChar": 9
+      },
+      "revId": "bda5ef360410d7c9df178f17aec0a7e4a2f7b984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a79949c_26b43cf5",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/query_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1558807
+      },
+      "writtenOn": "2022-10-26T19:19:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b31b35e8_59882e67",
       "range": {
         "startLine": 86,
         "startChar": 8,
