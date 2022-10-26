@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3aa9649_32e35da3",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cbi/cros_cbi_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-10-26T20:24:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7efdbbad_255d180a",
+      "revId": "b3a0ddbe183fd2982ef075e93a53a4aebad75bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fee3810_f18ce161",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-10-26T16:55:08Z",
       "side": 1,
       "message": "Please call `t.Parallel()` at the top of the callback body.",
+      "revId": "b3a0ddbe183fd2982ef075e93a53a4aebad75bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15d33e2c_39902298",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cbi/cros_cbi_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-10-26T20:24:09Z",
+      "side": 1,
+      "message": "Good catch. This was missing from the other unit tests as well, so I made this change throughout.",
+      "parentUuid": "7fee3810_f18ce161",
       "revId": "b3a0ddbe183fd2982ef075e93a53a4aebad75bab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
