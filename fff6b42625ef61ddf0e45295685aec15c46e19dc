@@ -16,6 +16,29 @@
       "message": "Note to reviewers, the -1 is to mark the fact that this CL should not land before we have a push to prod for Paris to stop the `UpdateAction` from being used.",
       "revId": "fff6b42625ef61ddf0e45295685aec15c46e19dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29c4c065_0b3261db",
+        "filename": "go/src/infra/cros/karte/api/service.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-26T16:51:42Z",
+      "side": 1,
+      "message": "do you still need it?",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 1
+      },
+      "revId": "fff6b42625ef61ddf0e45295685aec15c46e19dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
