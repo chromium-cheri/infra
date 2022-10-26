@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "053d4da0_673c0066",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-26T01:28:31Z",
+      "side": 1,
+      "message": "Note to reviewers, the -1 is to mark the fact that this CL should not land before we have a push to prod for Paris to stop the `UpdateAction` from being used.",
+      "revId": "fff6b42625ef61ddf0e45295685aec15c46e19dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
