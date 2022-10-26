@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fa673d6_260eaedc",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-10-26T00:10:09Z",
+      "side": 1,
+      "message": "comment: you can defer init like:\n\n    x :\u003d newThing()\n    x.blah \u003d initialValue\n    \nconstructor function is most important to avoid nil pointers like maps or nested structs.\n\nNot too much an issue currently, but the number of params is growing...",
+      "range": {
+        "startLine": 61,
+        "startChar": 17,
+        "endLine": 61,
+        "endChar": 34
+      },
+      "revId": "a54b55f4e3693c9dfc62cba1b0dffaeee06d8a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6929e41_6f56ac2b",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-10-26T00:10:09Z",
+      "side": 1,
+      "message": "suggest moving the parsing higher up in the callstack.  rule of thumb, deal with input as close to the edge of the program as possible, so internal code can deal with well-formatted data as much as possible.",
+      "range": {
+        "startLine": 63,
+        "startChar": 8,
+        "endLine": 65,
+        "endChar": 18
+      },
+      "revId": "a54b55f4e3693c9dfc62cba1b0dffaeee06d8a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2de363e0_175526cc",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tlw.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-10-26T00:10:09Z",
+      "side": 1,
+      "message": "recommend a flag arg.  envvars is like drugs.  Easier to implement up front, pain to debug later.\n\nWe can still translate envvar -\u003e flag high up in our k8s stack.  Same rule of thumb as the comment on parsing, push that out as far as possible.",
+      "range": {
+        "startLine": 41,
+        "startChar": 39,
+        "endLine": 41,
+        "endChar": 65
+      },
+      "revId": "a54b55f4e3693c9dfc62cba1b0dffaeee06d8a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
