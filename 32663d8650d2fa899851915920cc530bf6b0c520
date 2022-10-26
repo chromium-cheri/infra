@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef58d286_2fd7a8d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-26T17:52:12Z",
+      "side": 1,
+      "message": "Hi Otabek, PTAL I merged https://chromium-review.googlesource.com/c/infra/infra/+/3973128 into this CL so that I don\u0027t introduce changes and then immediately delete them.",
+      "revId": "32663d8650d2fa899851915920cc530bf6b0c520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
