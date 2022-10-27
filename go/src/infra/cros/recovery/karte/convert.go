@@ -73,16 +73,17 @@ func convertActionToKarteAction(action *metrics.Action) *kartepb.Action {
 		return nil
 	}
 	return &kartepb.Action{
-		Name:           action.Name,
-		Kind:           action.ActionKind,
-		SwarmingTaskId: action.SwarmingTaskID,
-		BuildbucketId:  action.BuildbucketID,
-		AssetTag:       action.AssetTag,
-		StartTime:      convertTimeToProtobufTimestamp(action.StartTime),
-		StopTime:       convertTimeToProtobufTimestamp(action.StopTime),
-		Status:         convertActionStatusToKarteActionStatus(action.Status),
-		FailReason:     action.FailReason,
-		Hostname:       action.Hostname,
+		Name:               action.Name,
+		Kind:               action.ActionKind,
+		SwarmingTaskId:     action.SwarmingTaskID,
+		BuildbucketId:      action.BuildbucketID,
+		AssetTag:           action.AssetTag,
+		StartTime:          convertTimeToProtobufTimestamp(action.StartTime),
+		StopTime:           convertTimeToProtobufTimestamp(action.StopTime),
+		Status:             convertActionStatusToKarteActionStatus(action.Status),
+		FailReason:         action.FailReason,
+		Hostname:           action.Hostname,
+		RootCriticalAction: action.CriticalAction,
 	}
 }
 
@@ -102,6 +103,7 @@ func convertKarteActionToAction(action *kartepb.Action) *metrics.Action {
 		Status:         convertKarteActionStatusToActionStatus(action.GetStatus()),
 		FailReason:     action.GetFailReason(),
 		Hostname:       action.GetHostname(),
+		CriticalAction: action.GetRootCriticalAction(),
 	}
 }
 

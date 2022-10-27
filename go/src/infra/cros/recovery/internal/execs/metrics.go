@@ -23,14 +23,14 @@ func (ei *ExecInfo) AddObservation(observation *metrics.Observation) {
 // NewMetric creates a new custom metric.
 func (ei *ExecInfo) NewMetric(kind string) *metrics.Action {
 	// We do not check kind here as if it is empty then it will be rejected before saving.
-	metric := ei.runArgs.NewMetricsAction(kind)
+	metric := ei.runArgs.NewMetricsAction(ei.RootCriticalAction, kind)
 	ei.NewLogger().Debugf("Created new metrics for exec %q: %#v", ei.name, metric)
 	ei.additionalMetrics = append(ei.additionalMetrics, metric)
 	return metric
 }
 
 // NewMetricsAction creates a new metric.
-func (a *RunArgs) NewMetricsAction(kind string) *metrics.Action {
+func (a *RunArgs) NewMetricsAction(rootAction string, kind string) *metrics.Action {
 	metric := &metrics.Action{
 		ActionKind:     kind,
 		StartTime:      time.Now(),

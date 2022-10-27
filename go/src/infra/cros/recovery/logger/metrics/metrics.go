@@ -65,6 +65,8 @@ type Action struct {
 	FailReason string
 	// Observations are the observations associated with the current observation.
 	Observations []*Observation
+	// CriticalAction refers to the critical action.
+	CriticalAction string
 }
 
 // UpdateStatus updates status of the action and error reason if error was provided.

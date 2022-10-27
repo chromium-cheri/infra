@@ -88,7 +88,7 @@ func (r *recoveryEngine) runPlan(ctx context.Context) (rErr error) {
 	var restartTally int64
 	var forgivenFailureTally int64
 	if r.args != nil && r.metricSaver != nil {
-		metric := r.args.NewMetricsAction(fmt.Sprintf("plan:%s", r.planName))
+		metric := r.args.NewMetricsAction("", fmt.Sprintf("plan:%s", r.planName))
 		defer func() {
 			metric.Observations = append(
 				metric.Observations,
@@ -143,7 +143,7 @@ func (r *recoveryEngine) runCriticalActionsAttempt(ctx context.Context, attempt 
 // runActions runs actions in order.
 func (r *recoveryEngine) runActions(ctx context.Context, actions []string, enableRecovery bool, stepNamePrefix string) error {
 	for _, actionName := range actions {
-		if err := r.runAction(ctx, actionName, enableRecovery, stepNamePrefix); err != nil {
+		if err := r.runAction(ctx, actionName, actionName, enableRecovery, stepNamePrefix); err != nil {
 			return errors.Annotate(err, "run actions").Err()
 		}
 	}
@@ -156,7 +156,7 @@ func (r *recoveryEngine) runActions(ctx context.Context, actions []string, enabl
 // 2) Check if the action is applicable based on conditions. Skip if any fail.
 // 3) Run dependencies of the action. Fail if any fails.
 // 4) Run action exec function. Fail if any fail.
-func (r *recoveryEngine) runAction(ctx context.Context, actionName string, enableRecovery bool, stepNamePrefix string) (rErr error) {
+func (r *recoveryEngine) runAction(ctx context.Context, rootActionName string, actionName string, enableRecovery bool, stepNamePrefix string) (rErr error) {
 	// The step and metrics need to know about error but if we need to stop from return then it is here.
 	forgiveError := false
 	defer func() {
@@ -210,7 +210,7 @@ func (r *recoveryEngine) runAction(ctx context.Context, actionName string, enabl
 	}
 	var metric *metrics.Action
 	if r.args != nil && r.metricSaver != nil {
-		metric = r.args.NewMetricsAction(fmt.Sprintf("action:%s", actionName))
+		metric = r.args.NewMetricsAction(rootActionName, fmt.Sprintf("action:%s", actionName))
 		defer func() {
 			metric.UpdateStatus(rErr)
 			policy := act.GetMetricsConfig().GetUploadPolicy()
@@ -234,7 +234,7 @@ func (r *recoveryEngine) runAction(ctx context.Context, actionName string, enabl
 		}()
 	}
 	log.Infof(ctx, "Action %q: started.", actionName)
-	conditionName, err := r.runActionConditions(ctx, actionName)
+	conditionName, err := r.runActionConditions(ctx, rootActionName, actionName)
 	if err != nil {
 		log.Infof(ctx, "Action %q: skipping, one of conditions %q failed.", actionName, conditionName)
 		if step != nil {
@@ -247,7 +247,7 @@ func (r *recoveryEngine) runAction(ctx context.Context, actionName string, enabl
 		// Return nil error so we can continue execution of next actions...
 		return nil
 	}
-	if err := r.runDependencies(ctx, actionName, enableRecovery); err != nil {
+	if err := r.runDependencies(ctx, rootActionName, actionName, enableRecovery); err != nil {
 		if startOverTag.In(err) {
 			return errors.Annotate(err, "run action %q", actionName).Err()
 		}
@@ -259,7 +259,7 @@ func (r *recoveryEngine) runAction(ctx context.Context, actionName string, enabl
 		}
 		return errors.Annotate(err, "run action %q", actionName).Err()
 	}
-	if err := r.runActionExec(ctx, actionName, metric, enableRecovery); err != nil {
+	if err := r.runActionExec(ctx, rootActionName, actionName, metric, enableRecovery); err != nil {
 		if startOverTag.In(err) {
 			return errors.Annotate(err, "run action %q", actionName).Err()
 		}
@@ -278,13 +278,13 @@ func (r *recoveryEngine) runAction(ctx context.Context, actionName string, enabl
 
 // runActionExec runs action's exec function and initiates recovery flow if exec fails.
 // The recover flow start only recoveries is enabled.
-func (r *recoveryEngine) runActionExec(ctx context.Context, actionName string, metric *metrics.Action, enableRecovery bool) error {
+func (r *recoveryEngine) runActionExec(ctx context.Context, rootActionName string, actionName string, metric *metrics.Action, enableRecovery bool) error {
 	if err := r.runActionExecWithTimeout(ctx, actionName, metric); err != nil {
 		a := r.getAction(actionName)
 		if enableRecovery && len(a.GetRecoveryActions()) > 0 {
 			log.Infof(ctx, "Action %q: starting recovery actions.", actionName)
 			log.Debugf(ctx, "Action %q: fail. Error: %s", actionName, err)
-			if rErr := r.runRecoveries(ctx, actionName); rErr != nil {
+			if rErr := r.runRecoveries(ctx, rootActionName, actionName); rErr != nil {
 				return errors.Annotate(rErr, "run action %q exec", actionName).Err()
 			}
 			log.Infof(ctx, "Run action %q exec: no recoveries left to try", actionName)
@@ -348,12 +348,12 @@ func (r *recoveryEngine) runActionExecWithTimeout(ctx context.Context, actionNam
 
 // runActionConditions checks if action is applicable based on condition actions.
 // If return err then not applicable, if nil then applicable.
-func (r *recoveryEngine) runActionConditions(ctx context.Context, actionName string) (conditionName string, err error) {
+func (r *recoveryEngine) runActionConditions(ctx context.Context, rootActionName string, actionName string) (conditionName string, err error) {
 	a := r.getAction(actionName)
 	log.Debugf(ctx, "Action %q: starting running conditions...", actionName)
 	enableRecovery := false
 	for _, condition := range a.GetConditions() {
-		if err := r.runAction(ctx, condition, enableRecovery, "Condition"); err != nil {
+		if err := r.runAction(ctx, rootActionName, condition, enableRecovery, "Condition"); err != nil {
 			log.Debugf(ctx, "Action %q: condition %q fails. Error: %s", actionName, condition, err)
 			return condition, errors.Annotate(err, "run conditions").Err()
 		}
@@ -363,11 +363,11 @@ func (r *recoveryEngine) runActionConditions(ctx context.Context, actionName str
 }
 
 // runDependencies runs action's dependencies.
-func (r *recoveryEngine) runDependencies(ctx context.Context, actionName string, enableRecovery bool) error {
+func (r *recoveryEngine) runDependencies(ctx context.Context, rootActionName, actionName string, enableRecovery bool) error {
 	a := r.getAction(actionName)
 	log.Debugf(ctx, "Action %q: starting running dependencies...", actionName)
 	for _, dependencyName := range a.GetDependencies() {
-		if err := r.runAction(ctx, dependencyName, enableRecovery, "Dependency"); err != nil {
+		if err := r.runAction(ctx, rootActionName, dependencyName, enableRecovery, "Dependency"); err != nil {
 			log.Debugf(ctx, "Action %q: dependency %q fails. Errors: %s", actionName, dependencyName, err)
 			return errors.Annotate(err, "dependencies").Err()
 		}
@@ -381,7 +381,7 @@ func (r *recoveryEngine) runDependencies(ctx context.Context, actionName string,
 // Finishes with nil if no recovery action provided or nether succeeded.
 // Finishes with start-over request if any recovery succeeded.
 // Recovery action will skip if used before.
-func (r *recoveryEngine) runRecoveries(ctx context.Context, actionName string) (rErr error) {
+func (r *recoveryEngine) runRecoveries(ctx context.Context, rootActionName string, actionName string) (rErr error) {
 	a := r.getAction(actionName)
 	for _, recoveryName := range a.GetRecoveryActions() {
 		if r.isRecoveryUsed(actionName, recoveryName) {
@@ -389,7 +389,7 @@ func (r *recoveryEngine) runRecoveries(ctx context.Context, actionName string) (
 			log.Infof(ctx, "Recovery %q skipped as already used before for %q.", recoveryName, actionName)
 			continue
 		}
-		if err := r.runAction(ctx, recoveryName, false, "Recovery"); err != nil {
+		if err := r.runAction(ctx, rootActionName, recoveryName, false, "Recovery"); err != nil {
 			log.Infof(ctx, "Recovery %q: fail", recoveryName)
 			log.Debugf(ctx, "Recovery %q: fail. Error: %s", recoveryName, err)
 			r.registerRecoveryUsage(actionName, recoveryName, err)

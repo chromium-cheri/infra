@@ -78,6 +78,8 @@ type ExecInfo struct {
 	metric *metrics.Action
 	// Additional metrics created by the exec.
 	additionalMetrics []*metrics.Action
+	// rootCriticalAction is the name of the root critical action that we're creating.
+	RootCriticalAction string
 }
 
 // NewExecInfo creates new instance of ExecInfo.

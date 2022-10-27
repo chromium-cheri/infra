@@ -296,7 +296,7 @@ func TestRunRecovery(t *testing.T) {
 				},
 			}
 			r.initCache()
-			err := r.runRecoveries(ctx, "a")
+			err := r.runRecoveries(ctx, "a", "a")
 			if c.expStartOver {
 				if !startOverTag.In(err) {
 					t.Errorf("Case %q expected to get request to start over. Received: %s", c.name, err)
@@ -387,7 +387,7 @@ func TestActionExec(t *testing.T) {
 				},
 			}
 			r.initCache()
-			err := r.runActionExec(ctx, "a", nil, c.enableRecovery)
+			err := r.runActionExec(ctx, "a", "a", nil, c.enableRecovery)
 			if c.expError && c.expStartOver {
 				if !startOverTag.In(err) {
 					t.Errorf("Case %q expected to get request to start over. Received error: %s", c.name, err)
@@ -499,7 +499,7 @@ func TestActionExecCache(t *testing.T) {
 				},
 			}
 			r.initCache()
-			r.runActionExec(ctx, "a", nil, true)
+			r.runActionExec(ctx, "a", "a", nil, true)
 			err, ok := r.actionResultFromCache("a")
 			if c.expInCashe {
 				if !ok {
