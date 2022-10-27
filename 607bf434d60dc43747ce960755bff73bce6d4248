@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c18014d_a422b58e",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-10-27T16:09:08Z",
+      "side": 1,
+      "message": "This function does two different jobs, 1) generate log id, 2) parse range headers.\n\nYou could create two helper functions for them, i.e. `generateLogID` and `parseRangeHeader`. (Also, as I comment in another place, we don\u0027t have to parse range headers for requests like /extract)",
+      "range": {
+        "startLine": 108,
+        "startChar": 5,
+        "endLine": 108,
+        "endChar": 10
+      },
+      "revId": "607bf434d60dc43747ce960755bff73bce6d4248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -34,6 +34,24 @@
       "parentUuid": "9e624905_919e7550",
       "revId": "6b9697b3d5bdc72b506d5c8e710d4c40763ba5cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7b3774b_25209551",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-10-27T16:09:08Z",
+      "side": 1,
+      "message": "My bad that I made the comment on the wrong place. What I meant to comment on is the other handlers (extract, etc.) not the download handler.\n\nI meant we don\u0027t have to parse the range headers for requests like /extract etc and respond 400. I think we just drop the \u0027accept-ranges\u0027 header from the response should be fine.",
+      "parentUuid": "a79cdef5_73fb5b8b",
+      "revId": "6b9697b3d5bdc72b506d5c8e710d4c40763ba5cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
