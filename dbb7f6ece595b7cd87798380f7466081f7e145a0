@@ -34,6 +34,24 @@
       "parentUuid": "7c888069_014aad9f",
       "revId": "dbb7f6ece595b7cd87798380f7466081f7e145a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bfb0e74_c8030c64",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/source.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-10-27T18:35:40Z",
+      "side": 1,
+      "message": "Ok, makes sense. I guess we might want to consider later whether to clear variables such as PYTHONPATH which could make the vpython environment non-hermetic.",
+      "parentUuid": "a59b0774_60f7abdd",
+      "revId": "dbb7f6ece595b7cd87798380f7466081f7e145a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
