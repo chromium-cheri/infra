@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee4f2572_e47882fc",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-10-27T17:02:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fa673d6_260eaedc",
+      "range": {
+        "startLine": 61,
+        "startChar": 17,
+        "endLine": 61,
+        "endChar": 34
+      },
+      "revId": "a54b55f4e3693c9dfc62cba1b0dffaeee06d8a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6929e41_6f56ac2b",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-26T00:10:09Z",
       "side": 1,
       "message": "suggest moving the parsing higher up in the callstack.  rule of thumb, deal with input as close to the edge of the program as possible, so internal code can deal with well-formatted data as much as possible.",
+      "range": {
+        "startLine": 63,
+        "startChar": 8,
+        "endLine": 65,
+        "endChar": 18
+      },
+      "revId": "a54b55f4e3693c9dfc62cba1b0dffaeee06d8a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7673c2ca_ad28deb7",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-10-27T17:02:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6929e41_6f56ac2b",
       "range": {
         "startLine": 63,
         "startChar": 8,
@@ -84,6 +132,30 @@
       "side": 1,
       "message": "Alternatively prefix the envvar at least since envvar is a global namespace with poor self-documentation. e.g. TLW_CACHING.  You might end up doing a translation higher up in which case it doesn\u0027t help at all vs a flag.",
       "parentUuid": "2de363e0_175526cc",
+      "range": {
+        "startLine": 41,
+        "startChar": 39,
+        "endLine": 41,
+        "endChar": 65
+      },
+      "revId": "a54b55f4e3693c9dfc62cba1b0dffaeee06d8a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe97cb4f_7b4dfdce",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tlw.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-10-27T17:02:48Z",
+      "side": 1,
+      "message": "I prefer this way, because somehow there\u0027s a long path to pass a parameter from `main` to TLW constructor (caused by that we use a builder function for both TLW and session server). Plus TLW is going to be deprecated, so I prefer a simple way.\n\nBut for `labservice`, I will try to use a flag.",
+      "parentUuid": "dc38cfec_39f0a193",
       "range": {
         "startLine": 41,
         "startChar": 39,
