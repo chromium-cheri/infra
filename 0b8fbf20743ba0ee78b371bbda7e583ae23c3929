@@ -118,6 +118,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a56e95cf_c8cb0d20",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/cache/zones.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-10-27T23:31:54Z",
+      "side": 1,
+      "message": "ah got it",
+      "parentUuid": "004dc115_5b7e939e",
+      "revId": "0b8fbf20743ba0ee78b371bbda7e583ae23c3929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4d32dcb_4d7fe074",
