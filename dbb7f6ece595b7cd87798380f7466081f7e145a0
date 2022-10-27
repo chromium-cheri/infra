@@ -16,6 +16,24 @@
       "message": "This is a change from the last patch set -- what\u0027s happening with the environment?",
       "revId": "dbb7f6ece595b7cd87798380f7466081f7e145a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a59b0774_60f7abdd",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/source.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-10-27T03:22:24Z",
+      "side": 1,
+      "message": "python3 is switched to vpython3. vpython3 is using cipd which relies on environment - especially when vpython3 in the path is a wrapper.\n\nAlso bash is relying on the environment anyway. Isolating vpython3 and bash with the environment isn\u0027t so practical.",
+      "parentUuid": "7c888069_014aad9f",
+      "revId": "dbb7f6ece595b7cd87798380f7466081f7e145a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
