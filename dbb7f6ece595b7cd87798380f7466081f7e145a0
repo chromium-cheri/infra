@@ -52,6 +52,24 @@
       "parentUuid": "a59b0774_60f7abdd",
       "revId": "dbb7f6ece595b7cd87798380f7466081f7e145a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8753a79_7ab6e740",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/source.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-10-27T23:58:12Z",
+      "side": 1,
+      "message": "Yes. But also I hope we can move the part of fetching versions outside the build :)",
+      "parentUuid": "3bfb0e74_c8030c64",
+      "revId": "dbb7f6ece595b7cd87798380f7466081f7e145a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
