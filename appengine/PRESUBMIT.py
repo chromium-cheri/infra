@@ -21,6 +21,7 @@ DISABLED_PROJECTS = [
     '\.wheelcache',
     'bootstrap/virtualenv-ext',
     '.*/six.py',
+    '.*[/\\]gae\.py',
 ]
 
 
