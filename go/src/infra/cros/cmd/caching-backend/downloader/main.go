@@ -104,33 +104,43 @@ func innerMain() error {
 	return err
 }
 
-// downloadHandler handles the /download/bucket/path/to/file requests.
-// It writes file stat to header for HEAD, GET method.
-// It writes file content to body for GET method.
-func (c *archiveServer) downloadHandler(w http.ResponseWriter, r *http.Request) {
-	startTime := time.Now()
-	id := fmt.Sprintf("%s%s", r.Method, r.URL.RequestURI())
-	defer func() { log.Printf("%s request completed in %s", id, time.Since(startTime)) }()
-
-	ctx, cancel := context.WithTimeout(r.Context(), 30*time.Minute)
-	defer cancel()
-
-	md := metricData{}
-	defer updateMetrics(ctx, "download", r.Method, &md, startTime)
+// getID gets the unique id of the requests and byteRange
+func getID(r *http.Request) (string, *byteRange, error) {
 	var bRange *byteRange
 	var err error
+	id := fmt.Sprintf("%s%s", r.Method, r.URL.RequestURI())
 	// Include range in ID if range exists
 	if headerRange := r.Header.Get("Range"); headerRange != "" {
 		bRange, err = parseRange(headerRange)
 		id = fmt.Sprintf("%s, %s", id, headerRange)
 		if err != nil {
-			errStr := fmt.Sprintf("%s parseRange error: %s", id, err)
-			log.Printf(errStr)
-			http.Error(w, errStr, http.StatusBadRequest)
-			md.status = http.StatusBadRequest
-			return
+			return id, nil, err
 		}
 	}
+	return id, bRange, nil
+}
+
+// downloadHandler handles the /download/bucket/path/to/file requests.
+// It writes file stat to header for HEAD, GET method.
+// It writes file content to body for GET method.
+func (c *archiveServer) downloadHandler(w http.ResponseWriter, r *http.Request) {
+	startTime := time.Now()
+	ctx, cancel := context.WithTimeout(r.Context(), 30*time.Minute)
+	defer cancel()
+
+	md := metricData{}
+	defer updateMetrics(ctx, "download", r.Method, &md, startTime)
+
+	id, bRange, err := getID(r)
+	defer func() { log.Printf("%s request completed in %s", id, time.Since(startTime)) }()
+	if err != nil {
+		errStr := fmt.Sprintf("%s parseRange error: %s", id, err)
+		log.Printf(errStr)
+		http.Error(w, errStr, http.StatusBadRequest)
+		md.status = http.StatusBadRequest
+		return
+	}
+
 	log.Printf("%s request started", id)
 	gsClient := c.gsClient
 
@@ -307,7 +317,17 @@ func (r *byteRange) formatContentRange(totalSize int64) string {
 // the content to body.
 func (c *archiveServer) extractHandler(w http.ResponseWriter, r *http.Request) {
 	startTime := time.Now()
-	id := fmt.Sprintf("%s%s", r.Method, r.URL.RequestURI())
+
+	id, bRange, err := getID(r)
+	if err != nil {
+		errStr := fmt.Sprintf("%s parseRange error: %s", id, err)
+		log.Printf(errStr)
+		http.Error(w, errStr, http.StatusBadRequest)
+	}
+	if bRange != nil {
+		log.Printf("%s extract ignores range bytes %v-%v request. extract whole content", id, bRange.start, bRange.end)
+	}
+
 	log.Printf("%s request started", id)
 	defer func() { log.Printf("%s request completed in %s", id, time.Since(startTime)) }()
 
@@ -441,7 +461,6 @@ func extractTarAndWriteHeader(ctx context.Context, r io.Reader, fileName string,
 		}
 
 		if header.Typeflag == tar.TypeReg && header.Name == fileName {
-			w.Header().Set("Accept-Ranges", "bytes")
 			w.Header().Set("Content-Length", strconv.FormatInt(header.Size, 10))
 			w.Header().Set("Content-Type", "application/octet-stream")
 			w.WriteHeader(http.StatusOK)
@@ -454,7 +473,17 @@ func extractTarAndWriteHeader(ctx context.Context, r io.Reader, fileName string,
 // It decompresses compressed file and returns content to body for GET method.
 func (c *archiveServer) decompressHandler(w http.ResponseWriter, r *http.Request) {
 	startTime := time.Now()
-	id := fmt.Sprintf("%s%s", r.Method, r.URL.RequestURI())
+
+	id, bRange, err := getID(r)
+	if err != nil {
+		errStr := fmt.Sprintf("%s parseRange error: %s", id, err)
+		log.Printf(errStr)
+		http.Error(w, errStr, http.StatusBadRequest)
+	}
+	if bRange != nil {
+		log.Printf("%s decompress ignores range bytes %v-%v request. decompress whole content", id, bRange.start, bRange.end)
+	}
+
 	log.Printf("%s request started", id)
 	defer func() { log.Printf("%s request completed in %s", id, time.Since(startTime)) }()
 
@@ -560,7 +589,6 @@ func handleDecompressGET(ctx context.Context, w http.ResponseWriter, r *http.Req
 
 // decompressWrite writes memory buffer to w Response
 func decompressWrite(ctx context.Context, w http.ResponseWriter, mem []byte) (int, error) {
-	w.Header().Set("Accept-Ranges", "bytes")
 	w.Header().Set("Content-Type", "application/octet-stream")
 	w.Header().Set("Content-Length", strconv.Itoa(len(mem)))
 	w.WriteHeader(http.StatusOK)
