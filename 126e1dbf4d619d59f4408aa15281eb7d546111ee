@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "372d9307_dea457cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2022-10-27T19:38:27Z",
+      "side": 1,
+      "message": "Looks like this worked - https://ci.chromium.org/ui/p/chromeos/builders/staging/staging-firmware-eve-9584.B-branch/20/overview the build infra failed because recipes isn\u0027t in the manifest for this builder, but the changes were applied.",
+      "parentUuid": "24e7be57_90c67e3f",
+      "revId": "126e1dbf4d619d59f4408aa15281eb7d546111ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26d6c642_4449a83c",
