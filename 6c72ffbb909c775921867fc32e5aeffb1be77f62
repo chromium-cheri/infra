@@ -16,6 +16,23 @@
       "message": "I wasn\u0027t sure how to test this, so I\u0027m hoping the tryjobs did so. It should be drop-in compatible with the old packages, but these were using such old packages that I can\u0027t be sure of that.",
       "revId": "6c72ffbb909c775921867fc32e5aeffb1be77f62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93370692_502a44fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-10-28T17:20:46Z",
+      "side": 1,
+      "message": "LGTM, thanks",
+      "revId": "6c72ffbb909c775921867fc32e5aeffb1be77f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
