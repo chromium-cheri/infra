@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3273062_d05976bc",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-28T00:21:56Z",
+      "side": 1,
+      "message": "is it root or parent?",
+      "range": {
+        "startLine": 159,
+        "startChar": 56,
+        "endLine": 159,
+        "endChar": 70
+      },
+      "revId": "428f47451677a52b8051323bca2b55f49d2cced5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a491a9d9_ddcc9f25",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-28T00:21:56Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 351,
+        "startChar": 66,
+        "endLine": 351,
+        "endChar": 80
+      },
+      "revId": "428f47451677a52b8051323bca2b55f49d2cced5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea6b788b_3e8ab675",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-28T00:21:56Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 366,
+        "startChar": 62,
+        "endLine": 366,
+        "endChar": 76
+      },
+      "revId": "428f47451677a52b8051323bca2b55f49d2cced5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "771f96fd_b53e96b5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-28T00:21:56Z",
+      "side": 1,
+      "message": "can we keep it outside this function so we will not need to provide it to the exec and only manage on engine level?",
+      "range": {
+        "startLine": 33,
+        "startChar": 18,
+        "endLine": 33,
+        "endChar": 34
+      },
+      "revId": "428f47451677a52b8051323bca2b55f49d2cced5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
