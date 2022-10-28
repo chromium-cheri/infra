@@ -42,11 +42,11 @@ func TestFindRelevantPlans(t *testing.T) {
 				ExpectedCmd: []string{
 					"git", "fetch",
 					"https://chromium.googlesource.com/chromium/testprojectA", "refs/changes/23/123/5",
-					"--depth", "1", "--no-tags",
+					"--no-tags",
 				},
 			},
 			{
-				ExpectedCmd: []string{"git", "checkout", "FETCH_HEAD"},
+				ExpectedCmd: []string{"git", "cherry-pick", "FETCH_HEAD"},
 			},
 		},
 	}
