@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ca3670ab_36c451ee",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-28T00:35:32Z",
+      "side": 1,
+      "message": "the last conversation\u0027s proposal was to have parent, not root. why do we need root?",
+      "parentUuid": "e28142d5_117f862f",
+      "range": {
+        "startLine": 159,
+        "startChar": 56,
+        "endLine": 159,
+        "endChar": 70
+      },
+      "revId": "428f47451677a52b8051323bca2b55f49d2cced5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a491a9d9_ddcc9f25",
         "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
         "patchSetId": 1
