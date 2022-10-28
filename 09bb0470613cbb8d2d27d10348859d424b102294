@@ -33,6 +33,24 @@
       "message": "Is the package only intended to be executed on x86_64? Maybe change the `platform_re` to `linux-amd64` if that\u0027s the case. Also not sure whether we can cross-compile the package with `no_docker_env` anyway. bryner@ can you verify this?",
       "revId": "09bb0470613cbb8d2d27d10348859d424b102294",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "427f5d8c_5577df9d",
+        "filename": "3pp/zephyr_sdk/3pp.pb",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1530058
+      },
+      "writtenOn": "2022-10-28T15:28:54Z",
+      "side": 1,
+      "message": "Done.\nWithout `no_docker_env` I was getting failures on `linux-amd64` dry runs.\nbryner@ - have you had a chance to confirm behavior?",
+      "parentUuid": "30afd333_317f245b",
+      "revId": "09bb0470613cbb8d2d27d10348859d424b102294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
