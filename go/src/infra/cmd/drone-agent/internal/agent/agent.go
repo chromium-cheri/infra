@@ -53,6 +53,9 @@ type Agent struct {
 	// hive value of the drone agent.  This is used for DUT/drone affinity.
 	// A drone is assigned DUTs with same hive value.
 	Hive string
+	// Drone-agent's version is read from a version file passed as a
+	// command line argument.
+	Version string
 }
 
 // logger defines the logging interface used by Agent.

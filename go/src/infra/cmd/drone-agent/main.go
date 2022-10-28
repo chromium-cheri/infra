@@ -3,7 +3,6 @@
 // found in the LICENSE file.
 
 //go:build !windows
-// +build !windows
 
 // Command drone-agent is the client that talks to the drone queen
 // service to provide Swarming bots for running tasks against test
@@ -12,6 +11,8 @@ package main
 
 import (
 	"context"
+	"flag"
+	"fmt"
 	"log"
 	"os"
 	"path/filepath"
@@ -21,7 +22,9 @@ import (
 	"time"
 
 	"go.chromium.org/luci/auth"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/prpc"
+	"google.golang.org/grpc/metadata"
 
 	"infra/appengine/drone-queen/api"
 	"infra/cmd/drone-agent/internal/agent"
@@ -62,7 +65,13 @@ var (
 	tsmonCredentialPath = os.Getenv("DRONE_AGENT_TSMON_CREDENTIAL_PATH")
 )
 
+// versionFilePath is the path to a drone-agent version file.
+// file should only contain the version i.e. 12345
+var versionFilePath = flag.String("version-file", "", "Path for drone-agent version file."+
+	"  This is reported to drone queen for analytics.")
+
 func main() {
+	flag.Parse()
 	if err := innerMain(); err != nil {
 		log.Fatal(err)
 	}
@@ -71,6 +80,14 @@ func main() {
 func innerMain() error {
 	// TODO(ayatane): Add environment validation.
 	ctx, cancel := context.WithCancel(context.Background())
+
+	version, err := readVersionFile(*versionFilePath, "unknown")
+	if err != nil {
+		fmt.Printf("err: %v\n", err)
+	}
+	fmt.Printf("version: %v\n", version)
+	ctx = metadata.AppendToOutgoingContext(ctx, "drone-agent-version", version)
+
 	ctx = notifySIGTERM(ctx)
 	ctx = notifyDraining(ctx, filepath.Join(workingDirPath, drainingFile))
 
@@ -114,9 +131,27 @@ func innerMain() error {
 		DUTCapacity:       dutCapacity,
 		StartBotFunc:      bot.NewStarter(h).Start,
 		Hive:              hive,
+		Version:           version,
 	}
 	a.Run(ctx)
 	return nil
+}
+
+// readVersionFile returns drone agent version if a path to version file is passed
+// readVersionFile returns a default value when erroring
+func readVersionFile(versionFilePath string, defaultVersion string) (string, error) {
+	if versionFilePath == "" {
+		return defaultVersion, errors.Reason("No path provided for version file").Err()
+	}
+	fileContent, err := os.ReadFile(versionFilePath)
+	if err != nil {
+		return defaultVersion, err
+	}
+	version := string(fileContent)
+	if _, err := strconv.Atoi(version); err != nil {
+		return defaultVersion, errors.Annotate(err, "Version should only contain digits").Err()
+	}
+	return version, nil
 }
 
 const checkDrainingInterval = time.Minute
