@@ -18,13 +18,6 @@ import (
 	"google.golang.org/grpc/metadata"
 )
 
-var (
-	addr               = flag.String("addr", "0.0.0.0:1485", "Address to listen to")
-	ufsService         = flag.String("ufs-service", "ufs.api.cr.dev", "UFS service host")
-	serviceAccountPath = flag.String("service-account-json", "",
-		"Path to service account JSON file")
-)
-
 func main() {
 	// Configure the default Go logger only for handling fatal
 	// errors in main and any libraries that are using it.
@@ -37,14 +30,24 @@ func main() {
 }
 
 func innerMain() error {
+	var (
+		addr               = flag.String("addr", "0.0.0.0:1485", "Address to listen to")
+		ufsService         = flag.String("ufs-service", "ufs.api.cr.dev", "UFS service host")
+		serviceAccountPath = flag.String("service-account-json", "",
+			"Path to service account JSON file")
+	)
+	var preferredCachingServices strSlice
+	flag.Var(&preferredCachingServices, "preferred-caching-service", "Preferred caching service (format: [http://]server[:port]) which superseded the ones from UFS (can use multiple times)")
+
 	flag.Parse()
 	l, err := net.Listen("tcp", *addr)
 	if err != nil {
 		return err
 	}
 	gs := newGRPCServer(&serverConfig{
-		ufsService:         *ufsService,
-		serviceAccountPath: *serviceAccountPath,
+		ufsService:               *ufsService,
+		serviceAccountPath:       *serviceAccountPath,
+		preferredCachingServices: preferredCachingServices,
 	})
 	c := make(chan os.Signal, 1)
 	signal.Notify(c, handledSignals...)
@@ -87,4 +90,17 @@ func (ic interceptor) unaryOption() grpc.ServerOption {
 func withUFSContext(ctx context.Context) context.Context {
 	md := metadata.Pairs("namespace", "os")
 	return metadata.NewOutgoingContext(ctx, md)
+}
+
+// strSlice implements flag.Value interface for specify multiple value.
+type strSlice []string
+
+func (s *strSlice) String() string {
+	// return fmt.Sprint(s)
+	return "strSlice"
+}
+
+func (s *strSlice) Set(value string) error {
+	*s = append(*s, value)
+	return nil
 }
