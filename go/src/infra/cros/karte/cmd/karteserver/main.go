@@ -11,6 +11,7 @@ package main
 import (
 	"time"
 
+	"cloud.google.com/go/bigquery"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/config/server/cfgmodule"
 	"go.chromium.org/luci/server"
@@ -18,6 +19,7 @@ import (
 	"go.chromium.org/luci/server/gaeemulation"
 	"go.chromium.org/luci/server/module"
 
+	"infra/cros/karte/internal/externalclients"
 	"infra/cros/karte/internal/frontend"
 	"infra/cros/karte/internal/identifiers"
 )
@@ -42,6 +44,11 @@ func main() {
 	server.Main(options, modules, func(srv *server.Server) error {
 		logging.Infof(srv.Context, "Installing dependencies into context")
 		srv.Context = identifiers.Use(srv.Context, identifiers.NewDefault())
+		client, err := bigquery.NewClient(srv.Context, bigquery.DetectProjectID)
+		if err != nil {
+			return err
+		}
+		srv.Context = externalclients.UseBQ(srv.Context, client)
 		logging.Infof(srv.Context, "Starting server.")
 		logging.Infof(srv.Context, "Installing Services.")
 		k := frontend.NewKarteFrontend()
