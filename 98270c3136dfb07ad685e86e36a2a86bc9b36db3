@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6368414c_c068426a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-10-28T20:16:21Z",
+      "side": 1,
+      "message": "\u003e \"imporoves\" is a possible misspelling of \"improves\".\n\nPlease fix.",
+      "parentUuid": "4cc87c76_e710c8ec",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 9
+      },
+      "revId": "98270c3136dfb07ad685e86e36a2a86bc9b36db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc9e8315_a4aee442",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-10-28T20:16:21Z",
+      "side": 1,
+      "message": "Please help me test this by giving me the dev access.",
+      "revId": "98270c3136dfb07ad685e86e36a2a86bc9b36db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
