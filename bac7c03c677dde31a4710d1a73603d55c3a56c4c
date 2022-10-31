@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fc4a4e5_2369eea4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-10-31T07:22:53Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "bac7c03c677dde31a4710d1a73603d55c3a56c4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eafb6edc_49118f1c",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/nlyte_query.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-10-31T07:22:53Z",
+      "side": 1,
+      "message": "maybe package nlyte is better. when we use this, we will call nlyte.Asset, instead of nlyteSyncer.Asset",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 19
+      },
+      "revId": "bac7c03c677dde31a4710d1a73603d55c3a56c4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87517926_2c64ff13",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/nlyte_query.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-10-31T07:22:53Z",
+      "side": 1,
+      "message": "QueryParams\n\nAs you will directly use nlytesyncer.QueryParams, no need to include Nlyte anymore.",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 24
+      },
+      "revId": "bac7c03c677dde31a4710d1a73603d55c3a56c4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
