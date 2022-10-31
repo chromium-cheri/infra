@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4c32c08_82ced92a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/fleet_tests_policy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-10-31T04:45:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef590e1b_378ef40a",
+      "revId": "b84d6fc6f20b666d0e6ff9ad53a6652f555662e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2b287c8_efa3dca4",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-10-28T21:30:51Z",
       "side": 1,
       "message": "Please add a comment explaining why this new image is valid according to the new rules.",
+      "revId": "b84d6fc6f20b666d0e6ff9ad53a6652f555662e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14778631_f18c6ba9",
+        "filename": "go/src/infra/unifiedfleet/app/controller/fleet_tests_policy_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-10-31T04:45:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2b287c8_efa3dca4",
       "revId": "b84d6fc6f20b666d0e6ff9ad53a6652f555662e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
