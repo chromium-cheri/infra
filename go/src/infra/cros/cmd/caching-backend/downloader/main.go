@@ -96,12 +96,35 @@ func innerMain() error {
 	idleConnsClosed := make(chan struct{})
 	svr := http.Server{Addr: *archiveServerAddress, Handler: mux}
 	ctx = cancelOnSignals(ctx, idleConnsClosed, &svr, *shutdownGracePeriod)
+	c.rotateClient(ctx)
 	log.Println("starting archive-server...")
 	if err = svr.ListenAndServe(); err != http.ErrServerClosed {
 		log.Fatalf("HTTP server ListenAndServe: %v", err)
 	}
 	<-idleConnsClosed
 	return err
+}
+
+// rotateClient updates client daily. It loads the latest credential file.
+func (c *archiveServer) rotateClient(ctx context.Context) {
+	ticker := time.NewTicker(24 * time.Hour)
+	go func() {
+		for {
+			select {
+			case <-ticker.C:
+				log.Printf("Rotating to new client")
+				gsClient, err := newRealClient(ctx, *credentialFile)
+				if err != nil {
+					log.Printf("Rotating new client failed: %s", err)
+				} else {
+					oldClient := c.gsClient
+					c.gsClient = gsClient
+					time.Sleep(*shutdownGracePeriod)
+					oldClient.close()
+				}
+			}
+		}
+	}()
 }
 
 // downloadHandler handles the /download/bucket/path/to/file requests.
