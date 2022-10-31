@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08c8a3be_6fcc90c4",
+        "filename": "go/src/infra/cros/recovery/logger/metrics/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-10-31T07:30:14Z",
+      "side": 1,
+      "message": "why we want to share?\n\nit means when we check the consequent failure times for 4+2, we should use Recovery as taskname key to search always?",
+      "range": {
+        "startLine": 278,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 67
+      },
+      "revId": "94c68842171a94d11bbda06bd02719b8167108d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
