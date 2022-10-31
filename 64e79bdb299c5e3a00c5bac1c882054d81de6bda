@@ -16,6 +16,63 @@
       "message": "Please advise on where to add the task and what action should it take if any",
       "revId": "64e79bdb299c5e3a00c5bac1c882054d81de6bda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cfcca01_d57f3cbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-31T23:19:48Z",
+      "side": 1,
+      "message": "briannorris@ please review the logic",
+      "revId": "64e79bdb299c5e3a00c5bac1c882054d81de6bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "044b0717_5a961abe",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/fs/rootfs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-31T23:19:48Z",
+      "side": 1,
+      "message": "please move it to the `recovery/internal/components/cros/` as all helpers are there",
+      "revId": "64e79bdb299c5e3a00c5bac1c882054d81de6bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8b55dba_de209dc3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/fs/rootfs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-31T23:19:48Z",
+      "side": 1,
+      "message": "cane we do it just a boolean and call method like IsRootFSGood?",
+      "range": {
+        "startLine": 20,
+        "startChar": 58,
+        "endLine": 20,
+        "endChar": 69
+      },
+      "revId": "64e79bdb299c5e3a00c5bac1c882054d81de6bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
