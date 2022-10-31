@@ -73,6 +73,52 @@
       },
       "revId": "64e79bdb299c5e3a00c5bac1c882054d81de6bda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fa1ecb5_2274e54e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/fs/rootfs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-31T23:21:16Z",
+      "side": 1,
+      "message": "please annotate it",
+      "range": {
+        "startLine": 24,
+        "startChar": 14,
+        "endLine": 24,
+        "endChar": 17
+      },
+      "revId": "64e79bdb299c5e3a00c5bac1c882054d81de6bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "778f5902_26c26d1d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/fs/rootfs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-31T23:21:16Z",
+      "side": 1,
+      "message": "I think the expectation it need to be started with and there is second logic `if the output does not match, then things are bad (verification is disabled)`",
+      "range": {
+        "startLine": 27,
+        "startChar": 12,
+        "endLine": 27,
+        "endChar": 20
+      },
+      "revId": "64e79bdb299c5e3a00c5bac1c882054d81de6bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
