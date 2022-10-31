@@ -16,6 +16,24 @@
       "message": "what happens in the lab for a new image? does pull still happen somewhere?",
       "revId": "bd259e017826ec63d8e8386a777d526d76e44dd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ffec673_103cb02c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-10-31T12:18:29Z",
+      "side": 1,
+      "message": "will it work if we swallow the error at the pull step (just log a warning) and let the following run step to throw error?\nif yes it might be a smaller change that is more compatible?",
+      "parentUuid": "a116a3d7_46cd4478",
+      "revId": "bd259e017826ec63d8e8386a777d526d76e44dd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
