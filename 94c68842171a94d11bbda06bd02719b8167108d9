@@ -46,6 +46,30 @@
       },
       "revId": "94c68842171a94d11bbda06bd02719b8167108d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0cce36f_3f71c4cb",
+        "filename": "go/src/infra/cros/recovery/logger/metrics/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-10-31T18:06:23Z",
+      "side": 1,
+      "message": "it\u0027s messing up the metrics you get from deep_repair and normal repair. e.g. Maybe a step usually gets fixed in deep repair because of the series of deep repair actions, but hardly get fixed in normal repair. \n\n\"when we update DUT state to `needs_manual_repair` we don\u0027t have to get deep_repair_task failure count specifically.\", why it\u0027s a problem, we could just search the failure count for deep repair task?",
+      "parentUuid": "e71d02a4_5219af96",
+      "range": {
+        "startLine": 278,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 67
+      },
+      "revId": "94c68842171a94d11bbda06bd02719b8167108d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
