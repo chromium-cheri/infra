@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d290a875_754225ec",
+        "filename": "go/src/infra/cros/recovery/config/config_cros.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-31T18:08:36Z",
+      "side": 1,
+      "message": "i though we wanted to keep both plans (cros-deep and deep), or it changed?",
+      "revId": "94c68842171a94d11bbda06bd02719b8167108d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "08c8a3be_6fcc90c4",
         "filename": "go/src/infra/cros/recovery/logger/metrics/metrics.go",
         "patchSetId": 1
@@ -61,6 +78,30 @@
       "writtenOn": "2022-10-31T18:06:23Z",
       "side": 1,
       "message": "it\u0027s messing up the metrics you get from deep_repair and normal repair. e.g. Maybe a step usually gets fixed in deep repair because of the series of deep repair actions, but hardly get fixed in normal repair. \n\n\"when we update DUT state to `needs_manual_repair` we don\u0027t have to get deep_repair_task failure count specifically.\", why it\u0027s a problem, we could just search the failure count for deep repair task?",
+      "parentUuid": "e71d02a4_5219af96",
+      "range": {
+        "startLine": 278,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 67
+      },
+      "revId": "94c68842171a94d11bbda06bd02719b8167108d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2161a1bf_42c4ce53",
+        "filename": "go/src/infra/cros/recovery/logger/metrics/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-31T18:08:36Z",
+      "side": 1,
+      "message": "+1 to Garry explanation. Probably we can change the metrics to simplify counting of that and be able to count both of them instead mimic one under another one. \n\nright now we report `run_task_repair` where i think we need `run_task` with observation task name and read then when we check we can include which task we counting as repair attept.",
       "parentUuid": "e71d02a4_5219af96",
       "range": {
         "startLine": 278,
