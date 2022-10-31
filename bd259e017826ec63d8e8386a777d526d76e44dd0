@@ -34,6 +34,24 @@
       "parentUuid": "a116a3d7_46cd4478",
       "revId": "bd259e017826ec63d8e8386a777d526d76e44dd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7b4355d_0aaf7960",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-10-31T12:44:55Z",
+      "side": 1,
+      "message": "I remember there was a catch when not pulling explicitly. \n\nCouldn\u0027t remember exactly but after some research this could be it:\n- docker run only pull if the image is missing. if there is a newer version (e.g. latest, stable tags), docker run won\u0027t pull it.\n- This could be compensated by using the `--pull newer` flag, but the `newer` policy seems only exist in podman, not in docker.",
+      "parentUuid": "1ffec673_103cb02c",
+      "revId": "bd259e017826ec63d8e8386a777d526d76e44dd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
