@@ -63,6 +63,30 @@
       },
       "revId": "469d2692a15c2e30eee8182754361c0bb1fcdfa4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd233a6b_944132c8",
+        "filename": "go/src/infra/cros/karte/cmd/karteserver/cron.yaml",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-31T21:28:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9fb30992_195f661a",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 29
+      },
+      "revId": "469d2692a15c2e30eee8182754361c0bb1fcdfa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
