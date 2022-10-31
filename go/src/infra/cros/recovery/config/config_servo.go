@@ -117,7 +117,10 @@ func servoRepairPlan() *Plan {
 				Docs: []string{
 					"Start servod daemon on servo-host",
 				},
-				ExecName:    "servo_host_servod_init",
+				ExecName: "servo_host_servod_init",
+				ExecExtraArgs: []string{
+					"recovery_mode:false",
+				},
 				ExecTimeout: &durationpb.Duration{Seconds: 120},
 				RecoveryActions: []string{
 					"Stop servod",
