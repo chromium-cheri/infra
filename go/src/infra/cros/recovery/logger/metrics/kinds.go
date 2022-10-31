@@ -25,4 +25,7 @@ const (
 	// USBDriveReplacedKind is the actionKind for query the
 	// record for DUT's old/replaced USB-drive.
 	USBDriveReplacedKind = "servo_usbdrive_replaced_detection"
+	// BackupCBI is the actionKind for backing up CBI contents on the DUT
+	// to UFS.
+	BackupCBI = "backup_cbi"
 )

@@ -7,10 +7,13 @@ package cros
 
 import (
 	"context"
-	"infra/cros/recovery/internal/components/cros/cbi"
-	"infra/cros/recovery/internal/execs"
 
 	"go.chromium.org/luci/common/errors"
+
+	"infra/cros/recovery/internal/components/cros/cbi"
+	"infra/cros/recovery/internal/execs"
+	"infra/cros/recovery/internal/log"
+	"infra/cros/recovery/logger/metrics"
 )
 
 // repairCbi repairs CBI contents on the DUT by writing the CBI contents stored
@@ -74,7 +77,13 @@ func cbiIsPresent(ctx context.Context, info *execs.ExecInfo) error {
 }
 
 // backupCBI reads the CBI contents on the DUT and stores them in UFS.
-func backupCBI(ctx context.Context, info *execs.ExecInfo) error {
+func backupCBI(ctx context.Context, info *execs.ExecInfo) (rErr error) {
+	karteAction := info.NewMetric(metrics.BackupCBI)
+	defer func() {
+		karteAction.UpdateStatus(rErr)
+		log.Debugf(ctx, "Backing up CBI contents to UFS")
+	}()
+
 	runner := info.NewRunner(info.GetDut().Name)
 	cbiLocation, err := cbi.GetCBILocation(ctx, runner)
 	if err != nil {
