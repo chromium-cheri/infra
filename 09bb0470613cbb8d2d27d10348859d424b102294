@@ -51,6 +51,24 @@
       "parentUuid": "30afd333_317f245b",
       "revId": "09bb0470613cbb8d2d27d10348859d424b102294",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b5c7f6f_5cbf1f3b",
+        "filename": "3pp/zephyr_sdk/3pp.pb",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-10-31T00:06:35Z",
+      "side": 1,
+      "message": "`wget` is ancient inside the dockcross image we are using. You could add a newer wget package and use it as build dep for zephyr-sdk. But if we only targeted `linux-amd64`, using `no_docker_env` is fine.",
+      "parentUuid": "427f5d8c_5577df9d",
+      "revId": "09bb0470613cbb8d2d27d10348859d424b102294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

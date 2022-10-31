@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "544e33e8_c44c633c",
+        "filename": "3pp/zephyr_sdk/install.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-10-31T00:06:35Z",
+      "side": 1,
+      "message": "Generated package is empty because zephyr isn\u0027t installed into prefix dir. (https://logs.chromium.org/logs/infra-internal/buildbucket/cr-buildbucket/8799228916504827569/+/u/building_tools_zephyr_sdk/run_installation/install.sh_zephyr-sdk-0.15.1_linux-x86_64__b_s_w_ir_x_w_3pp_wd_tools_zephyr_sdk_linux-amd64_0.15.1_out__b_s_w_ir_x_w_3pp_wd_tools_zephyr_sdk_linux-amd64_0.15.1_deps_prefix/stdout)\n\nprefix is passes as $1 (e.g. https://source.chromium.org/chromium/infra/infra/+/main:3pp/cmake/install.sh;l\u003d10)\n\nAlso the log said \"added to the user package registry in: ~/.cmake/packages/Zephyr-sdk\". Is there a way to avoid changing host environment?",
+      "revId": "9beeb088d50a71719204fcb9ff36248e6a4677bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
