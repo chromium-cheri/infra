@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c03795e9_010bb461",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-11-01T21:02:49Z",
+      "side": 1,
+      "message": "I think the main problem here is we don\u0027t know how long to wait for all old clients to finish their jobs, so I was thinking of another way to rotate the clients.\n\n1. make a timer of 1 day (make it configurable ideally)\n2. every time we use the client, we check the timer to see if we should rotate the client. If true, rotate it, otherwise do nothing.\n\nIn this way, we can bypass the problem of waiting for old clients to finish.\n\nYou could refer http://cs/chromium_infra/go/src/infra/cros/cmd/fleet-tlw/internal/cache/ufsenv.go?l\u003d113 for the detailed ideas and implementation.",
+      "revId": "8795d67bd703d3d63e308bb32d9dc09e738ef8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdf0abd0_d97218da",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-11-01T21:02:49Z",
+      "side": 1,
+      "message": "`defer ticker.Stop()`",
+      "range": {
+        "startLine": 110,
+        "startChar": 1,
+        "endLine": 110,
+        "endChar": 7
+      },
+      "revId": "8795d67bd703d3d63e308bb32d9dc09e738ef8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e32d38fb_01690a63",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-11-01T21:02:49Z",
+      "side": 1,
+      "message": "Make this configurable, i.e. add a new flag to the `downloader` which can control the rotation interval?",
+      "range": {
+        "startLine": 110,
+        "startChar": 26,
+        "endLine": 110,
+        "endChar": 40
+      },
+      "revId": "8795d67bd703d3d63e308bb32d9dc09e738ef8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4743a64e_899e694f",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-11-01T21:02:49Z",
+      "side": 1,
+      "message": "add a case to check `ctx.Done()` so we can exit the goroutine.",
+      "range": {
+        "startLine": 113,
+        "startChar": 3,
+        "endLine": 113,
+        "endChar": 9
+      },
+      "revId": "8795d67bd703d3d63e308bb32d9dc09e738ef8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9df562de_1d844eeb",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-11-01T21:02:49Z",
+      "side": 1,
+      "message": "Make this as a parameter of this function.",
+      "range": {
+        "startLine": 116,
+        "startChar": 41,
+        "endLine": 116,
+        "endChar": 55
+      },
+      "revId": "8795d67bd703d3d63e308bb32d9dc09e738ef8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3da970d_d235d503",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-11-01T21:02:49Z",
+      "side": 1,
+      "message": "Make this as a parameter of this function.",
+      "range": {
+        "startLine": 122,
+        "startChar": 17,
+        "endLine": 122,
+        "endChar": 36
+      },
+      "revId": "8795d67bd703d3d63e308bb32d9dc09e738ef8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0305707_dd78f57e",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-11-01T21:02:49Z",
+      "side": 1,
+      "message": "ShutdownGracePeriod is the *maximum* time we wait for clients to finish their jobs, but it doesn\u0027t mean we have to every time we wait for that time, i.e. we can close the old client earlier if it\u0027s not used.",
+      "revId": "8795d67bd703d3d63e308bb32d9dc09e738ef8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
