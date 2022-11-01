@@ -63,6 +63,30 @@
       },
       "revId": "21ff5c6a582d46cc87b8d7d1fc3180d9c71120c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75c37424_3a4fbf85",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cbi.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-11-01T00:20:14Z",
+      "side": 1,
+      "message": "I did recommend including this originally, but Otabek has a good point. We will capture one metric for this action by default and we can attach observations to this metric.",
+      "parentUuid": "750ab2c1_c908da97",
+      "range": {
+        "startLine": 81,
+        "startChar": 1,
+        "endLine": 85,
+        "endChar": 4
+      },
+      "revId": "21ff5c6a582d46cc87b8d7d1fc3180d9c71120c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
