@@ -34,6 +34,24 @@
       "parentUuid": "544e33e8_c44c633c",
       "revId": "9beeb088d50a71719204fcb9ff36248e6a4677bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0da0a4a_97e143df",
+        "filename": "3pp/zephyr_sdk/install.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-11-01T02:28:45Z",
+      "side": 1,
+      "message": "If we don\u0027t need to build the package, you can remove the whole build section and install.sh . 3pp builder will pack the source into the cipd package instead.\n\npkg_prefix is the cipd prefix path: e.g. `tools` prefix will be uploaded to https://chrome-infra-packages.appspot.com/p/infra/3pp/tools",
+      "parentUuid": "eb615c3c_74925c0b",
+      "revId": "9beeb088d50a71719204fcb9ff36248e6a4677bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
