@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c5714ed_36e42f6d",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-11-01T21:10:49Z",
+      "side": 1,
+      "message": "Put the function to the bottom part of the file.",
+      "revId": "7c7e99ff7a051f08e9677027c271809ab4021531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c417f91_1d72d1e2",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-11-01T21:10:49Z",
+      "side": 1,
+      "message": "Still suggest to remove this check. Clients can send any headers when requests to a server, does that mean we need to check all headers we don\u0027t handle? Also, here we just log a message on the server side, which is not visible for customers and not useful for us.",
+      "revId": "7c7e99ff7a051f08e9677027c271809ab4021531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "979c08c4_a4496a2e",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-11-01T21:10:49Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "7c7e99ff7a051f08e9677027c271809ab4021531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
