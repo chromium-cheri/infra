@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b49eb8d9_2986e60e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-11-01T21:48:17Z",
+      "side": 1,
+      "message": "Hey @otabek@google.com PTAL as there is a cros/recovery change as well.",
+      "revId": "d3eb626c9a4494aba280d03390611f3fec28133f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af393d31_e601e4b8",
+        "filename": "go/src/infra/cros/lab_inventory/deviceconfig/deviceconfig_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-11-01T21:48:17Z",
+      "side": 1,
+      "message": "Typo?",
+      "range": {
+        "startLine": 321,
+        "startChar": 22,
+        "endLine": 321,
+        "endChar": 24
+      },
+      "revId": "d3eb626c9a4494aba280d03390611f3fec28133f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
