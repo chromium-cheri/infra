@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aa2cc692_5c9ea513",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-01T23:36:13Z",
+      "side": 1,
+      "message": "My main concern is only if we tested it properly as it ia active action runngin as part of repair.",
+      "parentUuid": "b49eb8d9_2986e60e",
+      "revId": "d3eb626c9a4494aba280d03390611f3fec28133f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af393d31_e601e4b8",
         "filename": "go/src/infra/cros/lab_inventory/deviceconfig/deviceconfig_test.go",
         "patchSetId": 1
