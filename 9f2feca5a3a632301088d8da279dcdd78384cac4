@@ -16,6 +16,40 @@
       "message": "Made a small tweak, please take another look.",
       "revId": "9f2feca5a3a632301088d8da279dcdd78384cac4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2e23066_a1dc1c50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-11-01T02:41:19Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "9f2feca5a3a632301088d8da279dcdd78384cac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55ed6c61_87bddece",
+        "filename": "build/packages/vpython2.7.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-11-01T02:41:19Z",
+      "side": 1,
+      "message": "BTW if we won\u0027t build for windows in the future, we can also remove exe_suffix.",
+      "revId": "9f2feca5a3a632301088d8da279dcdd78384cac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
