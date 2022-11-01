@@ -486,6 +486,7 @@ func servoRepairPlan() *Plan {
 					"Cold reset the DUT by servod and stop",
 					"Reflash Cr50 fw and stop",
 					"Reset EC from DUT and stop",
+					"Create request to reboot labstation",
 				},
 			},
 			"Servod detect voltage issue": {
