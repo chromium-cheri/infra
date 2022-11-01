@@ -111,6 +111,30 @@
       },
       "revId": "94c68842171a94d11bbda06bd02719b8167108d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98179b2a_a9e041d6",
+        "filename": "go/src/infra/cros/recovery/logger/metrics/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-11-01T00:42:09Z",
+      "side": 1,
+      "message": "So sync offline with Xixuan, we\u0027ll need to combine failure count of both normal and deep repair together for scheduling purpose. E.g. If we count them separately, if a DUT get manual repaired and set to ready via a normal repair, then it deep_repair failure count won\u0027t be reset and will interfere when next time the DUT run into deep_repair.\n\nFor metrics for individual actions, it looks like we already use plan name as part of kind string in [here](https://chromium.googlesource.com/infra/infra//+/HEAD/go/src/infra/cros/recovery/internal/engine/engine.go#91), which can be used for differentiate actions as deep repair has different plan name.",
+      "parentUuid": "2161a1bf_42c4ce53",
+      "range": {
+        "startLine": 278,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 67
+      },
+      "revId": "94c68842171a94d11bbda06bd02719b8167108d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
