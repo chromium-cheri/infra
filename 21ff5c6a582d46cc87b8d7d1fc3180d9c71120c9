@@ -39,6 +39,30 @@
       },
       "revId": "21ff5c6a582d46cc87b8d7d1fc3180d9c71120c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "750ab2c1_c908da97",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cbi.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-11-01T00:08:28Z",
+      "side": 1,
+      "message": "We do not plan to collect any additional information. I\u0027ve added this CL at Greg\u0027s suggestion to ensure that this data is definitely logged, as default action logging seems to be undergoing changes/isn\u0027t super stable right now (or at least that\u0027s my understanding). Greg definitely could speak more on this.",
+      "parentUuid": "7df2832b_b0ad1baa",
+      "range": {
+        "startLine": 81,
+        "startChar": 1,
+        "endLine": 85,
+        "endChar": 4
+      },
+      "revId": "21ff5c6a582d46cc87b8d7d1fc3180d9c71120c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
