@@ -39,6 +39,23 @@
       },
       "revId": "d3eb626c9a4494aba280d03390611f3fec28133f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78513cb7_17642eff",
+        "filename": "go/src/infra/cros/lab_inventory/deviceconfig/test_device_config_v2.jsonproto",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-01T23:20:07Z",
+      "side": 1,
+      "message": "please keep it in separate CL",
+      "revId": "d3eb626c9a4494aba280d03390611f3fec28133f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
