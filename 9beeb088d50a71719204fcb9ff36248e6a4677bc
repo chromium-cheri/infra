@@ -52,6 +52,24 @@
       "parentUuid": "eb615c3c_74925c0b",
       "revId": "9beeb088d50a71719204fcb9ff36248e6a4677bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d14210e_e131b963",
+        "filename": "3pp/zephyr_sdk/install.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1530058
+      },
+      "writtenOn": "2022-11-01T15:34:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0da0a4a_97e143df",
+      "revId": "9beeb088d50a71719204fcb9ff36248e6a4677bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
