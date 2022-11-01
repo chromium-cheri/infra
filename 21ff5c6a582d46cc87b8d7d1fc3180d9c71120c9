@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9012f2a7_2706deb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-01T00:02:39Z",
+      "side": 1,
+      "message": "we also changing the flow how to create the metrics. @gregorynisbet@google.com for more details.",
+      "revId": "21ff5c6a582d46cc87b8d7d1fc3180d9c71120c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7df2832b_b0ad1baa",
