@@ -51,6 +51,92 @@
       "parentUuid": "4347ba5a_7d19791d",
       "revId": "0cb365cdf150c73925aa520ece9abfc4ed7f0af9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0c32e42_bb5b4cb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-11-02T22:41:21Z",
+      "side": 1,
+      "message": "LGTM % a minor formatting suggestion. \n\nCan you please also resolve the comment from Otabek below before merging this CL?",
+      "revId": "0cb365cdf150c73925aa520ece9abfc4ed7f0af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eee62e48_c41e310e",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-11-02T22:41:21Z",
+      "side": 1,
+      "message": "Very minor: Will it be possible to maintain the same indentation level as the neighboring lines?",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 0
+      },
+      "revId": "0cb365cdf150c73925aa520ece9abfc4ed7f0af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95154fb8_17f33ecc",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-11-02T22:41:21Z",
+      "side": 1,
+      "message": "Same: the indentation level.",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 0
+      },
+      "revId": "0cb365cdf150c73925aa520ece9abfc4ed7f0af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cf4a2f6_3d5d792b",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-11-02T22:41:21Z",
+      "side": 1,
+      "message": "Same: the indentation level.",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 0
+      },
+      "revId": "0cb365cdf150c73925aa520ece9abfc4ed7f0af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
