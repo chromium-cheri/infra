@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91f5ddae_2b0bd80e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-02T02:18:34Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "28d44cd39b93076ec2a84b41f0ecc25085a05aef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faf0af74_8926de39",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-02T02:18:34Z",
+      "side": 1,
+      "message": "not required if we not planning to use.",
+      "range": {
+        "startLine": 146,
+        "startChar": 2,
+        "endLine": 147,
+        "endChar": 4
+      },
+      "revId": "28d44cd39b93076ec2a84b41f0ecc25085a05aef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1f9bfd0_0c928df6",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-02T02:18:34Z",
+      "side": 1,
+      "message": "nit: do you plan to use it? if no then no need to extract it from if block.",
+      "range": {
+        "startLine": 357,
+        "startChar": 2,
+        "endLine": 357,
+        "endChar": 4
+      },
+      "revId": "28d44cd39b93076ec2a84b41f0ecc25085a05aef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99de47ea_c4cb0c70",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-02T02:18:34Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 372,
+        "startChar": 2,
+        "endLine": 372,
+        "endChar": 3
+      },
+      "revId": "28d44cd39b93076ec2a84b41f0ecc25085a05aef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ffaba18_8f822168",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-02T02:18:34Z",
+      "side": 1,
+      "message": "please check if subMetric is not nil.",
+      "range": {
+        "startLine": 409,
+        "startChar": 24,
+        "endLine": 409,
+        "endChar": 33
+      },
+      "revId": "28d44cd39b93076ec2a84b41f0ecc25085a05aef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
