@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f43dfe85_2a8dd18c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-11-02T00:00:54Z",
+      "side": 1,
+      "message": "How do I test it against a real device? I have a UFS device next to me, but couldn\u0027t find docs (Even docs for unit tests were hard to find...)",
+      "parentUuid": "aa2cc692_5c9ea513",
+      "revId": "d3eb626c9a4494aba280d03390611f3fec28133f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af393d31_e601e4b8",
         "filename": "go/src/infra/cros/lab_inventory/deviceconfig/deviceconfig_test.go",
         "patchSetId": 1
@@ -49,6 +67,30 @@
       "writtenOn": "2022-11-01T21:48:17Z",
       "side": 1,
       "message": "Typo?",
+      "range": {
+        "startLine": 321,
+        "startChar": 22,
+        "endLine": 321,
+        "endChar": 24
+      },
+      "revId": "d3eb626c9a4494aba280d03390611f3fec28133f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1fec848_8b4319e8",
+        "filename": "go/src/infra/cros/lab_inventory/deviceconfig/deviceconfig_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-11-02T00:00:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af393d31_e601e4b8",
       "range": {
         "startLine": 321,
         "startChar": 22,
@@ -72,6 +114,24 @@
       "writtenOn": "2022-11-01T23:20:07Z",
       "side": 1,
       "message": "please keep it in separate CL",
+      "revId": "d3eb626c9a4494aba280d03390611f3fec28133f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0706a994_ab78b560",
+        "filename": "go/src/infra/cros/lab_inventory/deviceconfig/test_device_config_v2.jsonproto",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-11-02T00:00:54Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/infra/+/3995633",
+      "parentUuid": "78513cb7_17642eff",
       "revId": "d3eb626c9a4494aba280d03390611f3fec28133f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
