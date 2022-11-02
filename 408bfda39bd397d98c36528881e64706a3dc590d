@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06f61b48_874a6716",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-11-02T00:38:51Z",
+      "side": 1,
+      "message": "Reword, example:\n\n Version of the drone agent client.\n This is read from a version file passed as a command line argument, so the version can be taken from the build number.\n \nRemember, first job of comment here is to explain what the field means in the struct.  Giving more context about where the value comes from is secondary.  Also, there\u0027s a risk of the secondary info becoming out of date because it\u0027s not connected to the code that actually does the thing, thus such info could be excluded in the context of the struct field.\n\nstyle nit-pick:\n\ns/Drone-agent/Drone agent/\n\nDrone agent -\u003e English, capitalized at beginning of sentence, use spaces\n\ndrone-agent -\u003e name of program, not capitalized, dash is part of the name and wrong without it.",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 26
+      },
+      "revId": "408bfda39bd397d98c36528881e64706a3dc590d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c88e6088_25936ce4",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-11-02T00:38:51Z",
+      "side": 1,
+      "message": "sorry for unclear bikeshedding here, and more incoming.\n\nThere are a couple of \"good\" ways to structure this based on some general set of best practices, but the current patchset is kinda a mix of them and thus \"bad\".\n\nBasically the \"bespoke\" logic should all be at the same level, not mixed between the caller and callee.\n\nBetter to use code than English to avoid more confusion I think.\n\nAll in caller:\n\n```\n version \u003d \"unknown\"\n if *path !\u003d \"\" {\n  version, err :\u003d readVersionFile(*path)\n  if err !\u003d nil {\n   logError()\n   version \u003d \"unknown\"\n  }\n }\n```\n \nAll in callee:\n\n```\n  version :\u003d readVersionFile(*path)\n  // this function handles everything.\n  // empty path\n  // default\n  // log error\n  // etc\n```\n  \nCurrently it\u0027s mixed and that\u0027s the worst because a reader can\u0027t set clear mental abstraction boundaries.  Ping me if that\u0027s unclear/unconvincing.",
+      "range": {
+        "startLine": 84,
+        "startChar": 17,
+        "endLine": 85,
+        "endChar": 16
+      },
+      "revId": "408bfda39bd397d98c36528881e64706a3dc590d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b924747e_6edc6b1c",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-11-02T00:38:51Z",
+      "side": 1,
+      "message": "use log not fmt",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 9
+      },
+      "revId": "408bfda39bd397d98c36528881e64706a3dc590d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1236794_220a6d2d",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-11-02T00:38:51Z",
+      "side": 1,
+      "message": "I overlooked this, but this struct field isn\u0027t used?  I would drop it until we need it (KISS principle).",
+      "revId": "408bfda39bd397d98c36528881e64706a3dc590d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f85745f_c0a1ba7c",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-11-02T00:38:51Z",
+      "side": 1,
+      "message": "Sentences end with periods.",
+      "range": {
+        "startLine": 140,
+        "startChar": 80,
+        "endLine": 140,
+        "endChar": 82
+      },
+      "revId": "408bfda39bd397d98c36528881e64706a3dc590d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5c80650_31dcd103",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-11-02T00:38:51Z",
+      "side": 1,
+      "message": "Suggest adding a comment just above this line, something like:\n\n// Simple validation for now, to check that the version string only contains numbers.\n\nBecause we have a test case where we expect 0000 -\u003e 0000 (and not 0000 -\u003e 0) which might be a little confusing for a reader.",
+      "revId": "408bfda39bd397d98c36528881e64706a3dc590d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
