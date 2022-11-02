@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e8ae74e_23cc928b",
+        "filename": "recipes/recipes/infra_frontend_tester.expected/basic-internal.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-11-02T17:36:12Z",
+      "side": 1,
+      "message": "I think I\u0027m misunderstanding something, this looks like the Chromium Dash tests are disabled?",
+      "range": {
+        "startLine": 260,
+        "startChar": 0,
+        "endLine": 260,
+        "endChar": 31
+      },
+      "revId": "ea90553dd182f1bfbedd3081cfa514d92233a074",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d2f7afd_63e3b741",
+        "filename": "recipes/recipes/infra_frontend_tester.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-11-02T17:36:12Z",
+      "side": 1,
+      "message": "Should we just delete these disabled tests? If not, is there a tracking issue?",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 75
+      },
+      "revId": "ea90553dd182f1bfbedd3081cfa514d92233a074",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
