@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "454f66ba_af967599",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-02T23:20:42Z",
+      "side": 1,
+      "message": "please move it before we set state ready, all action after ready state are details which should not effect the state. if we fail to read data to update it we should not set state. I understand that it allowed to fail but it should be working always.",
+      "range": {
+        "startLine": 42,
+        "startChar": 3,
+        "endLine": 42,
+        "endChar": 16
+      },
+      "revId": "40882c4dd00ad92345a8f8f3ba1afa9c94488f38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
