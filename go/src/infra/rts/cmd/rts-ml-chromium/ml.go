@@ -195,9 +195,8 @@ func fileInferMlModel(ctx context.Context, rows []*mlExample, modelDir string) (
 	cmd.Stderr = &errBuf
 	err = cmd.Run()
 
-	logging.Infof(ctx, "stdout from cli:\n", outBuf.String())
-
 	if err != nil {
+		logging.Infof(ctx, "stdout from cli:\n", outBuf.String())
 		logging.Infof(ctx, "stderr from cli:\n", errBuf.String())
 		return nil, err
 	}
