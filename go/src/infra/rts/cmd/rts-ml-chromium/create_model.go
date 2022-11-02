@@ -89,8 +89,9 @@ type createModelRun struct {
 	trainingData string
 
 	// Stability for tests on each day of the evaluation
-	stabilityMap map[stabilityMapKey]*mlExample
-	ev           eval.Eval
+	stabilityMap       map[stabilityMapKey]*mlExample
+	missingStabilities map[string]interface{}
+	ev                 eval.Eval
 
 	authOpt  *auth.Options
 	bqClient *bigquery.Client
@@ -216,6 +217,11 @@ func (r *createModelRun) writeStrategyConfig(ctx context.Context, dir string) er
 	res, err := r.ev.Run(ctx, r.evalStrategy())
 	if err != nil {
 		return err
+	}
+
+	// Print any test IDs that were missing as info
+	for testId := range r.missingStabilities {
+		logging.Warningf(ctx, "Stability info not found: %s", testId)
 	}
 
 	eval.PrintResults(res, os.Stdout, 0)
