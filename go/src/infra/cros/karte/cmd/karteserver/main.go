@@ -34,9 +34,10 @@ func main() {
 	}
 
 	server.Main(nil, modules, func(srv *server.Server) error {
+		o := srv.Options
 		logging.Infof(srv.Context, "Installing dependencies into context")
 		srv.Context = identifiers.Use(srv.Context, identifiers.NewDefault())
-		client, err := bigquery.NewClient(srv.Context, bigquery.DetectProjectID)
+		client, err := bigquery.NewClient(srv.Context, o.CloudProject)
 		if err != nil {
 			return err
 		}
