@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0330ef1e_7ebcbf66",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-11-02T20:17:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3c5714ed_36e42f6d",
+      "revId": "7c7e99ff7a051f08e9677027c271809ab4021531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c417f91_1d72d1e2",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1edcca6_24e4f068",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-11-02T20:17:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0c417f91_1d72d1e2",
+      "revId": "7c7e99ff7a051f08e9677027c271809ab4021531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "979c08c4_a4496a2e",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-11-01T21:10:49Z",
       "side": 1,
       "message": "Ditto.",
+      "revId": "7c7e99ff7a051f08e9677027c271809ab4021531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac8e6797_1baa967b",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-11-02T20:17:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "979c08c4_a4496a2e",
       "revId": "7c7e99ff7a051f08e9677027c271809ab4021531",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
