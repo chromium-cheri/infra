@@ -33,6 +33,24 @@
       "message": "I have tested this CL on a non-UFS storage DUT and can confirm that it successfully performs a no-op recovery on an already working DUT which is a good sign.",
       "revId": "0cb365cdf150c73925aa520ece9abfc4ed7f0af9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa50f083_e4193a3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-02T17:13:28Z",
+      "side": 1,
+      "message": "i think we need run on Nirwen which has UFS storage.",
+      "parentUuid": "4347ba5a_7d19791d",
+      "revId": "0cb365cdf150c73925aa520ece9abfc4ed7f0af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
