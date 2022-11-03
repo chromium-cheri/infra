@@ -22,6 +22,30 @@
       },
       "revId": "40882c4dd00ad92345a8f8f3ba1afa9c94488f38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5054058_bd69bb03",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-11-03T00:11:29Z",
+      "side": 1,
+      "message": "Good catch. Done.",
+      "parentUuid": "454f66ba_af967599",
+      "range": {
+        "startLine": 42,
+        "startChar": 3,
+        "endLine": 42,
+        "endChar": 16
+      },
+      "revId": "40882c4dd00ad92345a8f8f3ba1afa9c94488f38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
