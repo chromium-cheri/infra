@@ -34,6 +34,8 @@ const (
 	firmwareTarName = "firmware_from_source.tar.bz2"
 	// Default mode for chromeos-firmwareupdate when install firmware image.
 	defaultFirmwareImageUpdateMode = "recovery"
+	// Returns "1" if hardware write protection is enabled, "0" otherwise.
+	getHardwareWriteProtectionCmd = "crossystem wpsw_cur"
 )
 
 // isFirmwareInGoodState confirms that a host's firmware is in a good state.
@@ -207,6 +209,20 @@ func updateFirmwareFromFirmwareImage(ctx context.Context, info *execs.ExecInfo) 
 	return nil
 }
 
+// hardwareWriteProtectionIsDisabledreturns true if hardware write protection is
+// disabled on the DUT. https://chromium.googlesource.com/chromiumos/docs/+/HEAD/write_protection.md
+func hardwareWriteProtectionIsDisabled(ctx context.Context, info *execs.ExecInfo) error {
+	run := info.NewRunner(info.GetDut().Name)
+	out, err := run(ctx, time.Second*15, getHardwareWriteProtectionCmd)
+	if err != nil {
+		return errors.Annotate(err, "hardware write protection is disabled").Err()
+	}
+	if out == "1" {
+		return errors.Reason("hardware write protection is disabled: hardware write protection is enabled").Err()
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("cros_is_firmware_in_good_state", isFirmwareInGoodState)
 	execs.Register("cros_is_on_rw_firmware_stable_version", isOnRWFirmwareStableVersionExec)
@@ -216,4 +232,5 @@ func init() {
 	execs.Register("cros_run_firmware_update", runFirmwareUpdaterExec)
 	execs.Register("cros_disable_fprom_write_protect", runDisableFPROMWriteProtectExec)
 	execs.Register("cros_update_firmware_from_firmware_image", updateFirmwareFromFirmwareImage)
+	execs.Register("cros_hardware_write_protection_is_disabled", hardwareWriteProtectionIsDisabled)
 }
