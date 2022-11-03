@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa30d9ec_c8249aaf",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-11-03T17:21:52Z",
+      "side": 1,
+      "message": "Looks like this task is used for all repairs regardless of target type and state, which lead to two issues:\n1. It will launch deep_repair to labstation.\n2. It will run deep_repair for needs_manual_repair DUT as well.",
+      "revId": "181dac2cac9d7e66fcb5d5f2e28bd342e782d67e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
