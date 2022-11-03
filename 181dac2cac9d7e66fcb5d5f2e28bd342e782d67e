@@ -16,6 +16,24 @@
       "message": "Looks like this task is used for all repairs regardless of target type and state, which lead to two issues:\n1. It will launch deep_repair to labstation.\n2. It will run deep_repair for needs_manual_repair DUT as well.",
       "revId": "181dac2cac9d7e66fcb5d5f2e28bd342e782d67e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25f835ca_69eb8e30",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-11-03T21:30:27Z",
+      "side": 1,
+      "message": "check expectedState and schedule recovery job correspondingly\n\nFor 2, please check https://chromium-review.googlesource.com/c/infra/infra/+/4003016",
+      "parentUuid": "fa30d9ec_c8249aaf",
+      "revId": "181dac2cac9d7e66fcb5d5f2e28bd342e782d67e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
