@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02add470_5ae70549",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-11-03T02:19:44Z",
+      "side": 1,
+      "message": "Gregory mentioned there were some issues with running the tests on UFS skus we have in the lab due to unrelated to this change reasons. Given this doesn\u0027t seem to break anything and UFS recovery is already broken, the worst thing that can happen is that it doesn\u0027t fix UFS recovery. With that in mind, I would say it should be ok to submit it and see if it works.",
+      "parentUuid": "fa50f083_e4193a3f",
+      "revId": "0cb365cdf150c73925aa520ece9abfc4ed7f0af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eee62e48_c41e310e",
         "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks_test.go",
         "patchSetId": 2
@@ -83,6 +101,30 @@
       "writtenOn": "2022-11-02T22:41:21Z",
       "side": 1,
       "message": "Very minor: Will it be possible to maintain the same indentation level as the neighboring lines?",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 0
+      },
+      "revId": "0cb365cdf150c73925aa520ece9abfc4ed7f0af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca4d39ac_ccd5cac3",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-11-03T02:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eee62e48_c41e310e",
       "range": {
         "startLine": 126,
         "startChar": 0,
@@ -116,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbdc84cb_aa2c16a6",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-11-03T02:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95154fb8_17f33ecc",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 0
+      },
+      "revId": "0cb365cdf150c73925aa520ece9abfc4ed7f0af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9cf4a2f6_3d5d792b",
@@ -129,6 +195,30 @@
       "writtenOn": "2022-11-02T22:41:21Z",
       "side": 1,
       "message": "Same: the indentation level.",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 0
+      },
+      "revId": "0cb365cdf150c73925aa520ece9abfc4ed7f0af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99aefabf_756ee91e",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-11-03T02:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cf4a2f6_3d5d792b",
       "range": {
         "startLine": 150,
         "startChar": 0,
