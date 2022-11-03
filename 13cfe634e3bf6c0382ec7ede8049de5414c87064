@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81bf0d3c_85cc96b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-03T16:04:02Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "13cfe634e3bf6c0382ec7ede8049de5414c87064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28872999_c04ad0a7",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cros_rootfs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-03T16:04:02Z",
+      "side": 1,
+      "message": "typo /ISRootFSVerityEnabled/IsRootFSVerityEnabled/",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 26
+      },
+      "revId": "13cfe634e3bf6c0382ec7ede8049de5414c87064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b96272e7_f84ab21c",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cros_rootfs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-03T16:04:02Z",
+      "side": 1,
+      "message": "that is probably the description of the method? please move it there.",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 36
+      },
+      "revId": "13cfe634e3bf6c0382ec7ede8049de5414c87064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0edb107_efd90ecb",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cros_rootfs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-03T16:04:02Z",
+      "side": 1,
+      "message": "error messages always in lower case except when special names like USB or CBI used.",
+      "range": {
+        "startLine": 21,
+        "startChar": 38,
+        "endLine": 21,
+        "endChar": 39
+      },
+      "revId": "13cfe634e3bf6c0382ec7ede8049de5414c87064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80370aec_0bdbbcd4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/rootfs_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-03T16:04:02Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 22,
+        "startChar": 31,
+        "endLine": 22,
+        "endChar": 56
+      },
+      "revId": "13cfe634e3bf6c0382ec7ede8049de5414c87064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fdf8e83_747b3142",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/rootfs_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-03T16:04:02Z",
+      "side": 1,
+      "message": "maybe update the message as now it will print true or false and message does not explain it. Also maybe move it inside help function to print diff method based on findings?",
+      "range": {
+        "startLine": 24,
+        "startChar": 16,
+        "endLine": 24,
+        "endChar": 41
+      },
+      "revId": "13cfe634e3bf6c0382ec7ede8049de5414c87064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7226e4fe_17ba77b4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/rootfs_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-03T16:04:02Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 26,
+        "startChar": 24,
+        "endLine": 26,
+        "endChar": 30
+      },
+      "revId": "13cfe634e3bf6c0382ec7ede8049de5414c87064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
