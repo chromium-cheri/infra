@@ -578,3 +578,16 @@ func getFirmwareTargetFromDUT(ctx context.Context, run components.Runner, log lo
 	// The first letter of firmware target read from DUT is capitalized, so convert to lower case here.
 	return strings.ToLower(out), nil
 }
+
+func isHardwareWriteProtectionEnabled(ctx context.Context, run components.Runner) (bool, error) {
+	const (
+		getHardwareWriteProtectionCmd = "gsctool -a -wp"
+		flashWriteProtectionDisabled  = "Flash WP: forced disabled"
+		bootWriteProtectionDisabled   = "at boot: forced disabled"
+	)
+	out, err := run(ctx, time.Second*15, getHardwareWriteProtectionCmd)
+	if err != nil {
+		return false, errors.Annotate(err, "is hardware write protection enabled").Err()
+	}
+	return strings.Contains(out, flashWriteProtectionDisabled) && strings.Contains(out, bootWriteProtectionDisabled), nil
+}
