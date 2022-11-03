@@ -9,11 +9,11 @@ See chromium.googlesource.com/infra/luci/luci-py/+/master/client/LUCI_CONTEXT.md
 
 import copy
 import os
+import six
 import sys
 import threading
 
 from infra_libs import utils
-
 
 # LUCI_CONTEXT is immutable, so cache it the global state.
 _UNSET = object()
@@ -59,9 +59,9 @@ def _load(environ=None):
   if environ is None:  # pragma: no cover
     environ = os.environ
   path = environ.get('LUCI_CONTEXT')
+  path = six.ensure_text(path)
   if not path:
     return {}
-  path = path.decode(sys.getfilesystemencoding())
   try:
     loaded = utils.read_json_as_utf8(filename=path)
   except (OSError, IOError, ValueError) as e:

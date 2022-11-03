@@ -22,7 +22,7 @@ setup(
         'oauth2client==3.0.0',
         'protobuf',
         'requests',
-        'six',
+        'six >= 1.16.0',
     ],
     package_data={
         '': ['*.md', '*.proto'],
