@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6457fb58_7f024d0e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-11-03T21:34:46Z",
+      "side": 1,
+      "message": "check if `expectedState` in needs_manual_repair and needs_repair here? So for needs_repair tasks we can also bypass below metrics pulling.",
+      "revId": "8f4edfdf3de2769b2f36e56dc2bdea782ad983b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
