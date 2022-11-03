@@ -18,4 +18,5 @@ PREFIX="$1"
 GREP=grep SED=sed ./configure --enable-static --disable-shared \
   --prefix "$PREFIX" \
   --host "$CROSS_TRIPLE"
+
 make install -j $(nproc)
