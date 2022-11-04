@@ -1725,7 +1725,9 @@ func crosRepairActions() map[string]*Action {
 			},
 			Dependencies: []string{
 				"has_rpm_info",
-				"Power cycle DUT by RPM",
+				"Power off DUT by RPM",
+				"Sleep 15s",
+				"Power on DUT by RPM",
 				"Wait to be pingable (normal boot)",
 			},
 			ExecName:   "sample_pass",
@@ -1740,19 +1742,6 @@ func crosRepairActions() map[string]*Action {
 			},
 			ExecName: "sample_fail",
 		},
-		"Power cycle DUT by RPM": {
-			Docs: []string{
-				"Power cycle the DUT by RPM outlet.",
-			},
-			Dependencies: []string{
-				"has_rpm_info",
-				"Power off DUT by RPM",
-				"Sleep 15s",
-				"Power on DUT by RPM",
-			},
-			ExecName:   "sample_pass",
-			RunControl: RunControl_ALWAYS_RUN,
-		},
 		"Collect dmesg logs from DUT": {
 			Docs: []string{
 				"Collect the entire output of dmesg",
@@ -1762,17 +1751,14 @@ func crosRepairActions() map[string]*Action {
 		},
 		"Restore AC detection by EC console": {
 			Docs: []string{
-				"Try to recover AC detection through servod's ec control",
+				"Try to recover AC detection through servod's ec control.",
+				"This action wraps the recovery action and waits for the device to come back online.",
 			},
-			Conditions: []string{
-				"dut_servo_host_present",
-				"cros_is_battery_expected",
+			Dependencies: []string{
+				"Servo recover AC power",
+				"Wait to be pingable (normal boot)",
 			},
-			ExecExtraArgs: []string{
-				"wait_timeout:120",
-			},
-			ExecTimeout: &durationpb.Duration{Seconds: 600},
-			ExecName:    "servo_recover_ac_power",
+			ExecName: "sample_pass",
 		},
 		"Disable software-controlled write-protect for 'host'": {
 			Docs: []string{
@@ -1806,32 +1792,17 @@ func crosRepairActions() map[string]*Action {
 		},
 		"Install OS in recovery mode by booting from servo USB-drive": {
 			Docs: []string{
-				"This action installs the test image on DUT utilizing ",
-				"the features of servo. DUT will be booted in recovery ",
-				"mode. In some cases RO FW is not allowed to boot in ",
-				"recovery mode with active PD, so we will change it to ",
-				"sink-mode if required.",
+				"This action installs the test image on DUT utilizing the features of servo.",
+				"DUT will be booted in recovery mode.",
 			},
 			Dependencies: []string{
 				"dut_servo_host_present",
 				"Servo USB-Key needs to be reflashed",
 				"Download stable version OS image to servo usbkey if necessary (allow fail)",
+				"Boot DUT in recovery and install from USB-drive",
+				"Wait to be SSHable (normal boot)",
 			},
-			ExecName: "cros_install_in_recovery_mode",
-			ExecExtraArgs: []string{
-				"run_tpm_reset:true",
-				"run_os_install:true",
-				"boot_timeout:480",
-				"boot_interval:10",
-				"halt_timeout:120",
-				"install_timeout:1200",
-				"tpm_reset_timeout:60",
-				"post_install_boot_time:60",
-				"badblocks_mode:auto",
-				"rw_badblocks_timeout:5400",
-				"ro_badblocks_timeout:3600",
-			},
-			ExecTimeout: &durationpb.Duration{Seconds: 7500},
+			ExecName: "sample_pass",
 		},
 		"Install OS in DEV mode by USB-drive (for special pools)": {
 			Docs: []string{
@@ -2161,6 +2132,30 @@ func crosRepairActions() map[string]*Action {
 				Seconds: 10800,
 			},
 		},
+		"Boot DUT in recovery and install from USB-drive": {
+			Docs: []string{
+				"This action installs the test image on DUT utilizing ",
+				"the features of servo. DUT will be booted in recovery ",
+				"mode. In some cases RO FW is not allowed to boot in ",
+				"recovery mode with active PD, so we will change it to ",
+				"sink-mode if required.",
+			},
+			ExecName: "cros_install_in_recovery_mode",
+			ExecExtraArgs: []string{
+				"run_tpm_reset:true",
+				"run_os_install:true",
+				"boot_timeout:480",
+				"boot_interval:10",
+				"halt_timeout:120",
+				"install_timeout:1200",
+				"tpm_reset_timeout:60",
+				"post_install_boot_time:15",
+				"badblocks_mode:auto",
+				"rw_badblocks_timeout:5400",
+				"ro_badblocks_timeout:3600",
+			},
+			ExecTimeout: &durationpb.Duration{Seconds: 7500},
+		},
 		"Boot DUT from USB in DEV mode": {
 			Docs: []string{
 				"Restart and try to boot from USB-drive",
@@ -2327,6 +2322,22 @@ func crosRepairActions() map[string]*Action {
 				"timeout:120",
 				"wait_interval:5",
 			},
+		},
+		"Servo recover AC power": {
+			Docs: []string{
+				"Try to recover AC detection through servod's ec control.",
+				"The DUT may take time to become pingable again,",
+				"so we use a wrapper action to wait.",
+			},
+			Dependencies: []string{
+				"dut_servo_host_present",
+				"cros_is_battery_expected",
+			},
+			ExecName: "servo_recover_ac_power",
+			ExecExtraArgs: []string{
+				"wait_timeout:120",
+			},
+			ExecTimeout: &durationpb.Duration{Seconds: 600},
 		},
 		"Is servod started": {
 			Docs: []string{
