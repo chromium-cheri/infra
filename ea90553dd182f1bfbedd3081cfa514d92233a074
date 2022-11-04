@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec6e6d96_b9a5c280",
+        "filename": "recipes/recipes/infra_frontend_tester.expected/basic-internal.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-11-04T03:23:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c0de225_bb8f4e71",
+      "range": {
+        "startLine": 260,
+        "startChar": 0,
+        "endLine": 260,
+        "endChar": 31
+      },
+      "revId": "ea90553dd182f1bfbedd3081cfa514d92233a074",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d2f7afd_63e3b741",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "yeah seems like a good idea, I will just delete them.",
       "parentUuid": "9d2f7afd_63e3b741",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 75
+      },
+      "revId": "ea90553dd182f1bfbedd3081cfa514d92233a074",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35a1c3b0_99347f7d",
+        "filename": "recipes/recipes/infra_frontend_tester.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-11-04T03:23:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51fb9ccf_8a588ea8",
       "range": {
         "startLine": 53,
         "startChar": 0,
