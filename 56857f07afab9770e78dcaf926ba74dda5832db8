@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16a45903_14db0350",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-04T16:34:29Z",
+      "side": 1,
+      "message": "if possible to split to separate cls when address changes for different recovery actions.",
+      "revId": "56857f07afab9770e78dcaf926ba74dda5832db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6b2820e_edd5ca78",
@@ -37,6 +54,52 @@
       "writtenOn": "2022-11-04T16:28:21Z",
       "side": 1,
       "message": "Do we need to check whether the DUT has EC? And if yes, we also need to decide whether it should be a condition or a dependency.",
+      "revId": "56857f07afab9770e78dcaf926ba74dda5832db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fa12ab6_4e13fe79",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 2331,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-04T16:34:29Z",
+      "side": 1,
+      "message": "please convert it to the dependencies as recovery need to fail if it is not applicable",
+      "range": {
+        "startLine": 2331,
+        "startChar": 3,
+        "endLine": 2331,
+        "endChar": 13
+      },
+      "revId": "56857f07afab9770e78dcaf926ba74dda5832db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "267894dd_10370ec6",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 2339,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-04T16:34:29Z",
+      "side": 1,
+      "message": "please keep order \n1) docs\n2) conditions\n3) dependencies\n4) exec name\n5) exec args\n6) timeout\n7) allowed to fail.",
+      "range": {
+        "startLine": 2335,
+        "startChar": 3,
+        "endLine": 2339,
+        "endChar": 41
+      },
       "revId": "56857f07afab9770e78dcaf926ba74dda5832db8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
