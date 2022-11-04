@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6b2820e_edd5ca78",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 2151,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-04T16:27:46Z",
+      "side": 1,
+      "message": "please reduce it to 15.",
+      "range": {
+        "startLine": 2151,
+        "startChar": 5,
+        "endLine": 2151,
+        "endChar": 27
+      },
+      "revId": "56857f07afab9770e78dcaf926ba74dda5832db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
