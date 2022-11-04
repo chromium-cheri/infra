@@ -68,6 +68,24 @@
       "parentUuid": "438179d7_2a6564ce",
       "revId": "88c678b58668a61d81347a8df92496954f690bf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91a60861_5bab8e80",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-04T00:11:07Z",
+      "side": 1,
+      "message": "then add note for that. we are not always who know how everything is changing.",
+      "parentUuid": "4dc4c539_6095a53a",
+      "revId": "88c678b58668a61d81347a8df92496954f690bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
