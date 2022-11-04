@@ -167,6 +167,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3851cfb4_4cbe50d1",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 2331,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-04T17:59:47Z",
+      "side": 1,
+      "message": "we can check it or it will fail as it is not supported.",
+      "parentUuid": "3da11659_8b50c8ad",
+      "revId": "56857f07afab9770e78dcaf926ba74dda5832db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "267894dd_10370ec6",
         "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
         "patchSetId": 4
