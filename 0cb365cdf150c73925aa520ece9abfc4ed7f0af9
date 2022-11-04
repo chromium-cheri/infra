@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a075a3a_5e354e33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-04T00:04:05Z",
+      "side": 1,
+      "message": "tested with target device with UFS storage.",
+      "parentUuid": "02add470_5ae70549",
+      "revId": "0cb365cdf150c73925aa520ece9abfc4ed7f0af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eee62e48_c41e310e",
