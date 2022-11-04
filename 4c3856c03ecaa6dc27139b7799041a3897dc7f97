@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a37c2ee_ec4ab819",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/cache/cache_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-11-04T20:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83915244_d8e30657",
+      "revId": "4c3856c03ecaa6dc27139b7799041a3897dc7f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0776eac7_647780db",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2e4b0ef_78da4e9a",
+        "filename": "go/src/infra/cros/cmd/labservice/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-11-04T20:21:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0776eac7_647780db",
+      "revId": "4c3856c03ecaa6dc27139b7799041a3897dc7f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4874a5ac_6f14660f",
@@ -48,6 +84,30 @@
       "writtenOn": "2022-11-04T18:55:29Z",
       "side": 1,
       "message": "s/superseded/supersede/",
+      "range": {
+        "startLine": 41,
+        "startChar": 158,
+        "endLine": 41,
+        "endChar": 168
+      },
+      "revId": "4c3856c03ecaa6dc27139b7799041a3897dc7f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2ee2e5e_4343493b",
+        "filename": "go/src/infra/cros/cmd/labservice/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-11-04T20:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4874a5ac_6f14660f",
       "range": {
         "startLine": 41,
         "startChar": 158,
