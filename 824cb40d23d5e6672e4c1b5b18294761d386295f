@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e17660ea_df3f11b4",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1465,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-11-04T00:23:24Z",
+      "side": 1,
+      "message": "Why is this called `... and stop`?",
+      "range": {
+        "startLine": 1465,
+        "startChar": 6,
+        "endLine": 1465,
+        "endChar": 31
+      },
+      "revId": "824cb40d23d5e6672e4c1b5b18294761d386295f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2be0bb7b_11929c30",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1475,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-11-04T00:23:24Z",
+      "side": 1,
+      "message": "Please add a TODO (possibly with a bug number) tracking the real implementation of this exec.",
+      "range": {
+        "startLine": 1475,
+        "startChar": 4,
+        "endLine": 1475,
+        "endChar": 28
+      },
+      "revId": "824cb40d23d5e6672e4c1b5b18294761d386295f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "051c0c1f_715ba955",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1489,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-11-04T00:23:24Z",
+      "side": 1,
+      "message": "Where does this number come from?",
+      "range": {
+        "startLine": 1489,
+        "startChar": 5,
+        "endLine": 1489,
+        "endChar": 38
+      },
+      "revId": "824cb40d23d5e6672e4c1b5b18294761d386295f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
