@@ -50,6 +50,24 @@
       "message": "BTW if we won\u0027t build for windows in the future, we can also remove exe_suffix.",
       "revId": "9f2feca5a3a632301088d8da279dcdd78384cac4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "407721bc_e0dca732",
+        "filename": "build/packages/vpython2.7.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-11-04T03:24:45Z",
+      "side": 1,
+      "message": "Fair, but I\u0027d prefer to keep the removals at the line level. That way it\u0027s more obvious what we need to add back if we _do_ need this on Windows for some reason.",
+      "parentUuid": "55ed6c61_87bddece",
+      "revId": "9f2feca5a3a632301088d8da279dcdd78384cac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
