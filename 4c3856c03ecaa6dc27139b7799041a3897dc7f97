@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83915244_d8e30657",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/cache/cache_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-11-04T18:55:29Z",
+      "side": 1,
+      "message": "test with IPs?",
+      "revId": "4c3856c03ecaa6dc27139b7799041a3897dc7f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0776eac7_647780db",
+        "filename": "go/src/infra/cros/cmd/labservice/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-11-04T18:55:29Z",
+      "side": 1,
+      "message": "comment: you could use func init() to setup this var\n\nnot big issue",
+      "revId": "4c3856c03ecaa6dc27139b7799041a3897dc7f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4874a5ac_6f14660f",
+        "filename": "go/src/infra/cros/cmd/labservice/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-11-04T18:55:29Z",
+      "side": 1,
+      "message": "s/superseded/supersede/",
+      "range": {
+        "startLine": 41,
+        "startChar": 158,
+        "endLine": 41,
+        "endChar": 168
+      },
+      "revId": "4c3856c03ecaa6dc27139b7799041a3897dc7f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
