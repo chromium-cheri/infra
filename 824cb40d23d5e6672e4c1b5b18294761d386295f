@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "557d1753_5e76b396",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1465,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-04T01:15:12Z",
+      "side": 1,
+      "message": "update the name to be more clear.",
+      "parentUuid": "e17660ea_df3f11b4",
+      "range": {
+        "startLine": 1465,
+        "startChar": 6,
+        "endLine": 1465,
+        "endChar": 31
+      },
+      "revId": "824cb40d23d5e6672e4c1b5b18294761d386295f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2be0bb7b_11929c30",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ecc783f_b1360870",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1475,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-04T01:15:12Z",
+      "side": 1,
+      "message": "There is no implementation of exec as cros_run_shell_command exec used for that.",
+      "parentUuid": "2be0bb7b_11929c30",
+      "range": {
+        "startLine": 1475,
+        "startChar": 4,
+        "endLine": 1475,
+        "endChar": 28
+      },
+      "revId": "824cb40d23d5e6672e4c1b5b18294761d386295f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "051c0c1f_715ba955",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-11-04T00:23:24Z",
       "side": 1,
       "message": "Where does this number come from?",
+      "range": {
+        "startLine": 1489,
+        "startChar": 5,
+        "endLine": 1489,
+        "endChar": 38
+      },
+      "revId": "824cb40d23d5e6672e4c1b5b18294761d386295f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5ace547_30039a5a",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1489,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-04T01:15:12Z",
+      "side": 1,
+      "message": "that is from recommended command from cr50 team http://b/241161724#comment24",
+      "parentUuid": "051c0c1f_715ba955",
       "range": {
         "startLine": 1489,
         "startChar": 5,
