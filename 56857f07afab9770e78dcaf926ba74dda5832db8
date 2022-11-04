@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4506c407_59e47f99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2022-11-04T19:04:20Z",
+      "side": 1,
+      "message": "I\u0027ll abandon this and create separate CL\u0027s",
+      "parentUuid": "4e8180a9_4e574c3e",
+      "revId": "56857f07afab9770e78dcaf926ba74dda5832db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6b2820e_edd5ca78",
@@ -179,6 +197,24 @@
       "side": 1,
       "message": "we can check it or it will fail as it is not supported.",
       "parentUuid": "3da11659_8b50c8ad",
+      "revId": "56857f07afab9770e78dcaf926ba74dda5832db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba3335ad_69d8c444",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 2331,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2022-11-04T19:04:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3851cfb4_4cbe50d1",
       "revId": "56857f07afab9770e78dcaf926ba74dda5832db8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
