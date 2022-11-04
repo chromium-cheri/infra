@@ -50,6 +50,24 @@
       "message": "nit: can we note here that copy of recovery task to keep it in sync.",
       "revId": "88c678b58668a61d81347a8df92496954f690bf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dc4c539_6095a53a",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-11-04T00:01:15Z",
+      "side": 1,
+      "message": "It\u0027s the same now because we use normal recovery action as deep repair for other DUT types. But not intended to be the same always so no need to keep them in sync?",
+      "parentUuid": "438179d7_2a6564ce",
+      "revId": "88c678b58668a61d81347a8df92496954f690bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
