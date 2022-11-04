@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24a0b446_717875fa",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-11-04T20:16:00Z",
+      "side": 1,
+      "message": "Good suggestion. Done!",
+      "parentUuid": "0c1ffeeb_5b4f0858",
+      "range": {
+        "startLine": 214,
+        "startChar": 5,
+        "endLine": 214,
+        "endChar": 38
+      },
+      "revId": "743308382ad8d79618e713474ea8d2f87c1739b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49cd20dc_61aba2d4",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-11-04T16:59:23Z",
       "side": 1,
       "message": "I see the existing hooks are registered as ...\"cros_is_xyz\", isXyz..., so this should probably use the same convention.",
+      "revId": "743308382ad8d79618e713474ea8d2f87c1739b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17e231d5_c6d7e483",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-11-04T20:16:00Z",
+      "side": 1,
+      "message": "Sure. SGTM. Fixed.",
+      "parentUuid": "49cd20dc_61aba2d4",
       "revId": "743308382ad8d79618e713474ea8d2f87c1739b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ded42b5_2f64e2d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-11-04T20:16:00Z",
+      "side": 1,
+      "message": "Adding this back for review. I temporarily disabled review to ensure that the way I was checking for hard write protection was sufficient. In addition to checking HW WP via crossystem, you can also check it via gsctool -a -wp. Initially, I thought that crossystem would only return the value of WP at boot, not the most current value, but I was able to verify that it does indeed track the current state of HW WP, so it\u0027s safe to use crossystem.",
+      "revId": "c4380ccc23a4cfb06c3e23d4775fc4b85e37766d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
