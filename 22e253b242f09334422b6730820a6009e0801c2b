@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4f35600_4821c9f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-11-04T01:48:06Z",
+      "side": 1,
+      "message": "At some point we should consider moving to newer libffi releases. But I believe this breaks ABI (and maybe API?) compatibility.",
+      "revId": "22e253b242f09334422b6730820a6009e0801c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
