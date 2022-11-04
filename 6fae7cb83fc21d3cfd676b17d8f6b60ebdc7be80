@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c662b307_a9111859",
+        "filename": "go/src/infra/appengine/drone-queen/internal/frontend/queen.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2022-11-04T19:55:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d8b9389_fafbfe49",
+      "range": {
+        "startLine": 35,
+        "startChar": 3,
+        "endLine": 35,
+        "endChar": 7
+      },
+      "revId": "6fae7cb83fc21d3cfd676b17d8f6b60ebdc7be80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a321c44_0632d55b",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3043c5d1_2def2317",
+        "filename": "go/src/infra/appengine/drone-queen/internal/frontend/queen.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2022-11-04T19:55:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a321c44_0632d55b",
+      "range": {
+        "startLine": 53,
+        "startChar": 38,
+        "endLine": 53,
+        "endChar": 41
+      },
+      "revId": "6fae7cb83fc21d3cfd676b17d8f6b60ebdc7be80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd51cedd_83e94b7f",
@@ -60,6 +108,24 @@
       "writtenOn": "2022-11-01T22:13:49Z",
       "side": 1,
       "message": "Would it make more sense for this function to error out and for the caller to ignore the error (for now)?\n\nIt would be consistent with drone agent: https://chromium-review.googlesource.com/c/infra/infra/+/3923648/comment/a5b6d539_a03e696e/",
+      "revId": "6fae7cb83fc21d3cfd676b17d8f6b60ebdc7be80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d38e925e_5ecd3f0a",
+        "filename": "go/src/infra/appengine/drone-queen/internal/frontend/queen.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2022-11-04T19:55:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd51cedd_83e94b7f",
       "revId": "6fae7cb83fc21d3cfd676b17d8f6b60ebdc7be80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -110,6 +176,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "555a4a0b_a6ec0701",
+        "filename": "go/src/infra/appengine/drone-queen/internal/frontend/queen.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2022-11-04T19:55:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f14b254_9ec16dd1",
+      "range": {
+        "startLine": 132,
+        "startChar": 3,
+        "endLine": 132,
+        "endChar": 5
+      },
+      "revId": "6fae7cb83fc21d3cfd676b17d8f6b60ebdc7be80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f7a8341_0289987b",
+        "filename": "go/src/infra/appengine/drone-queen/internal/frontend/queen.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2022-11-04T19:55:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5a154b9_e5c6a609",
+      "range": {
+        "startLine": 132,
+        "startChar": 36,
+        "endLine": 132,
+        "endChar": 48
+      },
+      "revId": "6fae7cb83fc21d3cfd676b17d8f6b60ebdc7be80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7897bfc3_519774da",
@@ -123,6 +237,30 @@
       "writtenOn": "2022-11-02T01:04:16Z",
       "side": 1,
       "message": "better to directly return \"unknown\" in these cases.  The `version` variable isn\u0027t really doing anything here.  It\u0027s not varying which is its job.  Fire it!",
+      "range": {
+        "startLine": 133,
+        "startChar": 9,
+        "endLine": 133,
+        "endChar": 16
+      },
+      "revId": "6fae7cb83fc21d3cfd676b17d8f6b60ebdc7be80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bd71323_b3502571",
+        "filename": "go/src/infra/appengine/drone-queen/internal/frontend/queen.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2022-11-04T19:55:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7897bfc3_519774da",
       "range": {
         "startLine": 133,
         "startChar": 9,
@@ -156,6 +294,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fb7432f_28df3e3f",
+        "filename": "go/src/infra/appengine/drone-queen/internal/frontend/queen.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2022-11-04T19:55:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92d56df4_1e10a551",
+      "range": {
+        "startLine": 157,
+        "startChar": 18,
+        "endLine": 158,
+        "endChar": 63
+      },
+      "revId": "6fae7cb83fc21d3cfd676b17d8f6b60ebdc7be80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78491533_ec4a8a6d",
@@ -169,6 +331,30 @@
       "writtenOn": "2022-11-02T01:04:16Z",
       "side": 1,
       "message": "This message when printed into the logs is going to be pretty useless.  Logs should always have enough context that a reader has some chance of understanding it.\n\nLast thing you want at 3 AM debugging an issue is seeing random value printed in log with no context.",
+      "range": {
+        "startLine": 161,
+        "startChar": 13,
+        "endLine": 161,
+        "endChar": 19
+      },
+      "revId": "6fae7cb83fc21d3cfd676b17d8f6b60ebdc7be80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa0917b4_7d6b7a3a",
+        "filename": "go/src/infra/appengine/drone-queen/internal/frontend/queen.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2022-11-04T19:55:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78491533_ec4a8a6d",
       "range": {
         "startLine": 161,
         "startChar": 13,
