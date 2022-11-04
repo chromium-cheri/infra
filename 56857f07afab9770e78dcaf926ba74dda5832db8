@@ -22,6 +22,23 @@
       },
       "revId": "56857f07afab9770e78dcaf926ba74dda5832db8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3da11659_8b50c8ad",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 2331,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-11-04T16:28:21Z",
+      "side": 1,
+      "message": "Do we need to check whether the DUT has EC? And if yes, we also need to decide whether it should be a condition or a dependency.",
+      "revId": "56857f07afab9770e78dcaf926ba74dda5832db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
