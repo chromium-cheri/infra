@@ -82,6 +82,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93d84bfb_43bfe94f",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-11-05T00:59:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e32d38fb_01690a63",
+      "range": {
+        "startLine": 110,
+        "startChar": 26,
+        "endLine": 110,
+        "endChar": 40
+      },
+      "revId": "8795d67bd703d3d63e308bb32d9dc09e738ef8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "210c744b_a510490f",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-11-05T00:59:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cdf0abd0_d97218da",
+      "range": {
+        "startLine": 110,
+        "startChar": 1,
+        "endLine": 110,
+        "endChar": 7
+      },
+      "revId": "8795d67bd703d3d63e308bb32d9dc09e738ef8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4743a64e_899e694f",
@@ -105,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bbc0c20_b496ecfa",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-11-05T00:59:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4743a64e_899e694f",
+      "range": {
+        "startLine": 113,
+        "startChar": 3,
+        "endLine": 113,
+        "endChar": 9
+      },
+      "revId": "8795d67bd703d3d63e308bb32d9dc09e738ef8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9df562de_1d844eeb",
@@ -118,6 +190,30 @@
       "writtenOn": "2022-11-01T21:02:49Z",
       "side": 1,
       "message": "Make this as a parameter of this function.",
+      "range": {
+        "startLine": 116,
+        "startChar": 41,
+        "endLine": 116,
+        "endChar": 55
+      },
+      "revId": "8795d67bd703d3d63e308bb32d9dc09e738ef8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07c53a70_39efde87",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-11-05T00:59:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9df562de_1d844eeb",
       "range": {
         "startLine": 116,
         "startChar": 41,
@@ -164,6 +260,48 @@
       "writtenOn": "2022-11-01T21:02:49Z",
       "side": 1,
       "message": "ShutdownGracePeriod is the *maximum* time we wait for clients to finish their jobs, but it doesn\u0027t mean we have to every time we wait for that time, i.e. we can close the old client earlier if it\u0027s not used.",
+      "revId": "8795d67bd703d3d63e308bb32d9dc09e738ef8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95497e49_e53252a7",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-11-05T00:59:02Z",
+      "side": 1,
+      "message": "making the wait another timer goroutine so we are not blocking other channels.",
+      "parentUuid": "f0305707_dd78f57e",
+      "revId": "8795d67bd703d3d63e308bb32d9dc09e738ef8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bbf569f_e92237c1",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-11-05T00:59:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a3da970d_d235d503",
+      "range": {
+        "startLine": 122,
+        "startChar": 17,
+        "endLine": 122,
+        "endChar": 36
+      },
       "revId": "8795d67bd703d3d63e308bb32d9dc09e738ef8f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
