@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eec4dd22_9d1cb7f4",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/proto_merge.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-11-06T22:10:02Z",
+      "side": 1,
+      "message": "While this is nicely generic, I wonder if it is less straightforward to understand. It also has the potential to get out of sync with the implementation in protobuf-go.\n\nWould it be possible to use the reflection API to inspect the next message to be merged, clear any list/map that appears there from our merged proto, then call the standard Merge()? (which should then yield the correct result)",
+      "revId": "187fbc8ee3776a89f9caf9e0d2353d8d3ec7bb9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12494174_ed615efa",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/proto_merge.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-11-06T22:10:02Z",
+      "side": 1,
+      "message": "We don\u0027t actually use map types in the spec currently, right? Is this just here for completeness?",
+      "revId": "187fbc8ee3776a89f9caf9e0d2353d8d3ec7bb9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
