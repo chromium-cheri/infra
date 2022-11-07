@@ -1,6 +1,6 @@
-From 72d2ff811459203493ea800c7c20f8a269d3eebb Mon Sep 17 00:00:00 2001
-From: Robert Iannucci <iannucci@chromium.org>
-Date: Tue, 9 Oct 2018 15:36:18 -0700
+From 6c12c24d163306e44e3d2074808e45f50ae68a27 Mon Sep 17 00:00:00 2001
+From: Brian Ryner <bryner@google.com>
+Date: Mon, 7 Nov 2022 17:33:20 +1100
 Subject: [PATCH 2/2] Enable manual version specification.
 
 Add the "--enable-py-version-override" option, which overrides the
@@ -12,7 +12,7 @@ version that the Python interpreter reports.
  3 files changed, 25 insertions(+)
 
 diff --git a/Include/patchlevel.h b/Include/patchlevel.h
-index d375d2897e..5de8abdad8 100644
+index 627401409a..779a9a8680 100644
 --- a/Include/patchlevel.h
 +++ b/Include/patchlevel.h
 @@ -33,3 +33,13 @@
@@ -30,12 +30,12 @@ index d375d2897e..5de8abdad8 100644
 +#define PY_VERSION PY_VERSION_OVERRIDE
 +#endif /* PY_VERSION_OVERRIDE */
 diff --git a/configure.ac b/configure.ac
-index 620b48a6e7..b5877e6ce8 100644
+index ab5e1de6fa..b3edaf3289 100644
 --- a/configure.ac
 +++ b/configure.ac
-@@ -2893,5 +2893,17 @@ LDFLAGS="-fsanitize=address $LDFLAGS"
- AC_CHECK_LIB(nsl, t_open, [LIBS="-lnsl $LIBS"]) # SVR4
- AC_CHECK_LIB(socket, socket, [LIBS="-lsocket $LIBS"], [], $LIBS) # SVR4 sockets
+@@ -3547,6 +3547,18 @@ case $ac_sys_system/$ac_sys_release in
+     ;;
+ esac
  
 +# py-version-override option
 +AC_MSG_CHECKING(for Python version override)
@@ -43,19 +43,20 @@ index 620b48a6e7..b5877e6ce8 100644
 +AS_HELP_STRING([--enable-py-version-override=PY_VERSION],
 +               [Manually override Python version.]),
 +[
-+	AC_MSG_RESULT(overridden: $enable_py_version_override)
-+	AC_DEFINE_UNQUOTED(PY_VERSION_OVERRIDE, "$enable_py_version_override",
++       AC_MSG_RESULT(overridden: $enable_py_version_override)
++       AC_DEFINE_UNQUOTED(PY_VERSION_OVERRIDE, "$enable_py_version_override",
 +                     [Define to override PY_VERSION])
 +],
 +[AC_MSG_RESULT(no value specified)])
 +
  AC_MSG_CHECKING(for --with-libs)
  AC_ARG_WITH(libs,
+             AS_HELP_STRING([--with-libs='lib1 ...'], [link against additional libs (default is no)]),
 diff --git a/pyconfig.h.in b/pyconfig.h.in
-index a82e82cc9c..6fb3172177 100644
+index 75f1d90e9b..8e813e464f 100644
 --- a/pyconfig.h.in
 +++ b/pyconfig.h.in
-@@ -1381,6 +1381,9 @@
+@@ -1592,6 +1592,9 @@
  /* Define if you want to enable tracing references for debugging purpose */
  #undef Py_TRACE_REFS
  
@@ -66,5 +67,5 @@ index a82e82cc9c..6fb3172177 100644
  #undef RETSIGTYPE
  
 -- 
-2.18.0
+2.38.1.431.g37b22c650d-goog
 
