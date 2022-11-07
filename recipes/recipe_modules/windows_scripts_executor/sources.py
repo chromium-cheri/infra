@@ -101,12 +101,16 @@ class Source:
     local_src = self.get_local_src(src)
     return self.m.path.relpath(local_src, self.cache)
 
-  def get_url(self, src):
+  def get_url(self, artifact):
     """ get_url returns string containing an url referencing the given src
 
     Args:
-      * src: sources.Src proto object that contains ref to an artifact
+      * artifact: sources.Src|dest.Dest proto object that contains ref to an artifact
     """
+    src = artifact
+    if isinstance(artifact, dest_pb.Dest):
+      # convert to Src object and get the url
+      src = self.dest_to_src(artifact)
     if src and src.WhichOneof('src') == 'gcs_src':
       return self._gcs.get_gs_url(src.gcs_src)
     if src and src.WhichOneof('src') == 'cipd_src':
@@ -136,9 +140,13 @@ class Source:
     if isinstance(src, src_pb.Src):  #pragma: no cover
       if src.WhichOneof('src') == 'gcs_src':
         return self._gcs.exists(src.gcs_src)
+      if src.WhichOneof('src') == 'cipd_src':
+        return self._cipd.exists(src.cipd_src)
     if isinstance(src, dest_pb.Dest):
       if src.WhichOneof('dest') == 'gcs_src':
         return self._gcs.exists(src.gcs_src)
+      if src.WhichOneof('dest') == 'cipd_src':
+        return self._cipd.exists(src.cipd_src)
 
     return False  # pragma: no cover
 

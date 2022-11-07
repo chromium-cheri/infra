@@ -11,6 +11,7 @@ from PB.recipes.infra.windows_image_builder import vm
 from PB.recipes.infra.windows_image_builder import drive
 from PB.recipes.infra.windows_image_builder import sources
 from PB.recipes.infra.windows_image_builder import windows_vm
+from PB.recipes.infra.windows_image_builder import windows_iso
 from PB.recipes.infra.windows_image_builder \
     import windows_image_builder as wib
 from PB.recipes.infra.windows_image_builder \
@@ -54,43 +55,117 @@ TEST_IMAGE = wib.Image(
         wib.Customization(
             offline_winpe_customization=owc.OfflineWinPECustomization(
                 name='test_cust',
-                offline_customization=[actions.OfflineAction(name='tests')])),
-        wib.Customization(
-            online_windows_customization=onwc.OnlineWinCustomization(
-                name='test_win',
-                online_customizations=[
-                    onwc.OnlineCustomization(
-                        name='test_boot1',
-                        vm_config=vm.VM(
-                            qemu_vm=vm.QEMU_VM(
-                                name='squidward',
-                                version='latest',
-                                smp='cores=8',
-                                memory=8192,
-                                device=['ide-cd,drive=newWin.iso'],
-                                drives=[
-                                    drive.Drive(
-                                        name='WinXP.iso',
-                                        input_src=sources.Src(
-                                            cipd_src=sources.CIPDSrc(
-                                                package='infra/labs/win10',
-                                                refs='latest',
-                                                platform='windows-amd64',
-                                                filename='WinXP.iso')),
-                                        interface='none',
-                                        media='cdrom',
-                                        readonly=True),
-                                    drive.Drive(
-                                        name='system.img',
-                                        interface='none',
-                                        media='drive',
-                                        size=1234546,
-                                        filesystem='fat')
-                                ])),
-                        win_vm_config=windows_vm.WindowsVMConfig(
-                            boot_time=300, shutdown_time=300),
-                    )
-                ]))
+                offline_customization=[
+                    actions.OfflineAction(
+                        name='tests',
+                        actions=[
+                            actions.Action(
+                                add_file=actions.AddFile(
+                                    name='add_psovercom',
+                                    src=sources.Src(
+                                        git_src=sources.GITSrc(
+                                            repo='https://chrome-internal.googlesource.com/infra/infra_internal',
+                                            src='ccompute/images/wib_win10/PSOverCom.ps1',
+                                            ref='HEAD')))),
+                            actions.Action(
+                                add_file=actions.AddFile(
+                                    name='add_startnet',
+                                    src=sources.Src(
+                                        git_src=sources.GITSrc(
+                                            repo='https://chrome-internal.googlesource.com/infra/infra_internal',
+                                            src='ccompute/images/wib_win10/startnet.cmd',
+                                            ref='HEAD')))),
+                            actions.Action(
+                                add_file=actions.AddFile(
+                                    name='add_psovercom',
+                                    src=sources.Src(
+                                        git_src=sources.GITSrc(
+                                            repo='https://chrome-internal.googlesource.com/infra/infra_internal',
+                                            src='ccompute/images/wib_win10/PSOverCom.ps1',
+                                            ref='HEAD')))),
+                            actions.Action(
+                                add_file=actions.AddFile(
+                                    name='add_startnet',
+                                    src=sources.Src(
+                                        git_src=sources.GITSrc(
+                                            repo='https://chrome-internal.googlesource.com/infra/infra_internal',
+                                            src='ccompute/images/wib_win10/startnet.cmd',
+                                            ref='HEAD')))),
+                            actions.Action(
+                                add_file=actions.AddFile(
+                                    name='add_psovercom',
+                                    src=sources.Src(
+                                        git_src=sources.GITSrc(
+                                            repo='https://chrome-internal.googlesource.com/infra/infra_internal',
+                                            src='ccompute/images/wib_win10/PSOverCom.ps1',
+                                            ref='HEAD')))),
+                            actions.Action(
+                                add_file=actions.AddFile(
+                                    name='add_startnet',
+                                    src=sources.Src(
+                                        git_src=sources.GITSrc(
+                                            repo='https://chrome-internal.googlesource.com/infra/infra_internal',
+                                            src='ccompute/images/wib_win10/startnet.cmd',
+                                            ref='HEAD')))),
+                            actions.Action(
+                                add_file=actions.AddFile(
+                                    name='add_startnet',
+                                    src=sources.Src(
+                                        git_src=sources.GITSrc(
+                                            repo='https://chrome-internal.googlesource.com/infra/infra_internal',
+                                            src='ccompute/images/wib_win10/startnet.cmd',
+                                            ref='HEAD')))),
+                        ])
+                ])),
+        #       wib.Customization(
+        #           windows_iso_customization=windows_iso.WinISOImage(
+        #               name='bimage',
+        #               base_image=sources.Src(
+        #                   cipd_src=sources.CIPDSrc(
+        #                       package='infra_internal/labs/images/windows/10/22h2',
+        #                       refs='latest',
+        #                       platform='windows-amd64',
+        #                       filename='Win10.iso')),
+        #               copy_files=[
+        #                   windows_iso.CopyArtifact(
+        #                       artifact=sources.Src(local_src='image(test)-cust(test_cust)-output'),
+        #                       mount=True,
+        #                       source='sources/boot/boot.wim',
+        #                   )
+        #               ],
+        #           )),
+        #       wib.Customization(
+        #           online_windows_customization=onwc.OnlineWinCustomization(
+        #               name='test_win',
+        #               online_customizations=[
+        #                   onwc.OnlineCustomization(
+        #                       name='test_boot1',
+        #                       vm_config=vm.VM(
+        #                           qemu_vm=vm.QEMU_VM(
+        #                               name='squidward',
+        #                               version='latest',
+        #                               smp='cores=8',
+        #                               memory=8192,
+        #                               device=['ide-cd,drive=newWin.iso'],
+        #                               drives=[
+        #                                   drive.Drive(
+        #                                       name='WinXP.iso',
+        #                                       input_src=sources.Src(
+        #                                           local_src='image(test)-cust(bimage)-output'),
+        #                                       interface='none',
+        #                                       media='cdrom',
+        #                                       readonly=True),
+        #                                   drive.Drive(
+        #                                       name='system.img',
+        #                                       interface='none',
+        #                                       media='drive',
+        #                                       size=1234546,
+        #                                       filesystem='fat')
+        #                               ])),
+        #                       win_vm_config=windows_vm.WindowsVMConfig(
+        #                           boot_time=300, shutdown_time=300),
+        #                   )
+        #               ]))
     ])
 
 
@@ -141,7 +216,7 @@ def RunSteps(api, inputs):
   if not configs:
     # If there are no config files, exit
     return  #pragma: no cover
-
+  configs = [TEST_IMAGE]
   # initialize the recipe_module
   api.windows_scripts_executor.init()
 
@@ -152,58 +227,61 @@ def RunSteps(api, inputs):
 
   # process all the customizations (pin artifacts, generate hash)
   api.windows_scripts_executor.process_customizations(custs, {})
-  # Get the list of customizations that need to be executed
-  custs = api.windows_scripts_executor.filter_executable_customizations(custs)
 
+  triggered_custs = {}
   with api.step.nest('Execute customizations') as e:
-    # check for any customizations that need execution
-    exec_customizations = []
-    if custs:
-      exec_custs = api.windows_scripts_executor.get_executable_configs(custs)
-      if exec_custs:
-        for a in exec_custs:
-          exec_customizations.append(a)
+    # Dict mapping the customization object key to itself
+    key_cust_map = {}
+    for cust in custs:
+      if cust.get_key() not in key_cust_map:
+        # initialize the dict values
+        key_cust_map[cust.get_key()] = []
+      # Update the key map
+      key_cust_map[cust.get_key()].append(cust)
+    executions = api.windows_scripts_executor.get_executable_configs(custs)
+    while executions:
+      blds = []
+      # execute the customizations that need to be executed
+      for builder, images in executions.items():
+        for img, key_list in images:
+          tags = {}
+          for key in key_list:
+            custs = key_cust_map[key]
+            for cust in custs:
+              tags[cust.id] = key
+          props = api.json.loads(api.proto.encode(img, 'JSONPB'))
+          req = api.buildbucket.schedule_request(
+              builder=builder,
+              properties=props,
+              tags=api.buildbucket.tags(**tags),
+          )
+          triggered_custs[img.name] = key_list
 
-    # execute the customizations that need to be executed
-    reqs = []
-    for cust in exec_customizations:
-      img = api.json.loads(api.proto.encode(cust, 'JSONPB'))
-      if cust.customizations[0].WhichOneof(
-          'customization') == 'offline_winpe_customization':
-        reqs.append(
-            api.buildbucket.schedule_request(
-                builder='Wim Customization Builder',
-                properties=img,
-            ))
-      if cust.customizations[0].WhichOneof(
-          'customization') == 'online_windows_customization':
-        reqs.append(
-            api.buildbucket.schedule_request(
-                builder='Windows Customization Builder',
-                properties=img,
-            ))
+          def url_title(build):
+            """ url_title is a helper function to display the customization
+                name over the build link in schedule process.
+                Returns string formatted with builder name and customization
+            """
+            props = build.input.properties
+            if 'offline_winpe_customization' in props['customizations'][0]:
+              return '[{}] {}'.format(build.builder.builder, props['name'])
+            if 'online_windows_customization' in props['customizations'][0]:
+              return '[{}] {}'.format(build.builder.builder, props['name'])
 
-    # TODO(anushruth): Avoid executing duplicate customizations based on key
-    if reqs:
-      def url_title(build):
-        """ url_title is a helper function to display the customization
-            name over the build link in schedule process.
-            Returns string formatted with builder name and customization
-        """
-        props = build.input.properties
-        if 'offline_winpe_customization' in props['customizations'][0]:
-          return '[{}] {}:{}'.format(
-              build.builder.builder, props['name'],
-              props['customizations'][0]['offline_winpe_customization']['name'])
-        if 'online_windows_customization' in props['customizations'][0]:
-          return '[{}] {}:{}'.format(
-              build.builder.builder, props['name'], props['customizations'][0]
-              ['online_windows_customization']['name'])
+          # schedule all the builds
+          builds = api.buildbucket.schedule([req], url_title_fn=url_title)
+          blds.append(builds[0].id)
+          for key in key_list:
+            for cust in key_cust_map[key]:
+              e.links[cust.id] = api.buildbucket.build_url(
+                  build_id=builds[0].id)
 
-      # schedule all the builds
-      api.buildbucket.schedule(reqs, url_title_fn=url_title)
-    else:
-      e.step_summary_text = 'No customizations were executed'
+      api.buildbucket.collect_builds([i for i in blds],
+                                     step_name='waiting for builds to complete',
+                                     timeout=7200,
+                                     url_title_fn=url_title)
+
+      executions = api.windows_scripts_executor.get_executable_configs(custs)
 
 
 def GenTests(api):
@@ -268,18 +346,19 @@ def GenTests(api):
 
 
   # Test builds scheduled case
-  yield (api.test('basic_scheduled', api.platform('win', 64)) + api.properties(
-      input_pb.Inputs(config_path="test_config")) + t.MOCK_CUST_OUTPUT(
+  yield (
+      api.test('basic_scheduled', api.platform('win', 64)) +
+      api.properties(input_pb.Inputs(config_path="test_config")) +
+      t.MOCK_CUST_OUTPUT(
           api, 'gs://chrome-gce-images/WIB-WIM/{}.zip'.format(key_wim), False) +
-         t.MOCK_CUST_OUTPUT(
-             api, 'gs://chrome-gce-images/WIB-ONLINE-CACHE/{}-system.img'
-             .format(key_win), False) +
-         # mock schedule output to test builds scheduled state
-         api.buildbucket.simulated_schedule_output(
-             BATCH_RESPONSE,
-             step_name='Execute customizations.buildbucket.schedule') +
-         api.post_process(post_process.StatusSuccess) +
-         api.post_process(post_process.DropExpectation))
+      t.MOCK_CUST_OUTPUT(
+          api, 'gs://chrome-gce-images/WIB-ONLINE-CACHE/{}-system.img'.format(
+              key_win), False) +
+      # mock schedule output to test builds scheduled state
+      api.buildbucket.simulated_schedule_output(
+          BATCH_RESPONSE,
+          step_name='Execute customizations.buildbucket.schedule') +
+      api.post_process(post_process.StatusSuccess))
 
   # Test builds not scheduled case
   yield (

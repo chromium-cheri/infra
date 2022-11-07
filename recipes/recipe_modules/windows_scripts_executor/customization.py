@@ -60,7 +60,47 @@ class Customization(object):
   @property
   def id(self):  # pragma: no cover
     """ id returns the identifier for this customization"""
-    return NAME_SEP.join([self.image().name, self._name])
+    return NAME_SEP.join(
+        ['image({})'.format(self.image().name), 'cust({})'.format(self._name)])
+
+  @property
+  def type(self):
+    return self.customization().WhichOneof('customization')
+
+  @property
+  def arch(self):
+    return self.image().arch
+
+  def executable(self, inputs=()):
+    """ executable returns true if the customization is executable false
+    otherwise.
+
+    executable ensures that at least one of the outputs that is expected from
+    this customization doesn't exist (No need to execute the customization if
+    all the outputs already exist) and all the inputs required to execute the
+    customization are available.
+
+    Args:
+      * inputs: list of urls for inputs that will be available at time of
+      execution
+    """
+    # flag to determine if all outputs already exist
+    outputs_exist = True
+    for output in self.outputs:
+      if output and not self._source.exists(output):
+        outputs_exist = False
+        break
+
+    inputs_exist = True
+    if not outputs_exist:
+      for ip in self.inputs:
+        if self._source.get_url(
+            ip) not in inputs and not self._source.exists(ip):
+          inputs_exist = False
+          break
+    # only execute the customization if at least one output doesn't exist and
+    # all inputs exist
+    return inputs_exist and not outputs_exist
 
   def pinnable(self, ctx):
     """ pinnable determines if the customization is pinnable

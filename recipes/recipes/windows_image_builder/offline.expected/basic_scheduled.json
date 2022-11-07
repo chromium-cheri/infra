@@ -1,0 +1,522 @@
+[
+  {
+    "cmd": [],
+    "name": "read user config"
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[depot_tools::bot_update]\\resources\\bot_update.py",
+      "--spec-path",
+      "cache_dir = '[CACHE]\\\\git'\nsolutions = [{'deps_file': '.DEPS.git', 'managed': True, 'name': 'infra-data-config', 'url': 'https://chrome-internal.googlesource.com/infradata/config.git'}]",
+      "--revision_mapping_file",
+      "{\"got_revision\": \"infra-data-config\"}",
+      "--git-cache-dir",
+      "[CACHE]\\git",
+      "--cleanup-dir",
+      "[CLEANUP]\\bot_update",
+      "--output_json",
+      "/path/to/tmp/json",
+      "--revision",
+      "infra-data-config@origin/main"
+    ],
+    "cwd": "[CACHE]\\builder",
+    "env": {
+      "DEPOT_TOOLS_COLLECT_METRICS": "0",
+      "GIT_HTTP_LOW_SPEED_LIMIT": "102400",
+      "GIT_HTTP_LOW_SPEED_TIME": "1800"
+    },
+    "env_suffixes": {
+      "DEPOT_TOOLS_UPDATE": [
+        "0"
+      ],
+      "PATH": [
+        "RECIPE_REPO[depot_tools]"
+      ]
+    },
+    "infra_step": true,
+    "name": "read user config.bot_update",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_TEXT@Some step text@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"did_run\": true, @@@",
+      "@@@STEP_LOG_LINE@json.output@  \"fixed_revisions\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"infra-data-config\": \"origin/main\"@@@",
+      "@@@STEP_LOG_LINE@json.output@  }, @@@",
+      "@@@STEP_LOG_LINE@json.output@  \"manifest\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"infra-data-config\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@      \"repository\": \"https://fake.org/infra-data-config.git\", @@@",
+      "@@@STEP_LOG_LINE@json.output@      \"revision\": \"27767c7058a0f3bf6858c0c825230c6c63ce98d4\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    }@@@",
+      "@@@STEP_LOG_LINE@json.output@  }, @@@",
+      "@@@STEP_LOG_LINE@json.output@  \"patch_failure\": false, @@@",
+      "@@@STEP_LOG_LINE@json.output@  \"patch_root\": \"infra-data-config\", @@@",
+      "@@@STEP_LOG_LINE@json.output@  \"properties\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"got_revision\": \"27767c7058a0f3bf6858c0c825230c6c63ce98d4\", @@@",
+      "@@@STEP_LOG_LINE@json.output@    \"got_revision_cp\": \"refs/heads/main@{#209581}\"@@@",
+      "@@@STEP_LOG_LINE@json.output@  }, @@@",
+      "@@@STEP_LOG_LINE@json.output@  \"root\": \"infra-data-config\", @@@",
+      "@@@STEP_LOG_LINE@json.output@  \"source_manifest\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"directories\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@      \"infra-data-config\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@        \"git_checkout\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@          \"repo_url\": \"https://fake.org/infra-data-config.git\", @@@",
+      "@@@STEP_LOG_LINE@json.output@          \"revision\": \"27767c7058a0f3bf6858c0c825230c6c63ce98d4\"@@@",
+      "@@@STEP_LOG_LINE@json.output@        }@@@",
+      "@@@STEP_LOG_LINE@json.output@      }@@@",
+      "@@@STEP_LOG_LINE@json.output@    }, @@@",
+      "@@@STEP_LOG_LINE@json.output@    \"version\": 0@@@",
+      "@@@STEP_LOG_LINE@json.output@  }, @@@",
+      "@@@STEP_LOG_LINE@json.output@  \"step_text\": \"Some step text\"@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@",
+      "@@@SET_BUILD_PROPERTY@got_revision@\"27767c7058a0f3bf6858c0c825230c6c63ce98d4\"@@@",
+      "@@@SET_BUILD_PROPERTY@got_revision_cp@\"refs/heads/main@{#209581}\"@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_REPO[depot_tools]\\gclient.py",
+      "runhooks"
+    ],
+    "cwd": "[CACHE]\\builder",
+    "env_suffixes": {
+      "PATH": [
+        "RECIPE_REPO[depot_tools]"
+      ]
+    },
+    "name": "read user config.gclient runhooks",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "listdir",
+      "[CACHE]\\builder\\infra-data-config\\test_config"
+    ],
+    "cwd": "[CACHE]\\builder",
+    "infra_step": true,
+    "name": "read user config.Read all the configs",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_LOG_LINE@listdir@[CACHE]\\builder\\infra-data-config\\test_config\\first.cfg@@@",
+      "@@@STEP_LOG_LINE@listdir@[CACHE]\\builder\\infra-data-config\\test_config\\second.cfg@@@",
+      "@@@STEP_LOG_END@listdir@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "[CACHE]\\builder\\infra-data-config\\test_config\\first.cfg",
+      "/path/to/tmp/tpb"
+    ],
+    "cwd": "[CACHE]\\builder",
+    "infra_step": true,
+    "name": "read user config.Reading test_config",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_LOG_LINE@first.cfg@name: \"test\"@@@",
+      "@@@STEP_LOG_LINE@first.cfg@arch: ARCH_X86@@@",
+      "@@@STEP_LOG_LINE@first.cfg@customizations {@@@",
+      "@@@STEP_LOG_LINE@first.cfg@  offline_winpe_customization {@@@",
+      "@@@STEP_LOG_LINE@first.cfg@    name: \"test_cust\"@@@",
+      "@@@STEP_LOG_LINE@first.cfg@    offline_customization {@@@",
+      "@@@STEP_LOG_LINE@first.cfg@      name: \"tests\"@@@",
+      "@@@STEP_LOG_LINE@first.cfg@      actions {@@@",
+      "@@@STEP_LOG_LINE@first.cfg@        add_file {@@@",
+      "@@@STEP_LOG_LINE@first.cfg@          name: \"add_psovercom\"@@@",
+      "@@@STEP_LOG_LINE@first.cfg@          src {@@@",
+      "@@@STEP_LOG_LINE@first.cfg@            git_src {@@@",
+      "@@@STEP_LOG_LINE@first.cfg@              repo: \"https://chrome-internal.googlesource.com/infra/infra_internal\"@@@",
+      "@@@STEP_LOG_LINE@first.cfg@              ref: \"HEAD\"@@@",
+      "@@@STEP_LOG_LINE@first.cfg@              src: \"ccompute/images/wib_win10/PSOverCom.ps1\"@@@",
+      "@@@STEP_LOG_LINE@first.cfg@            }@@@",
+      "@@@STEP_LOG_LINE@first.cfg@          }@@@",
+      "@@@STEP_LOG_LINE@first.cfg@        }@@@",
+      "@@@STEP_LOG_LINE@first.cfg@      }@@@",
+      "@@@STEP_LOG_LINE@first.cfg@      actions {@@@",
+      "@@@STEP_LOG_LINE@first.cfg@        add_file {@@@",
+      "@@@STEP_LOG_LINE@first.cfg@          name: \"add_startnet\"@@@",
+      "@@@STEP_LOG_LINE@first.cfg@          src {@@@",
+      "@@@STEP_LOG_LINE@first.cfg@            git_src {@@@",
+      "@@@STEP_LOG_LINE@first.cfg@              repo: \"https://chrome-internal.googlesource.com/infra/infra_internal\"@@@",
+      "@@@STEP_LOG_LINE@first.cfg@              ref: \"HEAD\"@@@",
+      "@@@STEP_LOG_LINE@first.cfg@              src: \"ccompute/images/wib_win10/startnet.cmd\"@@@",
+      "@@@STEP_LOG_LINE@first.cfg@            }@@@",
+      "@@@STEP_LOG_LINE@first.cfg@          }@@@",
+      "@@@STEP_LOG_LINE@first.cfg@        }@@@",
+      "@@@STEP_LOG_LINE@first.cfg@      }@@@",
+      "@@@STEP_LOG_LINE@first.cfg@      actions {@@@",
+      "@@@STEP_LOG_LINE@first.cfg@        add_file {@@@",
+      "@@@STEP_LOG_LINE@first.cfg@          name: \"add_psovercom\"@@@",
+      "@@@STEP_LOG_LINE@first.cfg@          src {@@@",
+      "@@@STEP_LOG_LINE@first.cfg@            git_src {@@@",
+      "@@@STEP_LOG_LINE@first.cfg@              repo: \"https://chrome-internal.googlesource.com/infra/infra_internal\"@@@",
+      "@@@STEP_LOG_LINE@first.cfg@              ref: \"HEAD\"@@@",
+      "@@@STEP_LOG_LINE@first.cfg@              src: \"ccompute/images/wib_win10/PSOverCom.ps1\"@@@",
+      "@@@STEP_LOG_LINE@first.cfg@            }@@@",
+      "@@@STEP_LOG_LINE@first.cfg@          }@@@",
+      "@@@STEP_LOG_LINE@first.cfg@        }@@@",
+      "@@@STEP_LOG_LINE@first.cfg@      }@@@",
+      "@@@STEP_LOG_LINE@first.cfg@      actions {@@@",
+      "@@@STEP_LOG_LINE@first.cfg@        add_file {@@@",
+      "@@@STEP_LOG_LINE@first.cfg@          name: \"add_startnet\"@@@",
+      "@@@STEP_LOG_LINE@first.cfg@          src {@@@",
+      "@@@STEP_LOG_LINE@first.cfg@            git_src {@@@",
+      "@@@STEP_LOG_LINE@first.cfg@              repo: \"https://chrome-internal.googlesource.com/infra/infra_internal\"@@@",
+      "@@@STEP_LOG_LINE@first.cfg@              ref: \"HEAD\"@@@",
+      "@@@STEP_LOG_LINE@first.cfg@              src: \"ccompute/images/wib_win10/startnet.cmd\"@@@",
+      "@@@STEP_LOG_LINE@first.cfg@            }@@@",
+      "@@@STEP_LOG_LINE@first.cfg@          }@@@",
+      "@@@STEP_LOG_LINE@first.cfg@        }@@@",
+      "@@@STEP_LOG_LINE@first.cfg@      }@@@",
+      "@@@STEP_LOG_LINE@first.cfg@      actions {@@@",
+      "@@@STEP_LOG_LINE@first.cfg@        add_file {@@@",
+      "@@@STEP_LOG_LINE@first.cfg@          name: \"add_psovercom\"@@@",
+      "@@@STEP_LOG_LINE@first.cfg@          src {@@@",
+      "@@@STEP_LOG_LINE@first.cfg@            git_src {@@@",
+      "@@@STEP_LOG_LINE@first.cfg@              repo: \"https://chrome-internal.googlesource.com/infra/infra_internal\"@@@",
+      "@@@STEP_LOG_LINE@first.cfg@              ref: \"HEAD\"@@@",
+      "@@@STEP_LOG_LINE@first.cfg@              src: \"ccompute/images/wib_win10/PSOverCom.ps1\"@@@",
+      "@@@STEP_LOG_LINE@first.cfg@            }@@@",
+      "@@@STEP_LOG_LINE@first.cfg@          }@@@",
+      "@@@STEP_LOG_LINE@first.cfg@        }@@@",
+      "@@@STEP_LOG_LINE@first.cfg@      }@@@",
+      "@@@STEP_LOG_LINE@first.cfg@      actions {@@@",
+      "@@@STEP_LOG_LINE@first.cfg@        add_file {@@@",
+      "@@@STEP_LOG_LINE@first.cfg@          name: \"add_startnet\"@@@",
+      "@@@STEP_LOG_LINE@first.cfg@          src {@@@",
+      "@@@STEP_LOG_LINE@first.cfg@            git_src {@@@",
+      "@@@STEP_LOG_LINE@first.cfg@              repo: \"https://chrome-internal.googlesource.com/infra/infra_internal\"@@@",
+      "@@@STEP_LOG_LINE@first.cfg@              ref: \"HEAD\"@@@",
+      "@@@STEP_LOG_LINE@first.cfg@              src: \"ccompute/images/wib_win10/startnet.cmd\"@@@",
+      "@@@STEP_LOG_LINE@first.cfg@            }@@@",
+      "@@@STEP_LOG_LINE@first.cfg@          }@@@",
+      "@@@STEP_LOG_LINE@first.cfg@        }@@@",
+      "@@@STEP_LOG_LINE@first.cfg@      }@@@",
+      "@@@STEP_LOG_LINE@first.cfg@      actions {@@@",
+      "@@@STEP_LOG_LINE@first.cfg@        add_file {@@@",
+      "@@@STEP_LOG_LINE@first.cfg@          name: \"add_startnet\"@@@",
+      "@@@STEP_LOG_LINE@first.cfg@          src {@@@",
+      "@@@STEP_LOG_LINE@first.cfg@            git_src {@@@",
+      "@@@STEP_LOG_LINE@first.cfg@              repo: \"https://chrome-internal.googlesource.com/infra/infra_internal\"@@@",
+      "@@@STEP_LOG_LINE@first.cfg@              ref: \"HEAD\"@@@",
+      "@@@STEP_LOG_LINE@first.cfg@              src: \"ccompute/images/wib_win10/startnet.cmd\"@@@",
+      "@@@STEP_LOG_LINE@first.cfg@            }@@@",
+      "@@@STEP_LOG_LINE@first.cfg@          }@@@",
+      "@@@STEP_LOG_LINE@first.cfg@        }@@@",
+      "@@@STEP_LOG_LINE@first.cfg@      }@@@",
+      "@@@STEP_LOG_LINE@first.cfg@    }@@@",
+      "@@@STEP_LOG_LINE@first.cfg@  }@@@",
+      "@@@STEP_LOG_LINE@first.cfg@}@@@",
+      "@@@STEP_LOG_END@first.cfg@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "[CACHE]\\builder\\infra-data-config\\test_config\\second.cfg",
+      "/path/to/tmp/tpb"
+    ],
+    "cwd": "[CACHE]\\builder",
+    "infra_step": true,
+    "name": "read user config.Reading test_config (2)",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_LOG_LINE@second.cfg@name: \"test\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@arch: ARCH_X86@@@",
+      "@@@STEP_LOG_LINE@second.cfg@customizations {@@@",
+      "@@@STEP_LOG_LINE@second.cfg@  offline_winpe_customization {@@@",
+      "@@@STEP_LOG_LINE@second.cfg@    name: \"test_cust\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@    offline_customization {@@@",
+      "@@@STEP_LOG_LINE@second.cfg@      name: \"tests\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@      actions {@@@",
+      "@@@STEP_LOG_LINE@second.cfg@        add_file {@@@",
+      "@@@STEP_LOG_LINE@second.cfg@          name: \"add_psovercom\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@          src {@@@",
+      "@@@STEP_LOG_LINE@second.cfg@            git_src {@@@",
+      "@@@STEP_LOG_LINE@second.cfg@              repo: \"https://chrome-internal.googlesource.com/infra/infra_internal\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@              ref: \"HEAD\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@              src: \"ccompute/images/wib_win10/PSOverCom.ps1\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@            }@@@",
+      "@@@STEP_LOG_LINE@second.cfg@          }@@@",
+      "@@@STEP_LOG_LINE@second.cfg@        }@@@",
+      "@@@STEP_LOG_LINE@second.cfg@      }@@@",
+      "@@@STEP_LOG_LINE@second.cfg@      actions {@@@",
+      "@@@STEP_LOG_LINE@second.cfg@        add_file {@@@",
+      "@@@STEP_LOG_LINE@second.cfg@          name: \"add_startnet\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@          src {@@@",
+      "@@@STEP_LOG_LINE@second.cfg@            git_src {@@@",
+      "@@@STEP_LOG_LINE@second.cfg@              repo: \"https://chrome-internal.googlesource.com/infra/infra_internal\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@              ref: \"HEAD\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@              src: \"ccompute/images/wib_win10/startnet.cmd\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@            }@@@",
+      "@@@STEP_LOG_LINE@second.cfg@          }@@@",
+      "@@@STEP_LOG_LINE@second.cfg@        }@@@",
+      "@@@STEP_LOG_LINE@second.cfg@      }@@@",
+      "@@@STEP_LOG_LINE@second.cfg@      actions {@@@",
+      "@@@STEP_LOG_LINE@second.cfg@        add_file {@@@",
+      "@@@STEP_LOG_LINE@second.cfg@          name: \"add_psovercom\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@          src {@@@",
+      "@@@STEP_LOG_LINE@second.cfg@            git_src {@@@",
+      "@@@STEP_LOG_LINE@second.cfg@              repo: \"https://chrome-internal.googlesource.com/infra/infra_internal\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@              ref: \"HEAD\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@              src: \"ccompute/images/wib_win10/PSOverCom.ps1\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@            }@@@",
+      "@@@STEP_LOG_LINE@second.cfg@          }@@@",
+      "@@@STEP_LOG_LINE@second.cfg@        }@@@",
+      "@@@STEP_LOG_LINE@second.cfg@      }@@@",
+      "@@@STEP_LOG_LINE@second.cfg@      actions {@@@",
+      "@@@STEP_LOG_LINE@second.cfg@        add_file {@@@",
+      "@@@STEP_LOG_LINE@second.cfg@          name: \"add_startnet\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@          src {@@@",
+      "@@@STEP_LOG_LINE@second.cfg@            git_src {@@@",
+      "@@@STEP_LOG_LINE@second.cfg@              repo: \"https://chrome-internal.googlesource.com/infra/infra_internal\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@              ref: \"HEAD\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@              src: \"ccompute/images/wib_win10/startnet.cmd\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@            }@@@",
+      "@@@STEP_LOG_LINE@second.cfg@          }@@@",
+      "@@@STEP_LOG_LINE@second.cfg@        }@@@",
+      "@@@STEP_LOG_LINE@second.cfg@      }@@@",
+      "@@@STEP_LOG_LINE@second.cfg@      actions {@@@",
+      "@@@STEP_LOG_LINE@second.cfg@        add_file {@@@",
+      "@@@STEP_LOG_LINE@second.cfg@          name: \"add_psovercom\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@          src {@@@",
+      "@@@STEP_LOG_LINE@second.cfg@            git_src {@@@",
+      "@@@STEP_LOG_LINE@second.cfg@              repo: \"https://chrome-internal.googlesource.com/infra/infra_internal\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@              ref: \"HEAD\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@              src: \"ccompute/images/wib_win10/PSOverCom.ps1\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@            }@@@",
+      "@@@STEP_LOG_LINE@second.cfg@          }@@@",
+      "@@@STEP_LOG_LINE@second.cfg@        }@@@",
+      "@@@STEP_LOG_LINE@second.cfg@      }@@@",
+      "@@@STEP_LOG_LINE@second.cfg@      actions {@@@",
+      "@@@STEP_LOG_LINE@second.cfg@        add_file {@@@",
+      "@@@STEP_LOG_LINE@second.cfg@          name: \"add_startnet\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@          src {@@@",
+      "@@@STEP_LOG_LINE@second.cfg@            git_src {@@@",
+      "@@@STEP_LOG_LINE@second.cfg@              repo: \"https://chrome-internal.googlesource.com/infra/infra_internal\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@              ref: \"HEAD\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@              src: \"ccompute/images/wib_win10/startnet.cmd\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@            }@@@",
+      "@@@STEP_LOG_LINE@second.cfg@          }@@@",
+      "@@@STEP_LOG_LINE@second.cfg@        }@@@",
+      "@@@STEP_LOG_LINE@second.cfg@      }@@@",
+      "@@@STEP_LOG_LINE@second.cfg@      actions {@@@",
+      "@@@STEP_LOG_LINE@second.cfg@        add_file {@@@",
+      "@@@STEP_LOG_LINE@second.cfg@          name: \"add_startnet\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@          src {@@@",
+      "@@@STEP_LOG_LINE@second.cfg@            git_src {@@@",
+      "@@@STEP_LOG_LINE@second.cfg@              repo: \"https://chrome-internal.googlesource.com/infra/infra_internal\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@              ref: \"HEAD\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@              src: \"ccompute/images/wib_win10/startnet.cmd\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@            }@@@",
+      "@@@STEP_LOG_LINE@second.cfg@          }@@@",
+      "@@@STEP_LOG_LINE@second.cfg@        }@@@",
+      "@@@STEP_LOG_LINE@second.cfg@      }@@@",
+      "@@@STEP_LOG_LINE@second.cfg@    }@@@",
+      "@@@STEP_LOG_LINE@second.cfg@  }@@@",
+      "@@@STEP_LOG_LINE@second.cfg@}@@@",
+      "@@@STEP_LOG_END@second.cfg@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "name": "Initialize the config engine"
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[CACHE]\\Pkgs\\CIPDPkgs"
+    ],
+    "infra_step": true,
+    "name": "Initialize the config engine.Ensure [CACHE]\\Pkgs\\CIPDPkgs",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[CACHE]\\Pkgs\\GITPkgs"
+    ],
+    "infra_step": true,
+    "name": "Initialize the config engine.Ensure [CACHE]\\Pkgs\\GITPkgs",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[CACHE]\\Pkgs\\GCSPkgs"
+    ],
+    "infra_step": true,
+    "name": "Initialize the config engine.Ensure [CACHE]\\Pkgs\\GCSPkgs",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[CACHE]\\Pkgs\\GCSPkgs\\chrome-gce-images\\WIB-WIM"
+    ],
+    "infra_step": true,
+    "name": "Initialize the config engine.Ensure [CACHE]\\Pkgs\\GCSPkgs\\chrome-gce-images\\WIB-WIM",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[CLEANUP]\\configs"
+    ],
+    "infra_step": true,
+    "name": "Initialize the config engine.Ensure [CLEANUP]\\configs",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[CLEANUP]\\test_cust\\workdir"
+    ],
+    "infra_step": true,
+    "name": "Ensure [CLEANUP]\\test_cust\\workdir"
+  },
+  {
+    "cmd": [],
+    "name": "Process the customizations",
+    "~followup_annotations": [
+      "@@@STEP_EXCEPTION@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "name": "Process the customizations.Pin resources from test_cust",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_EXCEPTION@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[depot_tools::gitiles]\\resources\\gerrit_client.py",
+      "--json-file",
+      "/path/to/tmp/json",
+      "--url",
+      "https://chrome-internal.googlesource.com/infra/infra_internal/+log/HEAD/ccompute/images/wib_win10/PSOverCom.ps1",
+      "--format",
+      "json",
+      "--log-limit",
+      "0"
+    ],
+    "name": "Process the customizations.Pin resources from test_cust.gitiles log: HEAD/ccompute/images/wib_win10/PSOverCom.ps1",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@",
+      "@@@STEP_LOG_END@json.output (invalid)@@@",
+      "@@@STEP_LOG_LINE@json.output (exception)@No JSON object could be decoded@@@",
+      "@@@STEP_LOG_END@json.output (exception)@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "name": "RECIPE CRASH (Uncaught exception)",
+    "~followup_annotations": [
+      "@@@STEP_EXCEPTION@@@",
+      "The recipe has crashed at point 'Uncaught exception'!",
+      "",
+      "Traceback (most recent call last):",
+      "  File \"RECIPE_REPO[infra]/recipes/recipes/windows_image_builder/offline.py\", line 229, in RunSteps",
+      "    api.windows_scripts_executor.process_customizations(custs, {})",
+      "  File \"RECIPE_REPO[infra]/recipes/recipe_modules/windows_scripts_executor/api.py\", line 117, in process_customizations",
+      "    self.pin_customizations(pinnable_cust, ctx)",
+      "  File \"RECIPE_REPO[infra]/recipes/recipe_modules/windows_scripts_executor/api.py\", line 135, in pin_customizations",
+      "    cust.pin_sources(ctx)",
+      "  File \"RECIPE_REPO[infra]/recipes/recipe_modules/windows_scripts_executor/offline_winpe_customization.py\", line 56, in pin_sources",
+      "    helper.pin_src_from_action(action, self._source, ctx)",
+      "  File \"RECIPE_REPO[infra]/recipes/recipe_modules/windows_scripts_executor/helper.py\", line 36, in pin_src_from_action",
+      "    action.add_file.src.CopyFrom(sources.pin(action.add_file.src, ctx))",
+      "  File \"RECIPE_REPO[infra]/recipes/recipe_modules/windows_scripts_executor/sources.py\", line 51, in pin",
+      "    src.git_src.CopyFrom(self._git.pin_package(src.git_src))",
+      "  File \"RECIPE_REPO[infra]/recipes/recipe_modules/windows_scripts_executor/git_manager.py\", line 47, in pin_package",
+      "    commits, _ = self.m.gitiles.log(git_src.repo,",
+      "  File \"RECIPE_REPO[depot_tools]/recipes/recipe_modules/gitiles/api.py\", in log",
+      "    commits = step_result.json.output['log']",
+      "TypeError(''NoneType' object is not subscriptable')"
+    ]
+  },
+  {
+    "failure": {
+      "humanReason": "Uncaught Exception: TypeError(''NoneType' object is not subscriptable')"
+    },
+    "name": "$result"
+  }
+]
