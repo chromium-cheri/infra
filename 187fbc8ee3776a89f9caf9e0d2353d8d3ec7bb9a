@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77ade26d_9ada754b",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/proto_merge.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-11-07T01:02:35Z",
+      "side": 1,
+      "message": "\u003e We can, but clear list won\u0027t be much less complex than this since we still need to handle Message value recursively to find all lists. The only part we can remove is actually setting the value.\n\nAh, I see.\n\n\u003e \n\u003e \u003e  It also has the potential to get out of sync with the implementation in protobuf-go\n\u003e \n\u003e We only use public protoreflect APIs here. Are you concerning about protoreflect API change or merge behaviour change?\n\nI\u0027m thinking about whether the merge implementation may change, i.e. to fix bugs, improve performance, or add new features to protobuf. But maybe I am overthinking it.",
+      "parentUuid": "98382e89_82448f52",
+      "revId": "187fbc8ee3776a89f9caf9e0d2353d8d3ec7bb9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12494174_ed615efa",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Yes. This is the default implementation.",
       "parentUuid": "12494174_ed615efa",
+      "revId": "187fbc8ee3776a89f9caf9e0d2353d8d3ec7bb9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9e6e464_7b4a110e",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/proto_merge.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-11-07T01:02:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ef27a42b_86c89a60",
       "revId": "187fbc8ee3776a89f9caf9e0d2353d8d3ec7bb9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
