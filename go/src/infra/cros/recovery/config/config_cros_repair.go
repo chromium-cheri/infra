@@ -437,6 +437,12 @@ func crosRepairActions() map[string]*Action {
 			},
 			ExecName: "cros_cbi_is_present",
 		},
+		"Hardware Write Protection Is Disabled": {
+			Docs: []string{
+				"Checks if crossystem wpsw_cur is set to 0 (hardware write protection is disabled)",
+			},
+			ExecName: "cros_is_hardware_write_protection_disabled",
+		},
 		"Login UI is up": {
 			Docs: []string{
 				"Check the command 'stop ui' won't crash the DUT.",
