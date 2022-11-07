@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a41830a_4e6e780c",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-11-07T23:48:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c76300fa_59afbbe8",
+      "revId": "d510b06ac2dd80dfed1e1694bc5d87b47336646f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7e58a2a_241d595a",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfcd4bcb_a807015c",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-11-07T23:48:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a7e58a2a_241d595a",
+      "revId": "d510b06ac2dd80dfed1e1694bc5d87b47336646f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0722e787_9b9357ba",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-11-07T22:41:44Z",
       "side": 1,
       "message": "This break doesn\u0027t break the for loop.\n\nhttps://go.dev/ref/spec#Break_statements",
+      "revId": "d510b06ac2dd80dfed1e1694bc5d87b47336646f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59de47d9_a39bb94b",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-11-07T23:48:27Z",
+      "side": 1,
+      "message": "ack. I wonder if return is ok. or it\u0027s better to use label?",
+      "parentUuid": "0722e787_9b9357ba",
       "revId": "d510b06ac2dd80dfed1e1694bc5d87b47336646f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
