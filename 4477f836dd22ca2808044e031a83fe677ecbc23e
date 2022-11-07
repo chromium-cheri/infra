@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc2ab4c5_c54046c1",
+        "filename": "go/src/infra/cros/lab_inventory/deviceconfig/test_device_config_v2.jsonproto",
+        "patchSetId": 1
+      },
+      "lineNbr": 1341,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2022-11-07T23:07:11Z",
+      "side": 0,
+      "message": "We may want to add the new `frid` field to the test data: http://cs/chromeos_public/src/config/proto/chromiumos/config/api/design_config_id.proto;l\u003d22-26;rcl\u003d2a420c974934ac5d84f3e296820d21e0a3d91586.",
+      "range": {
+        "startLine": 1341,
+        "startChar": 13,
+        "endLine": 1341,
+        "endChar": 28
+      },
+      "revId": "4477f836dd22ca2808044e031a83fe677ecbc23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
