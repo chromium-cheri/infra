@@ -15,9 +15,19 @@ import (
 
 // restoreCBIContentsFromUFS restores CBI contents on the DUT by writing the CBI contents stored
 // in UFS to CBI EEPROM on the DUT.
-// TODO(b/235000813) Implement
 func restoreCBIContentsFromUFS(ctx context.Context, info *execs.ExecInfo) error {
-	return nil
+	runner := info.NewRunner(info.GetDut().Name)
+	if info.GetChromeos().GetCbi() == nil {
+		return errors.Reason("Restore CBI contents from UFS: Attempted to repair CBI contents but no previous CBI contents were found in UFS").Err()
+	}
+
+	cbiLocation, err := cbi.GetCBILocation(ctx, runner)
+	if err != nil {
+		return errors.Annotate(err, "Restore CBI contents from UFS").Err()
+	}
+
+	err = cbi.WriteCBIContents(ctx, runner, cbiLocation, info.GetChromeos().GetCbi())
+	return errors.Annotate(err, "Restore CBI contents from UFS").Err()
 }
 
 // ufsContainsCBIContents returns nil if CBI Contents were previously stored for
@@ -40,6 +50,7 @@ func ufsDoesNotContainCBIContents(ctx context.Context, info *execs.ExecInfo) err
 
 // cbiContentsMatch checks if the CBI contents on the DUT match what
 // was previously stored in UFS.
+// TODO(b/235000813) Implement
 func cbiContentsMatch(ctx context.Context, info *execs.ExecInfo) error {
 	runner := info.NewRunner(info.GetDut().Name)
 	dutCBI, err := cbi.GetCBIContents(ctx, runner)
