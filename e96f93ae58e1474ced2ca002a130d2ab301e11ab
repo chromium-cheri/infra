@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3c18aef_b06aabc1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-11-07T20:13:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "eb7c671e_5570a4a0",
+      "revId": "e96f93ae58e1474ced2ca002a130d2ab301e11ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36b4ef81_6bf19c90",
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "Yeah. But that would be using the API incorrectly. It will be none only if the customization has not been initialized/processed yet. Which needs to be done before using most of these APIs",
       "parentUuid": "36b4ef81_6bf19c90",
+      "range": {
+        "startLine": 148,
+        "startChar": 42,
+        "endLine": 148,
+        "endChar": 57
+      },
+      "revId": "e96f93ae58e1474ced2ca002a130d2ab301e11ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a0422e0_8401634f",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/offline_winpe_customization.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-11-07T20:13:50Z",
+      "side": 1,
+      "message": "Is there a catch for incorrect API usage?",
+      "parentUuid": "7293e7fc_78bf0ee9",
       "range": {
         "startLine": 148,
         "startChar": 42,
