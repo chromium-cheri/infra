@@ -52,6 +52,24 @@
       "parentUuid": "e378c18d_67ed1e48",
       "revId": "80c1b4fbd22295076df921f6152abfbe9e977dc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3525eac6_1223a1d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-11-07T19:21:20Z",
+      "side": 1,
+      "message": "We do some validation on the server side, namely rejecting cases where the user provides an explicit name instead of an empty name (Karte generates names based on timestamps). There might be other sorts of validation too.\n\nIn general, though, no, Karte does not do much validation of the incoming data. That\u0027s because calling Karte \"out of contract\" (i.e. giving it unrealistic data) means that something is wrong with the repair job and we want to preserve that so that we can investigate the repair job.",
+      "parentUuid": "b1cbd0ac_2b90cd72",
+      "revId": "80c1b4fbd22295076df921f6152abfbe9e977dc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
