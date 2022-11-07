@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6889b3a4_67c88aca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-11-07T19:10:16Z",
+      "side": 1,
+      "message": "Is it valid to have an action with only `model` and `board` specified. What does that action mean?",
+      "revId": "80c1b4fbd22295076df921f6152abfbe9e977dc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
