@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6efd1c9f_b532d6a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-11-07T23:59:31Z",
+      "side": 1,
+      "message": "SGTM % nit on documentation.",
+      "revId": "3b507c56f33e3c831ee3b32a926d72dab31576d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29c92de4_e8dfa9d5",
@@ -32,6 +49,24 @@
       "side": 1,
       "message": "They can \"replace\" it with `shivas replace chameleon -dut {d} -hostname {h2} -type {t3} -rpm {r1} -rpm-outlet {o1}`. Or they can also delete then add.",
       "parentUuid": "29c92de4_e8dfa9d5",
+      "revId": "3b507c56f33e3c831ee3b32a926d72dab31576d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1edbf7ec_28ba4526",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2149,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-11-07T23:59:31Z",
+      "side": 1,
+      "message": "I see, then maybe add more description in `Replace` above? E.g. \"Replace replaces the existing with the specified chameleon, which includes update existing chameleon\u0027s type or RPM information.\", otherwise it gives user impression that this is only used when replace to a new chameleon(e.g. hostname).",
+      "parentUuid": "57390500_1b29f268",
       "revId": "3b507c56f33e3c831ee3b32a926d72dab31576d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
