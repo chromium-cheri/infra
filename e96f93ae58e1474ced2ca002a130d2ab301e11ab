@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb7c671e_5570a4a0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-11-07T17:58:41Z",
+      "side": 1,
+      "message": "Not yet. I can only add tests if I have full stack working. Will come in a later CL",
+      "parentUuid": "841d3768_175131fd",
+      "revId": "e96f93ae58e1474ced2ca002a130d2ab301e11ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "36b4ef81_6bf19c90",
         "filename": "recipes/recipe_modules/windows_scripts_executor/offline_winpe_customization.py",
         "patchSetId": 5
@@ -31,6 +49,30 @@
       "writtenOn": "2022-10-04T18:59:24Z",
       "side": 1,
       "message": "Since `outputs` can be `None`, this may error, right?",
+      "range": {
+        "startLine": 148,
+        "startChar": 42,
+        "endLine": 148,
+        "endChar": 57
+      },
+      "revId": "e96f93ae58e1474ced2ca002a130d2ab301e11ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7293e7fc_78bf0ee9",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/offline_winpe_customization.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-11-07T17:58:41Z",
+      "side": 1,
+      "message": "Yeah. But that would be using the API incorrectly. It will be none only if the customization has not been initialized/processed yet. Which needs to be done before using most of these APIs",
+      "parentUuid": "36b4ef81_6bf19c90",
       "range": {
         "startLine": 148,
         "startChar": 42,
@@ -54,6 +96,30 @@
       "writtenOn": "2022-10-04T18:59:24Z",
       "side": 1,
       "message": "No return statement?",
+      "range": {
+        "startLine": 257,
+        "startChar": 2,
+        "endLine": 257,
+        "endChar": 19
+      },
+      "revId": "e96f93ae58e1474ced2ca002a130d2ab301e11ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d2ce58a_4a163beb",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/online_windows_customization.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-11-07T17:58:41Z",
+      "side": 1,
+      "message": "Good catch",
+      "parentUuid": "53beb483_71905a95",
       "range": {
         "startLine": 257,
         "startChar": 2,
