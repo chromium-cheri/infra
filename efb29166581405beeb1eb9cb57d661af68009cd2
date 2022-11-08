@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0eda5ba_7a51adab",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cbi/cbi.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-11-08T23:08:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53de9b86_f67dcca7",
+      "range": {
+        "startLine": 101,
+        "startChar": 14,
+        "endLine": 101,
+        "endChar": 17
+      },
+      "revId": "efb29166581405beeb1eb9cb57d661af68009cd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8297efc_27d94ee2",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "892de864_3a14b3da",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cbi/cbi.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-11-08T23:08:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8297efc_27d94ee2",
+      "range": {
+        "startLine": 106,
+        "startChar": 14,
+        "endLine": 106,
+        "endChar": 17
+      },
+      "revId": "efb29166581405beeb1eb9cb57d661af68009cd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cac48e31_a2dde0ff",
@@ -77,6 +125,24 @@
       "writtenOn": "2022-11-08T21:10:12Z",
       "side": 1,
       "message": "nit: do we want to print that match to debug and print the content? just ask.",
+      "revId": "efb29166581405beeb1eb9cb57d661af68009cd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a66fafd_09b9cb6c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cbi.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-11-08T23:08:43Z",
+      "side": 1,
+      "message": "Good idea. Also added a debug message for \"cbiContentsDoNotMatch\"",
+      "parentUuid": "cac48e31_a2dde0ff",
       "revId": "efb29166581405beeb1eb9cb57d661af68009cd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
