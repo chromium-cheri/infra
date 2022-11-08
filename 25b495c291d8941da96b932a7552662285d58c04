@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2eaf27d0_5cee425b",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-11-08T01:20:41Z",
+      "side": 1,
+      "message": "I was still not very happy with the AfterFunc solution since it create anohter goroutine implicitly which not fully under our control. Also two timers make it complex. So I\u0027d like to change the requirement a little bit.\n\nWhat we want is just rotation, we don\u0027t care too much it\u0027s every 24 hours or 25 hours. So we can just use one timer for this purpose, e.g.\n\n```\nvar oldClient *gsClient\nt :\u003d time.NewTimer(rotationPeriod)\nfor{\n  select {\n  case \u003c- t.C:\n    if oldClient \u003d\u003d nil{\n      // rotate the client here.\n      oldClient \u003d ...\n      t.Reset(oldClientGracePeriod)\n    } else {\n      // close the old Client here\n      oldClient \u003d nil\n      t.Reset(rotationPeriod)\n    }\n  case \u003c- ctx.Done():\n    if !t.Stop(){\n      \u003c- t.C\n    }\n    return\n  }\n}\n```",
+      "range": {
+        "startLine": 128,
+        "startChar": 15,
+        "endLine": 128,
+        "endChar": 24
+      },
+      "revId": "25b495c291d8941da96b932a7552662285d58c04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8fcf3685_8302c547",
         "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
         "patchSetId": 3
