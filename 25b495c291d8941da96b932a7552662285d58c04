@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fcf3685_8302c547",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-11-08T00:42:58Z",
+      "side": 1,
+      "message": "You cannot stop here, it will stop running the func to close the old client.\n\nWe also don\u0027t have to close all the timer created by AfterFunc, as long as they will be expire.\n\nPlease see my last comment that we only need to stop the time in the case of `ctx.Done()`.",
+      "revId": "25b495c291d8941da96b932a7552662285d58c04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
