@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ad43aa9_3e10a601",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2143,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-11-08T22:20:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0ee815bf_66a3b89e",
+      "range": {
+        "startLine": 2143,
+        "startChar": 15,
+        "endLine": 2143,
+        "endChar": 18
+      },
+      "revId": "eeabe569af104c802107bedf35664f1da565e29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08a43ab7_ec0ac62d",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-08T01:32:02Z",
       "side": 1,
       "message": "This type of logic should ideally be a transaction. This avoids the race conditions that might result if there is another process doing something on same dut/chameleon pair. For example two people might be running this command at the same time, it\u0027s unclear who will succeed and what state the DUT will be after both the commands are run. \n\nProper way to do this would be to create a new RPC for this that does the above logic in UFS service enclosed in a transaction. This will not stop two people from attempting to update the same DUT/chameleon at the same time. It will only ensure that one will be updated after the other. However, that will give us the confidence that the database is not left in an unexpected condition.",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 85
+      },
+      "revId": "eeabe569af104c802107bedf35664f1da565e29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63c0c411_b5e69ba8",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/chameleon.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-11-08T22:20:09Z",
+      "side": 1,
+      "message": "synced offline. Added a bug to track this.",
+      "parentUuid": "08a43ab7_ec0ac62d",
       "range": {
         "startLine": 105,
         "startChar": 0,
