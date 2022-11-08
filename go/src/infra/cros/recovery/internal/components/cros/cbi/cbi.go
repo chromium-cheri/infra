@@ -45,6 +45,13 @@ const (
 	// behavior, and may corrupt the CBI contents on the DUT.
 	readIncrement  = 64
 	writeIncrement = 8
+
+	// How long to wait between each call to `ectool i2cxfer`. Performing too
+	// many reads or writes too shortly after one another can exceed the
+	// maximum i2c transfer rate and result in dropped reads or writes. This delay
+	// is likely unnecessary due to delays in command invocation by the Paris
+	// framework, but it's good to be explicit.
+	transferDelayInMilliseconds = 250 * time.Millisecond
 )
 
 var readCBIRegex = regexp.MustCompile(`0x[[:xdigit:]]{1,2}|00`) // Match bytes printed in hex format (e.g. 00, 0x12, 0x3)
@@ -83,6 +90,7 @@ func buildCBILocation(locateCBIOutput string) (*CBILocation, error) {
 func ReadCBIContents(ctx context.Context, run components.Runner, cbiLocation *CBILocation) (*labapi.Cbi, error) {
 	hexContents := []string{}
 	for offset := 0; offset < cbiSize; offset += readIncrement {
+		time.Sleep(transferDelayInMilliseconds)
 		cbiContents, err := run(ctx, time.Second*10, transferCBICommand, cbiLocation.port, cbiLocation.address, strconv.Itoa(readIncrement), strconv.Itoa(offset))
 		if err != nil {
 			return nil, errors.Annotate(err, "read CBI contents: unable to read CBI contents").Err()
@@ -121,6 +129,7 @@ func WriteCBIContents(ctx context.Context, run components.Runner, cbiLocation *C
 		return errors.Annotate(err, "Write CBI contents").Err()
 	}
 	for offset := 0; offset < cbiSize; offset += writeIncrement {
+		time.Sleep(transferDelayInMilliseconds)
 		hexByteChunk := strings.Join(hexBytes[offset:offset+writeIncrement], " ")
 		writeResponse, err := run(ctx, time.Second*10, transferCBICommand, cbiLocation.port, cbiLocation.address, numBytesToReadDuringWrite, strconv.Itoa(offset), hexByteChunk)
 		if err != nil {
