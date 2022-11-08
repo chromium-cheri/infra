@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78fe9fa4_1128ba24",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-11-08T17:09:21Z",
+      "side": 1,
+      "message": "This method of escaping characters is, in my opinion, too reliant on the order in which they are processed.\n\nConsider looping through the string a character at a time.\n\nAlternatively, please break it into multiple assign and replace statements and include a comment explaining why we need to do the `\\` -\u003e `\\\\` substitution first.",
+      "range": {
+        "startLine": 409,
+        "startChar": 0,
+        "endLine": 417,
+        "endChar": 0
+      },
+      "revId": "8beb0e48c7d54022fbb83e3b494e48e585610f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
