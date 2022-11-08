@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f21af09f_d94fdf66",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-08T16:55:47Z",
+      "side": 1,
+      "message": "nit: if possible specify how this action will be used. for example if that is condition.",
+      "revId": "706858761cbaa1003f77c25b22cf46a4c8b86f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
