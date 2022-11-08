@@ -48,6 +48,14 @@ func ufsDoesNotContainCBIContents(ctx context.Context, info *execs.ExecInfo) err
 	return nil
 }
 
+// invalidateCBICache clears the current CBI cache to ensure that any existing
+// CBI contents are up to date. Will throw an error if something unexpected occurs,
+// but should otherwise always return nil.
+// TODO(seancarpenter): Implement
+func invalidateCBICache(ctx context.Context, info *execs.ExecInfo) error {
+	return nil
+}
+
 // cbiContentsMatch checks if the CBI contents on the DUT match what
 // was previously stored in UFS.
 func cbiContentsMatch(ctx context.Context, info *execs.ExecInfo) error {
@@ -115,5 +123,6 @@ func init() {
 	execs.Register("cros_ufs_contains_cbi_contents", ufsContainsCBIContents)
 	execs.Register("cros_ufs_does_not_contain_cbi_contents", ufsDoesNotContainCBIContents)
 	execs.Register("cros_cbi_is_present", cbiIsPresent)
+	execs.Register("cros_invalidate_cbi_cache", invalidateCBICache)
 	execs.Register("cros_backup_cbi", backupCBI)
 }
