@@ -51,6 +51,7 @@ type ActionEntity struct {
 	Model          string    `gae:"model"`
 	Board          string    `gae:"board"`
 	Restarts       int32     `gae:"restarts"`
+	RecoveredBy    string    `gae:"recovered_by"`
 	// Count the number of times that an action entity was modified by a request.
 	ModificationCount int32 `gae:"modification_count"`
 	// Deprecated fields!
