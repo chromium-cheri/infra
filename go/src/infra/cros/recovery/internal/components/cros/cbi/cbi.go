@@ -36,10 +36,15 @@ const (
 	transferCBICommand = "ectool i2cxfer"
 	cbiSize            = 256 // How many bytes of memory are stored in CBI.
 
-	// How many bytes can be read from CBI in a single operation.
-	// THIS VALUE SHOULD BE TREATED AS A HARD LIMIT. Exceeding this limit may
-	// result in undefined behavior.
-	readIncrement = 64
+	// How many bytes to read during our write operation. This is a quirk of the
+	// ectool i2cxfer API, and is always zero when writing.
+	numBytesToReadDuringWrite = "0"
+
+	// How many bytes can be read or written from CBI in a single operation.
+	// THESE VALUES ARE HARD LIMITS. Exceeding these may result in undefined
+	// behavior, and may corrupt the CBI contents on the DUT.
+	readIncrement  = 64
+	writeIncrement = 8
 )
 
 var readCBIRegex = regexp.MustCompile(`0x[[:xdigit:]]{1,2}|00`) // Match bytes printed in hex format (e.g. 00, 0x12, 0x3)
@@ -106,6 +111,23 @@ func GetCBIContents(ctx context.Context, run components.Runner) (*labapi.Cbi, er
 		return nil, err
 	}
 	return dutCBI, nil
+}
+
+// WriteCBIContents writes the provided CBI contents to the DUT in
+// writeIncrement sized chunks. Propagates any errors from `ectool i2cxfer`.
+func WriteCBIContents(ctx context.Context, run components.Runner, cbiLocation *CBILocation, cbi *labapi.Cbi) error {
+	hexBytes, err := parseBytesFromCBIContents(cbi.GetRawContents(), cbiSize)
+	if err != nil {
+		return errors.Annotate(err, "Write CBI contents").Err()
+	}
+	for offset := 0; offset < cbiSize; offset += writeIncrement {
+		hexByteChunk := strings.Join(hexBytes[offset:offset+writeIncrement], " ")
+		writeResponse, err := run(ctx, time.Second*10, transferCBICommand, cbiLocation.port, cbiLocation.address, numBytesToReadDuringWrite, strconv.Itoa(offset), hexByteChunk)
+		if err != nil {
+			return errors.Annotate(err, "Write CBI contents: unable to write CBI contents: %s", writeResponse).Err()
+		}
+	}
+	return nil
 }
 
 // parseBytesFromCBIContents reads <numBytesToRead> number of bytes from the
