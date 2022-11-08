@@ -19,10 +19,12 @@
     "lint": "tslint -p tsconfig.json"
   },
   "dependencies": {
-    "lit-element": "^2.0.0"
+    "jose": "4.10.0",
+    "lit-element": "^2.1.0"
   },
   "devDependencies": {
     "@types/gapi.auth2": "0.0.51",
+    "@types/google.accounts": "0.0.2",
     "@types/sinon": "^7.5.2",
     "tslint": "^5.18.0"
   }
