@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9bd547e_dd6d65c1",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-11-08T18:41:27Z",
+      "side": 1,
+      "message": "Done. Let me know if this was the wrong wait action to use.",
+      "parentUuid": "ff70c42b_0d744c00",
+      "range": {
+        "startLine": 402,
+        "startChar": 4,
+        "endLine": 402,
+        "endChar": 7
+      },
+      "revId": "3011c74a2029f1ac72d4644ab97d771e317d4301",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa25c9d1_dd722e09",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-08T17:03:59Z",
       "side": 1,
       "message": "nit: why do we verify that context is bad after recovery? wonder if that is extra and we can check it after reboot in  `\"Repair CBI\"`",
+      "range": {
+        "startLine": 415,
+        "startChar": 4,
+        "endLine": 415,
+        "endChar": 32
+      },
+      "revId": "3011c74a2029f1ac72d4644ab97d771e317d4301",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3140d7be_92e34ad4",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-11-08T18:41:27Z",
+      "side": 1,
+      "message": "This is listed as a dependency, so it runs before we execute the exec \"cros_restore_cbi_contents_from_ufs\", right?. This is supposed to be just an extra check to be certain that the CBI contents do not match before we restore contents from UFS. If for some reason they do already match, then the CBI is not corrupt, and there\u0027s nothing to do. \n\nGiven this is also a condition for \"Repair CBI\", and \"Repair CBI\" is the only action that calls \"Restore CBI contents from UFS\", this should not technically be necessary, but was included as an extra precaution in case the code changes in the future and multiple actions call \u0027Restore CBI contents from UFS\". \n\nLet me know what you think, hopefully that explanation clears everything up.",
+      "parentUuid": "aa25c9d1_dd722e09",
       "range": {
         "startLine": 415,
         "startChar": 4,
