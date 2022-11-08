@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d386be5b_71ec1162",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-11-08T18:59:37Z",
+      "side": 1,
+      "message": "sorry, forgot I moved from CC to reviewer\n\ngeneral approach seems fine, and I only did a partial code review",
+      "revId": "13cfe634e3bf6c0382ec7ede8049de5414c87064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28872999_c04ad0a7",
@@ -82,6 +99,29 @@
         "startChar": 38,
         "endLine": 21,
         "endChar": 39
+      },
+      "revId": "13cfe634e3bf6c0382ec7ede8049de5414c87064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09b7d1a2_fc1fa4a4",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cros_rootfs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-11-08T18:59:37Z",
+      "side": 1,
+      "message": "might as well just be \"HasPrefix\"? I can\u0027t imagine scenarios in which we get some odd path like /dev/something/else/dev/dm-is-not-verity, but I expect we wouldn\u0027t want to treat that as a DM-verity device.",
+      "range": {
+        "startLine": 23,
+        "startChar": 12,
+        "endLine": 23,
+        "endChar": 20
       },
       "revId": "13cfe634e3bf6c0382ec7ede8049de5414c87064",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
