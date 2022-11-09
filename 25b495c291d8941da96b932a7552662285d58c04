@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01481394_3c8a0049",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-11-09T01:41:51Z",
+      "side": 1,
+      "message": "ack. Let\u0027s rotating client and also rotating the time period.",
+      "parentUuid": "2eaf27d0_5cee425b",
+      "range": {
+        "startLine": 128,
+        "startChar": 15,
+        "endLine": 128,
+        "endChar": 24
+      },
+      "revId": "25b495c291d8941da96b932a7552662285d58c04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fcf3685_8302c547",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-11-08T00:42:58Z",
       "side": 1,
       "message": "You cannot stop here, it will stop running the func to close the old client.\n\nWe also don\u0027t have to close all the timer created by AfterFunc, as long as they will be expire.\n\nPlease see my last comment that we only need to stop the time in the case of `ctx.Done()`.",
+      "revId": "25b495c291d8941da96b932a7552662285d58c04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b81fe069_7e074e8d",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-11-09T01:41:51Z",
+      "side": 1,
+      "message": "synced offline. defer stop should work but we will not use AfterFunc.",
+      "parentUuid": "8fcf3685_8302c547",
       "revId": "25b495c291d8941da96b932a7552662285d58c04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
