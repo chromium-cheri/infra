@@ -20,14 +20,14 @@ import (
 	"infra/cros/cmd/cros-tool-runner/internal/docker"
 )
 
-func startService(ctx context.Context, d *docker.Docker, block bool, netbind bool) (*docker.Docker, error) {
+func startService(ctx context.Context, d *docker.Docker, block bool, netbind bool, service string) (*docker.Docker, error) {
 	if err := d.Remove(ctx); err != nil {
 		log.Printf("failed to clean up container %q. Error: %s", d.Name, err)
 	}
 	if err := d.Auth(ctx); err != nil {
 		return d, errors.Annotate(err, "start service").Err()
 	}
-	if err := d.Run(ctx, block, netbind); err != nil {
+	if err := d.Run(ctx, block, netbind, service); err != nil {
 		return d, errors.Annotate(err, "start service").Err()
 	}
 	return d, nil
