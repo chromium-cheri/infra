@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5af58ef_34932d7c",
+        "filename": "appengine/findit/handlers/code_coverage/create_file_coverage.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2022-11-09T08:28:12Z",
+      "side": 1,
+      "message": "This code has been removed",
+      "parentUuid": "75ce18da_be1a5e15",
+      "range": {
+        "startLine": 82,
+        "startChar": 29,
+        "endLine": 82,
+        "endChar": 46
+      },
+      "revId": "f06ac2d2a424fcea32fe20e45466d649e183d6d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0958c72a_4002a189",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-14T09:35:56Z",
       "side": 1,
       "message": "nit: `crbug.com` to make it open source friendly.",
+      "range": {
+        "startLine": 678,
+        "startChar": 15,
+        "endLine": 678,
+        "endChar": 20
+      },
+      "revId": "f06ac2d2a424fcea32fe20e45466d649e183d6d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bcc43bf_65426c0e",
+        "filename": "appengine/findit/handlers/code_coverage/process_coverage.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2022-11-09T08:28:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0958c72a_4002a189",
       "range": {
         "startLine": 678,
         "startChar": 15,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b54bee6_3d6c41f3",
+        "filename": "appengine/findit/handlers/code_coverage/utils.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2022-11-09T08:28:12Z",
+      "side": 1,
+      "message": "This code is removed",
+      "parentUuid": "aa254c68_48a3efa8",
+      "range": {
+        "startLine": 234,
+        "startChar": 32,
+        "endLine": 234,
+        "endChar": 38
+      },
+      "revId": "f06ac2d2a424fcea32fe20e45466d649e183d6d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51bbb0f3_ad730ccf",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b09ef30b_e44914b0",
+        "filename": "appengine/findit/handlers/code_coverage/utils.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2022-11-09T08:28:12Z",
+      "side": 1,
+      "message": "Code is removed",
+      "parentUuid": "51bbb0f3_ad730ccf",
+      "range": {
+        "startLine": 241,
+        "startChar": 6,
+        "endLine": 241,
+        "endChar": 13
+      },
+      "revId": "f06ac2d2a424fcea32fe20e45466d649e183d6d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92afae9b_a13848c6",
@@ -106,6 +202,30 @@
       "writtenOn": "2022-10-14T09:35:56Z",
       "side": 1,
       "message": "Might this produce index error?",
+      "range": {
+        "startLine": 273,
+        "startChar": 42,
+        "endLine": 273,
+        "endChar": 54
+      },
+      "revId": "f06ac2d2a424fcea32fe20e45466d649e183d6d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f38fc7f_038dea8b",
+        "filename": "appengine/findit/handlers/code_coverage/utils.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2022-11-09T08:28:12Z",
+      "side": 1,
+      "message": "Code is removed",
+      "parentUuid": "92afae9b_a13848c6",
       "range": {
         "startLine": 273,
         "startChar": 42,
