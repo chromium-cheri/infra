@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3df03d2_c14745cc",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-11-09T18:16:21Z",
+      "side": 1,
+      "message": "nit:\n\n    if err :\u003d oldClient.close(); err!\u003d nil {\n       ...\n    }",
+      "revId": "e9bb3bb3d6a7811dc79c84d1be4de3c1fa038d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
