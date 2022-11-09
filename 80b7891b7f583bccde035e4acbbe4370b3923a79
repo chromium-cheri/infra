@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "408aacba_4725d041",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cbi/cbi.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-11-09T00:27:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccef065b_59a9fdf0",
+      "range": {
+        "startLine": 121,
+        "startChar": 31,
+        "endLine": 121,
+        "endChar": 32
+      },
+      "revId": "80b7891b7f583bccde035e4acbbe4370b3923a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "694aaa55_ecd8f9d7",
@@ -64,6 +88,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5472af26_617a78ba",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cbi/cbi.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-11-09T00:27:19Z",
+      "side": 1,
+      "message": "Turned into a constant. There are a lot of existing places that should use this newly created constant. Will address in a future CL.",
+      "parentUuid": "b379cc14_e4e937e7",
+      "range": {
+        "startLine": 125,
+        "startChar": 33,
+        "endLine": 125,
+        "endChar": 47
+      },
+      "revId": "80b7891b7f583bccde035e4acbbe4370b3923a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5f3e0ee_58d16ed6",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cbi/cbi.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-11-09T00:27:19Z",
+      "side": 1,
+      "message": "Added a comment with an example command and moved the consts for writing into the function.",
+      "parentUuid": "694aaa55_ecd8f9d7",
+      "revId": "80b7891b7f583bccde035e4acbbe4370b3923a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09208d33_64727c1c",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-11-08T21:17:13Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 127,
+        "startChar": 32,
+        "endLine": 127,
+        "endChar": 33
+      },
+      "revId": "80b7891b7f583bccde035e4acbbe4370b3923a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4f3d452_fddb5b47",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cbi/cbi.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-11-09T00:27:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09208d33_64727c1c",
       "range": {
         "startLine": 127,
         "startChar": 32,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7c4995c_d37668ea",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cbi.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-11-09T00:27:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74bb3999_151b817c",
+      "range": {
+        "startLine": 21,
+        "startChar": 24,
+        "endLine": 21,
+        "endChar": 25
+      },
+      "revId": "80b7891b7f583bccde035e4acbbe4370b3923a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5981d16_a59118ea",
@@ -133,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e77d376a_338bd6d3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cbi.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-11-09T00:27:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5981d16_a59118ea",
+      "range": {
+        "startLine": 26,
+        "startChar": 31,
+        "endLine": 26,
+        "endChar": 32
+      },
+      "revId": "80b7891b7f583bccde035e4acbbe4370b3923a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c636f0b9_31f98492",
@@ -146,6 +284,30 @@
       "writtenOn": "2022-11-08T21:17:13Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 30,
+        "startChar": 30,
+        "endLine": 30,
+        "endChar": 31
+      },
+      "revId": "80b7891b7f583bccde035e4acbbe4370b3923a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cb44913_4bb3c561",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cbi.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-11-09T00:27:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c636f0b9_31f98492",
       "range": {
         "startLine": 30,
         "startChar": 30,
