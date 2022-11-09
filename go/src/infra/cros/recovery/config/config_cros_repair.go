@@ -398,6 +398,7 @@ func crosRepairActions() map[string]*Action {
 			},
 			Dependencies: []string{
 				"Restore CBI contents from UFS",
+				"Invalidate CBI cache",
 				"Simple reboot",
 				"Wait to be SSHable (normal boot)",
 				"CBI contents match",
@@ -428,6 +429,15 @@ func crosRepairActions() map[string]*Action {
 			},
 			ExecName:               "cros_backup_cbi",
 			AllowFailAfterRecovery: true,
+		},
+		"Invalidate CBI cache": {
+			Docs: []string{
+				"Invalidate the current CBI cache to ensure that any existing contents are up to date.",
+			},
+			Dependencies: []string{
+				"CBI is present",
+			},
+			ExecName: "cros_invalidate_cbi_cache",
 		},
 		"CBI contents match": {
 			Docs: []string{

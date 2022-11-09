@@ -36,10 +36,15 @@ const (
 	transferCBICommand = "ectool i2cxfer"
 	cbiSize            = 256 // How many bytes of memory are stored in CBI.
 
-	// How many bytes can be read from CBI in a single operation.
-	// THIS VALUE SHOULD BE TREATED AS A HARD LIMIT. Exceeding this limit may
-	// result in undefined behavior.
-	readIncrement = 64
+	// How many bytes to read during our write operation. This is a quirk of the
+	// ectool i2cxfer API, and is always zero when writing.
+	numBytesToReadDuringWrite = "0"
+
+	// How many bytes can be read or written from CBI in a single operation.
+	// THESE VALUES ARE HARD LIMITS. Exceeding these may result in undefined
+	// behavior, and may corrupt the CBI contents on the DUT.
+	readIncrement  = 64
+	writeIncrement = 8
 
 	// How long to wait between each call to `ectool i2cxfer`. Performing too
 	// many reads or writes too shortly after one another can exceed the
@@ -90,7 +95,6 @@ func buildCBILocation(locateCBIOutput string) (*CBILocation, error) {
 func ReadCBIContents(ctx context.Context, run components.Runner, cbiLocation *CBILocation) (*labapi.Cbi, error) {
 	hexContents := []string{}
 	for offset := 0; offset < cbiSize; offset += readIncrement {
-		// Wait briefly to ensure we don't exceed the maximum transfer rate.
 		time.Sleep(transferDelayInMilliseconds)
 		cbiContents, err := run(ctx, time.Second*10, transferCBICommand, cbiLocation.port, cbiLocation.address, strconv.Itoa(readIncrement), strconv.Itoa(offset))
 		if err != nil {
@@ -140,7 +144,6 @@ func WriteCBIContents(ctx context.Context, run components.Runner, cbiLocation *C
 		return errors.Annotate(err, "write CBI contents").Err()
 	}
 	for offset := 0; offset < cbiSize; offset += writeIncrement {
-		// Wait briefly to ensure we don't exceed the maximum transfer rate.
 		time.Sleep(transferDelayInMilliseconds)
 		hexByteChunk := strings.Join(hexBytes[offset:offset+writeIncrement], " ")
 		// Sample command:ectool i2cxfer 0 0x50 0 0 0x43 0x42 0x49 0x98 00 00 0x2f 00
