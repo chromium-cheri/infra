@@ -46,6 +46,30 @@
       },
       "revId": "de06d0bddae56b608cda163bb6800d4174f5fe48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14c766e0_81396831",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cbi/cbi.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-09T01:44:31Z",
+      "side": 1,
+      "message": "please correct me if I mistaken: `256/8 \u003d 32 minutes` timeout to flash CBI. if regular it takes 10 seconds then let set 5-10 seconds for 8 bytes, will it work?\nOr can we increase how many bytes we can write from one attempt?",
+      "parentUuid": "93c0f388_d51facbd",
+      "range": {
+        "startLine": 48,
+        "startChar": 35,
+        "endLine": 48,
+        "endChar": 51
+      },
+      "revId": "de06d0bddae56b608cda163bb6800d4174f5fe48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
