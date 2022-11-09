@@ -1,6 +1,11 @@
 # infra.git repository
+foo
+foo2
+foo3
 
 Welcome to the Chrome Infra repository!
+extbar
+extbar2
 
 Wondering where to start? Check out [General Chrome Infrastructure
 documentation](doc/index.md). In particular, to check out this repo and the rest
