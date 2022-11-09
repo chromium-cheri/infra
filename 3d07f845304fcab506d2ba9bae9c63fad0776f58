@@ -22,6 +22,30 @@
       },
       "revId": "3d07f845304fcab506d2ba9bae9c63fad0776f58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "988145ec_14186d3a",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cbi/cbi.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-11-09T20:24:37Z",
+      "side": 1,
+      "message": "Added comments at each sleep to indicate why we\u0027re sleeping.",
+      "parentUuid": "678abb10_ce792fdc",
+      "range": {
+        "startLine": 93,
+        "startChar": 13,
+        "endLine": 93,
+        "endChar": 40
+      },
+      "revId": "3d07f845304fcab506d2ba9bae9c63fad0776f58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
