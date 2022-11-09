@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc191a76_3b1e84e5",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/audit_duts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-11-09T18:36:44Z",
+      "side": 1,
+      "message": "Consider adding the ability to schedule a legacy repair to mallet, just in case we need to do it.",
+      "revId": "3128d952ee6c2615721f536e940bb3bc9921f33a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a184629_1253fa14",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/audit_duts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-11-09T18:36:44Z",
+      "side": 1,
+      "message": "Please use the heuristics function for this.\n\nIf you think the heuristics function does not do enough (like it doesn\u0027t strip `.cros` or something), please, in a separate CL, modify the heuristics code so it\u0027s in one place.\n\n```\nheuristics.NormalizeBotNameToDeviceName\n```",
+      "revId": "3128d952ee6c2615721f536e940bb3bc9921f33a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
