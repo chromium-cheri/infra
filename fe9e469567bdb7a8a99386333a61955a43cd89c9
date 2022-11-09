@@ -22,6 +22,30 @@
       },
       "revId": "fe9e469567bdb7a8a99386333a61955a43cd89c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03a62878_f97a5ef6",
+        "filename": "appengine/findit/handlers/code_coverage/create_file_coverage.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2022-11-09T16:41:16Z",
+      "side": 1,
+      "message": "Good catch. Done",
+      "parentUuid": "20ad28d3_54d6a4a3",
+      "range": {
+        "startLine": 128,
+        "startChar": 12,
+        "endLine": 139,
+        "endChar": 35
+      },
+      "revId": "fe9e469567bdb7a8a99386333a61955a43cd89c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
