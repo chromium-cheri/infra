@@ -507,3 +507,61 @@ class SummaryCoverageData(ndb.Model):
         cls, '%s$%s$%s$%s$%s$%s' %
         (server_host, project, ref, revision, data_type, path))
     return legacy_key_v1.get()
+
+
+class FileCoverageByAuthor(ndb.Model):
+  """Represents the code coverage data of a file grouped by author.
+
+  File can be from a dependency checkout, and it can be a generated file instead
+  of a source file checked into the repo.
+  """
+
+  # The Gitiles commit.
+  gitiles_commit = ndb.StructuredProperty(
+      GitilesCommit, indexed=True, required=True)
+
+  bucket = ndb.StringProperty(indexed=True, required=True)
+  builder = ndb.StringProperty(indexed=True, required=True)
+
+  # Source absolute file path.
+  path = ndb.StringProperty(indexed=True, required=True)
+
+  # email of the committer e.g. janedoe@google.com
+  author = ndb.StringProperty(indexed=True, required=True)
+
+  total_lines = ndb.IntegerProperty(required=True)
+  covered_lines = ndb.IntegerProperty(required=True)
+
+  @classmethod
+  def _CreateKey(cls, server_host, project, ref, revision, bucket, builder,
+                 path, author):
+    return ndb.Key(
+        cls, '%s$%s$%s$%s$%s$%s$%s$%s' %
+        (server_host, project, ref, revision, bucket, builder, path, author))
+
+  @classmethod
+  def Create(cls, server_host, project, ref, revision, bucket, builder, path,
+             author, total_lines, covered_lines):
+    assert path.startswith('//'), 'File path must start with "//"'
+
+    key = cls._CreateKey(server_host, project, ref, revision, bucket, builder,
+                         path, author)
+    gitiles_commit = GitilesCommit(
+        server_host=server_host, project=project, ref=ref, revision=revision)
+    return cls(
+        key=key,
+        gitiles_commit=gitiles_commit,
+        bucket=bucket,
+        builder=builder,
+        path=path,
+        author=author,
+        total_lines=total_lines,
+        covered_lines=covered_lines)
+
+  @classmethod
+  def Get(cls, server_host, project, ref, revision, bucket, builder, path,
+          author):
+    entity = cls._CreateKey(server_host, project, ref, revision, bucket,
+                            builder, path, author).get()
+
+    return entity
