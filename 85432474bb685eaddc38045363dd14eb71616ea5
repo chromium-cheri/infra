@@ -63,6 +63,30 @@
       },
       "revId": "85432474bb685eaddc38045363dd14eb71616ea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13a23d1e_7816e38e",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-09T20:46:27Z",
+      "side": 1,
+      "message": "recovery actions cannot have conditions, as any of them fail then recovery will be counted as passed/success.",
+      "parentUuid": "985511f7_63cfdd24",
+      "range": {
+        "startLine": 393,
+        "startChar": 3,
+        "endLine": 393,
+        "endChar": 7
+      },
+      "revId": "85432474bb685eaddc38045363dd14eb71616ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
