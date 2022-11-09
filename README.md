@@ -1,4 +1,6 @@
 # infra.git repository
+foo
+foo2
 
 Welcome to the Chrome Infra repository!
 
