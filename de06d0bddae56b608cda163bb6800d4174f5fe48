@@ -70,6 +70,30 @@
       },
       "revId": "de06d0bddae56b608cda163bb6800d4174f5fe48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "438edee5_863f3540",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cbi/cbi.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-11-09T17:50:39Z",
+      "side": 1,
+      "message": "You are correct. It could take up to 32 minutes to complete, but in practice much quicker for 99.99% of writes/reads (it either completes near instantly, or it errors out after 1 minute of not hearing back from the DUT). I\u0027ll adjust this to 10 seconds to minimize the worst possible outcome.\n\nUnfortunately the 8 byte limit is a hard limitation of the `ectool i2cxfer` tool, and cannot be increased.",
+      "parentUuid": "14c766e0_81396831",
+      "range": {
+        "startLine": 48,
+        "startChar": 35,
+        "endLine": 48,
+        "endChar": 51
+      },
+      "revId": "de06d0bddae56b608cda163bb6800d4174f5fe48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
