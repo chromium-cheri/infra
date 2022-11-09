@@ -9,6 +9,16 @@ set -o pipefail
 
 PREFIX="$1"
 
+# TODO(fancl): Add support for host dependencies in 3pp spec
+function sed {
+  if [[ -f /usr/bin/sed ]]; then
+    /usr/bin/sed "$@"
+  else
+    /bin/sed "$@"
+  fi
+}
+export -f sed
+
 ./configure --enable-static --disable-shared \
   --prefix "$PREFIX" \
   --host "$CROSS_TRIPLE"
