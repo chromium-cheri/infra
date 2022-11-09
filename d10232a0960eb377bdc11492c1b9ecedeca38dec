@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62893e88_8fde6edb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-11-09T17:32:36Z",
+      "side": 1,
+      "message": "Do we need to remove this? Is there no use-cases that may come up in future? I don\u0027t see any harm keeping this in case there are some use-cases in future.",
+      "revId": "d10232a0960eb377bdc11492c1b9ecedeca38dec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
