@@ -22,6 +22,30 @@
       },
       "revId": "de06d0bddae56b608cda163bb6800d4174f5fe48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93c0f388_d51facbd",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cbi/cbi.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-11-09T01:06:02Z",
+      "side": 1,
+      "message": "Refactored to just use `time.Minute`. Yes, this is how much time is given to write 8 bytes. There are 256 bytes in total. With a 250ms delay between each read/write (added in a CL farther down the chain) it takes about 10 seconds to write the full contents. Reads can be done in 64 bit increments, and as such take about 2 seconds to complete a full read of CBI contents. Any suggestions or concerns?",
+      "parentUuid": "d99f1e15_bebd2136",
+      "range": {
+        "startLine": 48,
+        "startChar": 35,
+        "endLine": 48,
+        "endChar": 51
+      },
+      "revId": "de06d0bddae56b608cda163bb6800d4174f5fe48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
