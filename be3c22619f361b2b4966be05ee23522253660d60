@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0ac8bda_78c91236",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-11-09T04:26:14Z",
+      "side": 1,
+      "message": "This unfortunately leaves us with no testing of any error cases :-(\n\nI wonder if we could put it behind a command-line flag or environment variable, so that folks can run these tests manually if changing the relevant code?\n\nIt\u0027s too bad SSL tests are so annoying to get to run locally.",
+      "revId": "be3c22619f361b2b4966be05ee23522253660d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
