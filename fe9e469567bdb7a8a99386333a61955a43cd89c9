@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20ad28d3_54d6a4a3",
+        "filename": "appengine/findit/handlers/code_coverage/create_file_coverage.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2022-11-09T13:54:36Z",
+      "side": 1,
+      "message": "Should this be outside the most inner for loop?",
+      "range": {
+        "startLine": 128,
+        "startChar": 12,
+        "endLine": 139,
+        "endChar": 35
+      },
+      "revId": "fe9e469567bdb7a8a99386333a61955a43cd89c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
