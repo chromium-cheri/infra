@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b539118_e5d1f16e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-11-09T00:43:30Z",
+      "side": 1,
+      "message": "recipes",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 7
+      },
+      "revId": "40b54e83d5b0db8273b61c1f7219c43d74784fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8abaa1c5_8e06ffb3",
+        "filename": "recipes/recipes/infra_frontend_tester.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-11-09T00:43:30Z",
+      "side": 1,
+      "message": "I\u0027m curious why this is needed but not on the next line?",
+      "range": {
+        "startLine": 28,
+        "startChar": 36,
+        "endLine": 28,
+        "endChar": 53
+      },
+      "revId": "40b54e83d5b0db8273b61c1f7219c43d74784fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb3fe05c_4a1d63cb",
+        "filename": "recipes/recipes/infra_frontend_tester.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-11-09T00:43:30Z",
+      "side": 1,
+      "message": "nit-nit: I don\u0027t think parentheses are needed. same on L44",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 6
+      },
+      "revId": "40b54e83d5b0db8273b61c1f7219c43d74784fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
