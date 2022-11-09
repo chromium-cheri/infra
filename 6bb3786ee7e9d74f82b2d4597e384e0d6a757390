@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3ad12d8_45120f8f",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-11-09T17:47:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c5ab97e5_fcd9d1a3",
+      "revId": "6bb3786ee7e9d74f82b2d4597e384e0d6a757390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28a7d99c_68f83618",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af9f2bed_9f604f82",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-11-09T17:47:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "28a7d99c_68f83618",
+      "revId": "6bb3786ee7e9d74f82b2d4597e384e0d6a757390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbf535f9_87c19575",
@@ -48,6 +84,30 @@
       "writtenOn": "2022-11-09T16:48:56Z",
       "side": 1,
       "message": "Do we close it?",
+      "range": {
+        "startLine": 141,
+        "startChar": 6,
+        "endLine": 141,
+        "endChar": 15
+      },
+      "revId": "6bb3786ee7e9d74f82b2d4597e384e0d6a757390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f3ae7f7_e8af4f52",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-11-09T17:47:27Z",
+      "side": 1,
+      "message": "It says Old client closed. We must have close it no? Thanks for catching it!",
+      "parentUuid": "fbf535f9_87c19575",
       "range": {
         "startLine": 141,
         "startChar": 6,
