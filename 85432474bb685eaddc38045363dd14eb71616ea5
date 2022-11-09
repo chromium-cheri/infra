@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85350240_f3c0509e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-09T00:05:45Z",
+      "side": 1,
+      "message": "please rebase as belong cls had a lot changes.",
+      "revId": "85432474bb685eaddc38045363dd14eb71616ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78d658db_b68d6ee7",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-09T00:05:45Z",
+      "side": 1,
+      "message": "nit: if that is recovery action then conditions need to be provided as dependencies, so if any of them fail we can say that recovery did not worked",
+      "range": {
+        "startLine": 393,
+        "startChar": 3,
+        "endLine": 393,
+        "endChar": 7
+      },
+      "revId": "85432474bb685eaddc38045363dd14eb71616ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
