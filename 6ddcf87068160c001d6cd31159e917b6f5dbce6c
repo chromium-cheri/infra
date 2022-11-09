@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc76b6e5_ae72b082",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-11-09T21:14:19Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "6ddcf87068160c001d6cd31159e917b6f5dbce6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d140a1ed_2481c2c5",
+        "filename": "go/src/infra/appengine/drone-queen/internal/frontend/queen.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-11-09T21:14:19Z",
+      "side": 1,
+      "message": "also fix last/earliest in var name",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 10
+      },
+      "revId": "6ddcf87068160c001d6cd31159e917b6f5dbce6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "754f8f06_235fa5e1",
+        "filename": "go/src/infra/appengine/drone-queen/internal/frontend/queen.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-11-09T21:14:19Z",
+      "side": 1,
+      "message": "nit: don\u0027t need \"/last\"",
+      "range": {
+        "startLine": 150,
+        "startChar": 79,
+        "endLine": 150,
+        "endChar": 84
+      },
+      "revId": "6ddcf87068160c001d6cd31159e917b6f5dbce6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f38516b_e431dcc7",
+        "filename": "go/src/infra/appengine/drone-queen/internal/queries/metrics.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-11-09T21:14:19Z",
+      "side": 1,
+      "message": "you can use `ac` as a shorter local var to avoid the name conflict",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 13
+      },
+      "revId": "6ddcf87068160c001d6cd31159e917b6f5dbce6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
