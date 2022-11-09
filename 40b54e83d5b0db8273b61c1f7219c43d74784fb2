@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "68df1c5f_30aaa8f9",
+        "filename": "recipes/recipes/infra_frontend_tester.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-11-09T00:47:14Z",
+      "side": 1,
+      "message": "generally gclient configs do not have `-` but they contain `_` I have seen that all projects with `-` have a `_` in their `gclient` configs such as luci-go, which is translated to `luci_go` in the `gclient` config.",
+      "parentUuid": "8abaa1c5_8e06ffb3",
+      "range": {
+        "startLine": 28,
+        "startChar": 36,
+        "endLine": 28,
+        "endChar": 53
+      },
+      "revId": "40b54e83d5b0db8273b61c1f7219c43d74784fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb3fe05c_4a1d63cb",
         "filename": "recipes/recipes/infra_frontend_tester.py",
         "patchSetId": 1
