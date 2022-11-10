@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6de1b16a_17d0dd50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2022-11-10T22:25:08Z",
+      "side": 1,
+      "message": "Yes, and the CL that does so is here: crrev.com/i/5080654.\n\nI\u0027ll have to redo that CL after we finalize the proto here.",
+      "parentUuid": "42c415e2_7f5a3d88",
+      "revId": "7a4f85f39611f9a99b90809f8d67e2ed7872bd8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e429bbce_b631c700",
         "filename": "go/src/infra/unifiedfleet/api/v1/models/ownership_pool.proto",
         "patchSetId": 2
@@ -66,6 +84,24 @@
       "writtenOn": "2022-11-10T19:20:30Z",
       "side": 1,
       "message": "ownership_pool.proto a weird name, could it be something like security.proto or ...",
+      "revId": "7a4f85f39611f9a99b90809f8d67e2ed7872bd8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad0e49c3_0e67b0a5",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/ownership_pool.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2022-11-10T22:25:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e429bbce_b631c700",
       "revId": "7a4f85f39611f9a99b90809f8d67e2ed7872bd8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -116,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "edc3383a_0fdbf258",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/ownership_pool.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2022-11-10T22:25:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37ed79e0_c6d1746b",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 25
+      },
+      "revId": "7a4f85f39611f9a99b90809f8d67e2ed7872bd8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24c1d47b_0999cfa8",
@@ -139,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00112838_9192272f",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/ownership_pool.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2022-11-10T22:25:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24c1d47b_0999cfa8",
+      "range": {
+        "startLine": 13,
+        "startChar": 10,
+        "endLine": 13,
+        "endChar": 14
+      },
+      "revId": "7a4f85f39611f9a99b90809f8d67e2ed7872bd8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e74f6ccf_d3970a1b",
@@ -152,6 +236,24 @@
       "writtenOn": "2022-11-10T19:12:19Z",
       "side": 1,
       "message": "Incorrect comment",
+      "revId": "7a4f85f39611f9a99b90809f8d67e2ed7872bd8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a1b9e5b_1a704385",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/ownership_pool.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2022-11-10T22:25:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e74f6ccf_d3970a1b",
       "revId": "7a4f85f39611f9a99b90809f8d67e2ed7872bd8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
