@@ -127,6 +127,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cdae7e3a_3c987f42",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/offline_winpe_customization.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-11-10T19:52:39Z",
+      "side": 1,
+      "message": "If there is someone doing this incorrectly. They would be trying to implement image builder for some new OS (or some weird windows thing). Either way, it should be caught in implementation. Not during the production. The reason for this weirdness is the init phase implementation in recipes. I can do `__init__` because no modules are initialized then and recipe engine uses it to figure out what modules to init. `initialize` is used by the recipe engine, runtime freaks out if we redefine it and `init` is the only thing available, but you cannot pass anything to RecipeApi class in `init`. That\u0027s why there is a initialization sequence, I\u0027ll add this to README later for anyone looking to extend the image builders.\n\nBasically outputs for a customization aren\u0027t defined until we process the customization and `sha256` hash it. So in order to do anything we have to complete that process first.",
+      "parentUuid": "8a0422e0_8401634f",
+      "range": {
+        "startLine": 148,
+        "startChar": 42,
+        "endLine": 148,
+        "endChar": 57
+      },
+      "revId": "e96f93ae58e1474ced2ca002a130d2ab301e11ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "53beb483_71905a95",
         "filename": "recipes/recipe_modules/windows_scripts_executor/online_windows_customization.py",
         "patchSetId": 5
