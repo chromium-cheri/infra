@@ -16,6 +16,24 @@
       "message": "Why remove this when go/csp suggests we should keep it?",
       "revId": "662e265126057af5e2c2203de0275f46825e7c74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34bc1bef_4da835c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-11-10T17:18:36Z",
+      "side": 1,
+      "message": "we need to do it when get all url into one app. see the comment here https://chromium-review.googlesource.com/c/infra/infra/+/3961533\nthis diff is bring csp back as webapp2",
+      "parentUuid": "98337cfb_369377cd",
+      "revId": "662e265126057af5e2c2203de0275f46825e7c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
