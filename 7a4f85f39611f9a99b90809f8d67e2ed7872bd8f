@@ -55,6 +55,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e429bbce_b631c700",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/ownership_pool.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-11-10T19:20:30Z",
+      "side": 1,
+      "message": "ownership_pool.proto a weird name, could it be something like security.proto or ...",
+      "revId": "7a4f85f39611f9a99b90809f8d67e2ed7872bd8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d9b8cbc4_b19b9402",
         "filename": "go/src/infra/unifiedfleet/api/v1/models/ownership_pool.proto",
         "patchSetId": 2
@@ -71,6 +88,52 @@
         "startChar": 8,
         "endLine": 11,
         "endChar": 25
+      },
+      "revId": "7a4f85f39611f9a99b90809f8d67e2ed7872bd8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37ed79e0_c6d1746b",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/ownership_pool.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-11-10T19:20:30Z",
+      "side": 1,
+      "message": "same here, let\u0027s \n\nchange resource_group to customer\nkeep security_level\nremove resource_request_id for now\n\nrename this to something like poolSecurityAssignment or securityAssignment or securityInfo or ..\n\nLatter, it\u0027s poolSecurityAssignments or ...",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 25
+      },
+      "revId": "7a4f85f39611f9a99b90809f8d67e2ed7872bd8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24c1d47b_0999cfa8",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/ownership_pool.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-11-10T19:20:30Z",
+      "side": 1,
+      "message": "pool_name",
+      "range": {
+        "startLine": 13,
+        "startChar": 10,
+        "endLine": 13,
+        "endChar": 14
       },
       "revId": "7a4f85f39611f9a99b90809f8d67e2ed7872bd8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
