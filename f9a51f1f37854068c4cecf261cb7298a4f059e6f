@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7701055_37eff4c9",
+        "filename": "appengine/monorail/framework/flaskservlet.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-11-10T21:07:10Z",
+      "side": 1,
+      "message": "delete white space?",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 6
+      },
+      "revId": "f9a51f1f37854068c4cecf261cb7298a4f059e6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe73db05_af97b43b",
+        "filename": "appengine/monorail/tracker/test/issueattachment_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-11-10T21:07:10Z",
+      "side": 1,
+      "message": "white space",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 4
+      },
+      "revId": "f9a51f1f37854068c4cecf261cb7298a4f059e6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
