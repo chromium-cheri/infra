@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5f63f46_37bacc95",
+        "filename": "appengine/monorail/framework/flaskservlet.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-10T19:17:31Z",
+      "side": 1,
+      "message": "Can just move it outside the if statement",
+      "revId": "809fff5d1f3f1679d3619ccb4a72fe36e7961b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2b8b784_0b9fb53c",
+        "filename": "appengine/monorail/tracker/issueattachment.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-10T19:17:31Z",
+      "side": 1,
+      "message": "Sorry, what was the issue with this one?",
+      "revId": "809fff5d1f3f1679d3619ccb4a72fe36e7961b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
