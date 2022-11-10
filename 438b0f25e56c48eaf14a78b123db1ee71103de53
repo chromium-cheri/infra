@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a89ac323_f2041c85",
+        "filename": "crdx/chopsui-npm/trusted-types-policy/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-11-10T02:46:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "987f4fcf_610b6121",
+      "range": {
+        "startLine": 21,
+        "startChar": 68,
+        "endLine": 21,
+        "endChar": 77
+      },
+      "revId": "438b0f25e56c48eaf14a78b123db1ee71103de53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a3ff607_a9e13d8e",
@@ -55,6 +79,24 @@
       "writtenOn": "2022-08-23T01:11:49Z",
       "side": 1,
       "message": "nit: s/Sanizing/Sanitizing",
+      "revId": "438b0f25e56c48eaf14a78b123db1ee71103de53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "458b9137_a7b29b40",
+        "filename": "crdx/chopsui-npm/trusted-types-policy/src/create-policy.test.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-11-10T02:46:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a3ff607_a9e13d8e",
       "revId": "438b0f25e56c48eaf14a78b123db1ee71103de53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -76,6 +118,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60b63774_14347c2a",
+        "filename": "crdx/chopsui-npm/trusted-types-policy/src/create-policy.test.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-11-10T02:46:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94f6ae4b_91565a0e",
+      "revId": "438b0f25e56c48eaf14a78b123db1ee71103de53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d52d420a_57b0e769",
@@ -89,6 +149,24 @@
       "writtenOn": "2022-08-23T01:11:49Z",
       "side": 1,
       "message": "nit: swap actual and expected",
+      "revId": "438b0f25e56c48eaf14a78b123db1ee71103de53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee9e00f1_e9beda92",
+        "filename": "crdx/chopsui-npm/trusted-types-policy/src/create-policy.test.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-11-10T02:46:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d52d420a_57b0e769",
       "revId": "438b0f25e56c48eaf14a78b123db1ee71103de53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
