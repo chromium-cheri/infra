@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a06655da_e5d8bb5e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-11-10T17:25:11Z",
+      "side": 1,
+      "message": "Could we update this commit message with something like:\n```\nMove CSP back to webapp2 for now.\n\nContext https://chromium-review.googlesource.com/c/infra/infra/+/3961533/comments/615f5d76_370fa472\n```",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 25
+      },
+      "revId": "662e265126057af5e2c2203de0275f46825e7c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "98337cfb_369377cd",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
