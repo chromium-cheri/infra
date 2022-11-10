@@ -2,7 +2,7 @@ import { marked } from 'marked';
 import DOMPurify from 'dompurify';
 
 /** @type {Set} Projects that default Markdown rendering to true. */
-export const DEFAULT_MD_PROJECTS = new Set(['monkeyrail', 'monorail', 'fuchsia', 'pigweed']);
+export const DEFAULT_MD_PROJECTS = new Set(['monkeyrail', 'monorail', 'fuchsia', 'pigweed', 'chromium']);
 
 /** @type {Set} Projects that allow users to opt into Markdown rendering. */
 export const AVAILABLE_MD_PROJECTS = new Set([...DEFAULT_MD_PROJECTS]);
