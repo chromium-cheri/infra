@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97cd6b59_82523c3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-11-11T23:05:29Z",
+      "side": 1,
+      "message": "LGTM % just questions and docstrings for tests",
+      "revId": "bccbe87267d146da90a63b007ae09d7e91d17c52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73a9ee00_f5ed6ae9",
+        "filename": "recipes/recipe_modules/qemu/examples/mount_disk_image.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-11-11T23:05:29Z",
+      "side": 1,
+      "message": "Is this used anywhere?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 28
+      },
+      "revId": "bccbe87267d146da90a63b007ae09d7e91d17c52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea60c338_0cd82203",
+        "filename": "recipes/recipe_modules/qemu/examples/mount_disk_image.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-11-11T23:05:29Z",
+      "side": 1,
+      "message": "Can you add comment on what this does?",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 12
+      },
+      "revId": "bccbe87267d146da90a63b007ae09d7e91d17c52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90b0dce2_62bf68bd",
+        "filename": "recipes/recipe_modules/qemu/examples/mount_disk_image.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-11-11T23:05:29Z",
+      "side": 1,
+      "message": "Comments for tests?",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 12
+      },
+      "revId": "bccbe87267d146da90a63b007ae09d7e91d17c52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
