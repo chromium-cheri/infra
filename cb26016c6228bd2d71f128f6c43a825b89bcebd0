@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a291b179_4024e9ee",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cbi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-11T19:37:09Z",
+      "side": 1,
+      "message": "maybe we can print then to the log instead of put tothe error message as it will be too big and complicated for analysis. and the content is always big and different which is complicated to read in error message.",
+      "revId": "cb26016c6228bd2d71f128f6c43a825b89bcebd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
