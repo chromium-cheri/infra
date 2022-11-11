@@ -34,6 +34,24 @@
       "parentUuid": "001e2cb6_e691dfe0",
       "revId": "35231ee49b6a293d0415d3111984c944ca72dc23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c50378d1_10c06c8c",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-11T19:48:27Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "f144f266_e2070f46",
+      "revId": "35231ee49b6a293d0415d3111984c944ca72dc23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
