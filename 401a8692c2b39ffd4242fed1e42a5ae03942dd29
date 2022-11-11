@@ -16,6 +16,23 @@
       "message": "I am not actually sure if it\u0027s called \"chromium\".. could you confirm if that\u0027s the right name to use?",
       "revId": "401a8692c2b39ffd4242fed1e42a5ae03942dd29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bcab4f7_a9087a88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-11-11T18:12:16Z",
+      "side": 1,
+      "message": "hi Danakj,\nThanks for reaching out. I wonder is there any context about this change?\nfrom Tiffany: \n`We\u0027ve specifically avoid rolling out Markdown for Chromium because: \n\n1. We expect enabling Markdown for Chromium to lead to legacy comments being malformed\n2. Markdown for Monorail isn\u0027t at the quality standard we would want to set for a rollout to Chromium. For example, comment autolinking doesn\u0027t work with Markdown enabled and we only recently fixed the code escaping issue for Fuchsia.\n3. Enabling Markdown for Chromium will likely cause feature requests / bug reports relating to Markdown to come from Chromium team members and at this time Workflow Base does not have funding to staff such requests\n`",
+      "revId": "401a8692c2b39ffd4242fed1e42a5ae03942dd29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
