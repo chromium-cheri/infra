@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94fe656e_87177003",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-11-11T23:36:07Z",
+      "side": 1,
+      "message": "state_test -\u003e ownership_state_test should be a move. For some reason Gerrit doesn\u0027t respect that...",
+      "revId": "a68873b08a127fd4c5e00ba4026afd21f85e0e49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
