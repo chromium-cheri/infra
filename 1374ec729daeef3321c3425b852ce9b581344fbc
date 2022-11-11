@@ -33,6 +33,24 @@
       "message": "We still need pubsub permissions. Right?",
       "revId": "1374ec729daeef3321c3425b852ce9b581344fbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a95fbf1_5b1c7356",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2022-11-11T00:03:44Z",
+      "side": 1,
+      "message": "I think those are granted already. UFS was dumping the rows before on prod and dev.",
+      "parentUuid": "df0d19b4_9c16a784",
+      "revId": "1374ec729daeef3321c3425b852ce9b581344fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
