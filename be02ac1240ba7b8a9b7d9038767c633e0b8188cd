@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23abbaab_e6480826",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-11-11T19:27:09Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "be02ac1240ba7b8a9b7d9038767c633e0b8188cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d7b8ac6_ecb94a27",
@@ -49,6 +66,24 @@
       "side": 1,
       "message": "Observation is continue of the action/metric and it have name of the action which run it. I try to read as `action.observation` -\u003e `match ppdut5_mv value.command\u003dppdut5_mv` and `match ppdut5_mv value.received\u003d400`\n\nLet me know if that is ok? if there are better names, so I can make this changes.",
       "parentUuid": "0d7b8ac6_ecb94a27",
+      "revId": "be02ac1240ba7b8a9b7d9038767c633e0b8188cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df76372c_7b5c1b95",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-11-11T19:27:09Z",
+      "side": 1,
+      "message": "I see. I think we can continue with this. \n\nThanks for explaining. You are welcome to submit this CL.",
+      "parentUuid": "7af459b3_02254395",
       "revId": "be02ac1240ba7b8a9b7d9038767c633e0b8188cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
