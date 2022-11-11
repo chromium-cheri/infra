@@ -33,6 +33,24 @@
       "message": "I am assuming that the observations for \"command\" and \"received\" eventually end up in Karte BigQuery databases. \n\nQ: Here, does the word \"command\" unambiguously refers to servod command, and anyone querying the Karte data should know to use this keyword, and recognize it as command from servod? \n\nIf this is not the case, will it make sense to call this \"servod_command\" (or something similar).\n\nThis is a question more for my understanding about what the experience will be like when this observation is queried. \n\nThe same question also applies to \"received\" below.",
       "revId": "be02ac1240ba7b8a9b7d9038767c633e0b8188cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7af459b3_02254395",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-11T02:31:00Z",
+      "side": 1,
+      "message": "Observation is continue of the action/metric and it have name of the action which run it. I try to read as `action.observation` -\u003e `match ppdut5_mv value.command\u003dppdut5_mv` and `match ppdut5_mv value.received\u003d400`\n\nLet me know if that is ok? if there are better names, so I can make this changes.",
+      "parentUuid": "0d7b8ac6_ecb94a27",
+      "revId": "be02ac1240ba7b8a9b7d9038767c633e0b8188cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
