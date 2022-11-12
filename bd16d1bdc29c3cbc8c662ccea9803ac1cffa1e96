@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b51349aa_48e1fd0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2022-11-12T02:40:03Z",
+      "side": 1,
+      "message": "Tested machine add \u0026 delete using shivas. I was not able to test machineLSE as I couldn\u0027t figure out the CLI to add a dut to the list and the delete function looked very destructive. If possible could you(anushruth@) do a quick test to verify that code path.",
+      "revId": "bd16d1bdc29c3cbc8c662ccea9803ac1cffa1e96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "240ab35f_483a302c",
+        "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2022-11-12T02:40:03Z",
+      "side": 1,
+      "message": "Unsure if there\u0027s any golang semantics I am unaware of that would lead to this but added in this comment for an explanation on the ugly code.",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 65
+      },
+      "revId": "bd16d1bdc29c3cbc8c662ccea9803ac1cffa1e96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
