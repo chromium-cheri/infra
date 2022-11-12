@@ -46,6 +46,7 @@ type deviceInfo struct {
 	deviceType DeviceType
 	machine    *ufspb.Machine
 	machineLse *ufspb.MachineLSE
+	dutState   *lab.DutState
 }
 
 // GetDutTopology returns a DutTopology constructed from UFS.
@@ -121,6 +122,7 @@ func appendDeviceInfo(deviceInfos []*deviceInfo, resp *ufsapi.GetDeviceDataRespo
 			deviceType: ChromeOSDevice,
 			machine:    resp.GetChromeOsDeviceData().GetMachine(),
 			machineLse: resp.GetChromeOsDeviceData().GetLabConfig(),
+			dutState:   resp.GetChromeOsDeviceData().GetDutState(),
 		}), nil
 	case ufsapi.GetDeviceDataResponse_RESOURCE_TYPE_ATTACHED_DEVICE:
 		return append(deviceInfos, &deviceInfo{
@@ -179,14 +181,15 @@ func (inv *Inventory) makeChromeOsDutProto(di *deviceInfo) (*labapi.Dut, error) 
 					Address: hostname,
 					Port:    22,
 				},
-				DutModel:  getDutModel(di),
-				Servo:     getServo(p),
-				Chameleon: getChameleon(p),
-				Audio:     getAudio(p),
-				Wifi:      getWifi(p),
-				Touch:     getTouch(p),
-				Camerabox: getCamerabox(p),
-				Cables:    getCables(p),
+				DutModel:               getDutModel(di),
+				Servo:                  getServo(p),
+				Chameleon:              getChameleon(p),
+				Audio:                  getAudio(p),
+				Wifi:                   getWifi(p),
+				Touch:                  getTouch(p),
+				Camerabox:              getCamerabox(p),
+				Cables:                 getCables(p),
+				WorkingBluetoothBtpeer: getWorkingBluetoothBtpeer(di),
 			},
 		},
 		CacheServer: &labapi.CacheServer{
@@ -394,4 +397,8 @@ func mapCables(ct lab.CableType) labapi.Cable_Type {
 		return labapi.Cable_HDMIAUDIO
 	}
 	return labapi.Cable_TYPE_UNSPECIFIED
+}
+
+func getWorkingBluetoothBtpeer(di *deviceInfo) int32 {
+	return di.dutState.GetWorkingBluetoothBtpeer()
 }

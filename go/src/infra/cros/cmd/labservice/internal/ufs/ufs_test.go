@@ -80,6 +80,9 @@ func TestGetChromeOsDutTopology_single(t *testing.T) {
 					},
 				},
 			},
+			DutState: &lab.DutState{
+				WorkingBluetoothBtpeer: 3,
+			},
 		},
 		CachingServices: &ufsapi.ListCachingServicesResponse{
 			CachingServices: []*ufspb.CachingService{
@@ -146,6 +149,7 @@ func TestGetChromeOsDutTopology_single(t *testing.T) {
 							BuildTarget: "build-target",
 							ModelName:   "model",
 						},
+						WorkingBluetoothBtpeer: 3,
 					},
 				},
 				CacheServer: &labapi.CacheServer{
