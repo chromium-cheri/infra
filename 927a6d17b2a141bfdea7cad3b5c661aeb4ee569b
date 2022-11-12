@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a50b88c1_46d9d7d3",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/ufs_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-11-12T00:41:48Z",
+      "side": 1,
+      "message": "@ayatane@chromium.org. I assume the output here should be the \u0027fake-component1\u0027 not \u0027hwid_component:fake-component1\u0027. we handle formatting somewhere else? or lab service should provide the exact line shown on info file?",
+      "range": {
+        "startLine": 157,
+        "startChar": 8,
+        "endLine": 157,
+        "endChar": 23
+      },
+      "revId": "927a6d17b2a141bfdea7cad3b5c661aeb4ee569b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
