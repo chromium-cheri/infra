@@ -13,6 +13,8 @@ import (
 	"infra/libs/git"
 	"infra/libs/sheet"
 	"infra/unifiedfleet/app/frontend/fake"
+
+	"cloud.google.com/go/pubsub"
 )
 
 // WithTestingContext allows for mocked external interface.
@@ -26,9 +28,19 @@ func WithTestingContext(ctx context.Context) context.Context {
 			gitInterfaceFactory:           fakeGitInterfaceFactory,
 			hwidInterfaceFactory:          fakeHwidInterfaceFactory,
 		}
-		return context.WithValue(ctx, InterfaceFactoryKey, es)
+		ctx = context.WithValue(ctx, InterfaceFactoryKey, es)
+		ctx = fakePubsubClientInterface(ctx)
+		return ctx
 	}
 	return ctx
+}
+
+func fakePubsubClientInterface(ctx context.Context) context.Context {
+	client, err := pubsub.NewClient(ctx, "testing-project")
+	if err != nil {
+		return nil
+	}
+	return context.WithValue(ctx, &pubsubKey, client)
 }
 
 func fakeCrosInventoryInterface(ctx context.Context, host string) (CrosInventoryClient, error) {
