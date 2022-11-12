@@ -30,7 +30,6 @@ func WithTestingContext(ctx context.Context) context.Context {
 	}
 	return ctx
 }
-
 func fakeCrosInventoryInterface(ctx context.Context, host string) (CrosInventoryClient, error) {
 	return &fake.InventoryClient{}, nil
 }

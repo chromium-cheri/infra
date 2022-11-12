@@ -20,6 +20,7 @@ import (
 	"go.chromium.org/luci/server/auth/realms"
 
 	"infra/unifiedfleet/app/config"
+	"infra/unifiedfleet/app/external"
 )
 
 // error msgs used for testing
@@ -32,6 +33,7 @@ func testingContext() context.Context {
 	c = gologger.StdConfig.Use(c)
 	c = logging.SetLevel(c, logging.Error)
 	c = config.Use(c, &config.Config{})
+	c = external.FakePubsubClientInterface(c)
 	datastore.GetTestable(c).Consistent(true)
 	return c
 }
