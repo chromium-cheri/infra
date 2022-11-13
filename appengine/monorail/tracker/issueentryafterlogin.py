@@ -27,7 +27,9 @@ class IssueEntryAfterLogin(flaskservlet.FlaskServlet):
 
     entry_page_url = servlet_helpers.ComputeIssueEntryURL(mr)
     logging.info('Redirecting to %r', entry_page_url)
-    self.redirect(entry_page_url, abort=True)
+    
+    self.redirect_url=entry_page_url
+    return {}
 
   def GetIssueEntryAfterLogin(self, **kwargs):
     return self.handler(**kwargs)

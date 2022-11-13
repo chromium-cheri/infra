@@ -312,7 +312,7 @@ def _ParseIssueRequestAttachments(post_data):
       if not item.filename:
         continue  # Skip any FILE fields that were not filled in.
       attachments.append((
-          item.filename, item.value,
+          item.filename, item.read(),
           filecontent.GuessContentTypeFromFilename(item.filename)))
 
   return attachments
