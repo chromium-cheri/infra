@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5a5f82e_4e0b36e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2022-11-14T14:43:29Z",
+      "side": 1,
+      "message": "LGTM after comments are confirmed.",
+      "revId": "92470f0b19bec3e08da62b04f4492f2e92658022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8d24457_083a727e",
+        "filename": "appengine/findit/model/code_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2022-11-14T14:43:29Z",
+      "side": 1,
+      "message": "Could you write in comment what this does? It seems the modifier\u0027s |is_active| is always True before the data is put.",
+      "range": {
+        "startLine": 211,
+        "startChar": 38,
+        "endLine": 211,
+        "endChar": 47
+      },
+      "revId": "92470f0b19bec3e08da62b04f4492f2e92658022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92628a57_334e4c94",
+        "filename": "appengine/findit/model/code_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2022-11-14T14:43:29Z",
+      "side": 1,
+      "message": "Does line num in data start from 0 or 1? If it\u0027s 0, will need to change this dummy data so it won\u0027t interfere with line 0.",
+      "range": {
+        "startLine": 551,
+        "startChar": 4,
+        "endLine": 551,
+        "endChar": 54
+      },
+      "revId": "92470f0b19bec3e08da62b04f4492f2e92658022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
