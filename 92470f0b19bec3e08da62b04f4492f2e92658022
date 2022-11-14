@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b116d6c_3bf665c6",
+        "filename": "appengine/findit/model/code_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2022-11-14T15:51:05Z",
+      "side": 1,
+      "message": "fixed. This argument is in use now",
+      "parentUuid": "e8d24457_083a727e",
+      "range": {
+        "startLine": 211,
+        "startChar": 38,
+        "endLine": 211,
+        "endChar": 47
+      },
+      "revId": "92470f0b19bec3e08da62b04f4492f2e92658022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92628a57_334e4c94",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-11-14T14:43:29Z",
       "side": 1,
       "message": "Does line num in data start from 0 or 1? If it\u0027s 0, will need to change this dummy data so it won\u0027t interfere with line 0.",
+      "range": {
+        "startLine": 551,
+        "startChar": 4,
+        "endLine": 551,
+        "endChar": 54
+      },
+      "revId": "92470f0b19bec3e08da62b04f4492f2e92658022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "836e541d_da4ab816",
+        "filename": "appengine/findit/model/code_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2022-11-14T15:51:05Z",
+      "side": 1,
+      "message": "Line number starts from 1.",
+      "parentUuid": "92628a57_334e4c94",
       "range": {
         "startLine": 551,
         "startChar": 4,
