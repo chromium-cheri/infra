@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4a2422a_362a2a1a",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/pool_security.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2022-11-14T21:20:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "db3cc5dc_c1bde199",
+      "revId": "a3c35c07076cc74b8ba3443fe169652107189f38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c40aa28_9c5fa1b6",
@@ -79,6 +97,30 @@
       "side": 1,
       "message": "as you include host as a field, I don\u0027t think poolSecurityInfo is proper.",
       "parentUuid": "9b4f2011_e4185701",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 25
+      },
+      "revId": "a3c35c07076cc74b8ba3443fe169652107189f38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24e2aaea_49cfc198",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/pool_security.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2022-11-14T21:20:53Z",
+      "side": 1,
+      "message": "I thought pools were the security boundary, and hosts inherit their security levels from the pools.\n\nRegardless, I\u0027ll make the name changes.",
+      "parentUuid": "a0a2c3b6_c1753cc5",
       "range": {
         "startLine": 11,
         "startChar": 8,
