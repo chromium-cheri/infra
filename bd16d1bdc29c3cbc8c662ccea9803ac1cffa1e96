@@ -63,6 +63,30 @@
       },
       "revId": "bd16d1bdc29c3cbc8c662ccea9803ac1cffa1e96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff0452f0_0a10b73a",
+        "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2022-11-14T22:28:22Z",
+      "side": 1,
+      "message": "tried it out and it still throws an error. It says that there\u0027s no new new identifier on the left hand side. Here\u0027s a SO question showing the same issue.\n\nhttps://stackoverflow.com/q/69219785",
+      "parentUuid": "223333b1_ead0f213",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 65
+      },
+      "revId": "bd16d1bdc29c3cbc8c662ccea9803ac1cffa1e96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
