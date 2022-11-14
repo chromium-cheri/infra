@@ -87,6 +87,30 @@
       },
       "revId": "bd16d1bdc29c3cbc8c662ccea9803ac1cffa1e96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f847bd15_0a92b112",
+        "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-11-14T22:46:29Z",
+      "side": 1,
+      "message": "Ack. Looks like compiler is confused if there is a struct var",
+      "parentUuid": "ff0452f0_0a10b73a",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 65
+      },
+      "revId": "bd16d1bdc29c3cbc8c662ccea9803ac1cffa1e96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
