@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd314916_7b3925ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-11-14T19:23:16Z",
+      "side": 1,
+      "message": "LGTM\n\nCan you also update https://chromium.googlesource.com/infra/infra/+/71dc385852967a64fde84cc867c6f009e8cb65c2/go/src/infra/cmd/shivas/cmdhelp/description.go#60",
+      "revId": "71dc385852967a64fde84cc867c6f009e8cb65c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
