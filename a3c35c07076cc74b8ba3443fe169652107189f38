@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0a2c3b6_c1753cc5",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/pool_security.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-11-14T21:12:17Z",
+      "side": 1,
+      "message": "as you include host as a field, I don\u0027t think poolSecurityInfo is proper.",
+      "parentUuid": "9b4f2011_e4185701",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 25
+      },
+      "revId": "a3c35c07076cc74b8ba3443fe169652107189f38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "722b0741_d7ae5eff",
