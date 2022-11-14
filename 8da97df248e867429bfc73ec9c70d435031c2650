@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8eac384_f6f5978f",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/suite.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2022-11-14T18:42:11Z",
+      "side": 1,
+      "message": "This line is getting too long (even before this change).\n \nIf you are going to use this function to determine the builder, can you split the call into 2-3 lines?\n\n```\nctpBuilder :\u003d c.getCustomCTPBuilder(c.envFlags.Env().CTPBuilder)\nbbService :\u003d c.envFlags.Env().BuildbucketService\nctpBBClient, err :\u003d buildbucket.NewClient(ctx, ctpBuilder, bbService, c.authFlags)\n```",
+      "range": {
+        "startLine": 68,
+        "startChar": 47,
+        "endLine": 68,
+        "endChar": 98
+      },
+      "revId": "8da97df248e867429bfc73ec9c70d435031c2650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78db72f4_9fd34f8b",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2022-11-14T18:42:11Z",
+      "side": 1,
+      "message": "same comment as in suite.go",
+      "range": {
+        "startLine": 70,
+        "startChar": 1,
+        "endLine": 71,
+        "endChar": 16
+      },
+      "revId": "8da97df248e867429bfc73ec9c70d435031c2650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb2bc966_2bf1d8c9",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/testcommon.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2022-11-14T18:42:11Z",
+      "side": 1,
+      "message": "Do we need both the builder and the bucket specifiable? Having two string flags (1) is cluttered and (2) increases the chances of someone entering them wrong, or only entering one of them.\n\nDo the external buckets/builders not have a naming scheme that would allow us to just specify the bucket and then infer the builder name as well? e.g. bucket: intel_testplatform, builder: intel_cros_test_platform\n\n^ if this were the case, we could just take one flag: -partner-bucket:\n`f.StringVar(\u0026c.partnerBucketPrefix, \"partner-bucket\", \"\", ...)`\n\n\n\nIf there is no such naming scheme and we need two flags, we should include the default values to make it clear that there *is* a default, and add validation to stop users from only entering one of the flags.",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 123
+      },
+      "revId": "8da97df248e867429bfc73ec9c70d435031c2650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb12192f_95b5337a",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/testcommon.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2022-11-14T18:42:11Z",
+      "side": 1,
+      "message": "Doesn\u0027t make sense to take another builder as input here since (1) we\u0027re overwriting it, and (2) it isn\u0027t obvious that the default internal builder is the required input here.\n\nWe can access the default builder from inside this function anyway. I think the function would be more readable like this:\n\n```\nfunc (c *testCommonFlags) getCTPBuilder() *buildbucketpb.BuilderID {\n  b :\u003d c.envFlags.Env().DefaultCTPBuilder // you will need to rename this constant in site.go\n  if c.partnerBucketPrefix !\u003d \"\" {\n    b.bucket \u003d fmt.Sprintf(\"%s_%s\", c.partnerBucketPrefix, b.bucket)\n    b.builder \u003d fmt.Sprintf(\"%s_%s\", c.partnerBucketPrefix, b.builder)\n  }\n  return b\n}\n```",
+      "range": {
+        "startLine": 295,
+        "startChar": 46,
+        "endLine": 295,
+        "endChar": 81
+      },
+      "revId": "8da97df248e867429bfc73ec9c70d435031c2650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb501bee_bf72f18c",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/testplan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2022-11-14T18:42:11Z",
+      "side": 1,
+      "message": "same comment as in suite.go",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 149
+      },
+      "revId": "8da97df248e867429bfc73ec9c70d435031c2650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
