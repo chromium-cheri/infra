@@ -107,11 +107,47 @@ func crosRepairActions() map[string]*Action {
 				"Trigger kernel panic to reset the whole board and try ssh to DUT",
 				"Update FW from fw-image by servo and reboot",
 				"Restore AC detection by EC console and wait for ping",
-				"Install OS in recovery mode by booting from servo USB-drive",
-				"Install OS in DEV mode by USB-drive (for special pools)",
+				"Ping-failure recovery for normal pools",
+				"Ping-failure recovery for special pools",
 				"Reset power using servo if booted from USB",
 				"Check if request labstation reboot",
 			},
+			RunControl: RunControl_ALWAYS_RUN,
+			MetricsConfig: &MetricsConfig{
+				UploadPolicy: MetricsConfig_SKIP_ALL,
+			},
+		},
+		"Ping-failure recovery for normal pools": {
+			Docs: []string{
+				"Recovery action for non-pingable devices in normal pools.",
+			},
+			Conditions: []string{
+				"Pools required to be in Secure mode",
+			},
+			Dependencies: []string{
+				"Install OS in recovery mode by booting from servo USB-drive",
+				"Set GBB flags to 0x18 by servo",
+				"Install OS in DEV mode by USB-drive",
+			},
+			ExecName:   "sample_pass",
+			RunControl: RunControl_ALWAYS_RUN,
+			MetricsConfig: &MetricsConfig{
+				UploadPolicy: MetricsConfig_SKIP_ALL,
+			},
+		},
+		"Ping-failure recovery for special pools": {
+			Docs: []string{
+				"Recovery action for non-pingable devices in special pools.",
+			},
+			Conditions: []string{
+				"Pools allowed to stay in DEV mode",
+			},
+			Dependencies: []string{
+				"Set GBB flags to 0x18 by servo",
+				"Install OS in DEV mode by USB-drive (for special pools)",
+				"Install OS in recovery mode by booting from servo USB-drive",
+			},
+			ExecName:   "sample_pass",
 			RunControl: RunControl_ALWAYS_RUN,
 			MetricsConfig: &MetricsConfig{
 				UploadPolicy: MetricsConfig_SKIP_ALL,
