@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2712c66a_44a69da2",
+        "filename": "go/src/infra/unifiedfleet/app/controller/pubsub_component.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2022-11-14T21:31:11Z",
+      "side": 1,
+      "message": "Extra check added here so we don\u0027t see issues later with nil clients",
+      "revId": "91d544dfed4b8e4c218ad069fc000b691d2c6dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e37dcaf4_73660cbd",
+        "filename": "go/src/infra/unifiedfleet/app/controller/testing.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2022-11-14T21:31:11Z",
+      "side": 1,
+      "message": "adding the client to the testing context to solve the panics on the interface being nil.",
+      "revId": "91d544dfed4b8e4c218ad069fc000b691d2c6dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
