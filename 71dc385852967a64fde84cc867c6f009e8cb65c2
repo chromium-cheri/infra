@@ -16,6 +16,24 @@
       "message": "LGTM\n\nCan you also update https://chromium.googlesource.com/infra/infra/+/71dc385852967a64fde84cc867c6f009e8cb65c2/go/src/infra/cmd/shivas/cmdhelp/description.go#60",
       "revId": "71dc385852967a64fde84cc867c6f009e8cb65c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05d12b2c_b14d4ea3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-14T19:55:15Z",
+      "side": 1,
+      "message": "done with  https://chromium-review.googlesource.com/c/infra/infra/+/4024009",
+      "parentUuid": "cd314916_7b3925ae",
+      "revId": "71dc385852967a64fde84cc867c6f009e8cb65c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
