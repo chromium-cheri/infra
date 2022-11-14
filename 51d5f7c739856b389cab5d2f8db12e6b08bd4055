@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c997ce06_6bdeb13f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-11-14T18:32:59Z",
+      "side": 1,
+      "message": "Note: I *believe* that cpplint isn\u0027t actually used in any real analyzers right now. But anyway, after the change the tests still pass, and it\u0027s still possible that someone might want to use this analyzer.",
+      "revId": "51d5f7c739856b389cab5d2f8db12e6b08bd4055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
