@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "722b0741_d7ae5eff",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/pool_security.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2022-11-14T20:49:24Z",
+      "side": 1,
+      "message": "I assume we\u0027ll only have one customer per pool?",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 15,
+        "endChar": 23
+      },
+      "revId": "a3c35c07076cc74b8ba3443fe169652107189f38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
