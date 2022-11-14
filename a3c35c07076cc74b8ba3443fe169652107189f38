@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "db3cc5dc_c1bde199",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/pool_security.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-11-14T21:12:38Z",
+      "side": 1,
+      "message": "also, rename the filename to security.proto",
+      "revId": "a3c35c07076cc74b8ba3443fe169652107189f38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0c40aa28_9c5fa1b6",
         "filename": "go/src/infra/unifiedfleet/api/v1/models/pool_security.proto",
         "patchSetId": 5
