@@ -1,0 +1,27 @@
+// Copyright 2022 The Chromium OS Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package unifiedfleet.api.v1.models;
+
+option go_package = "infra/unifiedfleet/api/v1/models;ufspb";
+
+message PoolSecurityLevel {
+   // name of the security pool
+   string pool_name = 1;
+   // customer group with access to this pool
+   string customer = 2;
+   // security level of the bot ex:trusted, untrusted etc
+   string security_level = 3;
+   // custom MIBA realm for this pool, if any
+   string miba_realm = 4;
+   // host that belong to this pool
+   repeated string hosts = 5;
+}
+
+message PoolSecurityLevels {
+    // list of pools with ownership info
+    repeated PoolSecurityLevel pools = 1;
+}
