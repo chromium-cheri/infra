@@ -646,3 +646,15 @@ class CodeCoverageTest(WaterfallTestCase):
     CoverageReportModifier(gerrit_hashtag='my_feature', id=123).put()
     self.assertEqual(
         CoverageReportModifier.Get(123).gerrit_hashtag, 'my_feature')
+
+  def testInsertModifierForAuthor(self):
+    CoverageReportModifier.InsertModifierForAuthorIfNeeded(
+                                                  server_host = 'chromium.googlesource.com',
+                                                  project = 'chromium/src',
+                                                  author='xyz@google.com')
+    CoverageReportModifier.InsertModifierForAuthorIfNeeded(
+                                              server_host = 'chromium.googlesource.com',
+                                              project = 'chromium/src',
+                                              author='xyz@google.com')
+    report_modifiers = CoverageReportModifier.query().fetch()
+    self.assertEqual(1, len(report_modifiers))
