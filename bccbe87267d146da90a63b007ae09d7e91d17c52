@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f12f1947_ac6c1fb4",
+        "filename": "recipes/recipe_modules/qemu/examples/mount_disk_image.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-11-14T23:47:55Z",
+      "side": 1,
+      "message": "See: [recipe python3 migration](go/luci/migrations/recipe_py3#phase-1-how-do-i-migrate-my-code)",
+      "parentUuid": "73a9ee00_f5ed6ae9",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 28
+      },
+      "revId": "bccbe87267d146da90a63b007ae09d7e91d17c52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea60c338_0cd82203",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f054fa03_911b6df9",
+        "filename": "recipes/recipe_modules/qemu/examples/mount_disk_image.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-11-14T23:47:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea60c338_0cd82203",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 12
+      },
+      "revId": "bccbe87267d146da90a63b007ae09d7e91d17c52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90b0dce2_62bf68bd",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-11-11T23:05:29Z",
       "side": 1,
       "message": "Comments for tests?",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 12
+      },
+      "revId": "bccbe87267d146da90a63b007ae09d7e91d17c52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c258bfe4_fdf8ee76",
+        "filename": "recipes/recipe_modules/qemu/examples/mount_disk_image.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-11-14T23:47:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90b0dce2_62bf68bd",
       "range": {
         "startLine": 26,
         "startChar": 4,
