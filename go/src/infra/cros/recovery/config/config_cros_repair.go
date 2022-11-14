@@ -108,7 +108,10 @@ func crosRepairActions() map[string]*Action {
 				"Update FW from fw-image by servo and reboot",
 				"Restore AC detection by EC console and wait for ping",
 				"Install OS in recovery mode by booting from servo USB-drive",
+				"Set GBB flags to 0x18 by servo",
+				"Install OS in DEV mode by USB-drive",
 				"Install OS in DEV mode by USB-drive (for special pools)",
+				"Install OS in recovery mode by booting from servo USB-drive (for special pools)",
 				"Reset power using servo if booted from USB",
 				"Check if request labstation reboot",
 			},
@@ -116,6 +119,18 @@ func crosRepairActions() map[string]*Action {
 			MetricsConfig: &MetricsConfig{
 				UploadPolicy: MetricsConfig_SKIP_ALL,
 			},
+		},
+		"Install OS in recovery mode by booting from servo USB-drive (for special pools)": {
+			Docs: []string{
+				"This action installs the test image on DUT utilizing the features of servo.",
+				"DUT will be booted in recovery mode. This action is targeted at devices ",
+				"in special pools only.",
+			},
+			Dependencies: []string{
+				"Pools allowed to stay in DEV mode",
+				"Install OS in recovery mode by booting from servo USB-drive",
+			},
+			ExecName: "sample_pass",
 		},
 		"Device is SSHable": {
 			Docs: []string{
