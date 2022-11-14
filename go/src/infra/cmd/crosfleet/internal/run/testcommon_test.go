@@ -17,6 +17,7 @@ import (
 	"github.com/google/go-cmp/cmp"
 	"go.chromium.org/chromiumos/infra/proto/go/chromiumos"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
+	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"google.golang.org/grpc"
 	durationpb "google.golang.org/protobuf/types/known/durationpb"
 
@@ -875,4 +876,55 @@ func (f *fakeUfsClient) CheckFleetTestsPolicy(ctx context.Context, in *ufsapi.Ch
 		Code: ufsapi.TestStatus_OK,
 	}
 	return response, nil
+}
+
+var testGetCustomCTPBuilderData = []struct {
+	ctpBuilder *buildbucketpb.BuilderID
+	testCommonFlags
+	wantCtpBuilder *buildbucketpb.BuilderID
+}{
+	{ // With custom bucket and builder
+		&buildbucketpb.BuilderID{
+			Project: "chromeos",
+			Bucket:  "testplatform",
+			Builder: "cros_test_platform",
+		},
+		testCommonFlags{
+			ctpBuilderBucket: "testBucket",
+			ctpBuilder:       "testBuilder",
+		},
+		&buildbucketpb.BuilderID{
+			Project: "chromeos",
+			Bucket:  "testBucket",
+			Builder: "testBuilder",
+		},
+	},
+	{ // No custom bucket or builder
+		&buildbucketpb.BuilderID{
+			Project: "chromeos",
+			Bucket:  "testplatform",
+			Builder: "cros_test_platform",
+		},
+		testCommonFlags{},
+		&buildbucketpb.BuilderID{
+			Project: "chromeos",
+			Bucket:  "testplatform",
+			Builder: "cros_test_platform",
+		},
+	},
+}
+
+// Tests the functionality for getting a custom CTPBuilder through env and flags
+func TestGetCustomCTPBuilder(t *testing.T) {
+	t.Parallel()
+	for _, tt := range testGetCustomCTPBuilderData {
+		tt := tt
+		t.Run(fmt.Sprintf("(%s)", tt.wantCtpBuilder), func(t *testing.T) {
+			t.Parallel()
+			gotCtpBuilder := tt.testCommonFlags.getCustomCTPBuilder(tt.ctpBuilder)
+			if diff := cmp.Diff(tt.wantCtpBuilder, gotCtpBuilder, common.CmpOpts); diff != "" {
+				t.Errorf("unexpected diff (%s)", diff)
+			}
+		})
+	}
 }

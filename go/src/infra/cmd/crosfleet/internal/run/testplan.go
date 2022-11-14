@@ -78,7 +78,7 @@ func (c *planRun) innerRun(a subcommands.Application, args []string, env subcomm
 	if err != nil {
 		return err
 	}
-	ctpBBClient, err := buildbucket.NewClient(ctx, c.envFlags.Env().CTPBuilder, c.envFlags.Env().BuildbucketService, c.authFlags)
+	ctpBBClient, err := buildbucket.NewClient(ctx, c.getCustomCTPBuilder(c.envFlags.Env().CTPBuilder), c.envFlags.Env().BuildbucketService, c.authFlags)
 	if err != nil {
 		return err
 	}

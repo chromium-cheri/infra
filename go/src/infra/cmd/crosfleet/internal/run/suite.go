@@ -65,7 +65,7 @@ func (c *suiteRun) innerRun(a subcommands.Application, args []string, env subcom
 	if err := c.validateAndAutocompleteFlags(ctx, &c.Flags, suiteCmdName, bbService, c.authFlags, c.printer); err != nil {
 		return err
 	}
-	ctpBBClient, err := buildbucket.NewClient(ctx, c.envFlags.Env().CTPBuilder, c.envFlags.Env().BuildbucketService, c.authFlags)
+	ctpBBClient, err := buildbucket.NewClient(ctx, c.getCustomCTPBuilder(c.envFlags.Env().CTPBuilder), c.envFlags.Env().BuildbucketService, c.authFlags)
 	if err != nil {
 		return err
 	}
