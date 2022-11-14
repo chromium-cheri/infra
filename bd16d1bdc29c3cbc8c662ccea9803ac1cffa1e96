@@ -39,6 +39,30 @@
       },
       "revId": "bd16d1bdc29c3cbc8c662ccea9803ac1cffa1e96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "223333b1_ead0f213",
+        "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-11-14T22:10:27Z",
+      "side": 1,
+      "message": "It\u0027s scoped inside `if`. So you\u0027d have to do `srv.Context, err :\u003d` and remove `var err error`. \n\nTry `if srv.Context, err :\u003d external.UsePubSub(...); err !\u003d nil {...}`",
+      "parentUuid": "240ab35f_483a302c",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 65
+      },
+      "revId": "bd16d1bdc29c3cbc8c662ccea9803ac1cffa1e96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

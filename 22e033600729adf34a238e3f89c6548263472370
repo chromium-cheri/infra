@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb2ae4a6_c39ac64f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-11-14T22:10:27Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "22e033600729adf34a238e3f89c6548263472370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e6cf720_31f73901",
+        "filename": "go/src/infra/unifiedfleet/app/external/pubsub.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-11-14T22:10:27Z",
+      "side": 1,
+      "message": "Please move to `app/frontend/fake`",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 1
+      },
+      "revId": "22e033600729adf34a238e3f89c6548263472370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd3c8190_d442d2fe",
+        "filename": "go/src/infra/unifiedfleet/app/external/pubsub.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-11-14T22:10:27Z",
+      "side": 1,
+      "message": "UsePubSub",
+      "range": {
+        "startLine": 35,
+        "startChar": 3,
+        "endLine": 35,
+        "endChar": 12
+      },
+      "revId": "22e033600729adf34a238e3f89c6548263472370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
