@@ -22,6 +22,30 @@
       },
       "revId": "8beb0e48c7d54022fbb83e3b494e48e585610f41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5d802a7_18004f85",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-11-15T18:07:43Z",
+      "side": 1,
+      "message": "I think I was wrong here ... We\u0027re calling a third-party docker client and so we have to escape the string in the way that this library expects.",
+      "parentUuid": "78fe9fa4_1128ba24",
+      "range": {
+        "startLine": 409,
+        "startChar": 0,
+        "endLine": 417,
+        "endChar": 0
+      },
+      "revId": "8beb0e48c7d54022fbb83e3b494e48e585610f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
