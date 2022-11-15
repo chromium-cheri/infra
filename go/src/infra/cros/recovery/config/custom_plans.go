@@ -72,3 +72,20 @@ func RestoreHWIDFromInventoryConfig() *Configuration {
 		},
 	}
 }
+
+// RepairCBIConfig restores backup CBI contents from UFS
+func RepairCBIConfig() *Configuration {
+	return &Configuration{
+		PlanNames: []string{
+			PlanCrOS,
+		},
+		Plans: map[string]*Plan{
+			PlanCrOS: {
+				CriticalActions: []string{
+					"Repair CBI",
+				},
+				Actions: crosRepairActions(),
+			},
+		},
+	}
+}
