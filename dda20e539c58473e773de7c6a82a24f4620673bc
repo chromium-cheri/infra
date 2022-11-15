@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "efa61f6d_65e799c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-15T21:16:33Z",
+      "side": 1,
+      "message": "fyi: putting text between footers will likely break footer parsing. The Bug line should be adjacent to the Change-Id line.",
+      "revId": "dda20e539c58473e773de7c6a82a24f4620673bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0113b5e6_e791e95d",
