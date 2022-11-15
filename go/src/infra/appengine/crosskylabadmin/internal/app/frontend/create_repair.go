@@ -232,7 +232,9 @@ func routeRepairTaskImpl(ctx context.Context, r *config.RolloutConfig, info *dut
 type createBuildbucketTaskRequest struct {
 	// taskName is the name of the task, e.g. taskname.Recovery
 	taskName buildbucket.TaskName
-	taskType buildbucket.CIPDVersion
+	// Name of the builder to use.
+	builderName string
+	taskType    buildbucket.CIPDVersion
 	// botID is the ID of the bot, for example, "crossk-chromeos...".
 	botID         string
 	expectedState string
@@ -267,6 +269,7 @@ func createBuildbucketTask(ctx context.Context, params createBuildbucketTaskRequ
 	p := &buildbucket.Params{
 		UnitName:       heuristics.NormalizeBotNameToDeviceName(params.botID),
 		TaskName:       params.taskName.String(),
+		BuilderName:    params.builderName,
 		EnableRecovery: true,
 		// TODO(gregorynisbet): This is our own name, move it to the config.
 		AdminService: "chromeos-skylab-bot-fleet.appspot.com",
