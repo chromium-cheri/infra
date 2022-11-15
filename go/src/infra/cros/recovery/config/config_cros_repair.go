@@ -946,6 +946,37 @@ func crosRepairActions() map[string]*Action {
 			},
 			ExecName: "sample_pass",
 		},
+		"Audit USB-drive from DUT": {
+			Docs: []string{
+				"Audit the USB drive.",
+				"Run badblocks to test USB-drive from DUT side.",
+				"Timeout is 2 hours.",
+			},
+			Dependencies: []string{
+				"Is servod started",
+				"servo_state_is_working",
+				"Set DUT sees USB-drive",
+			},
+			ExecName: "audit_usb_from_dut_side",
+			ExecExtraArgs: []string{
+				// Set 118 minutes.
+				// That is 2 minutes to prepare and clean up before timeout.
+				"audit_timeout_min:118",
+			},
+			ExecTimeout: &durationpb.Duration{
+				Seconds: 7200,
+			},
+		},
+		"Set DUT sees USB-drive": {
+			Docs: []string{
+				"Switch direction for USB drive from DUT.",
+			},
+			ExecName: "servo_set",
+			ExecExtraArgs: []string{
+				"command:power_state",
+				"string_value:cr50_reset",
+			},
+		},
 		"Audit wifi": {
 			Docs: []string{
 				"Check wifi on the DUT is normal and update wifi hardware state accordingly.",
