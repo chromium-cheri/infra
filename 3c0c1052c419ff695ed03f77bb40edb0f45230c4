@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd321b81_6b33392c",
+        "filename": "recipes/recipes/windows_image_builder/offline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-11-15T19:09:45Z",
+      "side": 1,
+      "message": "\u003e \"ouput\" is a possible misspelling of \"output\".\n\nPlease fix.",
+      "parentUuid": "551d450e_658f123e",
+      "range": {
+        "startLine": 404,
+        "startChar": 63,
+        "endLine": 404,
+        "endChar": 68
+      },
+      "revId": "3c0c1052c419ff695ed03f77bb40edb0f45230c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ff9de7c_36e9ce28",
+        "filename": "recipes/recipes/windows_image_builder/offline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-11-15T19:09:45Z",
+      "side": 1,
+      "message": "\u003e \"ouput\" is a possible misspelling of \"output\".\n\nPlease fix.",
+      "parentUuid": "e8223964_03ec81d4",
+      "range": {
+        "startLine": 448,
+        "startChar": 63,
+        "endLine": 448,
+        "endChar": 68
+      },
+      "revId": "3c0c1052c419ff695ed03f77bb40edb0f45230c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
