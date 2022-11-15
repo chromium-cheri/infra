@@ -179,14 +179,15 @@ func (inv *Inventory) makeChromeOsDutProto(di *deviceInfo) (*labapi.Dut, error) 
 					Address: hostname,
 					Port:    22,
 				},
-				DutModel:  getDutModel(di),
-				Servo:     getServo(p),
-				Chameleon: getChameleon(p),
-				Audio:     getAudio(p),
-				Wifi:      getWifi(p),
-				Touch:     getTouch(p),
-				Camerabox: getCamerabox(p),
-				Cables:    getCables(p),
+				DutModel:       getDutModel(di),
+				Servo:          getServo(p),
+				Chameleon:      getChameleon(p),
+				Audio:          getAudio(p),
+				Wifi:           getWifi(p),
+				Touch:          getTouch(p),
+				Camerabox:      getCamerabox(p),
+				Cables:         getCables(p),
+				BluetoothPeers: getBluetoothPeers(p),
 			},
 		},
 		CacheServer: &labapi.CacheServer{
@@ -394,4 +395,17 @@ func mapCables(ct lab.CableType) labapi.Cable_Type {
 		return labapi.Cable_HDMIAUDIO
 	}
 	return labapi.Cable_TYPE_UNSPECIFIED
+}
+
+func getBluetoothPeers(p *lab.Peripherals) []*labapi.BluetoothPeer {
+	ret := []*labapi.BluetoothPeer{}
+	for _, btp := range p.GetBluetoothPeers() {
+		switch t := btp.GetDevice().(type) {
+		case *lab.BluetoothPeer_RaspberryPi:
+			ret = append(ret, &labapi.BluetoothPeer{
+				Working: t.RaspberryPi.GetState() == lab.PeripheralState_WORKING,
+			})
+		}
+	}
+	return ret
 }

@@ -63,6 +63,24 @@ func TestGetChromeOsDutTopology_single(t *testing.T) {
 													Type: lab.CableType_CABLE_AUDIOJACK,
 												},
 											},
+											BluetoothPeers: []*lab.BluetoothPeer{
+												{
+													Device: &lab.BluetoothPeer_RaspberryPi{
+														RaspberryPi: &lab.RaspberryPi{
+															Hostname: "test-btp1",
+															State:    lab.PeripheralState_WORKING,
+														},
+													},
+												},
+												{
+													Device: &lab.BluetoothPeer_RaspberryPi{
+														RaspberryPi: &lab.RaspberryPi{
+															Hostname: "test-btp2",
+															State:    lab.PeripheralState_BROKEN,
+														},
+													},
+												},
+											},
 										},
 									},
 								},
@@ -145,6 +163,14 @@ func TestGetChromeOsDutTopology_single(t *testing.T) {
 						DutModel: &labapi.DutModel{
 							BuildTarget: "build-target",
 							ModelName:   "model",
+						},
+						BluetoothPeers: []*labapi.BluetoothPeer{
+							{
+								Working: true,
+							},
+							{
+								Working: false,
+							},
 						},
 					},
 				},
