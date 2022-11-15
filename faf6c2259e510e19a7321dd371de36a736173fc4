@@ -16,6 +16,75 @@
       "message": "Otabek, I have made the changes indicated in the review comments, and also the 1:1 discussion about this. \n\nCan you please review this again?",
       "revId": "faf6c2259e510e19a7321dd371de36a736173fc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70279b24_e8dbca2b",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-15T07:46:54Z",
+      "side": 1,
+      "message": "we need move \"Verify tmp_fwver is updated correctly\" and \t\t\t\t\"Verify tpm_kernver is updated correctly\" out of \"Verify system info\" close to original place.",
+      "range": {
+        "startLine": 35,
+        "startChar": 3,
+        "endLine": 35,
+        "endChar": 24
+      },
+      "revId": "faf6c2259e510e19a7321dd371de36a736173fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14ab0227_eafb28e7",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1778,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-15T07:46:54Z",
+      "side": 1,
+      "message": "I think we need use something like `\"Update FW from fw-image by servo and set GBB to 0x18\"` or `\"Update FW from fw-image by servo and reboot\"`. the main goal to use fw image when we update fw on the dut.",
+      "range": {
+        "startLine": 1778,
+        "startChar": 4,
+        "endLine": 1778,
+        "endChar": 37
+      },
+      "revId": "faf6c2259e510e19a7321dd371de36a736173fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74b036a3_94599620",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1898,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-15T07:46:54Z",
+      "side": 1,
+      "message": "that is common action and we cannot rename it till it used for other actions.",
+      "range": {
+        "startLine": 1898,
+        "startChar": 2,
+        "endLine": 1898,
+        "endChar": 56
+      },
+      "revId": "faf6c2259e510e19a7321dd371de36a736173fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
