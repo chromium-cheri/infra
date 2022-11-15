@@ -22,6 +22,30 @@
       },
       "revId": "927a6d17b2a141bfdea7cad3b5c661aeb4ee569b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77f62382_4611fd04",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/ufs_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-11-15T01:32:52Z",
+      "side": 1,
+      "message": "right, labels are formatted in phosphorous",
+      "parentUuid": "a50b88c1_46d9d7d3",
+      "range": {
+        "startLine": 157,
+        "startChar": 8,
+        "endLine": 157,
+        "endChar": 23
+      },
+      "revId": "927a6d17b2a141bfdea7cad3b5c661aeb4ee569b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
