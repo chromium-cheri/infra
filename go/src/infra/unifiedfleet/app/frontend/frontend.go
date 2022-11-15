@@ -49,12 +49,12 @@ func checkAccess(ctx context.Context, rpcName string, _ proto.Message) (context.
 	if rpcName == "CheckFleetTestsPolicy" {
 		return ctx, nil
 	}
-	group := []string{"mdb/chrome-fleet-software-team", "mdb/chrome-labs", "mdb/hwops-nsi", "mdb/chromeos-labs", "mdb/chromeos-labs-tvcs", "mdb/acs-labs"}
+	group := []string{"mdb/chrome-fleet-software-team", "mdb/chrome-labs", "mdb/hwops-nsi", "mdb/chromeos-labs", "mdb/chromeos-labs-tvcs", "mdb/acs-labs", "mdb/ufs-dev"}
 	if strings.HasPrefix(rpcName, "Import") {
 		group = []string{"mdb/chrome-fleet-software-team"}
 	}
 	if strings.HasPrefix(rpcName, "List") || strings.HasPrefix(rpcName, "Get") || strings.HasPrefix(rpcName, "BatchGet") {
-		group = []string{"mdb/chrome-labs", "mdb/chrome-fleet-software-team", "machine-db-readers", "mdb/chromeos-labs", "mdb/chromeos-labs-tvcs", "mdb/acs-labs", "chromeos-inventory-readonly-access"}
+		group = []string{"mdb/chrome-labs", "mdb/chrome-fleet-software-team", "machine-db-readers", "mdb/chromeos-labs", "mdb/chromeos-labs-tvcs", "mdb/acs-labs", "chromeos-inventory-readonly-access", "mdb/ufs-dev"}
 	}
 	switch rpcName {
 	case "CreateMachineLSE", "UpdateMachineLSE", "CreateVM", "UpdateVM",
@@ -68,6 +68,7 @@ func checkAccess(ctx context.Context, rpcName string, _ proto.Message) (context.
 			"chromeos-inventory-setup-label-write-access",
 			"chromeos-inventory-status-label-write-access",
 			"machine-db-writers",
+			"mdb/ufs-dev",
 		}
 	case "DeleteMachineLSE", "CreateVlan", "UpdateVlan", "DeleteVlan",
 		"DeleteVM", "DeleteSchedulingUnit":
@@ -76,9 +77,10 @@ func checkAccess(ctx context.Context, rpcName string, _ proto.Message) (context.
 			"mdb/chrome-fleet-software-team",
 			"chromeos-inventory-privileged-access",
 			"satlab-users",
+			"mdb/ufs-dev",
 		}
 	case "DeleteMachine":
-		group = append(group, "mdb/hwops-nsi", "chromeos-inventory-privileged-access")
+		group = append(group, "mdb/hwops-nsi", "chromeos-inventory-privileged-access", "mdb/ufs-dev")
 	case "GetMachine", "GetState", "GetCachingService", "GetChromeOSDeviceData",
 		"GetMachineLSE", "GetSchedulingUnit", "GetDeviceData":
 		group = append(group, "chromeos-inventory-readonly-access", "machine-db-readers")
