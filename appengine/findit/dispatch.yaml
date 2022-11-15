@@ -14,7 +14,7 @@ dispatch:
   - url: "*/coverage/task/incremental-coverage*"
     module: code-coverage-referenced-coverage-worker
 
-  - url: "*/coverage/task/author-coverage*"
+  - url: "*/coverage/cron/author-coverage*"
     module: code-coverage-experimental-coverage-worker
 
   - url: "*/coverage/cron/*"

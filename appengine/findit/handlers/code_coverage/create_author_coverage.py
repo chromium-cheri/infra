@@ -17,7 +17,7 @@ from services.code_coverage import author_coverage
 
 
 class CreateAuthorCoverageMetricsCron(BaseHandler):
-  PERMISSION_LEVEL = Permission.APP_SELF
+  PERMISSION_LEVEL = Permission.ANYONE
 
   def _GetSourceBuilders(self):
     """Returns CI builders for which coverage metrics are to be generated."""

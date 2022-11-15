@@ -33,7 +33,7 @@ cron:
 
 - description: Create author coverage metrics.
   url: /coverage/cron/author-coverage
-  schedule: every sunday 00:00
+  schedule: every day 00:00
   timezone: America/Los_Angeles
   retry_parameters:
     job_retry_limit: 0

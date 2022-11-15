@@ -22,7 +22,7 @@ from handlers.code_coverage import update_postsubmit_report
 experimental_coverage_worker_handler_mappings = [
     ('.*/coverage/task/gerrit-filter-coverage.*',
      export_gerrit_filter_coverage.ExportCoverageMetrics),
-    ('.*/coverage/task/author-coverage.*',
+    ('.*/coverage/cron/author-coverage.*',
      create_author_coverage.CreateAuthorCoverageMetrics),
 ]
 experimental_coverage_worker_application = webapp2.WSGIApplication(
@@ -60,8 +60,6 @@ code_coverage_backend_handler_mappings = [
      export_gerrit_filter_coverage.ExportAllCoverageMetrics),
     ('.*/coverage/cron/referenced-coverage',
      create_referenced_coverage.CreateReferencedCoverageMetricsCron),
-    ('.*/coverage/cron/author-coverage',
-     create_author_coverage.CreateAuthorCoverageMetricsCron),
     ('.*/coverage/task/postsubmit-report/update',
      update_postsubmit_report.UpdatePostsubmitReport),
 ]
