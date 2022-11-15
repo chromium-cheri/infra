@@ -192,6 +192,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7bf1e3b0_f986fa76",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/testcommon.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2022-11-15T17:14:52Z",
+      "side": 1,
+      "message": "Makes sense not to use \"partner\".. how about `public-xyz` or `external-xyz`? I just don\u0027t want internal users looking at this and thinking they need to specify the builder in all cases.",
+      "parentUuid": "90895c4b_f5dd16ce",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 123
+      },
+      "revId": "8da97df248e867429bfc73ec9c70d435031c2650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb12192f_95b5337a",
         "filename": "go/src/infra/cmd/crosfleet/internal/run/testcommon.go",
         "patchSetId": 1
