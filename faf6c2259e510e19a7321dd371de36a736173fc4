@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd84a176_fedfbf2e",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-11-16T07:30:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70279b24_e8dbca2b",
+      "range": {
+        "startLine": 35,
+        "startChar": 3,
+        "endLine": 35,
+        "endChar": 24
+      },
+      "revId": "faf6c2259e510e19a7321dd371de36a736173fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14ab0227_eafb28e7",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b412bf0b_e064da6a",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1778,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-11-16T07:30:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14ab0227_eafb28e7",
+      "range": {
+        "startLine": 1778,
+        "startChar": 4,
+        "endLine": 1778,
+        "endChar": 37
+      },
+      "revId": "faf6c2259e510e19a7321dd371de36a736173fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74b036a3_94599620",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-11-15T07:46:54Z",
       "side": 1,
       "message": "that is common action and we cannot rename it till it used for other actions.",
+      "range": {
+        "startLine": 1898,
+        "startChar": 2,
+        "endLine": 1898,
+        "endChar": 56
+      },
+      "revId": "faf6c2259e510e19a7321dd371de36a736173fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbbdeced_ec90bb56",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1898,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-11-16T07:30:42Z",
+      "side": 1,
+      "message": "As discussed 1:1, leaving this unchanged since all usages have been updated also. \n\nIf you are satisfied, please mark this as resolved.",
+      "parentUuid": "74b036a3_94599620",
       "range": {
         "startLine": 1898,
         "startChar": 2,
