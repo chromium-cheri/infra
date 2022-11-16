@@ -16,6 +16,52 @@
       "message": "Otabek, I addressed the review comments, can you please review this once more?",
       "revId": "73db33f17d112e08a811d08f7335e547488747d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d68e872_6c10202d",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-16T17:24:25Z",
+      "side": 1,
+      "message": "these used crossystem to compare data and they became reachable only if \"cros_is_tpm_present\". maybe we need check if that is working as expected and we don\u0027t need these checks that time or we need run them always?",
+      "range": {
+        "startLine": 365,
+        "startChar": 4,
+        "endLine": 366,
+        "endChar": 46
+      },
+      "revId": "73db33f17d112e08a811d08f7335e547488747d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f9051de_1093c03c",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1772,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-16T17:24:25Z",
+      "side": 1,
+      "message": "nit: please mention that we do fw update/flash",
+      "range": {
+        "startLine": 1772,
+        "startChar": 2,
+        "endLine": 1772,
+        "endChar": 3
+      },
+      "revId": "73db33f17d112e08a811d08f7335e547488747d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
