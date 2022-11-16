@@ -17,6 +17,7 @@ import (
 	"google.golang.org/grpc/status"
 
 	api "infra/unifiedfleet/api/v1/rpc"
+	"infra/unifiedfleet/app/acl"
 )
 
 // InstallServices installs ...
@@ -88,6 +89,8 @@ func checkAccess(ctx context.Context, rpcName string, _ proto.Message) (context.
 		//TODO(anushruth): Rename group to UFS-pubsub-push-access after removing functionality from IV2
 		group = append(group, "chromeos-inventory-pubsub-push-access")
 	}
+	rGroup := acl.Resolve(rpcName, ctx)
+	logging.Debugf(ctx, "Old: %v New: %v", group, rGroup)
 	allow, err := auth.IsMember(ctx, group...)
 	if err != nil {
 		logging.Errorf(ctx, "Check group '%s' membership failed: %s", group, err.Error())
