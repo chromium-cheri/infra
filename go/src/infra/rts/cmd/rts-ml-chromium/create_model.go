@@ -218,6 +218,10 @@ func (r *createModelRun) writeStrategyConfig(ctx context.Context, dir string) er
 		return err
 	}
 
+	// Print the furthest CLs after processing to keep the polled prints from
+	// obscuring the log
+	r.ev.LogAndClearFurthest(ctx)
+
 	eval.PrintResults(res, os.Stdout, 0)
 	cfgBytes, err := protojson.Marshal(&chromium.GitBasedStrategyConfig{
 		ChangeLogDistanceFactor:     1,
