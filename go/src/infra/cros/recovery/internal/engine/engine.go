@@ -414,8 +414,11 @@ func (r *recoveryEngine) runRecoveries(ctx context.Context, actionName string, m
 		log.Infof(ctx, "Recovery action %q: request to start-over.", recoveryName)
 		// A non-nil request to start over is a success.
 		if metric != nil && recoveryMetric != nil {
-			metric.RecoveredBy = recoveryMetric.Name
+			log.Infof(ctx, "Successful recovery: %q (%s) recovered %q", recoveryName, recoveryMetric.Name, actionName)
+		} else {
+			log.Infof(ctx, "Successful recovery: %q recovered %q", recoveryName, actionName)
 		}
+		metric.RecoveredBy = recoveryName
 		return errors.Reason("recovery %q: request to start over", recoveryName).Tag(startOverTag).Err()
 	}
 	return nil
