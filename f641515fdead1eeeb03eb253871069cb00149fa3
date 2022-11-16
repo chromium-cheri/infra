@@ -22,6 +22,30 @@
       },
       "revId": "f641515fdead1eeeb03eb253871069cb00149fa3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f3d6552_496ae87c",
+        "filename": "go/src/infra/unifiedfleet/app/config/config.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-11-16T21:49:50Z",
+      "side": 1,
+      "message": "Nope. For local testing only. The equivalent ACL for prod/dev is pretty big. Cannot upload it before submitting this.",
+      "parentUuid": "6f483387_6e38627e",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 5
+      },
+      "revId": "f641515fdead1eeeb03eb253871069cb00149fa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
