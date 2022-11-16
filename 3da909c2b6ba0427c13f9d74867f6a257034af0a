@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60833ae1_86f08f74",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/testcommon.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-11-16T05:26:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7af6c038_42115b57",
+      "range": {
+        "startLine": 300,
+        "startChar": 40,
+        "endLine": 300,
+        "endChar": 64
+      },
+      "revId": "3da909c2b6ba0427c13f9d74867f6a257034af0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2e6649c_4a334092",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abeddf64_e0f8537f",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/testcommon.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-11-16T05:26:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2e6649c_4a334092",
+      "range": {
+        "startLine": 301,
+        "startChar": 1,
+        "endLine": 301,
+        "endChar": 15
+      },
+      "revId": "3da909c2b6ba0427c13f9d74867f6a257034af0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc5a15d5_571224e7",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-11-15T17:14:52Z",
       "side": 1,
       "message": "nit: since the validation that both flags were populated is independent of this function, let\u0027s keep the structure you had before so we aren\u0027t dependent on the validation here:\n\n```\nif c.ctpBuilderBucket !\u003d \"\" {\n...\n}\nif c.ctpBuilder !\u003d \"\" {\n...\n}\nreturn builder\n```\n\nThis way if for some reason we drop the validation later, we won\u0027t have to update this code also.",
+      "range": {
+        "startLine": 306,
+        "startChar": 12,
+        "endLine": 306,
+        "endChar": 25
+      },
+      "revId": "3da909c2b6ba0427c13f9d74867f6a257034af0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "176333e1_c363a7c8",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/testcommon.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-11-16T05:26:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc5a15d5_571224e7",
       "range": {
         "startLine": 306,
         "startChar": 12,
