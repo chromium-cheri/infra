@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cc4e4e2_a74ab984",
+        "filename": "go/src/infra/unifiedfleet/app/acl/acl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-11-16T21:50:42Z",
+      "side": 1,
+      "message": "\u003e \"contaning\" is a possible misspelling of \"containing\".\n\nPlease fix.",
+      "parentUuid": "56e09d11_7b63f50c",
+      "range": {
+        "startLine": 38,
+        "startChar": 64,
+        "endLine": 38,
+        "endChar": 73
+      },
+      "revId": "575569687e34dcb2168c8d291d1de3f89ca0faae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
