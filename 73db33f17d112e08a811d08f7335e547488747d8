@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c46bb90c_1088a0ad",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-11-16T22:46:27Z",
+      "side": 1,
+      "message": "Moved them within the critical actions, right after the \"Check TPM Statuses\".\n\nCreating a group would have added one level of indentation in the logs, so I let these be as-is.",
+      "parentUuid": "ce0fbc9e_1abd885d",
+      "range": {
+        "startLine": 365,
+        "startChar": 4,
+        "endLine": 366,
+        "endChar": 46
+      },
+      "revId": "73db33f17d112e08a811d08f7335e547488747d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f9051de_1093c03c",
