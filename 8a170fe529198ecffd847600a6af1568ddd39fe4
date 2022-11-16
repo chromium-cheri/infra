@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98025688_600039ae",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-11-16T20:04:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aea9364f_c11505b8",
+      "range": {
+        "startLine": 399,
+        "startChar": 2,
+        "endLine": 399,
+        "endChar": 14
+      },
+      "revId": "8a170fe529198ecffd847600a6af1568ddd39fe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ac2a3b0_5c370659",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-11-16T19:15:41Z",
       "side": 1,
       "message": "please for test in recovery_test.go to validate plan with actions.",
+      "revId": "8a170fe529198ecffd847600a6af1568ddd39fe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "565b2b37_39d18103",
+        "filename": "go/src/infra/cros/recovery/config/custom_plans.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-11-16T20:04:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ac2a3b0_5c370659",
       "revId": "8a170fe529198ecffd847600a6af1568ddd39fe4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
