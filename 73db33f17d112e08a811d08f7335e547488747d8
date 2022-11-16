@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d5ac6b4d_c9155b7a",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-11-16T20:20:56Z",
+      "side": 1,
+      "message": "Thanks for pointing this out. \n\n(A) \"cros_is_tpm_present\" checks whether \"cryptohome --action\u003dstatus\" returns valid JSON. \n\n(B) Other two actions check whether values of specific subcommands such as \"tpm_fwver\" and \"tpm_kernver\" match expected values.\n\nI think it is possible that check in step (B) can fail even if step (A) passes.\n\nSo, it should be useful to have step (B) in addition to step (A).\n\nDoes this sound reasonable? I will be happy to revisit this if I am missing something in my understanding.",
+      "parentUuid": "1d68e872_6c10202d",
+      "range": {
+        "startLine": 365,
+        "startChar": 4,
+        "endLine": 366,
+        "endChar": 46
+      },
+      "revId": "73db33f17d112e08a811d08f7335e547488747d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f9051de_1093c03c",
         "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
         "patchSetId": 4
@@ -54,6 +78,30 @@
       "writtenOn": "2022-11-16T17:24:25Z",
       "side": 1,
       "message": "nit: please mention that we do fw update/flash",
+      "range": {
+        "startLine": 1772,
+        "startChar": 2,
+        "endLine": 1772,
+        "endChar": 3
+      },
+      "revId": "73db33f17d112e08a811d08f7335e547488747d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d69c656_c061d750",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1772,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-11-16T20:20:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f9051de_1093c03c",
       "range": {
         "startLine": 1772,
         "startChar": 2,
