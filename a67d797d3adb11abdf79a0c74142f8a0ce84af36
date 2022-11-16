@@ -16,6 +16,46 @@
       "message": "Otabek, I have made one suggested change.\n\nFor the second point, I have replied based on my understanding, and I invite your critique about whether I missed something.",
       "revId": "a67d797d3adb11abdf79a0c74142f8a0ce84af36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e74af543_3571e6c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-16T20:56:09Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "a67d797d3adb11abdf79a0c74142f8a0ce84af36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cd332bc_20f66245",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1790,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-16T20:56:09Z",
+      "side": 1,
+      "message": "nit: just idea not a proposal `\"Update FW with GBB 0x18 by servo and wait for ping\"`",
+      "range": {
+        "startLine": 1790,
+        "startChar": 2,
+        "endLine": 1790,
+        "endChar": 62
+      },
+      "revId": "a67d797d3adb11abdf79a0c74142f8a0ce84af36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

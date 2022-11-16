@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ce0fbc9e_1abd885d",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-16T20:56:09Z",
+      "side": 1,
+      "message": "fro simplicity and remove blockage i would advice just put them to critical actions list. to avoid extra work. if we want to group them then create a new group. your call.",
+      "parentUuid": "d5ac6b4d_c9155b7a",
+      "range": {
+        "startLine": 365,
+        "startChar": 4,
+        "endLine": 366,
+        "endChar": 46
+      },
+      "revId": "73db33f17d112e08a811d08f7335e547488747d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f9051de_1093c03c",
         "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
         "patchSetId": 4
