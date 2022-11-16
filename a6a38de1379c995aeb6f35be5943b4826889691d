@@ -16,6 +16,40 @@
       "message": "Just want to ping/bump this. There\u0027s no urgency but it is going to be needed",
       "revId": "a6a38de1379c995aeb6f35be5943b4826889691d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b9469cd_dc73090d",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/create_model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-11-16T21:53:12Z",
+      "side": 1,
+      "message": "Why not map[string]bool?",
+      "revId": "a6a38de1379c995aeb6f35be5943b4826889691d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22571c0a_d03cbf0c",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/strategy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-11-16T21:53:12Z",
+      "side": 1,
+      "message": "I don\u0027t think this variable is initialized. Like a r.missingStabilities \u003d make(map...).",
+      "revId": "a6a38de1379c995aeb6f35be5943b4826889691d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
