@@ -60,6 +60,10 @@ var (
 	// configuration file, i.e. /etc/chrome-infra/ts-mon.json.
 	tsmonEndpoint       = os.Getenv("DRONE_AGENT_TSMON_ENDPOINT")
 	tsmonCredentialPath = os.Getenv("DRONE_AGENT_TSMON_CREDENTIAL_PATH")
+
+	// botPrefix when set will be used to prefix bot hostname.
+	// If empty then 'crossk' will be set as default
+	botPrefix = getEnv("DRONE_BOT_PREFIX", "crossk")
 )
 
 func main() {
@@ -114,6 +118,7 @@ func innerMain() error {
 		DUTCapacity:       dutCapacity,
 		StartBotFunc:      bot.NewStarter(h).Start,
 		Hive:              hive,
+		BotPrefix:         botPrefix,
 	}
 	a.Run(ctx)
 	return nil
@@ -156,6 +161,16 @@ func getIntEnv(key string, defaultValue int) int {
 		return defaultValue
 	}
 	return n
+}
+
+// getEnv gets an string value from an environment variable.  If the
+// environment variable is not valid or is not set, use the default value.
+func getEnv(key string, defaultValue string) string {
+	v, ok := os.LookupEnv(key)
+	if !ok {
+		return defaultValue
+	}
+	return v
 }
 
 // dcLabRegex is the regular expression to identify the Drone server is in a
