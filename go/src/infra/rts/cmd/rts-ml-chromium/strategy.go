@@ -276,7 +276,7 @@ func (r *createModelRun) evalStrategy() eval.Strategy {
 			example, ok := r.stabilityMap[stabilityMapKey{testID: in.TestVariants[i].Id, date: in.Timestamp}]
 			if !ok {
 				example = &mlExample{}
-				logging.Warningf(ctx, "Stability info not found: %s for %s", in.TestVariants[i].Id, in.Timestamp)
+				r.missingStabilities[in.TestVariants[i].Id] = struct{}{}
 			}
 			example.GitDistance = gitDistances[i]
 			example.UseGitDistance = gitDistances[i] != 0.0 && !math.IsInf(gitDistances[i], 0)
