@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "062f343e_b440091b",
         "filename": "/PATCHSET_LEVEL",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "What exactly is tracked in the BigQuery table? I\u0027m asking because the bq schema makes me think it\u0027s tracking different information from datastore.\n\nThe data store entities are tracking *disabled tests*, so there is only one entity for each test (normalized), regardless the occurrences (for example in which builds we found the tests are disabled).\n\nBut BQ is tracking *disabled tests occurrences*, isn\u0027t it. And that means there will be multiple rows for the same test, just because different build_ides, etc.\n",
       "revId": "305eb05b4739e8737e2e5a8dd6ca7edd4280df53",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "999848eb_64273575",
         "filename": "/PATCHSET_LEVEL",
@@ -32,10 +33,10 @@
       "message": "Hmm..I think you are right.\n\nDoes this mean that it is wrong to export data as-is from Datastore to Bigquery? If so, I think it is fruitless to separate out Datastore and Bigquery job as same query is input to both (appengine/findit/services/disabled_tests/disabled_tests.sql), just processed different way",
       "parentUuid": "062f343e_b440091b",
       "revId": "305eb05b4739e8737e2e5a8dd6ca7edd4280df53",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "b41cd352_8453e1c7",
         "filename": "/PATCHSET_LEVEL",
@@ -50,10 +51,10 @@
       "message": "Actually I want to know the use case of BigQuery. I suspect that it should be sufficient to track disabled tests, not occurrences. If my suspicion is correct, then probably we should change the schema of the bq table.\n\n+Veenita",
       "parentUuid": "999848eb_64273575",
       "revId": "305eb05b4739e8737e2e5a8dd6ca7edd4280df53",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "bfd0c25d_8024ada4",
         "filename": "/PATCHSET_LEVEL",
@@ -68,10 +69,10 @@
       "message": "The bigquery table in question is tracking the *disabled test occurrences*. This is because we have use cases where we want to see trend arounds disabled tests(e.g. num tests disabled this quarter vs last).\n\nGiven this, I think the bq schema is correct.",
       "parentUuid": "b41cd352_8453e1c7",
       "revId": "305eb05b4739e8737e2e5a8dd6ca7edd4280df53",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "70bb15af_1254de25",
         "filename": "/PATCHSET_LEVEL",
@@ -86,10 +87,10 @@
       "message": "The use case you described is around *disabled tests*, not *disabled test occurrences*, isn\u0027t it?",
       "parentUuid": "bfd0c25d_8024ada4",
       "revId": "305eb05b4739e8737e2e5a8dd6ca7edd4280df53",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "609cc2f5_6790b614",
         "filename": "/PATCHSET_LEVEL",
@@ -104,10 +105,10 @@
       "message": "Actually I never realized the difference until now. Though, I discussed this with Veenita and we would need disabled test occurrences for use case I mentioned above.\n\nThat being said, I am not sure if this CL is the way to go, if we can\u0027t differentiate b/w tags produced due to different occurrences of a particular test being disabled. My original motive of doing this was to populate missing TestLocation info (https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1120747#c6)",
       "parentUuid": "70bb15af_1254de25",
       "revId": "305eb05b4739e8737e2e5a8dd6ca7edd4280df53",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "39cb79fe_7e2d0002",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
@@ -127,10 +128,10 @@
         "endChar": 77
       },
       "revId": "305eb05b4739e8737e2e5a8dd6ca7edd4280df53",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "d96ab72a_0dce5a31",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
@@ -150,10 +151,10 @@
         "endChar": 54
       },
       "revId": "305eb05b4739e8737e2e5a8dd6ca7edd4280df53",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "e3fe29c9_f52fea14",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
@@ -173,10 +174,10 @@
         "endChar": 12
       },
       "revId": "305eb05b4739e8737e2e5a8dd6ca7edd4280df53",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "63162dbd_fdc18c23",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
@@ -196,8 +197,139 @@
         "endChar": 35
       },
       "revId": "305eb05b4739e8737e2e5a8dd6ca7edd4280df53",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
+  "submitRequirementResults": [
+    {
+      "submitRequirement": {
+        "name": "Code-Owners",
+        "description": {
+          "value": "User with the code owner override approved the change"
+        },
+        "applicabilityExpression": {
+          "value": {
+            "expressionString": "has:enabled_code-owners"
+          }
+        },
+        "submittabilityExpression": {
+          "expressionString": "has:approval_code-owners"
+        },
+        "overrideExpression": {
+          "value": {
+            "expressionString": "label:Owners-Override\u003d+1"
+          }
+        },
+        "allowOverrideInChildProjects": true
+      },
+      "applicabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"has:enabled_code-owners"},"status":"PASS","errorMessage":{"value":null},"passingAtoms":["has:enabled_code-owners"],"failingAtoms":[]}
+      },
+      "submittabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"has:approval_code-owners"},"status":"PASS","errorMessage":{"value":null},"passingAtoms":["has:approval_code-owners"],"failingAtoms":[]}
+      },
+      "overrideExpressionResult": {
+        "value": {"expression":{"expressionString":"label:Owners-Override=+1"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Owners-Override=+1"]}
+      },
+      "patchSetCommitId": "305eb05b4739e8737e2e5a8dd6ca7edd4280df53",
+      "legacy": {
+        "value": false
+      },
+      "forced": {},
+      "hidden": {}
+    },
+    {
+      "submitRequirement": {
+        "name": "Code-Review",
+        "description": {
+          "value": "Submit requirement for the \u0027Code-Review\u0027 label"
+        },
+        "applicabilityExpression": {},
+        "submittabilityExpression": {
+          "expressionString": "label:Code-Review\u003dMAX,user\u003dnon_uploader -label:Code-Review\u003dMIN"
+        },
+        "overrideExpression": {
+          "value": {
+            "expressionString": "label:Bot-Commit\u003d+1 AND -label:Code-Review\u003dMIN"
+          }
+        },
+        "allowOverrideInChildProjects": true
+      },
+      "applicabilityExpressionResult": {},
+      "submittabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"label:Code-Review=MAX,user=non_uploader -label:Code-Review=MIN"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Code-Review=MAX,user=non_uploader","label:Code-Review=MIN"]}
+      },
+      "overrideExpressionResult": {
+        "value": {"expression":{"expressionString":"label:Bot-Commit=+1 AND -label:Code-Review=MIN"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Bot-Commit=+1","label:Code-Review=MIN"]}
+      },
+      "patchSetCommitId": "305eb05b4739e8737e2e5a8dd6ca7edd4280df53",
+      "legacy": {
+        "value": false
+      },
+      "forced": {},
+      "hidden": {}
+    },
+    {
+      "submitRequirement": {
+        "name": "Review-Enforcement",
+        "description": {
+          "value": "Two Google employees must approve the change. Uploading the change or voting positively on Code-Review count as approval."
+        },
+        "applicabilityExpression": {
+          "value": {
+            "expressionString": "is:review-enforced_gerrit"
+          }
+        },
+        "submittabilityExpression": {
+          "expressionString": "is:review-enforcement-satisfied_gerrit"
+        },
+        "overrideExpression": {},
+        "allowOverrideInChildProjects": false
+      },
+      "applicabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"is:review-enforced_gerrit"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["is:review-enforced_gerrit"]}
+      },
+      "submittabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"is:review-enforcement-satisfied_gerrit"},"status":"NOT_EVALUATED","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":[]}
+      },
+      "overrideExpressionResult": {},
+      "patchSetCommitId": "305eb05b4739e8737e2e5a8dd6ca7edd4280df53",
+      "legacy": {
+        "value": false
+      },
+      "forced": {},
+      "hidden": {}
+    },
+    {
+      "submitRequirement": {
+        "name": "Verified",
+        "description": {
+          "value": "Submit requirement for the \u0027Verified\u0027 label"
+        },
+        "applicabilityExpression": {
+          "value": {
+            "expressionString": "is:false"
+          }
+        },
+        "submittabilityExpression": {
+          "expressionString": "is:true"
+        },
+        "overrideExpression": {},
+        "allowOverrideInChildProjects": true
+      },
+      "applicabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"is:false"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["is:false"]}
+      },
+      "submittabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"is:true"},"status":"NOT_EVALUATED","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":[]}
+      },
+      "overrideExpressionResult": {},
+      "patchSetCommitId": "305eb05b4739e8737e2e5a8dd6ca7edd4280df53",
+      "legacy": {
+        "value": false
+      },
+      "forced": {},
+      "hidden": {}
     }
   ]
 }
