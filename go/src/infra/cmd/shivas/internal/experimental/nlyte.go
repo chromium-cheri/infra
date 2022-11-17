@@ -11,15 +11,20 @@ import (
 	"context"
 	"fmt"
 	"infra/cmd/shivas/site"
+	"infra/cmd/shivas/utils"
 	"infra/cmdsupport/cmdlib"
 	ufspb "infra/unifiedfleet/api/v1/models"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
 	ufsUtil "infra/unifiedfleet/app/util"
 	"strconv"
+	"strings"
 
 	"github.com/golang/protobuf/proto"
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/auth/client/authcli"
+	"go.chromium.org/luci/common/cli"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/grpc/prpc"
 )
 
 // DumpNlyteCmd dumps updated entries from Nlyte to UFS.
@@ -62,6 +67,73 @@ func (c *dumpNlyte) Run(a subcommands.Application, args []string, env subcommand
 }
 
 func (c *dumpNlyte) innerRun(a subcommands.Application, args []string, env subcommands.Env) error {
+	ctx := cli.GetContext(a, c, env)
+	ctx = utils.SetupContext(ctx, ufsUtil.OSNamespace)
+	hc, err := cmdlib.NewHTTPClient(ctx, &c.authFlags)
+	if err != nil {
+		return err
+	}
+	e := c.envFlags.Env()
+	if c.commonFlags.Verbose() {
+		fmt.Printf("Using UFS service %s\n", e.UnifiedFleetService)
+	}
+	ic := ufsAPI.NewFleetPRPCClient(&prpc.Client{
+		C:       hc,
+		Host:    e.UnifiedFleetService,
+		Options: site.DefaultPRPCOptions,
+	})
+
+	var assetAndHosts ufspb.AssetAndHosts
+	if c.updatedEntryFile != "" {
+		if err := utils.ParseJSONFile(c.updatedEntryFile, &assetAndHosts); err != nil {
+			return err
+		}
+		for _, assetAndHostInfo := range assetAndHosts.GetRecords() {
+			asset, err := c.parseRecord(ctx, assetAndHostInfo)
+			if err != nil {
+				fmt.Printf("Failed to dump asset %s from Nlyte: %s\n", assetAndHostInfo.GetAssetName(), err)
+				continue
+			}
+			if _, err := c.getSingle(ctx, ic, asset.Name); err != nil {
+				if strings.Contains(err.Error(), "Entity not found") {
+					req := &ufsAPI.CreateAssetRequest{
+						Asset: asset,
+					}
+					req.Asset.Name = ufsUtil.AddPrefix(ufsUtil.AssetCollection, req.Asset.Name)
+
+					res, err := c.addAssetToUFS(ctx, ic, req)
+					if err != nil {
+						fmt.Printf("Failed to dump asset %s from Nlyte: %s\n", req.Asset.GetName(), err)
+						continue
+					}
+					utils.PrintProtoJSON(res, !utils.NoEmitMode(false))
+					fmt.Println("Successfully added the asset: ", res.GetName())
+				} else {
+					fmt.Printf("Failed to dump asset %s from Nlyte: %s\n", assetAndHostInfo.GetAssetName(), err)
+				}
+				continue
+			}
+
+			_, err = utils.PrintExistingAsset(ctx, ic, asset.Name)
+			if err != nil {
+				return err
+			}
+			asset.Name = ufsUtil.AddPrefix(ufsUtil.AssetCollection, asset.Name)
+			res, err := ic.UpdateAsset(ctx, &ufsAPI.UpdateAssetRequest{
+				Asset: asset,
+			})
+			if err != nil {
+				return err
+			}
+			res.Name = ufsUtil.RemovePrefix(res.Name)
+			fmt.Println("The asset after update:")
+			utils.PrintProtoJSON(res, !utils.NoEmitMode(false))
+			fmt.Printf("Successfully updated the asset %s\n", res.Name)
+		}
+	} else {
+		return errors.New("Failed to dump asset from Nlyte: empty json filename")
+	}
+
 	return nil
 }
 
