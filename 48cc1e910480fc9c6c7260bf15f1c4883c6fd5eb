@@ -16,6 +16,24 @@
       "message": "Consider investing into switching to use https://pkg.go.dev/go.chromium.org/luci/server instead. It has Cloud Trace and Cloud Profiling support built in.",
       "revId": "48cc1e910480fc9c6c7260bf15f1c4883c6fd5eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7e0e0ed_aa6d3e5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-11-17T00:27:13Z",
+      "side": 1,
+      "message": "ack.  Worst case we get an unneeded layer of the trace and we can tear out this CL\u0027s instrumentation later.",
+      "parentUuid": "33989c50_0dcc22e7",
+      "revId": "48cc1e910480fc9c6c7260bf15f1c4883c6fd5eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
