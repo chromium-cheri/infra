@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc076f14_f70b1b21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-17T17:24:45Z",
+      "side": 1,
+      "message": "LGTM + comment\n\nif we have this list somewhere, then please add link to that in the code.",
+      "revId": "60dc09e5d9de931c2634e12a6504661110800a87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2e9e881_7aa1ec9d",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-17T17:24:45Z",
+      "side": 1,
+      "message": "does cros-fw-provision aware about that and does autotest has something like that?",
+      "revId": "60dc09e5d9de931c2634e12a6504661110800a87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
