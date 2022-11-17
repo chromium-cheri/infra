@@ -194,6 +194,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "102994f5_2b6a8d1f",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/ownership_pool.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2022-11-17T21:31:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d9b8cbc4_b19b9402",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 25
+      },
+      "revId": "7a4f85f39611f9a99b90809f8d67e2ed7872bd8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24c1d47b_0999cfa8",
@@ -289,6 +313,24 @@
       "writtenOn": "2022-11-10T19:12:19Z",
       "side": 1,
       "message": "Can you please rename this to OwnershipPools",
+      "revId": "7a4f85f39611f9a99b90809f8d67e2ed7872bd8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf4d6a24_40b7a3fa",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/ownership_pool.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2022-11-17T21:31:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e4f5cff3_c0f3a746",
       "revId": "7a4f85f39611f9a99b90809f8d67e2ed7872bd8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
