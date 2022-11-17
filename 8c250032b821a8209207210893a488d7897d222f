@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59408924_060ab7e4",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-17T17:08:28Z",
+      "side": 1,
+      "message": "that is condition, right? we do not react to that.",
+      "range": {
+        "startLine": 779,
+        "startChar": 3,
+        "endLine": 782,
+        "endChar": 5
+      },
+      "revId": "8c250032b821a8209207210893a488d7897d222f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
