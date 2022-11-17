@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dde915b_39d26e50",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/create_model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-11-17T00:02:49Z",
+      "side": 1,
+      "message": "Oops, meant for this to be an empty struct. But I\u0027m against map[string]bool for sets since there\u0027s ambiguity what foo\u003dfalse means. With an empty struct it\u0027s either in the set or not like a set is supposed to be",
+      "parentUuid": "4b9469cd_dc73090d",
+      "revId": "a6a38de1379c995aeb6f35be5943b4826889691d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22571c0a_d03cbf0c",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-11-16T21:53:12Z",
       "side": 1,
       "message": "I don\u0027t think this variable is initialized. Like a r.missingStabilities \u003d make(map...).",
+      "revId": "a6a38de1379c995aeb6f35be5943b4826889691d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ebaaaac_73ddd5a5",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/strategy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-11-17T00:02:49Z",
+      "side": 1,
+      "message": "Good catch. Must have ran rts-chromium when I was testing on accident",
+      "parentUuid": "22571c0a_d03cbf0c",
       "revId": "a6a38de1379c995aeb6f35be5943b4826889691d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
