@@ -16,6 +16,24 @@
       "message": "Friendly ping",
       "revId": "9907ba50bfcfcd09790e078d352eacb2f98ed332",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e8ad3e2_bc875be4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-11-18T04:07:48Z",
+      "side": 1,
+      "message": "Do we still need this proto? Are we not extending the one created by Vadim for pools.cfg?",
+      "parentUuid": "3cba64c9_5afa347f",
+      "revId": "9907ba50bfcfcd09790e078d352eacb2f98ed332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
