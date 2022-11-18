@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40a7bb88_fb774e6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-18T21:46:39Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "b56e276ce474d1fc3d2e8143a1e3773c00a9e673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe5fcb09_95b4d58d",
@@ -38,6 +55,30 @@
       "side": 1,
       "message": "https://screenshot.googleplex.com/B7r5oz4NdpHzbCs.png\n\nI think we would usually use DataValueString to get the value, and convert the value by ourselves if we know the value is of a different type.",
       "parentUuid": "fe5fcb09_95b4d58d",
+      "range": {
+        "startLine": 89,
+        "startChar": 9,
+        "endLine": 89,
+        "endChar": 20
+      },
+      "revId": "b56e276ce474d1fc3d2e8143a1e3773c00a9e673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a55bbdf_6235623c",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/nlyte_assets.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-18T21:46:39Z",
+      "side": 1,
+      "message": "we have lookup and Date do not we can have different types?\n\nif that is ok can we call it field_string_value or soemthing elsse to specify that string data. that will allowed us to extend it in future with clear names. If there is something i missing then I am with you (just add description that only for string value).",
+      "parentUuid": "7c14273d_3a5ddae9",
       "range": {
         "startLine": 89,
         "startChar": 9,
