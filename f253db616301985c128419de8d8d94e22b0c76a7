@@ -16,6 +16,24 @@
       "message": "Missing test section, e.g. in this case I think we want to run mallet against a lab pixel phone to make sure the workflow not break on them.\n`TEST\u003d{Describe what kind of test has been done}`",
       "revId": "f253db616301985c128419de8d8d94e22b0c76a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c1bb1a1_5b51f988",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-11-18T06:25:31Z",
+      "side": 1,
+      "message": "Done. Ran mallet test.",
+      "parentUuid": "242fa77e_4737cd8a",
+      "revId": "f253db616301985c128419de8d8d94e22b0c76a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
