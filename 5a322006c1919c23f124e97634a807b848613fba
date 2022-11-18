@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b34e6c2_69c488b7",
+        "filename": "go/src/infra/cmd/shivas/internal/experimental/nlyte.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1558807
+      },
+      "writtenOn": "2022-11-18T22:24:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e3d6446_f71926fa",
+      "revId": "5a322006c1919c23f124e97634a807b848613fba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1db4ab5e_8a69f677",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-11-18T01:13:29Z",
       "side": 1,
       "message": "can it be nil?",
+      "range": {
+        "startLine": 93,
+        "startChar": 38,
+        "endLine": 93,
+        "endChar": 52
+      },
+      "revId": "5a322006c1919c23f124e97634a807b848613fba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "830035c2_3aeb6fa8",
+        "filename": "go/src/infra/cmd/shivas/internal/experimental/nlyte.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1558807
+      },
+      "writtenOn": "2022-11-18T22:24:05Z",
+      "side": 1,
+      "message": "Nope. if ok is true on line 91, this will have a predefined value that is not nil.",
+      "parentUuid": "1db4ab5e_8a69f677",
       "range": {
         "startLine": 93,
         "startChar": 38,
