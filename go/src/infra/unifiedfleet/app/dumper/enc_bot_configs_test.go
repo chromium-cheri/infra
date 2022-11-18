@@ -26,10 +26,16 @@ func encTestingContext() context.Context {
 			GitilesHost: "test_gitiles",
 			Project:     "test_project",
 			Branch:      "test_branch",
-			EncConfig: []*config.OwnershipConfig_ENCConfigFile{
+			EncConfig: []*config.OwnershipConfig_ConfigFile{
 				{
 					Name:       "test_name",
 					RemotePath: "test_enc_git_path",
+				},
+			},
+			PoolConfig: []*config.OwnershipConfig_ConfigFile{
+				{
+					Name:       "test_name",
+					RemotePath: "test_pool_git_path",
 				},
 			},
 		},
@@ -46,7 +52,7 @@ func TestGetEncBotConfigs(t *testing.T) {
 
 	Convey("Read Bot Configs", t, func() {
 		Convey("happy path", func() {
-			err := getEncBotConfigs(encTestingContext())
+			err := getBotConfigs(encTestingContext())
 			So(err, ShouldBeNil)
 		})
 	})
