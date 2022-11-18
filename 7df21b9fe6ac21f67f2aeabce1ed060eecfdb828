@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4153c2a9_21dcaf38",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2022-11-18T20:35:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de64f4ec_0a1b9d7a",
+      "range": {
+        "startLine": 66,
+        "startChar": 21,
+        "endLine": 66,
+        "endChar": 37
+      },
+      "revId": "7df21b9fe6ac21f67f2aeabce1ed060eecfdb828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3cbec68_67732cf0",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9be8feb7_12a3a696",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2022-11-18T20:35:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3cbec68_67732cf0",
+      "range": {
+        "startLine": 166,
+        "startChar": 15,
+        "endLine": 166,
+        "endChar": 17
+      },
+      "revId": "7df21b9fe6ac21f67f2aeabce1ed060eecfdb828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7b84fd3_c56a2e3c",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-11-18T20:22:50Z",
       "side": 1,
       "message": "\"is not valid\" doesn\u0027t apply here.  Also, if the envvar is set to empty, the default is not used.\n\nMake sure the doc comment accurately describes what the function does.",
+      "range": {
+        "startLine": 167,
+        "startChar": 24,
+        "endLine": 167,
+        "endChar": 36
+      },
+      "revId": "7df21b9fe6ac21f67f2aeabce1ed060eecfdb828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6819d811_04c6722c",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2022-11-18T20:35:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7b84fd3_c56a2e3c",
       "range": {
         "startLine": 167,
         "startChar": 24,
