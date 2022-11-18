@@ -244,7 +244,18 @@ func getBotDimensions(ctx context.Context, client ufsAPI.FleetClient, deviceData
 
 func getDUTBotDimensions(deviceData *ufspb.ChromeOSDeviceData, ds dutstate.Info, r swarming.ReportFunc) swarming.Dimensions {
 	c := deviceData.GetDutV1().GetCommon()
-	dims := swarming.Convert(c.GetLabels())
+
+	dims := make(swarming.Dimensions)
+	ufsDims := deviceData.GetSchedulableLabels()
+	for k, v := range ufsDims {
+		dims[k] = v.GetLabelValues()
+	}
+
+	legacyDims := swarming.Convert(c.GetLabels())
+	for k, v := range legacyDims {
+		dims[k] = v
+	}
+
 	dims["dut_id"] = []string{c.GetId()}
 	dims["dut_name"] = []string{c.GetHostname()}
 	if v := c.GetHwid(); v != "" {
