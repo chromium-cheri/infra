@@ -33,6 +33,24 @@
       "message": "Func name should be snake case",
       "revId": "9f56c4e02226ef77b1a21d289fe1455072924ca8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "895577f0_bcca7909",
+        "filename": "infra/tools/dockerbuild/dockerbuild.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-11-18T05:47:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "930c6ddd_19bfc356",
+      "revId": "9f56c4e02226ef77b1a21d289fe1455072924ca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
