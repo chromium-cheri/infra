@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2be9ce9_3dd1c0cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-11-18T05:21:12Z",
+      "side": 1,
+      "message": "I\u0027m not sure whether disabling the pip cache here is a good idea. It does seem to avoid the problem you can see in https://logs.chromium.org/logs/infra-internal/buildbucket/cr-buildbucket/8797186974556344625/+/u/dockerbuild/stdout , where pip failed to install one of the dependent wheels from pypi.org (the \"no content type\" looks somewhat like https://github.com/pypa/pip/issues/5345 ). It seems like the pip cache may not be safe for concurrent access, or something.\n\nI did first try manually clearing the cache from the failing builder (\u003chome dir\u003e/AppData/Local/pip/cache) and the problem still happened.",
+      "revId": "9f56c4e02226ef77b1a21d289fe1455072924ca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
