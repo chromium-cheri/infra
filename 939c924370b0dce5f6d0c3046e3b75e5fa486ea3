@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "178624b6_6d620fac",
+        "filename": "go/src/infra/cmd/shivas/internal/experimental/nlyte.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1558807
+      },
+      "writtenOn": "2022-11-18T22:12:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb6a044f_008ded1b",
+      "range": {
+        "startLine": 4,
+        "startChar": 1,
+        "endLine": 6,
+        "endChar": 25
+      },
+      "revId": "939c924370b0dce5f6d0c3046e3b75e5fa486ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87b40970_ab2627fb",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-18T01:10:01Z",
       "side": 1,
       "message": "please provide a little bit more details.",
+      "range": {
+        "startLine": 27,
+        "startChar": 12,
+        "endLine": 27,
+        "endChar": 31
+      },
+      "revId": "939c924370b0dce5f6d0c3046e3b75e5fa486ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78012bc6_d89ff0a8",
+        "filename": "go/src/infra/cmd/shivas/internal/experimental/nlyte.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1558807
+      },
+      "writtenOn": "2022-11-18T22:12:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87b40970_ab2627fb",
       "range": {
         "startLine": 27,
         "startChar": 12,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bb25b02_e0d784ba",
+        "filename": "go/src/infra/cmd/shivas/internal/experimental/nlyte.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1558807
+      },
+      "writtenOn": "2022-11-18T22:12:06Z",
+      "side": 1,
+      "message": "This is used in the innerRun function when we see an asset not seen in UFS before.",
+      "parentUuid": "d05e6a81_949a76c2",
+      "range": {
+        "startLine": 67,
+        "startChar": 20,
+        "endLine": 67,
+        "endChar": 33
+      },
+      "revId": "939c924370b0dce5f6d0c3046e3b75e5fa486ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83c9e387_9405cc80",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-11-18T01:20:41Z",
       "side": 1,
       "message": "why we check the asset and not err?",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 19
+      },
+      "revId": "939c924370b0dce5f6d0c3046e3b75e5fa486ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95b736e8_04c0d824",
+        "filename": "go/src/infra/cmd/shivas/internal/experimental/nlyte.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1558807
+      },
+      "writtenOn": "2022-11-18T22:12:06Z",
+      "side": 1,
+      "message": "Because we will return err all the time. the err can be nil or some other error. We check asset because we add prefix to the asset name in the create asset request. If the creation is successful, we want to remove the prefix from the asset name.\n\nThis function is exactly the same as the addAssetToUFS func in cmd/shivas/internal/ufs/subcmds/asset/add_asset.go",
+      "parentUuid": "83c9e387_9405cc80",
       "range": {
         "startLine": 81,
         "startChar": 4,
