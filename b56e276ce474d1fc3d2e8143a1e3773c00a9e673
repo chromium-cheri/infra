@@ -87,6 +87,30 @@
       },
       "revId": "b56e276ce474d1fc3d2e8143a1e3773c00a9e673",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ca8af74_7d717f85",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/nlyte_assets.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1558807
+      },
+      "writtenOn": "2022-11-18T23:07:10Z",
+      "side": 1,
+      "message": "hmm this makes sense. I think I need to modify this in g3 as well.",
+      "parentUuid": "1a55bbdf_6235623c",
+      "range": {
+        "startLine": 89,
+        "startChar": 9,
+        "endLine": 89,
+        "endChar": 20
+      },
+      "revId": "b56e276ce474d1fc3d2e8143a1e3773c00a9e673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
