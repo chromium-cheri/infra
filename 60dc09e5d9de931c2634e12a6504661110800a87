@@ -33,6 +33,24 @@
       "message": "does cros-fw-provision aware about that and does autotest has something like that?",
       "revId": "60dc09e5d9de931c2634e12a6504661110800a87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61cf334e_a8528228",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-11-18T01:14:23Z",
+      "side": 1,
+      "message": "No, I don\u0027t think we aware of this before. I created b/259503561 to track a long term general solution.",
+      "parentUuid": "e2e9e881_7aa1ec9d",
+      "revId": "60dc09e5d9de931c2634e12a6504661110800a87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
