@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e3d6446_f71926fa",
+        "filename": "go/src/infra/cmd/shivas/internal/experimental/nlyte.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-18T01:13:29Z",
+      "side": 1,
+      "message": "order of imports is \n\n1) golang internal packages\n2) external dependencies\n3) compoany internal packages.",
+      "revId": "5a322006c1919c23f124e97634a807b848613fba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1db4ab5e_8a69f677",
+        "filename": "go/src/infra/cmd/shivas/internal/experimental/nlyte.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-18T01:13:29Z",
+      "side": 1,
+      "message": "can it be nil?",
+      "range": {
+        "startLine": 93,
+        "startChar": 38,
+        "endLine": 93,
+        "endChar": 52
+      },
+      "revId": "5a322006c1919c23f124e97634a807b848613fba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
