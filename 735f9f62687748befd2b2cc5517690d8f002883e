@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c98924bf_8bb3b629",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-11-18T23:36:49Z",
+      "side": 1,
+      "message": "Consider: \"we create a file to tell servod that we need to start with REC_MODE\u003d1\".",
+      "range": {
+        "startLine": 131,
+        "startChar": 5,
+        "endLine": 131,
+        "endChar": 69
+      },
+      "revId": "735f9f62687748befd2b2cc5517690d8f002883e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
