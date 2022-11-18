@@ -128,7 +128,7 @@ func servoRepairPlan() *Plan {
 			"Stop servod and request to use recovery-mode for servod": {
 				Docs: []string{
 					"This recovery action to made adjust how we start servod.",
-					"Created file to tell that we neeed start servod with RC_MODE=1.",
+					"Created file to tell that we neeed start servod with REC_MODE=1.",
 				},
 				Dependencies: []string{
 					// First create a file as stop can fail.
@@ -1121,6 +1121,7 @@ func servoRepairPlan() *Plan {
 				ExecName:    "servo_servod_echo_host",
 				ExecTimeout: &durationpb.Duration{Seconds: 30},
 				RecoveryActions: []string{
+					"Stop servod and request to use recovery-mode for servod",
 					"Stop servod",
 					"Reboot by EC console and stop",
 					"Cold reset the DUT by servod and stop",
