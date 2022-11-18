@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29791b86_2480dcee",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/security.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-11-18T22:17:02Z",
+      "side": 1,
+      "message": "I though you also wanted to collect the list of machines associated with the pool? Did you decide to do it dynamically via Swarming API or add later?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 1
+      },
+      "revId": "ca3873a7f57f00ee7c3bcaf29fd65e90ab04fa64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

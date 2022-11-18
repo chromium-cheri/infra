@@ -1,5 +1,29 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ddcfad3_929cff4b",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/security.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-11-18T22:17:02Z",
+      "side": 1,
+      "message": "I think you also need to include Swarming server ID field.\n\nPool name is not a unique identifies of a pool, pools are scoped to servers. It is possible to have \"some-pool\" on chrome-swarming.appspot.com and \"some-pool\" on chromium-swarm.appspot.com servers.",
+      "range": {
+        "startLine": 13,
+        "startChar": 10,
+        "endLine": 13,
+        "endChar": 19
+      },
+      "revId": "14f26fe5ec2f76100d59cbe93f3f37c5cad3f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
