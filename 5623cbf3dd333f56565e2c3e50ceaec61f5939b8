@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "597a33ec_113b84a6",
+        "filename": "go/src/infra/cmd/shivas/internal/experimental/nlyte.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-18T01:20:11Z",
+      "side": 1,
+      "message": "can we test just status code from request, not string message?\n\nalso why we have it here if the function never return error?",
+      "range": {
+        "startLine": 98,
+        "startChar": 7,
+        "endLine": 98,
+        "endChar": 58
+      },
+      "revId": "5623cbf3dd333f56565e2c3e50ceaec61f5939b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6468b55d_8e75f07c",
+        "filename": "go/src/infra/cmd/shivas/internal/experimental/nlyte.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-18T01:20:11Z",
+      "side": 1,
+      "message": "can be inline call \n```\nif _, err :\u003d utils.PrintExistingAsset(ctx, ic, asset.Name); err !\u003d nil {\n\treturn err\n}\n```",
+      "range": {
+        "startLine": 117,
+        "startChar": 3,
+        "endLine": 120,
+        "endChar": 4
+      },
+      "revId": "5623cbf3dd333f56565e2c3e50ceaec61f5939b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f4a00bc_0b47174c",
+        "filename": "go/src/infra/cmd/shivas/internal/experimental/nlyte.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-18T01:20:11Z",
+      "side": 1,
+      "message": "please annotate with details of asset.",
+      "range": {
+        "startLine": 126,
+        "startChar": 11,
+        "endLine": 126,
+        "endChar": 14
+      },
+      "revId": "5623cbf3dd333f56565e2c3e50ceaec61f5939b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "659d28cb_5903734e",
+        "filename": "go/src/infra/cmd/shivas/internal/experimental/nlyte.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-18T01:20:11Z",
+      "side": 1,
+      "message": "print the value?",
+      "range": {
+        "startLine": 129,
+        "startChar": 39,
+        "endLine": 129,
+        "endChar": 41
+      },
+      "revId": "5623cbf3dd333f56565e2c3e50ceaec61f5939b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2669d10_9e054648",
+        "filename": "go/src/infra/cmd/shivas/internal/experimental/nlyte.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-18T01:20:11Z",
+      "side": 1,
+      "message": "i think it is better to reverse if and return error first and the other logic. if will reduce extra intend",
+      "range": {
+        "startLine": 134,
+        "startChar": 2,
+        "endLine": 134,
+        "endChar": 16
+      },
+      "revId": "5623cbf3dd333f56565e2c3e50ceaec61f5939b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
