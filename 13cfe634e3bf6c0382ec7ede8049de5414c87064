@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52a336cc_e05779ce",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cros_rootfs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-11-18T01:24:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28872999_c04ad0a7",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 26
+      },
+      "revId": "13cfe634e3bf6c0382ec7ede8049de5414c87064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b96272e7_f84ab21c",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-11-03T16:04:02Z",
       "side": 1,
       "message": "that is probably the description of the method? please move it there.",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 36
+      },
+      "revId": "13cfe634e3bf6c0382ec7ede8049de5414c87064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97d6f2da_133da796",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cros_rootfs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-11-18T01:24:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b96272e7_f84ab21c",
       "range": {
         "startLine": 18,
         "startChar": 2,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51ed51a2_a532ec06",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cros_rootfs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-11-18T01:24:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0edb107_efd90ecb",
+      "range": {
+        "startLine": 21,
+        "startChar": 38,
+        "endLine": 21,
+        "endChar": 39
+      },
+      "revId": "13cfe634e3bf6c0382ec7ede8049de5414c87064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09b7d1a2_fc1fa4a4",
@@ -117,6 +189,30 @@
       "writtenOn": "2022-11-08T18:59:37Z",
       "side": 1,
       "message": "might as well just be \"HasPrefix\"? I can\u0027t imagine scenarios in which we get some odd path like /dev/something/else/dev/dm-is-not-verity, but I expect we wouldn\u0027t want to treat that as a DM-verity device.",
+      "range": {
+        "startLine": 23,
+        "startChar": 12,
+        "endLine": 23,
+        "endChar": 20
+      },
+      "revId": "13cfe634e3bf6c0382ec7ede8049de5414c87064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12dd1c4d_ce9ebac8",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cros_rootfs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-11-18T01:24:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09b7d1a2_fc1fa4a4",
       "range": {
         "startLine": 23,
         "startChar": 12,
@@ -150,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "689313eb_9fdfb6d6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/rootfs_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-11-18T01:24:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80370aec_0bdbbcd4",
+      "range": {
+        "startLine": 22,
+        "startChar": 31,
+        "endLine": 22,
+        "endChar": 56
+      },
+      "revId": "13cfe634e3bf6c0382ec7ede8049de5414c87064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fdf8e83_747b3142",
@@ -173,6 +293,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e727d42f_d2c75689",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/rootfs_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-11-18T01:24:01Z",
+      "side": 1,
+      "message": "Just removed it. Doesn\u0027t really tell much now.",
+      "parentUuid": "7fdf8e83_747b3142",
+      "range": {
+        "startLine": 24,
+        "startChar": 16,
+        "endLine": 24,
+        "endChar": 41
+      },
+      "revId": "13cfe634e3bf6c0382ec7ede8049de5414c87064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7226e4fe_17ba77b4",
@@ -186,6 +330,30 @@
       "writtenOn": "2022-11-03T16:04:02Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 26,
+        "startChar": 24,
+        "endLine": 26,
+        "endChar": 30
+      },
+      "revId": "13cfe634e3bf6c0382ec7ede8049de5414c87064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5f348d9_32782284",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/rootfs_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-11-18T01:24:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7226e4fe_17ba77b4",
       "range": {
         "startLine": 26,
         "startChar": 24,
