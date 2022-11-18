@@ -1121,6 +1121,7 @@ func servoRepairPlan() *Plan {
 				ExecName:    "servo_servod_echo_host",
 				ExecTimeout: &durationpb.Duration{Seconds: 30},
 				RecoveryActions: []string{
+					"Stop servod and request to use recovery-mode for servod",
 					"Stop servod",
 					"Reboot by EC console and stop",
 					"Cold reset the DUT by servod and stop",
