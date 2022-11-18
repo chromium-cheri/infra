@@ -34,6 +34,24 @@
       "parentUuid": "3cba64c9_5afa347f",
       "revId": "9907ba50bfcfcd09790e078d352eacb2f98ed332",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "728dd718_72e8571a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2022-11-18T15:19:53Z",
+      "side": 1,
+      "message": "As far as I understand it, Vadim didn\u0027t create any new protos in his changes. Instead, he changed the pool configs to be generated from starlark files (instead of manually editing the luci config file).\n\nWe do not want to extend the swarming pool proto because it would introduce unnecessary information to the swarming configs. Instead, we can define our own UFS-specific proto and use that in the starlark files to generate the luci config files.",
+      "parentUuid": "6e8ad3e2_bc875be4",
+      "revId": "9907ba50bfcfcd09790e078d352eacb2f98ed332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
