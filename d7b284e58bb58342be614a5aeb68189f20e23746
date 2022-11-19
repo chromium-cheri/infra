@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1341a69f_fcdd7bb3",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb/wifi.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-11-19T01:02:35Z",
+      "side": 1,
+      "message": "Consider using `shell.QuoteUnix`. I introduced it in this CL: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4018101",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 51
+      },
+      "revId": "d7b284e58bb58342be614a5aeb68189f20e23746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df3a4bd7_c1e29306",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb/wifi.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-11-19T01:02:35Z",
+      "side": 1,
+      "message": "Same.",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 55
+      },
+      "revId": "d7b284e58bb58342be614a5aeb68189f20e23746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
