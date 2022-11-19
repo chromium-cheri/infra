@@ -10,7 +10,6 @@ import (
 	"time"
 
 	"go.chromium.org/luci/common/errors"
-
 	"infra/cros/recovery/internal/components"
 	"infra/cros/recovery/logger"
 )
@@ -27,10 +26,10 @@ func EnableDeviceTestHarnessMode(ctx context.Context, run components.Runner, log
 }
 
 // WaitForDevice waits until the device is online.
-func WaitForDevice(ctx context.Context, run components.Runner, log logger.Logger, serialNumber string) error {
+func WaitForDevice(ctx context.Context, timeout time.Duration, run components.Runner, log logger.Logger, serialNumber string) error {
 	const adbWaitForDeviceCmd = "adb -s %s wait-for-device"
 	cmd := fmt.Sprintf(adbWaitForDeviceCmd, serialNumber)
-	if _, err := run(ctx, time.Minute, cmd); err != nil {
+	if _, err := run(ctx, timeout, cmd); err != nil {
 		return errors.Annotate(err, "wait for device").Err()
 	}
 	// DUT may still be flaky after a reset even success in wait-for-device, so we need an additional check here
