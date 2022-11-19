@@ -111,6 +111,30 @@
       },
       "revId": "b56e276ce474d1fc3d2e8143a1e3773c00a9e673",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f364cdf_f7a26293",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/nlyte_assets.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-19T01:54:31Z",
+      "side": 1,
+      "message": "thank you.",
+      "parentUuid": "9ca8af74_7d717f85",
+      "range": {
+        "startLine": 89,
+        "startChar": 9,
+        "endLine": 89,
+        "endChar": 20
+      },
+      "revId": "b56e276ce474d1fc3d2e8143a1e3773c00a9e673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
