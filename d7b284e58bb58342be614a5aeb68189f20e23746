@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ed66462_bc2919f3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-11-19T01:09:37Z",
+      "side": 1,
+      "message": "To access an attached device, we need to have adb service running on the device. If device is off or hung, we have no choice but manually repair it.",
+      "parentUuid": "61e25859_3e93b75d",
+      "revId": "d7b284e58bb58342be614a5aeb68189f20e23746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1341a69f_fcdd7bb3",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23824a56_23539b62",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb/wifi.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-11-19T01:09:37Z",
+      "side": 1,
+      "message": "This is outside of the scope of this CL. I am not changing the commands. If we want to introduce a new library, it should be a separate feature request.",
+      "parentUuid": "1341a69f_fcdd7bb3",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 51
+      },
+      "revId": "d7b284e58bb58342be614a5aeb68189f20e23746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df3a4bd7_c1e29306",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-11-19T01:02:35Z",
       "side": 1,
       "message": "Same.",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 55
+      },
+      "revId": "d7b284e58bb58342be614a5aeb68189f20e23746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1317c004_01af7eca",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb/wifi.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-11-19T01:09:37Z",
+      "side": 1,
+      "message": "Ditto.",
+      "parentUuid": "df3a4bd7_c1e29306",
       "range": {
         "startLine": 38,
         "startChar": 1,
