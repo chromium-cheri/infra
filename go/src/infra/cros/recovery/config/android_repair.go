@@ -263,6 +263,7 @@ func androidRepairDeployActions() map[string]*Action {
 				"android_dut_reset",
 				"Wait for DUT",
 				"Connect to WiFi network",
+				"Unroot Android DUT",
 			},
 			ExecName: "sample_pass",
 		},
@@ -331,6 +332,16 @@ func androidRepairDeployActions() map[string]*Action {
 				"DUT has userdebug build",
 			},
 			ExecName:   "android_restart_adbd_as_root",
+			RunControl: RunControl_ALWAYS_RUN,
+		},
+		"Unroot Android DUT": {
+			Docs: []string{
+				"Ensures that adbd on DUT runs without root permissions.",
+			},
+			Conditions: []string{
+				"DUT has userdebug build",
+			},
+			ExecName:   "android_unroot_adbd",
 			RunControl: RunControl_ALWAYS_RUN,
 		},
 		"Reset public key": {
