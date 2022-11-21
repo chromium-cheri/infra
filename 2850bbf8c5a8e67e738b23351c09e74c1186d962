@@ -33,6 +33,24 @@
       "message": "Nit: DUT does not exist or not specified.",
       "revId": "2850bbf8c5a8e67e738b23351c09e74c1186d962",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b2e89b9_7a93b7f2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-21T22:38:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d18f0506_d1f6cf87",
+      "revId": "2850bbf8c5a8e67e738b23351c09e74c1186d962",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
