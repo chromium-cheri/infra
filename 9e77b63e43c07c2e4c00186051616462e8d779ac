@@ -33,6 +33,24 @@
       "message": "IIUC this only help us reusing the cache in a single task? I have tested `python3 -c \u0027import threading; print(threading.get_ident())\u0027` and it returns a large range of values.\n\nIf the main concerns here is we are not sharing cache across different builds. The workaround doesn\u0027t seem to be effective. Or do we only care about sharing cache in the same task?",
       "revId": "9e77b63e43c07c2e4c00186051616462e8d779ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04047197_d8b1ab11",
+        "filename": "infra/tools/dockerbuild/runtime.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-11-21T04:36:14Z",
+      "side": 1,
+      "message": "I\u0027m not concerned about sharing the cache across builds, but I\u0027d like to limit the number of times that extremely common dependencies (such as the \u0027wheel\u0027 wheel) are externally fetched within a single build.\n\nBased on my reading of https://docs.python.org/3.8/library/threading.html and some tests, the thread \u0027ident\u0027 is an identifier that persists for the lifetime of a single thread, and then will be reused after that thread terminates. This seems like a reasonably good fit for our concurrency.Pool ( https://source.chromium.org/chromium/infra/infra/+/main:infra/tools/dockerbuild/concurrency.py ) which starts a new Thread for each wheel, but limits the total number of active Threads. So I\u0027d expect that if the active thread count is 4 (i.e. a 4-core builder), there are approximately 4 thread idents that are being reused during the build process, so 4 pip caches that are in use.\n\nI\u0027m running a local test now to confirm this is the case.",
+      "parentUuid": "d6b2c86e_e750597d",
+      "revId": "9e77b63e43c07c2e4c00186051616462e8d779ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
