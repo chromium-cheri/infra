@@ -63,6 +63,40 @@ func ImportENCBotConfig(ctx context.Context) error {
 	return nil
 }
 
+// ImportSecurityConfig imports Security Config files and stores it for each bot in the matching pool in DataStore
+func ImportSecurityConfig(ctx context.Context) error {
+	es, err := external.GetServerInterface(ctx)
+	if err != nil {
+		return err
+	}
+	ownershipConfig := config.Get(ctx).GetOwnershipConfig()
+	gitClient, err := es.NewGitInterface(ctx, ownershipConfig.GetGitilesHost(), ownershipConfig.GetProject(), ownershipConfig.GetBranch())
+	if err != nil {
+		logging.Errorf(ctx, "Got Error for git client : %s", err.Error())
+		return fmt.Errorf("failed to initialize connection to Gitiles while importing enc bot configs")
+	}
+	if ownershipConfig == nil {
+		logging.Errorf(ctx, "No config found to read pool security data")
+		return fmt.Errorf("no config found to read pool security data")
+	}
+
+	logging.Infof(ctx, "Parsing pool config for %d files", len(ownershipConfig.GetSecurityConfig()))
+	for _, cfg := range ownershipConfig.GetSecurityConfig() {
+		logging.Debugf(ctx, "########### Parse %s ###########", cfg.GetName())
+		conf, err := gitClient.GetFile(ctx, cfg.GetRemotePath())
+		if err != nil {
+			return err
+		}
+		content := &ufspb.SecurityInfos{}
+		err = prototext.Unmarshal([]byte(conf), content)
+		if err != nil {
+			return err
+		}
+		ParseSecurityConfig(ctx, content, cfg.GetName())
+	}
+	return nil
+}
+
 // ParseBotConfig parses the Bot Config files and stores the ownership data in the Data store for every bot in the config.
 func ParseBotConfig(ctx context.Context, config *configpb.BotsCfg, swarmingInstance string) {
 	for _, botGroup := range config.BotGroup {
@@ -110,6 +144,53 @@ func ParseBotConfig(ctx context.Context, config *configpb.BotsCfg, swarmingInsta
 			if errs.First() != nil {
 				logging.Debugf(ctx, "Failed to update ownership for bot id %s - %v", botId, errs)
 			}
+		}
+	}
+}
+
+// ParseSecurityConfig parses the Security Config files and stores the ownership data in the DataStore for every bot in the config.
+func ParseSecurityConfig(ctx context.Context, config *ufspb.SecurityInfos, swarmingInstance string) {
+	for _, pool := range config.Pools {
+		errs := make(errors.MultiError, 0)
+
+		machines, err := registration.QueryMachineByPropertyName(ctx, "pool", pool.PoolName, false)
+		if err != nil {
+			errs = append(errs, err)
+		}
+		for _, machine := range machines {
+			machine.realm = pool.MibaRealm
+			machine.customer = pool.Customer
+		}
+		if _, err := registration.BatchUpdateMachines(ctx, machines); err != nil {
+			errs = append(errs, err)
+		}
+
+		vms, err := inventory.QueryVMByPropertyName(ctx, "pool", pool.PoolName, false)
+		if err != nil {
+			errs = append(errs, err)
+		}
+		for _, vm := range vms {
+			vm.realm = pool.MibaRealm
+			vm.customer = pool.Customer
+		}
+		if _, err := inventory.BatchUpdateVMs(ctx, vms); err != nil {
+			errs = append(errs, err)
+		}
+
+		lses, err := inventory.QueryMachineLSEByPropertyName(ctx, "pool", pool.PoolName, false)
+		if err != nil {
+			errs = append(errs, err)
+		}
+		for _, lse := range lses {
+			lse.realm = pool.MibaRealm
+			lse.customer = pool.Customer
+		}
+		if _, err := inventory.BatchUpdateMachineLSEs(ctx, lses); err != nil {
+			errs = append(errs, err)
+		}
+
+		if errs.First() != nil {
+			logging.Debugf(ctx, "Failed to update security info for pool %s - %v", pool.PoolName, errs)
 		}
 	}
 }
