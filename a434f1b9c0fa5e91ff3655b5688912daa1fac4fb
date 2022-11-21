@@ -16,6 +16,52 @@
       "message": "Friendly Ping!",
       "revId": "a434f1b9c0fa5e91ff3655b5688912daa1fac4fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c923e1a4_6992bcc2",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-11-21T21:20:07Z",
+      "side": 1,
+      "message": "s//botPrefix is used as the prefix for the bot ID.",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 50
+      },
+      "revId": "a434f1b9c0fa5e91ff3655b5688912daa1fac4fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "962bef97_d844180b",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-11-21T21:20:07Z",
+      "side": 1,
+      "message": "nit: s/set/used",
+      "range": {
+        "startLine": 65,
+        "startChar": 36,
+        "endLine": 65,
+        "endChar": 39
+      },
+      "revId": "a434f1b9c0fa5e91ff3655b5688912daa1fac4fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
