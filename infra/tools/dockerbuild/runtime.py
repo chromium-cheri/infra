@@ -9,6 +9,7 @@ import multiprocessing
 import os
 import sys
 import subprocess
+import threading
 import tempfile
 
 from . import concurrency
@@ -126,6 +127,16 @@ class System(object):
   @property
   def pkg_dir(self):
     return self._dirs.pkg
+
+  @property
+  def pip_cache_dir(self):
+    # Make sure the pip cache directory exists within our root, so that
+    # it is not reused across builds. Also, tie it to the thread ident,
+    # which ensures that two threads are not sharing the cache (this has
+    # been observed to cause failures).
+    ti = concurrency.Pool.local.thread_index
+    util.LOGGER.info('pip cache %d' % ti)
+    return util.ensure_directory(self.root, 'temp', 'pip_cache_%d' % ti)
 
   @property
   def repo(self):
