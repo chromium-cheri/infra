@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8203b4f_379cd16d",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2022-11-21T21:29:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c923e1a4_6992bcc2",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 50
+      },
+      "revId": "a434f1b9c0fa5e91ff3655b5688912daa1fac4fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "962bef97_d844180b",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-11-21T21:20:07Z",
       "side": 1,
       "message": "nit: s/set/used",
+      "range": {
+        "startLine": 65,
+        "startChar": 36,
+        "endLine": 65,
+        "endChar": 39
+      },
+      "revId": "a434f1b9c0fa5e91ff3655b5688912daa1fac4fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd25e3ee_8b1eefd5",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2022-11-21T21:29:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "962bef97_d844180b",
       "range": {
         "startLine": 65,
         "startChar": 36,
