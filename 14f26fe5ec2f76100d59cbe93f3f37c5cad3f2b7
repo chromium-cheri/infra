@@ -46,6 +46,30 @@
       },
       "revId": "14f26fe5ec2f76100d59cbe93f3f37c5cad3f2b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f522d09_1e8e027a",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/security.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-11-21T17:40:08Z",
+      "side": 1,
+      "message": "I am assuming one host/vm will not belong to more than one pool? Actually are there any circumstances where a bot is defined more than once, even under the same pool? If yes we need to add validation that the same security_level etc is defined for the bot in all the places it is defined.",
+      "parentUuid": "a3c5eabb_06bd84d5",
+      "range": {
+        "startLine": 13,
+        "startChar": 10,
+        "endLine": 13,
+        "endChar": 19
+      },
+      "revId": "14f26fe5ec2f76100d59cbe93f3f37c5cad3f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
