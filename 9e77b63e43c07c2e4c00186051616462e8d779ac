@@ -16,6 +16,23 @@
       "message": "Please take another look",
       "revId": "9e77b63e43c07c2e4c00186051616462e8d779ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6b2c86e_e750597d",
+        "filename": "infra/tools/dockerbuild/runtime.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-11-21T03:21:28Z",
+      "side": 1,
+      "message": "IIUC this only help us reusing the cache in a single task? I have tested `python3 -c \u0027import threading; print(threading.get_ident())\u0027` and it returns a large range of values.\n\nIf the main concerns here is we are not sharing cache across different builds. The workaround doesn\u0027t seem to be effective. Or do we only care about sharing cache in the same task?",
+      "revId": "9e77b63e43c07c2e4c00186051616462e8d779ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
