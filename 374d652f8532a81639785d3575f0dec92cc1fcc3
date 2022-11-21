@@ -16,6 +16,29 @@
       "message": "Adding you because you have the most context outside of Gowri, but feel free to remove yourself, and I\u0027ll add someone else.",
       "revId": "374d652f8532a81639785d3575f0dec92cc1fcc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "455651ac_7d79e882",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/security.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2022-11-21T20:14:52Z",
+      "side": 1,
+      "message": "Will this just be the `swarming.server` variable that\u0027s set in the bots configs?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 33
+      },
+      "revId": "374d652f8532a81639785d3575f0dec92cc1fcc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
