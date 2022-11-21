@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d398c57_0f70ac86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-11-21T23:34:20Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "6b3a61a3eaf06f526dd5b524e320f03c721ff1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52dd7eb2_f54cb9bb",
@@ -49,6 +66,24 @@
       "side": 1,
       "message": "For fw we need servo which can respond. not just has servo declared in setup.",
       "parentUuid": "52dd7eb2_f54cb9bb",
+      "revId": "6b3a61a3eaf06f526dd5b524e320f03c721ff1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1993abac_bdc4b5ff",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 2242,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-11-21T23:34:20Z",
+      "side": 1,
+      "message": "Thanks, this CL is good to be merged.",
+      "parentUuid": "5d6513b3_65921dcb",
       "revId": "6b3a61a3eaf06f526dd5b524e320f03c721ff1b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
