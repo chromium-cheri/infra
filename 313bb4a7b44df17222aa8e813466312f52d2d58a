@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a6ce696_54973282",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2022-11-21T22:22:16Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be an optional arg? which bucket does crosfleet use by default?",
+      "range": {
+        "startLine": 21,
+        "startChar": 99,
+        "endLine": 21,
+        "endChar": 133
+      },
+      "revId": "313bb4a7b44df17222aa8e813466312f52d2d58a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67d9d43a_1adca6d5",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/testcommon.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2022-11-21T22:22:16Z",
+      "side": 1,
+      "message": "Just curious, any reason why we say these as \"public\"?",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 20
+      },
+      "revId": "313bb4a7b44df17222aa8e813466312f52d2d58a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd7352c5_236f83a9",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/testcommon.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2022-11-21T22:22:16Z",
+      "side": 1,
+      "message": "can we do as we expect both these args needs to be set\n\nif c.publicBuilderBucket !\u003d \"\" \u0026\u0026 c.publicBuilder !\u003d \"\" {\n    builder.Bucket \u003d c.publicBuilderBucket\n    builder.Builder \u003d c.publicBuilder    \n}",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 308,
+        "endChar": 2
+      },
+      "revId": "313bb4a7b44df17222aa8e813466312f52d2d58a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
