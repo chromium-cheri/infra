@@ -135,6 +135,30 @@
       },
       "revId": "b56e276ce474d1fc3d2e8143a1e3773c00a9e673",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c02ad7b_b9fefb3c",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/nlyte_assets.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-11-21T07:21:51Z",
+      "side": 1,
+      "message": "I don\u0027t think we should change it... it\u0027s obviously string? we could add comment to indicate that it\u0027s received as string but can be other datatype.",
+      "parentUuid": "5f364cdf_f7a26293",
+      "range": {
+        "startLine": 89,
+        "startChar": 9,
+        "endLine": 89,
+        "endChar": 20
+      },
+      "revId": "b56e276ce474d1fc3d2e8143a1e3773c00a9e673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
