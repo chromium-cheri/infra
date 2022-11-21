@@ -51,6 +51,24 @@
       "parentUuid": "d6b2c86e_e750597d",
       "revId": "9e77b63e43c07c2e4c00186051616462e8d779ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d3a60b6_6aa2d0ed",
+        "filename": "infra/tools/dockerbuild/runtime.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-11-21T06:01:48Z",
+      "side": 1,
+      "message": "As discussed offline, the thread \u0027ident\u0027 is not reused in the way I was hoping on Windows.\n\nSwitch to explicitly managing a thread \"index\" instead.",
+      "parentUuid": "04047197_d8b1ab11",
+      "revId": "9e77b63e43c07c2e4c00186051616462e8d779ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
