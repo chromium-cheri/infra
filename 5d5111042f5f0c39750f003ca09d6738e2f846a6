@@ -56,6 +56,30 @@
       },
       "revId": "5d5111042f5f0c39750f003ca09d6738e2f846a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d51e83f2_9259b102",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-11-21T20:16:34Z",
+      "side": 1,
+      "message": "The original intention was for the consumer to decide whether they want to use the labels or not. This will be cleaned up once I finish the integration part.",
+      "parentUuid": "351e334e_66ed7eeb",
+      "range": {
+        "startLine": 894,
+        "startChar": 1,
+        "endLine": 895,
+        "endChar": 89
+      },
+      "revId": "5d5111042f5f0c39750f003ca09d6738e2f846a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
