@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "275d52f7_ba4703cc",
+        "filename": "3pp/purple_panda/3pp.pb",
+        "patchSetId": 14
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-11-21T17:47:36Z",
+      "side": 1,
+      "message": "Nit: Remove extra white\u003dspaces.",
+      "revId": "03775357311a1c0c35f24bb48b0bca5090a31d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed9c437c_dd408c56",
+        "filename": "3pp/purple_panda/fetch.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-11-21T17:47:36Z",
+      "side": 1,
+      "message": "What is the purpose of this file? To checkout the infra_internal repo?",
+      "revId": "03775357311a1c0c35f24bb48b0bca5090a31d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
