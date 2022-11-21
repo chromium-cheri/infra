@@ -63,7 +63,7 @@ func Run(ctx context.Context, args *RunArgs) (rErr error) {
 	log.Infof(ctx, "Unit %q contains resources: %v", args.UnitName, resources)
 	args.initMetricSaver(ctx)
 	if args != nil && args.metricSaver != nil {
-		taskMetric := args.newMetric(args.UnitName, metrics.RunLibraryKind)
+		taskMetric := args.newMetric(args.UnitName, metrics.RunLibraryKind, "", "")
 		defer (func() {
 			taskMetric.UpdateStatus(rErr)
 			if mErr := args.metricSaver(taskMetric); mErr != nil {
@@ -84,7 +84,12 @@ func Run(ctx context.Context, args *RunArgs) (rErr error) {
 			log.Debugf(ctx, "Continue to the next resource.")
 		}
 		// Create karte metric
-		resourceMetric := args.newMetric(resource, metrics.TasknameToMetricsKind(string(args.TaskName)))
+		resourceMetric := args.newMetric(
+			resource,
+			metrics.TasknameToMetricsKind(string(args.TaskName)),
+			"",
+			"",
+		)
 		err := runResource(ctx, resource, args)
 		if err != nil {
 			errs = append(errs, errors.Annotate(err, "run recovery %q", resource).Err())
@@ -617,7 +622,7 @@ func (a *RunArgs) initMetricSaver(ctx context.Context) {
 }
 
 // newMetric creates base a metric's action
-func (a *RunArgs) newMetric(hostname, kind string) *metrics.Action {
+func (a *RunArgs) newMetric(hostname string, kind string, board string, model string) *metrics.Action {
 	metric := &metrics.Action{
 		ActionKind:     kind,
 		StartTime:      time.Now(),
