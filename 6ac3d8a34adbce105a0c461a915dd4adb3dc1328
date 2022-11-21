@@ -16,6 +16,24 @@
       "message": "is this exactly the same as the proto in google3?",
       "revId": "6ac3d8a34adbce105a0c461a915dd4adb3dc1328",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5457a768_f0352f75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-11-21T07:25:19Z",
+      "side": 1,
+      "message": "or it has some UFS-specific proto here",
+      "parentUuid": "7fd6f215_eaa762a0",
+      "revId": "6ac3d8a34adbce105a0c461a915dd4adb3dc1328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
