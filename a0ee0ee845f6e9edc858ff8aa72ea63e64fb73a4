@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "990f2e68_81240d81",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-11-21T20:08:46Z",
+      "side": 1,
+      "message": "Is this used anywhere?",
+      "range": {
+        "startLine": 895,
+        "startChar": 1,
+        "endLine": 895,
+        "endChar": 27
+      },
+      "revId": "a0ee0ee845f6e9edc858ff8aa72ea63e64fb73a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
