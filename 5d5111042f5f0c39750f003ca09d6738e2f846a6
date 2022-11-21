@@ -16,6 +16,46 @@
       "message": "Ping",
       "revId": "5d5111042f5f0c39750f003ca09d6738e2f846a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2db10a4c_e986e44d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-11-21T20:07:21Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "5d5111042f5f0c39750f003ca09d6738e2f846a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "351e334e_66ed7eeb",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-11-21T20:07:21Z",
+      "side": 1,
+      "message": "Why not check `enableUFSSchedulableLabels` here itself?. That way you cleanup is easier when this flag is removed from config.",
+      "range": {
+        "startLine": 894,
+        "startChar": 1,
+        "endLine": 895,
+        "endChar": 89
+      },
+      "revId": "5d5111042f5f0c39750f003ca09d6738e2f846a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
