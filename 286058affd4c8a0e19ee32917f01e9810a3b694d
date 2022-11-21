@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cd3eb74_66a6d477",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-11-21T07:34:13Z",
+      "side": 1,
+      "message": "why we need this? shouldn\u0027t it be `shivas get host ...` directly return the ownership data of that host?",
+      "revId": "286058affd4c8a0e19ee32917f01e9810a3b694d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
