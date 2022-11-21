@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6969bdf_b13387cc",
+        "filename": "go/src/infra/rts/presubmit/eval/eval.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-11-21T18:29:43Z",
+      "side": 1,
+      "message": "Maybe put \u0027return\u0027 to be clearer? Not sure what the right protocol is for this. since the line below also returns",
+      "revId": "84850da21b01e68dbe2da5ae9d0d5c3be0c0cc90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
