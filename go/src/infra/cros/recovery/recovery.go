@@ -469,6 +469,18 @@ func runDUTPlanPerResource(ctx context.Context, resource, planName string, plan 
 				metrics.NewStringObservation("plan_resource", execArgs.ResourceName),
 			)
 			metric.PlanName = planName
+			if dut := execArgs.DUT; dut != nil {
+				switch {
+				case dut.GetChromeos() != nil:
+					metric.Board = dut.GetChromeos().GetBoard()
+					metric.Model = dut.GetChromeos().GetModel()
+				case dut.GetAndroid() != nil:
+					metric.Board = dut.GetAndroid().GetBoard()
+					metric.Model = dut.GetAndroid().GetModel()
+				default:
+					execArgs.Logger.Warningf("in plan %q, dut %q is neither CrOS nor Android", resource)
+				}
+			}
 			return metricSaver(metric)
 		}
 		return nil
@@ -618,7 +630,7 @@ func (a *RunArgs) initMetricSaver(ctx context.Context) {
 }
 
 // newMetric creates base a metric's action
-func (a *RunArgs) newMetric(hostname, kind string) *metrics.Action {
+func (a *RunArgs) newMetric(hostname string, kind string) *metrics.Action {
 	metric := &metrics.Action{
 		ActionKind:     kind,
 		StartTime:      time.Now(),
