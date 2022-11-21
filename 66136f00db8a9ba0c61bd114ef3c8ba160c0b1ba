@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1189e14_9b5ec0e2",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/repair_cbi.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-11-21T18:54:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5157f24_b4a22d5f",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "66136f00db8a9ba0c61bd114ef3c8ba160c0b1ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36770767_406eff33",
@@ -54,6 +78,24 @@
       "writtenOn": "2022-11-21T09:31:09Z",
       "side": 1,
       "message": "Very minor suggestion: Would you consider dropping this empty line? \n\nThis is just a stylistic preference that we typically following in Paris.",
+      "revId": "66136f00db8a9ba0c61bd114ef3c8ba160c0b1ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a88a0b6_ea3003a1",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/repair_cbi.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-11-21T18:54:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36770767_406eff33",
       "revId": "66136f00db8a9ba0c61bd114ef3c8ba160c0b1ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d9e574c_8c1dba65",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/repair_cbi.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-11-21T18:54:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea6d3d91_8e3fb993",
+      "revId": "66136f00db8a9ba0c61bd114ef3c8ba160c0b1ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95860fac_c0a2066c",
@@ -88,6 +148,24 @@
       "writtenOn": "2022-11-21T09:31:09Z",
       "side": 1,
       "message": "Same: Suggestion to drop the empty line.",
+      "revId": "66136f00db8a9ba0c61bd114ef3c8ba160c0b1ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37d2383c_6ee75057",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/repair_cbi.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-11-21T18:54:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95860fac_c0a2066c",
       "revId": "66136f00db8a9ba0c61bd114ef3c8ba160c0b1ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
