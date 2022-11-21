@@ -16,6 +16,23 @@
       "message": "Finished testing on bad devices and fixed underline issues.",
       "revId": "2850bbf8c5a8e67e738b23351c09e74c1186d962",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d18f0506_d1f6cf87",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-11-21T20:13:07Z",
+      "side": 1,
+      "message": "Nit: DUT does not exist or not specified.",
+      "revId": "2850bbf8c5a8e67e738b23351c09e74c1186d962",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
