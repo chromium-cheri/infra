@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffabe4b7_ef4f6606",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-11-21T23:22:45Z",
+      "side": 1,
+      "message": "LGTM, with one minor/optional discussion point. \n\nThe CL can be merged irrespective of the answer to the question asked.",
+      "revId": "6b3a61a3eaf06f526dd5b524e320f03c721ff1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52dd7eb2_f54cb9bb",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 2242,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-11-21T23:22:45Z",
+      "side": 1,
+      "message": "Does this need to be \"Setup has servo info\"?",
+      "revId": "6b3a61a3eaf06f526dd5b524e320f03c721ff1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
