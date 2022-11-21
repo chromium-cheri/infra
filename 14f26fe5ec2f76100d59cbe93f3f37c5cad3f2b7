@@ -70,6 +70,30 @@
       },
       "revId": "14f26fe5ec2f76100d59cbe93f3f37c5cad3f2b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c4816eb_9cebf202",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/security.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-11-21T18:54:55Z",
+      "side": 1,
+      "message": "A bot can be in multiple pools at once. This sometimes happens when migrating bots between pools (they temporary belong to both pools, by reporting two values for \"pool\" dimension).",
+      "parentUuid": "5f522d09_1e8e027a",
+      "range": {
+        "startLine": 13,
+        "startChar": 10,
+        "endLine": 13,
+        "endChar": 19
+      },
+      "revId": "14f26fe5ec2f76100d59cbe93f3f37c5cad3f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
