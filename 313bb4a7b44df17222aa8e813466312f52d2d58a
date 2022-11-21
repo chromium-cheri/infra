@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4ba2b57_7f318a95",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-11-21T22:49:07Z",
+      "side": 1,
+      "message": "It is optional, I just modified one of my previous commands to test these flags so that is why it is there. This is the default bucket - https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/cmd/crosfleet/internal/run/testcommon.go;l\u003d43;",
+      "parentUuid": "6a6ce696_54973282",
+      "range": {
+        "startLine": 21,
+        "startChar": 99,
+        "endLine": 21,
+        "endChar": 133
+      },
+      "revId": "313bb4a7b44df17222aa8e813466312f52d2d58a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67d9d43a_1adca6d5",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "beeaceb8_9b613022",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/testcommon.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-11-21T22:49:07Z",
+      "side": 1,
+      "message": "We are going to use these to run public chromium CQ tests in a separate builder, we considered naming as partner-xyz but that did not seem to be an apt naming scheme for public tests and partner use cases so named it public-xyz.",
+      "parentUuid": "67d9d43a_1adca6d5",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 20
+      },
+      "revId": "313bb4a7b44df17222aa8e813466312f52d2d58a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd7352c5_236f83a9",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-11-21T22:22:16Z",
       "side": 1,
       "message": "can we do as we expect both these args needs to be set\n\nif c.publicBuilderBucket !\u003d \"\" \u0026\u0026 c.publicBuilder !\u003d \"\" {\n    builder.Bucket \u003d c.publicBuilderBucket\n    builder.Builder \u003d c.publicBuilder    \n}",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 308,
+        "endChar": 2
+      },
+      "revId": "313bb4a7b44df17222aa8e813466312f52d2d58a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bf05473_d4ebda24",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/testcommon.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-11-21T22:49:07Z",
+      "side": 1,
+      "message": "Since this change is already submitted, I will consider this suggestion in any subsequent changes I work on.",
+      "parentUuid": "fd7352c5_236f83a9",
       "range": {
         "startLine": 303,
         "startChar": 0,
