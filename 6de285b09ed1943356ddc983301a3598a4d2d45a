@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "629df88a_3f710b8a",
+        "filename": "appengine/monorail/framework/flaskservlet.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-22T05:24:52Z",
+      "side": 1,
+      "message": "Is this different from `flask.request.path`?\nhttps://stackoverflow.com/questions/15974730/how-do-i-get-the-different-parts-of-a-flask-requests-url\nhttps://flask.palletsprojects.com/en/1.1.x/api/#flask.Request.parameter_storage_class",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 78
+      },
+      "revId": "6de285b09ed1943356ddc983301a3598a4d2d45a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70f8314b_dc831bff",
+        "filename": "appengine/monorail/framework/flaskservlet.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-22T05:24:52Z",
+      "side": 1,
+      "message": "I think the option of throwing an `exceptions.RedirectException` and catching it here to perform the redirect sounds a little cleaner, for two reasons:\n\n1. Redirect is more of a side effect than the primary return value of the `get()` and `post()` methods.\n2. `redirect_url` is not really page data, so it\u0027s a little hacky to stuff it into that object just to plumb it through.\n\nUsing exceptions lets us plumb through the redirect without having to repurpose the existing scaffolding for it.",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 0
+      },
+      "revId": "6de285b09ed1943356ddc983301a3598a4d2d45a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
