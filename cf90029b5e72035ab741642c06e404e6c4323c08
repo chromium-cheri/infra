@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdf8aef0_a944917d",
+        "filename": "go/src/infra/cmd/shivas/internal/experimental/nlyte.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1558807
+      },
+      "writtenOn": "2022-11-22T02:09:09Z",
+      "side": 1,
+      "message": "Added fieldmask in the return of parseRecord that allows us to only update the fields tracked in Nlyte.",
+      "parentUuid": "608ab88c_d4518921",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 52
+      },
+      "revId": "cf90029b5e72035ab741642c06e404e6c4323c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b7056a3_eeccf368",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-11-21T07:32:33Z",
       "side": 1,
       "message": "I remembered it\u0027s a one-line function? no need to wrap it then.",
+      "range": {
+        "startLine": 106,
+        "startChar": 15,
+        "endLine": 106,
+        "endChar": 53
+      },
+      "revId": "cf90029b5e72035ab741642c06e404e6c4323c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46b8aace_e5c39721",
+        "filename": "go/src/infra/cmd/shivas/internal/experimental/nlyte.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1558807
+      },
+      "writtenOn": "2022-11-22T02:09:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b7056a3_eeccf368",
       "range": {
         "startLine": 106,
         "startChar": 15,
