@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35962118_1f862b30",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1549252
+      },
+      "writtenOn": "2022-11-22T07:16:23Z",
+      "side": 1,
+      "message": "Yes! Updated.",
+      "parentUuid": "0147f3a9_733d70e9",
+      "range": {
+        "startLine": 165,
+        "startChar": 18,
+        "endLine": 165,
+        "endChar": 33
+      },
+      "revId": "aa76c450e043e526b4f45a4293df06cc37720f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4710318_9028b0f3",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30a66167_bd00a07d",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1549252
+      },
+      "writtenOn": "2022-11-22T07:16:23Z",
+      "side": 1,
+      "message": "Got it, so if we use Tag not json.RawMessage, this step is not needed anymore, removed.",
+      "parentUuid": "d4710318_9028b0f3",
+      "revId": "aa76c450e043e526b4f45a4293df06cc37720f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbe67324_51c30270",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-11-22T06:49:05Z",
       "side": 1,
       "message": "nit: multiple tags? Or maybe just merge with the test case above, as this case seems less interesting now.",
+      "range": {
+        "startLine": 328,
+        "startChar": 11,
+        "endLine": 328,
+        "endChar": 33
+      },
+      "revId": "aa76c450e043e526b4f45a4293df06cc37720f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f68b6cbb_bf1230a1",
+        "filename": "go/src/infra/tools/result_adapter/gtest_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1549252
+      },
+      "writtenOn": "2022-11-22T07:16:23Z",
+      "side": 1,
+      "message": "Got it removed.",
+      "parentUuid": "fbe67324_51c30270",
       "range": {
         "startLine": 328,
         "startChar": 11,
