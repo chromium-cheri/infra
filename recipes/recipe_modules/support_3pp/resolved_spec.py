@@ -9,7 +9,7 @@ import re
 # for both the source package and the final built package. It must be
 # incremented in the case of incompatible changes to the source package
 # format, or any time that we need to force new builds of all packages.
-PACKAGE_EPOCH = '2'
+PACKAGE_EPOCH = '3'
 
 
 def parse_name_version(name_version):

@@ -373,7 +373,7 @@
       "describe",
       "3pp/sources/script/prefix/deps/a/linux-amd64",
       "-version",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -401,7 +401,7 @@
     "name": "building prefix/deps/a.fetch sources.cipd describe 3pp/sources/script/prefix/deps/a/linux-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@2.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@2.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -903,7 +903,7 @@
       "describe",
       "3pp/sources/script/prefix/deps/b/linux-amd64",
       "-version",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -931,7 +931,7 @@
     "name": "building prefix/deps/b.fetch sources.cipd describe 3pp/sources/script/prefix/deps/b/linux-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@2.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@2.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
