@@ -172,7 +172,7 @@ func (l *SpecLoader) FromSpec(fullName, hostCipdPlatform string) (*stdenv.Genera
 
 	switch hostCipdPlatform {
 	case "mac-amd64":
-		g.Env = append(g.Env, "MACOSX_DEPLOYMENT_TARGET=10.10")
+		g.Env = append(g.Env, "MACOSX_DEPLOYMENT_TARGET=10.13")
 	case "mac-arm64":
 		g.Env = append(g.Env, "MACOSX_DEPLOYMENT_TARGET=11.0")
 		// TODO(fancl): set CROSS_TRIPLE for Mac?
@@ -284,7 +284,7 @@ func (p *createParser) ParseSource(def *PackageDef, packagePrefix, sourceCachePr
 					Path: path.Join(packagePrefix, sourceCachePrefix, "git", gitCachePath(s.GetRepo())),
 					RawQuery: url.Values{
 						"subdir": {"src"},
-						"tag":    {fmt.Sprintf("2@%s", info.Tag)},
+						"tag":    {fmt.Sprintf("3@%s", info.Tag)},
 					}.Encode(),
 				}).String(),
 			}, info.Tag, nil
@@ -301,7 +301,7 @@ func (p *createParser) ParseSource(def *PackageDef, packagePrefix, sourceCachePr
 				CacheKey: (&url.URL{
 					Path: path.Join(packagePrefix, sourceCachePrefix, "url", def.FullNameWithOverride(), p.host),
 					RawQuery: url.Values{
-						"tag": {fmt.Sprintf("2@%s", s.GetVersion())},
+						"tag": {fmt.Sprintf("3@%s", s.GetVersion())},
 					}.Encode(),
 				}).String(),
 			}, s.GetVersion(), nil
@@ -341,7 +341,7 @@ func (p *createParser) ParseSource(def *PackageDef, packagePrefix, sourceCachePr
 				CacheKey: (&url.URL{
 					Path: path.Join(packagePrefix, sourceCachePrefix, "script", def.FullNameWithOverride(), p.host),
 					RawQuery: url.Values{
-						"tag": {fmt.Sprintf("2@%s", info.Version)},
+						"tag": {fmt.Sprintf("3@%s", info.Version)},
 					}.Encode(),
 				}).String(),
 			}, info.Version, nil

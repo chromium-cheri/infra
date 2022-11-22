@@ -83,7 +83,7 @@ def build_resolved_spec(api, spec_lookup, cache, force_build_packages,
           env.pop('CROSS_TRIPLE', None)
           env.pop('CCC_OVERRIDE_OPTIONS', None)
       else:
-        env['MACOSX_DEPLOYMENT_TARGET'] = '10.10'
+        env['MACOSX_DEPLOYMENT_TARGET'] = '10.13'
     if spec.create_pb.source.patch_version:
       env['_3PP_PATCH_VERSION'] = spec.create_pb.source.patch_version
 

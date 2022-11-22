@@ -511,7 +511,7 @@
       "describe",
       "3pp/prefix/deps/not_rebuilt/linux-amd64",
       "-version",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -663,7 +663,7 @@
       "pkg-fetch",
       "3pp/prefix/deps/not_rebuilt/linux-amd64",
       "-version",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-out",
       "[CLEANUP]/tmp_tmp_2",
       "-json-output",
@@ -693,10 +693,10 @@
     "name": "building prefix/deps/a.fetch sources.installing deps.cipd pkg-fetch 3pp/prefix/deps/not_rebuilt/linux-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@3@@@",
-      "@@@STEP_TEXT@3pp/prefix/deps/not_rebuilt/linux-amd64 resolved-instance_id-of-version:2@2.0.0-@@@",
+      "@@@STEP_TEXT@3pp/prefix/deps/not_rebuilt/linux-amd64 resolved-instance_id-of-version:3@2.0.0-@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
-      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"resolved-instance_id-of-version:2@2.0.0-\", @@@",
+      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"resolved-instance_id-of-version:3@2.0.0-\", @@@",
       "@@@STEP_LOG_LINE@json.output@    \"package\": \"3pp/prefix/deps/not_rebuilt/linux-amd64\"@@@",
       "@@@STEP_LOG_LINE@json.output@  }@@@",
       "@@@STEP_LOG_LINE@json.output@}@@@",
@@ -751,7 +751,7 @@
       "/path/to/tmp/json",
       "move",
       "[CLEANUP]/tmp_tmp_2",
-      "[CACHE]/3pp_cipd/3pp/prefix/deps/not_rebuilt/linux-amd64/resolved-instance_id-of-version:2@2.0.0-"
+      "[CACHE]/3pp_cipd/3pp/prefix/deps/not_rebuilt/linux-amd64/resolved-instance_id-of-version:3@2.0.0-"
     ],
     "env": {
       "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
@@ -784,7 +784,7 @@
     "cmd": [
       "cipd",
       "pkg-deploy",
-      "[CACHE]/3pp_cipd/3pp/prefix/deps/not_rebuilt/linux-amd64/resolved-instance_id-of-version:2@2.0.0-",
+      "[CACHE]/3pp_cipd/3pp/prefix/deps/not_rebuilt/linux-amd64/resolved-instance_id-of-version:3@2.0.0-",
       "-root",
       "[START_DIR]/3pp/wd/prefix/deps/a/linux-amd64/2.0.0/deps_prefix",
       "-json-output",
@@ -811,13 +811,13 @@
         "hostname": "rdbhost"
       }
     },
-    "name": "building prefix/deps/a.fetch sources.installing deps.cipd pkg-deploy [CACHE]/3pp_cipd/3pp/prefix/deps/not_rebuilt/linux-amd64/resolved-instance_id-of-version:2@2.0.0-",
+    "name": "building prefix/deps/a.fetch sources.installing deps.cipd pkg-deploy [CACHE]/3pp_cipd/3pp/prefix/deps/not_rebuilt/linux-amd64/resolved-instance_id-of-version:3@2.0.0-",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@3@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
       "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"resolved-instance_id-of-version/of/resol\", @@@",
-      "@@@STEP_LOG_LINE@json.output@    \"package\": \"pkg/name/of/resolved-instance_id-of-version:2@2.0.0-\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"pkg/name/of/resolved-instance_id-of-version:3@2.0.0-\"@@@",
       "@@@STEP_LOG_LINE@json.output@  }@@@",
       "@@@STEP_LOG_LINE@json.output@}@@@",
       "@@@STEP_LOG_END@json.output@@@"
@@ -868,7 +868,7 @@
       "describe",
       "3pp/sources/script/prefix/deps/a/linux-amd64",
       "-version",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -896,7 +896,7 @@
     "name": "building prefix/deps/a.fetch sources.cipd describe 3pp/sources/script/prefix/deps/a/linux-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@2.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@2.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -1564,7 +1564,7 @@
     "cmd": [
       "cipd",
       "pkg-deploy",
-      "[CACHE]/3pp_cipd/3pp/prefix/deps/not_rebuilt/linux-amd64/resolved-instance_id-of-version:2@2.0.0-",
+      "[CACHE]/3pp_cipd/3pp/prefix/deps/not_rebuilt/linux-amd64/resolved-instance_id-of-version:3@2.0.0-",
       "-root",
       "[START_DIR]/3pp/wd/prefix/deps/c/linux-amd64/2.0.0/deps_prefix",
       "-json-output",
@@ -1591,13 +1591,13 @@
         "hostname": "rdbhost"
       }
     },
-    "name": "building prefix/deps/c.fetch sources.installing deps.cipd pkg-deploy [CACHE]/3pp_cipd/3pp/prefix/deps/not_rebuilt/linux-amd64/resolved-instance_id-of-version:2@2.0.0-",
+    "name": "building prefix/deps/c.fetch sources.installing deps.cipd pkg-deploy [CACHE]/3pp_cipd/3pp/prefix/deps/not_rebuilt/linux-amd64/resolved-instance_id-of-version:3@2.0.0-",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@3@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
       "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"resolved-instance_id-of-version/of/resol\", @@@",
-      "@@@STEP_LOG_LINE@json.output@    \"package\": \"pkg/name/of/resolved-instance_id-of-version:2@2.0.0-\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"pkg/name/of/resolved-instance_id-of-version:3@2.0.0-\"@@@",
       "@@@STEP_LOG_LINE@json.output@  }@@@",
       "@@@STEP_LOG_LINE@json.output@}@@@",
       "@@@STEP_LOG_END@json.output@@@"
@@ -1691,7 +1691,7 @@
       "describe",
       "3pp/sources/script/prefix/deps/c/linux-amd64",
       "-version",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -1719,7 +1719,7 @@
     "name": "building prefix/deps/c.fetch sources.cipd describe 3pp/sources/script/prefix/deps/c/linux-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@2.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@2.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -2475,7 +2475,7 @@
     "cmd": [
       "cipd",
       "pkg-deploy",
-      "[CACHE]/3pp_cipd/3pp/prefix/deps/not_rebuilt/linux-amd64/resolved-instance_id-of-version:2@2.0.0-",
+      "[CACHE]/3pp_cipd/3pp/prefix/deps/not_rebuilt/linux-amd64/resolved-instance_id-of-version:3@2.0.0-",
       "-root",
       "[START_DIR]/3pp/wd/prefix/deps/b/linux-amd64/2.0.0/deps_prefix",
       "-json-output",
@@ -2502,13 +2502,13 @@
         "hostname": "rdbhost"
       }
     },
-    "name": "building prefix/deps/b.fetch sources.installing deps.cipd pkg-deploy [CACHE]/3pp_cipd/3pp/prefix/deps/not_rebuilt/linux-amd64/resolved-instance_id-of-version:2@2.0.0-",
+    "name": "building prefix/deps/b.fetch sources.installing deps.cipd pkg-deploy [CACHE]/3pp_cipd/3pp/prefix/deps/not_rebuilt/linux-amd64/resolved-instance_id-of-version:3@2.0.0-",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@3@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
       "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"resolved-instance_id-of-version/of/resol\", @@@",
-      "@@@STEP_LOG_LINE@json.output@    \"package\": \"pkg/name/of/resolved-instance_id-of-version:2@2.0.0-\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"pkg/name/of/resolved-instance_id-of-version:3@2.0.0-\"@@@",
       "@@@STEP_LOG_LINE@json.output@  }@@@",
       "@@@STEP_LOG_LINE@json.output@}@@@",
       "@@@STEP_LOG_END@json.output@@@"
@@ -2645,7 +2645,7 @@
       "describe",
       "3pp/sources/script/prefix/deps/b/linux-amd64",
       "-version",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -2673,7 +2673,7 @@
     "name": "building prefix/deps/b.fetch sources.cipd describe 3pp/sources/script/prefix/deps/b/linux-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@2.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@2.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
