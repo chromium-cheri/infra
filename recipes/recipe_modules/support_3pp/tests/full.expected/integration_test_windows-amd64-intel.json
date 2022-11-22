@@ -1436,7 +1436,7 @@
       "describe",
       "3pp/deps/bottom_dep_git/windows-amd64",
       "-version",
-      "version:2@1.5.0-rc1",
+      "version:3@1.5.0-rc1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -1463,7 +1463,7 @@
     "name": "building deps/bottom_dep_git.cipd describe 3pp/deps/bottom_dep_git/windows-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.5.0-rc1' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.5.0-rc1' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -1523,7 +1523,7 @@
       "describe",
       "3pp/sources/git/go.repo/dep",
       "-version",
-      "version:2@1.5.0-rc1",
+      "version:3@1.5.0-rc1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -1603,7 +1603,7 @@
       "describe",
       "3pp/sources/git/go.repo/dep",
       "-version",
-      "version:2@1.5.0-rc1",
+      "version:3@1.5.0-rc1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -1631,7 +1631,7 @@
     "name": "building deps/bottom_dep_git.fetch sources.cipd describe 3pp/sources/git/go.repo/dep (2)",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.5.0-rc1' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.5.0-rc1' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -2025,7 +2025,7 @@
       "describe",
       "3pp/sources/git/go.repo/dep",
       "-version",
-      "version:2@1.5.0-rc1",
+      "version:3@1.5.0-rc1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -2053,7 +2053,7 @@
     "name": "building deps/bottom_dep_git.fetch sources.upload source to cipd.cipd describe 3pp/sources/git/go.repo/dep",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@3@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.5.0-rc1' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.5.0-rc1' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -2071,7 +2071,7 @@
       "-tag",
       "external_hash:hash",
       "-tag",
-      "version:2@1.5.0-rc1",
+      "version:3@1.5.0-rc1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -2576,7 +2576,7 @@
       "describe",
       "3pp/deps/bottom_dep_git/windows-amd64",
       "-version",
-      "version:2@1.5.0-rc1",
+      "version:3@1.5.0-rc1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -2604,7 +2604,7 @@
     "name": "building deps/bottom_dep_git.do upload.cipd describe 3pp/deps/bottom_dep_git/windows-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.5.0-rc1' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.5.0-rc1' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -2624,7 +2624,7 @@
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
-      "version:2@1.5.0-rc1",
+      "version:3@1.5.0-rc1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -2797,7 +2797,7 @@
       "describe",
       "3pp/deps/bottom_dep_url/windows-amd64",
       "-version",
-      "version:2@1.2.3",
+      "version:3@1.2.3",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -2824,7 +2824,7 @@
     "name": "building deps/bottom_dep_url.cipd describe 3pp/deps/bottom_dep_url/windows-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.2.3' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.2.3' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -2923,7 +2923,7 @@
       "describe",
       "3pp/sources/url/deps/bottom_dep_url/windows-amd64",
       "-version",
-      "version:2@1.2.3",
+      "version:3@1.2.3",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -2951,7 +2951,7 @@
     "name": "building deps/bottom_dep_url.fetch sources.cipd describe 3pp/sources/url/deps/bottom_dep_url/windows-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.2.3' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.2.3' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -3133,7 +3133,7 @@
       "describe",
       "3pp/sources/url/deps/bottom_dep_url/windows-amd64",
       "-version",
-      "version:2@1.2.3",
+      "version:3@1.2.3",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -3161,7 +3161,7 @@
     "name": "building deps/bottom_dep_url.fetch sources.upload source to cipd.cipd describe 3pp/sources/url/deps/bottom_dep_url/windows-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@3@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.2.3' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.2.3' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -3177,7 +3177,7 @@
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
-      "version:2@1.2.3",
+      "version:3@1.2.3",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -3682,7 +3682,7 @@
       "describe",
       "3pp/deps/bottom_dep_url/windows-amd64",
       "-version",
-      "version:2@1.2.3",
+      "version:3@1.2.3",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -3710,7 +3710,7 @@
     "name": "building deps/bottom_dep_url.do upload.cipd describe 3pp/deps/bottom_dep_url/windows-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.2.3' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.2.3' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -3730,7 +3730,7 @@
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
-      "version:2@1.2.3",
+      "version:3@1.2.3",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -3915,7 +3915,7 @@
       "describe",
       "3pp/deps/deep_dep/windows-amd64",
       "-version",
-      "version:2@1.2.3.cr0",
+      "version:3@1.2.3.cr0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -3943,7 +3943,7 @@
     "name": "building deps/deep_dep.cipd describe 3pp/deps/deep_dep/windows-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.2.3.cr0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.2.3.cr0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -4388,7 +4388,7 @@
       "describe",
       "3pp/deps/deep_dep/windows-amd64",
       "-version",
-      "version:2@1.2.3.cr0",
+      "version:3@1.2.3.cr0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -4417,7 +4417,7 @@
     "name": "building deps/deep_dep.do upload.cipd describe 3pp/deps/deep_dep/windows-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.2.3.cr0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.2.3.cr0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -4437,7 +4437,7 @@
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
-      "version:2@1.2.3.cr0",
+      "version:3@1.2.3.cr0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -4563,7 +4563,7 @@
       "describe",
       "3pp/tools/already_uploaded/windows-amd64",
       "-version",
-      "version:2@1.5.0-rc1",
+      "version:3@1.5.0-rc1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -4629,7 +4629,7 @@
       "describe",
       "3pp/tools/pkg/windows-amd64",
       "-version",
-      "version:2@1.1.2",
+      "version:3@1.1.2",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -4656,7 +4656,7 @@
     "name": "building tools/pkg_override_and_no_latest.cipd describe 3pp/tools/pkg/windows-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.1.2' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.1.2' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -4755,7 +4755,7 @@
       "describe",
       "3pp/sources/url/tools/pkg/windows-amd64",
       "-version",
-      "version:2@1.1.2",
+      "version:3@1.1.2",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -4783,7 +4783,7 @@
     "name": "building tools/pkg_override_and_no_latest.fetch sources.cipd describe 3pp/sources/url/tools/pkg/windows-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.1.2' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.1.2' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -4965,7 +4965,7 @@
       "describe",
       "3pp/sources/url/tools/pkg/windows-amd64",
       "-version",
-      "version:2@1.1.2",
+      "version:3@1.1.2",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -4993,7 +4993,7 @@
     "name": "building tools/pkg_override_and_no_latest.fetch sources.upload source to cipd.cipd describe 3pp/sources/url/tools/pkg/windows-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@3@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.1.2' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.1.2' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -5009,7 +5009,7 @@
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
-      "version:2@1.1.2",
+      "version:3@1.1.2",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -5514,7 +5514,7 @@
       "describe",
       "3pp/tools/pkg/windows-amd64",
       "-version",
-      "version:2@1.1.2",
+      "version:3@1.1.2",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -5542,7 +5542,7 @@
     "name": "building tools/pkg_override_and_no_latest.do upload.cipd describe 3pp/tools/pkg/windows-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.1.2' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.1.2' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -5560,7 +5560,7 @@
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
-      "version:2@1.1.2",
+      "version:3@1.1.2",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -5716,7 +5716,7 @@
       "describe",
       "experimental/3pp/tools/windows_experiment/windows-amd64",
       "-version",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -5743,7 +5743,7 @@
     "name": "building tools/windows_experiment.cipd describe experimental/3pp/tools/windows_experiment/windows-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
-      "@@@STEP_TEXT@tag 'version:2@2.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@2.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -5842,7 +5842,7 @@
       "describe",
       "experimental/3pp/sources/script/tools/windows_experiment/windows-amd64",
       "-version",
-      "version:2@2.0.0.windows.1",
+      "version:3@2.0.0.windows.1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -5870,7 +5870,7 @@
     "name": "building tools/windows_experiment.fetch sources.cipd describe experimental/3pp/sources/script/tools/windows_experiment/windows-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@2.0.0.windows.1' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@2.0.0.windows.1' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -6095,7 +6095,7 @@
       "describe",
       "experimental/3pp/sources/script/tools/windows_experiment/windows-amd64",
       "-version",
-      "version:2@2.0.0.windows.1",
+      "version:3@2.0.0.windows.1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -6123,7 +6123,7 @@
     "name": "building tools/windows_experiment.fetch sources.upload source to cipd.cipd describe experimental/3pp/sources/script/tools/windows_experiment/windows-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@3@@@",
-      "@@@STEP_TEXT@tag 'version:2@2.0.0.windows.1' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@2.0.0.windows.1' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -6139,7 +6139,7 @@
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
-      "version:2@2.0.0.windows.1",
+      "version:3@2.0.0.windows.1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -6643,7 +6643,7 @@
       "describe",
       "experimental/3pp/tools/windows_experiment/windows-amd64",
       "-version",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -6671,7 +6671,7 @@
     "name": "building tools/windows_experiment.do upload.cipd describe experimental/3pp/tools/windows_experiment/windows-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@2.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@2.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -6693,7 +6693,7 @@
       "-tag",
       "real_version:2.0.0.windows.1",
       "-tag",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -6852,7 +6852,7 @@
       "describe",
       "3pp/build_tools/git_tool/windows-amd64",
       "-version",
-      "version:2@1.5.0-rc1.chops.1",
+      "version:3@1.5.0-rc1.chops.1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -6880,7 +6880,7 @@
     "name": "building build_tools/git_tool.cipd describe 3pp/build_tools/git_tool/windows-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.5.0-rc1.chops.1' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.5.0-rc1.chops.1' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -6948,7 +6948,7 @@
       "pkg-fetch",
       "3pp/build_tools/tool/windows-amd64",
       "-version",
-      "version:2@0.9.0.chops.1",
+      "version:3@0.9.0.chops.1",
       "-out",
       "[CLEANUP]\\tmp_tmp_12",
       "-json-output",
@@ -6979,10 +6979,10 @@
     "name": "building build_tools/git_tool.fetch sources.installing tools.cipd pkg-fetch 3pp/build_tools/tool/windows-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@3@@@",
-      "@@@STEP_TEXT@3pp/build_tools/tool/windows-amd64 resolved-instance_id-of-version:2@0.9.0.@@@",
+      "@@@STEP_TEXT@3pp/build_tools/tool/windows-amd64 resolved-instance_id-of-version:3@0.9.0.@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
-      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"resolved-instance_id-of-version:2@0.9.0.\", @@@",
+      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"resolved-instance_id-of-version:3@0.9.0.\", @@@",
       "@@@STEP_LOG_LINE@json.output@    \"package\": \"3pp/build_tools/tool/windows-amd64\"@@@",
       "@@@STEP_LOG_LINE@json.output@  }@@@",
       "@@@STEP_LOG_LINE@json.output@}@@@",
@@ -7038,7 +7038,7 @@
       "/path/to/tmp/json",
       "move",
       "[CLEANUP]\\tmp_tmp_12",
-      "[CACHE]\\3pp_cipd\\3pp\\build_tools\\tool\\windows-amd64\\resolved-instance_id-of-version:2@0.9.0."
+      "[CACHE]\\3pp_cipd\\3pp\\build_tools\\tool\\windows-amd64\\resolved-instance_id-of-version:3@0.9.0."
     ],
     "env": {
       "CIPD_CACHE_DIR": "[CLEANUP]\\tmp_tmp_1",
@@ -7072,7 +7072,7 @@
     "cmd": [
       "cipd.bat",
       "pkg-deploy",
-      "[CACHE]\\3pp_cipd\\3pp\\build_tools\\tool\\windows-amd64\\resolved-instance_id-of-version:2@0.9.0.",
+      "[CACHE]\\3pp_cipd\\3pp\\build_tools\\tool\\windows-amd64\\resolved-instance_id-of-version:3@0.9.0.",
       "-root",
       "[START_DIR]\\3pp\\wd\\build_tools\\git_tool\\windows-amd64\\1.5.0-rc1\\tools_prefix",
       "-json-output",
@@ -7100,13 +7100,13 @@
         "hostname": "rdbhost"
       }
     },
-    "name": "building build_tools/git_tool.fetch sources.installing tools.cipd pkg-deploy [CACHE]\\3pp_cipd\\3pp\\build_tools\\tool\\windows-amd64\\resolved-instance_id-of-version:2@0.9.0.",
+    "name": "building build_tools/git_tool.fetch sources.installing tools.cipd pkg-deploy [CACHE]\\3pp_cipd\\3pp\\build_tools\\tool\\windows-amd64\\resolved-instance_id-of-version:3@0.9.0.",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@3@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
       "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"resolved-instance_id-of-version/of/resol\", @@@",
-      "@@@STEP_LOG_LINE@json.output@    \"package\": \"pkg/name/of/resolved-instance_id-of-version:2@0.9.0.\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"pkg/name/of/resolved-instance_id-of-version:3@0.9.0.\"@@@",
       "@@@STEP_LOG_LINE@json.output@  }@@@",
       "@@@STEP_LOG_LINE@json.output@}@@@",
       "@@@STEP_LOG_END@json.output@@@"
@@ -7213,7 +7213,7 @@
       "describe",
       "3pp/sources/git/go.repo/git_tool",
       "-version",
-      "version:2@1.5.0-rc1",
+      "version:3@1.5.0-rc1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -7295,7 +7295,7 @@
       "describe",
       "3pp/sources/git/go.repo/git_tool",
       "-version",
-      "version:2@1.5.0-rc1",
+      "version:3@1.5.0-rc1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -7324,7 +7324,7 @@
     "name": "building build_tools/git_tool.fetch sources.cipd describe 3pp/sources/git/go.repo/git_tool (2)",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.5.0-rc1' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.5.0-rc1' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -7728,7 +7728,7 @@
       "describe",
       "3pp/sources/git/go.repo/git_tool",
       "-version",
-      "version:2@1.5.0-rc1",
+      "version:3@1.5.0-rc1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -7757,7 +7757,7 @@
     "name": "building build_tools/git_tool.fetch sources.upload source to cipd.cipd describe 3pp/sources/git/go.repo/git_tool",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@3@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.5.0-rc1' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.5.0-rc1' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -7775,7 +7775,7 @@
       "-tag",
       "external_hash:hash",
       "-tag",
-      "version:2@1.5.0-rc1",
+      "version:3@1.5.0-rc1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -8721,7 +8721,7 @@
       "describe",
       "3pp/build_tools/git_tool/windows-amd64",
       "-version",
-      "version:2@1.5.0-rc1.chops.1",
+      "version:3@1.5.0-rc1.chops.1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -8750,7 +8750,7 @@
     "name": "building build_tools/git_tool.do upload.cipd describe 3pp/build_tools/git_tool/windows-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.5.0-rc1.chops.1' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.5.0-rc1.chops.1' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -8770,7 +8770,7 @@
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
-      "version:2@1.5.0-rc1.chops.1",
+      "version:3@1.5.0-rc1.chops.1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -8896,7 +8896,7 @@
       "describe",
       "3pp/build_tools/tool/windows-amd64",
       "-version",
-      "version:2@1.5.0-rc1.chops.1",
+      "version:3@1.5.0-rc1.chops.1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -8924,7 +8924,7 @@
     "name": "building build_tools/tool.cipd describe 3pp/build_tools/tool/windows-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.5.0-rc1.chops.1' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.5.0-rc1.chops.1' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -8990,7 +8990,7 @@
     "cmd": [
       "cipd.bat",
       "pkg-deploy",
-      "[CACHE]\\3pp_cipd\\3pp\\build_tools\\tool\\windows-amd64\\resolved-instance_id-of-version:2@0.9.0.",
+      "[CACHE]\\3pp_cipd\\3pp\\build_tools\\tool\\windows-amd64\\resolved-instance_id-of-version:3@0.9.0.",
       "-root",
       "[START_DIR]\\3pp\\wd\\build_tools\\tool\\windows-amd64\\1.5.0-rc1\\tools_prefix",
       "-json-output",
@@ -9018,13 +9018,13 @@
         "hostname": "rdbhost"
       }
     },
-    "name": "building build_tools/tool.fetch sources.installing tools.cipd pkg-deploy [CACHE]\\3pp_cipd\\3pp\\build_tools\\tool\\windows-amd64\\resolved-instance_id-of-version:2@0.9.0.",
+    "name": "building build_tools/tool.fetch sources.installing tools.cipd pkg-deploy [CACHE]\\3pp_cipd\\3pp\\build_tools\\tool\\windows-amd64\\resolved-instance_id-of-version:3@0.9.0.",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@3@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
       "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"resolved-instance_id-of-version/of/resol\", @@@",
-      "@@@STEP_LOG_LINE@json.output@    \"package\": \"pkg/name/of/resolved-instance_id-of-version:2@0.9.0.\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"pkg/name/of/resolved-instance_id-of-version:3@0.9.0.\"@@@",
       "@@@STEP_LOG_LINE@json.output@  }@@@",
       "@@@STEP_LOG_LINE@json.output@}@@@",
       "@@@STEP_LOG_END@json.output@@@"
@@ -9171,7 +9171,7 @@
       "describe",
       "3pp/sources/git/go.repo/tool",
       "-version",
-      "version:2@1.5.0-rc1",
+      "version:3@1.5.0-rc1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -9200,7 +9200,7 @@
     "name": "building build_tools/tool.fetch sources.cipd describe 3pp/sources/git/go.repo/tool",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.5.0-rc1' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.5.0-rc1' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -9604,7 +9604,7 @@
       "describe",
       "3pp/sources/git/go.repo/tool",
       "-version",
-      "version:2@1.5.0-rc1",
+      "version:3@1.5.0-rc1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -9633,7 +9633,7 @@
     "name": "building build_tools/tool.fetch sources.upload source to cipd.cipd describe 3pp/sources/git/go.repo/tool",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@3@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.5.0-rc1' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.5.0-rc1' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -9649,7 +9649,7 @@
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
-      "version:2@1.5.0-rc1",
+      "version:3@1.5.0-rc1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -10595,7 +10595,7 @@
       "describe",
       "3pp/build_tools/tool/windows-amd64",
       "-version",
-      "version:2@1.5.0-rc1.chops.1",
+      "version:3@1.5.0-rc1.chops.1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -10624,7 +10624,7 @@
     "name": "building build_tools/tool.do upload.cipd describe 3pp/build_tools/tool/windows-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.5.0-rc1.chops.1' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.5.0-rc1.chops.1' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -10642,7 +10642,7 @@
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
-      "version:2@1.5.0-rc1.chops.1",
+      "version:3@1.5.0-rc1.chops.1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -10808,7 +10808,7 @@
       "describe",
       "3pp/deps/dep/windows-amd64",
       "-version",
-      "version:2@1.0.0",
+      "version:3@1.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -10835,7 +10835,7 @@
     "name": "building deps/dep.cipd describe 3pp/deps/dep/windows-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -11813,7 +11813,7 @@
       "describe",
       "3pp/deps/dep/windows-amd64",
       "-version",
-      "version:2@1.0.0",
+      "version:3@1.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -11841,7 +11841,7 @@
     "name": "building deps/dep.do upload.cipd describe 3pp/deps/dep/windows-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -11861,7 +11861,7 @@
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
-      "version:2@1.0.0",
+      "version:3@1.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -12017,7 +12017,7 @@
       "describe",
       "3pp/tools/pkg/windows-amd64",
       "-version",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -12044,7 +12044,7 @@
     "name": "building tools/pkg.cipd describe 3pp/tools/pkg/windows-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
-      "@@@STEP_TEXT@tag 'version:2@2.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@2.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -12286,7 +12286,7 @@
       "describe",
       "3pp/sources/script/tools/pkg/windows-amd64",
       "-version",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -12314,7 +12314,7 @@
     "name": "building tools/pkg.fetch sources.cipd describe 3pp/sources/script/tools/pkg/windows-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@2.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@2.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -12539,7 +12539,7 @@
       "describe",
       "3pp/sources/script/tools/pkg/windows-amd64",
       "-version",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -12567,7 +12567,7 @@
     "name": "building tools/pkg.fetch sources.upload source to cipd.cipd describe 3pp/sources/script/tools/pkg/windows-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@3@@@",
-      "@@@STEP_TEXT@tag 'version:2@2.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@2.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -12583,7 +12583,7 @@
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -13278,7 +13278,7 @@
       "describe",
       "3pp/tools/pkg/windows-amd64",
       "-version",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -13306,7 +13306,7 @@
     "name": "building tools/pkg.do upload.cipd describe 3pp/tools/pkg/windows-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@2.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@2.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -13326,7 +13326,7 @@
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -13482,7 +13482,7 @@
       "describe",
       "3pp/tools/pkg_checkout/windows-amd64",
       "-version",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -13509,7 +13509,7 @@
     "name": "building tools/pkg_checkout.cipd describe 3pp/tools/pkg_checkout/windows-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
-      "@@@STEP_TEXT@tag 'version:2@2.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@2.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -13751,7 +13751,7 @@
       "describe",
       "3pp/sources/script/tools/pkg_checkout/windows-amd64",
       "-version",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -13779,7 +13779,7 @@
     "name": "building tools/pkg_checkout.fetch sources.cipd describe 3pp/sources/script/tools/pkg_checkout/windows-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@2.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@2.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -13957,7 +13957,7 @@
       "describe",
       "3pp/sources/script/tools/pkg_checkout/windows-amd64",
       "-version",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -13985,7 +13985,7 @@
     "name": "building tools/pkg_checkout.fetch sources.upload source to cipd.cipd describe 3pp/sources/script/tools/pkg_checkout/windows-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@3@@@",
-      "@@@STEP_TEXT@tag 'version:2@2.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@2.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -14001,7 +14001,7 @@
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -14696,7 +14696,7 @@
       "describe",
       "3pp/tools/pkg_checkout/windows-amd64",
       "-version",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -14724,7 +14724,7 @@
     "name": "building tools/pkg_checkout.do upload.cipd describe 3pp/tools/pkg_checkout/windows-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@2.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@2.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -14744,7 +14744,7 @@
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
