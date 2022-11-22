@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0cfc6da_d83681f9",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-22T00:36:41Z",
+      "side": 1,
+      "message": "please do not change the method and set required field when we have data to the metric dirrectly.",
+      "range": {
+        "startLine": 625,
+        "startChar": 0,
+        "endLine": 625,
+        "endChar": 103
+      },
+      "revId": "a72257f795a1a2bab963e31724d0f2901c9e193a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
