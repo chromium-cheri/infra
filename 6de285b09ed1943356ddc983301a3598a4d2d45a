@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d49e219a_9fb4e8b5",
+        "filename": "appengine/monorail/framework/flaskservlet.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-11-22T17:43:04Z",
+      "side": 1,
+      "message": "They are different as `/p` is part of host for now:\nrequest_path: /p/local-p1/issues/detail/flipper\nflask.request path: /local-p1/issues/detail/flipper\n\nadd a TODO here",
+      "parentUuid": "629df88a_3f710b8a",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 78
+      },
+      "revId": "6de285b09ed1943356ddc983301a3598a4d2d45a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70f8314b_dc831bff",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-11-22T05:24:52Z",
       "side": 1,
       "message": "I think the option of throwing an `exceptions.RedirectException` and catching it here to perform the redirect sounds a little cleaner, for two reasons:\n\n1. Redirect is more of a side effect than the primary return value of the `get()` and `post()` methods.\n2. `redirect_url` is not really page data, so it\u0027s a little hacky to stuff it into that object just to plumb it through.\n\nUsing exceptions lets us plumb through the redirect without having to repurpose the existing scaffolding for it.",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 0
+      },
+      "revId": "6de285b09ed1943356ddc983301a3598a4d2d45a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e34fad8_bd9fc6f3",
+        "filename": "appengine/monorail/framework/flaskservlet.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-11-22T17:43:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70f8314b_dc831bff",
       "range": {
         "startLine": 174,
         "startChar": 0,
