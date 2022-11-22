@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0fd9841_f8bd7324",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_audit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-22T07:04:18Z",
+      "side": 1,
+      "message": "can we drop paris to use only Prod/Latest with next CL?",
+      "range": {
+        "startLine": 66,
+        "startChar": 9,
+        "endLine": 66,
+        "endChar": 22
+      },
+      "revId": "b71b2738cb6b8e314ecdc8e01e351cb602896c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7266b3d3_3e46c4d5",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_audit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-22T07:04:18Z",
+      "side": 1,
+      "message": "do we still need it? if yes then probably we need change the methods to something like latest option is not enabled",
+      "range": {
+        "startLine": 71,
+        "startChar": 1,
+        "endLine": 73,
+        "endChar": 2
+      },
+      "revId": "b71b2738cb6b8e314ecdc8e01e351cb602896c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d272b01d_04c2d7db",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-22T07:04:18Z",
+      "side": 1,
+      "message": "this method now return paris prod. how will we handle it?",
+      "revId": "b71b2738cb6b8e314ecdc8e01e351cb602896c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "547cae32_6a113b0e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-22T07:04:18Z",
+      "side": 1,
+      "message": "I think first cl need to remove this usages.",
+      "range": {
+        "startLine": 134,
+        "startChar": 2,
+        "endLine": 134,
+        "endChar": 58
+      },
+      "revId": "b71b2738cb6b8e314ecdc8e01e351cb602896c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "835c18c6_ab01409f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-22T07:04:18Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 138,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 58
+      },
+      "revId": "b71b2738cb6b8e314ecdc8e01e351cb602896c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19c05491_c12b1b2a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-22T07:04:18Z",
+      "side": 1,
+      "message": "same.",
+      "range": {
+        "startLine": 186,
+        "startChar": 1,
+        "endLine": 188,
+        "endChar": 2
+      },
+      "revId": "b71b2738cb6b8e314ecdc8e01e351cb602896c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2e3f27b_332e299c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/routetask.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-22T07:04:18Z",
+      "side": 1,
+      "message": "nit: probably we need clean it out also. (i am ok with followed cls.",
+      "range": {
+        "startLine": 37,
+        "startChar": 75,
+        "endLine": 37,
+        "endChar": 94
+      },
+      "revId": "b71b2738cb6b8e314ecdc8e01e351cb602896c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ac02ca4_5e9c4553",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/routetask.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-22T07:04:18Z",
+      "side": 1,
+      "message": "do we have all tasks here? only other scheduled by legacy?",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 8
+      },
+      "revId": "b71b2738cb6b8e314ecdc8e01e351cb602896c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
