@@ -13,6 +13,7 @@ import (
 	"log"
 	"math"
 	"os"
+	"path/filepath"
 	"regexp"
 	"strings"
 	"sync"
@@ -326,12 +327,31 @@ func (h hook) StartBot(dutID string) (bot.Bot, error) {
 	if err != nil {
 		return nil, errors.Annotate(err, "start bot %v", dutID).Err()
 	}
+	if err := h.setupBotCIPDCache(dir); err != nil {
+		h.a.log("Bot %v will use its own CIPD cache: %s", dutID, err)
+	}
 	b, err := h.a.StartBotFunc(h.botConfig(dutID, dir))
 	if err != nil {
 		_ = os.RemoveAll(dir)
 		return nil, errors.Annotate(err, "start bot %v", dutID).Err()
 	}
 	return b, nil
+}
+
+// setupBotCIPDCache try to setup a common CIPD cache directory on the agent
+// level and share with all bots for better caching. But if it fails, the bot
+// can still use its own CIPD cache directory.
+func (h hook) setupBotCIPDCache(botDir string) error {
+	agentCIPDCache := filepath.Join(h.a.WorkingDir, "cipd_cache")
+	botCIPDCache := filepath.Join(botDir, "cipd_cache")
+	if err := os.Mkdir(agentCIPDCache, 0777); err != nil && !os.IsExist(err) {
+		return fmt.Errorf("setup bot CIPD cache: cannot create common cipd cache dir %q: %s", agentCIPDCache, err)
+	} else {
+		if err := os.Symlink(agentCIPDCache, botCIPDCache); err != nil {
+			return fmt.Errorf("setup bot CIPD cache %q: %s", botCIPDCache, err)
+		}
+	}
+	return nil
 }
 
 // botConfig returns a bot config for starting a Swarming bot.
