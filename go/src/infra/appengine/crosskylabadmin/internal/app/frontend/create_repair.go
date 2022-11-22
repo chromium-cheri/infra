@@ -134,7 +134,7 @@ func CreateRepairTask(ctx context.Context, botID string, expectedState string, p
 		return createLegacyRepairTask(ctx, botID, expectedState)
 	}
 
-	if taskType == heuristics.LegacyTaskType {
+	if taskType == heuristics.ProdTaskType {
 		return createLegacyRepairTask(ctx, botID, expectedState)
 	}
 
@@ -180,15 +180,15 @@ type dutRoutingInfo struct {
 func routeRepairTaskImpl(ctx context.Context, r *config.RolloutConfig, info *dutRoutingInfo, randFloat float64) (heuristics.TaskType, routing.Reason) {
 	if info == nil {
 		logging.Errorf(ctx, "info cannot be nil, falling back to legacy")
-		return routing.Legacy, routing.NilArgument
+		return routing.Paris, routing.NilArgument
 	}
 	// Check that the feature is enabled at all.
 	if !r.GetEnable() {
-		return routing.Legacy, routing.ParisNotEnabled
+		return routing.Paris, routing.ParisNotEnabled
 	}
 	// Check for malformed input data that would cause us to be unable to make a decision.
 	if len(info.pools) == 0 {
-		return routing.Legacy, routing.NoPools
+		return routing.Paris, routing.NoPools
 	}
 
 	d := r.ComputePermilleData(ctx, info.hostname)
@@ -209,14 +209,14 @@ func routeRepairTaskImpl(ctx context.Context, r *config.RolloutConfig, info *dut
 		case valueBelowThreshold:
 			return routing.Paris, routing.ScoreBelowThreshold
 		default:
-			return routing.Legacy, routing.ScoreTooHigh
+			return routing.Paris, routing.ScoreTooHigh
 		}
 	}
 	if threshold == 0 {
-		return routing.Legacy, routing.ThresholdZero
+		return routing.Paris, routing.ThresholdZero
 	}
 	if !r.GetOptinAllDuts() && len(r.GetOptinDutPool()) > 0 && isDisjoint(info.pools, r.GetOptinDutPool()) {
-		return routing.Legacy, routing.WrongPool
+		return routing.Paris, routing.WrongPool
 	}
 	switch {
 	case valueBelowLatestThreshold:
@@ -224,7 +224,7 @@ func routeRepairTaskImpl(ctx context.Context, r *config.RolloutConfig, info *dut
 	case valueBelowThreshold:
 		return routing.Paris, routing.ScoreBelowThreshold
 	default:
-		return routing.Legacy, routing.ScoreTooHigh
+		return routing.Paris, routing.ScoreTooHigh
 	}
 }
 
