@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dfcf587_64e823d8",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1963,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-11-22T23:17:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58847e23_38b691fd",
+      "revId": "8d6033e40efdb93a2a1f0bd2cbd939867321534e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a189776d_9f01ba99",
@@ -131,6 +149,24 @@
       "side": 1,
       "message": "we cannot say that is storage or usb-drive on line 50 as we didn\u0027t verified it. on lines 45 and 48 we now it as we have check for that.",
       "parentUuid": "1509c671_c4159ab7",
+      "revId": "8d6033e40efdb93a2a1f0bd2cbd939867321534e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "370db773_b61a1671",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-11-22T23:17:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cb0aa92_1cf522dd",
       "revId": "8d6033e40efdb93a2a1f0bd2cbd939867321534e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
