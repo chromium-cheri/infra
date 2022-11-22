@@ -1,7 +1,6 @@
-# Copyright 2022 The Chromium Authors. All rights reserved.
-# Use of this source code is governed by a BSD-style
-# license that can be found in the LICENSE file or at
-# https://developers.google.com/open-source/licenses/bsd
+# Copyright (c) 2022 The Chromium Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
 """Base classes for Monorail Flask servlets.
 
 This is derived from  servlet.py
@@ -44,6 +43,7 @@ from google.appengine.api import app_identity
 from google.appengine.api import modules
 from google.appengine.api import users
 from tracker import tracker_views
+from werkzeug import datastructures
 
 NONCE_LENGTH = 32
 
@@ -115,12 +115,12 @@ class FlaskServlet(object):
     self.request_path = None
     self.response = None
     self.ratelimiter = ratelimiter.RateLimiter()
-    self.redirect_url = None
 
   # pylint: disable=unused-argument
   def handler(self, **kwargs):
     """Do common stuff then dispatch the request to get() or put() methods."""
     self.response = flask.make_response()
+    redirect_url = None
     handler_start_time = time.time()
     logging.info('\n\n\n Flask Request handler: %r', self)
 
@@ -167,11 +167,12 @@ class FlaskServlet(object):
       self.response.headers['X-Frame-Options'] = 'SAMEORIGIN'
 
       if self.request.method == 'POST':
-        self.post()
-        if self.redirect_url:
-          return self.redirect(self.redirect_url)
+        redirect_url = self.post()
       elif self.request.method == 'GET':
-        self.get()
+        redirect_url = self.get()
+      
+      if redirect_url:
+        return self.redirect(redirect_url)
     except exceptions.NoSuchUserException as e:
       logging.info('Trapped NoSuchUserException %s', e)
       flask.abort(404, 'user not found')
@@ -292,6 +293,8 @@ class FlaskServlet(object):
 
       self._AddHelpDebugPageData(page_data)
 
+      if page_data.get('redirect_url'):
+        return page_data.get('redirect_url')
       with self.mr.profiler.Phase('rendering template'):
         self._RenderResponse(page_data)
 
@@ -314,8 +317,7 @@ class FlaskServlet(object):
       logging.warning('mr.perms is %s', self.mr.perms)
       if not self.mr.auth.user_id:
         # If not logged in, let them log in
-        url = servlet_helpers.SafeCreateLoginURL(self.mr)
-        self.redirect(url, abort=True)
+        return servlet_helpers.SafeCreateLoginURL(self.mr)
       else:
         # Display the missing permissions template.
         page_data = {
@@ -332,7 +334,7 @@ class FlaskServlet(object):
     logging.info('process post request')
     try:
       # Page-specific work happens in this call.
-      self._DoFormProcessing(self.request, self.mr)
+      return self._DoFormProcessing(self.request, self.mr)
 
     except permissions.PermissionException as e:
       logging.warning('Trapped permission-related exception "%s".', e)
@@ -397,14 +399,16 @@ class FlaskServlet(object):
         else:
           raise err
 
-    self.redirect_url = self.ProcessFormData(mr, request.values)
+    form_values = datastructures.MultiDict(request.values)
+    form_values.update(request.files)
+    redirect_url = self.ProcessFormData(mr, form_values)
 
     # Most forms redirect the user to a new URL on success.  If no
     # redirect_url was returned, the form handler must have already
     # sent a response.  E.g., bounced the user back to the form with
     # invalid form fields highlighted.
-    if self.redirect_url:
-      return self.redirect(self.redirect_url, abort=True)
+    if redirect_url:
+      return redirect_url
     else:
       assert self.response.response
 
