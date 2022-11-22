@@ -16,6 +16,24 @@
       "message": "Maybe put \u0027return\u0027 to be clearer? Not sure what the right protocol is for this. since the line below also returns",
       "revId": "84850da21b01e68dbe2da5ae9d0d5c3be0c0cc90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "958e6b7f_f215b939",
+        "filename": "go/src/infra/rts/presubmit/eval/eval.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-11-22T00:08:41Z",
+      "side": 1,
+      "message": "TIL golang doesn\u0027t support fallthrough by default: https://stackoverflow.com/q/40821855\n\nGood catch!",
+      "parentUuid": "c6969bdf_b13387cc",
+      "revId": "84850da21b01e68dbe2da5ae9d0d5c3be0c0cc90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
