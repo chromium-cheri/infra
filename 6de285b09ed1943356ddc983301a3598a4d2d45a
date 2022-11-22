@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ab26b7f_cdb0da61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-22T05:26:22Z",
+      "side": 1,
+      "message": "I also checked if apps need to be threadsafe in Python 3, and turns out gunicorn uses synchronous workers by default, though this may be configured using a command-line flag in app.yaml.\nhttps://docs.gunicorn.org/en/stable/design.html",
+      "revId": "6de285b09ed1943356ddc983301a3598a4d2d45a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "629df88a_3f710b8a",
