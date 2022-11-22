@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0c1656f_da79cb59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-11-22T04:49:08Z",
+      "side": 1,
+      "message": "LGTM, remember to deploy (upload to cipd, e.g. using the update script) so it takes effect :-)",
+      "revId": "904feca20a852199434c61f2e388c08ac1511965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
