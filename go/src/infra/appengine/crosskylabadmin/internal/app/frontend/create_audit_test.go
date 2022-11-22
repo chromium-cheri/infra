@@ -21,12 +21,12 @@ func TestRouteAuditTaskImpl(t *testing.T) {
 	ctx := context.Background()
 	Convey("no config", t, func() {
 		tt, r := routeAuditTaskImpl(ctx, nil, "", 0.0)
-		So(tt, ShouldEqual, routing.Legacy)
+		So(tt, ShouldEqual, routing.Paris)
 		So(r, ShouldEqual, routing.ParisNotEnabled)
 	})
 	Convey("invalid random float", t, func() {
 		tt, r := routeAuditTaskImpl(ctx, &config.RolloutConfig{}, "", 12.0)
-		So(tt, ShouldEqual, routing.Legacy)
+		So(tt, ShouldEqual, routing.Paris)
 		So(r, ShouldEqual, routing.InvalidRangeArgument)
 	})
 	Convey("bad permille info", t, func() {
@@ -41,7 +41,7 @@ func TestRouteAuditTaskImpl(t *testing.T) {
 	Convey("routing not enabled", t, func() {
 		ctx := context.Background()
 		tt, r := routeAuditTaskImpl(ctx, &config.RolloutConfig{Enable: false}, "", 0.0)
-		So(tt, ShouldEqual, heuristics.LegacyTaskType)
+		So(tt, ShouldEqual, heuristics.ProdTaskType)
 		So(r, ShouldEqual, routing.ParisNotEnabled)
 	})
 	Convey("25-25 split", t, func() {
@@ -60,7 +60,7 @@ func TestRouteAuditTaskImpl(t *testing.T) {
 	Convey("Repair-only field", t, func() {
 		pd := &config.RolloutConfig{Enable: true, OptinAllDuts: true}
 		tt, r := routeAuditTaskImpl(ctx, pd, "", 0.24)
-		So(tt, ShouldEqual, routing.Legacy)
+		So(tt, ShouldEqual, routing.Paris)
 		So(r, ShouldEqual, routing.RepairOnlyField)
 	})
 }
