@@ -13,6 +13,7 @@ import (
 	"log"
 	"math"
 	"os"
+	"path/filepath"
 	"regexp"
 	"strings"
 	"sync"
@@ -325,6 +326,16 @@ func (h hook) StartBot(dutID string) (bot.Bot, error) {
 	dir, err := ioutil.TempDir(h.a.WorkingDir, workingDirPrefix+".")
 	if err != nil {
 		return nil, errors.Annotate(err, "start bot %v", dutID).Err()
+	}
+	// Create a common CIPD cache directory for all bots for better caching.
+	agentCIPDCache := filepath.Join(h.a.WorkingDir, "cipd_cache")
+	botCIPDCache := filepath.Join(dir, "cipd_cache")
+	if err := os.Mkdir(agentCIPDCache, 0777); err != nil && !os.IsExist(err) {
+		h.a.log("Cannot create common cipd cache dir %q: %s", agentCIPDCache, err)
+	} else {
+		if err := os.Symlink(agentCIPDCache, botCIPDCache); err != nil {
+			h.a.log("Bot %v uses its own CIPD cache instead of the common one: %s", dutID, err)
+		}
 	}
 	b, err := h.a.StartBotFunc(h.botConfig(dutID, dir))
 	if err != nil {
