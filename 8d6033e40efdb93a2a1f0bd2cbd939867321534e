@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee93af96_76ee39be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-11-22T22:42:12Z",
+      "side": 1,
+      "message": "LGTM with a minor discussion point. \n\nYou are welcome to just reply to the comment and merge it at your convenience.",
+      "revId": "8d6033e40efdb93a2a1f0bd2cbd939867321534e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30da4e35_bb8ea9e4",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1963,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-11-22T22:42:12Z",
+      "side": 1,
+      "message": "Checking my understanding: Will this also work for recovery actions?",
+      "revId": "8d6033e40efdb93a2a1f0bd2cbd939867321534e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a189776d_9f01ba99",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/recovery_mode.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-11-22T22:42:12Z",
+      "side": 1,
+      "message": "nit: successfully",
+      "range": {
+        "startLine": 109,
+        "startChar": 20,
+        "endLine": 109,
+        "endChar": 30
+      },
+      "revId": "8d6033e40efdb93a2a1f0bd2cbd939867321534e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1509c671_c4159ab7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-11-22T22:42:12Z",
+      "side": 1,
+      "message": "Nit: show we say \"Boot in DEV-mode: device successfully booted from internal storage.\" to make it clear that this booting was from internal storage? \n\nThis is totally optional, and is intended only to clearly contrast this log message from the one in line 48 which is for booting from USB-drive.",
+      "revId": "8d6033e40efdb93a2a1f0bd2cbd939867321534e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
