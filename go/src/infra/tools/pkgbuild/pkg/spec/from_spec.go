@@ -172,7 +172,7 @@ func (l *SpecLoader) FromSpec(fullName, hostCipdPlatform string) (*stdenv.Genera
 
 	switch hostCipdPlatform {
 	case "mac-amd64":
-		g.Env = append(g.Env, "MACOSX_DEPLOYMENT_TARGET=10.10")
+		g.Env = append(g.Env, "MACOSX_DEPLOYMENT_TARGET=10.13")
 	case "mac-arm64":
 		g.Env = append(g.Env, "MACOSX_DEPLOYMENT_TARGET=11.0")
 		// TODO(fancl): set CROSS_TRIPLE for Mac?
