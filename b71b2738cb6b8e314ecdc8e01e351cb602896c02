@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "53aefdc4_44f86a1e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_audit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-23T21:40:51Z",
+      "side": 1,
+      "message": "sorry i don\u0027t see the changes?",
+      "parentUuid": "365ed71d_d38001d1",
+      "range": {
+        "startLine": 71,
+        "startChar": 1,
+        "endLine": 73,
+        "endChar": 2
+      },
+      "revId": "b71b2738cb6b8e314ecdc8e01e351cb602896c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d272b01d_04c2d7db",
         "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair.go",
         "patchSetId": 1
@@ -126,6 +150,24 @@
       "side": 1,
       "message": "Right now it just chooses between canary and non-canary. The code can probably be simplified.",
       "parentUuid": "d272b01d_04c2d7db",
+      "revId": "b71b2738cb6b8e314ecdc8e01e351cb602896c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b198a42_2da0d804",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-23T21:40:51Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "c4a027d3_dcb0220b",
       "revId": "b71b2738cb6b8e314ecdc8e01e351cb602896c02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -355,6 +397,30 @@
       "side": 1,
       "message": "I\u0027m taking audit tasks out of scope for this CL.",
       "parentUuid": "9ac02ca4_5e9c4553",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 8
+      },
+      "revId": "b71b2738cb6b8e314ecdc8e01e351cb602896c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d82f86a4_9a1dbe84",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/routetask.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-23T21:40:51Z",
+      "side": 1,
+      "message": "ok i checked some how we run audit task by paris and we can drop this question as assumption was that we still run with legacy (screen/AkCc4FAVZT4UG8X)",
+      "parentUuid": "e5b429fe_e6edbf57",
       "range": {
         "startLine": 44,
         "startChar": 1,
