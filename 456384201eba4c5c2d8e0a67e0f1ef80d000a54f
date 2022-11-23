@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55acdef7_5b16bf3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-23T04:22:52Z",
+      "side": 1,
+      "message": "Rebased and fixed. Base CL making servod start from provided paarms, previious it was an issue.",
+      "revId": "456384201eba4c5c2d8e0a67e0f1ef80d000a54f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
