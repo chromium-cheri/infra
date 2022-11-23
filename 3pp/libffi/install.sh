@@ -14,7 +14,7 @@ DEPS_PREFIX=$2
 PATH=$DEPS_PREFIX/bin:$PATH ./autogen.sh
 
 if [[ $_3PP_PLATFORM == mac* ]]; then
-  python generate-darwin-source-and-headers.py --only-osx
+  python3 generate-darwin-source-and-headers.py --only-osx
 fi
 
 ./configure --enable-static --disable-shared \
