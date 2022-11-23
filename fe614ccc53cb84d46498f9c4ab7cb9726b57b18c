@@ -16,6 +16,23 @@
       "message": "I rebased and now i need re-review the CL.",
       "revId": "fe614ccc53cb84d46498f9c4ab7cb9726b57b18c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "700f840f_68e596ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-11-23T04:34:27Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "fe614ccc53cb84d46498f9c4ab7cb9726b57b18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
