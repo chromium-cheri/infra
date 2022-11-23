@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f533f24e_6bc08843",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/ufs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-11-23T22:49:38Z",
+      "side": 1,
+      "message": "since there\u0027s only one case, better to do regular type assertion\n\n x.(blahType)\n \nBetter to use guard pattern: https://refactoring.com/catalog/replaceNestedConditionalWithGuardClauses.html\n\nnot\n\n if foo { lots of stuff }\n \nyes\n\n if !foo {return}\n lots of stuff",
+      "revId": "8ce4a04f8b8a517c17a232e990804ebcee461ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16fcfddd_d9b83214",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/ufs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-11-23T22:49:38Z",
+      "side": 1,
+      "message": "unneeded blank line?",
+      "revId": "8ce4a04f8b8a517c17a232e990804ebcee461ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
