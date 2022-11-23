@@ -19,7 +19,7 @@ if [[ $_3PP_PLATFORM == mac* ]]; then
   LDFLAGS="${LDFLAGS} ${MACOSX_FLAGS}"
 fi
 
-CFLAGS="${CFLAGS}" LDFLAGS="${LDFLAGS}" ./configure.py --bootstrap
+CFLAGS="${CFLAGS}" LDFLAGS="${LDFLAGS}" python3 ./configure.py --bootstrap
 ./ninja all
 ./ninja_test
 if [[ $_3PP_PLATFORM == windows* ]]; then

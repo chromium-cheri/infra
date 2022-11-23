@@ -10,7 +10,7 @@ set -o pipefail
 PREFIX="$1"
 
 # Cross compiling; rely on `ninja` in $PATH.
-./configure.py
+python3 ./configure.py
 ninja -j $(nproc)
 if [[ $_3PP_PLATFORM == windows* ]]; then
   cp ninja.exe "$PREFIX"
