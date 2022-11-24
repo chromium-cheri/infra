@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "956f5f0b_effcb2d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-11-24T00:01:59Z",
+      "side": 1,
+      "message": "LGTM with a minor comment about godoc.\n\nCL can be submitted once this is addressed.",
+      "revId": "bc15464a13d94abe674f1ce96129e4e1c6ba1c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2edffd2f_cb199753",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/servod_call.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-11-24T00:01:59Z",
+      "side": 1,
+      "message": "Perhaps we will need to change this.\n\nMay I suggest (please feel free to re-word this per your preference): CallServod executes a command on the servod daemon running on servo-host and returns the output.",
+      "revId": "bc15464a13d94abe674f1ce96129e4e1c6ba1c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
