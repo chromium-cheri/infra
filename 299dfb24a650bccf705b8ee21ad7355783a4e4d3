@@ -16,6 +16,23 @@
       "message": "Hi Vadim, can you review these changes? In particular the weetbix.yaml deletion and the go.mod changes?",
       "revId": "299dfb24a650bccf705b8ee21ad7355783a4e4d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68da52cd_a46d7676",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-24T00:29:51Z",
+      "side": 1,
+      "message": "I filed a related ticket here: https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1393191",
+      "revId": "299dfb24a650bccf705b8ee21ad7355783a4e4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
