@@ -33,6 +33,24 @@
       "message": "hm, so we do use enums when we convert them.  Weird",
       "revId": "a5c6153a4092a76d08a2b30f656ff2955e92ac14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd7f48ff_064eed0e",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/ufs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-11-24T00:16:40Z",
+      "side": 1,
+      "message": "UFS stores phase as string and there are 34 distinct phase. I think enum makes more sense.",
+      "parentUuid": "ec8fcd1e_75a89644",
+      "revId": "a5c6153a4092a76d08a2b30f656ff2955e92ac14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
