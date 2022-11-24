@@ -116,10 +116,10 @@ ALL = {
             env=_MANYLINUX_ENV,
         ),
         Platform(
-            name='manylinux-x64-py3.9',
+            name='manylinux-x64-py3.11',
             manylinux_name=None,  # Don't use any built-in Python
             cross_triple='x86_64-linux-gnu',
-            wheel_abi='cp39',
+            wheel_abi='cp311',
             wheel_plat=('manylinux2014_x86_64',),
             dockcross_base='manylinux2014-x64',
             dockcross_tag='latest',

@@ -374,7 +374,7 @@ SPECS.update({
             '1.1.2',
             packaged=[],
             # Other platforms not yet tested.
-            only_plat=['manylinux-x64-py3', 'manylinux-x64-py3.9'],
+            only_plat=['manylinux-x64-py3', 'manylinux-x64-py3.11'],
             pyversions=['py3'],
             skip_auditwheel=True,
         ),
@@ -384,7 +384,7 @@ SPECS.update({
             packaged=[],
             # Other platforms not yet tested.
             only_plat=[
-                'manylinux-x64-py3', 'manylinux-x64-py3.9', 'mac-x64-cp38',
+                'manylinux-x64-py3', 'manylinux-x64-py3.11', 'mac-x64-cp38',
                 'mac-arm64-cp38'
             ],
             pyversions=['py3'],
@@ -396,8 +396,8 @@ SPECS.update({
             packaged=(),
             skip_plat=[
                 # greenlet 0.4.15 relies on private Python internals which were
-                # changed in 3.9.
-                'manylinux-x64-py3.9',
+                # changed in 3.11.
+                'manylinux-x64-py3.11',
             ],
             pyversions=['py2', 'py3'],
             patch_version='chromium.1',
@@ -421,7 +421,7 @@ SPECS.update({
             'grpcio',
             '1.32.0',
             skip_plat=[
-                'manylinux-x64-py3.9',
+                'manylinux-x64-py3.11',
                 'linux-armv6-py3',
                 'linux-arm64-py3',
                 # grpcio does not yet support Mac ARM64, but work is underway.
@@ -433,7 +433,7 @@ SPECS.update({
             'grpcio',
             '1.34.1',
             skip_plat=[
-                'manylinux-x64-py3.9',
+                'manylinux-x64-py3.11',
                 'linux-armv6-py3',
                 'linux-arm64-py3',
                 # grpcio does not yet support Mac ARM64, but work is underway.
@@ -445,7 +445,7 @@ SPECS.update({
             'grpcio',
             '1.39.0',
             skip_plat=[
-                'manylinux-x64-py3.9',
+                'manylinux-x64-py3.11',
                 'linux-armv6-py3',
                 'linux-arm64-py3',
             ],
@@ -464,7 +464,7 @@ SPECS.update({
             'grpcio-tools',
             '1.32.0',
             skip_plat=[
-                'manylinux-x64-py3.9',
+                'manylinux-x64-py3.11',
                 'linux-armv6-py3',
                 'linux-arm64-py3',
                 'mac-arm64-cp38',
@@ -474,7 +474,7 @@ SPECS.update({
             'grpcio-tools',
             '1.39.0',
             skip_plat=[
-                'manylinux-x64-py3.9',
+                'manylinux-x64-py3.11',
                 'linux-armv6-py3',
                 'linux-arm64-py3',
             ],
@@ -512,9 +512,9 @@ SPECS.update({
             pyversions=['py3'],
         ),
         SourceOrPrebuilt(
-          'multidict',
-          '6.0.2',
-          packaged=(),
+            'multidict',
+            '6.0.2',
+            packaged=(),
         ),
         SourceOrPrebuilt(
             'mysqlclient',
@@ -530,7 +530,7 @@ SPECS.update({
             'ninja',
             '1.10.0.post2',
             packaged=(),
-            only_plat=['manylinux-x64-py3', 'manylinux-x64-py3.9'],
+            only_plat=['manylinux-x64-py3', 'manylinux-x64-py3.11'],
             pyversions=['py3'],
         ),
         SourceOrPrebuilt(
@@ -606,7 +606,7 @@ SPECS.update({
             '1.1.3',
             packaged=[],
             skip_plat=[
-                'manylinux-x64-py3.9',
+                'manylinux-x64-py3.11',
                 'mac-x64-cp38',
                 'mac-arm64-cp38',
                 'windows-x86-py3',
@@ -647,7 +647,7 @@ SPECS.update({
             skip_plat=[
                 'linux-arm64-py3',
                 'manylinux-x64-py3',
-                'manylinux-x64-py3.9',
+                'manylinux-x64-py3.11',
             ],
             pyversions=['py2', 'py3'],
         ),
@@ -682,7 +682,7 @@ SPECS.update({
             packaged=(),
             only_plat=[
                 'manylinux-x64-py3',
-                'manylinux-x64-py3.9',
+                'manylinux-x64-py3.11',
             ],
             pyversions=['py2', 'py3'],
         ),
@@ -690,7 +690,7 @@ SPECS.update({
             'pycryptodome',
             '3.10.1',
             packaged=(),
-            only_plat=['manylinux-x64-py3', 'manylinux-x64-py3.9'],
+            only_plat=['manylinux-x64-py3', 'manylinux-x64-py3.11'],
             pyversions=['py3'],
         ),
         SourceOrPrebuilt(
@@ -763,7 +763,7 @@ SPECS.update({
             'typed-ast',
             '1.4.2',
             packaged=(),
-            only_plat=['manylinux-x64-py3', 'manylinux-x64-py3.9'],
+            only_plat=['manylinux-x64-py3', 'manylinux-x64-py3.11'],
             pyversions=['py3'],
         ),
         SourceOrPrebuilt(
@@ -778,7 +778,7 @@ SPECS.update({
             packaged=(),
             only_plat=[
                 'manylinux-x64-py3',
-                'manylinux-x64-py3.9',
+                'manylinux-x64-py3.11',
                 'mac-x64-cp38',
                 'windows-x64-py3',
             ],
@@ -789,7 +789,7 @@ SPECS.update({
             packaged=(),
             only_plat=[
                 'manylinux-x64-py3',
-                'manylinux-x64-py3.9',
+                'manylinux-x64-py3.11',
                 'mac-x64-cp38',
                 'mac-arm64-cp38',
                 'windows-x64-py3',
@@ -801,7 +801,7 @@ SPECS.update({
             packaged=(),
             only_plat=[
                 'manylinux-x64-py3',
-                'manylinux-x64-py3.9',
+                'manylinux-x64-py3.11',
                 'mac-x64-cp38',
                 'mac-arm64-cp38',
                 'windows-x64-py3',
@@ -831,7 +831,7 @@ SPECS.update({
             # TODO: The prebuilt Mac wheel is built against 10.14, but we
             # require 10.11 or earlier. We'll need to do something else to get
             # it working.
-            ['manylinux-x64-py3', 'manylinux-x64-py3.9', 'windows-x64-py3'],
+            ['manylinux-x64-py3', 'manylinux-x64-py3.11', 'windows-x64-py3'],
         ),
         Prebuilt(
             'freetype-py',
@@ -839,7 +839,7 @@ SPECS.update({
             [
                 'mac-x64-cp38',
                 'manylinux-x64-py3',
-                'manylinux-x64-py3.9',
+                'manylinux-x64-py3.11',
                 'windows-x86-py3',
                 'windows-x64-py3',
             ],
@@ -875,18 +875,18 @@ SPECS.update({
         Prebuilt(
             'lxml',
             '4.6.2',
-            ['manylinux-x64-py3', 'manylinux-x64-py3.9'],
+            ['manylinux-x64-py3', 'manylinux-x64-py3.11'],
         ),
         Prebuilt(
             'pillow',
             '8.1.2',
-            ['manylinux-x64-py3', 'manylinux-x64-py3.9', 'windows-x64-py3'],
+            ['manylinux-x64-py3', 'manylinux-x64-py3.11', 'windows-x64-py3'],
         ),
         Prebuilt(
             'pillow',
             '8.2.0',
             [
-                'manylinux-x64-py3', 'manylinux-x64-py3.9', 'mac-x64-cp38',
+                'manylinux-x64-py3', 'manylinux-x64-py3.11', 'mac-x64-cp38',
                 'windows-x64-py3'
             ],
         ),
@@ -895,7 +895,7 @@ SPECS.update({
             '8.3.1',
             [
                 'manylinux-x64-py3',
-                'manylinux-x64-py3.9',
+                'manylinux-x64-py3.11',
                 'linux-arm64-py3',
                 'mac-x64-cp38',
                 'mac-arm64-cp38',
@@ -913,14 +913,14 @@ SPECS.update({
         Prebuilt(
             'scipy',
             '1.6.0',
-            ['manylinux-x64-py3', 'manylinux-x64-py3.9'],
+            ['manylinux-x64-py3', 'manylinux-x64-py3.11'],
             pyversions=['py3'],
         ),
         Prebuilt(
             'scipy',
             '1.6.2',
             [
-                'manylinux-x64-py3', 'manylinux-x64-py3.9', 'mac-x64-cp38',
+                'manylinux-x64-py3', 'manylinux-x64-py3.11', 'mac-x64-cp38',
                 'windows-x64-py3'
             ],
             pyversions=['py3'],
@@ -929,7 +929,7 @@ SPECS.update({
             'scipy',
             '1.7.1',
             [
-                'manylinux-x64-py3', 'manylinux-x64-py3.9', 'mac-x64-cp38',
+                'manylinux-x64-py3', 'manylinux-x64-py3.11', 'mac-x64-cp38',
                 'windows-x64-py3'
             ],
             pyversions=['py3'],
