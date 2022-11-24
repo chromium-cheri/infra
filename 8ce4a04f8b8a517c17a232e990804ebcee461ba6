@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de1f8fa7_1ba792c6",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/ufs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-11-24T00:09:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f533f24e_6bc08843",
+      "revId": "8ce4a04f8b8a517c17a232e990804ebcee461ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16fcfddd_d9b83214",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-11-23T22:49:38Z",
       "side": 1,
       "message": "unneeded blank line?",
+      "revId": "8ce4a04f8b8a517c17a232e990804ebcee461ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4654be80_527d64e9",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/ufs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-11-24T00:09:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "16fcfddd_d9b83214",
       "revId": "8ce4a04f8b8a517c17a232e990804ebcee461ba6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
