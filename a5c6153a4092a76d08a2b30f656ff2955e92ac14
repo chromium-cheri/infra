@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "25e433ea_8e3b5765",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/ufs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-11-24T00:19:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "03896f04_f011b13d",
+      "revId": "a5c6153a4092a76d08a2b30f656ff2955e92ac14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ec8fcd1e_75a89644",
         "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/ufs.go",
         "patchSetId": 5
