@@ -7,7 +7,7 @@ create {
     }
     unpack_archive: true
     cpe_base_address: "cpe:/a:xz_project:xz"
-    patch_version: "chromium.1"
+    patch_version: "chromium.2"
   }
   build {
     tool: "tools/sed"
