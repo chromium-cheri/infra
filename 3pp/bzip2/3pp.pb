@@ -2,7 +2,7 @@ create {
   platform_re: "linux-.*|mac-.*"
   source {
     url {
-      download_url: "https://sourceforge.net/projects/bzip2/files/bzip2-1.0.6.tar.gz"
+      download_url: "https://gitlab.com/bzip2/bzip2/-/archive/bzip2-1.0.6/bzip2-bzip2-1.0.6.tar.gz"
       version: "1.0.6"
     }
     unpack_archive: true
