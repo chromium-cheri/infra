@@ -23,6 +23,7 @@ create {
     tool: "build_support/pip_bootstrap"
     tool: "tools/autoconf"
     tool: "tools/sed"  # Used by python's makefiles
+    external_tool: "infra/tools/luci/vpython/${platform}@git_revision:788e09418ced22000a9774e4549b9ad42084b814" # For testing
   }
 }
 
@@ -74,6 +75,7 @@ create {
   build {
     tool: "build_support/pip_bootstrap"
     tool: "tools/lessmsi"
+    external_tool: "infra/tools/luci/vpython/${platform}@git_revision:788e09418ced22000a9774e4549b9ad42084b814" # For testing
 
     install: "install_win.sh"
   }
