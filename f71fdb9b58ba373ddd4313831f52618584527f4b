@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e90d5e1f_eb7729df",
+        "filename": "go/src/infra/cros/internal/branch/helper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-11-28T21:35:57Z",
+      "side": 1,
+      "message": "Yes -- CheckIfAlreadyBranched is skipped altogether if --force is set.",
+      "parentUuid": "ae314d2a_eed96983",
+      "range": {
+        "startLine": 567,
+        "startChar": 26,
+        "endLine": 567,
+        "endChar": 31
+      },
+      "revId": "f71fdb9b58ba373ddd4313831f52618584527f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f637777c_757fea75",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-11-23T23:19:25Z",
       "side": 1,
       "message": "Should these be elif?",
+      "revId": "f71fdb9b58ba373ddd4313831f52618584527f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71b01d4b_551aa0ef",
+        "filename": "go/src/infra/cros/internal/chromeosversion/chromeosversion.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-11-28T21:35:57Z",
+      "side": 1,
+      "message": "I don\u0027t think it matters since they are mutually exclusive (and all `return`).",
+      "parentUuid": "f637777c_757fea75",
       "revId": "f71fdb9b58ba373ddd4313831f52618584527f4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
