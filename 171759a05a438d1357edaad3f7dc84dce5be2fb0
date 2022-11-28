@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "122dbbfc_a2d9fa34",
+        "filename": "appengine/monorail/framework/flaskservlet.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-11-28T22:07:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40b9cde1_538ff4f9",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 6
+      },
+      "revId": "171759a05a438d1357edaad3f7dc84dce5be2fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56532025_28612087",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b81a0990_0cf4a1dc",
+        "filename": "appengine/monorail/framework/flaskservlet.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-11-28T22:07:12Z",
+      "side": 1,
+      "message": "yes. this the function where response is return to flask.",
+      "parentUuid": "56532025_28612087",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 45
+      },
+      "revId": "171759a05a438d1357edaad3f7dc84dce5be2fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ab0c1f2_1fec0aa6",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-11-28T18:33:57Z",
       "side": 1,
       "message": "Why do we need to return this call? Previously we were not",
+      "range": {
+        "startLine": 337,
+        "startChar": 6,
+        "endLine": 337,
+        "endChar": 12
+      },
+      "revId": "171759a05a438d1357edaad3f7dc84dce5be2fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a01153d_67ef9c87",
+        "filename": "appengine/monorail/framework/flaskservlet.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-11-28T22:07:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ab0c1f2_1fec0aa6",
       "range": {
         "startLine": 337,
         "startChar": 6,
