@@ -34,6 +34,24 @@
       "parentUuid": "a1d88c4c_d8608569",
       "revId": "83ac666bdc16e4c88721cb4b08487ee1eae1436a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c650f6e_d3901d7f",
+        "filename": "3pp/xzutils/3pp.pb",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-11-28T06:31:26Z",
+      "side": 1,
+      "message": "Hmm. Let\u0027s leave it like this for now, we can consider later whether to change user agent.",
+      "parentUuid": "48b2c2f8_799d38c0",
+      "revId": "83ac666bdc16e4c88721cb4b08487ee1eae1436a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
