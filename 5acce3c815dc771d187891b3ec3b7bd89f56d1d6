@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5469052_e573222b",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/servod_call.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-11-28T06:42:34Z",
+      "side": 0,
+      "message": "not need for calls.",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 24
+      },
+      "revId": "5acce3c815dc771d187891b3ec3b7bd89f56d1d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
