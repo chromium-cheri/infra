@@ -16,6 +16,24 @@
       "message": "Would it be better to link from https://tukaani.org/xz/old.html ?",
       "revId": "83ac666bdc16e4c88721cb4b08487ee1eae1436a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48b2c2f8_799d38c0",
+        "filename": "3pp/xzutils/3pp.pb",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-11-28T03:36:31Z",
+      "side": 1,
+      "message": "The download url (https://tukaani.org/xz/xz-5.2.4.tar.gz which is our original url) redirect to Sourceforge. Although Sourceforge do allow curl/wget download from it directly, other clients have to pretend they are curl/wget to be able to download from sourceforge directly (https://stackoverflow.com/questions/67203383/downloading-from-sourceforge-wait-and-redirect).\n\nA possible upside is if we pretend our http client as curl/wget, maybe websites will be more friendly. Any thoughts?",
+      "parentUuid": "a1d88c4c_d8608569",
+      "revId": "83ac666bdc16e4c88721cb4b08487ee1eae1436a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
