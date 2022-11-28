@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "670055d8_90ae4a04",
+        "filename": "appengine/monorail/framework/flaskservlet.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-28T22:20:51Z",
+      "side": 1,
+      "message": "Still prefer if we don\u0027t have these instance variables that are scoped to the request. Since they outlive the request, we have to be careful about reinitializing them at the beginning of each request, which could have room for future error. But okay for now if we don\u0027t have any way around it. We can replace `self.request_path` with `flask.request.path` later once we do the merge.",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 24
+      },
+      "revId": "3cbf2a11cbaa1781ca0ba50af2aaa060c244f5d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8c948833_6a6968e1",
         "filename": "appengine/monorail/tracker/issueexport.py",
         "patchSetId": 5
