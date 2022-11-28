@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da2d6703_52a85633",
+        "filename": "appengine/monorail/registerpages.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-11-28T18:33:57Z",
+      "side": 0,
+      "message": "Part of https://crrev.com/c/4014846",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 29
+      },
+      "revId": "66be2dd55d56eab21e4a93bf7ccec38d2d5b5626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

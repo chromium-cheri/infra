@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40b9cde1_538ff4f9",
+        "filename": "appengine/monorail/framework/flaskservlet.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-11-28T18:33:57Z",
+      "side": 1,
+      "message": "Could we run `git cl format` to get rid of these extra blank spaces?",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 6
+      },
+      "revId": "171759a05a438d1357edaad3f7dc84dce5be2fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56532025_28612087",
+        "filename": "appengine/monorail/framework/flaskservlet.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-11-28T18:33:57Z",
+      "side": 1,
+      "message": "Is this the only place we need to catch the RedirectException?",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 45
+      },
+      "revId": "171759a05a438d1357edaad3f7dc84dce5be2fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ab0c1f2_1fec0aa6",
+        "filename": "appengine/monorail/framework/flaskservlet.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-11-28T18:33:57Z",
+      "side": 1,
+      "message": "Why do we need to return this call? Previously we were not",
+      "range": {
+        "startLine": 337,
+        "startChar": 6,
+        "endLine": 337,
+        "endChar": 12
+      },
+      "revId": "171759a05a438d1357edaad3f7dc84dce5be2fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
