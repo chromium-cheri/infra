@@ -22,6 +22,30 @@
       },
       "revId": "336208d598beca9cf405ffb44a1e737e4437efa6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d960e3cb_6ee0e16f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-11-29T22:27:27Z",
+      "side": 1,
+      "message": "When the error is non-nil, we return the default task type (which used to be legacy and is now prod). I modified the code to log the error message only.",
+      "parentUuid": "a78bb4ae_f9d2ec68",
+      "range": {
+        "startLine": 121,
+        "startChar": 11,
+        "endLine": 121,
+        "endChar": 14
+      },
+      "revId": "336208d598beca9cf405ffb44a1e737e4437efa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
