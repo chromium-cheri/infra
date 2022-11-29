@@ -1,0 +1,574 @@
+diff --git a/appengine/__init__.py b/appengine/__init__.py
+deleted file mode 100644
+index ddd71c0..0000000
+diff --git a/appengine/handlers/__init__.py b/appengine/handlers/__init__.py
+deleted file mode 100644
+index ddd71c0..0000000
+diff --git a/appengine/handlers/base_handler.py b/appengine/handlers/base_handler.py
+deleted file mode 100644
+index 0515245..0000000
+diff --git a/appengine/handlers/bots.py b/appengine/handlers/bots.py
+deleted file mode 100644
+index ac2be72..0000000
+diff --git a/appengine/handlers/commit_range.py b/appengine/handlers/commit_range.py
+deleted file mode 100644
+index 76510e8..0000000
+diff --git a/appengine/handlers/configuration.py b/appengine/handlers/configuration.py
+deleted file mode 100644
+index be9ffd1..0000000
+diff --git a/appengine/handlers/corpora.py b/appengine/handlers/corpora.py
+deleted file mode 100644
+index 75a79f6..0000000
+diff --git a/appengine/handlers/coverage_report.py b/appengine/handlers/coverage_report.py
+deleted file mode 100644
+index d1b9211..0000000
+diff --git a/appengine/handlers/crash_query.py b/appengine/handlers/crash_query.py
+deleted file mode 100644
+index 21d6833..0000000
+diff --git a/appengine/handlers/crash_stats.py b/appengine/handlers/crash_stats.py
+deleted file mode 100644
+index ba7e9f8..0000000
+diff --git a/appengine/handlers/cron/__init__.py b/appengine/handlers/cron/__init__.py
+deleted file mode 100644
+index ddd71c0..0000000
+diff --git a/appengine/handlers/cron/backup.py b/appengine/handlers/cron/backup.py
+deleted file mode 100644
+index d9a78c1..0000000
+diff --git a/appengine/handlers/cron/batch_fuzzer_jobs.py b/appengine/handlers/cron/batch_fuzzer_jobs.py
+deleted file mode 100644
+index 8d742b9..0000000
+diff --git a/appengine/handlers/cron/build_crash_stats.py b/appengine/handlers/cron/build_crash_stats.py
+deleted file mode 100644
+index c8211da..0000000
+diff --git a/appengine/handlers/cron/cleanup.py b/appengine/handlers/cron/cleanup.py
+deleted file mode 100644
+index 1d66f79..0000000
+diff --git a/appengine/handlers/cron/corpus_backup.py b/appengine/handlers/cron/corpus_backup.py
+deleted file mode 100644
+index f3ca6cc..0000000
+diff --git a/appengine/handlers/cron/fuzz_strategy_selection.py b/appengine/handlers/cron/fuzz_strategy_selection.py
+deleted file mode 100644
+index 5cbf459..0000000
+diff --git a/appengine/handlers/cron/fuzzer_and_job_weights.py b/appengine/handlers/cron/fuzzer_and_job_weights.py
+deleted file mode 100644
+index 4905adc..0000000
+diff --git a/appengine/handlers/cron/fuzzer_coverage.py b/appengine/handlers/cron/fuzzer_coverage.py
+deleted file mode 100644
+index 51ce5b9..0000000
+diff --git a/appengine/handlers/cron/group_leader.py b/appengine/handlers/cron/group_leader.py
+deleted file mode 100644
+index 0de5cec..0000000
+diff --git a/appengine/handlers/cron/grouper.py b/appengine/handlers/cron/grouper.py
+deleted file mode 100644
+index 221c86a..0000000
+diff --git a/appengine/handlers/cron/helpers/__init__.py b/appengine/handlers/cron/helpers/__init__.py
+deleted file mode 100644
+index ddd71c0..0000000
+diff --git a/appengine/handlers/cron/helpers/bot_manager.py b/appengine/handlers/cron/helpers/bot_manager.py
+deleted file mode 100644
+index 2700a0c..0000000
+diff --git a/appengine/handlers/cron/load_bigquery_stats.py b/appengine/handlers/cron/load_bigquery_stats.py
+deleted file mode 100644
+index 37839f7..0000000
+diff --git a/appengine/handlers/cron/manage_vms.py b/appengine/handlers/cron/manage_vms.py
+deleted file mode 100644
+index 45f6c24..0000000
+diff --git a/appengine/handlers/cron/ml_train.py b/appengine/handlers/cron/ml_train.py
+deleted file mode 100644
+index 51f3d45..0000000
+diff --git a/appengine/handlers/cron/oss_fuzz_apply_ccs.py b/appengine/handlers/cron/oss_fuzz_apply_ccs.py
+deleted file mode 100644
+index 8127ac9..0000000
+diff --git a/appengine/handlers/cron/oss_fuzz_build_status.py b/appengine/handlers/cron/oss_fuzz_build_status.py
+deleted file mode 100644
+index 22abfaf..0000000
+diff --git a/appengine/handlers/cron/oss_fuzz_generate_certs.py b/appengine/handlers/cron/oss_fuzz_generate_certs.py
+deleted file mode 100644
+index 4e44789..0000000
+diff --git a/appengine/handlers/cron/predator_pull.py b/appengine/handlers/cron/predator_pull.py
+deleted file mode 100644
+index c7a34d5..0000000
+diff --git a/appengine/handlers/cron/project_setup.py b/appengine/handlers/cron/project_setup.py
+deleted file mode 100644
+index 7ad325a..0000000
+diff --git a/appengine/handlers/cron/recurring_tasks.py b/appengine/handlers/cron/recurring_tasks.py
+deleted file mode 100644
+index 53f7c3a..0000000
+diff --git a/appengine/handlers/cron/schedule_corpus_pruning.py b/appengine/handlers/cron/schedule_corpus_pruning.py
+deleted file mode 100644
+index bf86faf..0000000
+diff --git a/appengine/handlers/cron/service_accounts.py b/appengine/handlers/cron/service_accounts.py
+deleted file mode 100644
+index b0bb6a2..0000000
+diff --git a/appengine/handlers/cron/sync_admins.py b/appengine/handlers/cron/sync_admins.py
+deleted file mode 100644
+index a97e6aa..0000000
+diff --git a/appengine/handlers/cron/triage.py b/appengine/handlers/cron/triage.py
+deleted file mode 100644
+index e22c61c..0000000
+diff --git a/appengine/handlers/domain_verifier.py b/appengine/handlers/domain_verifier.py
+deleted file mode 100644
+index b33aa20..0000000
+diff --git a/appengine/handlers/download.py b/appengine/handlers/download.py
+deleted file mode 100644
+index 9f2fee3..0000000
+diff --git a/appengine/handlers/external_update.py b/appengine/handlers/external_update.py
+deleted file mode 100644
+index 2d0f183..0000000
+diff --git a/appengine/handlers/fuzzer_stats.py b/appengine/handlers/fuzzer_stats.py
+deleted file mode 100644
+index a86715b..0000000
+diff --git a/appengine/handlers/fuzzers.py b/appengine/handlers/fuzzers.py
+deleted file mode 100644
+index 99a4823..0000000
+diff --git a/appengine/handlers/gcs_redirector.py b/appengine/handlers/gcs_redirector.py
+deleted file mode 100644
+index 1830e76..0000000
+diff --git a/appengine/handlers/help_redirector.py b/appengine/handlers/help_redirector.py
+deleted file mode 100644
+index bc3de63..0000000
+diff --git a/appengine/handlers/home.py b/appengine/handlers/home.py
+deleted file mode 100644
+index 10d23ea..0000000
+diff --git a/appengine/handlers/issue_redirector.py b/appengine/handlers/issue_redirector.py
+deleted file mode 100644
+index b6582f5..0000000
+diff --git a/appengine/handlers/jobs.py b/appengine/handlers/jobs.py
+deleted file mode 100644
+index 9f78fb9..0000000
+diff --git a/appengine/handlers/login.py b/appengine/handlers/login.py
+deleted file mode 100644
+index 92b11e3..0000000
+diff --git a/appengine/handlers/performance_report/__init__.py b/appengine/handlers/performance_report/__init__.py
+deleted file mode 100644
+index ddd71c0..0000000
+diff --git a/appengine/handlers/performance_report/constants.py b/appengine/handlers/performance_report/constants.py
+deleted file mode 100644
+index f8e611f..0000000
+diff --git a/appengine/handlers/performance_report/performance_analyzer.py b/appengine/handlers/performance_report/performance_analyzer.py
+deleted file mode 100644
+index a6d8c1e..0000000
+diff --git a/appengine/handlers/performance_report/show.py b/appengine/handlers/performance_report/show.py
+deleted file mode 100644
+index 9b401e7..0000000
+diff --git a/appengine/handlers/report_csp_failure.py b/appengine/handlers/report_csp_failure.py
+deleted file mode 100644
+index ffb3586..0000000
+diff --git a/appengine/handlers/reproduce_tool/__init__.py b/appengine/handlers/reproduce_tool/__init__.py
+deleted file mode 100644
+index ddd71c0..0000000
+diff --git a/appengine/handlers/reproduce_tool/get_config.py b/appengine/handlers/reproduce_tool/get_config.py
+deleted file mode 100644
+index 9426717..0000000
+diff --git a/appengine/handlers/reproduce_tool/testcase_info.py b/appengine/handlers/reproduce_tool/testcase_info.py
+deleted file mode 100644
+index 46266df..0000000
+diff --git a/appengine/handlers/revisions_info.py b/appengine/handlers/revisions_info.py
+deleted file mode 100644
+index f59675f..0000000
+diff --git a/appengine/handlers/testcase_detail/__init__.py b/appengine/handlers/testcase_detail/__init__.py
+deleted file mode 100644
+index ddd71c0..0000000
+diff --git a/appengine/handlers/testcase_detail/crash_stats.py b/appengine/handlers/testcase_detail/crash_stats.py
+deleted file mode 100644
+index e42238a..0000000
+diff --git a/appengine/handlers/testcase_detail/create_issue.py b/appengine/handlers/testcase_detail/create_issue.py
+deleted file mode 100644
+index b55871d..0000000
+diff --git a/appengine/handlers/testcase_detail/delete.py b/appengine/handlers/testcase_detail/delete.py
+deleted file mode 100644
+index 6c0b1ac..0000000
+diff --git a/appengine/handlers/testcase_detail/download_testcase.py b/appengine/handlers/testcase_detail/download_testcase.py
+deleted file mode 100644
+index 313052d..0000000
+diff --git a/appengine/handlers/testcase_detail/find_similar_issues.py b/appengine/handlers/testcase_detail/find_similar_issues.py
+deleted file mode 100644
+index 9f300b5..0000000
+diff --git a/appengine/handlers/testcase_detail/mark_fixed.py b/appengine/handlers/testcase_detail/mark_fixed.py
+deleted file mode 100644
+index 68b5af8..0000000
+diff --git a/appengine/handlers/testcase_detail/mark_security.py b/appengine/handlers/testcase_detail/mark_security.py
+deleted file mode 100644
+index 4bd32ba..0000000
+diff --git a/appengine/handlers/testcase_detail/mark_unconfirmed.py b/appengine/handlers/testcase_detail/mark_unconfirmed.py
+deleted file mode 100644
+index bd08bb9..0000000
+diff --git a/appengine/handlers/testcase_detail/redo.py b/appengine/handlers/testcase_detail/redo.py
+deleted file mode 100644
+index 2173bf5..0000000
+diff --git a/appengine/handlers/testcase_detail/remove_duplicate.py b/appengine/handlers/testcase_detail/remove_duplicate.py
+deleted file mode 100644
+index 278b1d1..0000000
+diff --git a/appengine/handlers/testcase_detail/remove_group.py b/appengine/handlers/testcase_detail/remove_group.py
+deleted file mode 100644
+index 7227648..0000000
+diff --git a/appengine/handlers/testcase_detail/remove_issue.py b/appengine/handlers/testcase_detail/remove_issue.py
+deleted file mode 100644
+index e540422..0000000
+diff --git a/appengine/handlers/testcase_detail/show.py b/appengine/handlers/testcase_detail/show.py
+deleted file mode 100644
+index 8a8e233..0000000
+diff --git a/appengine/handlers/testcase_detail/testcase_variants.py b/appengine/handlers/testcase_detail/testcase_variants.py
+deleted file mode 100644
+index c49946a..0000000
+diff --git a/appengine/handlers/testcase_detail/update_from_trunk.py b/appengine/handlers/testcase_detail/update_from_trunk.py
+deleted file mode 100644
+index 0452436..0000000
+diff --git a/appengine/handlers/testcase_detail/update_issue.py b/appengine/handlers/testcase_detail/update_issue.py
+deleted file mode 100644
+index bc7191a..0000000
+diff --git a/appengine/handlers/testcase_list.py b/appengine/handlers/testcase_list.py
+deleted file mode 100644
+index 8f082cf..0000000
+diff --git a/appengine/handlers/upload_testcase.py b/appengine/handlers/upload_testcase.py
+deleted file mode 100644
+index be9abb4..0000000
+diff --git a/appengine/handlers/viewer.py b/appengine/handlers/viewer.py
+deleted file mode 100644
+index 6e017f9..0000000
+diff --git a/appengine/libs/__init__.py b/appengine/libs/__init__.py
+deleted file mode 100644
+index ddd71c0..0000000
+diff --git a/appengine/libs/access.py b/appengine/libs/access.py
+deleted file mode 100644
+index 2494bd0..0000000
+diff --git a/appengine/libs/auth.py b/appengine/libs/auth.py
+deleted file mode 100644
+index ce4374b..0000000
+diff --git a/appengine/libs/crash_access.py b/appengine/libs/crash_access.py
+deleted file mode 100644
+index d38d4bb..0000000
+diff --git a/appengine/libs/crash_stats.py b/appengine/libs/crash_stats.py
+deleted file mode 100644
+index 0b10557..0000000
+diff --git a/appengine/libs/csp.py b/appengine/libs/csp.py
+deleted file mode 100644
+index 0225844..0000000
+diff --git a/appengine/libs/filters.py b/appengine/libs/filters.py
+deleted file mode 100644
+index 9a2f6e4..0000000
+diff --git a/appengine/libs/form.py b/appengine/libs/form.py
+deleted file mode 100644
+index ef28721..0000000
+diff --git a/appengine/libs/gcs.py b/appengine/libs/gcs.py
+deleted file mode 100644
+index aff1abc..0000000
+diff --git a/appengine/libs/handler.py b/appengine/libs/handler.py
+deleted file mode 100644
+index 854bb2f..0000000
+diff --git a/appengine/libs/helpers.py b/appengine/libs/helpers.py
+deleted file mode 100644
+index 7a5da66..0000000
+diff --git a/appengine/libs/issue_management/__init__.py b/appengine/libs/issue_management/__init__.py
+deleted file mode 100644
+index ddd71c0..0000000
+diff --git a/appengine/libs/issue_management/issue_filer.py b/appengine/libs/issue_management/issue_filer.py
+deleted file mode 100644
+index 1777c98..0000000
+diff --git a/appengine/libs/issue_management/issue_tracker.py b/appengine/libs/issue_management/issue_tracker.py
+deleted file mode 100644
+index f07a527..0000000
+diff --git a/appengine/libs/issue_management/issue_tracker_policy.py b/appengine/libs/issue_management/issue_tracker_policy.py
+deleted file mode 100644
+index 2a3e311..0000000
+diff --git a/appengine/libs/issue_management/issue_tracker_utils.py b/appengine/libs/issue_management/issue_tracker_utils.py
+deleted file mode 100644
+index e80dd50..0000000
+diff --git a/appengine/libs/issue_management/jira/__init__.py b/appengine/libs/issue_management/jira/__init__.py
+deleted file mode 100644
+index dce091a..0000000
+diff --git a/appengine/libs/issue_management/jira/issue_tracker_manager.py b/appengine/libs/issue_management/jira/issue_tracker_manager.py
+deleted file mode 100644
+index c7d6727..0000000
+diff --git a/appengine/libs/issue_management/monorail/__init__.py b/appengine/libs/issue_management/monorail/__init__.py
+deleted file mode 100644
+index 9d548fc..0000000
+diff --git a/appengine/libs/issue_management/monorail/comment.py b/appengine/libs/issue_management/monorail/comment.py
+deleted file mode 100644
+index 53949be..0000000
+diff --git a/appengine/libs/issue_management/monorail/credential_storage.py b/appengine/libs/issue_management/monorail/credential_storage.py
+deleted file mode 100644
+index d2869e3..0000000
+diff --git a/appengine/libs/issue_management/monorail/issue.py b/appengine/libs/issue_management/monorail/issue.py
+deleted file mode 100644
+index 7ad04b6..0000000
+diff --git a/appengine/libs/issue_management/monorail/issue_tracker_manager.py b/appengine/libs/issue_management/monorail/issue_tracker_manager.py
+deleted file mode 100644
+index 03213e2..0000000
+diff --git a/appengine/libs/mail.py b/appengine/libs/mail.py
+deleted file mode 100644
+index 974fd89..0000000
+diff --git a/appengine/libs/query/__init__.py b/appengine/libs/query/__init__.py
+deleted file mode 100644
+index ddd71c0..0000000
+diff --git a/appengine/libs/query/base.py b/appengine/libs/query/base.py
+deleted file mode 100644
+index 438c731..0000000
+diff --git a/appengine/libs/query/big_query_query.py b/appengine/libs/query/big_query_query.py
+deleted file mode 100644
+index 2865a1b..0000000
+diff --git a/appengine/libs/query/datastore_query.py b/appengine/libs/query/datastore_query.py
+deleted file mode 100644
+index 061cf34..0000000
+diff --git a/appengine/libs/request_cache.py b/appengine/libs/request_cache.py
+deleted file mode 100644
+index 1850685..0000000
+diff --git a/appengine/main.py b/appengine/main.py
+deleted file mode 100644
+index 92d3027..0000000
+diff --git a/appengine/server.py b/appengine/server.py
+deleted file mode 100644
+index b85a99b..0000000
+diff --git a/clusterfuzz.egg-info/PKG-INFO b/clusterfuzz.egg-info/PKG-INFO
+deleted file mode 100644
+index 5f35742..0000000
+diff --git a/clusterfuzz.egg-info/SOURCES.txt b/clusterfuzz.egg-info/SOURCES.txt
+deleted file mode 100644
+index 6c16095..0000000
+diff --git a/clusterfuzz.egg-info/dependency_links.txt b/clusterfuzz.egg-info/dependency_links.txt
+deleted file mode 100644
+index 8b13789..0000000
+diff --git a/clusterfuzz.egg-info/not-zip-safe b/clusterfuzz.egg-info/not-zip-safe
+deleted file mode 100644
+index 8b13789..0000000
+diff --git a/clusterfuzz.egg-info/requires.txt b/clusterfuzz.egg-info/requires.txt
+deleted file mode 100644
+index 8dec787..0000000
+diff --git a/clusterfuzz.egg-info/top_level.txt b/clusterfuzz.egg-info/top_level.txt
+deleted file mode 100644
+index 6d86c39..0000000
+diff --git a/clusterfuzz/fuzz/__init__.py b/clusterfuzz/fuzz/__init__.py
+deleted file mode 100644
+index 9fd4ff4..0000000
+diff --git a/clusterfuzz/fuzz/__main__.py b/clusterfuzz/fuzz/__main__.py
+deleted file mode 100644
+index b53f2f5..0000000
+diff --git a/clusterfuzz/fuzz/engine.py b/clusterfuzz/fuzz/engine.py
+deleted file mode 100644
+index 7b66dd1..0000000
+diff --git a/clusterfuzz/lib-config/bigquery/datasets.yaml b/clusterfuzz/lib-config/bigquery/datasets.yaml
+deleted file mode 100644
+index 66dca6f..0000000
+diff --git a/clusterfuzz/lib-config/bigquery/engine_stats.jinja b/clusterfuzz/lib-config/bigquery/engine_stats.jinja
+deleted file mode 100644
+index 4267ee1..0000000
+diff --git a/clusterfuzz/lib-config/gae/auth.yaml b/clusterfuzz/lib-config/gae/auth.yaml
+deleted file mode 100644
+index f7b1c79..0000000
+diff --git a/clusterfuzz/lib-config/gae/config.yaml b/clusterfuzz/lib-config/gae/config.yaml
+deleted file mode 100644
+index 89884e5..0000000
+diff --git a/clusterfuzz/lib-config/gae/cors.json b/clusterfuzz/lib-config/gae/cors.json
+deleted file mode 100644
+index f4d4db1..0000000
+diff --git a/clusterfuzz/lib-config/gce/android-init.bash b/clusterfuzz/lib-config/gce/android-init.bash
+deleted file mode 100644
+index c8076a8..0000000
+diff --git a/clusterfuzz/lib-config/gce/clusters.yaml b/clusterfuzz/lib-config/gce/clusters.yaml
+deleted file mode 100644
+index 909ccd7..0000000
+diff --git a/clusterfuzz/lib-config/gce/linux-init-ml-with-gpu.yaml b/clusterfuzz/lib-config/gce/linux-init-ml-with-gpu.yaml
+deleted file mode 100644
+index 2047e81..0000000
+diff --git a/clusterfuzz/lib-config/gce/linux-init.yaml b/clusterfuzz/lib-config/gce/linux-init.yaml
+deleted file mode 100644
+index b272160..0000000
+diff --git a/clusterfuzz/lib-config/gce/windows-init.ps1 b/clusterfuzz/lib-config/gce/windows-init.ps1
+deleted file mode 100755
+index 08db27c..0000000
+diff --git a/clusterfuzz/lib-config/issue_trackers/config.yaml b/clusterfuzz/lib-config/issue_trackers/config.yaml
+deleted file mode 100644
+index 6d24d3a..0000000
+diff --git a/clusterfuzz/lib-config/monitoring/alerts.yaml b/clusterfuzz/lib-config/monitoring/alerts.yaml
+deleted file mode 100644
+index d8455b7..0000000
+diff --git a/clusterfuzz/lib-config/monitoring/dashboard.yaml b/clusterfuzz/lib-config/monitoring/dashboard.yaml
+deleted file mode 100644
+index 8c12e9c..0000000
+diff --git a/clusterfuzz/lib-config/monitoring/regions.yaml b/clusterfuzz/lib-config/monitoring/regions.yaml
+deleted file mode 100644
+index b40842b..0000000
+diff --git a/clusterfuzz/lib-config/project.yaml b/clusterfuzz/lib-config/project.yaml
+deleted file mode 100644
+index b57cd3d..0000000
+diff --git a/clusterfuzz/lib-config/pubsub/queue.jinja b/clusterfuzz/lib-config/pubsub/queue.jinja
+deleted file mode 100644
+index f60ed9b..0000000
+diff --git a/clusterfuzz/lib-config/pubsub/queues.yaml b/clusterfuzz/lib-config/pubsub/queues.yaml
+deleted file mode 100644
+index e300ea5..0000000
+diff --git a/clusterfuzz/lib-config/redis/instance.yaml b/clusterfuzz/lib-config/redis/instance.yaml
+deleted file mode 100644
+index 80650b0..0000000
+diff --git a/clusterfuzz/lib-config/redis/memorystore-instance.jinja b/clusterfuzz/lib-config/redis/memorystore-instance.jinja
+deleted file mode 100644
+index d9a771a..0000000
+diff --git a/clusterfuzz/lib-config/suppressions/lsan_suppressions.txt b/clusterfuzz/lib-config/suppressions/lsan_suppressions.txt
+deleted file mode 100644
+index e69de29..0000000
+diff --git a/clusterfuzz/lib-config/suppressions/tsan_suppressions.txt b/clusterfuzz/lib-config/suppressions/tsan_suppressions.txt
+deleted file mode 100644
+index e69de29..0000000
+diff --git a/clusterfuzz/lib-config/suppressions/ubsan_ignores.txt b/clusterfuzz/lib-config/suppressions/ubsan_ignores.txt
+deleted file mode 100644
+index e69de29..0000000
+diff --git a/clusterfuzz/lib-config/suppressions/ubsan_suppressions.txt b/clusterfuzz/lib-config/suppressions/ubsan_suppressions.txt
+deleted file mode 100644
+index e69de29..0000000
+diff --git a/local/__init__.py b/local/__init__.py
+deleted file mode 100644
+index ddd71c0..0000000
+diff --git a/local/butler/__init__.py b/local/butler/__init__.py
+deleted file mode 100644
+index ddd71c0..0000000
+diff --git a/local/butler/appengine.py b/local/butler/appengine.py
+deleted file mode 100644
+index 3fee225..0000000
+diff --git a/local/butler/bootstrap.py b/local/butler/bootstrap.py
+deleted file mode 100644
+index a969a5f..0000000
+diff --git a/local/butler/clean_indexes.py b/local/butler/clean_indexes.py
+deleted file mode 100644
+index 3fb8c85..0000000
+diff --git a/local/butler/common.py b/local/butler/common.py
+deleted file mode 100644
+index deaff2d..0000000
+diff --git a/local/butler/constants.py b/local/butler/constants.py
+deleted file mode 100644
+index f868f8c..0000000
+diff --git a/local/butler/create_config.py b/local/butler/create_config.py
+deleted file mode 100755
+index acf1533..0000000
+diff --git a/local/butler/deploy.py b/local/butler/deploy.py
+deleted file mode 100644
+index 2b3a876..0000000
+diff --git a/local/butler/format.py b/local/butler/format.py
+deleted file mode 100644
+index b02ef82..0000000
+diff --git a/local/butler/guard.py b/local/butler/guard.py
+deleted file mode 100644
+index 39ec118..0000000
+diff --git a/local/butler/integration_tests.py b/local/butler/integration_tests.py
+deleted file mode 100644
+index 40d6d08..0000000
+diff --git a/local/butler/js_unittest.py b/local/butler/js_unittest.py
+deleted file mode 100644
+index 5498763..0000000
+diff --git a/local/butler/lint.py b/local/butler/lint.py
+deleted file mode 100644
+index 240f211..0000000
+diff --git a/local/butler/package.py b/local/butler/package.py
+deleted file mode 100644
+index e4ba428..0000000
+diff --git a/local/butler/py_unittest.py b/local/butler/py_unittest.py
+deleted file mode 100644
+index 0956a8c..0000000
+diff --git a/local/butler/remote.py b/local/butler/remote.py
+deleted file mode 100644
+index 6c92a9c..0000000
+diff --git a/local/butler/reproduce.py b/local/butler/reproduce.py
+deleted file mode 100644
+index fa2c21e..0000000
+diff --git a/local/butler/reproduce_tool/__init__.py b/local/butler/reproduce_tool/__init__.py
+deleted file mode 100644
+index ddd71c0..0000000
+diff --git a/local/butler/reproduce_tool/android.py b/local/butler/reproduce_tool/android.py
+deleted file mode 100644
+index 546d0e3..0000000
+diff --git a/local/butler/reproduce_tool/config.py b/local/butler/reproduce_tool/config.py
+deleted file mode 100644
+index 081ce79..0000000
+diff --git a/local/butler/reproduce_tool/errors.py b/local/butler/reproduce_tool/errors.py
+deleted file mode 100644
+index cc514ed..0000000
+diff --git a/local/butler/reproduce_tool/http_utils.py b/local/butler/reproduce_tool/http_utils.py
+deleted file mode 100644
+index e8307fc..0000000
+diff --git a/local/butler/reproduce_tool/prompts.py b/local/butler/reproduce_tool/prompts.py
+deleted file mode 100644
+index 362e4ee..0000000
+diff --git a/local/butler/run.py b/local/butler/run.py
+deleted file mode 100644
+index 3dd6554..0000000
+diff --git a/local/butler/run_bot.py b/local/butler/run_bot.py
+deleted file mode 100644
+index 19807b8..0000000
+diff --git a/local/butler/run_server.py b/local/butler/run_server.py
+deleted file mode 100644
+index 315a5eb..0000000
+diff --git a/local/butler/scripts/__init__.py b/local/butler/scripts/__init__.py
+deleted file mode 100644
+index ddd71c0..0000000
+diff --git a/local/butler/scripts/attribute_builder.py b/local/butler/scripts/attribute_builder.py
+deleted file mode 100644
+index c52ce24..0000000
+diff --git a/local/butler/scripts/batcher.py b/local/butler/scripts/batcher.py
+deleted file mode 100644
+index 58370fd..0000000
+diff --git a/local/butler/scripts/build_attributes.py b/local/butler/scripts/build_attributes.py
+deleted file mode 100644
+index bb6cb84..0000000
+diff --git a/local/butler/scripts/migration/__init__.py b/local/butler/scripts/migration/__init__.py
+deleted file mode 100644
+index 6913f02..0000000
+diff --git a/local/butler/scripts/migration/jobs_keywords.py b/local/butler/scripts/migration/jobs_keywords.py
+deleted file mode 100644
+index 73c9c24..0000000
+diff --git a/local/butler/scripts/setup.py b/local/butler/scripts/setup.py
+deleted file mode 100644
+index e37b17d..0000000
+diff --git a/local/remote/__init__.py b/local/remote/__init__.py
+deleted file mode 100644
+index ddd71c0..0000000
+diff --git a/local/remote/handlers/__init__.py b/local/remote/handlers/__init__.py
+deleted file mode 100644
+index ddd71c0..0000000
+diff --git a/local/remote/handlers/android_chrome_lab.py b/local/remote/handlers/android_chrome_lab.py
+deleted file mode 100644
+index 06672d8..0000000
+diff --git a/local/remote/handlers/linux.py b/local/remote/handlers/linux.py
+deleted file mode 100644
+index 8deb0b7..0000000
+diff --git a/local/remote/handlers/mac.py b/local/remote/handlers/mac.py
+deleted file mode 100644
+index 10ed42f..0000000
+diff --git a/local/remote/handlers/posix.py b/local/remote/handlers/posix.py
+deleted file mode 100644
+index dea7cec..0000000
+diff --git a/local/remote/handlers/windows.py b/local/remote/handlers/windows.py
+deleted file mode 100644
+index d3d15aa..0000000
+diff --git a/local/remote/utils.py b/local/remote/utils.py
+deleted file mode 100644
+index c931424..0000000
+diff --git a/setup.py b/setup.py
+index c93612f..acb0cce 100644
+--- a/setup.py
++++ b/setup.py
+@@ -33,26 +33,6 @@ setuptools.setup(
+         'Operating System :: OS Independent',
+     ],
+     install_requires=[
+-        # TODO(ochang): Minimize dependencies.
+-        'google-api-python-client',
+-        'google-auth>=1.22.1',
+-        'google-auth-oauthlib',
+-        'google-cloud-core',
+-        'google-cloud-datastore==1.12.0',
+-        'google-cloud-logging',
+-        'google-cloud-monitoring',
+-        'google-cloud-ndb',
+-        'google-cloud-storage',
+-        'grpcio',
+-        'httplib2',
+-        'mozprocess',
+-        'oauth2client',
+-        'protobuf',
+-        'psutil',
+-        'pytz',
+-        'PyYAML',
+-        'requests',
+-        'six',
+     ],
+     package_data={
+         'clusterfuzz': ['lib-config/*', 'lib-config/**/*'],
