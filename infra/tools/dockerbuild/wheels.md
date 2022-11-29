@@ -1376,17 +1376,18 @@ wheel: <
 
 ## **clusterfuzz**
 
-### 2.5.6
+### 2.5.6.crash_analysis
 
 ```protobuf
 wheel: <
   name: "infra/python/wheels/clusterfuzz-py2_py3"
-  version: "version:2.5.6"
+  version: "version:2.5.6.crash_analysis"
 >
 ```
 
 
 * *universal*
+* custom patches: trim-to-crash_analysis
 
 ## **colorama**
 
