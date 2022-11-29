@@ -531,14 +531,3 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
     build = self.new_started_build()
     with self.callback_test(build):
       self.succeed(build)
-
-  ############################ UNREGISTER BUILDERS #############################
-
-  def test_unregister_builders(self):
-    model.Builder(
-        id='chromium:try:linux_rel',
-        last_scheduled=self.now - datetime.timedelta(weeks=8),
-    ).put()
-    service.unregister_builders()
-    builders = model.Builder.query().fetch()
-    self.assertFalse(builders)
