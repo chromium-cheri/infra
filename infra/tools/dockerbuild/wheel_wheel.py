@@ -294,13 +294,11 @@ class UniversalSource(Builder):
         version=pypi_version,
         patches=patches,
         patch_base=patch_base)
+    if patch_version:
+      version_suffix = '.' + patch_version
     if patches:
-      if patch_version:
-        raise ValueError('patches and patch_version may not be used together.')
       # For backward compatibility.
       version_suffix = '-' + self._pypi_src.patches_hash
-    elif patch_version:
-      version_suffix = '.' + patch_version
     else:
       version_suffix = None
     super(UniversalSource, self).__init__(
