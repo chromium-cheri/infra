@@ -63,6 +63,30 @@
       },
       "revId": "e84763f50caa8fb4a9f9a17aa88e2dd8541d083d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04ebc8ba_ec5188ca",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/keys.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-11-30T23:29:11Z",
+      "side": 1,
+      "message": "Otabek said this is used for both drone-issued repair \u0026 local repair. This only works for drone-issued repair. For labstation/Satlab, I haven\u0027t made the corresponding changes (need some investigation)",
+      "parentUuid": "9281f456_0dae95f8",
+      "range": {
+        "startLine": 62,
+        "startChar": 59,
+        "endLine": 62,
+        "endChar": 72
+      },
+      "revId": "e84763f50caa8fb4a9f9a17aa88e2dd8541d083d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
