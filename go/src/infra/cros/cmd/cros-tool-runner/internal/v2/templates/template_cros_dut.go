@@ -15,14 +15,14 @@ import (
 type crosDutProcessor struct {
 	TemplateProcessor
 	defaultPortDiscoverer portDiscoverer
-	serverPort            string // Default port used in cros-provision
+	defaultServerPort     string // Default port used in cros-provision
 	dockerArtifactDirName string // Path on the drone where service put the logs by default
 }
 
 func newCrosDutProcessor() TemplateProcessor {
 	return &crosDutProcessor{
 		defaultPortDiscoverer: &defaultPortDiscoverer{},
-		serverPort:            "80",
+		defaultServerPort:     "80",
 		dockerArtifactDirName: "/tmp/cros-dut",
 	}
 }
@@ -33,16 +33,22 @@ func (p *crosDutProcessor) Process(request *api.StartTemplatedContainerRequest) 
 		return nil, status.Error(codes.Internal, "unable to process")
 	}
 	volume := fmt.Sprintf("%s:%s", t.ArtifactDir, p.dockerArtifactDirName)
+	port := "0"
+	expose := make([]string, 0)
+	if t.Network != hostNetworkName {
+		port = p.defaultServerPort
+		expose = append(expose, port)
+	}
 	additionalOptions := &api.StartContainerRequest_Options{
 		Network: t.Network,
-		Expose:  []string{p.serverPort},
+		Expose:  expose,
 		Volume:  []string{volume},
 	}
 	startCommand := []string{
 		"cros-dut",
 		"-dut_address", TemplateUtils.endpointToAddress(t.DutAddress),
 		"-cache_address", TemplateUtils.endpointToAddress(t.CacheServer),
-		"-port", p.serverPort,
+		"-port", port,
 	}
 	return &api.StartContainerRequest{Name: request.Name, ContainerImage: request.ContainerImage, AdditionalOptions: additionalOptions, StartCommand: startCommand}, nil
 }
