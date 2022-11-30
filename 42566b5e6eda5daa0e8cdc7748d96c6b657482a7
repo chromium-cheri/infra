@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cfae512_c3c269cb",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/keys.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-11-30T20:21:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05843166_76937329",
+      "revId": "42566b5e6eda5daa0e8cdc7748d96c6b657482a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "366dd07c_b4cdce27",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-11-30T02:25:53Z",
       "side": 1,
       "message": "nit: can we wrap it to the function close to the keys?",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 2
+      },
+      "revId": "42566b5e6eda5daa0e8cdc7748d96c6b657482a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff1d54e0_c9267f73",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-11-30T20:21:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "366dd07c_b4cdce27",
       "range": {
         "startLine": 27,
         "startChar": 1,
