@@ -16,6 +16,29 @@
       "message": "I\u0027ve landed change to set default prefix https://chrome-internal-review.googlesource.com/c/chromeos/chromeos-admin/+/5152185",
       "revId": "529f8cb3b070d1714657683ba18bfe637b212b4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eba75b9_70de129a",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-11-30T22:09:49Z",
+      "side": 1,
+      "message": "I think the statement here is wrong.",
+      "range": {
+        "startLine": 65,
+        "startChar": 7,
+        "endLine": 65,
+        "endChar": 12
+      },
+      "revId": "529f8cb3b070d1714657683ba18bfe637b212b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
