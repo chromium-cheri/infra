@@ -24,10 +24,11 @@ const (
 
 // SSHConfig provides default config for SSH.
 func SSHConfig() *ssh.ClientConfig {
+	keySigners := getKeySigners()
 	return &ssh.ClientConfig{
 		User:            defaultSSHUser,
 		HostKeyCallback: ssh.InsecureIgnoreHostKey(),
-		Auth:            []ssh.AuthMethod{ssh.PublicKeys(SSHSigner)},
+		Auth:            []ssh.AuthMethod{ssh.PublicKeys(keySigners...)},
 		// The timeout specified to established connection only.
 		// That is not an execution timeout.
 		Timeout: 2 * time.Second,
