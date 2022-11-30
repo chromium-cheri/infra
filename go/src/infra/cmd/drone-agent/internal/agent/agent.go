@@ -21,11 +21,13 @@ import (
 
 	"github.com/golang/protobuf/ptypes"
 	"go.chromium.org/luci/common/errors"
+	"go.opentelemetry.io/otel/codes"
 
 	"infra/appengine/drone-queen/api"
 	"infra/cmd/drone-agent/internal/agent/state"
 	"infra/cmd/drone-agent/internal/bot"
 	"infra/cmd/drone-agent/internal/draining"
+	"infra/cmd/drone-agent/internal/tracing"
 )
 
 // Agent talks to a drone queen service and manages Swarming bots.
@@ -43,7 +45,7 @@ type Agent struct {
 	DUTCapacity       int
 	// StartBotFunc is used to start Swarming bots.
 	// This must be set.
-	StartBotFunc func(bot.Config) (bot.Bot, error)
+	StartBotFunc func(context.Context, bot.Config) (bot.Bot, error)
 
 	// logger is used for Agent logging.  If nil, use the log package.
 	logger logger
@@ -69,7 +71,7 @@ type stateInterface interface {
 	UUID() string
 	WithExpire(ctx context.Context, t time.Time) context.Context
 	SetExpiration(t time.Time)
-	AddDUT(dutID string)
+	AddDUT(ctx context.Context, dutID string)
 	DrainDUT(dutID string)
 	TerminateDUT(dutID string)
 	DrainAll()
@@ -82,6 +84,8 @@ type stateInterface interface {
 // Run runs the agent until it is canceled via the context.
 func (a *Agent) Run(ctx context.Context) {
 	a.log("Agent starting")
+	ctx, span := tracing.Tracer.Start(ctx, "Run")
+	defer span.End()
 	for {
 		if draining.IsDraining(ctx) || ctx.Err() != nil {
 			a.log("Agent exited")
@@ -105,19 +109,30 @@ func (a *Agent) Run(ctx context.Context) {
 // function returns an error.
 func (a *Agent) runOnce(ctx context.Context) error {
 	a.log("Registering with queen")
+	ctx, span := tracing.Tracer.Start(ctx, "runOnce")
+	defer span.End()
 	res, err := a.Client.ReportDrone(ctx, a.reportRequest(ctx, ""))
 	if err != nil {
-		return errors.Annotate(err, "register with queen").Err()
+		err := errors.Annotate(err, "register with queen").Err()
+		span.RecordError(err)
+		span.SetStatus(codes.Error, err.Error())
+		return err
 	}
 	if s := res.GetStatus(); s != api.ReportDroneResponse_OK {
 		// TODO(ayatane): We should handle the potential unknown UUID error specially.
-		return errors.Reason("register with queen: got unexpected status %v", s).Err()
+		err := errors.Reason("register with queen: got unexpected status %v", s).Err()
+		span.RecordError(err)
+		span.SetStatus(codes.Error, err.Error())
+		return err
 	}
 
 	// Set up state.
 	uuid := res.GetDroneUuid()
 	if uuid == "" {
-		return errors.Reason("register with queen: got empty UUID").Err()
+		err := errors.Reason("register with queen: got empty UUID").Err()
+		span.RecordError(err)
+		span.SetStatus(codes.Error, err.Error())
+		return err
 	}
 	a.log("UUID assigned: %s", uuid)
 	s := a.wrapState(state.New(uuid, hook{a: a, uuid: uuid}))
@@ -125,13 +140,19 @@ func (a *Agent) runOnce(ctx context.Context) error {
 	// Set up expiration context.
 	t, err := ptypes.Timestamp(res.GetExpirationTime())
 	if err != nil {
-		return errors.Annotate(err, "register with queen: read expiration").Err()
+		err := errors.Annotate(err, "register with queen: read expiration").Err()
+		span.RecordError(err)
+		span.SetStatus(codes.Error, err.Error())
+		return err
 	}
 	ctx = s.WithExpire(ctx, t)
 
 	// Do normal report update.
-	if err := applyUpdateToState(res, s); err != nil {
-		return errors.Annotate(err, "register with queen").Err()
+	if err := applyUpdateToState(ctx, res, s); err != nil {
+		err := errors.Annotate(err, "register with queen").Err()
+		span.RecordError(err)
+		span.SetStatus(codes.Error, err.Error())
+		return err
 	}
 
 	return a.reportLoop(ctx, s)
@@ -142,6 +163,8 @@ func (a *Agent) runOnce(ctx context.Context) error {
 func (a *Agent) reportLoop(ctx context.Context, s stateInterface) error {
 	ctx, cancel := context.WithCancel(ctx)
 	defer cancel()
+	ctx, span := tracing.Tracer.Start(ctx, "reportLoop")
+	defer span.End()
 	var wg sync.WaitGroup
 	defer wg.Wait()
 	readyToExit := make(chan struct{})
@@ -203,29 +226,46 @@ func (a *Agent) reportLoop(ctx context.Context, s stateInterface) error {
 // reportDrone does one cycle of calling the ReportDrone queen RPC and
 // handling the response.
 func (a *Agent) reportDrone(ctx context.Context, s stateInterface) error {
+	ctx, span := tracing.Tracer.Start(ctx, "reportDrone")
+	defer span.End()
 	res, err := a.Client.ReportDrone(ctx, a.reportRequest(ctx, s.UUID()))
 	if err != nil {
-		return errors.Annotate(err, "report to queen").Err()
+		err := errors.Annotate(err, "report to queen").Err()
+		span.RecordError(err)
+		span.SetStatus(codes.Error, err.Error())
+		return err
 	}
 	switch rs := res.GetStatus(); rs {
 	case api.ReportDroneResponse_OK:
 	case api.ReportDroneResponse_UNKNOWN_UUID:
 		s.TerminateAll()
+		// TODO: add tracing to "error"
 		return fatalError{reason: "queen returned UNKNOWN_UUID"}
 	default:
-		return errors.Reason("report to queen: got unexpected status %v", rs).Err()
+		err := errors.Reason("report to queen: got unexpected status %v", rs).Err()
+		span.RecordError(err)
+		span.SetStatus(codes.Error, err.Error())
+		return err
 	}
-	if err := applyUpdateToState(res, s); err != nil {
-		return errors.Annotate(err, "report to queen").Err()
+	if err := applyUpdateToState(ctx, res, s); err != nil {
+		err := errors.Annotate(err, "report to queen").Err()
+		span.RecordError(err)
+		span.SetStatus(codes.Error, err.Error())
+		return err
 	}
 	return nil
 }
 
 // applyUpdateToState applies the response from a ReportDrone call to the agent state.
-func applyUpdateToState(res *api.ReportDroneResponse, s stateInterface) error {
+func applyUpdateToState(ctx context.Context, res *api.ReportDroneResponse, s stateInterface) error {
+	ctx, span := tracing.Tracer.Start(ctx, "applyUpdateToState")
+	defer span.End()
 	t, err := ptypes.Timestamp(res.GetExpirationTime())
 	if err != nil {
-		return errors.Annotate(err, "apply update to state").Err()
+		err := errors.Annotate(err, "apply update to state").Err()
+		span.RecordError(err)
+		span.SetStatus(codes.Error, err.Error())
+		return err
 	}
 	s.SetExpiration(t)
 	draining := make(map[string]bool)
@@ -237,7 +277,7 @@ func applyUpdateToState(res *api.ReportDroneResponse, s stateInterface) error {
 	for _, d := range res.GetAssignedDuts() {
 		assigned[d] = true
 		if !draining[d] {
-			s.AddDUT(d)
+			s.AddDUT(ctx, d)
 		}
 	}
 	for _, d := range s.ActiveDUTs() {
@@ -251,6 +291,8 @@ func applyUpdateToState(res *api.ReportDroneResponse, s stateInterface) error {
 // reportRequest returns the api.ReportDroneRequest to use when
 // reporting to the drone queen.
 func (a *Agent) reportRequest(ctx context.Context, uuid string) *api.ReportDroneRequest {
+	ctx, span := tracing.Tracer.Start(ctx, "reportRequest")
+	defer span.End()
 	hostname, err := os.Hostname()
 	if err != nil {
 		a.log("Error getting drone hostname: %s", err)
@@ -323,21 +365,29 @@ type hook struct {
 const workingDirPrefixLength = 20
 
 // StartBot implements state.ControllerHook.
-func (h hook) StartBot(dutID string) (bot.Bot, error) {
+func (h hook) StartBot(ctx context.Context, dutID string) (bot.Bot, error) {
+	ctx, span := tracing.Tracer.Start(ctx, "StartBot")
+	defer span.End()
 	workingDirPrefix := abbreviate(dutID, workingDirPrefixLength)
 	dir, err := ioutil.TempDir(h.a.WorkingDir, workingDirPrefix+".")
 	if err != nil {
-		return nil, errors.Annotate(err, "start bot %v", dutID).Err()
+		err := errors.Annotate(err, "start bot %v", dutID).Err()
+		span.RecordError(err)
+		span.SetStatus(codes.Error, err.Error())
+		return nil, err
 	}
 	if err := h.shareCIPDCacheWithBot(dir); err != nil {
 		// The bot can run without problem with its own CIPD cache, though it
 		// may cause higher I/O.
 		h.a.log("Bot %v will use its own CIPD cache: %s", dutID, err)
 	}
-	b, err := h.a.StartBotFunc(h.botConfig(dutID, dir))
+	b, err := h.a.StartBotFunc(ctx, h.botConfig(dutID, dir))
 	if err != nil {
 		_ = os.RemoveAll(dir)
-		return nil, errors.Annotate(err, "start bot %v", dutID).Err()
+		err := errors.Annotate(err, "start bot %v", dutID).Err()
+		span.RecordError(err)
+		span.SetStatus(codes.Error, err.Error())
+		return nil, err
 	}
 	return b, nil
 }

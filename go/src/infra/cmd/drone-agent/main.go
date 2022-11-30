@@ -29,6 +29,7 @@ import (
 	"infra/cmd/drone-agent/internal/draining"
 	"infra/cmd/drone-agent/internal/metrics"
 	"infra/cmd/drone-agent/internal/tokman"
+	"infra/cmd/drone-agent/internal/tracing"
 )
 
 const (
@@ -87,6 +88,24 @@ func innerMain() error {
 	defer cancel()
 	defer metrics.Shutdown(ctx)
 
+	// Otel Exporter setup
+	l := log.New(os.Stdout, "", 0)
+	f, err := os.Create("traces.txt")
+	if err != nil {
+		l.Fatal(err)
+	}
+	defer f.Close()
+	exp, err := tracing.NewExporter(f)
+	if err != nil {
+		l.Fatal(err)
+	}
+
+	cleanup := tracing.InitTracer(exp, "unknown")
+	defer cleanup(ctx)
+
+	ctx, span := tracing.Tracer.Start(ctx, "main")
+	defer span.End()
+
 	authn := auth.NewAuthenticator(ctx, auth.SilentLogin, authOptions)
 
 	r, err := tokman.Make(authn, oauthTokenPath, time.Minute)
@@ -121,6 +140,7 @@ func innerMain() error {
 		BotPrefix:         botPrefix,
 	}
 	a.Run(ctx)
+	log.Printf("Main is ending")
 	return nil
 }
 

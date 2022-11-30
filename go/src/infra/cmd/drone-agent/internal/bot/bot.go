@@ -6,6 +6,7 @@
 package bot
 
 import (
+	"context"
 	"fmt"
 	"io"
 	"log"
@@ -16,6 +17,11 @@ import (
 	"time"
 
 	"go.chromium.org/luci/common/errors"
+	"go.opentelemetry.io/otel/attribute"
+	"go.opentelemetry.io/otel/codes"
+	"go.opentelemetry.io/otel/trace"
+
+	"infra/cmd/drone-agent/internal/tracing"
 )
 
 // GraceInterval is the amount of time to provide for bots to
@@ -85,13 +91,21 @@ func NewStarter(c *http.Client) Starter {
 
 // Start starts a Swarming bot.  The returned Bot object can be used
 // to interact with the bot.
-func (s Starter) Start(c Config) (b Bot, err error) {
+func (s Starter) Start(ctx context.Context, c Config) (b Bot, err error) {
+	ctx, span := tracing.Tracer.Start(ctx, "Start")
+	defer span.End()
 	if err := s.downloadBotCode(c); err != nil {
-		return nil, errors.Annotate(err, "start bot with %+v", c).Err()
+		err := errors.Annotate(err, "start bot with %+v", c).Err()
+		span.RecordError(err)
+		span.SetStatus(codes.Error, err.Error())
+		return nil, err
 	}
 	f, err := os.Create(c.logFilePath())
 	if err != nil {
-		return nil, errors.Annotate(err, "start bot with %+v", c).Err()
+		err := errors.Annotate(err, "start bot with %+v", c).Err()
+		span.RecordError(err)
+		span.SetStatus(codes.Error, err.Error())
+		return nil, err
 	}
 	defer func() {
 		if err != nil {
@@ -103,9 +117,13 @@ func (s Starter) Start(c Config) (b Bot, err error) {
 	cmd.Stderr = f
 	cmd.Env = append(c.env(), os.Environ()...)
 	if err := cmd.Start(); err != nil {
-		return nil, errors.Annotate(err, "start bot with %+v", c).Err()
+		err := errors.Annotate(err, "start bot with %+v", c).Err()
+		span.RecordError(err)
+		span.SetStatus(codes.Error, err.Error())
+		return nil, err
 	}
 	log.Printf("Bot for %s started", c.BotID)
+	span.AddEvent("Bot started", trace.WithAttributes(attribute.String("BotID", c.BotID)))
 	return realBot{
 		config:     c,
 		cmd:        cmd,

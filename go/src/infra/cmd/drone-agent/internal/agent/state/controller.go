@@ -5,10 +5,15 @@
 package state
 
 import (
+	"context"
 	"log"
 	"sync"
 
+	"go.opentelemetry.io/otel/attribute"
+	"go.opentelemetry.io/otel/trace"
+
 	"infra/cmd/drone-agent/internal/bot"
+	"infra/cmd/drone-agent/internal/tracing"
 )
 
 // ControllerHook defines the interface that a Controller uses to
@@ -16,7 +21,7 @@ import (
 type ControllerHook interface {
 	// StartBot starts a bot process for the DUT.
 	// This method should be safe to call concurrently.
-	StartBot(dutID string) (bot.Bot, error)
+	StartBot(ctx context.Context, dutID string) (bot.Bot, error)
 	// ReleaseDUT is called to release the DUT for a bot process
 	// that has finished.  This method should be idempotent.
 	ReleaseDUT(dutID string)
@@ -48,7 +53,9 @@ func NewController(h ControllerHook) *Controller {
 // The controller ensures that a Swarming bot is running for the DUT.
 // If the DUT was already added or if the controller is blocked, do nothing.
 // This method is concurrency safe.
-func (c *Controller) AddDUT(dutID string) {
+func (c *Controller) AddDUT(ctx context.Context, dutID string) {
+	ctx, span := tracing.Tracer.Start(ctx, "AddDUT")
+	defer span.End()
 	c.m.Lock()
 	defer c.m.Unlock()
 	if c.blocked {
@@ -61,10 +68,11 @@ func (c *Controller) AddDUT(dutID string) {
 	log.Printf("Starting new bot for DUT %v", dutID)
 	s := newDUTSignals()
 	c.duts[dutID] = s
+	span.AddEvent("A DUT was added to Controller", trace.WithAttributes(attribute.String("dutID", dutID)))
 	c.wg.Add(1)
 	go func() {
 		defer c.wg.Done()
-		runBotForDUT(c.hook, dutID, s)
+		runBotForDUT(ctx, c.hook, dutID, s)
 		c.m.Lock()
 		delete(c.duts, dutID)
 		c.m.Unlock()
@@ -74,7 +82,9 @@ func (c *Controller) AddDUT(dutID string) {
 // runBotForDUT keeps a Swarming bot running for the DUT.
 // Signals to drain or terminate should be sent using dutSignals.
 // This function otherwise runs forever.
-func runBotForDUT(h ControllerHook, dutID string, s dutSignals) {
+func runBotForDUT(ctx context.Context, h ControllerHook, dutID string, s dutSignals) {
+	ctx, span := tracing.Tracer.Start(ctx, "runBotForDUT")
+	defer span.End()
 	defer h.ReleaseDUT(dutID)
 	for {
 		select {
@@ -84,7 +94,7 @@ func runBotForDUT(h ControllerHook, dutID string, s dutSignals) {
 			return
 		default:
 		}
-		b, err := h.StartBot(dutID)
+		b, err := h.StartBot(ctx, dutID)
 		if err != nil {
 			log.Printf("Fail to start bot %s %s", dutID, err)
 			continue
