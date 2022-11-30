@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ebf1800_8da7a44d",
+        "filename": "go/src/infra/appengine/drone-queen/internal/queries/queries.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-11-30T20:00:06Z",
+      "side": 1,
+      "message": "added",
+      "revId": "fa3c250f7934bc10ba46ea6ed700d39bcd8d897d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69195108_abf515a8",
+        "filename": "go/src/infra/libs/otil/OWNERS",
+        "patchSetId": 10
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-11-30T20:00:06Z",
+      "side": 1,
+      "message": "added",
+      "revId": "fa3c250f7934bc10ba46ea6ed700d39bcd8d897d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
