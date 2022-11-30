@@ -155,7 +155,7 @@ func (r *RequestTaskSet) retryParams() luci_retry.Iterator {
 // createNewBuildWithRetry attempts to create new test_runner build. It retries if transient error occurs.
 func (r *RequestTaskSet) createNewBuildWithRetry(ctx context.Context, c *trservice.Client, ag *args.Generator, taskName string) (task *testrunner.Build, err error) {
 	err = luci_retry.Retry(ctx, transient.Only(r.retryParams), func() error {
-		task, err = testrunner.NewBuild(ctx, *c, ag)
+		task, err = testrunner.NewBuild(ctx, *c, ag, 0)
 		if err != nil {
 			if r.isTransientError(ctx, err) {
 				logging.Infof(ctx, "Transient error occured for %s: %s", taskName, err.Error())
@@ -229,19 +229,19 @@ func (r *RequestTaskSet) CheckTasksAndRetry(ctx context.Context, c trservice.Cli
 		}
 
 		ts := r.getInvocationResponse(iid)
-		logging.Infof(ctx, "Task %s (%s) completed with verdict %s", tr.LogUrl, ts.Name, tr.GetState().GetVerdict())
+		logging.Infof(ctx, "Task %s (%s) completed with asdf verdict %s", tr.LogUrl, ts.Name, tr.GetState().GetVerdict())
 
 		// At this point, we've determined that latestTask finished, and we've
 		// updated the testTaskSet with its result. We can remove it from our
 		// attention set... as long as we don't have to retry.
-		shouldRetry := retry.IsNeeded(task.Result()) && r.retryCounter.CanRetry(ctx, iid)
+		shouldRetry := true // retry.IsNeeded(task.Result()) && r.retryCounter.CanRetry(ctx, iid)
 		if !shouldRetry {
 			completedTests = append(completedTests, iid)
 			continue
 		}
 
 		logging.Infof(ctx, "Retrying %s", ts.Name)
-		nt, err := task.Retry(ctx, c)
+		nt, err := task.Retry(ctx, c, task.Result().GetAttempt())
 		if err != nil {
 			return false, errors.Annotate(err, "tick for task %s: retry test", tr.LogUrl).Err()
 		}
