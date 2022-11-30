@@ -16,6 +16,29 @@
       "message": "Thank you for addressing nits.",
       "revId": "e84763f50caa8fb4a9f9a17aa88e2dd8541d083d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d71c67cc_c6b1b9dc",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/keys.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-11-30T22:54:21Z",
+      "side": 1,
+      "message": "localtlw should be running on dev workstations, so DOCKER_DRONE... envvar is wrong.  You probably want to pass it as a flag argument, or search the local chroot for the keys?",
+      "range": {
+        "startLine": 62,
+        "startChar": 59,
+        "endLine": 62,
+        "endChar": 72
+      },
+      "revId": "e84763f50caa8fb4a9f9a17aa88e2dd8541d083d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
