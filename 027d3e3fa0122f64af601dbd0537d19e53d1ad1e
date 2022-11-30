@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f477757c_e647fb23",
+        "filename": "3pp/devil/fetch.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-11-30T01:50:45Z",
+      "side": 1,
+      "message": "Do we need to make sure this is using a specific timezone (or UTC)? If the job executes on builders that are not all on the same timezone we don\u0027t want the latest version to flip-flop.",
+      "revId": "027d3e3fa0122f64af601dbd0537d19e53d1ad1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
