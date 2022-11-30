@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f586e94_91edc81d",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2022-11-30T21:20:39Z",
+      "side": 1,
+      "message": "just realized: shouldn\u0027t we check that options itself isn\u0027t nil? Also it looks like options.Expose len is checked twice? Since this is now a complex check, can we have a comment above explaining the logic?",
+      "range": {
+        "startLine": 166,
+        "startChar": 5,
+        "endLine": 166,
+        "endChar": 8
+      },
+      "revId": "d8473219c2264b22b8c43c1e4f5a37b4374ffcdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d18bfc00_ee985801",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template_cros_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2022-11-30T21:20:39Z",
+      "side": 1,
+      "message": "nit:magic numbers",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 28
+      },
+      "revId": "d8473219c2264b22b8c43c1e4f5a37b4374ffcdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49d7246a_3cfdef24",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template_cros_provision.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2022-11-30T21:20:39Z",
+      "side": 1,
+      "message": "nit: magic numbers",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 27
+      },
+      "revId": "d8473219c2264b22b8c43c1e4f5a37b4374ffcdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b70d122e_28ad92dc",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template_cros_testexec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2022-11-30T21:20:39Z",
+      "side": 1,
+      "message": "nit: magic numbers",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 28
+      },
+      "revId": "d8473219c2264b22b8c43c1e4f5a37b4374ffcdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
