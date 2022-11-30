@@ -33,6 +33,24 @@
       "message": "Can you use a patch_version here? Thanks.",
       "revId": "e36174e08f7b28dd2393354d87cedd9139637485",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffbb5089_543f56f1",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-11-30T23:35:14Z",
+      "side": 1,
+      "message": "\"patches\" is sufficient here, UniversalSource already appends a hash of the patches to the version. See https://source.chromium.org/chromium/infra/infra/+/main:infra/tools/dockerbuild/wheel_wheel.py;l\u003d283;drc\u003de8a23097e4b01aa5a618bdc1de2d9fcda02c7f90",
+      "parentUuid": "1a282812_b68af74e",
+      "revId": "e36174e08f7b28dd2393354d87cedd9139637485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
