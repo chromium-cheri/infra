@@ -39,6 +39,30 @@
       },
       "revId": "529f8cb3b070d1714657683ba18bfe637b212b4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11cb9021_c35d3d55",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-11-30T22:51:31Z",
+      "side": 1,
+      "message": "Please be very clear on the distinction between when the environment variable is set and empty vs when it is not set.",
+      "parentUuid": "7eba75b9_70de129a",
+      "range": {
+        "startLine": 65,
+        "startChar": 7,
+        "endLine": 65,
+        "endChar": 12
+      },
+      "revId": "529f8cb3b070d1714657683ba18bfe637b212b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
