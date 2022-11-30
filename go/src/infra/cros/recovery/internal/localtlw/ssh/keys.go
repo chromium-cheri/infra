@@ -6,7 +6,10 @@ package ssh
 
 import (
 	"fmt"
+	"io/ioutil"
+	"os"
 
+	"go.chromium.org/luci/common/errors"
 	"golang.org/x/crypto/ssh"
 )
 
@@ -46,6 +49,9 @@ HfN/2MoO07vQrjgsFylvrw9A79xItABaqKndlmqlwMZWc9Ne
 // SSHSigner public key
 var SSHSigner ssh.Signer
 
+// PartnerSSHSigner private key from partner_testing_rsa
+var PartnerSSHSigner ssh.Signer
+
 // InitKeys initialize key for ssh access
 func init() {
 	var err error
@@ -53,4 +59,19 @@ func init() {
 	if err != nil {
 		panic(fmt.Sprintf("Failed to prepare key for SSH access! %s", err.Error()))
 	}
+	PartnerSSHSigner, err = readPrivateKeyFromFile(os.Getenv("DOCKER_DRONE_PRIVATE_SSH_KEYS_PATH"))
+	if err != nil {
+		fmt.Printf("fail to get partner private key: %s\n", err)
+	}
+}
+
+func readPrivateKeyFromFile(path string) (ssh.Signer, error) {
+	if path == "" {
+		return nil, errors.Reason("key file path is empty").Err()
+	}
+	c, err := ioutil.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+	return ssh.ParsePrivateKey(c)
 }
