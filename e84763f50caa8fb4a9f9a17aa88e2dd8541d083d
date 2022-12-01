@@ -87,6 +87,30 @@
       },
       "revId": "e84763f50caa8fb4a9f9a17aa88e2dd8541d083d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ea4af9a_dace9443",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/keys.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-12-01T00:07:00Z",
+      "side": 1,
+      "message": "Does that mean for local we will need to switch to a private key to be able to connect to ChromeOS devices located at the desk of lab?\n\nI think satlab for repair is the same drone(like main lab) and it need to work there also.",
+      "parentUuid": "04ebc8ba_ec5188ca",
+      "range": {
+        "startLine": 62,
+        "startChar": 59,
+        "endLine": 62,
+        "endChar": 72
+      },
+      "revId": "e84763f50caa8fb4a9f9a17aa88e2dd8541d083d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
