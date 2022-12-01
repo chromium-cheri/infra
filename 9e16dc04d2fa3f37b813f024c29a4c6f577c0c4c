@@ -46,6 +46,30 @@
       },
       "revId": "9e16dc04d2fa3f37b813f024c29a4c6f577c0c4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e5034a9_83f1861c",
+        "filename": "recipes/recipes/build_from_tarball.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2022-12-01T01:46:19Z",
+      "side": 1,
+      "message": "\u003e does this need to be kept up-to-date?\n\nIt\u0027s better to be synced with chromium/src\u0027s ninja version.\n\n\u003e Do we have third_party/ninja/ninja in tarball if it is fetched from DEPS?\n\nI don\u0027t know how the tarball is made. \nBut there is \"Build clang\" step. And the llvm repo doesn\u0027t have DEPS and third_party ninja.\nhttp://screen/7xt9esznREN7Pjd\n\nSo I think it\u0027s safer to include ninja in PATH.",
+      "parentUuid": "dfc4f7fc_4eaf1226",
+      "range": {
+        "startLine": 38,
+        "startChar": 46,
+        "endLine": 38,
+        "endChar": 72
+      },
+      "revId": "9e16dc04d2fa3f37b813f024c29a4c6f577c0c4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
