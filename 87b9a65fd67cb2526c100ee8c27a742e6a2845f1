@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd20d176_da2eced1",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/ownership.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2022-12-01T16:19:53Z",
+      "side": 1,
+      "message": "I think you forgot to regenerate + include ownership.pb.go.",
+      "revId": "87b9a65fd67cb2526c100ee8c27a742e6a2845f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39dbd198_e4b21c4a",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/ownership.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2022-12-01T16:19:53Z",
+      "side": 1,
+      "message": "Will we have bots that belong in multiple pools?",
+      "range": {
+        "startLine": 18,
+        "startChar": 10,
+        "endLine": 18,
+        "endChar": 19
+      },
+      "revId": "87b9a65fd67cb2526c100ee8c27a742e6a2845f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
