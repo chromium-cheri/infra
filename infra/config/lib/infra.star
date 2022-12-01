@@ -120,6 +120,15 @@ def builder(
             pool = pool or "luci.infra.try"
         service_account = service_account or infra.SERVICE_ACCOUNT_TRY
         build_numbers = None  # leave it unset in the generated file
+
+    elif bucket == "vm":
+        # TODO(b/258041976): Adding a new bucket for VM realted experiments
+        if os.startswith("Mac"):
+            pool = "chromium.tests"
+        else:
+            fail("not supported")
+        service_account = service_account or infra.SERVICE_ACCOUNT_CI
+        build_numbers = True
     else:
         fail("unknown bucket")
 
