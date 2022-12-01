@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "631eb1ab_7a42184a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-12-01T18:19:34Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "755b55b05605bb299a480dff5b51ff8886e65ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac04beb8_121600d6",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-12-01T18:19:34Z",
+      "side": 1,
+      "message": "please add why we doing it here and not in the close plane. That topic we were talking offline.",
+      "revId": "755b55b05605bb299a480dff5b51ff8886e65ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2b286a3_ff2ab15d",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-12-01T18:19:34Z",
+      "side": 1,
+      "message": "is it allowed to fail? asking s if it fail it will leave dut in the failed state.",
+      "revId": "755b55b05605bb299a480dff5b51ff8886e65ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d43ca98a_d4e61295",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb/adb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-12-01T18:19:34Z",
+      "side": 1,
+      "message": "nit: maybe `unroot ADBD: successfully removed root permissions for %q`?",
+      "range": {
+        "startLine": 119,
+        "startChar": 13,
+        "endLine": 119,
+        "endChar": 61
+      },
+      "revId": "755b55b05605bb299a480dff5b51ff8886e65ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66f1e798_d104f862",
+        "filename": "go/src/infra/cros/recovery/internal/execs/android/dut_reset_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-12-01T18:19:34Z",
+      "side": 1,
+      "message": "nit: maybe `...device to run without ...` to explain details.",
+      "range": {
+        "startLine": 32,
+        "startChar": 39,
+        "endLine": 32,
+        "endChar": 45
+      },
+      "revId": "755b55b05605bb299a480dff5b51ff8886e65ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
