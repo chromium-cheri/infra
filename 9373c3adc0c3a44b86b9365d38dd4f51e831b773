@@ -33,6 +33,24 @@
       "message": "Assuming fail in here can be expected(e.g. the container doesn\u0027t exist)? If so better to mark this as non-critical?",
       "revId": "9373c3adc0c3a44b86b9365d38dd4f51e831b773",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70f845b9_d1b49edb",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/servod_start.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-12-01T19:37:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efe1ecd5_c3b4da1b",
+      "revId": "9373c3adc0c3a44b86b9365d38dd4f51e831b773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
