@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "432a395d_1b85862f",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-12-01T23:57:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac04beb8_121600d6",
+      "revId": "755b55b05605bb299a480dff5b51ff8886e65ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2b286a3_ff2ab15d",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-12-01T18:19:34Z",
       "side": 1,
       "message": "is it allowed to fail? asking s if it fail it will leave dut in the failed state.",
+      "revId": "755b55b05605bb299a480dff5b51ff8886e65ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c8d8199_32904429",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-12-01T23:57:09Z",
+      "side": 1,
+      "message": "Good point. I added AllowFailAfterRecovery \u003d true\nThanks!",
+      "parentUuid": "a2b286a3_ff2ab15d",
       "revId": "755b55b05605bb299a480dff5b51ff8886e65ccb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cb8d6be_16a18da1",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb/adb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-12-01T23:57:09Z",
+      "side": 1,
+      "message": "I will keep it as is. It matches to the description in adb help.\nhttp://cs/android-internal/packages/modules/adb/client/commandline.cpp;l\u003d231;rcl\u003d7f14fc1a6df53b28772de52005fa5a317dd81841",
+      "parentUuid": "d43ca98a_d4e61295",
+      "range": {
+        "startLine": 119,
+        "startChar": 13,
+        "endLine": 119,
+        "endChar": 61
+      },
+      "revId": "755b55b05605bb299a480dff5b51ff8886e65ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66f1e798_d104f862",
@@ -88,6 +148,30 @@
       "writtenOn": "2022-12-01T18:19:34Z",
       "side": 1,
       "message": "nit: maybe `...device to run without ...` to explain details.",
+      "range": {
+        "startLine": 32,
+        "startChar": 39,
+        "endLine": 32,
+        "endChar": 45
+      },
+      "revId": "755b55b05605bb299a480dff5b51ff8886e65ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4fb9de8_8811d596",
+        "filename": "go/src/infra/cros/recovery/internal/execs/android/dut_reset_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-12-01T23:57:09Z",
+      "side": 1,
+      "message": "Same as previous comment. It matches to the description in adb help:\n\nhttp://cs/android-internal/packages/modules/adb/client/commandline.cpp;l\u003d231;rcl\u003d7f14fc1a6df53b28772de52005fa5a317dd81841",
+      "parentUuid": "66f1e798_d104f862",
       "range": {
         "startLine": 32,
         "startChar": 39,
