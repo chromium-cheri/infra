@@ -16,6 +16,24 @@
       "message": "I see that `lockfileVersion` is reverting back to 1. What version of NPM do you have?",
       "revId": "2025b6888de2671d80de6e77710ddf57304364eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df8651ab_f9cd8611",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-12-01T23:56:20Z",
+      "side": 1,
+      "message": "+1, in addition the diff is a lot bigger than I\u0027d expect from just an audit fix",
+      "parentUuid": "eda92a51_a4cba33f",
+      "revId": "2025b6888de2671d80de6e77710ddf57304364eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
