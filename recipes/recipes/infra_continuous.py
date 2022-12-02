@@ -85,6 +85,7 @@ CIPD_PACKAGE_BUILDERS = {
     'infra-continuous-win11-64': [
         'native:test',
         'windows-386:test',
+        'windows-arm64',  # cross compiled, so don't run tests.
     ],
 
     # Internal builders, they use exact same recipe.
@@ -99,6 +100,7 @@ CIPD_PACKAGE_BUILDERS = {
     'infra-internal-continuous-win-64': [
         'native:test',
         'windows-386:test',
+        'windows-arm64',  # cross compiled, so don't run tests.
     ],
     'infra-internal-continuous-mac-11-64': ['native:test:legacy',],
 
@@ -133,6 +135,7 @@ CIPD_PACKAGE_BUILDERS = {
     'infra-packager-win-64': [
         'native',  # ~60 sec
         'windows-386',  # ~100 sec
+        'windows-arm64',  # ?? sec
     ],
     'infra-internal-packager-linux-64': [
         'native',  # ~60 sec
@@ -148,6 +151,7 @@ CIPD_PACKAGE_BUILDERS = {
     'infra-internal-packager-win-64': [
         'native',  # ~60 sec
         'windows-386',  # ~40 sec
+        'windows-arm64',  # ?? sec
     ],
 }
 
