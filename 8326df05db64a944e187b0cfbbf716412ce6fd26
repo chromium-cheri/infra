@@ -50,6 +50,24 @@
       "message": "nit: Please highlight that if the env var set w/ empty value, the function will return empty.",
       "revId": "8326df05db64a944e187b0cfbbf716412ce6fd26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc7c1a0d_fe1dcef7",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2022-12-02T19:46:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07441c01_bf490cb8",
+      "revId": "8326df05db64a944e187b0cfbbf716412ce6fd26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
