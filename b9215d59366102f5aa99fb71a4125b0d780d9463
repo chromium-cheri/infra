@@ -63,6 +63,30 @@
       },
       "revId": "b9215d59366102f5aa99fb71a4125b0d780d9463",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caad1523_9c6e5c2c",
+        "filename": "infra/config/dev.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-12-02T01:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29f2a561_1a4c4e09",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 13
+      },
+      "revId": "b9215d59366102f5aa99fb71a4125b0d780d9463",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
