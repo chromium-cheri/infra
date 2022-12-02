@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b34fdc4e_d2f40f61",
+        "filename": "infra/config/dev.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-02T00:59:13Z",
+      "side": 1,
+      "message": "Looking at the generated config, it actually engages a lot of stuff that is unnecessary and will be harmful. infra.builder(...) is for builders triggered from infra.git commits. vm_launcher is not such builder.\n\nPlease just do\n\n```\nluci.builder(\n    name \u003d \"mac-arm-vm-launcher\",\n    bucket \u003d \"vm\",\n    executable \u003d infra.recipe(\"vm_launcher\", use_python3 \u003d True),\n    service_account \u003d \"adhoc-testing@luci-token-server-dev.iam.gserviceaccount.com\",\n    dimensions \u003d {\n        \"pool\": \"chromium.tests\",\n        \"os\": \"Mac\",\n        \"cpu\": \"arm64\",\n    },\n)\n```\n\nand remove other changes\n\nIt will be just a simple builder that will run your recipe and nothing else.",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 1
+      },
+      "revId": "1698ed25e85a5ba2f982185f5f651db8bee1b8ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
