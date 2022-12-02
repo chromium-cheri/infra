@@ -22,6 +22,7 @@ var (
 	ufsService      = flag.String("ufs-service", "ufs.api.cr.dev", "Host of the UFS service")
 	svcAcctJSONPath = flag.String("service-account-json", "", "Path to JSON file with service account credentials to use")
 	proxySSHKey     = flag.String("proxy-ssh-key", "", "Path to SSH key for SSH proxy servers (no auth for ExposePortToDut Proxy Mode if unset)")
+	partnerSSHKey   = flag.String("partner-ssh-key", "", "Path to partner SSH key (internal) for SSH proxy servers")
 )
 
 func main() {
@@ -42,8 +43,12 @@ func innerMain() error {
 	if err != nil {
 		return err
 	}
+	partnerSSHSigner, err := authMethodFromKey(*partnerSSHKey)
+	if err != nil {
+		log.Printf("fleet-tlw: fail to parse partner ssh key: %s", err)
+	}
 
-	b := fleetTLWBuilder{ufsService: *ufsService, proxySSHSigner: proxySSHSigner, serviceAcctJSON: *svcAcctJSONPath}
+	b := fleetTLWBuilder{ufsService: *ufsService, proxySSHSigner: proxySSHSigner, partnerSSHSigner: partnerSSHSigner, serviceAcctJSON: *svcAcctJSONPath}
 	tlw, err := b.build()
 	if err != nil {
 		return err
