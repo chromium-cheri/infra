@@ -97,10 +97,10 @@ luci.bucket(
         # LED users.
         luci.binding(
             roles = "role/swarming.taskTriggerer",
-            groups = "chromium-swarming-dev-led-access",
         ),
     ],
 )
+
 luci.bucket(
     name = "ci.shadow",
     shadows = "ci",
@@ -117,6 +117,18 @@ luci.bucket(
     dynamic = True,
 )
 
+#TODO(b/258041976): Create a new bucket for experimentation
+luci.bucket(
+    name = "vm",
+    bindings = [
+        # LED users.
+        luci.binding(
+            roles = "role/swarming.taskTriggerer",
+            groups = "chromium-swarming-dev-led-access",
+        ),
+    ],
+)
+
 luci.builder.defaults.experiments.set({
     "luci.buildbucket.bbagent_getbuild": 100,
 })
@@ -126,13 +138,15 @@ def ci_builder(
         name,
         os,
         recipe = "infra_continuous",
-        tree_closing = False):
+        tree_closing = False,
+        cpu = "x86-64",
+        bucket = "ci"):
     infra.builder(
         name = name,
-        bucket = "ci",
+        bucket = bucket,
         executable = infra.recipe(recipe, use_python3 = True),
         os = os,
-        cpu = "x86-64",
+        cpu = cpu,
         pool = "luci.chromium.ci",
         service_account = "adhoc-testing@luci-token-server-dev.iam.gserviceaccount.com",
         triggered_by = [infra.poller()],
@@ -153,6 +167,15 @@ luci.notifier_template(
 ci_builder(name = "infra-continuous-bionic-64", os = "Ubuntu-18.04", tree_closing = True)
 ci_builder(name = "infra-continuous-win10-64", os = "Windows-10")
 ci_builder(name = "infra-continuous-win11-64", os = "Windows-11")
+
+#TODO(b/258041976): Created for experimenting with mac os VMs
+ci_builder(
+    name = "mac-arm-vm-launcher",
+    bucket = "vm",
+    os = "Mac-11|Mac-12",
+    recipe = "vm_launcher",
+    cpu = "arm64",
+)
 
 def adhoc_builder(
         name,
