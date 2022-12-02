@@ -88,6 +88,11 @@ func (c *localRecoveryRun) Run(a subcommands.Application, args []string, env sub
 	return 0
 }
 
+// It's the recommended default path locally.
+//
+// It's in ChromiumOS internal manifest, running `repo sync` will automatically get this partner key downloaded.
+const defaultPartnerKeyPathLocal = "~/chromiumos/sshkeys/partner_testing_rsa"
+
 // innerRun executes internal logic of control.
 func (c *localRecoveryRun) innerRun(a subcommands.Application, args []string, env subcommands.Env) error {
 	var unit string
@@ -149,7 +154,7 @@ func (c *localRecoveryRun) innerRun(a subcommands.Application, args []string, en
 			Options: site.DefaultPRPCOptions,
 		},
 	)
-	access, err := recovery.NewLocalTLWAccess(ic, csac)
+	access, err := recovery.NewLocalTLWAccess(ic, csac, []string{defaultPartnerKeyPathLocal})
 	if err != nil {
 		return errors.Annotate(err, "local recovery: create tlw access").Err()
 	}
