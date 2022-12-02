@@ -6,6 +6,7 @@ platforms:
   - linux-armv6l
   - windows-386
   - windows-amd64
+  # - windows-arm64  Enable this once the python packages are available.
 go_build_environ:
   CGO_ENABLED:
     linux:   0  # to avoid linking to system dynamic libraries
