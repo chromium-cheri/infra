@@ -46,7 +46,9 @@ func testingContext() context.Context {
 	c := gaetesting.TestingContextWithAppID("dev~infra-unified-fleet-system")
 	c = gologger.StdConfig.Use(c)
 	c = logging.SetLevel(c, logging.Error)
-	c = fake.FakePubsubClientInterface(c)
+	if newCtx := fake.FakePubsubClientInterface(c); newCtx != nil {
+		c = newCtx
+	}
 	c = config.Use(c, &config.Config{
 		CrosNetworkConfig: &config.OSNetworkConfig{
 			GitilesHost: "test_gitiles",

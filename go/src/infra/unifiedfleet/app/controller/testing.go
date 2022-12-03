@@ -33,7 +33,9 @@ func testingContext() context.Context {
 	c = gologger.StdConfig.Use(c)
 	c = logging.SetLevel(c, logging.Error)
 	c = config.Use(c, &config.Config{})
-	c = fake.FakePubsubClientInterface(c)
+	if newCtx := fake.FakePubsubClientInterface(c); newCtx != nil {
+		c = newCtx
+	}
 	datastore.GetTestable(c).Consistent(true)
 	return c
 }
