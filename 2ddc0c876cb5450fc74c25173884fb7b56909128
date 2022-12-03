@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79bd8141_68650e9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-12-03T08:26:10Z",
+      "side": 1,
+      "message": "Some minor comments",
+      "revId": "2ddc0c876cb5450fc74c25173884fb7b56909128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f6ed576_5351ff41",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-12-03T08:26:10Z",
+      "side": 1,
+      "message": "Is this coming from the proto? For Go does it use nil for unset or just default instance?",
+      "revId": "2ddc0c876cb5450fc74c25173884fb7b56909128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e38c3e45_9d82049e",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-12-03T08:26:10Z",
+      "side": 1,
+      "message": "nit: add brief doc?\n\nDitto below",
+      "revId": "2ddc0c876cb5450fc74c25173884fb7b56909128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ab90d10_99259b14",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-12-03T08:26:10Z",
+      "side": 1,
+      "message": "nit: insert extra line after these if block to make them easier to scan.",
+      "revId": "2ddc0c876cb5450fc74c25173884fb7b56909128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e5a3961_1c8e82a5",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-12-03T08:26:10Z",
+      "side": 1,
+      "message": "nit: just return directly in the line above?",
+      "revId": "2ddc0c876cb5450fc74c25173884fb7b56909128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc352f56_3aa5a3b7",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-12-03T08:26:10Z",
+      "side": 1,
+      "message": "nit: return early here to reduce indent block below?",
+      "revId": "2ddc0c876cb5450fc74c25173884fb7b56909128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94b53cfd_16228688",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-12-03T08:26:10Z",
+      "side": 1,
+      "message": "nit: store len(secondaryExecInfos) in var and use it here and below",
+      "revId": "2ddc0c876cb5450fc74c25173884fb7b56909128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdee2f81_7f408ce0",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-12-03T08:26:10Z",
+      "side": 1,
+      "message": "optional: is there a way to load this from a file?",
+      "revId": "2ddc0c876cb5450fc74c25173884fb7b56909128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fe3b7f9_78615254",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-12-03T08:26:10Z",
+      "side": 1,
+      "message": "Does this fail without the size check?",
+      "revId": "2ddc0c876cb5450fc74c25173884fb7b56909128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
