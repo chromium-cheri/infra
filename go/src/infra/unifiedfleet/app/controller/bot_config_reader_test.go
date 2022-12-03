@@ -12,8 +12,6 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	configpb "go.chromium.org/luci/swarming/proto/config"
-
 	ufspb "infra/unifiedfleet/api/v1/models"
 	"infra/unifiedfleet/app/config"
 	"infra/unifiedfleet/app/external"
@@ -32,7 +30,7 @@ func encTestingContext() context.Context {
 			GitilesHost: "test_gitiles",
 			Project:     "test_project",
 			Branch:      "test_branch",
-			EncConfig: []*config.OwnershipConfig_ENCConfigFile{
+			EncConfig: []*config.OwnershipConfig_ConfigFile{
 				{
 					Name:       "test_name",
 					RemotePath: "test_enc_git_path",
@@ -45,13 +43,13 @@ func encTestingContext() context.Context {
 	return c
 }
 
-// Dummy config for bots
-func mockBotConfig(botRange string, pool string) *configpb.BotsCfg {
-	return &configpb.BotsCfg{
-		BotGroup: []*configpb.BotGroup{
+// Dummy security config for bots
+func mockSecurityConfig(botRange string, pool string) *ufspb.SecurityInfos {
+	return &ufspb.SecurityInfos{
+		Pools: []*ufspb.SecurityInfo{
 			{
-				BotId:      []string{botRange},
-				Dimensions: []string{"pool:" + pool},
+				Hosts:    []string{botRange},
+				PoolName: pool,
 			},
 		},
 	}
@@ -105,7 +103,7 @@ func TestImportENCBotConfig(t *testing.T) {
 	})
 }
 
-// Tests the functionality for parsing and storing bot configs in Datastore
+// Tests the functionality for parsing and storing bot ownership configs in Datastore
 func TestParseBotConfig(t *testing.T) {
 	t.Parallel()
 	ctx := encTestingContext()
@@ -115,7 +113,7 @@ func TestParseBotConfig(t *testing.T) {
 			So(resp, ShouldNotBeNil)
 			So(err, ShouldBeNil)
 
-			ParseBotConfig(ctx, mockBotConfig("test{1,2}-1", "abc"), "testSwarming")
+			ParseSecurityConfig(ctx, mockSecurityConfig("test{1,2}-1", "abc"))
 
 			resp, err = registration.GetMachine(ctx, "test1-1")
 			So(resp, ShouldNotBeNil)
@@ -125,7 +123,7 @@ func TestParseBotConfig(t *testing.T) {
 			So(resp.Ownership.SwarmingInstance, ShouldEqual, "testSwarming")
 		})
 		Convey("Does not update non existent bots", func() {
-			ParseBotConfig(ctx, mockBotConfig("test{2,3}-1", "abc"), "testSwarming")
+			ParseSecurityConfig(ctx, mockSecurityConfig("test{2,3}-1", "abc"))
 
 			resp, err := registration.GetMachine(ctx, "test2-1")
 			So(resp, ShouldBeNil)
@@ -172,7 +170,7 @@ func TestGetOwnershipData(t *testing.T) {
 			So(resp, ShouldNotBeNil)
 			So(err, ShouldBeNil)
 
-			ParseBotConfig(ctx, mockBotConfig("test{1,2}-1", "abc"), "testSwarming")
+			ParseSecurityConfig(ctx, mockSecurityConfig("test{1,2}-1", "abc"))
 			ownership, err := GetOwnershipData(ctx, "test1-1")
 
 			So(ownership, ShouldNotBeNil)
@@ -187,7 +185,7 @@ func TestGetOwnershipData(t *testing.T) {
 			So(resp, ShouldNotBeNil)
 			So(err, ShouldBeNil)
 
-			ParseBotConfig(ctx, mockBotConfig("test{1,2}-1", "abc"), "testSwarming")
+			ParseSecurityConfig(ctx, mockSecurityConfig("test{1,2}-1", "abc"))
 			ownership, err := GetOwnershipData(ctx, "test2-1")
 
 			So(ownership, ShouldNotBeNil)
@@ -202,7 +200,7 @@ func TestGetOwnershipData(t *testing.T) {
 			So(resp, ShouldNotBeNil)
 			So(err, ShouldBeNil)
 
-			ParseBotConfig(ctx, mockBotConfig("test{1,2,3}-1", "abc"), "testSwarming")
+			ParseSecurityConfig(ctx, mockSecurityConfig("test{1,2,3}-1", "abc"))
 			ownership, err := GetOwnershipData(ctx, "test3-1")
 
 			So(ownership, ShouldNotBeNil)
@@ -211,7 +209,7 @@ func TestGetOwnershipData(t *testing.T) {
 			So(ownership.SwarmingInstance, ShouldEqual, "testSwarming")
 		})
 		Convey("missing host in inventory", func() {
-			ParseBotConfig(ctx, mockBotConfig("test{4}-1", "abc"), "testSwarming")
+			ParseSecurityConfig(ctx, mockSecurityConfig("test{4}-1", "abc"))
 			ownership, err := GetOwnershipData(ctx, "test4-1")
 			s, _ := status.FromError(err)
 

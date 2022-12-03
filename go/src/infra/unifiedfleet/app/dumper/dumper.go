@@ -94,8 +94,8 @@ var Jobs = []*cron.CronTab{
 	},
 	{
 		// Sync ENC bot configs
-		Name:     util.CronJobNames["encBotConfigSyncCron"],
-		Time:     24 * time.Hour, //TODO(gowriden) - Reduce time to every 5 minutes once completely implemented
+		Name:     util.CronJobNames["botConfigSyncCron"],
+		Time:     1 * time.Hour, //TODO(gowriden) - Reduce time to every 5 minutes once completely implemented
 		TrigType: cron.EVERY,
 		Job:      getEncBotConfigs,
 	},

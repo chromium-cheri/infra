@@ -12,7 +12,6 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
-	configpb "go.chromium.org/luci/swarming/proto/config"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/encoding/prototext"
@@ -25,11 +24,7 @@ import (
 	ufspb "infra/unifiedfleet/api/v1/models"
 )
 
-const (
-	POOL_PREFIX = "pool:"
-)
-
-// ImportENCBotConfig imports Bot Config files and stores the bot configs for ownership data in the DataStore.
+// ImportENCBotConfig imports Security Config files and stores the bot configs for ownership data in the DataStore.
 func ImportENCBotConfig(ctx context.Context) error {
 	es, err := external.GetServerInterface(ctx)
 	if err != nil {
@@ -53,62 +48,57 @@ func ImportENCBotConfig(ctx context.Context) error {
 		if err != nil {
 			return err
 		}
-		content := &configpb.BotsCfg{}
+		content := &ufspb.SecurityInfos{}
 		err = prototext.Unmarshal([]byte(conf), content)
 		if err != nil {
 			return err
 		}
-		ParseBotConfig(ctx, content, cfg.GetName())
+		ParseSecurityConfig(ctx, content)
 	}
 	return nil
 }
 
-// ParseBotConfig parses the Bot Config files and stores the ownership data in the Data store for every bot in the config.
-func ParseBotConfig(ctx context.Context, config *configpb.BotsCfg, swarmingInstance string) {
-	for _, botGroup := range config.BotGroup {
-		if len(botGroup.BotId) == 0 {
+// ParseSecurityConfig parses the Security Config files and stores the ownership data in the DataStore for every bot in the config.
+func ParseSecurityConfig(ctx context.Context, config *ufspb.SecurityInfos) {
+	for _, pool := range config.Pools {
+		if len(pool.Hosts) == 0 {
 			continue
 		}
-		botsIds := []string{}
-		for _, id := range botGroup.BotId {
-			if strings.Contains(id, "{") {
-				// Parse the BotId Range
-				botsIds = append(botsIds, parseBotIds(id)...)
+		hosts := []string{}
+		for _, host := range pool.Hosts {
+			if strings.Contains(host, "{") {
+				// Parse the Host Range
+				hosts = append(hosts, parseBotIds(host)...)
 			} else {
-				botsIds = append(botsIds, id)
+				hosts = append(hosts, host)
 			}
 		}
 
-		pool := ""
-		for _, dim := range botGroup.GetDimensions() {
-			// Extract pool from the bot dimensions
-			if strings.HasPrefix(dim, POOL_PREFIX) {
-				pool = strings.TrimPrefix(dim, POOL_PREFIX)
-				break
-			}
-		}
 		ownershipData := &ufspb.OwnershipData{
-			PoolName:         pool,
-			SwarmingInstance: swarmingInstance,
+			SecurityLevel:    pool.SecurityLevel,
+			PoolName:         pool.PoolName,
+			SwarmingInstance: pool.SwarmingServerId,
+			MibaRealm:        pool.MibaRealm,
+			Customer:         pool.Customer,
 		}
 
-		// Update the ownership data for the botIds collected so far.
-		for _, botId := range botsIds {
+		// Update the ownership data for the hosts
+		for _, host := range hosts {
 			errs := make(errors.MultiError, 0)
-			_, err := registration.UpdateMachineOwnership(ctx, botId, ownershipData)
+			_, err := registration.UpdateMachineOwnership(ctx, host, ownershipData)
 			if status.Code(err) != codes.NotFound {
 				errs = append(errs, err)
 			}
-			_, err = inventory.UpdateVMOwnership(ctx, botId, ownershipData)
+			_, err = inventory.UpdateVMOwnership(ctx, host, ownershipData)
 			if status.Code(err) != codes.NotFound {
 				errs = append(errs, err)
 			}
-			_, err = inventory.UpdateMachineLSEOwnership(ctx, botId, ownershipData)
+			_, err = inventory.UpdateMachineLSEOwnership(ctx, host, ownershipData)
 			if err != nil {
 				errs = append(errs, err)
 			}
 			if errs.First() != nil {
-				logging.Debugf(ctx, "Failed to update ownership for bot id %s - %v", botId, errs)
+				logging.Debugf(ctx, "Failed to update ownership for bot id %s - %v", host, errs)
 			}
 		}
 	}

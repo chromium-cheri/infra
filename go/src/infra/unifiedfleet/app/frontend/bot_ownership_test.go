@@ -7,7 +7,6 @@ import (
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
-	configpb "go.chromium.org/luci/swarming/proto/config"
 
 	ufspb "infra/unifiedfleet/api/v1/models"
 	api "infra/unifiedfleet/api/v1/rpc"
@@ -27,14 +26,14 @@ func TestGetOwnershipData(t *testing.T) {
 				Name: "test1-1"})
 			So(resp, ShouldNotBeNil)
 			So(err, ShouldBeNil)
-			controller.ParseBotConfig(ctx, &configpb.BotsCfg{
-				BotGroup: []*configpb.BotGroup{
+			controller.ParseSecurityConfig(ctx, &ufspb.SecurityInfos{
+				Pools: []*ufspb.SecurityInfo{
 					{
-						BotId:      []string{"test{1,2}-1"},
-						Dimensions: []string{"pool:abc"},
+						Hosts:    []string{"test{1,2}-1"},
+						PoolName: "abc",
 					},
 				},
-			}, "testSwarming")
+			})
 			req := &api.GetOwnershipDataRequest{
 				Hostname: "test1-1",
 			}
