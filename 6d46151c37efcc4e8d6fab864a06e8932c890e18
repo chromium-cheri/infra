@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "462d7d86_c7c00cd1",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_recovery.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-12-03T01:00:33Z",
+      "side": 1,
+      "message": "just idea, why not keep it in context ad read from it if we need it? as that can be established by partners in different ways.",
+      "range": {
+        "startLine": 94,
+        "startChar": 6,
+        "endLine": 94,
+        "endChar": 32
+      },
+      "revId": "6d46151c37efcc4e8d6fab864a06e8932c890e18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3b779d1_5a1bec5f",
+        "filename": "go/src/infra/cros/cmd/labpack/internal/tlw/clients.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-12-03T01:00:33Z",
+      "side": 1,
+      "message": "Maybe we can pass it here also to avoid const in this file. or it will be by followed CLs?\n\nMy assumption was that it will be specified by CIPD CLI (labpack and passed down)",
+      "range": {
+        "startLine": 27,
+        "startChar": 58,
+        "endLine": 27,
+        "endChar": 59
+      },
+      "revId": "6d46151c37efcc4e8d6fab864a06e8932c890e18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
