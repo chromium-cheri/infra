@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64d360fa_b67fea38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-12-03T03:43:13Z",
+      "side": 1,
+      "message": "Please take a look as that is one of option how we can skip recovery actions, so we do not need to apply conditions as dependencies and treat it properly.",
+      "revId": "9091b829c5d41a5d91b46d9d994c5fe624705292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
