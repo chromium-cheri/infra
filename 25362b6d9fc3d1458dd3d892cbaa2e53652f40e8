@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a129a3e9_44d87b55",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-12-03T06:46:20Z",
+      "side": 1,
+      "message": "Question: why is the partner ssh key \"internal\"? What kind of key will be \"external\"?",
+      "range": {
+        "startLine": 25,
+        "startChar": 80,
+        "endLine": 25,
+        "endChar": 88
+      },
+      "revId": "25362b6d9fc3d1458dd3d892cbaa2e53652f40e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69126865_9a3fe2a5",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-12-03T06:46:20Z",
+      "side": 1,
+      "message": "Please highlight this is an ignore-able problem to avoid confusing users.",
+      "revId": "25362b6d9fc3d1458dd3d892cbaa2e53652f40e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9641180_dfe729c9",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/session.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-12-03T06:46:20Z",
+      "side": 1,
+      "message": "Make it as an end-of-line comment?",
+      "revId": "25362b6d9fc3d1458dd3d892cbaa2e53652f40e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
