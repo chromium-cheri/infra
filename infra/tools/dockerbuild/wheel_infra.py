@@ -3,6 +3,7 @@
 # found in the LICENSE file.
 
 import os
+import sys
 
 from . import source
 from . import builder
@@ -37,7 +38,8 @@ class InfraPackage(Builder):
           system,
           None,
           '.',
-          ['python3', 'setup.py', '--version'],
+          # Allow use of both local python or vpython
+          [sys.executable, 'setup.py', '--version'],
           cwd=pkg_path,
       )
     return self._resolved_version
