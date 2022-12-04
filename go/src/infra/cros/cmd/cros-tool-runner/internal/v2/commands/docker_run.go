@@ -7,6 +7,7 @@ package commands
 import (
 	"context"
 	"errors"
+	"log"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
 )
@@ -47,12 +48,17 @@ func (c *DockerRun) compose() ([]string, error) {
 			}
 		}
 		if options.Env != nil {
+			log.Printf("Hit4")
 			for _, env := range options.Env {
 				if env == "" {
+					log.Printf("Hit1")
 					continue
 				}
 				args = append(args, "--env", env)
+				log.Printf("Hit2")
 			}
+		} else {
+			log.Printf("Hit3")
 		}
 	}
 	args = append(args, c.ContainerImage)

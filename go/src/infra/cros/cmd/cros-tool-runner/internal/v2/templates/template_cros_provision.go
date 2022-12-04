@@ -25,7 +25,7 @@ type crosProvisionProcessor struct {
 func newCrosProvisionProcessor() *crosProvisionProcessor {
 	return &crosProvisionProcessor{
 		placeholderPopulator:  newPopulatorRouter(),
-		serverPort:            "80",
+		serverPort:            "43145",
 		dockerArtifactDirName: "/tmp/provisionservice",
 		inputFileName:         "in.json",
 	}
@@ -48,8 +48,9 @@ func (p *crosProvisionProcessor) Process(request *api.StartTemplatedContainerReq
 		"cros-provision",
 		"server",
 		"-metadata", path.Join(p.dockerArtifactDirName, p.inputFileName), // input file flag for cros-provision v2 is metadata
+		"-port", p.serverPort,
 	}
-	p.processPlaceholders(request)
+	//p.processPlaceholders(request)
 	err := p.writeInputFile(request)
 	if err != nil {
 		return nil, err
@@ -75,5 +76,6 @@ func (p *crosProvisionProcessor) processPlaceholders(request *api.StartTemplated
 func (p *crosProvisionProcessor) writeInputFile(request *api.StartTemplatedContainerRequest) error {
 	t := request.Template.GetCrosProvision()
 	filePath := path.Join(t.ArtifactDir, p.inputFileName)
+	log.Printf("cros-provision server input metadata: %v", t.InputRequest)
 	return TemplateUtils.writeToFile(filePath, t.InputRequest)
 }

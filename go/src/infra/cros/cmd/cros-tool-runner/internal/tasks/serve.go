@@ -5,10 +5,16 @@
 package tasks
 
 import (
+	"fmt"
+	"infra/cros/cmd/cros-tool-runner/internal/v2/server"
+	"io"
+	"log"
+	"os"
+	"path/filepath"
+
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
-	"infra/cros/cmd/cros-tool-runner/internal/v2/server"
 )
 
 type runServeCmd struct {
@@ -41,5 +47,27 @@ func Serve(authOpts auth.Options) *subcommands.Command {
 
 // Run executes the tool.
 func (c *runServeCmd) Run(subcommands.Application, []string, subcommands.Env) int {
+	err := SetUpLog("./")
+	if err != nil {
+		log.Printf("error during setting up log for ctr: %s", err.Error())
+	}
 	return server.StartServer(c.port)
+}
+
+// SetUpLog sets up the logging
+func SetUpLog(dir string) error {
+	if err := os.MkdirAll(dir, 0755); err != nil {
+		return fmt.Errorf("failed to create directory %v: %v", dir, err)
+	}
+	lfp := filepath.Join(dir, "log.txt")
+	lf, err := os.Create(lfp)
+	if err != nil {
+		return fmt.Errorf("failed to create file %v: %v", lfp, err)
+	}
+
+	// Set the file globally to record all logging
+	log.SetOutput(io.MultiWriter(lf, os.Stderr))
+	log.SetFlags(log.LstdFlags | log.LUTC | log.Lshortfile)
+
+	return nil
 }

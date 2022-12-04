@@ -20,7 +20,7 @@ type crosDutProcessor struct {
 
 func newCrosDutProcessor() TemplateProcessor {
 	return &crosDutProcessor{
-		serverPort:            "80",
+		serverPort:            "43144",
 		dockerArtifactDirName: "/tmp/cros-dut",
 	}
 }

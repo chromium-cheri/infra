@@ -6,11 +6,12 @@ package main
 
 import (
 	"context"
+	"infra/cros/cmd/cros_test_runner/execute"
+	"log"
 
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_test_runner/steps"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/luciexe/build"
-	"infra/cros/cmd/cros_test_runner/execute"
 )
 
 func main() {
@@ -20,8 +21,9 @@ func main() {
 
 	build.Main(input, &writeOutputProps, &mergeOutputProps,
 		func(ctx context.Context, args []string, st *build.State) error {
+			log.SetFlags(log.LstdFlags | log.Lshortfile | log.Lmsgprefix)
 			logging.Infof(ctx, "have input %v", input)
-			execute.Run(ctx, input)
+			execute.Run(ctx, input.CftTestRequest)
 			// actual build code here, build is already Start'd
 			// input was parsed from build.Input.Properties
 			writeOutputProps(&steps.RunTestsResponse{ErrorSummaryMarkdown: "winning!"})
