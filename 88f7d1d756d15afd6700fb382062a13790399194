@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbf6cf92_0ceb6b33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-05T04:01:33Z",
+      "side": 1,
+      "message": "See linked bug for more analysis, we need some chrome official builders to fix up how they are populating changelists before we roll this out as otherwise they will stop working.",
+      "revId": "88f7d1d756d15afd6700fb382062a13790399194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
