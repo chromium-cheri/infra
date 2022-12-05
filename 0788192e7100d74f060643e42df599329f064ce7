@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a610e2b6_aca84f8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-12-05T21:26:19Z",
+      "side": 1,
+      "message": "Didn\u0027t notice that this was part of paris, it seems like \"localtlw\" here is different from the CFT local TLW concept.  Defer to otabek",
+      "revId": "0788192e7100d74f060643e42df599329f064ce7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
