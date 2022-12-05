@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5ab0e479_c35529c0",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_recovery.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-12-05T18:54:28Z",
+      "side": 1,
+      "message": "Parameter for mallet is good, but i wanted to say instead to pass it to recovery as parameter we can just add it to context and check the context when we read keys to build ssh access.",
+      "parentUuid": "c31c0a2b_87087601",
+      "range": {
+        "startLine": 94,
+        "startChar": 6,
+        "endLine": 94,
+        "endChar": 32
+      },
+      "revId": "6d46151c37efcc4e8d6fab864a06e8932c890e18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a3b779d1_5a1bec5f",
         "filename": "go/src/infra/cros/cmd/labpack/internal/tlw/clients.go",
         "patchSetId": 7
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "you mean for every user who trigger labpack via buildbucket, the user need to pass a parameter to specify the partner key path?\n\nI think for clients like CSA, who triggers a bb labpack task, they don\u0027t know which env this task will be run, in satlab or drone or other envs.",
       "parentUuid": "a3b779d1_5a1bec5f",
+      "range": {
+        "startLine": 27,
+        "startChar": 58,
+        "endLine": 27,
+        "endChar": 59
+      },
+      "revId": "6d46151c37efcc4e8d6fab864a06e8932c890e18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72d2b703_7905cd2c",
+        "filename": "go/src/infra/cros/cmd/labpack/internal/tlw/clients.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-12-05T18:54:28Z",
+      "side": 1,
+      "message": "the chain to run recovery is \nCSA -\u003e BB -|-\u003e drone -|-\u003e BB(agent) -\u003e Labpack-\u003e recovery\nMallet(recovery) -\u003e BB -|-\u003e drone -|-\u003e BB(agent) -\u003e Labpack-\u003e recovery \nMallet(local) -\u003e recovery \n\nThis method is called from labpack/mallet-local, and if we do it then we can specify it per different clients",
+      "parentUuid": "0f12d120_e92fd811",
       "range": {
         "startLine": 27,
         "startChar": 58,
