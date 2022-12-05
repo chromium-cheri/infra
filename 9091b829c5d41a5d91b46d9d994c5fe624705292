@@ -16,6 +16,40 @@
       "message": "Please take a look as that is one of option how we can skip recovery actions, so we do not need to apply conditions as dependencies and treat it properly.",
       "revId": "9091b829c5d41a5d91b46d9d994c5fe624705292",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fa268d2_ccce749c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-12-05T21:10:54Z",
+      "side": 1,
+      "message": "LGTM, with a minor comment/discussion-point.",
+      "revId": "9091b829c5d41a5d91b46d9d994c5fe624705292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e45e326_76876270",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-12-05T21:10:54Z",
+      "side": 1,
+      "message": "Discussion point (i.e. not a strong suggestion): Should we print this right after call to runDependencies here so that it gets printed irrespective of whether GetAllowFailAfterRecovery() succeeds or not?\n\nI see below that even for runActionExecs, we print info log only if allow-fail-after-recovery is set, so there is precedent for this, and this is not a strong comment.",
+      "revId": "9091b829c5d41a5d91b46d9d994c5fe624705292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
