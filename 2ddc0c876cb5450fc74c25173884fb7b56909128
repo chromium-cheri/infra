@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13005d22_fca633cc",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-12-05T06:53:31Z",
+      "side": 1,
+      "message": "This comes from the generated pb file. Golang generates the pb file for the proto with some well-defined functions. For example, I use `primaryExecInfo.GetBuildInfo()` instead of `primaryExecInfo.buildInfo` here because `GetBuildInfo()` will check if the object `primaryExecInfo` is nil or not and then return nil accordingly.\n\nhttps://chromium.googlesource.com/chromiumos/config/+/226e9aab260a/go/test/artifact/test_result.pb.go#1314",
+      "parentUuid": "3f6ed576_5351ff41",
+      "revId": "2ddc0c876cb5450fc74c25173884fb7b56909128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e38c3e45_9d82049e",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-12-03T08:26:10Z",
       "side": 1,
       "message": "nit: add brief doc?\n\nDitto below",
+      "revId": "2ddc0c876cb5450fc74c25173884fb7b56909128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9507069e_9f817588",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-12-05T06:53:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e38c3e45_9d82049e",
       "revId": "2ddc0c876cb5450fc74c25173884fb7b56909128",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97c5c793_cb5d3427",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-12-05T06:53:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ab90d10_99259b14",
+      "revId": "2ddc0c876cb5450fc74c25173884fb7b56909128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e5a3961_1c8e82a5",
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4c34573_8f7917ec",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-12-05T06:53:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e5a3961_1c8e82a5",
+      "revId": "2ddc0c876cb5450fc74c25173884fb7b56909128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc352f56_3aa5a3b7",
@@ -99,6 +171,24 @@
       "writtenOn": "2022-12-03T08:26:10Z",
       "side": 1,
       "message": "nit: return early here to reduce indent block below?",
+      "revId": "2ddc0c876cb5450fc74c25173884fb7b56909128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ab0dc40_3908f5bb",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-12-05T06:53:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc352f56_3aa5a3b7",
       "revId": "2ddc0c876cb5450fc74c25173884fb7b56909128",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -122,6 +212,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b861f70b_ee104485",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-12-05T06:53:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94b53cfd_16228688",
+      "revId": "2ddc0c876cb5450fc74c25173884fb7b56909128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fdee2f81_7f408ce0",
         "filename": "go/src/infra/tools/result_adapter/cros_test_result_test.go",
         "patchSetId": 3
@@ -133,6 +241,24 @@
       "writtenOn": "2022-12-03T08:26:10Z",
       "side": 1,
       "message": "optional: is there a way to load this from a file?",
+      "revId": "2ddc0c876cb5450fc74c25173884fb7b56909128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aeeda02_76a53f1f",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-12-05T06:53:31Z",
+      "side": 1,
+      "message": "Done. Write the test data into several JSON files.",
+      "parentUuid": "fdee2f81_7f408ce0",
       "revId": "2ddc0c876cb5450fc74c25173884fb7b56909128",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -150,6 +276,24 @@
       "writtenOn": "2022-12-03T08:26:10Z",
       "side": 1,
       "message": "Does this fail without the size check?",
+      "revId": "2ddc0c876cb5450fc74c25173884fb7b56909128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96c7217f_acfd50dc",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-12-05T06:53:31Z",
+      "side": 1,
+      "message": "Yes, because the `pbutil.SortStringPairs` doesn\u0027t check if the input is nil or not. The `sort.Slice` called by `SortStringPairs` will fail if the input is nil.\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/pbutil/strpair.go;l\u003d66-74",
+      "parentUuid": "8fe3b7f9_78615254",
       "revId": "2ddc0c876cb5450fc74c25173884fb7b56909128",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
