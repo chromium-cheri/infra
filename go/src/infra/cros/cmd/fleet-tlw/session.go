@@ -63,11 +63,12 @@ type wiringBuilder interface {
 type fleetTLWBuilder struct {
 	ufsService      string
 	proxySSHSigner  ssh.Signer
+	dutSSHSigner    ssh.Signer // An additional ssh key used for DUT connection.
 	serviceAcctJSON string
 }
 
 func (b fleetTLWBuilder) build() (wiringServer, error) {
-	return newTLWServer(b.ufsService, b.proxySSHSigner, b.serviceAcctJSON)
+	return newTLWServer(b.ufsService, b.proxySSHSigner, b.dutSSHSigner, b.serviceAcctJSON)
 }
 
 type sessionServer struct {

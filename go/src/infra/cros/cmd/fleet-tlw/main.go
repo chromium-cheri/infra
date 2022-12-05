@@ -22,6 +22,10 @@ var (
 	ufsService      = flag.String("ufs-service", "ufs.api.cr.dev", "Host of the UFS service")
 	svcAcctJSONPath = flag.String("service-account-json", "", "Path to JSON file with service account credentials to use")
 	proxySSHKey     = flag.String("proxy-ssh-key", "", "Path to SSH key for SSH proxy servers (no auth for ExposePortToDut Proxy Mode if unset)")
+	// This key will be used together to access DUTs with the default SSH key stored in wellknown_ssh_key.go.
+	// The key in wellknown_ssh_key will be tried first.
+	// This key will be tried as a fallback if the wellknown_ssh_key fails.
+	dutSSHKey = flag.String("dut-ssh-key", "", "Path to alternate SSH key to use to access DUTs.")
 )
 
 func main() {
@@ -42,8 +46,12 @@ func innerMain() error {
 	if err != nil {
 		return err
 	}
+	dutSSHSigner, err := authMethodFromKey(*dutSSHKey)
+	if err != nil {
+		log.Printf("[ignorable failure] fleet-tlw: fail to parse partner ssh key: %s", err)
+	}
 
-	b := fleetTLWBuilder{ufsService: *ufsService, proxySSHSigner: proxySSHSigner, serviceAcctJSON: *svcAcctJSONPath}
+	b := fleetTLWBuilder{ufsService: *ufsService, proxySSHSigner: proxySSHSigner, dutSSHSigner: dutSSHSigner, serviceAcctJSON: *svcAcctJSONPath}
 	tlw, err := b.build()
 	if err != nil {
 		return err
