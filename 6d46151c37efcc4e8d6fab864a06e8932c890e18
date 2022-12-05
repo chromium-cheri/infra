@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "114df7b3_ab2902cb",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_recovery.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-12-05T21:18:37Z",
+      "side": 1,
+      "message": "Done, Pass it to a user-specified parameter and set a default value.",
+      "parentUuid": "5ab0e479_c35529c0",
+      "range": {
+        "startLine": 94,
+        "startChar": 6,
+        "endLine": 94,
+        "endChar": 32
+      },
+      "revId": "6d46151c37efcc4e8d6fab864a06e8932c890e18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3b779d1_5a1bec5f",
