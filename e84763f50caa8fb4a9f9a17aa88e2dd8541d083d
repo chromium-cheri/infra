@@ -111,6 +111,30 @@
       },
       "revId": "e84763f50caa8fb4a9f9a17aa88e2dd8541d083d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c188374b_b75f8219",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/keys.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-12-05T21:20:26Z",
+      "side": 1,
+      "message": "make it a pass-in parameter.",
+      "parentUuid": "7ea4af9a_dace9443",
+      "range": {
+        "startLine": 62,
+        "startChar": 59,
+        "endLine": 62,
+        "endChar": 72
+      },
+      "revId": "e84763f50caa8fb4a9f9a17aa88e2dd8541d083d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
