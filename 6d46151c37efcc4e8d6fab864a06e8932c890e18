@@ -189,6 +189,30 @@
       },
       "revId": "6d46151c37efcc4e8d6fab864a06e8932c890e18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aea8029_3f613b94",
+        "filename": "go/src/infra/cros/cmd/labpack/internal/tlw/clients.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-12-05T21:34:17Z",
+      "side": 1,
+      "message": "just notice that is labpack. we are good.",
+      "parentUuid": "6973d4d6_5516c2c2",
+      "range": {
+        "startLine": 27,
+        "startChar": 58,
+        "endLine": 27,
+        "endChar": 59
+      },
+      "revId": "6d46151c37efcc4e8d6fab864a06e8932c890e18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
