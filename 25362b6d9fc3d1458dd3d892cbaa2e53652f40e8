@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c4f8de7b_f27f1619",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-12-05T07:21:52Z",
+      "side": 1,
+      "message": "the existing `testing_rsa` is external. Previously it\u0027s called as googler_key, security team suggests to use partner key to make it clear that it can also be distributed to partner.",
+      "parentUuid": "a129a3e9_44d87b55",
+      "range": {
+        "startLine": 25,
+        "startChar": 80,
+        "endLine": 25,
+        "endChar": 88
+      },
+      "revId": "25362b6d9fc3d1458dd3d892cbaa2e53652f40e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "69126865_9a3fe2a5",
         "filename": "go/src/infra/cros/cmd/fleet-tlw/main.go",
         "patchSetId": 2
@@ -37,6 +61,24 @@
       "writtenOn": "2022-12-03T06:46:20Z",
       "side": 1,
       "message": "Please highlight this is an ignore-able problem to avoid confusing users.",
+      "revId": "25362b6d9fc3d1458dd3d892cbaa2e53652f40e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d834111_4764f4d2",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-12-05T07:21:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69126865_9a3fe2a5",
       "revId": "25362b6d9fc3d1458dd3d892cbaa2e53652f40e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +96,24 @@
       "writtenOn": "2022-12-03T06:46:20Z",
       "side": 1,
       "message": "Make it as an end-of-line comment?",
+      "revId": "25362b6d9fc3d1458dd3d892cbaa2e53652f40e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00b1e11b_d7ef7e2f",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/session.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-12-05T07:21:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9641180_dfe729c9",
       "revId": "25362b6d9fc3d1458dd3d892cbaa2e53652f40e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
