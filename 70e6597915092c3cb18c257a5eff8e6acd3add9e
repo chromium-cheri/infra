@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "581a49c4_ee9541ba",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-12-05T19:24:23Z",
+      "side": 1,
+      "message": "s//variable is not set/",
+      "range": {
+        "startLine": 167,
+        "startChar": 15,
+        "endLine": 167,
+        "endChar": 31
+      },
+      "revId": "70e6597915092c3cb18c257a5eff8e6acd3add9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca482cc8_6fb3d81b",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-12-05T19:24:23Z",
+      "side": 1,
+      "message": "Fix typo please.\n\nAlso, do you want the prefix to ever be empty?",
+      "range": {
+        "startLine": 168,
+        "startChar": 43,
+        "endLine": 168,
+        "endChar": 49
+      },
+      "revId": "70e6597915092c3cb18c257a5eff8e6acd3add9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
