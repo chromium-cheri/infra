@@ -12,7 +12,6 @@ from __future__ import print_function
 from __future__ import division
 from __future__ import absolute_import
 
-import logging
 import webapp2
 from werkzeug.middleware import dispatcher
 
@@ -22,9 +21,12 @@ import gae_ts_mon
 import flaskregisterpages
 import registerpages
 from framework import sorting
+from search import search_helpers
 from services import api_svc_v1
 from services import service_manager
 
+
+search_helpers.InitializeAppEngineSearchAPI()
 
 services = service_manager.set_up_services()
 sorting.InitializeArtValues(services)
