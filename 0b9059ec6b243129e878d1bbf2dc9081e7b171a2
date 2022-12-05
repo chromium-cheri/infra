@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1fe5992_1318da02",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/session.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-12-05T22:51:46Z",
+      "side": 1,
+      "message": "Also add the information about default key, order here.",
+      "parentUuid": "fce75f76_81bb73a3",
+      "revId": "0b9059ec6b243129e878d1bbf2dc9081e7b171a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "586e4942_694fddbb",
         "filename": "go/src/infra/cros/cmd/fleet-tlw/tlw.go",
         "patchSetId": 4
