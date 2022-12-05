@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c31c0a2b_87087601",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_recovery.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-12-05T07:16:42Z",
+      "side": 1,
+      "message": "How to make it in context? do you suggest it could be a parameter for mallet?",
+      "parentUuid": "462d7d86_c7c00cd1",
+      "range": {
+        "startLine": 94,
+        "startChar": 6,
+        "endLine": 94,
+        "endChar": 32
+      },
+      "revId": "6d46151c37efcc4e8d6fab864a06e8932c890e18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a3b779d1_5a1bec5f",
         "filename": "go/src/infra/cros/cmd/labpack/internal/tlw/clients.go",
         "patchSetId": 7
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-03T01:00:33Z",
       "side": 1,
       "message": "Maybe we can pass it here also to avoid const in this file. or it will be by followed CLs?\n\nMy assumption was that it will be specified by CIPD CLI (labpack and passed down)",
+      "range": {
+        "startLine": 27,
+        "startChar": 58,
+        "endLine": 27,
+        "endChar": 59
+      },
+      "revId": "6d46151c37efcc4e8d6fab864a06e8932c890e18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f12d120_e92fd811",
+        "filename": "go/src/infra/cros/cmd/labpack/internal/tlw/clients.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-12-05T07:16:42Z",
+      "side": 1,
+      "message": "you mean for every user who trigger labpack via buildbucket, the user need to pass a parameter to specify the partner key path?\n\nI think for clients like CSA, who triggers a bb labpack task, they don\u0027t know which env this task will be run, in satlab or drone or other envs.",
+      "parentUuid": "a3b779d1_5a1bec5f",
       "range": {
         "startLine": 27,
         "startChar": 58,
