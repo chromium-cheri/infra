@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6cca9b6e_649cd429",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-12-05T21:30:25Z",
+      "side": 1,
+      "message": "For the flag, can\u0027t it just be dut-ssh-key?  The fact that it\u0027s a partner key is not significant here.\n\n\"Path to alternate SSH key to use to access DUTs\"\n\nNeeds to be clearer about the priority, which key is tried first, fallback, etc",
+      "parentUuid": "c4f8de7b_f27f1619",
+      "range": {
+        "startLine": 25,
+        "startChar": 80,
+        "endLine": 25,
+        "endChar": 88
+      },
+      "revId": "25362b6d9fc3d1458dd3d892cbaa2e53652f40e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "69126865_9a3fe2a5",
         "filename": "go/src/infra/cros/cmd/fleet-tlw/main.go",
         "patchSetId": 2
