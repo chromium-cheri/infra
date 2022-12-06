@@ -9,6 +9,11 @@ func isBlacklistedFstype(fstype string) bool {
 }
 
 func isBlacklistedMountpoint(mountpoint string) bool {
+	// gopsutil may return an invalid device. Filter out those that don't
+	// have a valid-looking mountpoint.
+	if mountpoint[0] != '/' {
+		return true
+	}
 	return false
 }
 
