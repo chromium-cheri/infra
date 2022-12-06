@@ -90,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7608cb15_bbce0bdc",
+        "filename": "go/src/infra/monitoring/sysmon/system/fs_darwin.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-12-06T22:45:25Z",
+      "side": 1,
+      "message": "I wish the problem was just non-physical devices.\n\nWhat I observed was that the last entry in the list of partitions contained complete garbage (non-printable characters) in all of the Mountpoint, Device, and Fstype fields.\n\nSee https://logs.chromium.org/logs/infra/led/bryner_google.com/95cc9997c3e2e8db32d1b6a014ed684527a3b7c8219fb15f2843df67385b6b4b/+/u/go_tests/stdout where I extended the logging to output all of these.\n\nI highly suspect a bug in the way gopsutil invokes the getfsstat syscall, though I wasn\u0027t able to spot it (there is potentially a race between getting the count of partitions and getting the list of them, but I wouldn\u0027t expect this to trigger reliably)",
+      "parentUuid": "bf450ef3_e376f381",
+      "range": {
+        "startLine": 12,
+        "startChar": 24,
+        "endLine": 12,
+        "endChar": 41
+      },
+      "revId": "f292cee710046c736f8753109fdd2d5d038f575a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0e1a26d_66973fd0",
         "filename": "go/src/infra/monitoring/sysmon/system/fs_darwin.go",
         "patchSetId": 13
