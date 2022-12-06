@@ -271,6 +271,12 @@ func updateDiskMetrics(c context.Context) errors.MultiError {
 				continue
 			}
 
+			// gopsutil may return an invalid device. Filter out those that don't have
+			// a valid-looking mountpoint.
+			if part.Mountpoint[0] != '/' {
+				continue
+			}
+
 			usage, err := disk.Usage(part.Mountpoint)
 			if err != nil {
 				ret = append(ret, fmt.Errorf(
