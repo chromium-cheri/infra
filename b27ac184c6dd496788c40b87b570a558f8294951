@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a163bff0_28707932",
+        "filename": "go/src/infra/cros/stableversion/faft_version.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-12-06T22:44:13Z",
+      "side": 1,
+      "message": "I think you want to cover all three possible pattern, details can be found in this comment https://buganizer.corp.google.com/issues/242921890#comment18",
+      "revId": "b27ac184c6dd496788c40b87b570a558f8294951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
