@@ -16,6 +16,52 @@
       "message": "Not sure who should review this, the affected code is very old.\n\nI do not know why there is a garbage entry in the partition list on 10.14. You can see the relevant gopsutil code at https://github.com/shirou/gopsutil/blob/v2.21.11/disk/disk_darwin.go . My theory is that prior to https://github.com/shirou/gopsutil/commit/fb1c75054a14368e1adb1cf447015244cb14ea7c gopsutil may have been filtering it out before returning.\n\nhttps://github.com/shirou/gopsutil/commit/32d4603d01b7ef6f7934252338236f195fb732bb was also picked up by this update, though I feel like that _should_ be a no-op.",
       "revId": "f292cee710046c736f8753109fdd2d5d038f575a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dbf4377_15ce97a8",
+        "filename": "go/src/infra/monitoring/sysmon/system/fs_darwin.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-06T16:41:42Z",
+      "side": 1,
+      "message": "while at it, please rename to \"shouldIgnoreFstype\" and \"shouldIgnoreMountpoint\" or something like that, assuming it is not too much work",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 24
+      },
+      "revId": "f292cee710046c736f8753109fdd2d5d038f575a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0e1a26d_66973fd0",
+        "filename": "go/src/infra/monitoring/sysmon/system/fs_darwin.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-06T16:41:42Z",
+      "side": 1,
+      "message": "nit:\n\n`return mountpoint \u003d\u003d \"\" || mountpoint[0] !\u003d \u0027/\u0027`",
+      "range": {
+        "startLine": 14,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 26
+      },
+      "revId": "f292cee710046c736f8753109fdd2d5d038f575a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
