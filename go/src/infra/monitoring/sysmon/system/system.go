@@ -7,6 +7,7 @@ package system
 import (
 	"context"
 	"fmt"
+	"os"
 	"runtime"
 	"time"
 
@@ -24,6 +25,7 @@ import (
 	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/metric"
 	"go.chromium.org/luci/common/tsmon/types"
+	"golang.org/x/sys/unix"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )
@@ -262,6 +264,15 @@ func updateCPUMetrics(c context.Context) error {
 func updateDiskMetrics(c context.Context) errors.MultiError {
 	var ret errors.MultiError
 
+	count, err := unix.Getfsstat(nil, unix.MNT_WAIT)
+	if err != nil {
+		return ret, err
+	}
+	fs := make([]unix.Statfs_t, count)
+	if real_count, err = unix.Getfsstat(fs, unix.MNT_WAIT); err != nil {
+		return ret, err
+	}
+	fmt.Fprintf(os.Stderr, "count=%d real_count=%d\n", count, real_count)
 	partitions, err := disk.Partitions(false)
 	if err != nil {
 		ret = append(ret, fmt.Errorf("failed to get list of partitions: %s", err))
