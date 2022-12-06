@@ -8,11 +8,12 @@ import (
 	"errors"
 	"fmt"
 	"regexp"
+	"strings"
 )
 
 // capture groups:
 // platform, release, tip, branch, branchbranch
-var faftVersionPattern *regexp.Regexp = regexp.MustCompile(`\A(?P<platform>[A-Za-z0-9_]+)-(?P<kind>[A-Za-z]+)/R(?P<release>[0-9]+)-(?P<tip>[0-9]+)\.(?P<branch>[0-9]+)\.(?P<branchbranch>[0-9]+)\z`)
+var legacyFaftVersionPattern *regexp.Regexp = regexp.MustCompile(`\A(?P<platform>[A-Za-z0-9_]+)-(?P<kind>[A-Za-z]+)/R(?P<release>[0-9]+)-(?P<tip>[0-9]+)\.(?P<branch>[0-9]+)\.(?P<branchbranch>[0-9]+)\z`)
 
 // FaftVersionResult stores the result of parsing a FAFT version.
 type FaftVersionResult struct {
@@ -26,13 +27,21 @@ type FaftVersionResult struct {
 
 // ParseFaftVersion takes a version string and extracts version info
 func ParseFaftVersion(fv string) (*FaftVersionResult, error) {
+	if strings.HasPrefix(fv, "firmware") {
+		return parseNewFaftVersion(fv)
+	}
+	return parseLegacyFaftVersion(fv)
+}
+
+// func parseLegacyFaftVersion takes a string and parses it as a legacy path.
+func parseLegacyFaftVersion(fv string) (*FaftVersionResult, error) {
 	if fv == "" {
 		return nil, fmt.Errorf("empty faft version string is invalid")
 	}
-	if faftVersionPattern.FindString(fv) == "" {
+	if legacyFaftVersionPattern.FindString(fv) == "" {
 		return nil, fmt.Errorf("faft version string is not valid")
 	}
-	m, err := findMatchMap(faftVersionPattern, fv)
+	m, err := findMatchMap(legacyFaftVersionPattern, fv)
 	if err != nil {
 		return nil, err
 	}
@@ -71,6 +80,63 @@ func ParseFaftVersion(fv string) (*FaftVersionResult, error) {
 		Branch:       branch,
 		BranchBranch: branchBranch,
 	}, nil
+}
+
+// capture groups:
+// platform, release, releaseSuffix
+var newFaftPrefixPattern = regexp.MustCompile(`\Afirmware-(?P<platform>[0-9_a-zA-Z]+)-(?P<release>[0-9]+)(\.(?P<releaseSuffix>[0-9_a-zA-Z]+)?-firmware\z)`)
+
+func parseNewFaftPrefix(prefix string) (map[string]string, error) {
+	res, err := findMatchMap(newFaftPrefixPattern, prefix)
+	if err != nil {
+		return nil, err
+	}
+	return res, nil
+}
+
+var newFaftSuffixPattern = regexp.MustCompile(`\A(?P<release>[A-Za-z0-9_]+)-(?P<tip>[0-9]+)\.(?P<branch>[0-9]+).(?P<branchbranch>)\z`)
+
+func parseNewFaftSuffix(suffix string) (map[string]string, error) {
+	res, err := findMatchMap(newFaftSuffixPattern, suffix)
+	if err != nil {
+		return nil, err
+	}
+	return res, nil
+}
+
+// func parseNewFaftVersion takes a string and parses it as a legacy path.
+func parseNewFaftVersion(fv string) (*FaftVersionResult, error) {
+	segments := strings.Split(fv, "/")
+	switch len(segments) {
+	case 0:
+		return nil, fmt.Errorf(`new faft version must contain "/"`)
+	case 1:
+		// do nothing
+	default:
+		return nil, fmt.Errorf(`new faft version has too many "/"s`)
+	}
+	prefixMap, err := parseNewFaftPrefix(segments[0])
+	if err != nil {
+		return nil, err
+	}
+	suffixMap, err := parseNewFaftSuffix(segments[1])
+	if err != nil {
+		return nil, err
+	}
+
+	if prefixMap["release"] != suffixMap["release"] {
+		return nil, fmt.Errorf("parse new faft version: inconsistent releases %q != %q", prefixMap["release"], suffixMap["release"])
+	}
+
+	out := &FaftVersionResult{
+		Platform:     prefixMap["platform"],
+		Kind:         "firmware",
+		Release:      asInt(suffixMap["release"]),
+		Tip:          asInt(suffixMap["tip"]),
+		Branch:       asInt(suffixMap["branch"]),
+		BranchBranch: asInt(suffixMap["branchbranch"]),
+	}
+	return out, nil
 }
 
 // ValidateFaftVersion checks that a given faft version is well-formed

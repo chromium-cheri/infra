@@ -10,11 +10,10 @@ import (
 
 	. "github.com/smartystreets/goconvey/convey"
 
+	"github.com/google/go-cmp/cmp"
 	"go.chromium.org/chromiumos/infra/proto/go/chromiumos"
 	"go.chromium.org/chromiumos/infra/proto/go/device"
 	sv "go.chromium.org/chromiumos/infra/proto/go/lab_platform"
-
-	"github.com/google/go-cmp/cmp"
 )
 
 // TODO(gregorynisbet): replace with table-driven test
@@ -117,7 +116,48 @@ func TestValidateFaftVersion(t *testing.T) {
 	bad("Google_Rammus.11275.41.0")
 }
 
-// TODO(gregorynisbet): replace with table-driven test
+func TestParseNewFaftPrefix(t *testing.T) {
+	t.Parallel()
+
+	cases := []struct {
+		input  string
+		output map[string]string
+	}{
+		{
+			input:  "",
+			output: nil,
+		},
+		{
+			input: "firmware-a-99.B-branch-firwmare",
+			output: map[string]string{
+				"platform":      "a",
+				"release":       "99",
+				"releaseSuffix": "B",
+			},
+		},
+		{
+			input: "firmware-a-99-branch-firwmare",
+			output: map[string]string{
+				"platform":      "a",
+				"release":       "99",
+				"releaseSuffix": "",
+			},
+		},
+	}
+
+	for _, tt := range cases {
+		tt := tt
+		t.Run(tt.input, func(t *testing.T) {
+			t.Parallel()
+			out, _ := parseNewFaftVersion(tt.input)
+			if diff := cmp.Diff(tt.output, out); diff != "" {
+				t.Errorf("-want +got: %s", diff)
+			}
+		})
+	}
+}
+
+// TestParseFaftVersion tests parsing a faft version.
 func TestParseFaftVersion(t *testing.T) {
 	t.Parallel()
 
@@ -138,6 +178,18 @@ func TestParseFaftVersion(t *testing.T) {
 			},
 			ok: true,
 		},
+		{
+			input: "firmware-a-99.B-branch-firmware/R99-42.43.44",
+			out: &FaftVersionResult{
+				Platform:     "a",
+				Kind:         "firmware",
+				Release:      99,
+				Tip:          42,
+				Branch:       43,
+				BranchBranch: 44,
+			},
+			ok: true,
+		},
 	}
 
 	for _, tt := range cases {
@@ -153,20 +205,6 @@ func TestParseFaftVersion(t *testing.T) {
 			}
 		})
 	}
-
-	Convey("Test Parsing Firwmare Version", t, func() {
-		r, err := ParseFaftVersion("a-firmware/R1-2.3.4")
-		if err != nil {
-			t.Errorf("expected a-firmware/R1-2.3.4 to parse: %s", err)
-		} else {
-			So(r.Platform, ShouldEqual, "a")
-			So(r.Kind, ShouldEqual, "firmware")
-			So(r.Release, ShouldEqual, 1)
-			So(r.Tip, ShouldEqual, 2)
-			So(r.Branch, ShouldEqual, 3)
-			So(r.BranchBranch, ShouldEqual, 4)
-		}
-	})
 }
 
 // TODO(gregorynisbet): replace with table-driven test

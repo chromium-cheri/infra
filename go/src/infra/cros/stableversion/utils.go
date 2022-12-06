@@ -36,6 +36,14 @@ func findMatchMap(r *regexp.Regexp, s string) (map[string]string, error) {
 	return out, nil
 }
 
+func asInt(s string) int {
+	i64, err := strconv.ParseInt(s, 10, 32)
+	if err != nil {
+		return 0
+	}
+	return int(i64)
+}
+
 func parseInt(s string) (int, error) {
 	i64, err := strconv.ParseInt(s, 10, 32)
 	if err != nil {
