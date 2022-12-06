@@ -92,14 +92,13 @@ func getEnv(key, defaultvalue string) string {
 // TODO: move to servod package.
 func createServodContainerArgs(detached bool, exposePorts, envVar, cmd []string) *docker.ContainerArgs {
 	return &docker.ContainerArgs{
-		Detached:    detached,
-		EnvVar:      envVar,
-		ImageName:   dockerServodImageName(),
-		Network:     defaultDockerNetwork(),
-		Volumes:     []string{"/dev:/dev"},
-		ExposePorts: exposePorts,
-		Privileged:  true,
-		Exec:        cmd,
+		Detached:   detached,
+		EnvVar:     envVar,
+		ImageName:  dockerServodImageName(),
+		Network:    defaultDockerNetwork(),
+		Volumes:    []string{"/dev:/dev"},
+		Privileged: true,
+		Exec:       cmd,
 	}
 }
 
