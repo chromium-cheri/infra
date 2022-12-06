@@ -22,6 +22,30 @@
       },
       "revId": "629efbb0bb813fde0b99d8fe10dbc6c17ae64b60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84bc8fcc_33f840db",
+        "filename": "appengine/monorail/third_party/google/README.monorail",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-12-06T02:56:26Z",
+      "side": 1,
+      "message": "No, sorry, I was just using regex syntax to describe the change. This means that 1234L became 1234 (since there are no longs in Python 3). Changed to say `1234L --\u003e 1234`.",
+      "parentUuid": "316fd602_5eaf4f11",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 18
+      },
+      "revId": "629efbb0bb813fde0b99d8fe10dbc6c17ae64b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
