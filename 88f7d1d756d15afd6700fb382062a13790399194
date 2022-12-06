@@ -16,6 +16,29 @@
       "message": "See linked bug for more analysis, we need some chrome official builders to fix up how they are populating changelists before we roll this out as otherwise they will stop working.",
       "revId": "88f7d1d756d15afd6700fb382062a13790399194",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffb3e8b9_7ebf58b6",
+        "filename": "appengine/cr-buildbucket/validation.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2022-12-06T23:45:49Z",
+      "side": 1,
+      "message": "Can we just add a line to strip protocol prefix?\n\ne.g. host.lstrip(\u0027https://\u0027)",
+      "range": {
+        "startLine": 200,
+        "startChar": 2,
+        "endLine": 200,
+        "endChar": 9
+      },
+      "revId": "88f7d1d756d15afd6700fb382062a13790399194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
