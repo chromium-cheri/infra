@@ -266,7 +266,8 @@ func updateDiskMetrics(c context.Context) errors.MultiError {
 	if err != nil {
 		ret = append(ret, fmt.Errorf("failed to get list of partitions: %s", err))
 	} else {
-		for _, part := range partitions {
+		for i, part := range partitions {
+			logging.Errorf(c, "check partition", i)
 			if part.Mountpoint == "" || part.Device == "none" || isBlacklistedFstype(part.Fstype) || isBlacklistedMountpoint(part.Mountpoint) {
 				continue
 			}
@@ -274,9 +275,10 @@ func updateDiskMetrics(c context.Context) errors.MultiError {
 			usage, err := disk.Usage(part.Mountpoint)
 			if err != nil {
 				ret = append(ret, fmt.Errorf(
-					"failed to get disk usage for partition '%s': %s", part.Mountpoint, err))
+					"failed to get disk usage for partition '%s' device '%s': %s", part.Mountpoint, part.Device, err))
 				continue
 			}
+			logging.Errorf(c, "successfully got disk usage for partition '%s' device '%s'", part.Mountpoint, part.Device)
 			diskFree.Set(c, int64(usage.Free), part.Mountpoint)
 			diskTotal.Set(c, int64(usage.Total), part.Mountpoint)
 			inodesFree.Set(c, int64(usage.InodesFree), part.Mountpoint)
