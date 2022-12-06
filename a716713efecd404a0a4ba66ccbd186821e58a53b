@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dd5e88a_389f9479",
+        "filename": "go/src/infra/cros/stableversion/stable_version_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-12-06T22:29:13Z",
+      "side": 1,
+      "message": "Assuming this comment is addressed by the CL so we can remove it?",
+      "revId": "a716713efecd404a0a4ba66ccbd186821e58a53b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dbe966d_8be15fb6",
+        "filename": "go/src/infra/cros/stableversion/stable_version_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-12-06T22:29:13Z",
+      "side": 1,
+      "message": "Can this struct be used by other test cases in the future? If so make it a type?",
+      "range": {
+        "startLine": 124,
+        "startChar": 12,
+        "endLine": 124,
+        "endChar": 18
+      },
+      "revId": "a716713efecd404a0a4ba66ccbd186821e58a53b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
