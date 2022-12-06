@@ -274,7 +274,7 @@ func updateDiskMetrics(c context.Context) errors.MultiError {
 			usage, err := disk.Usage(part.Mountpoint)
 			if err != nil {
 				ret = append(ret, fmt.Errorf(
-					"failed to get disk usage for partition '%s': %s", part.Mountpoint, err))
+					"failed to get disk usage for partition '%s' device '%s': %s", part.Mountpoint, part.Device, err))
 				continue
 			}
 			diskFree.Set(c, int64(usage.Free), part.Mountpoint)
