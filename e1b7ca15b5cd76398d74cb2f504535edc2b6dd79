@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0154ba7_4e2a96a8",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-12-06T23:38:14Z",
+      "side": 1,
+      "message": "At this point we don\u0027t hit this from an RPC. It will be used when reading swarming bot configs like this one http://cs/chops_infra_internal/data/config/configs/chromium-swarm/bots.cfg;l\u003d10; to search for bots using a bot id prefix.",
+      "parentUuid": "e1c08b13_67a41bb6",
+      "revId": "e1b7ca15b5cd76398d74cb2f504535edc2b6dd79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71c673cd_31462926",
