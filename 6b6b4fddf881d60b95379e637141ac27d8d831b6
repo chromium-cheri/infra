@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "895c4d94_966dfb00",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/client_servod.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-12-06T23:07:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c730fe5_d180e69c",
+      "revId": "6b6b4fddf881d60b95379e637141ac27d8d831b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "271673d6_7a556673",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-12-06T23:01:46Z",
       "side": 1,
       "message": "If you\u0027re going to comment this out, please add a TODO with a name or a bug.",
+      "revId": "6b6b4fddf881d60b95379e637141ac27d8d831b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "816f0579_7df3db4e",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/servod_start.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-12-06T23:07:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "271673d6_7a556673",
       "revId": "6b6b4fddf881d60b95379e637141ac27d8d831b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
