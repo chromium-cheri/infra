@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad985959_7688b92c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-12-06T10:42:23Z",
+      "side": 1,
+      "message": "Not sure who should review this, the affected code is very old.\n\nI do not know why there is a garbage entry in the partition list on 10.14. You can see the relevant gopsutil code at https://github.com/shirou/gopsutil/blob/v2.21.11/disk/disk_darwin.go . My theory is that prior to https://github.com/shirou/gopsutil/commit/fb1c75054a14368e1adb1cf447015244cb14ea7c gopsutil may have been filtering it out before returning.\n\nhttps://github.com/shirou/gopsutil/commit/32d4603d01b7ef6f7934252338236f195fb732bb was also picked up by this update, though I feel like that _should_ be a no-op.",
+      "revId": "f292cee710046c736f8753109fdd2d5d038f575a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
