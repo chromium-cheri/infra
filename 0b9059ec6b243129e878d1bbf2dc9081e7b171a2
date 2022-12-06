@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "327421fb_e91674bb",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/session.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-12-06T05:27:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1fe5992_1318da02",
+      "revId": "0b9059ec6b243129e878d1bbf2dc9081e7b171a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "586e4942_694fddbb",
@@ -66,6 +84,30 @@
       "writtenOn": "2022-12-05T22:48:04Z",
       "side": 1,
       "message": "now there are more keys, should rename this one to default... for clarity",
+      "range": {
+        "startLine": 65,
+        "startChar": 31,
+        "endLine": 65,
+        "endChar": 40
+      },
+      "revId": "0b9059ec6b243129e878d1bbf2dc9081e7b171a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fee7ab3_8652de17",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tlw.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-12-06T05:27:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "586e4942_694fddbb",
       "range": {
         "startLine": 65,
         "startChar": 31,
