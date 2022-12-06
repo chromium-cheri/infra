@@ -16,6 +16,24 @@
       "message": "This may cause the go test failure?\n\ninfra-continuous-mac-10.14-64 started failing, and there is only this CL in the blamelist.\nhttps://ci.chromium.org/ui/p/infra/builders/ci/infra-continuous-mac-10.14-64/23427/blamelist",
       "revId": "5dfa9b43c5a8f650050e06d92f11a3479d5f3ac4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dba47d03_cc42d360",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-12-06T08:24:17Z",
+      "side": 1,
+      "message": "Seems likely, but this same test did pass on https://ci.chromium.org/ui/p/infra/builders/try/infra-try-mac/b8795554570068075921/overview\n\nMaybe the issue affects only versions pre-10.15",
+      "parentUuid": "c6b5c921_428ada5e",
+      "revId": "5dfa9b43c5a8f650050e06d92f11a3479d5f3ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
