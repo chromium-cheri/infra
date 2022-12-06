@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "78711f06_67a703f6",
+        "filename": "go/src/infra/monitoring/sysmon/system/fs_darwin.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-12-06T22:59:51Z",
+      "side": 1,
+      "message": "I do think it would be more correct for gopsutil to not ignore the return value from the second call to getfsstat, here: https://github.com/shirou/gopsutil/blob/v2.21.11/disk/disk_darwin.go#L22\n\nIt should truncate the fs slice to this number of items.",
+      "parentUuid": "7608cb15_bbce0bdc",
+      "range": {
+        "startLine": 12,
+        "startChar": 24,
+        "endLine": 12,
+        "endChar": 41
+      },
+      "revId": "f292cee710046c736f8753109fdd2d5d038f575a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0e1a26d_66973fd0",
         "filename": "go/src/infra/monitoring/sysmon/system/fs_darwin.go",
         "patchSetId": 13
