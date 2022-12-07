@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f4d2c5b_b3f7e65f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-12-07T20:15:36Z",
+      "side": 1,
+      "message": "Since updating output only fields is a hack, can we in this CL or later by tracking with a bug a) Remove the flag that the field is output only or b)incorporate network options in the machineLSE message itself so that the updates happen seamlessly?",
+      "revId": "cc39d64b46bce106b9567f357214c2699074674d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
