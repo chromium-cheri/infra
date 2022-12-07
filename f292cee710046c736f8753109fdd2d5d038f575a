@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5238fac9_2619bdcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-12-07T05:53:42Z",
+      "side": 1,
+      "message": "Upstream PR https://github.com/shirou/gopsutil/pull/1392\n\nI am a bit tempted to simply fork",
+      "revId": "f292cee710046c736f8753109fdd2d5d038f575a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4dbf4377_15ce97a8",
@@ -174,6 +191,30 @@
       "side": 1,
       "message": "nice! thanks for fixing those. I don\u0027t know about the release process in gopsutil. Please feel free to land this CL first to stop the issue in chops end, if necessary, and then apply the upstream patch after.",
       "parentUuid": "c1a51bc1_69ee4222",
+      "range": {
+        "startLine": 12,
+        "startChar": 24,
+        "endLine": 12,
+        "endChar": 41
+      },
+      "revId": "f292cee710046c736f8753109fdd2d5d038f575a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45d61ae5_75e62ee3",
+        "filename": "go/src/infra/monitoring/sysmon/system/fs_darwin.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-12-07T05:53:42Z",
+      "side": 1,
+      "message": "Let\u0027s see how quickly this can make it into a gopsutil 2.x release. Now that I understand the issue, I think this CL is only a \"99%\" fix, as uninitialized memory _could_ contain a \u0027/\u0027 at the position we\u0027re checking.\n\nUpstream PR https://github.com/shirou/gopsutil/pull/1392",
+      "parentUuid": "ba074319_7bb7da1d",
       "range": {
         "startLine": 12,
         "startChar": 24,
