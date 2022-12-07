@@ -16,6 +16,24 @@
       "message": "Is is possible for machineLSE which is not previously a browser host to be updated to be one? Below we are validating that it has to be a browser host to specify vdc but here we are creating the proto message for browser host if it is missing.",
       "revId": "e020e5ae42028888d96c2adc9b896fb9dd0e2632",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27148a83_d22bce9a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-12-07T20:38:38Z",
+      "side": 1,
+      "message": "it will fail in validation in line 1346-1348 if old machinelse is not a browser host right?",
+      "parentUuid": "1d459096_c6b43b00",
+      "revId": "e020e5ae42028888d96c2adc9b896fb9dd0e2632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
