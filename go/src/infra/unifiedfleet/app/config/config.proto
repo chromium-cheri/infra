@@ -50,6 +50,8 @@ message Config {
   OwnershipConfig ownership_config = 21;
   // RPC acls
   repeated ACL acls = 22;
+  // Float to limit pubsub calls to a specific amount of traffic.
+  float send_messages_to_pubsub_ratio = 23;
 }
 
 message OSNetworkConfig {
