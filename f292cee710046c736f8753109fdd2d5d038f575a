@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39cb0bb5_fde17ebc",
+        "filename": "go/src/infra/monitoring/sysmon/system/fs_darwin.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-12-07T23:22:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3b37512_c600d179",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 24
+      },
+      "revId": "f292cee710046c736f8753109fdd2d5d038f575a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf450ef3_e376f381",
@@ -225,6 +249,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b1564e4_b888cf4d",
+        "filename": "go/src/infra/monitoring/sysmon/system/fs_darwin.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-12-07T23:22:47Z",
+      "side": 1,
+      "message": "Ok, looking at the release pace of gopsutil, I think we should do a workaround in our code for now.",
+      "parentUuid": "45d61ae5_75e62ee3",
+      "range": {
+        "startLine": 12,
+        "startChar": 24,
+        "endLine": 12,
+        "endChar": 41
+      },
+      "revId": "f292cee710046c736f8753109fdd2d5d038f575a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0e1a26d_66973fd0",
@@ -262,6 +310,30 @@
       "side": 1,
       "message": "mountpoint \u003d\u003d \"\" is checked in http://shortn/_aSQ70zDnAm\nmaybe, !path.IsAbs(mountpoint)",
       "parentUuid": "c0e1a26d_66973fd0",
+      "range": {
+        "startLine": 14,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 26
+      },
+      "revId": "f292cee710046c736f8753109fdd2d5d038f575a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6657c325_3e104a24",
+        "filename": "go/src/infra/monitoring/sysmon/system/fs_darwin.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-12-07T23:22:47Z",
+      "side": 1,
+      "message": "I changed this to do precisely the same checks that the old gopsutil does, so we won\u0027t regress anything by updating. We can remove all of this once the upstream issue is fixed, I believe.",
+      "parentUuid": "482b00ae_51d69885",
       "range": {
         "startLine": 14,
         "startChar": 1,
