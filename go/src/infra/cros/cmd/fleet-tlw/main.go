@@ -22,6 +22,7 @@ var (
 	ufsService      = flag.String("ufs-service", "ufs.api.cr.dev", "Host of the UFS service")
 	svcAcctJSONPath = flag.String("service-account-json", "", "Path to JSON file with service account credentials to use")
 	proxySSHKey     = flag.String("proxy-ssh-key", "", "Path to SSH key for SSH proxy servers (no auth for ExposePortToDut Proxy Mode if unset)")
+	dutSSHKey       = flag.String("dut-ssh-key", "", "Path to alternate SSH key to use to access DUTs. The default key in wellknown_ssh_key.go will be tried first. This key will be tried as a fallback if the wellknown_ssh_key fails.")
 )
 
 func main() {
@@ -42,8 +43,12 @@ func innerMain() error {
 	if err != nil {
 		return err
 	}
+	dutSSHSigner, err := authMethodFromKey(*dutSSHKey)
+	if err != nil {
+		log.Printf("[ignorable failure] fleet-tlw: fail to parse partner ssh key: %s", err)
+	}
 
-	b := fleetTLWBuilder{ufsService: *ufsService, proxySSHSigner: proxySSHSigner, serviceAcctJSON: *svcAcctJSONPath}
+	b := fleetTLWBuilder{ufsService: *ufsService, proxySSHSigner: proxySSHSigner, dutSSHSigner: dutSSHSigner, serviceAcctJSON: *svcAcctJSONPath}
 	tlw, err := b.build()
 	if err != nil {
 		return err
@@ -70,13 +75,16 @@ func innerMain() error {
 }
 
 func authMethodFromKey(keyfile string) (ssh.Signer, error) {
+	if keyfile == "" {
+		return nil, fmt.Errorf("the auth key filepath is empty")
+	}
 	key, err := ioutil.ReadFile(keyfile)
 	if err != nil {
-		return nil, fmt.Errorf("auth ssh from key: %s", err)
+		return nil, fmt.Errorf("auth ssh from key file: %s", err)
 	}
 	signer, err := ssh.ParsePrivateKey(key)
 	if err != nil {
-		return nil, fmt.Errorf("auth ssh from key: %s", err)
+		return nil, fmt.Errorf("auth ssh from key file: %s", err)
 	}
 	return signer, nil
 }

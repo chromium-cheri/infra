@@ -61,13 +61,18 @@ type wiringBuilder interface {
 }
 
 type fleetTLWBuilder struct {
-	ufsService      string
+	ufsService string
+	// An additional SSH key used for DUT connection.
+	// This key will be used together to access DUTs with the default SSH key stored in wellknown_ssh_key.go.
+	// The key in wellknown_ssh_key will be tried first.
+	// This key will be tried as a fallback if the wellknown_ssh_key fails.
+	dutSSHSigner    ssh.Signer
 	proxySSHSigner  ssh.Signer
 	serviceAcctJSON string
 }
 
 func (b fleetTLWBuilder) build() (wiringServer, error) {
-	return newTLWServer(b.ufsService, b.proxySSHSigner, b.serviceAcctJSON)
+	return newTLWServer(b.ufsService, b.dutSSHSigner, b.proxySSHSigner, b.serviceAcctJSON)
 }
 
 type sessionServer struct {
