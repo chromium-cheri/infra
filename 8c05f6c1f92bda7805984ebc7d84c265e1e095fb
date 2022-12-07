@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8b45815_4a004dbe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-12-07T16:25:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "942658fe_8a95759a",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 40
+      },
+      "revId": "8c05f6c1f92bda7805984ebc7d84c265e1e095fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "086db553_49b23351",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-12-05T17:46:02Z",
       "side": 1,
       "message": "Do we need to handle the remaining TODOs in this CL?\nhttps://crsrc.org/i/appengine/monorail/sitewide/grouplist.py;l\u003d69\nhttps://crsrc.org/i/appengine/monorail/framework/flaskservlet.py;l\u003d114",
+      "revId": "8c05f6c1f92bda7805984ebc7d84c265e1e095fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44a8c28d_1a16257a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-12-07T16:25:45Z",
+      "side": 1,
+      "message": "Remove the TODO in grouplist as we create a new flaskGroupList class\ni prefer to split the clean up and merge all flask into two ticket",
+      "parentUuid": "086db553_49b23351",
       "revId": "8c05f6c1f92bda7805984ebc7d84c265e1e095fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
