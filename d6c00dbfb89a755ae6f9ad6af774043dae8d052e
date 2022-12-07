@@ -16,6 +16,23 @@
       "message": "Pubsub message graph from Shivas testing\n\nMachineLSE:\nhttp://shortn/_MCMpdzjxZV\n\nMachine:\nhttp://shortn/_5P99YgSoLm",
       "revId": "d6c00dbfb89a755ae6f9ad6af774043dae8d052e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02835385_d6d4e53f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2022-12-07T22:52:54Z",
+      "side": 1,
+      "message": "Added this in each area for extra protection.",
+      "revId": "d6c00dbfb89a755ae6f9ad6af774043dae8d052e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
