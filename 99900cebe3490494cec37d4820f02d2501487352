@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "730a68e4_df635f0e",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-12-07T02:03:32Z",
+      "side": 1,
+      "message": "sorry if my comment was unclear, this should be in the flag help, so someone running `-h` can figure it out without the source code",
+      "revId": "99900cebe3490494cec37d4820f02d2501487352",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0c40860_7fc9f59b",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-12-07T02:03:32Z",
+      "side": 1,
+      "message": "Should check if the flag is empty first, and print a better log message for that case.  Not providing key is a normal use case and should be distinguished from actual errors like corrupted key file.",
+      "revId": "99900cebe3490494cec37d4820f02d2501487352",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d2249b6_f3d82ebe",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/session.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-12-07T02:03:32Z",
+      "side": 1,
+      "message": "s/ssh/SSH/ be consistent",
+      "range": {
+        "startLine": 66,
+        "startChar": 18,
+        "endLine": 66,
+        "endChar": 21
+      },
+      "revId": "99900cebe3490494cec37d4820f02d2501487352",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "372f993c_c82cdcc0",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/session.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-12-07T02:03:32Z",
+      "side": 1,
+      "message": "You should add this before proxySSHSigner so the order is consistent with tlwServer struct and in newTLWServer.",
+      "revId": "99900cebe3490494cec37d4820f02d2501487352",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7e48b20_c2bfc4d5",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tlw.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-12-07T02:03:32Z",
+      "side": 1,
+      "message": "Re other comment, order should be consistent with fleetTLWBuilder to avoid confusion.",
+      "revId": "99900cebe3490494cec37d4820f02d2501487352",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
