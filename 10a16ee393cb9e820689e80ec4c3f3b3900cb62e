@@ -16,6 +16,75 @@
       "message": "Dev version at:\nhttps://53347-88b8e74-tainted-dtu-search-dot-monorail-dev.uc.r.appspot.com/",
       "revId": "10a16ee393cb9e820689e80ec4c3f3b3900cb62e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "208e9aef_158807c2",
+        "filename": "appengine/monorail/search/search_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-12-07T17:25:38Z",
+      "side": 1,
+      "message": "Delete?",
+      "range": {
+        "startLine": 52,
+        "startChar": 22,
+        "endLine": 52,
+        "endChar": 24
+      },
+      "revId": "10a16ee393cb9e820689e80ec4c3f3b3900cb62e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc1dc0b2_90989cb8",
+        "filename": "appengine/monorail/search/search_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-12-07T17:25:38Z",
+      "side": 1,
+      "message": "Delete?",
+      "range": {
+        "startLine": 59,
+        "startChar": 11,
+        "endLine": 59,
+        "endChar": 12
+      },
+      "revId": "10a16ee393cb9e820689e80ec4c3f3b3900cb62e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90e91f9e_1a2ab6f2",
+        "filename": "appengine/monorail/search/search_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-12-07T17:25:38Z",
+      "side": 1,
+      "message": "Delete?",
+      "range": {
+        "startLine": 66,
+        "startChar": 22,
+        "endLine": 66,
+        "endChar": 24
+      },
+      "revId": "10a16ee393cb9e820689e80ec4c3f3b3900cb62e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
