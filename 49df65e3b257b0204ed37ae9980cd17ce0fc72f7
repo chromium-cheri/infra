@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf6de308_e65265be",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-12-07T23:37:52Z",
+      "side": 1,
+      "message": "Avoid the [] in log message, it\u0027s a non-standard format.\n\nIf we fail to parse the key, that should be an important failure, not ignorable although the program can still continue, but someone should notice from logs and fix.\n\ns/fail/failed/\n\ns/partner/alternate/",
+      "revId": "49df65e3b257b0204ed37ae9980cd17ce0fc72f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3652f88_ba29240e",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-12-07T23:37:52Z",
+      "side": 1,
+      "message": "I\u0027m getting lost in the different CLs and patchsets.  Wasn\u0027t this ..FromKeyFile?",
+      "range": {
+        "startLine": 77,
+        "startChar": 15,
+        "endLine": 77,
+        "endChar": 21
+      },
+      "revId": "49df65e3b257b0204ed37ae9980cd17ce0fc72f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e200a3c_dab0e908",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-12-07T23:37:52Z",
+      "side": 1,
+      "message": "This should be handled in innerMain (flag checking).\n\n```\n var dutSSHSigner ...\n if *dutSSHKey !\u003d {\n   var err error\n   dutSSHSigner, err \u003d authMethodFromKey(*dutSSHKey)\n   ...\n }\n ```",
+      "revId": "49df65e3b257b0204ed37ae9980cd17ce0fc72f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3987e106_46512d3d",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/session.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-12-07T23:37:52Z",
+      "side": 1,
+      "message": "s//for the DUT",
+      "range": {
+        "startLine": 65,
+        "startChar": 30,
+        "endLine": 65,
+        "endChar": 38
+      },
+      "revId": "49df65e3b257b0204ed37ae9980cd17ce0fc72f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

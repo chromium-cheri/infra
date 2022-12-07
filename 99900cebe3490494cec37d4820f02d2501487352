@@ -186,6 +186,24 @@
       "parentUuid": "f7e48b20_c2bfc4d5",
       "revId": "99900cebe3490494cec37d4820f02d2501487352",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08788d6d_fe239eca",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tlw.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-12-07T23:37:52Z",
+      "side": 1,
+      "message": "you fixed it.  I was referring to the other comment about the order of dutkey/proxykey and dutpool/proxypool here",
+      "parentUuid": "7fb302de_c9fe4710",
+      "revId": "99900cebe3490494cec37d4820f02d2501487352",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
