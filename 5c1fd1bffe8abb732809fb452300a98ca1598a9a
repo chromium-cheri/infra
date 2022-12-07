@@ -16,6 +16,24 @@
       "message": "I\u0027ll try this with a local tlw service tomorrow and review.",
       "revId": "5c1fd1bffe8abb732809fb452300a98ca1598a9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1843fb38_cb6a6f72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-12-07T00:09:02Z",
+      "side": 1,
+      "message": "not sure it will work with local TLW as you need access to the cache server and we do not have it in our building. I expected to merge it and then test with custom plan",
+      "parentUuid": "99f50f7c_4e34e8ca",
+      "revId": "5c1fd1bffe8abb732809fb452300a98ca1598a9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
