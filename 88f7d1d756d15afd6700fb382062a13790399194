@@ -39,6 +39,30 @@
       },
       "revId": "88f7d1d756d15afd6700fb382062a13790399194",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52d70d75_acf74028",
+        "filename": "appengine/cr-buildbucket/validation.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-07T00:01:28Z",
+      "side": 1,
+      "message": "I don\u0027t think this should be done on the buildbucket side. The proto has a clear definition, the recipe I mentioned in the bug is the only one that does not follow it.",
+      "parentUuid": "ffb3e8b9_7ebf58b6",
+      "range": {
+        "startLine": 200,
+        "startChar": 2,
+        "endLine": 200,
+        "endChar": 9
+      },
+      "revId": "88f7d1d756d15afd6700fb382062a13790399194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
