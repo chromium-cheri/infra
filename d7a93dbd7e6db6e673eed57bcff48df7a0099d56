@@ -16,6 +16,24 @@
       "message": "nit: Might be worthwhile to add anote about the fallback to cherry-pick.",
       "revId": "d7a93dbd7e6db6e673eed57bcff48df7a0099d56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dbd5e5b_2f80d017",
+        "filename": "go/src/infra/cros/internal/testplan/computemapping/computemapping.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2022-12-07T23:04:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5dcc0f8_cd353f46",
+      "revId": "d7a93dbd7e6db6e673eed57bcff48df7a0099d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
