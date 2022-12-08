@@ -70,7 +70,6 @@ func androidRepairPlan() *Plan {
 			"Lock associated host",
 			"Associated host has vendor key",
 			"Validate adb",
-			"DUT is accessible over adb",
 			"Reset DUT",
 			"Set state: ready",
 		},
@@ -236,11 +235,13 @@ func androidRepairDeployActions() map[string]*Action {
 				"Validate associated host",
 				"Validate adb",
 			},
-			ExecName: "android_dut_is_accessible",
+			ExecName:   "android_dut_is_accessible",
+			RunControl: RunControl_ALWAYS_RUN,
 			RecoveryActions: []string{
 				"Reboot device if in fastboot mode",
 				"Schedule associated host reboot and fail",
 			},
+			ExecTimeout: &durationpb.Duration{Seconds: 690},
 		},
 		"Schedule associated host reboot and fail": {
 			Docs: []string{
@@ -261,7 +262,7 @@ func androidRepairDeployActions() map[string]*Action {
 				"DUT is accessible over adb",
 				"Reset public key",
 				"android_dut_reset",
-				"Wait for DUT",
+				"Wait for DUT to reboot",
 				"Connect to WiFi network",
 				"Unroot DUT",
 			},
@@ -272,26 +273,35 @@ func androidRepairDeployActions() map[string]*Action {
 			Dependencies: []string{
 				"Validate associated host",
 				"Validate adb",
-				"DUT is accessible over adb",
 			},
 			ExecName: "android_dut_has_userdebug_build",
 		},
-		"Wait for DUT": {
-			Docs: []string{"Waits for DUT to become available."},
-			Dependencies: []string{
-				"android_wait_for_offline_dut",
+		"Wait for Offline DUT": {
+			Docs:       []string{"Waits for DUT to become offline."},
+			ExecName:   "android_wait_for_offline_dut",
+			RunControl: RunControl_ALWAYS_RUN,
+			ExecExtraArgs: []string{
+				"timeout:90",
 			},
-			ExecName: "android_wait_for_online_dut",
+			ExecTimeout: &durationpb.Duration{Seconds: 90},
+		},
+		"Wait for Online DUT": {
+			Docs:       []string{"Waits for DUT to become available."},
+			ExecName:   "android_wait_for_online_dut",
+			RunControl: RunControl_ALWAYS_RUN,
 			ExecExtraArgs: []string{
 				"timeout:600",
 			},
 			ExecTimeout: &durationpb.Duration{Seconds: 600},
 		},
-		"Sleep 60s": {
-			ExecName:      "sample_sleep",
-			ExecExtraArgs: []string{"sleep:60"},
-			ExecTimeout:   &durationpb.Duration{Seconds: 90},
-			RunControl:    RunControl_ALWAYS_RUN,
+		"Wait for DUT to reboot": {
+			Docs: []string{"Waits for DUT till it reboots."},
+			Dependencies: []string{
+				"Wait for Offline DUT",
+				"Wait for Online DUT",
+			},
+			ExecName:    "sample_pass",
+			ExecTimeout: &durationpb.Duration{Seconds: 690},
 		},
 		"Connect to WiFi network": {
 			Docs: []string{"Connects DUT to WiFi network."},
@@ -365,28 +375,14 @@ func androidRepairDeployActions() map[string]*Action {
 		"Reboot device if in fastboot mode": {
 			Docs: []string{
 				"Reboot the device via fastboot if the device is in fastboot mode.",
-				"This action will also restart adb server as we may need to re-auth.",
 			},
 			Dependencies: []string{
 				"android_device_in_fastboot_mode",
 				"android_reboot_device_via_fastboot",
-				"Sleep 60s",
-				"Stop ADB server",
-				"Start ADB server",
-				"android_wait_for_online_dut",
+				"Wait for Online DUT",
 			},
-			ExecName: "sample_pass",
-		},
-		"Start ADB server": {
-			Docs:          []string{"Start adb server, this action will always run."},
-			ExecExtraArgs: []string{"adb_vendor_key:" + filepath.Dir(adbPrivateVendorKeyFile)},
-			ExecName:      "android_associated_host_start_adb",
-			RunControl:    RunControl_ALWAYS_RUN,
-		},
-		"Stop ADB server": {
-			Docs:       []string{"Stop adb server, this action will always run."},
-			ExecName:   "android_associated_host_stop_adb",
-			RunControl: RunControl_ALWAYS_RUN,
+			ExecName:    "sample_pass",
+			ExecTimeout: &durationpb.Duration{Seconds: 690},
 		},
 	}
 }
