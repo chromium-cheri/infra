@@ -16,6 +16,23 @@
       "message": "Ping PTAL",
       "revId": "10cbf018cd6bbaeb5154594d8cf388a52369c592",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a2ebd07_03353ff3",
+        "filename": "go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-12-08T19:35:18Z",
+      "side": 1,
+      "message": "Nit: Can be changed to one line",
+      "revId": "10cbf018cd6bbaeb5154594d8cf388a52369c592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
