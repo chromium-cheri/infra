@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d79f05b1_7d805673",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-12-08T01:39:57Z",
+      "side": 1,
+      "message": "I think vadimsh will be needed to LGTM the go.sum change.  Haven\u0027t dug into it, but pre-uploads asked me to run go mod tidy so  ¯\\_(ツ)_/¯",
+      "revId": "8d85f2ebb40cbfa0e989509e4a019e92797c0fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
