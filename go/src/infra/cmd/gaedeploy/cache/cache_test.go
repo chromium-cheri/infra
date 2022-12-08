@@ -40,7 +40,7 @@ func TestCache(t *testing.T) {
 		cache := Cache{Root: filepath.Join(tmp, "cache")}
 
 		scan := func() []string {
-			files, err := ioutil.ReadDir(cache.Root)
+			files, err := os.ReadDir(cache.Root)
 			So(err, ShouldBeNil)
 			names := make([]string, len(files))
 			for i, f := range files {
