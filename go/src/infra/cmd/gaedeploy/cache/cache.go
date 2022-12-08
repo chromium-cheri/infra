@@ -152,7 +152,7 @@ func (c *Cache) WithTarball(ctx context.Context, src source.Source, cb func(path
 func (c *Cache) Trim(ctx context.Context, keep int) error {
 	logging.Infof(ctx, "Trimming the cache to keep only %d most recently touched entries...", keep)
 
-	files, err := ioutil.ReadDir(c.Root)
+	files, err := os.ReadDir(c.Root)
 	if err != nil && !os.IsNotExist(err) {
 		return errors.Annotate(err, "failed to scan the cache directory").Err()
 	}
