@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77b94015_95e6ccc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-08T01:44:38Z",
+      "side": 1,
+      "message": "go.sum change seems unnecessary, you probably have inconsistent gclient checkout (e.g. run \"gclient sync\" or manually update infra/go/src/go.chromium.org/luci to match DEPS). go.sum is built based on whats in infra.git and luci-go.git as they are checked out on disk by gclient.",
+      "revId": "75837d4582edcd474e6ad554fcafd52fe8a5ef03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
