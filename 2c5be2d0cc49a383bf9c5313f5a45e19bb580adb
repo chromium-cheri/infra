@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ef83049_6eea4edb",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-12-08T04:58:25Z",
+      "side": 1,
+      "message": "If it does not affect the recovery action, then it is not needed. I removed it.",
+      "parentUuid": "cab8245d_ef9e7df5",
+      "revId": "2c5be2d0cc49a383bf9c5313f5a45e19bb580adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db509958_98031237",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "863e9ffd_24dd9f13",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb/harness.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-12-08T04:58:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db509958_98031237",
+      "range": {
+        "startLine": 31,
+        "startChar": 45,
+        "endLine": 31,
+        "endChar": 50
+      },
+      "revId": "2c5be2d0cc49a383bf9c5313f5a45e19bb580adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2f398b0_df4b98bc",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-12-08T00:15:59Z",
       "side": 1,
       "message": "Should we just reset the successCount to 0 if device state is flip back to a non-expected state? Also should we keep retry until timeout instead of check failure count \u003e\u003d state count?",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 59,
+        "endChar": 75
+      },
+      "revId": "2c5be2d0cc49a383bf9c5313f5a45e19bb580adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bc7e1a2_57a4daf6",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb/harness.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-12-08T04:58:25Z",
+      "side": 1,
+      "message": "1. Agree, I updated the changes to reset successCount to 0 \n2. If device is in unauthorized state for more than a minute, then I think there is no point to wait any longer. Nothing will change. The device either broken or public key is missing. I added a comment to clarify the logic.",
+      "parentUuid": "d2f398b0_df4b98bc",
       "range": {
         "startLine": 53,
         "startChar": 4,
