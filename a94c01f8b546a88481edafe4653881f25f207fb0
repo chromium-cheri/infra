@@ -33,6 +33,24 @@
       "message": "can\u0027t you just use os.ReadFile(file)?",
       "revId": "a94c01f8b546a88481edafe4653881f25f207fb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd9d7b31_f21e3da8",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-12-08T08:56:10Z",
+      "side": 1,
+      "message": "Thanks for the suggestion. I replaced `os.Open` with `os.ReadFile`. The new added function is useful to simplify the JSON file read.",
+      "parentUuid": "94f81db4_f35fd066",
+      "revId": "a94c01f8b546a88481edafe4653881f25f207fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
