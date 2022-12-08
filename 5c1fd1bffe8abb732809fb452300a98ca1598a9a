@@ -52,6 +52,24 @@
       "parentUuid": "1843fb38_cb6a6f72",
       "revId": "5c1fd1bffe8abb732809fb452300a98ca1598a9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6518dce7_280380a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-12-08T02:36:54Z",
+      "side": 1,
+      "message": "FWIW, I tried it locally with a local-tlw instance, the AP flash failed but I think the download part was a success. May need some more test before we switch to this mode.",
+      "parentUuid": "b3d789a8_b9d357ca",
+      "revId": "5c1fd1bffe8abb732809fb452300a98ca1598a9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
