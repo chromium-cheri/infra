@@ -33,6 +33,42 @@
       "message": "Nit: Can be changed to one line",
       "revId": "10cbf018cd6bbaeb5154594d8cf388a52369c592",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5890ece_d9ad39cf",
+        "filename": "go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-12-08T21:05:21Z",
+      "side": 1,
+      "message": "Actually I think I need the `\u0026` to address the variable correctly. I cannot directly `indirect` or take the address of `p.GetOwnNumber()`.",
+      "parentUuid": "8a2ebd07_03353ff3",
+      "revId": "10cbf018cd6bbaeb5154594d8cf388a52369c592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85db5649_e72a7b07",
+        "filename": "go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-12-08T21:05:21Z",
+      "side": 1,
+      "message": "Actually I think I need the `\u0026` to address the variable correctly. I cannot directly `indirect`",
+      "parentUuid": "8a2ebd07_03353ff3",
+      "revId": "10cbf018cd6bbaeb5154594d8cf388a52369c592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
