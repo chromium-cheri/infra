@@ -52,6 +52,24 @@
       "parentUuid": "5ea6243b_ef452ff0",
       "revId": "e0884c0f14d5c65dd2ff45ae4dbefba581154619",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25248995_2d6bd7e7",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-12-08T20:32:02Z",
+      "side": 0,
+      "message": "Thanks Garry! This check is relatively cheap. I will keep it in both places. I also updated \"Validate associated host\" and \"Validate adb\" critical actions to make sure that the recovery action (\"Schedule associated host reboot and fail\") is executed on failure.",
+      "parentUuid": "5c2f645f_27c6514d",
+      "revId": "e0884c0f14d5c65dd2ff45ae4dbefba581154619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
