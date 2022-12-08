@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d4e5c42_26a5e777",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-12-08T19:29:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf6de308_e65265be",
+      "revId": "49df65e3b257b0204ed37ae9980cd17ce0fc72f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3652f88_ba29240e",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-12-07T23:37:52Z",
       "side": 1,
       "message": "I\u0027m getting lost in the different CLs and patchsets.  Wasn\u0027t this ..FromKeyFile?",
+      "range": {
+        "startLine": 77,
+        "startChar": 15,
+        "endLine": 77,
+        "endChar": 21
+      },
+      "revId": "49df65e3b257b0204ed37ae9980cd17ce0fc72f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "641f2448_cabfc8ae",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-12-08T19:29:00Z",
+      "side": 1,
+      "message": "it\u0027s the same file but in different tool/lib.",
+      "parentUuid": "f3652f88_ba29240e",
       "range": {
         "startLine": 77,
         "startChar": 15,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a7d2205_b641d26e",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-12-08T19:29:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e200a3c_dab0e908",
+      "revId": "49df65e3b257b0204ed37ae9980cd17ce0fc72f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3987e106_46512d3d",
@@ -71,6 +131,30 @@
       "writtenOn": "2022-12-07T23:37:52Z",
       "side": 1,
       "message": "s//for the DUT",
+      "range": {
+        "startLine": 65,
+        "startChar": 30,
+        "endLine": 65,
+        "endChar": 38
+      },
+      "revId": "49df65e3b257b0204ed37ae9980cd17ce0fc72f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80f7c02b_3ac64690",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/session.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-12-08T19:29:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3987e106_46512d3d",
       "range": {
         "startLine": 65,
         "startChar": 30,
