@@ -34,6 +34,24 @@
       "parentUuid": "22884555_edc6134f",
       "revId": "e0884c0f14d5c65dd2ff45ae4dbefba581154619",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c2f645f_27c6514d",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-12-08T19:19:04Z",
+      "side": 0,
+      "message": "Oh I think this won\u0027t work in the case `DUT is accessible over adb` fails, as PARIS don\u0027t trigger `RecoveryActions` if an action is run as part of dependencies. I think it\u0027s safe to remove `DUT is accessible over adb` from dependencies of `reset DUT` given `DUT is accessible over adb` itself is in `CriticalActions`, so you can assume it already pass when we start `reset DUT`.",
+      "parentUuid": "5ea6243b_ef452ff0",
+      "revId": "e0884c0f14d5c65dd2ff45ae4dbefba581154619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

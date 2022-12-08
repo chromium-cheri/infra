@@ -85,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8e1c050c_fd637236",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb/harness.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-12-08T19:19:04Z",
+      "side": 1,
+      "message": "Oh, I meant this function parameter name, `state State` \u003d\u003e `expectedState State`.",
+      "parentUuid": "863e9ffd_24dd9f13",
+      "range": {
+        "startLine": 31,
+        "startChar": 45,
+        "endLine": 31,
+        "endChar": 50
+      },
+      "revId": "2c5be2d0cc49a383bf9c5313f5a45e19bb580adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2f398b0_df4b98bc",
         "filename": "go/src/infra/cros/recovery/internal/components/android/adb/harness.go",
         "patchSetId": 1
