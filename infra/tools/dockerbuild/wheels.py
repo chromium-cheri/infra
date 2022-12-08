@@ -535,7 +535,6 @@ SPECS.update({
             'ninja',
             '1.10.0.post2',
             packaged=(),
-            only_plat=['manylinux-x64-py3', 'manylinux-x64-py3.11'],
             pyversions=['py3'],
         ),
         SourceOrPrebuilt(

@@ -4186,8 +4186,14 @@ wheel: <
 ```
 
 
+* *linux-arm64-py3*
+* *linux-armv6-py3*
+* *mac-arm64-cp38*
+* *mac-x64-cp38*
 * *manylinux-x64-py3*
 * *manylinux-x64-py3.11*
+* *windows-x64-py3*
+* *windows-x86-py3*
 
 ## **nose-py3**
 
