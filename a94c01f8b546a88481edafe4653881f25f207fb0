@@ -16,6 +16,23 @@
       "message": "Hi Matthew, could you please add +2 if this CL looks good to you? Our team is still working on gaining the +2 ability.",
       "revId": "a94c01f8b546a88481edafe4653881f25f207fb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94f81db4_f35fd066",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-12-08T06:04:50Z",
+      "side": 1,
+      "message": "can\u0027t you just use os.ReadFile(file)?",
+      "revId": "a94c01f8b546a88481edafe4653881f25f207fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
