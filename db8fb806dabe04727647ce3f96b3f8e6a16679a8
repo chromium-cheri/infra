@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bc765a1_c921ac57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-12-08T18:58:53Z",
+      "side": 1,
+      "message": "Otabek, this commit includes the logic to add a suffix to the destination path while copying logs. \n\nThis will be used for adding the \"before_repair\" component for copying logs prior to executing the rest of the repair. \n\nI will follow up this CL with another CL that makes use of this, in case that helps form the context for this CL.\n\nCan you kindly review this?",
+      "revId": "db8fb806dabe04727647ce3f96b3f8e6a16679a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
