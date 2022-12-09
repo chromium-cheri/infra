@@ -159,7 +159,7 @@ def builder(
 def _tree_closing_notifiers():
     return [
         luci.tree_closer(
-            name = "infra tree closer",
+            name = "infra tree2 closer",
             tree_status_host = "infra-status.appspot.com",
             template = "status",
         ),
