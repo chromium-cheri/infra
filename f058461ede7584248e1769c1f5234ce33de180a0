@@ -22,6 +22,30 @@
       },
       "revId": "f058461ede7584248e1769c1f5234ce33de180a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e94cc7a_b31e3dd7",
+        "filename": "go/src/infra/cros/stableversion/faft_version.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-12-09T23:59:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd2efde5_44257eaf",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 17
+      },
+      "revId": "f058461ede7584248e1769c1f5234ce33de180a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
