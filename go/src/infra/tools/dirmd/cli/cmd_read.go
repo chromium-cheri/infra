@@ -55,7 +55,7 @@ func cmdRead() *subcommands.Command {
 		`),
 		CommandRun: func() subcommands.CommandRun {
 			r := &readRun{}
-			r.RegisterOutputFlag()
+			r.RegisterFlags()
 			r.Flags.StringVar(&r.formString, "form", "original", text.Doc(`
 				The form of the returned mapping.
 				Valid values: "original", "reduced", "computed", "sparse", "full".
@@ -106,7 +106,7 @@ func (r *readRun) run(ctx context.Context, dirs []string) error {
 	}
 	form := dirmdpb.MappingForm(formInt)
 
-	mapping, err := dirmd.ReadMapping(ctx, form, dirs...)
+	mapping, err := dirmd.ReadMapping(ctx, form, r.onlyDirmd, dirs...)
 	if err != nil {
 		return err
 	}
