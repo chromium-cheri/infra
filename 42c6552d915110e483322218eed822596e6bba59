@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d98b233_476c30f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1335848
+      },
+      "writtenOn": "2022-12-09T07:37:53Z",
+      "side": 1,
+      "message": "Question: does this need to get uprev\u0027d in bootstrap/deps.pyl? There are some failures in https://ci.chromium.org/p/chromium/builders/ci/linux-chromeos-annotator-rel that looks like they should\u0027ve been fixed by this CL.",
+      "revId": "42c6552d915110e483322218eed822596e6bba59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
