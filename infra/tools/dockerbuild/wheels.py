@@ -539,6 +539,18 @@ SPECS.update({
             pyversions=['py3'],
         ),
         SourceOrPrebuilt(
+            'ninja',
+            '1.10.2.4',
+            packaged=(),
+            skip_plat=[
+                'linux-armv6-py3',
+            ],
+            pyversions=['py3'],
+            tpp_libs=[
+                ('infra/3pp/tools/cmake', 'version:2@3.25.1.chromium.5'),
+            ],
+        ),
+        SourceOrPrebuilt(
             'numpy',
             '1.20.3',
             build_deps=_NUMPY_BUILD_DEPS,
