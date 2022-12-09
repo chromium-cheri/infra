@@ -20,6 +20,46 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8aec801f_5724c65c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-12-09T00:50:52Z",
+      "side": 1,
+      "message": "Please elevate the logs then LGTM.",
+      "revId": "d6c00dbfb89a755ae6f9ad6af774043dae8d052e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09cdf459_ca1ba078",
+        "filename": "go/src/infra/unifiedfleet/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-12-09T00:50:52Z",
+      "side": 1,
+      "message": "Please update this",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 15
+      },
+      "revId": "d6c00dbfb89a755ae6f9ad6af774043dae8d052e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "02835385_d6d4e53f",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
         "patchSetId": 2
@@ -31,6 +71,190 @@
       "writtenOn": "2022-12-07T22:52:54Z",
       "side": 1,
       "message": "Added this in each area for extra protection.",
+      "revId": "d6c00dbfb89a755ae6f9ad6af774043dae8d052e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ddc25a1_15606755",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-12-09T00:50:52Z",
+      "side": 1,
+      "message": "Can we elevate all the Debug logs to `Warningf`?",
+      "range": {
+        "startLine": 121,
+        "startChar": 11,
+        "endLine": 121,
+        "endChar": 17
+      },
+      "revId": "d6c00dbfb89a755ae6f9ad6af774043dae8d052e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03632a18_887198dc",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-12-09T00:50:52Z",
+      "side": 1,
+      "message": "Why are we omitting the error here?",
+      "range": {
+        "startLine": 734,
+        "startChar": 18,
+        "endLine": 734,
+        "endChar": 19
+      },
+      "revId": "d6c00dbfb89a755ae6f9ad6af774043dae8d052e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aca6685_a647abc0",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-12-09T00:50:52Z",
+      "side": 1,
+      "message": "Change to `Warningf` in this file too.",
+      "range": {
+        "startLine": 73,
+        "startChar": 13,
+        "endLine": 73,
+        "endChar": 19
+      },
+      "revId": "d6c00dbfb89a755ae6f9ad6af774043dae8d052e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ece795a_0f3f96c4",
+        "filename": "go/src/infra/unifiedfleet/app/controller/pubsub_component.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-12-09T00:50:52Z",
+      "side": 1,
+      "message": "Can delete space `ChromiumOS`",
+      "range": {
+        "startLine": 1,
+        "startChar": 22,
+        "endLine": 1,
+        "endChar": 33
+      },
+      "revId": "d6c00dbfb89a755ae6f9ad6af774043dae8d052e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05931959_e4c3af9c",
+        "filename": "go/src/infra/unifiedfleet/app/controller/pubsub_component.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-12-09T00:50:52Z",
+      "side": 1,
+      "message": "Put this under line 13 in its own section.",
+      "range": {
+        "startLine": 10,
+        "startChar": 1,
+        "endLine": 10,
+        "endChar": 34
+      },
+      "revId": "d6c00dbfb89a755ae6f9ad6af774043dae8d052e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4386c99c_4c6d4be7",
+        "filename": "go/src/infra/unifiedfleet/app/external/pubsub.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-12-09T00:50:52Z",
+      "side": 1,
+      "message": "`ChromiumOS`",
+      "range": {
+        "startLine": 1,
+        "startChar": 22,
+        "endLine": 1,
+        "endChar": 33
+      },
+      "revId": "d6c00dbfb89a755ae6f9ad6af774043dae8d052e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6ec2f17_231bf2a5",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/fake/pubsub.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-12-09T00:50:52Z",
+      "side": 1,
+      "message": "`ChromiumOS`",
+      "range": {
+        "startLine": 1,
+        "startChar": 22,
+        "endLine": 1,
+        "endChar": 33
+      },
+      "revId": "d6c00dbfb89a755ae6f9ad6af774043dae8d052e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62d07db4_8644f922",
+        "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-12-09T00:50:52Z",
+      "side": 1,
+      "message": "Ack. Can remove.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 65
+      },
       "revId": "d6c00dbfb89a755ae6f9ad6af774043dae8d052e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
