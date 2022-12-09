@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57c7afa4_b4657a55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-12-09T21:04:17Z",
+      "side": 1,
+      "message": "Yang, can you please create separate CLs for 1) proto and cfg changes 2) Dumper Changes 3) Actual logic of importing the configs.",
+      "revId": "f1e1ce8ea9cc29ce0750493b2f82f749ec869aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
