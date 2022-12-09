@@ -148,6 +148,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9b774dc9_cdfc6a45",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-12-09T22:05:01Z",
+      "side": 1,
+      "message": "It\u0027ll be ok. For initial launch we can keep this. We can downgrade this to reduce noise eventually.",
+      "parentUuid": "811f697d_5bccfeb7",
+      "range": {
+        "startLine": 121,
+        "startChar": 11,
+        "endLine": 121,
+        "endChar": 17
+      },
+      "revId": "d6c00dbfb89a755ae6f9ad6af774043dae8d052e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "03632a18_887198dc",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
         "patchSetId": 2
@@ -183,6 +207,30 @@
       "side": 1,
       "message": "IN general I omitted any errors my code could introduce so that UFS can run in it\u0027s normal logical sequence. This machine is only ever used by my pubsub calls.",
       "parentUuid": "03632a18_887198dc",
+      "range": {
+        "startLine": 734,
+        "startChar": 18,
+        "endLine": 734,
+        "endChar": 19
+      },
+      "revId": "d6c00dbfb89a755ae6f9ad6af774043dae8d052e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c79f7e75_1694f136",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-12-09T22:05:01Z",
+      "side": 1,
+      "message": "Ack. SGTM.",
+      "parentUuid": "95744221_3548e9a6",
       "range": {
         "startLine": 734,
         "startChar": 18,
@@ -394,6 +442,30 @@
       "side": 1,
       "message": "Just verifying, looks like other UFS code has ChromiumOS in its copyright. Should I still remove it?",
       "parentUuid": "b6ec2f17_231bf2a5",
+      "range": {
+        "startLine": 1,
+        "startChar": 22,
+        "endLine": 1,
+        "endChar": 33
+      },
+      "revId": "d6c00dbfb89a755ae6f9ad6af774043dae8d052e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdc7c661_38302493",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/fake/pubsub.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-12-09T22:05:01Z",
+      "side": 1,
+      "message": "This is just for branding consistency. For new files, I think we should use the new branding without the space. For old files, they can stay put.",
+      "parentUuid": "49d1830c_b40bb90d",
       "range": {
         "startLine": 1,
         "startChar": 22,
