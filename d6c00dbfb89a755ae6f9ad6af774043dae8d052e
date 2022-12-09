@@ -60,6 +60,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f0ed11bb_5e1f91da",
+        "filename": "go/src/infra/unifiedfleet/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2022-12-09T18:12:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "09cdf459_ca1ba078",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 15
+      },
+      "revId": "d6c00dbfb89a755ae6f9ad6af774043dae8d052e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "02835385_d6d4e53f",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
         "patchSetId": 2
@@ -100,6 +124,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "811f697d_5bccfeb7",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2022-12-09T18:12:23Z",
+      "side": 1,
+      "message": "Can do. will this causes issues with the UFS run since warningF is a wrapper on errorf? That was my inital reasoning for downgrading the errors.",
+      "parentUuid": "6ddc25a1_15606755",
+      "range": {
+        "startLine": 121,
+        "startChar": 11,
+        "endLine": 121,
+        "endChar": 17
+      },
+      "revId": "d6c00dbfb89a755ae6f9ad6af774043dae8d052e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "03632a18_887198dc",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
         "patchSetId": 2
@@ -111,6 +159,30 @@
       "writtenOn": "2022-12-09T00:50:52Z",
       "side": 1,
       "message": "Why are we omitting the error here?",
+      "range": {
+        "startLine": 734,
+        "startChar": 18,
+        "endLine": 734,
+        "endChar": 19
+      },
+      "revId": "d6c00dbfb89a755ae6f9ad6af774043dae8d052e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95744221_3548e9a6",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2022-12-09T18:12:23Z",
+      "side": 1,
+      "message": "IN general I omitted any errors my code could introduce so that UFS can run in it\u0027s normal logical sequence. This machine is only ever used by my pubsub calls.",
+      "parentUuid": "03632a18_887198dc",
       "range": {
         "startLine": 734,
         "startChar": 18,
@@ -169,6 +241,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "00b398eb_87866a2a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/pubsub_component.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2022-12-09T18:12:23Z",
+      "side": 1,
+      "message": "same as below",
+      "parentUuid": "2ece795a_0f3f96c4",
+      "range": {
+        "startLine": 1,
+        "startChar": 22,
+        "endLine": 1,
+        "endChar": 33
+      },
+      "revId": "d6c00dbfb89a755ae6f9ad6af774043dae8d052e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "05931959_e4c3af9c",
         "filename": "go/src/infra/unifiedfleet/app/controller/pubsub_component.go",
         "patchSetId": 2
@@ -180,6 +276,30 @@
       "writtenOn": "2022-12-09T00:50:52Z",
       "side": 1,
       "message": "Put this under line 13 in its own section.",
+      "range": {
+        "startLine": 10,
+        "startChar": 1,
+        "endLine": 10,
+        "endChar": 34
+      },
+      "revId": "d6c00dbfb89a755ae6f9ad6af774043dae8d052e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba312165_ea09cf84",
+        "filename": "go/src/infra/unifiedfleet/app/controller/pubsub_component.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2022-12-09T18:12:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "05931959_e4c3af9c",
       "range": {
         "startLine": 10,
         "startChar": 1,
@@ -215,6 +335,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "070c6e2d_ef4a9fa0",
+        "filename": "go/src/infra/unifiedfleet/app/external/pubsub.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2022-12-09T18:12:23Z",
+      "side": 1,
+      "message": "same as below",
+      "parentUuid": "4386c99c_4c6d4be7",
+      "range": {
+        "startLine": 1,
+        "startChar": 22,
+        "endLine": 1,
+        "endChar": 33
+      },
+      "revId": "d6c00dbfb89a755ae6f9ad6af774043dae8d052e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b6ec2f17_231bf2a5",
         "filename": "go/src/infra/unifiedfleet/app/frontend/fake/pubsub.go",
         "patchSetId": 2
@@ -238,6 +382,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "49d1830c_b40bb90d",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/fake/pubsub.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2022-12-09T18:12:23Z",
+      "side": 1,
+      "message": "Just verifying, looks like other UFS code has ChromiumOS in its copyright. Should I still remove it?",
+      "parentUuid": "b6ec2f17_231bf2a5",
+      "range": {
+        "startLine": 1,
+        "startChar": 22,
+        "endLine": 1,
+        "endChar": 33
+      },
+      "revId": "d6c00dbfb89a755ae6f9ad6af774043dae8d052e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62d07db4_8644f922",
         "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/main.go",
         "patchSetId": 2
@@ -249,6 +417,30 @@
       "writtenOn": "2022-12-09T00:50:52Z",
       "side": 1,
       "message": "Ack. Can remove.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 65
+      },
+      "revId": "d6c00dbfb89a755ae6f9ad6af774043dae8d052e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baa5eb19_06dee2b4",
+        "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2022-12-09T18:12:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "62d07db4_8644f922",
       "range": {
         "startLine": 57,
         "startChar": 0,
