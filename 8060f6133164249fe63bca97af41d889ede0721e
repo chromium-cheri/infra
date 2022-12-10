@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f01df019_918f811b",
+        "filename": "go/src/infra/cros/stableversion/faft_version.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-12-10T21:04:21Z",
+      "side": 1,
+      "message": "I think the \"release\" you used in is actually the major version number(\"tip\" in your suffix) of a build.\n\nSee below as an example:\n`firmware-trogdor-13577.B-branch-firmware/R88-13577.702.0/trogdor`\n\nIn current logic it will failure because 13577 !\u003d R88",
+      "range": {
+        "startLine": 142,
+        "startChar": 23,
+        "endLine": 142,
+        "endChar": 68
+      },
+      "revId": "8060f6133164249fe63bca97af41d889ede0721e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb989f86_da2f7d60",
+        "filename": "go/src/infra/cros/stableversion/faft_version.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-12-10T21:04:21Z",
+      "side": 1,
+      "message": "Don\u0027t see \"board\" in prefix regex, but if the \"board\" in prefix is consider to be a platform or firmware build target name, and multiple board may share a same builder. E.g. `brask` board uses `brya` firmware builder, `firmware-brya-14505.B-branch-firmware/R100-14505.247.0/brask`.",
+      "range": {
+        "startLine": 145,
+        "startChar": 1,
+        "endLine": 145,
+        "endChar": 72
+      },
+      "revId": "8060f6133164249fe63bca97af41d889ede0721e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
