@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "de38bddeea118f8c25300488ebae0d8cb0885286",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5d9ec37_8b705142",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-12-10T03:11:02Z",
+      "side": 1,
+      "message": "Excluded testing_utils/testing.py because this is already a very large CL and want to land quickly to avoid rebase hell. We can do other non-Monorail license changes as separate CLs.",
+      "revId": "de38bddeea118f8c25300488ebae0d8cb0885286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
