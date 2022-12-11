@@ -23,79 +23,79 @@ import (
 
 // Jobs is a list of all the cron jobs that are currently available for running
 var Jobs = []*cron.CronTab{
-	{
-		// Dump configs, registrations, inventory and states to BQ
-		Name:     util.CronJobNames["mainBQCronDaily"],
-		Time:     20 * time.Minute,
-		TrigType: cron.DAILY,
-		Job:      dump,
-	},
-	{
-		// Dump configs, registrations, inventory and states to BQ
-		Name:     util.CronJobNames["mainBQCronHourly"],
-		Time:     30 * time.Minute,
-		TrigType: cron.HOURLY,
-		Job:      dumpHourly,
-	},
-	{
-		// Dump change events to BQ
-		Name:     util.CronJobNames["changeEventToBQCron"],
-		Time:     10 * time.Minute,
-		TrigType: cron.EVERY,
-		Job:      dumpChangeEvent,
-	},
-	{
-		// Dump snapshots to BQ
-		Name:     util.CronJobNames["snapshotToBQCron"],
-		Time:     10 * time.Minute,
-		TrigType: cron.EVERY,
-		Job:      dumpChangeSnapshots,
-	},
-	{
-		// Dump network configs to BQ
-		Name:     util.CronJobNames["networkConfigToBQCron"],
-		Time:     60 * time.Minute,
-		TrigType: cron.EVERY,
-		Job:      dumpCrosNetwork,
-	},
-	{
-		// Sync asset info from HaRT
-		Name:     util.CronJobNames["hartSyncCron"],
-		TrigType: cron.HOURLY,
-		Job:      SyncAssetInfoFromHaRT,
-	},
-	{
-		// Push changes to dron queen
-		Name:     util.CronJobNames["droneQueenSyncCron"],
-		Time:     10 * time.Minute,
-		TrigType: cron.EVERY,
-		Job:      pushToDroneQueen,
-	},
-	{
-		// Report UFS metrics
-		Name:     util.CronJobNames["InventoryMetricsReportCron"],
-		Time:     5 * time.Minute,
-		TrigType: cron.EVERY,
-		Job:      reportUFSInventoryCronHandler,
-	},
-	{
-		// Sync Goldeneye Data
-		Name:     util.CronJobNames["goldeneyeDevicesSyncCron"],
-		Time:     12 * time.Hour,
-		TrigType: cron.EVERY,
-		Job:      getGoldenEyeData,
-	},
-	{
-		// Compare differences between Swarming label generators
-		Name:     util.CronJobNames["SwarmingLabelsDiffCron"],
-		Time:     5 * time.Minute,
-		TrigType: cron.DAILY,
-		Job:      swarmingLabelsDiffHandler,
-	},
+	// {
+	// 	// Dump configs, registrations, inventory and states to BQ
+	// 	Name:     util.CronJobNames["mainBQCronDaily"],
+	// 	Time:     20 * time.Minute,
+	// 	TrigType: cron.DAILY,
+	// 	Job:      dump,
+	// },
+	// {
+	// 	// Dump configs, registrations, inventory and states to BQ
+	// 	Name:     util.CronJobNames["mainBQCronHourly"],
+	// 	Time:     30 * time.Minute,
+	// 	TrigType: cron.HOURLY,
+	// 	Job:      dumpHourly,
+	// },
+	// {
+	// 	// Dump change events to BQ
+	// 	Name:     util.CronJobNames["changeEventToBQCron"],
+	// 	Time:     10 * time.Minute,
+	// 	TrigType: cron.EVERY,
+	// 	Job:      dumpChangeEvent,
+	// },
+	// {
+	// 	// Dump snapshots to BQ
+	// 	Name:     util.CronJobNames["snapshotToBQCron"],
+	// 	Time:     10 * time.Minute,
+	// 	TrigType: cron.EVERY,
+	// 	Job:      dumpChangeSnapshots,
+	// },
+	// {
+	// 	// Dump network configs to BQ
+	// 	Name:     util.CronJobNames["networkConfigToBQCron"],
+	// 	Time:     60 * time.Minute,
+	// 	TrigType: cron.EVERY,
+	// 	Job:      dumpCrosNetwork,
+	// },
+	// {
+	// 	// Sync asset info from HaRT
+	// 	Name:     util.CronJobNames["hartSyncCron"],
+	// 	TrigType: cron.HOURLY,
+	// 	Job:      SyncAssetInfoFromHaRT,
+	// },
+	// {
+	// 	// Push changes to dron queen
+	// 	Name:     util.CronJobNames["droneQueenSyncCron"],
+	// 	Time:     10 * time.Minute,
+	// 	TrigType: cron.EVERY,
+	// 	Job:      pushToDroneQueen,
+	// },
+	// {
+	// 	// Report UFS metrics
+	// 	Name:     util.CronJobNames["InventoryMetricsReportCron"],
+	// 	Time:     5 * time.Minute,
+	// 	TrigType: cron.EVERY,
+	// 	Job:      reportUFSInventoryCronHandler,
+	// },
+	// {
+	// 	// Sync Goldeneye Data
+	// 	Name:     util.CronJobNames["goldeneyeDevicesSyncCron"],
+	// 	Time:     12 * time.Hour,
+	// 	TrigType: cron.EVERY,
+	// 	Job:      getGoldenEyeData,
+	// },
+	// {
+	// 	// Compare differences between Swarming label generators
+	// 	Name:     util.CronJobNames["SwarmingLabelsDiffCron"],
+	// 	Time:     5 * time.Minute,
+	// 	TrigType: cron.DAILY,
+	// 	Job:      swarmingLabelsDiffHandler,
+	// },
 	{
 		// Sync ENC bot configs
 		Name:     util.CronJobNames["encBotConfigSyncCron"],
-		Time:     24 * time.Hour, //TODO(gowriden) - Reduce time to every 5 minutes once completely implemented
+		Time:     30 * time.Second, //TODO(gowriden) - Reduce time to every 5 minutes once completely implemented
 		TrigType: cron.EVERY,
 		Job:      getEncBotConfigs,
 	},
