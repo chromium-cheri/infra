@@ -11,7 +11,7 @@ import (
 func crosRepairPlan() *Plan {
 	return &Plan{
 		CriticalActions: []string{
-			"Collect logs before repair",
+			"Collect logs and crashinfo before repair",
 			"Set state: repair_failed",
 			"dut_has_board_name",
 			"dut_has_model_name",
@@ -2666,9 +2666,21 @@ func crosRepairActions() map[string]*Action {
 			RunControl:             RunControl_ALWAYS_RUN,
 			AllowFailAfterRecovery: true,
 		},
+		"Collect logs and crashinfo before repair": {
+			// TODO (vkjoshi@): Also need to collect the crash dump.
+			Docs: []string{
+				"We collect any pre-existing logs before executing repairs on ",
+				"the DUT. Any failures with this initial log collection are ",
+				"not critical, and we will proceed with the actual DUT repair ",
+				"immediately after this.",
+			},
+			Dependencies: []string{
+				"Collect logs before repair",
+				"Collect dmesg before repair",
+			},
+			ExecName: "sample_pass",
+		},
 		"Collect logs before repair": {
-			// TODO (vkjoshi@): Also need to collect the crash dump,
-			// including dmesg.
 			Docs: []string{
 				"We collect any pre-existing logs before executing repairs on ",
 				"the DUT. Any failures with this initial log collection are ",
@@ -2685,6 +2697,18 @@ func crosRepairActions() map[string]*Action {
 				"src_type:dir",
 				"use_host_dir:true",
 				"dest_suffix:before_repair",
+			},
+			RunControl:             RunControl_RUN_ONCE,
+			AllowFailAfterRecovery: true,
+		},
+		"Collect dmesg before repair": {
+			Docs: []string{
+				"We collect the dmesg output before kicking-off the repair process.",
+			},
+			ExecName: "cros_dmesg",
+			ExecExtraArgs: []string{
+				"human_readable:false",
+				"create_crashinfo_dir:true",
 			},
 			RunControl:             RunControl_RUN_ONCE,
 			AllowFailAfterRecovery: true,
