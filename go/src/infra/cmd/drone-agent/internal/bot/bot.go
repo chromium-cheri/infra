@@ -15,6 +15,8 @@ import (
 	"path/filepath"
 	"time"
 
+	"github.com/containerd/cgroups"
+	specs "github.com/opencontainers/runtime-spec/specs-go"
 	"go.chromium.org/luci/common/errors"
 )
 
@@ -44,6 +46,7 @@ type Bot interface {
 
 type realBot struct {
 	config     Config
+	cgroup     cgroups.Cgroup
 	cmd        *exec.Cmd
 	logFile    *os.File
 	terminated chan struct{}
@@ -105,13 +108,34 @@ func (s Starter) Start(c Config) (b Bot, err error) {
 	if err := cmd.Start(); err != nil {
 		return nil, errors.Annotate(err, "start bot with %+v", c).Err()
 	}
-	log.Printf("Bot for %s started", c.BotID)
-	return realBot{
+	bot := realBot{
 		config:     c,
 		cmd:        cmd,
 		logFile:    f,
 		terminated: make(chan struct{}),
-	}, nil
+	}
+	control, err := addToCgroup(c.BotID, uint64(cmd.Process.Pid))
+	if err != nil {
+		bot.TerminateOrKill()
+		return nil, errors.Annotate(err, "start bot with %+v", c).Err()
+	}
+	bot.cgroup = control
+	log.Printf("Bot for %s started", c.BotID)
+	return bot, nil
+}
+
+// addToCgroup adds the bot process to its dedicated cgroup.
+func addToCgroup(botID string, pid uint64) (cgroups.Cgroup, error) {
+	control, err := cgroups.New(cgroups.V1, cgroups.NestedPath(botID), &specs.LinuxResources{})
+	if err != nil {
+		return nil, fmt.Errorf("add bot to cgroup: %s", err)
+	}
+
+	if err := control.AddProc(pid); err != nil {
+		control.Delete()
+		return nil, fmt.Errorf("add bot to cgroup: %s", err)
+	}
+	return control, nil
 }
 
 func (s Starter) downloadBotCode(c Config) error {
