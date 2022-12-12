@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fba0b0b2_632006d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-12-12T10:27:05Z",
+      "side": 1,
+      "message": "Otabek, this commit includes the change for collecting the dmesg before the repair.\n\nCan you please review this?",
+      "revId": "3827e7479b43e7e7a8dc249dc8e4f38146fa37e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
