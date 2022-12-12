@@ -16,6 +16,7 @@ import (
 	"time"
 
 	"github.com/containerd/cgroups"
+	specs "github.com/opencontainers/runtime-spec/specs-go"
 	"go.chromium.org/luci/common/errors"
 )
 
@@ -106,7 +107,7 @@ func (s Starter) Start(c Config) (b Bot, err error) {
 	if err := cmd.Start(); err != nil {
 		return nil, errors.Annotate(err, "start bot with %+v", c).Err()
 	}
-	if err := addToCgroup(c.BotID, uint64(cmd.Process.Pid)); err != nil {
+	if err := addToCgroup(c.BotID, uint64(cmd.Process.Pid), c.Resources); err != nil {
 		return nil, errors.Annotate(err, "start bot with %+v", c).Err()
 	}
 	log.Printf("Bot for %s started", c.BotID)
@@ -119,8 +120,8 @@ func (s Starter) Start(c Config) (b Bot, err error) {
 }
 
 // addToCgroup adds the bot process to its dedicated cgroup.
-func addToCgroup(botID string, pid uint64) error {
-	control, err := cgroups.New(cgroups.V1, cgroups.NestedPath(botID), &specs.LinuxResources{})
+func addToCgroup(botID string, pid uint64, resources *specs.LinuxResources) error {
+	control, err := cgroups.New(cgroups.V1, cgroups.NestedPath(botID), resources)
 	if err != nil {
 		return fmt.Errorf("add bot to cgroup: %s", err)
 	}
@@ -167,6 +168,8 @@ type Config struct {
 	// The parent directory should be writable to allow creation
 	// of the drain file.
 	WorkDirectory string
+	// The Linux compute resources (CPU, RAM, I/O, etc.) assigned to this bot.
+	Resources *specs.LinuxResources
 }
 
 func (c Config) drainFilePath() string {
