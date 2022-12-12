@@ -20,6 +20,7 @@ import (
 	"time"
 
 	"github.com/golang/protobuf/ptypes"
+	specs "github.com/opencontainers/runtime-spec/specs-go"
 	"go.chromium.org/luci/common/errors"
 
 	"infra/appengine/drone-queen/api"
@@ -56,6 +57,9 @@ type Agent struct {
 	Hive string
 	// botPrefix is used to prefix hostnames for bots.
 	BotPrefix string
+	// BotResources is the compute resources (CPU, RAM, disk I/O etc.) assigned
+	// to each of bot.
+	BotResources *specs.LinuxResources
 }
 
 // logger defines the logging interface used by Agent.
@@ -334,7 +338,7 @@ func (h hook) StartBot(dutID string) (bot.Bot, error) {
 		// may cause higher I/O.
 		h.a.log("Bot %v will use its own CIPD cache: %s", dutID, err)
 	}
-	b, err := h.a.StartBotFunc(h.botConfig(dutID, dir))
+	b, err := h.a.StartBotFunc(h.botConfig(dutID, dir, h.a.BotResources))
 	if err != nil {
 		_ = os.RemoveAll(dir)
 		return nil, errors.Annotate(err, "start bot %v", dutID).Err()
@@ -358,12 +362,13 @@ func (h hook) shareCIPDCacheWithBot(botDir string) error {
 }
 
 // botConfig returns a bot config for starting a Swarming bot.
-func (h hook) botConfig(dutID string, workDir string) bot.Config {
+func (h hook) botConfig(dutID string, workDir string, resources *specs.LinuxResources) bot.Config {
 	botID := h.a.BotPrefix + dutID
 	return bot.Config{
 		SwarmingURL:   h.a.SwarmingURL,
 		BotID:         botID,
 		WorkDirectory: workDir,
+		Resources:     resources,
 	}
 }
 
