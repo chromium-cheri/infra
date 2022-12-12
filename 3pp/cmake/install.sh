@@ -12,6 +12,9 @@ PREFIX="$1"
 mkdir cmake-build
 cd cmake-build
 
+# Note: windows-arm64 configuration will currently build a windows-amd64
+# binary to run in emulated mode.
+
 # Use the cmake in path to bootstrap cmak'ing cmake!
 # Force CMAKE_CXX_STANDARD to 14 because C++17 is buggy on gcc10.
 # See also: https://github.com/scikit-build/cmake-python-distributions/issues/221
