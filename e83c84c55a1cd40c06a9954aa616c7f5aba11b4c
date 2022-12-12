@@ -107,6 +107,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4cfdaccf_f61df40a",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-12-12T20:15:28Z",
+      "side": 1,
+      "message": "so that I removed that. I think fleet service team can file bug to me if you see these logs appear?",
+      "parentUuid": "c039ee09_4a7ed44b",
+      "range": {
+        "startLine": 51,
+        "startChar": 26,
+        "endLine": 51,
+        "endChar": 32
+      },
+      "revId": "e83c84c55a1cd40c06a9954aa616c7f5aba11b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "997e0ede_d0ec17c8",
         "filename": "go/src/infra/cros/cmd/fleet-tlw/main.go",
         "patchSetId": 9
