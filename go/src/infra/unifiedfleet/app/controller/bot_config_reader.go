@@ -223,6 +223,8 @@ func updateOwnershipForAssetByPrefix(ctx context.Context, prefix string, ownersh
 		findAndUpdateMachineOwnershipForPrefix(ctx, prefix, ownership)
 	case inventory.AssetTypeMachineLSE:
 		findAndUpdateMachineLSEOwnershipForPrefix(ctx, prefix, ownership)
+	case inventory.AssetTypeVM:
+		findAndUpdateVMOwnershipForPrefix(ctx, prefix, ownership)
 	default:
 		findAndUpdateOwnershipForPrefix(ctx, prefix, ownership)
 	}
@@ -247,6 +249,9 @@ func findAndUpdateOwnershipForPrefix(ctx context.Context,
 	found := findAndUpdateMachineOwnershipForPrefix(ctx, prefix, ownershipData)
 	if !found {
 		found = findAndUpdateMachineLSEOwnershipForPrefix(ctx, prefix, ownershipData)
+	}
+	if !found {
+		found = findAndUpdateVMOwnershipForPrefix(ctx, prefix, ownershipData)
 	}
 	return found
 }
@@ -280,6 +285,23 @@ func findAndUpdateMachineLSEOwnershipForPrefix(ctx context.Context,
 	botsIds := []string{}
 	for _, machineLSE := range entities {
 		botsIds = append(botsIds, machineLSE.GetName())
+	}
+	updateBotConfigForBotIds(ctx, botsIds, ownershipData)
+	return true
+}
+
+// Searches for machineLSE entities with names starting with the bot id prefix and
+// updates their ownership config
+func findAndUpdateVMOwnershipForPrefix(ctx context.Context,
+	prefix string, ownershipData *ufspb.OwnershipData) bool {
+	entities, _, err := inventory.ListVMsByIdPrefixSearch(ctx, -1, -1, "", prefix, true, nil)
+	if err != nil || len(entities) == 0 {
+		return false
+	}
+	logging.Infof(ctx, "Found %d VMs with id prefix %s", len(entities), prefix)
+	botsIds := []string{}
+	for _, vm := range entities {
+		botsIds = append(botsIds, vm.GetName())
 	}
 	updateBotConfigForBotIds(ctx, botsIds, ownershipData)
 	return true
