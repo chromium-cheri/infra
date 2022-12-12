@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-//go:build !windows
-// +build !windows
+//go:build linux
+// +build linux
 
 // Command drone-agent is the client that talks to the drone queen
 // service to provide Swarming bots for running tasks against test
