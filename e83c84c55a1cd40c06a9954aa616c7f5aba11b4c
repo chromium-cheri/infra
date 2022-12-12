@@ -16,6 +16,109 @@
       "message": "ping~",
       "revId": "e83c84c55a1cd40c06a9954aa616c7f5aba11b4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9391c80_edb47973",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-12-12T20:12:14Z",
+      "side": 1,
+      "message": "Overall LGTM. Just some minor comments. Will +1 after addressing them.",
+      "revId": "e83c84c55a1cd40c06a9954aa616c7f5aba11b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f1139be_111b56f3",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-12-12T20:12:14Z",
+      "side": 1,
+      "message": "nit: ideally be consistent with the help message of `proxy-ssh-key` above, e.g. \"Path to alternate SSH key for DUT. ...\"\nOr you can change the message of `proxy-ssh-key` to be consistent with `dut-ssh-key`.",
+      "range": {
+        "startLine": 25,
+        "startChar": 51,
+        "endLine": 25,
+        "endChar": 80
+      },
+      "revId": "e83c84c55a1cd40c06a9954aa616c7f5aba11b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a2e98eb_c400bf8f",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-12-12T20:12:14Z",
+      "side": 1,
+      "message": "Please highlight it\u0027s a ignoreable error, e.g., \"fleet-tlw: ignoring the alternate ssh key due to parse error: %s\".",
+      "range": {
+        "startLine": 51,
+        "startChar": 26,
+        "endLine": 51,
+        "endChar": 32
+      },
+      "revId": "e83c84c55a1cd40c06a9954aa616c7f5aba11b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "997e0ede_d0ec17c8",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-12-12T20:12:14Z",
+      "side": 1,
+      "message": "Please highlight the default/wellknown one will be used.",
+      "revId": "e83c84c55a1cd40c06a9954aa616c7f5aba11b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68b0b7f7_38e8c9a0",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/session.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-12-12T20:12:14Z",
+      "side": 1,
+      "message": "\".. additional .. alternate ...\", seems a little bit duplicated.",
+      "range": {
+        "startLine": 65,
+        "startChar": 7,
+        "endLine": 65,
+        "endChar": 17
+      },
+      "revId": "e83c84c55a1cd40c06a9954aa616c7f5aba11b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
