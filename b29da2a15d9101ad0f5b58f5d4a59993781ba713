@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fb032cc_dc481c17",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-12-12T22:26:38Z",
+      "side": 1,
+      "message": "Not sure how it got formatted that way. Fixed.",
+      "parentUuid": "a7ca1b9b_cf9d5f07",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 38
+      },
+      "revId": "b29da2a15d9101ad0f5b58f5d4a59993781ba713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea4f1bac_dd713667",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-12T19:32:54Z",
       "side": 1,
       "message": "Is this a linter thing? Seems like most of our methods use one line signatures.",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 224,
+        "endChar": 0
+      },
+      "revId": "b29da2a15d9101ad0f5b58f5d4a59993781ba713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc913e46_b99830c9",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-12-12T22:26:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea4f1bac_dd713667",
       "range": {
         "startLine": 222,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27f8f129_0dd4ce68",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-12-12T22:26:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3589899_c7108662",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 58
+      },
+      "revId": "b29da2a15d9101ad0f5b58f5d4a59993781ba713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3e53e8b_a6d9338b",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-12-12T19:32:54Z",
       "side": 1,
       "message": "Is this a linter thing? Seems like most of our methods use one line signatures.",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 246,
+        "endChar": 58
+      },
+      "revId": "b29da2a15d9101ad0f5b58f5d4a59993781ba713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9047e998_ca29e0f5",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-12-12T22:26:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3e53e8b_a6d9338b",
       "range": {
         "startLine": 245,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0e15fa9_ecd0d605",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-12-12T22:26:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8653cea_b14d20e3",
+      "range": {
+        "startLine": 262,
+        "startChar": 0,
+        "endLine": 263,
+        "endChar": 58
+      },
+      "revId": "b29da2a15d9101ad0f5b58f5d4a59993781ba713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70dbbac9_e740ff2a",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-12-12T19:32:54Z",
       "side": 1,
       "message": "Add `//` break between lines 87 and 88. Also keep this to 80-column wide.",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 117
+      },
+      "revId": "b29da2a15d9101ad0f5b58f5d4a59993781ba713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3474eac7_f1959e05",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/ownership.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-12-12T22:26:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70dbbac9_e740ff2a",
       "range": {
         "startLine": 88,
         "startChar": 0,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8620e78e_87c739c7",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/ownership.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-12-12T22:26:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdfeee5c_0ca7becf",
+      "range": {
+        "startLine": 98,
+        "startChar": 5,
+        "endLine": 98,
+        "endChar": 26
+      },
+      "revId": "b29da2a15d9101ad0f5b58f5d4a59993781ba713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2e5c93a_e3a76a70",
@@ -175,6 +343,30 @@
       "writtenOn": "2022-12-12T19:32:54Z",
       "side": 1,
       "message": "How often does this run? I think I recently ran into a problem with my List method because of `datastore.Run`. The issue seems to cause UFS outage. I\u0027m going to use `datastore.GetAll` to see if that helps. But just a caution here.",
+      "range": {
+        "startLine": 100,
+        "startChar": 7,
+        "endLine": 100,
+        "endChar": 20
+      },
+      "revId": "b29da2a15d9101ad0f5b58f5d4a59993781ba713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd5cdbc2_00fb5b2b",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/ownership.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-12-12T22:26:38Z",
+      "side": 1,
+      "message": "Probably every 10 minutes or so. How frequently did your query run when the outage happened?",
+      "parentUuid": "e2e5c93a_e3a76a70",
       "range": {
         "startLine": 100,
         "startChar": 7,
