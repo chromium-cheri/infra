@@ -33,6 +33,24 @@
       "message": "You can add `t.Parallel()` as the first statement in each subtest (t.Run) so the subtests can be parallelized.",
       "revId": "4f96e172a13c1ba7d4e1a952bb0b13c76a7dbeaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95665bbc_5891717b",
+        "filename": "go/src/infra/cmd/drone-agent/main_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2022-12-12T19:47:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78e1ab1c_9d1d1ab1",
+      "revId": "4f96e172a13c1ba7d4e1a952bb0b13c76a7dbeaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
