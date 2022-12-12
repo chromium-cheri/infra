@@ -17,6 +17,7 @@ import (
 )
 
 // TerminateOrKill implements Bot.
+// TODO(guocb): remove the cgroup created for the bot.
 func (b realBot) TerminateOrKill() error {
 	log.Printf("Terminating bot %s", b.config.BotID)
 	err := b.cmd.Process.Signal(unix.SIGTERM)

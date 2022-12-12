@@ -15,6 +15,7 @@ import (
 	"path/filepath"
 	"time"
 
+	"github.com/containerd/cgroups"
 	"go.chromium.org/luci/common/errors"
 )
 
@@ -105,6 +106,9 @@ func (s Starter) Start(c Config) (b Bot, err error) {
 	if err := cmd.Start(); err != nil {
 		return nil, errors.Annotate(err, "start bot with %+v", c).Err()
 	}
+	if err := addToCgroup(c.BotID, uint64(cmd.Process.Pid)); err != nil {
+		return nil, errors.Annotate(err, "start bot with %+v", c).Err()
+	}
 	log.Printf("Bot for %s started", c.BotID)
 	return realBot{
 		config:     c,
@@ -112,6 +116,19 @@ func (s Starter) Start(c Config) (b Bot, err error) {
 		logFile:    f,
 		terminated: make(chan struct{}),
 	}, nil
+}
+
+// addToCgroup adds the bot process to its dedicated cgroup.
+func addToCgroup(botID string, pid uint64) error {
+	control, err := cgroups.New(cgroups.V1, cgroups.NestedPath(botID), &specs.LinuxResources{})
+	if err != nil {
+		return fmt.Errorf("add bot to cgroup: %s", err)
+	}
+
+	if err := control.AddProc(pid); err != nil {
+		return fmt.Errorf("add bot to cgroup: %s", err)
+	}
+	return nil
 }
 
 func (s Starter) downloadBotCode(c Config) error {
