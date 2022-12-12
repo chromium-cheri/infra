@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11701199_af148a96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-12-12T19:36:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "529fd486_b723d550",
+      "revId": "081b915c46167931680125bc6594cf5bc2ebb261",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce76145b_b4e632a0",
@@ -58,6 +76,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "595c34dc_98154fb1",
+        "filename": "go/src/infra/tools/dirmd/cli/baserun.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-12-12T19:36:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce76145b_b4e632a0",
+      "range": {
+        "startLine": 34,
+        "startChar": 60,
+        "endLine": 34,
+        "endChar": 101
+      },
+      "revId": "081b915c46167931680125bc6594cf5bc2ebb261",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b8988ed_3afcd098",
+        "filename": "go/src/infra/tools/dirmd/cli/baserun.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-12-12T19:36:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce76145b_b4e632a0",
+      "range": {
+        "startLine": 34,
+        "startChar": 60,
+        "endLine": 34,
+        "endChar": 101
+      },
+      "revId": "081b915c46167931680125bc6594cf5bc2ebb261",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e277a8e3_a4c84223",
@@ -71,6 +137,30 @@
       "writtenOn": "2022-12-12T17:59:50Z",
       "side": 1,
       "message": "Nit: Add a short description of this on the exported fns.",
+      "range": {
+        "startLine": 68,
+        "startChar": 30,
+        "endLine": 68,
+        "endChar": 39
+      },
+      "revId": "081b915c46167931680125bc6594cf5bc2ebb261",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20c8c3a0_bf61e9dc",
+        "filename": "go/src/infra/tools/dirmd/read.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-12-12T19:36:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e277a8e3_a4c84223",
       "range": {
         "startLine": 68,
         "startChar": 30,
