@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "081b915c46167931680125bc6594cf5bc2ebb261",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "529fd486_b723d550",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2022-12-12T17:59:50Z",
+      "side": 1,
+      "message": "Do we need to update references to `ReadMapping` in this CL (https://source.corp.google.com/search?q\u003dReadMapping%5C(%20-f:dirmd\u0026sq\u003d\u0026ss\u003dpiper%2FGoogle%2Fchromium_infra:go%2Fsrc%2F)? Both can set `onlyDirmd` to be true.",
+      "revId": "081b915c46167931680125bc6594cf5bc2ebb261",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce76145b_b4e632a0",
+        "filename": "go/src/infra/tools/dirmd/cli/baserun.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2022-12-12T17:59:50Z",
+      "side": 1,
+      "message": "Nit: Can we add somewhere in the CLI docs that by default OWNERS files are read (this wasn\u0027t obvious to me).",
+      "range": {
+        "startLine": 34,
+        "startChar": 60,
+        "endLine": 34,
+        "endChar": 101
+      },
+      "revId": "081b915c46167931680125bc6594cf5bc2ebb261",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e277a8e3_a4c84223",
+        "filename": "go/src/infra/tools/dirmd/read.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2022-12-12T17:59:50Z",
+      "side": 1,
+      "message": "Nit: Add a short description of this on the exported fns.",
+      "range": {
+        "startLine": 68,
+        "startChar": 30,
+        "endLine": 68,
+        "endChar": 39
+      },
+      "revId": "081b915c46167931680125bc6594cf5bc2ebb261",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
