@@ -19,6 +19,8 @@ import (
 	status "google.golang.org/grpc/status"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	durationpb "google.golang.org/protobuf/types/known/durationpb"
+	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
 	sync "sync"
 )
@@ -30,14 +32,90 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-type LeaseVmRequest struct {
+// This is different than device features which are expressed in
+// requirements_eq. This is more about virtual, physical, or either initially.
+type DeviceType int32
+
+const (
+	DeviceType_DEVICE_TYPE_UNSPECIFIED DeviceType = 0
+	DeviceType_DEVICE_TYPE_VIRTUAL     DeviceType = 1 // This will grow, e.g. to include main lab physical devices.
+)
+
+// Enum value maps for DeviceType.
+var (
+	DeviceType_name = map[int32]string{
+		0: "DEVICE_TYPE_UNSPECIFIED",
+		1: "DEVICE_TYPE_VIRTUAL",
+	}
+	DeviceType_value = map[string]int32{
+		"DEVICE_TYPE_UNSPECIFIED": 0,
+		"DEVICE_TYPE_VIRTUAL":     1,
+	}
+)
+
+func (x DeviceType) Enum() *DeviceType {
+	p := new(DeviceType)
+	*p = x
+	return p
+}
+
+func (x DeviceType) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (DeviceType) Descriptor() protoreflect.EnumDescriptor {
+	return file_infra_vm_leaser_api_service_proto_enumTypes[0].Descriptor()
+}
+
+func (DeviceType) Type() protoreflect.EnumType {
+	return &file_infra_vm_leaser_api_service_proto_enumTypes[0]
+}
+
+func (x DeviceType) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use DeviceType.Descriptor instead.
+func (DeviceType) EnumDescriptor() ([]byte, []int) {
+	return file_infra_vm_leaser_api_service_proto_rawDescGZIP(), []int{0}
+}
+
+type LeaseDeviceRequest struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
+
+	// Generated on the client side, shared across retries but pseudo-unique
+	// across different logical requests. Requests with the same key will be
+	// treated as duplicate of original request, return the same response.
+	IdempotencyKey string `protobuf:"bytes,1,opt,name=idempotency_key,json=idempotencyKey,proto3" json:"idempotency_key,omitempty"`
+	// This is the final end user (can be human or robot). Useful for both
+	// debugging and analytics. For example for a tests triggered for a CL, this
+	// field could indicate the CL author as they are the end user.
+	//
+	// For direct invocations like CLI, this is enforced at first entry point but
+	// trusted from there.
+	//
+	// Not to be confused with LUCI auth which is done by the caller assuming the
+	// appropriate identity from a permissions perspective — like LUCI project.
+	OnBehalfOf string `protobuf:"bytes,2,opt,name=on_behalf_of,json=onBehalfOf,proto3" json:"on_behalf_of,omitempty"`
+	// This is the quota the end user is requesting to use. One user can have
+	// access to multiple quotas. For example, release, CQ, performance testing,
+	// etc.
+	QuotaId string `protobuf:"bytes,3,opt,name=quota_id,json=quotaId,proto3" json:"quota_id,omitempty"`
+	// Optional with a good default.
+	// Important to configure a good max (e.g. 10 min). This will put a ceiling on
+	// time wasted if the client dies.
+	LeaseDuration *durationpb.Duration `protobuf:"bytes,4,opt,name=lease_duration,json=leaseDuration,proto3" json:"lease_duration,omitempty"`
+	// The populated requirements will specify what kind of device manager
+	// returns. The client can populate both to indicate that they are ok with
+	// either a VM or Hardware DUT.
+	VmHostReqs         *VMRequirements       `protobuf:"bytes,5,opt,name=vm_host_reqs,json=vmHostReqs,proto3" json:"vm_host_reqs,omitempty"`
+	HardwareDeviceReqs *HardwareRequirements `protobuf:"bytes,6,opt,name=hardware_device_reqs,json=hardwareDeviceReqs,proto3" json:"hardware_device_reqs,omitempty"`
 }
 
-func (x *LeaseVmRequest) Reset() {
-	*x = LeaseVmRequest{}
+func (x *LeaseDeviceRequest) Reset() {
+	*x = LeaseDeviceRequest{}
 	if protoimpl.UnsafeEnabled {
 		mi := &file_infra_vm_leaser_api_service_proto_msgTypes[0]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -45,13 +123,13 @@ func (x *LeaseVmRequest) Reset() {
 	}
 }
 
-func (x *LeaseVmRequest) String() string {
+func (x *LeaseDeviceRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*LeaseVmRequest) ProtoMessage() {}
+func (*LeaseDeviceRequest) ProtoMessage() {}
 
-func (x *LeaseVmRequest) ProtoReflect() protoreflect.Message {
+func (x *LeaseDeviceRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_infra_vm_leaser_api_service_proto_msgTypes[0]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -63,21 +141,71 @@ func (x *LeaseVmRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use LeaseVmRequest.ProtoReflect.Descriptor instead.
-func (*LeaseVmRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use LeaseDeviceRequest.ProtoReflect.Descriptor instead.
+func (*LeaseDeviceRequest) Descriptor() ([]byte, []int) {
 	return file_infra_vm_leaser_api_service_proto_rawDescGZIP(), []int{0}
 }
 
-type LeaseVmResponse struct {
+func (x *LeaseDeviceRequest) GetIdempotencyKey() string {
+	if x != nil {
+		return x.IdempotencyKey
+	}
+	return ""
+}
+
+func (x *LeaseDeviceRequest) GetOnBehalfOf() string {
+	if x != nil {
+		return x.OnBehalfOf
+	}
+	return ""
+}
+
+func (x *LeaseDeviceRequest) GetQuotaId() string {
+	if x != nil {
+		return x.QuotaId
+	}
+	return ""
+}
+
+func (x *LeaseDeviceRequest) GetLeaseDuration() *durationpb.Duration {
+	if x != nil {
+		return x.LeaseDuration
+	}
+	return nil
+}
+
+func (x *LeaseDeviceRequest) GetVmHostReqs() *VMRequirements {
+	if x != nil {
+		return x.VmHostReqs
+	}
+	return nil
+}
+
+func (x *LeaseDeviceRequest) GetHardwareDeviceReqs() *HardwareRequirements {
+	if x != nil {
+		return x.HardwareDeviceReqs
+	}
+	return nil
+}
+
+type VMRequirements struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	LeaseId string `protobuf:"bytes,1,opt,name=lease_id,json=leaseId,proto3" json:"lease_id,omitempty"`
+	GceImage       string `protobuf:"bytes,1,opt,name=gce_image,json=gceImage,proto3" json:"gce_image,omitempty"`
+	GceRegion      string `protobuf:"bytes,2,opt,name=gce_region,json=gceRegion,proto3" json:"gce_region,omitempty"`
+	GceProject     string `protobuf:"bytes,3,opt,name=gce_project,json=gceProject,proto3" json:"gce_project,omitempty"`
+	GceNetwork     string `protobuf:"bytes,4,opt,name=gce_network,json=gceNetwork,proto3" json:"gce_network,omitempty"`
+	GceSubnet      string `protobuf:"bytes,5,opt,name=gce_subnet,json=gceSubnet,proto3" json:"gce_subnet,omitempty"`
+	GceMachineType string `protobuf:"bytes,6,opt,name=gce_machine_type,json=gceMachineType,proto3" json:"gce_machine_type,omitempty"`
+	GceScope       string `protobuf:"bytes,7,opt,name=gce_scope,json=gceScope,proto3" json:"gce_scope,omitempty"`
+	// Specified IP address for VM. If not, use ephemeral IP.
+	GceIpAddress string `protobuf:"bytes,8,opt,name=gce_ip_address,json=gceIpAddress,proto3" json:"gce_ip_address,omitempty"`
 }
 
-func (x *LeaseVmResponse) Reset() {
-	*x = LeaseVmResponse{}
+func (x *VMRequirements) Reset() {
+	*x = VMRequirements{}
 	if protoimpl.UnsafeEnabled {
 		mi := &file_infra_vm_leaser_api_service_proto_msgTypes[1]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -85,13 +213,13 @@ func (x *LeaseVmResponse) Reset() {
 	}
 }
 
-func (x *LeaseVmResponse) String() string {
+func (x *VMRequirements) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*LeaseVmResponse) ProtoMessage() {}
+func (*VMRequirements) ProtoMessage() {}
 
-func (x *LeaseVmResponse) ProtoReflect() protoreflect.Message {
+func (x *VMRequirements) ProtoReflect() protoreflect.Message {
 	mi := &file_infra_vm_leaser_api_service_proto_msgTypes[1]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -103,16 +231,290 @@ func (x *LeaseVmResponse) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use LeaseVmResponse.ProtoReflect.Descriptor instead.
-func (*LeaseVmResponse) Descriptor() ([]byte, []int) {
+// Deprecated: Use VMRequirements.ProtoReflect.Descriptor instead.
+func (*VMRequirements) Descriptor() ([]byte, []int) {
 	return file_infra_vm_leaser_api_service_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *LeaseVmResponse) GetLeaseId() string {
+func (x *VMRequirements) GetGceImage() string {
+	if x != nil {
+		return x.GceImage
+	}
+	return ""
+}
+
+func (x *VMRequirements) GetGceRegion() string {
+	if x != nil {
+		return x.GceRegion
+	}
+	return ""
+}
+
+func (x *VMRequirements) GetGceProject() string {
+	if x != nil {
+		return x.GceProject
+	}
+	return ""
+}
+
+func (x *VMRequirements) GetGceNetwork() string {
+	if x != nil {
+		return x.GceNetwork
+	}
+	return ""
+}
+
+func (x *VMRequirements) GetGceSubnet() string {
+	if x != nil {
+		return x.GceSubnet
+	}
+	return ""
+}
+
+func (x *VMRequirements) GetGceMachineType() string {
+	if x != nil {
+		return x.GceMachineType
+	}
+	return ""
+}
+
+func (x *VMRequirements) GetGceScope() string {
+	if x != nil {
+		return x.GceScope
+	}
+	return ""
+}
+
+func (x *VMRequirements) GetGceIpAddress() string {
+	if x != nil {
+		return x.GceIpAddress
+	}
+	return ""
+}
+
+type HardwareRequirements struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+}
+
+func (x *HardwareRequirements) Reset() {
+	*x = HardwareRequirements{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_infra_vm_leaser_api_service_proto_msgTypes[2]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *HardwareRequirements) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*HardwareRequirements) ProtoMessage() {}
+
+func (x *HardwareRequirements) ProtoReflect() protoreflect.Message {
+	mi := &file_infra_vm_leaser_api_service_proto_msgTypes[2]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use HardwareRequirements.ProtoReflect.Descriptor instead.
+func (*HardwareRequirements) Descriptor() ([]byte, []int) {
+	return file_infra_vm_leaser_api_service_proto_rawDescGZIP(), []int{2}
+}
+
+type DeviceAddress struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	// IP address of the device.
+	// For physical DUTs is can be a hostname.
+	Host string `protobuf:"bytes,1,opt,name=host,proto3" json:"host,omitempty"`
+	Port int32  `protobuf:"varint,2,opt,name=port,proto3" json:"port,omitempty"`
+}
+
+func (x *DeviceAddress) Reset() {
+	*x = DeviceAddress{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_infra_vm_leaser_api_service_proto_msgTypes[3]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *DeviceAddress) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeviceAddress) ProtoMessage() {}
+
+func (x *DeviceAddress) ProtoReflect() protoreflect.Message {
+	mi := &file_infra_vm_leaser_api_service_proto_msgTypes[3]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeviceAddress.ProtoReflect.Descriptor instead.
+func (*DeviceAddress) Descriptor() ([]byte, []int) {
+	return file_infra_vm_leaser_api_service_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *DeviceAddress) GetHost() string {
+	if x != nil {
+		return x.Host
+	}
+	return ""
+}
+
+func (x *DeviceAddress) GetPort() int32 {
+	if x != nil {
+		return x.Port
+	}
+	return 0
+}
+
+type Device struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	// In the case of VMs, device_id could be the GCE instance but the address
+	// would not be the same. For physical DUTs we use the IDs we get from UFS.
+	Id      string         `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Address *DeviceAddress `protobuf:"bytes,2,opt,name=address,proto3" json:"address,omitempty"`
+	Type    DeviceType     `protobuf:"varint,3,opt,name=type,proto3,enum=vm_leaser.api.DeviceType" json:"type,omitempty"`
+}
+
+func (x *Device) Reset() {
+	*x = Device{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_infra_vm_leaser_api_service_proto_msgTypes[4]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *Device) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Device) ProtoMessage() {}
+
+func (x *Device) ProtoReflect() protoreflect.Message {
+	mi := &file_infra_vm_leaser_api_service_proto_msgTypes[4]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Device.ProtoReflect.Descriptor instead.
+func (*Device) Descriptor() ([]byte, []int) {
+	return file_infra_vm_leaser_api_service_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *Device) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *Device) GetAddress() *DeviceAddress {
+	if x != nil {
+		return x.Address
+	}
+	return nil
+}
+
+func (x *Device) GetType() DeviceType {
+	if x != nil {
+		return x.Type
+	}
+	return DeviceType_DEVICE_TYPE_UNSPECIFIED
+}
+
+type LeaseDeviceResponse struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	// Relevant information for the lease.
+	LeaseId string  `protobuf:"bytes,1,opt,name=lease_id,json=leaseId,proto3" json:"lease_id,omitempty"`
+	Device  *Device `protobuf:"bytes,2,opt,name=device,proto3" json:"device,omitempty"`
+	// Client is responsible for extending the lease as needed.
+	ExpirationTime *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=expiration_time,json=expirationTime,proto3" json:"expiration_time,omitempty"`
+}
+
+func (x *LeaseDeviceResponse) Reset() {
+	*x = LeaseDeviceResponse{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_infra_vm_leaser_api_service_proto_msgTypes[5]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *LeaseDeviceResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LeaseDeviceResponse) ProtoMessage() {}
+
+func (x *LeaseDeviceResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_infra_vm_leaser_api_service_proto_msgTypes[5]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LeaseDeviceResponse.ProtoReflect.Descriptor instead.
+func (*LeaseDeviceResponse) Descriptor() ([]byte, []int) {
+	return file_infra_vm_leaser_api_service_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *LeaseDeviceResponse) GetLeaseId() string {
 	if x != nil {
 		return x.LeaseId
 	}
 	return ""
+}
+
+func (x *LeaseDeviceResponse) GetDevice() *Device {
+	if x != nil {
+		return x.Device
+	}
+	return nil
+}
+
+func (x *LeaseDeviceResponse) GetExpirationTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ExpirationTime
+	}
+	return nil
 }
 
 type ExtendLeaseRequest struct {
@@ -120,13 +522,18 @@ type ExtendLeaseRequest struct {
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
+	// Original lease_id obtained when the lease was created.
 	LeaseId string `protobuf:"bytes,1,opt,name=lease_id,json=leaseId,proto3" json:"lease_id,omitempty"`
+	// Important to configure a good lifetime max for leases can not be extended
+	// indefinitely. It is also important to ensure same limits as those for
+	// LeaseDeviceRequest.duration.
+	ExtendDuration *durationpb.Duration `protobuf:"bytes,2,opt,name=extend_duration,json=extendDuration,proto3" json:"extend_duration,omitempty"`
 }
 
 func (x *ExtendLeaseRequest) Reset() {
 	*x = ExtendLeaseRequest{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_infra_vm_leaser_api_service_proto_msgTypes[2]
+		mi := &file_infra_vm_leaser_api_service_proto_msgTypes[6]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -139,7 +546,7 @@ func (x *ExtendLeaseRequest) String() string {
 func (*ExtendLeaseRequest) ProtoMessage() {}
 
 func (x *ExtendLeaseRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_infra_vm_leaser_api_service_proto_msgTypes[2]
+	mi := &file_infra_vm_leaser_api_service_proto_msgTypes[6]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -152,7 +559,7 @@ func (x *ExtendLeaseRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExtendLeaseRequest.ProtoReflect.Descriptor instead.
 func (*ExtendLeaseRequest) Descriptor() ([]byte, []int) {
-	return file_infra_vm_leaser_api_service_proto_rawDescGZIP(), []int{2}
+	return file_infra_vm_leaser_api_service_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *ExtendLeaseRequest) GetLeaseId() string {
@@ -162,16 +569,26 @@ func (x *ExtendLeaseRequest) GetLeaseId() string {
 	return ""
 }
 
+func (x *ExtendLeaseRequest) GetExtendDuration() *durationpb.Duration {
+	if x != nil {
+		return x.ExtendDuration
+	}
+	return nil
+}
+
 type ExtendLeaseResponse struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
+
+	LeaseId        string                 `protobuf:"bytes,1,opt,name=lease_id,json=leaseId,proto3" json:"lease_id,omitempty"`
+	ExpirationTime *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=expiration_time,json=expirationTime,proto3" json:"expiration_time,omitempty"`
 }
 
 func (x *ExtendLeaseResponse) Reset() {
 	*x = ExtendLeaseResponse{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_infra_vm_leaser_api_service_proto_msgTypes[3]
+		mi := &file_infra_vm_leaser_api_service_proto_msgTypes[7]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -184,7 +601,7 @@ func (x *ExtendLeaseResponse) String() string {
 func (*ExtendLeaseResponse) ProtoMessage() {}
 
 func (x *ExtendLeaseResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_infra_vm_leaser_api_service_proto_msgTypes[3]
+	mi := &file_infra_vm_leaser_api_service_proto_msgTypes[7]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -197,10 +614,24 @@ func (x *ExtendLeaseResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExtendLeaseResponse.ProtoReflect.Descriptor instead.
 func (*ExtendLeaseResponse) Descriptor() ([]byte, []int) {
-	return file_infra_vm_leaser_api_service_proto_rawDescGZIP(), []int{3}
+	return file_infra_vm_leaser_api_service_proto_rawDescGZIP(), []int{7}
 }
 
-type ReleaseVmRequest struct {
+func (x *ExtendLeaseResponse) GetLeaseId() string {
+	if x != nil {
+		return x.LeaseId
+	}
+	return ""
+}
+
+func (x *ExtendLeaseResponse) GetExpirationTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ExpirationTime
+	}
+	return nil
+}
+
+type ReleaseDeviceRequest struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
@@ -208,23 +639,23 @@ type ReleaseVmRequest struct {
 	LeaseId string `protobuf:"bytes,1,opt,name=lease_id,json=leaseId,proto3" json:"lease_id,omitempty"`
 }
 
-func (x *ReleaseVmRequest) Reset() {
-	*x = ReleaseVmRequest{}
+func (x *ReleaseDeviceRequest) Reset() {
+	*x = ReleaseDeviceRequest{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_infra_vm_leaser_api_service_proto_msgTypes[4]
+		mi := &file_infra_vm_leaser_api_service_proto_msgTypes[8]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
 }
 
-func (x *ReleaseVmRequest) String() string {
+func (x *ReleaseDeviceRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*ReleaseVmRequest) ProtoMessage() {}
+func (*ReleaseDeviceRequest) ProtoMessage() {}
 
-func (x *ReleaseVmRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_infra_vm_leaser_api_service_proto_msgTypes[4]
+func (x *ReleaseDeviceRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_infra_vm_leaser_api_service_proto_msgTypes[8]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -235,41 +666,43 @@ func (x *ReleaseVmRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use ReleaseVmRequest.ProtoReflect.Descriptor instead.
-func (*ReleaseVmRequest) Descriptor() ([]byte, []int) {
-	return file_infra_vm_leaser_api_service_proto_rawDescGZIP(), []int{4}
+// Deprecated: Use ReleaseDeviceRequest.ProtoReflect.Descriptor instead.
+func (*ReleaseDeviceRequest) Descriptor() ([]byte, []int) {
+	return file_infra_vm_leaser_api_service_proto_rawDescGZIP(), []int{8}
 }
 
-func (x *ReleaseVmRequest) GetLeaseId() string {
+func (x *ReleaseDeviceRequest) GetLeaseId() string {
 	if x != nil {
 		return x.LeaseId
 	}
 	return ""
 }
 
-type ReleaseVmResponse struct {
+type ReleaseDeviceResponse struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
+
+	LeaseId string `protobuf:"bytes,1,opt,name=lease_id,json=leaseId,proto3" json:"lease_id,omitempty"`
 }
 
-func (x *ReleaseVmResponse) Reset() {
-	*x = ReleaseVmResponse{}
+func (x *ReleaseDeviceResponse) Reset() {
+	*x = ReleaseDeviceResponse{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_infra_vm_leaser_api_service_proto_msgTypes[5]
+		mi := &file_infra_vm_leaser_api_service_proto_msgTypes[9]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
 }
 
-func (x *ReleaseVmResponse) String() string {
+func (x *ReleaseDeviceResponse) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*ReleaseVmResponse) ProtoMessage() {}
+func (*ReleaseDeviceResponse) ProtoMessage() {}
 
-func (x *ReleaseVmResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_infra_vm_leaser_api_service_proto_msgTypes[5]
+func (x *ReleaseDeviceResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_infra_vm_leaser_api_service_proto_msgTypes[9]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -280,9 +713,16 @@ func (x *ReleaseVmResponse) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use ReleaseVmResponse.ProtoReflect.Descriptor instead.
-func (*ReleaseVmResponse) Descriptor() ([]byte, []int) {
-	return file_infra_vm_leaser_api_service_proto_rawDescGZIP(), []int{5}
+// Deprecated: Use ReleaseDeviceResponse.ProtoReflect.Descriptor instead.
+func (*ReleaseDeviceResponse) Descriptor() ([]byte, []int) {
+	return file_infra_vm_leaser_api_service_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *ReleaseDeviceResponse) GetLeaseId() string {
+	if x != nil {
+		return x.LeaseId
+	}
+	return ""
 }
 
 var File_infra_vm_leaser_api_service_proto protoreflect.FileDescriptor
@@ -291,39 +731,120 @@ var file_infra_vm_leaser_api_service_proto_rawDesc = []byte{
 	0x0a, 0x21, 0x69, 0x6e, 0x66, 0x72, 0x61, 0x2f, 0x76, 0x6d, 0x5f, 0x6c, 0x65, 0x61, 0x73, 0x65,
 	0x72, 0x2f, 0x61, 0x70, 0x69, 0x2f, 0x73, 0x65, 0x72, 0x76, 0x69, 0x63, 0x65, 0x2e, 0x70, 0x72,
 	0x6f, 0x74, 0x6f, 0x12, 0x0d, 0x76, 0x6d, 0x5f, 0x6c, 0x65, 0x61, 0x73, 0x65, 0x72, 0x2e, 0x61,
-	0x70, 0x69, 0x22, 0x10, 0x0a, 0x0e, 0x4c, 0x65, 0x61, 0x73, 0x65, 0x56, 0x6d, 0x52, 0x65, 0x71,
-	0x75, 0x65, 0x73, 0x74, 0x22, 0x2c, 0x0a, 0x0f, 0x4c, 0x65, 0x61, 0x73, 0x65, 0x56, 0x6d, 0x52,
-	0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x19, 0x0a, 0x08, 0x6c, 0x65, 0x61, 0x73, 0x65,
-	0x5f, 0x69, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x07, 0x6c, 0x65, 0x61, 0x73, 0x65,
-	0x49, 0x64, 0x22, 0x2f, 0x0a, 0x12, 0x45, 0x78, 0x74, 0x65, 0x6e, 0x64, 0x4c, 0x65, 0x61, 0x73,
-	0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12, 0x19, 0x0a, 0x08, 0x6c, 0x65, 0x61, 0x73,
+	0x70, 0x69, 0x1a, 0x1e, 0x67, 0x6f, 0x6f, 0x67, 0x6c, 0x65, 0x2f, 0x70, 0x72, 0x6f, 0x74, 0x6f,
+	0x62, 0x75, 0x66, 0x2f, 0x64, 0x75, 0x72, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x2e, 0x70, 0x72, 0x6f,
+	0x74, 0x6f, 0x1a, 0x1f, 0x67, 0x6f, 0x6f, 0x67, 0x6c, 0x65, 0x2f, 0x70, 0x72, 0x6f, 0x74, 0x6f,
+	0x62, 0x75, 0x66, 0x2f, 0x74, 0x69, 0x6d, 0x65, 0x73, 0x74, 0x61, 0x6d, 0x70, 0x2e, 0x70, 0x72,
+	0x6f, 0x74, 0x6f, 0x22, 0xd4, 0x02, 0x0a, 0x12, 0x4c, 0x65, 0x61, 0x73, 0x65, 0x44, 0x65, 0x76,
+	0x69, 0x63, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12, 0x27, 0x0a, 0x0f, 0x69, 0x64,
+	0x65, 0x6d, 0x70, 0x6f, 0x74, 0x65, 0x6e, 0x63, 0x79, 0x5f, 0x6b, 0x65, 0x79, 0x18, 0x01, 0x20,
+	0x01, 0x28, 0x09, 0x52, 0x0e, 0x69, 0x64, 0x65, 0x6d, 0x70, 0x6f, 0x74, 0x65, 0x6e, 0x63, 0x79,
+	0x4b, 0x65, 0x79, 0x12, 0x20, 0x0a, 0x0c, 0x6f, 0x6e, 0x5f, 0x62, 0x65, 0x68, 0x61, 0x6c, 0x66,
+	0x5f, 0x6f, 0x66, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x52, 0x0a, 0x6f, 0x6e, 0x42, 0x65, 0x68,
+	0x61, 0x6c, 0x66, 0x4f, 0x66, 0x12, 0x19, 0x0a, 0x08, 0x71, 0x75, 0x6f, 0x74, 0x61, 0x5f, 0x69,
+	0x64, 0x18, 0x03, 0x20, 0x01, 0x28, 0x09, 0x52, 0x07, 0x71, 0x75, 0x6f, 0x74, 0x61, 0x49, 0x64,
+	0x12, 0x40, 0x0a, 0x0e, 0x6c, 0x65, 0x61, 0x73, 0x65, 0x5f, 0x64, 0x75, 0x72, 0x61, 0x74, 0x69,
+	0x6f, 0x6e, 0x18, 0x04, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x19, 0x2e, 0x67, 0x6f, 0x6f, 0x67, 0x6c,
+	0x65, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x62, 0x75, 0x66, 0x2e, 0x44, 0x75, 0x72, 0x61, 0x74,
+	0x69, 0x6f, 0x6e, 0x52, 0x0d, 0x6c, 0x65, 0x61, 0x73, 0x65, 0x44, 0x75, 0x72, 0x61, 0x74, 0x69,
+	0x6f, 0x6e, 0x12, 0x3f, 0x0a, 0x0c, 0x76, 0x6d, 0x5f, 0x68, 0x6f, 0x73, 0x74, 0x5f, 0x72, 0x65,
+	0x71, 0x73, 0x18, 0x05, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x1d, 0x2e, 0x76, 0x6d, 0x5f, 0x6c, 0x65,
+	0x61, 0x73, 0x65, 0x72, 0x2e, 0x61, 0x70, 0x69, 0x2e, 0x56, 0x4d, 0x52, 0x65, 0x71, 0x75, 0x69,
+	0x72, 0x65, 0x6d, 0x65, 0x6e, 0x74, 0x73, 0x52, 0x0a, 0x76, 0x6d, 0x48, 0x6f, 0x73, 0x74, 0x52,
+	0x65, 0x71, 0x73, 0x12, 0x55, 0x0a, 0x14, 0x68, 0x61, 0x72, 0x64, 0x77, 0x61, 0x72, 0x65, 0x5f,
+	0x64, 0x65, 0x76, 0x69, 0x63, 0x65, 0x5f, 0x72, 0x65, 0x71, 0x73, 0x18, 0x06, 0x20, 0x01, 0x28,
+	0x0b, 0x32, 0x23, 0x2e, 0x76, 0x6d, 0x5f, 0x6c, 0x65, 0x61, 0x73, 0x65, 0x72, 0x2e, 0x61, 0x70,
+	0x69, 0x2e, 0x48, 0x61, 0x72, 0x64, 0x77, 0x61, 0x72, 0x65, 0x52, 0x65, 0x71, 0x75, 0x69, 0x72,
+	0x65, 0x6d, 0x65, 0x6e, 0x74, 0x73, 0x52, 0x12, 0x68, 0x61, 0x72, 0x64, 0x77, 0x61, 0x72, 0x65,
+	0x44, 0x65, 0x76, 0x69, 0x63, 0x65, 0x52, 0x65, 0x71, 0x73, 0x22, 0x9a, 0x02, 0x0a, 0x0e, 0x56,
+	0x4d, 0x52, 0x65, 0x71, 0x75, 0x69, 0x72, 0x65, 0x6d, 0x65, 0x6e, 0x74, 0x73, 0x12, 0x1b, 0x0a,
+	0x09, 0x67, 0x63, 0x65, 0x5f, 0x69, 0x6d, 0x61, 0x67, 0x65, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09,
+	0x52, 0x08, 0x67, 0x63, 0x65, 0x49, 0x6d, 0x61, 0x67, 0x65, 0x12, 0x1d, 0x0a, 0x0a, 0x67, 0x63,
+	0x65, 0x5f, 0x72, 0x65, 0x67, 0x69, 0x6f, 0x6e, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x52, 0x09,
+	0x67, 0x63, 0x65, 0x52, 0x65, 0x67, 0x69, 0x6f, 0x6e, 0x12, 0x1f, 0x0a, 0x0b, 0x67, 0x63, 0x65,
+	0x5f, 0x70, 0x72, 0x6f, 0x6a, 0x65, 0x63, 0x74, 0x18, 0x03, 0x20, 0x01, 0x28, 0x09, 0x52, 0x0a,
+	0x67, 0x63, 0x65, 0x50, 0x72, 0x6f, 0x6a, 0x65, 0x63, 0x74, 0x12, 0x1f, 0x0a, 0x0b, 0x67, 0x63,
+	0x65, 0x5f, 0x6e, 0x65, 0x74, 0x77, 0x6f, 0x72, 0x6b, 0x18, 0x04, 0x20, 0x01, 0x28, 0x09, 0x52,
+	0x0a, 0x67, 0x63, 0x65, 0x4e, 0x65, 0x74, 0x77, 0x6f, 0x72, 0x6b, 0x12, 0x1d, 0x0a, 0x0a, 0x67,
+	0x63, 0x65, 0x5f, 0x73, 0x75, 0x62, 0x6e, 0x65, 0x74, 0x18, 0x05, 0x20, 0x01, 0x28, 0x09, 0x52,
+	0x09, 0x67, 0x63, 0x65, 0x53, 0x75, 0x62, 0x6e, 0x65, 0x74, 0x12, 0x28, 0x0a, 0x10, 0x67, 0x63,
+	0x65, 0x5f, 0x6d, 0x61, 0x63, 0x68, 0x69, 0x6e, 0x65, 0x5f, 0x74, 0x79, 0x70, 0x65, 0x18, 0x06,
+	0x20, 0x01, 0x28, 0x09, 0x52, 0x0e, 0x67, 0x63, 0x65, 0x4d, 0x61, 0x63, 0x68, 0x69, 0x6e, 0x65,
+	0x54, 0x79, 0x70, 0x65, 0x12, 0x1b, 0x0a, 0x09, 0x67, 0x63, 0x65, 0x5f, 0x73, 0x63, 0x6f, 0x70,
+	0x65, 0x18, 0x07, 0x20, 0x01, 0x28, 0x09, 0x52, 0x08, 0x67, 0x63, 0x65, 0x53, 0x63, 0x6f, 0x70,
+	0x65, 0x12, 0x24, 0x0a, 0x0e, 0x67, 0x63, 0x65, 0x5f, 0x69, 0x70, 0x5f, 0x61, 0x64, 0x64, 0x72,
+	0x65, 0x73, 0x73, 0x18, 0x08, 0x20, 0x01, 0x28, 0x09, 0x52, 0x0c, 0x67, 0x63, 0x65, 0x49, 0x70,
+	0x41, 0x64, 0x64, 0x72, 0x65, 0x73, 0x73, 0x22, 0x16, 0x0a, 0x14, 0x48, 0x61, 0x72, 0x64, 0x77,
+	0x61, 0x72, 0x65, 0x52, 0x65, 0x71, 0x75, 0x69, 0x72, 0x65, 0x6d, 0x65, 0x6e, 0x74, 0x73, 0x22,
+	0x37, 0x0a, 0x0d, 0x44, 0x65, 0x76, 0x69, 0x63, 0x65, 0x41, 0x64, 0x64, 0x72, 0x65, 0x73, 0x73,
+	0x12, 0x12, 0x0a, 0x04, 0x68, 0x6f, 0x73, 0x74, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x04,
+	0x68, 0x6f, 0x73, 0x74, 0x12, 0x12, 0x0a, 0x04, 0x70, 0x6f, 0x72, 0x74, 0x18, 0x02, 0x20, 0x01,
+	0x28, 0x05, 0x52, 0x04, 0x70, 0x6f, 0x72, 0x74, 0x22, 0x7f, 0x0a, 0x06, 0x44, 0x65, 0x76, 0x69,
+	0x63, 0x65, 0x12, 0x0e, 0x0a, 0x02, 0x69, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x02,
+	0x69, 0x64, 0x12, 0x36, 0x0a, 0x07, 0x61, 0x64, 0x64, 0x72, 0x65, 0x73, 0x73, 0x18, 0x02, 0x20,
+	0x01, 0x28, 0x0b, 0x32, 0x1c, 0x2e, 0x76, 0x6d, 0x5f, 0x6c, 0x65, 0x61, 0x73, 0x65, 0x72, 0x2e,
+	0x61, 0x70, 0x69, 0x2e, 0x44, 0x65, 0x76, 0x69, 0x63, 0x65, 0x41, 0x64, 0x64, 0x72, 0x65, 0x73,
+	0x73, 0x52, 0x07, 0x61, 0x64, 0x64, 0x72, 0x65, 0x73, 0x73, 0x12, 0x2d, 0x0a, 0x04, 0x74, 0x79,
+	0x70, 0x65, 0x18, 0x03, 0x20, 0x01, 0x28, 0x0e, 0x32, 0x19, 0x2e, 0x76, 0x6d, 0x5f, 0x6c, 0x65,
+	0x61, 0x73, 0x65, 0x72, 0x2e, 0x61, 0x70, 0x69, 0x2e, 0x44, 0x65, 0x76, 0x69, 0x63, 0x65, 0x54,
+	0x79, 0x70, 0x65, 0x52, 0x04, 0x74, 0x79, 0x70, 0x65, 0x22, 0xa4, 0x01, 0x0a, 0x13, 0x4c, 0x65,
+	0x61, 0x73, 0x65, 0x44, 0x65, 0x76, 0x69, 0x63, 0x65, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73,
+	0x65, 0x12, 0x19, 0x0a, 0x08, 0x6c, 0x65, 0x61, 0x73, 0x65, 0x5f, 0x69, 0x64, 0x18, 0x01, 0x20,
+	0x01, 0x28, 0x09, 0x52, 0x07, 0x6c, 0x65, 0x61, 0x73, 0x65, 0x49, 0x64, 0x12, 0x2d, 0x0a, 0x06,
+	0x64, 0x65, 0x76, 0x69, 0x63, 0x65, 0x18, 0x02, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x15, 0x2e, 0x76,
+	0x6d, 0x5f, 0x6c, 0x65, 0x61, 0x73, 0x65, 0x72, 0x2e, 0x61, 0x70, 0x69, 0x2e, 0x44, 0x65, 0x76,
+	0x69, 0x63, 0x65, 0x52, 0x06, 0x64, 0x65, 0x76, 0x69, 0x63, 0x65, 0x12, 0x43, 0x0a, 0x0f, 0x65,
+	0x78, 0x70, 0x69, 0x72, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x5f, 0x74, 0x69, 0x6d, 0x65, 0x18, 0x03,
+	0x20, 0x01, 0x28, 0x0b, 0x32, 0x1a, 0x2e, 0x67, 0x6f, 0x6f, 0x67, 0x6c, 0x65, 0x2e, 0x70, 0x72,
+	0x6f, 0x74, 0x6f, 0x62, 0x75, 0x66, 0x2e, 0x54, 0x69, 0x6d, 0x65, 0x73, 0x74, 0x61, 0x6d, 0x70,
+	0x52, 0x0e, 0x65, 0x78, 0x70, 0x69, 0x72, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x54, 0x69, 0x6d, 0x65,
+	0x22, 0x73, 0x0a, 0x12, 0x45, 0x78, 0x74, 0x65, 0x6e, 0x64, 0x4c, 0x65, 0x61, 0x73, 0x65, 0x52,
+	0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12, 0x19, 0x0a, 0x08, 0x6c, 0x65, 0x61, 0x73, 0x65, 0x5f,
+	0x69, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x07, 0x6c, 0x65, 0x61, 0x73, 0x65, 0x49,
+	0x64, 0x12, 0x42, 0x0a, 0x0f, 0x65, 0x78, 0x74, 0x65, 0x6e, 0x64, 0x5f, 0x64, 0x75, 0x72, 0x61,
+	0x74, 0x69, 0x6f, 0x6e, 0x18, 0x02, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x19, 0x2e, 0x67, 0x6f, 0x6f,
+	0x67, 0x6c, 0x65, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x62, 0x75, 0x66, 0x2e, 0x44, 0x75, 0x72,
+	0x61, 0x74, 0x69, 0x6f, 0x6e, 0x52, 0x0e, 0x65, 0x78, 0x74, 0x65, 0x6e, 0x64, 0x44, 0x75, 0x72,
+	0x61, 0x74, 0x69, 0x6f, 0x6e, 0x22, 0x75, 0x0a, 0x13, 0x45, 0x78, 0x74, 0x65, 0x6e, 0x64, 0x4c,
+	0x65, 0x61, 0x73, 0x65, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x19, 0x0a, 0x08,
+	0x6c, 0x65, 0x61, 0x73, 0x65, 0x5f, 0x69, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x07,
+	0x6c, 0x65, 0x61, 0x73, 0x65, 0x49, 0x64, 0x12, 0x43, 0x0a, 0x0f, 0x65, 0x78, 0x70, 0x69, 0x72,
+	0x61, 0x74, 0x69, 0x6f, 0x6e, 0x5f, 0x74, 0x69, 0x6d, 0x65, 0x18, 0x02, 0x20, 0x01, 0x28, 0x0b,
+	0x32, 0x1a, 0x2e, 0x67, 0x6f, 0x6f, 0x67, 0x6c, 0x65, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x62,
+	0x75, 0x66, 0x2e, 0x54, 0x69, 0x6d, 0x65, 0x73, 0x74, 0x61, 0x6d, 0x70, 0x52, 0x0e, 0x65, 0x78,
+	0x70, 0x69, 0x72, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x54, 0x69, 0x6d, 0x65, 0x22, 0x31, 0x0a, 0x14,
+	0x52, 0x65, 0x6c, 0x65, 0x61, 0x73, 0x65, 0x44, 0x65, 0x76, 0x69, 0x63, 0x65, 0x52, 0x65, 0x71,
+	0x75, 0x65, 0x73, 0x74, 0x12, 0x19, 0x0a, 0x08, 0x6c, 0x65, 0x61, 0x73, 0x65, 0x5f, 0x69, 0x64,
+	0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x07, 0x6c, 0x65, 0x61, 0x73, 0x65, 0x49, 0x64, 0x22,
+	0x32, 0x0a, 0x15, 0x52, 0x65, 0x6c, 0x65, 0x61, 0x73, 0x65, 0x44, 0x65, 0x76, 0x69, 0x63, 0x65,
+	0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x19, 0x0a, 0x08, 0x6c, 0x65, 0x61, 0x73,
 	0x65, 0x5f, 0x69, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x07, 0x6c, 0x65, 0x61, 0x73,
-	0x65, 0x49, 0x64, 0x22, 0x15, 0x0a, 0x13, 0x45, 0x78, 0x74, 0x65, 0x6e, 0x64, 0x4c, 0x65, 0x61,
-	0x73, 0x65, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x22, 0x2d, 0x0a, 0x10, 0x52, 0x65,
-	0x6c, 0x65, 0x61, 0x73, 0x65, 0x56, 0x6d, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12, 0x19,
-	0x0a, 0x08, 0x6c, 0x65, 0x61, 0x73, 0x65, 0x5f, 0x69, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09,
-	0x52, 0x07, 0x6c, 0x65, 0x61, 0x73, 0x65, 0x49, 0x64, 0x22, 0x13, 0x0a, 0x11, 0x52, 0x65, 0x6c,
-	0x65, 0x61, 0x73, 0x65, 0x56, 0x6d, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x32, 0x87,
-	0x02, 0x0a, 0x0f, 0x56, 0x6d, 0x4c, 0x65, 0x61, 0x73, 0x65, 0x72, 0x53, 0x65, 0x72, 0x76, 0x69,
-	0x63, 0x65, 0x12, 0x4a, 0x0a, 0x07, 0x4c, 0x65, 0x61, 0x73, 0x65, 0x56, 0x6d, 0x12, 0x1d, 0x2e,
+	0x65, 0x49, 0x64, 0x2a, 0x42, 0x0a, 0x0a, 0x44, 0x65, 0x76, 0x69, 0x63, 0x65, 0x54, 0x79, 0x70,
+	0x65, 0x12, 0x1b, 0x0a, 0x17, 0x44, 0x45, 0x56, 0x49, 0x43, 0x45, 0x5f, 0x54, 0x59, 0x50, 0x45,
+	0x5f, 0x55, 0x4e, 0x53, 0x50, 0x45, 0x43, 0x49, 0x46, 0x49, 0x45, 0x44, 0x10, 0x00, 0x12, 0x17,
+	0x0a, 0x13, 0x44, 0x45, 0x56, 0x49, 0x43, 0x45, 0x5f, 0x54, 0x59, 0x50, 0x45, 0x5f, 0x56, 0x49,
+	0x52, 0x54, 0x55, 0x41, 0x4c, 0x10, 0x01, 0x32, 0xa2, 0x02, 0x0a, 0x12, 0x44, 0x65, 0x76, 0x69,
+	0x63, 0x65, 0x4c, 0x65, 0x61, 0x73, 0x65, 0x53, 0x65, 0x72, 0x76, 0x69, 0x63, 0x65, 0x12, 0x56,
+	0x0a, 0x0b, 0x4c, 0x65, 0x61, 0x73, 0x65, 0x44, 0x65, 0x76, 0x69, 0x63, 0x65, 0x12, 0x21, 0x2e,
 	0x76, 0x6d, 0x5f, 0x6c, 0x65, 0x61, 0x73, 0x65, 0x72, 0x2e, 0x61, 0x70, 0x69, 0x2e, 0x4c, 0x65,
-	0x61, 0x73, 0x65, 0x56, 0x6d, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x1e, 0x2e, 0x76,
-	0x6d, 0x5f, 0x6c, 0x65, 0x61, 0x73, 0x65, 0x72, 0x2e, 0x61, 0x70, 0x69, 0x2e, 0x4c, 0x65, 0x61,
-	0x73, 0x65, 0x56, 0x6d, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x22, 0x00, 0x12, 0x56,
-	0x0a, 0x0b, 0x45, 0x78, 0x74, 0x65, 0x6e, 0x64, 0x4c, 0x65, 0x61, 0x73, 0x65, 0x12, 0x21, 0x2e,
-	0x76, 0x6d, 0x5f, 0x6c, 0x65, 0x61, 0x73, 0x65, 0x72, 0x2e, 0x61, 0x70, 0x69, 0x2e, 0x45, 0x78,
-	0x74, 0x65, 0x6e, 0x64, 0x4c, 0x65, 0x61, 0x73, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74,
+	0x61, 0x73, 0x65, 0x44, 0x65, 0x76, 0x69, 0x63, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74,
 	0x1a, 0x22, 0x2e, 0x76, 0x6d, 0x5f, 0x6c, 0x65, 0x61, 0x73, 0x65, 0x72, 0x2e, 0x61, 0x70, 0x69,
-	0x2e, 0x45, 0x78, 0x74, 0x65, 0x6e, 0x64, 0x4c, 0x65, 0x61, 0x73, 0x65, 0x52, 0x65, 0x73, 0x70,
-	0x6f, 0x6e, 0x73, 0x65, 0x22, 0x00, 0x12, 0x50, 0x0a, 0x09, 0x52, 0x65, 0x6c, 0x65, 0x61, 0x73,
-	0x65, 0x56, 0x6d, 0x12, 0x1f, 0x2e, 0x76, 0x6d, 0x5f, 0x6c, 0x65, 0x61, 0x73, 0x65, 0x72, 0x2e,
-	0x61, 0x70, 0x69, 0x2e, 0x52, 0x65, 0x6c, 0x65, 0x61, 0x73, 0x65, 0x56, 0x6d, 0x52, 0x65, 0x71,
-	0x75, 0x65, 0x73, 0x74, 0x1a, 0x20, 0x2e, 0x76, 0x6d, 0x5f, 0x6c, 0x65, 0x61, 0x73, 0x65, 0x72,
-	0x2e, 0x61, 0x70, 0x69, 0x2e, 0x52, 0x65, 0x6c, 0x65, 0x61, 0x73, 0x65, 0x56, 0x6d, 0x52, 0x65,
-	0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x22, 0x00, 0x42, 0x20, 0x5a, 0x1e, 0x69, 0x6e, 0x66, 0x72,
-	0x61, 0x2f, 0x76, 0x6d, 0x5f, 0x6c, 0x65, 0x61, 0x73, 0x65, 0x72, 0x2f, 0x61, 0x70, 0x69, 0x3b,
-	0x76, 0x6d, 0x6c, 0x65, 0x61, 0x73, 0x65, 0x72, 0x70, 0x62, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74,
-	0x6f, 0x33,
+	0x2e, 0x4c, 0x65, 0x61, 0x73, 0x65, 0x44, 0x65, 0x76, 0x69, 0x63, 0x65, 0x52, 0x65, 0x73, 0x70,
+	0x6f, 0x6e, 0x73, 0x65, 0x22, 0x00, 0x12, 0x5c, 0x0a, 0x0d, 0x52, 0x65, 0x6c, 0x65, 0x61, 0x73,
+	0x65, 0x44, 0x65, 0x76, 0x69, 0x63, 0x65, 0x12, 0x23, 0x2e, 0x76, 0x6d, 0x5f, 0x6c, 0x65, 0x61,
+	0x73, 0x65, 0x72, 0x2e, 0x61, 0x70, 0x69, 0x2e, 0x52, 0x65, 0x6c, 0x65, 0x61, 0x73, 0x65, 0x44,
+	0x65, 0x76, 0x69, 0x63, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x24, 0x2e, 0x76,
+	0x6d, 0x5f, 0x6c, 0x65, 0x61, 0x73, 0x65, 0x72, 0x2e, 0x61, 0x70, 0x69, 0x2e, 0x52, 0x65, 0x6c,
+	0x65, 0x61, 0x73, 0x65, 0x44, 0x65, 0x76, 0x69, 0x63, 0x65, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e,
+	0x73, 0x65, 0x22, 0x00, 0x12, 0x56, 0x0a, 0x0b, 0x45, 0x78, 0x74, 0x65, 0x6e, 0x64, 0x4c, 0x65,
+	0x61, 0x73, 0x65, 0x12, 0x21, 0x2e, 0x76, 0x6d, 0x5f, 0x6c, 0x65, 0x61, 0x73, 0x65, 0x72, 0x2e,
+	0x61, 0x70, 0x69, 0x2e, 0x45, 0x78, 0x74, 0x65, 0x6e, 0x64, 0x4c, 0x65, 0x61, 0x73, 0x65, 0x52,
+	0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x22, 0x2e, 0x76, 0x6d, 0x5f, 0x6c, 0x65, 0x61, 0x73,
+	0x65, 0x72, 0x2e, 0x61, 0x70, 0x69, 0x2e, 0x45, 0x78, 0x74, 0x65, 0x6e, 0x64, 0x4c, 0x65, 0x61,
+	0x73, 0x65, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x22, 0x00, 0x42, 0x20, 0x5a, 0x1e,
+	0x69, 0x6e, 0x66, 0x72, 0x61, 0x2f, 0x76, 0x6d, 0x5f, 0x6c, 0x65, 0x61, 0x73, 0x65, 0x72, 0x2f,
+	0x61, 0x70, 0x69, 0x3b, 0x76, 0x6d, 0x6c, 0x65, 0x61, 0x73, 0x65, 0x72, 0x70, 0x62, 0x62, 0x06,
+	0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
 }
 
 var (
@@ -338,27 +859,44 @@ func file_infra_vm_leaser_api_service_proto_rawDescGZIP() []byte {
 	return file_infra_vm_leaser_api_service_proto_rawDescData
 }
 
-var file_infra_vm_leaser_api_service_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
+var file_infra_vm_leaser_api_service_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_infra_vm_leaser_api_service_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
 var file_infra_vm_leaser_api_service_proto_goTypes = []interface{}{
-	(*LeaseVmRequest)(nil),      // 0: vm_leaser.api.LeaseVmRequest
-	(*LeaseVmResponse)(nil),     // 1: vm_leaser.api.LeaseVmResponse
-	(*ExtendLeaseRequest)(nil),  // 2: vm_leaser.api.ExtendLeaseRequest
-	(*ExtendLeaseResponse)(nil), // 3: vm_leaser.api.ExtendLeaseResponse
-	(*ReleaseVmRequest)(nil),    // 4: vm_leaser.api.ReleaseVmRequest
-	(*ReleaseVmResponse)(nil),   // 5: vm_leaser.api.ReleaseVmResponse
+	(DeviceType)(0),               // 0: vm_leaser.api.DeviceType
+	(*LeaseDeviceRequest)(nil),    // 1: vm_leaser.api.LeaseDeviceRequest
+	(*VMRequirements)(nil),        // 2: vm_leaser.api.VMRequirements
+	(*HardwareRequirements)(nil),  // 3: vm_leaser.api.HardwareRequirements
+	(*DeviceAddress)(nil),         // 4: vm_leaser.api.DeviceAddress
+	(*Device)(nil),                // 5: vm_leaser.api.Device
+	(*LeaseDeviceResponse)(nil),   // 6: vm_leaser.api.LeaseDeviceResponse
+	(*ExtendLeaseRequest)(nil),    // 7: vm_leaser.api.ExtendLeaseRequest
+	(*ExtendLeaseResponse)(nil),   // 8: vm_leaser.api.ExtendLeaseResponse
+	(*ReleaseDeviceRequest)(nil),  // 9: vm_leaser.api.ReleaseDeviceRequest
+	(*ReleaseDeviceResponse)(nil), // 10: vm_leaser.api.ReleaseDeviceResponse
+	(*durationpb.Duration)(nil),   // 11: google.protobuf.Duration
+	(*timestamppb.Timestamp)(nil), // 12: google.protobuf.Timestamp
 }
 var file_infra_vm_leaser_api_service_proto_depIdxs = []int32{
-	0, // 0: vm_leaser.api.VmLeaserService.LeaseVm:input_type -> vm_leaser.api.LeaseVmRequest
-	2, // 1: vm_leaser.api.VmLeaserService.ExtendLease:input_type -> vm_leaser.api.ExtendLeaseRequest
-	4, // 2: vm_leaser.api.VmLeaserService.ReleaseVm:input_type -> vm_leaser.api.ReleaseVmRequest
-	1, // 3: vm_leaser.api.VmLeaserService.LeaseVm:output_type -> vm_leaser.api.LeaseVmResponse
-	3, // 4: vm_leaser.api.VmLeaserService.ExtendLease:output_type -> vm_leaser.api.ExtendLeaseResponse
-	5, // 5: vm_leaser.api.VmLeaserService.ReleaseVm:output_type -> vm_leaser.api.ReleaseVmResponse
-	3, // [3:6] is the sub-list for method output_type
-	0, // [0:3] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	11, // 0: vm_leaser.api.LeaseDeviceRequest.lease_duration:type_name -> google.protobuf.Duration
+	2,  // 1: vm_leaser.api.LeaseDeviceRequest.vm_host_reqs:type_name -> vm_leaser.api.VMRequirements
+	3,  // 2: vm_leaser.api.LeaseDeviceRequest.hardware_device_reqs:type_name -> vm_leaser.api.HardwareRequirements
+	4,  // 3: vm_leaser.api.Device.address:type_name -> vm_leaser.api.DeviceAddress
+	0,  // 4: vm_leaser.api.Device.type:type_name -> vm_leaser.api.DeviceType
+	5,  // 5: vm_leaser.api.LeaseDeviceResponse.device:type_name -> vm_leaser.api.Device
+	12, // 6: vm_leaser.api.LeaseDeviceResponse.expiration_time:type_name -> google.protobuf.Timestamp
+	11, // 7: vm_leaser.api.ExtendLeaseRequest.extend_duration:type_name -> google.protobuf.Duration
+	12, // 8: vm_leaser.api.ExtendLeaseResponse.expiration_time:type_name -> google.protobuf.Timestamp
+	1,  // 9: vm_leaser.api.DeviceLeaseService.LeaseDevice:input_type -> vm_leaser.api.LeaseDeviceRequest
+	9,  // 10: vm_leaser.api.DeviceLeaseService.ReleaseDevice:input_type -> vm_leaser.api.ReleaseDeviceRequest
+	7,  // 11: vm_leaser.api.DeviceLeaseService.ExtendLease:input_type -> vm_leaser.api.ExtendLeaseRequest
+	6,  // 12: vm_leaser.api.DeviceLeaseService.LeaseDevice:output_type -> vm_leaser.api.LeaseDeviceResponse
+	10, // 13: vm_leaser.api.DeviceLeaseService.ReleaseDevice:output_type -> vm_leaser.api.ReleaseDeviceResponse
+	8,  // 14: vm_leaser.api.DeviceLeaseService.ExtendLease:output_type -> vm_leaser.api.ExtendLeaseResponse
+	12, // [12:15] is the sub-list for method output_type
+	9,  // [9:12] is the sub-list for method input_type
+	9,  // [9:9] is the sub-list for extension type_name
+	9,  // [9:9] is the sub-list for extension extendee
+	0,  // [0:9] is the sub-list for field type_name
 }
 
 func init() { file_infra_vm_leaser_api_service_proto_init() }
@@ -368,7 +906,7 @@ func file_infra_vm_leaser_api_service_proto_init() {
 	}
 	if !protoimpl.UnsafeEnabled {
 		file_infra_vm_leaser_api_service_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*LeaseVmRequest); i {
+			switch v := v.(*LeaseDeviceRequest); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -380,7 +918,7 @@ func file_infra_vm_leaser_api_service_proto_init() {
 			}
 		}
 		file_infra_vm_leaser_api_service_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*LeaseVmResponse); i {
+			switch v := v.(*VMRequirements); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -392,7 +930,7 @@ func file_infra_vm_leaser_api_service_proto_init() {
 			}
 		}
 		file_infra_vm_leaser_api_service_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*ExtendLeaseRequest); i {
+			switch v := v.(*HardwareRequirements); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -404,7 +942,7 @@ func file_infra_vm_leaser_api_service_proto_init() {
 			}
 		}
 		file_infra_vm_leaser_api_service_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*ExtendLeaseResponse); i {
+			switch v := v.(*DeviceAddress); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -416,7 +954,7 @@ func file_infra_vm_leaser_api_service_proto_init() {
 			}
 		}
 		file_infra_vm_leaser_api_service_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*ReleaseVmRequest); i {
+			switch v := v.(*Device); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -428,7 +966,55 @@ func file_infra_vm_leaser_api_service_proto_init() {
 			}
 		}
 		file_infra_vm_leaser_api_service_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*ReleaseVmResponse); i {
+			switch v := v.(*LeaseDeviceResponse); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_infra_vm_leaser_api_service_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*ExtendLeaseRequest); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_infra_vm_leaser_api_service_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*ExtendLeaseResponse); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_infra_vm_leaser_api_service_proto_msgTypes[8].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*ReleaseDeviceRequest); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_infra_vm_leaser_api_service_proto_msgTypes[9].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*ReleaseDeviceResponse); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -445,13 +1031,14 @@ func file_infra_vm_leaser_api_service_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: file_infra_vm_leaser_api_service_proto_rawDesc,
-			NumEnums:      0,
-			NumMessages:   6,
+			NumEnums:      1,
+			NumMessages:   10,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
 		GoTypes:           file_infra_vm_leaser_api_service_proto_goTypes,
 		DependencyIndexes: file_infra_vm_leaser_api_service_proto_depIdxs,
+		EnumInfos:         file_infra_vm_leaser_api_service_proto_enumTypes,
 		MessageInfos:      file_infra_vm_leaser_api_service_proto_msgTypes,
 	}.Build()
 	File_infra_vm_leaser_api_service_proto = out.File
@@ -468,178 +1055,178 @@ var _ grpc.ClientConnInterface
 // is compatible with the grpc package it is being compiled against.
 const _ = grpc.SupportPackageIsVersion6
 
-// VmLeaserServiceClient is the client API for VmLeaserService service.
+// DeviceLeaseServiceClient is the client API for DeviceLeaseService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://godoc.org/google.golang.org/grpc#ClientConn.NewStream.
-type VmLeaserServiceClient interface {
-	LeaseVm(ctx context.Context, in *LeaseVmRequest, opts ...grpc.CallOption) (*LeaseVmResponse, error)
+type DeviceLeaseServiceClient interface {
+	LeaseDevice(ctx context.Context, in *LeaseDeviceRequest, opts ...grpc.CallOption) (*LeaseDeviceResponse, error)
+	ReleaseDevice(ctx context.Context, in *ReleaseDeviceRequest, opts ...grpc.CallOption) (*ReleaseDeviceResponse, error)
 	ExtendLease(ctx context.Context, in *ExtendLeaseRequest, opts ...grpc.CallOption) (*ExtendLeaseResponse, error)
-	ReleaseVm(ctx context.Context, in *ReleaseVmRequest, opts ...grpc.CallOption) (*ReleaseVmResponse, error)
 }
-type vmLeaserServicePRPCClient struct {
+type deviceLeaseServicePRPCClient struct {
 	client *prpc.Client
 }
 
-func NewVmLeaserServicePRPCClient(client *prpc.Client) VmLeaserServiceClient {
-	return &vmLeaserServicePRPCClient{client}
+func NewDeviceLeaseServicePRPCClient(client *prpc.Client) DeviceLeaseServiceClient {
+	return &deviceLeaseServicePRPCClient{client}
 }
 
-func (c *vmLeaserServicePRPCClient) LeaseVm(ctx context.Context, in *LeaseVmRequest, opts ...grpc.CallOption) (*LeaseVmResponse, error) {
-	out := new(LeaseVmResponse)
-	err := c.client.Call(ctx, "vm_leaser.api.VmLeaserService", "LeaseVm", in, out, opts...)
+func (c *deviceLeaseServicePRPCClient) LeaseDevice(ctx context.Context, in *LeaseDeviceRequest, opts ...grpc.CallOption) (*LeaseDeviceResponse, error) {
+	out := new(LeaseDeviceResponse)
+	err := c.client.Call(ctx, "vm_leaser.api.DeviceLeaseService", "LeaseDevice", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *vmLeaserServicePRPCClient) ExtendLease(ctx context.Context, in *ExtendLeaseRequest, opts ...grpc.CallOption) (*ExtendLeaseResponse, error) {
+func (c *deviceLeaseServicePRPCClient) ReleaseDevice(ctx context.Context, in *ReleaseDeviceRequest, opts ...grpc.CallOption) (*ReleaseDeviceResponse, error) {
+	out := new(ReleaseDeviceResponse)
+	err := c.client.Call(ctx, "vm_leaser.api.DeviceLeaseService", "ReleaseDevice", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *deviceLeaseServicePRPCClient) ExtendLease(ctx context.Context, in *ExtendLeaseRequest, opts ...grpc.CallOption) (*ExtendLeaseResponse, error) {
 	out := new(ExtendLeaseResponse)
-	err := c.client.Call(ctx, "vm_leaser.api.VmLeaserService", "ExtendLease", in, out, opts...)
+	err := c.client.Call(ctx, "vm_leaser.api.DeviceLeaseService", "ExtendLease", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *vmLeaserServicePRPCClient) ReleaseVm(ctx context.Context, in *ReleaseVmRequest, opts ...grpc.CallOption) (*ReleaseVmResponse, error) {
-	out := new(ReleaseVmResponse)
-	err := c.client.Call(ctx, "vm_leaser.api.VmLeaserService", "ReleaseVm", in, out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-type vmLeaserServiceClient struct {
+type deviceLeaseServiceClient struct {
 	cc grpc.ClientConnInterface
 }
 
-func NewVmLeaserServiceClient(cc grpc.ClientConnInterface) VmLeaserServiceClient {
-	return &vmLeaserServiceClient{cc}
+func NewDeviceLeaseServiceClient(cc grpc.ClientConnInterface) DeviceLeaseServiceClient {
+	return &deviceLeaseServiceClient{cc}
 }
 
-func (c *vmLeaserServiceClient) LeaseVm(ctx context.Context, in *LeaseVmRequest, opts ...grpc.CallOption) (*LeaseVmResponse, error) {
-	out := new(LeaseVmResponse)
-	err := c.cc.Invoke(ctx, "/vm_leaser.api.VmLeaserService/LeaseVm", in, out, opts...)
+func (c *deviceLeaseServiceClient) LeaseDevice(ctx context.Context, in *LeaseDeviceRequest, opts ...grpc.CallOption) (*LeaseDeviceResponse, error) {
+	out := new(LeaseDeviceResponse)
+	err := c.cc.Invoke(ctx, "/vm_leaser.api.DeviceLeaseService/LeaseDevice", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *vmLeaserServiceClient) ExtendLease(ctx context.Context, in *ExtendLeaseRequest, opts ...grpc.CallOption) (*ExtendLeaseResponse, error) {
+func (c *deviceLeaseServiceClient) ReleaseDevice(ctx context.Context, in *ReleaseDeviceRequest, opts ...grpc.CallOption) (*ReleaseDeviceResponse, error) {
+	out := new(ReleaseDeviceResponse)
+	err := c.cc.Invoke(ctx, "/vm_leaser.api.DeviceLeaseService/ReleaseDevice", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *deviceLeaseServiceClient) ExtendLease(ctx context.Context, in *ExtendLeaseRequest, opts ...grpc.CallOption) (*ExtendLeaseResponse, error) {
 	out := new(ExtendLeaseResponse)
-	err := c.cc.Invoke(ctx, "/vm_leaser.api.VmLeaserService/ExtendLease", in, out, opts...)
+	err := c.cc.Invoke(ctx, "/vm_leaser.api.DeviceLeaseService/ExtendLease", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *vmLeaserServiceClient) ReleaseVm(ctx context.Context, in *ReleaseVmRequest, opts ...grpc.CallOption) (*ReleaseVmResponse, error) {
-	out := new(ReleaseVmResponse)
-	err := c.cc.Invoke(ctx, "/vm_leaser.api.VmLeaserService/ReleaseVm", in, out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-// VmLeaserServiceServer is the server API for VmLeaserService service.
-type VmLeaserServiceServer interface {
-	LeaseVm(context.Context, *LeaseVmRequest) (*LeaseVmResponse, error)
+// DeviceLeaseServiceServer is the server API for DeviceLeaseService service.
+type DeviceLeaseServiceServer interface {
+	LeaseDevice(context.Context, *LeaseDeviceRequest) (*LeaseDeviceResponse, error)
+	ReleaseDevice(context.Context, *ReleaseDeviceRequest) (*ReleaseDeviceResponse, error)
 	ExtendLease(context.Context, *ExtendLeaseRequest) (*ExtendLeaseResponse, error)
-	ReleaseVm(context.Context, *ReleaseVmRequest) (*ReleaseVmResponse, error)
 }
 
-// UnimplementedVmLeaserServiceServer can be embedded to have forward compatible implementations.
-type UnimplementedVmLeaserServiceServer struct {
+// UnimplementedDeviceLeaseServiceServer can be embedded to have forward compatible implementations.
+type UnimplementedDeviceLeaseServiceServer struct {
 }
 
-func (*UnimplementedVmLeaserServiceServer) LeaseVm(context.Context, *LeaseVmRequest) (*LeaseVmResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method LeaseVm not implemented")
+func (*UnimplementedDeviceLeaseServiceServer) LeaseDevice(context.Context, *LeaseDeviceRequest) (*LeaseDeviceResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method LeaseDevice not implemented")
 }
-func (*UnimplementedVmLeaserServiceServer) ExtendLease(context.Context, *ExtendLeaseRequest) (*ExtendLeaseResponse, error) {
+func (*UnimplementedDeviceLeaseServiceServer) ReleaseDevice(context.Context, *ReleaseDeviceRequest) (*ReleaseDeviceResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ReleaseDevice not implemented")
+}
+func (*UnimplementedDeviceLeaseServiceServer) ExtendLease(context.Context, *ExtendLeaseRequest) (*ExtendLeaseResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ExtendLease not implemented")
 }
-func (*UnimplementedVmLeaserServiceServer) ReleaseVm(context.Context, *ReleaseVmRequest) (*ReleaseVmResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method ReleaseVm not implemented")
+
+func RegisterDeviceLeaseServiceServer(s prpc.Registrar, srv DeviceLeaseServiceServer) {
+	s.RegisterService(&_DeviceLeaseService_serviceDesc, srv)
 }
 
-func RegisterVmLeaserServiceServer(s prpc.Registrar, srv VmLeaserServiceServer) {
-	s.RegisterService(&_VmLeaserService_serviceDesc, srv)
-}
-
-func _VmLeaserService_LeaseVm_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(LeaseVmRequest)
+func _DeviceLeaseService_LeaseDevice_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(LeaseDeviceRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(VmLeaserServiceServer).LeaseVm(ctx, in)
+		return srv.(DeviceLeaseServiceServer).LeaseDevice(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: "/vm_leaser.api.VmLeaserService/LeaseVm",
+		FullMethod: "/vm_leaser.api.DeviceLeaseService/LeaseDevice",
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(VmLeaserServiceServer).LeaseVm(ctx, req.(*LeaseVmRequest))
+		return srv.(DeviceLeaseServiceServer).LeaseDevice(ctx, req.(*LeaseDeviceRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _VmLeaserService_ExtendLease_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _DeviceLeaseService_ReleaseDevice_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReleaseDeviceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DeviceLeaseServiceServer).ReleaseDevice(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/vm_leaser.api.DeviceLeaseService/ReleaseDevice",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DeviceLeaseServiceServer).ReleaseDevice(ctx, req.(*ReleaseDeviceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _DeviceLeaseService_ExtendLease_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ExtendLeaseRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(VmLeaserServiceServer).ExtendLease(ctx, in)
+		return srv.(DeviceLeaseServiceServer).ExtendLease(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: "/vm_leaser.api.VmLeaserService/ExtendLease",
+		FullMethod: "/vm_leaser.api.DeviceLeaseService/ExtendLease",
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(VmLeaserServiceServer).ExtendLease(ctx, req.(*ExtendLeaseRequest))
+		return srv.(DeviceLeaseServiceServer).ExtendLease(ctx, req.(*ExtendLeaseRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _VmLeaserService_ReleaseVm_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ReleaseVmRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(VmLeaserServiceServer).ReleaseVm(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: "/vm_leaser.api.VmLeaserService/ReleaseVm",
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(VmLeaserServiceServer).ReleaseVm(ctx, req.(*ReleaseVmRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-var _VmLeaserService_serviceDesc = grpc.ServiceDesc{
-	ServiceName: "vm_leaser.api.VmLeaserService",
-	HandlerType: (*VmLeaserServiceServer)(nil),
+var _DeviceLeaseService_serviceDesc = grpc.ServiceDesc{
+	ServiceName: "vm_leaser.api.DeviceLeaseService",
+	HandlerType: (*DeviceLeaseServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
-			MethodName: "LeaseVm",
-			Handler:    _VmLeaserService_LeaseVm_Handler,
+			MethodName: "LeaseDevice",
+			Handler:    _DeviceLeaseService_LeaseDevice_Handler,
+		},
+		{
+			MethodName: "ReleaseDevice",
+			Handler:    _DeviceLeaseService_ReleaseDevice_Handler,
 		},
 		{
 			MethodName: "ExtendLease",
-			Handler:    _VmLeaserService_ExtendLease_Handler,
-		},
-		{
-			MethodName: "ReleaseVm",
-			Handler:    _VmLeaserService_ReleaseVm_Handler,
+			Handler:    _DeviceLeaseService_ExtendLease_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
