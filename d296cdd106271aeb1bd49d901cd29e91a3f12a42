@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5037b947_54c789c3",
+        "filename": "go/src/infra/libs/cipkg/builtins/copy.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-12-12T06:12:37Z",
+      "side": 1,
+      "message": "(existing) typo: mismach -\u003e mismatch",
+      "revId": "d296cdd106271aeb1bd49d901cd29e91a3f12a42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78de4ed2_dd6b8f9a",
+        "filename": "go/src/infra/libs/cipkg/builtins/copy.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-12-12T06:12:37Z",
+      "side": 1,
+      "message": "sane way -\u003e simple way",
+      "revId": "d296cdd106271aeb1bd49d901cd29e91a3f12a42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d7d855c_3a349043",
+        "filename": "go/src/infra/libs/cipkg/builtins/copy.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-12-12T06:12:37Z",
+      "side": 1,
+      "message": "Do we need to Close() the tar Writer to make sure it has flushed its output?",
+      "range": {
+        "startLine": 121,
+        "startChar": 11,
+        "endLine": 121,
+        "endChar": 20
+      },
+      "revId": "d296cdd106271aeb1bd49d901cd29e91a3f12a42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6454822e_af4506c8",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-12-12T06:12:37Z",
+      "side": 1,
+      "message": "What\u0027s happening here? It doesn\u0027t seem to be mentioned in the CL description.",
+      "revId": "d296cdd106271aeb1bd49d901cd29e91a3f12a42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
