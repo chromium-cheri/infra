@@ -12,12 +12,12 @@ import (
 	pb "infra/vm_leaser/api"
 )
 
-// Prove that Server implements pb.VmLeaserServiceServer by instantiating a Server
-var _ pb.VmLeaserServiceServer = (*Server)(nil)
+// Prove that Server implements pb.DeviceLeaseServiceServer by instantiating a Server
+var _ pb.DeviceLeaseServiceServer = (*Server)(nil)
 
-// Server is a struct implements the pb.VmLeaserServiceServer
+// Server is a struct implements the pb.DeviceLeaseServiceServer
 type Server struct {
-	pb.UnimplementedVmLeaserServiceServer
+	pb.UnimplementedDeviceLeaseServiceServer
 }
 
 // NewServer returns a new Server
@@ -25,14 +25,14 @@ func NewServer() *Server {
 	return &Server{}
 }
 
-// LeaseVm leases a VM defined by LeaseVmRequest
-func (s *Server) LeaseVm(ctx context.Context, r *pb.LeaseVmRequest) (*pb.LeaseVmResponse, error) {
-	log.Println("[server:LeaseVm] Started")
+// LeaseDevice leases a VM defined by LeaseDeviceRequest
+func (s *Server) LeaseDevice(ctx context.Context, r *pb.LeaseDeviceRequest) (*pb.LeaseDeviceResponse, error) {
+	log.Println("[server:LeaseDevice] Started")
 	if ctx.Err() == context.Canceled {
-		return &pb.LeaseVmResponse{}, fmt.Errorf("client cancelled: abandoning")
+		return &pb.LeaseDeviceResponse{}, fmt.Errorf("client cancelled: abandoning")
 	}
 
-	return &pb.LeaseVmResponse{
+	return &pb.LeaseDeviceResponse{
 		LeaseId: "Test ID",
 	}, nil
 }
@@ -47,12 +47,12 @@ func (s *Server) ExtendLease(ctx context.Context, r *pb.ExtendLeaseRequest) (*pb
 	return &pb.ExtendLeaseResponse{}, nil
 }
 
-// ReleaseVm releases a VM lease
-func (s *Server) ReleaseVm(ctx context.Context, r *pb.ReleaseVmRequest) (*pb.ReleaseVmResponse, error) {
-	log.Println("[server:ReleaseVm] Started")
+// ReleaseDevice releases a VM lease
+func (s *Server) ReleaseDevice(ctx context.Context, r *pb.ReleaseDeviceRequest) (*pb.ReleaseDeviceResponse, error) {
+	log.Println("[server:ReleaseDevice] Started")
 	if ctx.Err() == context.Canceled {
-		return &pb.ReleaseVmResponse{}, fmt.Errorf("client cancelled: abandoning")
+		return &pb.ReleaseDeviceResponse{}, fmt.Errorf("client cancelled: abandoning")
 	}
 
-	return &pb.ReleaseVmResponse{}, nil
+	return &pb.ReleaseDeviceResponse{}, nil
 }

@@ -26,7 +26,7 @@ func main() {
 	log.Printf("gRPC endpoint [%s]", grpcEndpoint)
 
 	grpcServer := grpc.NewServer()
-	pb.RegisterVmLeaserServiceServer(grpcServer, NewServer())
+	pb.RegisterDeviceLeaseServiceServer(grpcServer, NewServer())
 
 	// Register reflection service on gRPC server.
 	reflection.Register(grpcServer)
