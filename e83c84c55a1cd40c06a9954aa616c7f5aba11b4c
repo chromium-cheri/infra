@@ -131,6 +131,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b1799de7_bf5fd5c4",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-12-12T20:29:19Z",
+      "side": 1,
+      "message": "OK, thanks for the clarification.\n\nI just want the message to be more useful for users, e.g. you could also mention that the server will continue with the default/well-known one.",
+      "parentUuid": "4cfdaccf_f61df40a",
+      "range": {
+        "startLine": 51,
+        "startChar": 26,
+        "endLine": 51,
+        "endChar": 32
+      },
+      "revId": "e83c84c55a1cd40c06a9954aa616c7f5aba11b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "997e0ede_d0ec17c8",
         "filename": "go/src/infra/cros/cmd/fleet-tlw/main.go",
         "patchSetId": 9
