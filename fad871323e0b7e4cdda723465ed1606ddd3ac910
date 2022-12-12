@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7e258705_939aa042",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/vm.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-12-12T18:55:46Z",
+      "side": 1,
+      "message": "Would you like me to split this in two CLs?",
+      "parentUuid": "69c9a40e_c386f14d",
+      "revId": "fad871323e0b7e4cdda723465ed1606ddd3ac910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "147cffd1_b8617ed2",
         "filename": "go/src/infra/unifiedfleet/app/model/inventory/vm.go",
         "patchSetId": 2
@@ -31,6 +49,30 @@
       "writtenOn": "2022-12-12T18:49:12Z",
       "side": 1,
       "message": "empty line between the introduction and details.\n\n// ListVMsByIdPrefixSearch lists the VMs by ID prefix?\n//\n// Does a query over VM entities using Name/ID prefix. PageSize must be positive.\n// Returns ...",
+      "range": {
+        "startLine": 289,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 54
+      },
+      "revId": "fad871323e0b7e4cdda723465ed1606ddd3ac910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2343f7b1_c0f052ee",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/vm.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-12-12T18:55:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "147cffd1_b8617ed2",
       "range": {
         "startLine": 289,
         "startChar": 0,
