@@ -16,6 +16,7 @@ import (
 	"time"
 
 	"github.com/containerd/cgroups"
+	specs "github.com/opencontainers/runtime-spec/specs-go"
 	"go.chromium.org/luci/common/errors"
 )
 
@@ -127,7 +128,24 @@ func (s Starter) Start(c Config) (b Bot, err error) {
 
 // addToCgroup adds the bot process to its dedicated cgroup.
 func addToCgroup(botID string, pid uint64) error {
-	control, err := cgroups.New(cgroups.V1, cgroups.NestedPath(botID), &specs.LinuxResources{})
+	// We cannot set Major/Minor in the struct literals because they belong a
+	// nested unexported struct. It has been fixed in the upstream repo
+	// (https://github.com/opencontainers/runtime-spec/commit/84251a48404b19a99cc1b4a8f00c5b523e0d22d0),
+	// but after the latest release (v1.0.2).
+	// TODO(guocb): initialize with struct literals when newer release
+	// available.
+	sp := specs.LinuxThrottleDevice{Rate: 10485760} // i.e., 10MiB/s
+	// 8:0 is major:minor device number of /dev/sda mounted to drone containers.
+	// So far I don't see any other number than it.
+	sp.Major = 8
+	sp.Minor = 0
+
+	control, err := cgroups.New(cgroups.V1, cgroups.NestedPath(botID), &specs.LinuxResources{
+		BlockIO: &specs.LinuxBlockIO{
+			ThrottleReadBpsDevice:  []specs.LinuxThrottleDevice{sp},
+			ThrottleWriteBpsDevice: []specs.LinuxThrottleDevice{sp},
+		},
+	})
 	if err != nil {
 		return fmt.Errorf("add bot to cgroup: %s", err)
 	}
