@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c27fd889_1b35c487",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/ownership.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-12-12T21:40:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12c2fd46_5ed770e4",
+      "range": {
+        "startLine": 1,
+        "startChar": 22,
+        "endLine": 1,
+        "endChar": 33
+      },
+      "revId": "06492a0b8a1acf3c338e8b906d62008609c7f3d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c02492a_d2983206",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e67d91b_c91db5c7",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/ownership.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-12-12T21:40:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c02492a_d2983206",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 31
+      },
+      "revId": "06492a0b8a1acf3c338e8b906d62008609c7f3d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e4aed98_2323a91a",
@@ -60,6 +108,24 @@
       "writtenOn": "2022-12-12T19:39:20Z",
       "side": 1,
       "message": "I think `fmt.Errorf()` is preferred or `errors.New` / `errors.Annotate`.",
+      "revId": "06492a0b8a1acf3c338e8b906d62008609c7f3d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de310d7e_57b32c68",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/ownership.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-12-12T21:40:02Z",
+      "side": 1,
+      "message": "I think I will have to use status.Errorf if I want to send a code along with a message.",
+      "parentUuid": "0e4aed98_2323a91a",
       "revId": "06492a0b8a1acf3c338e8b906d62008609c7f3d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
