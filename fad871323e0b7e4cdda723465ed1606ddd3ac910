@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e82f8342_e51a333d",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/vm.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-12-12T18:59:18Z",
+      "side": 1,
+      "message": "yes it would be more clear.",
+      "parentUuid": "7e258705_939aa042",
+      "revId": "fad871323e0b7e4cdda723465ed1606ddd3ac910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "147cffd1_b8617ed2",
         "filename": "go/src/infra/unifiedfleet/app/model/inventory/vm.go",
         "patchSetId": 2
