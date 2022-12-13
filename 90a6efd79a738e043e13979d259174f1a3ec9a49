@@ -41,6 +41,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "068c20f9_04d460d2",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-12-13T06:23:36Z",
+      "side": 1,
+      "message": "Fixed the error handling for all these functions.",
+      "parentUuid": "76113f31_3260c8aa",
+      "range": {
+        "startLine": 296,
+        "startChar": 52,
+        "endLine": 296,
+        "endChar": 56
+      },
+      "revId": "90a6efd79a738e043e13979d259174f1a3ec9a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1954fc33_b9c13655",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-12-13T06:23:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c50f8bcb_f189f325",
+      "revId": "90a6efd79a738e043e13979d259174f1a3ec9a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9665057e_5af89f44",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-12-13T00:37:03Z",
       "side": 1,
       "message": "What problems can we mark here by swallowing this error.",
+      "range": {
+        "startLine": 298,
+        "startChar": 1,
+        "endLine": 300,
+        "endChar": 2
+      },
+      "revId": "90a6efd79a738e043e13979d259174f1a3ec9a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af44ad47_58324ed7",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-12-13T06:23:36Z",
+      "side": 1,
+      "message": "Fixed the error handling for all these functions.",
+      "parentUuid": "9665057e_5af89f44",
       "range": {
         "startLine": 298,
         "startChar": 1,
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a77905e_b6b7b28a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-12-13T06:23:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc76c164_5daecd56",
+      "range": {
+        "startLine": 302,
+        "startChar": 1,
+        "endLine": 302,
+        "endChar": 22
+      },
+      "revId": "90a6efd79a738e043e13979d259174f1a3ec9a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1392e74_a6189416",
@@ -100,6 +190,24 @@
       "writtenOn": "2022-12-13T00:37:03Z",
       "side": 1,
       "message": "please return an error if this function failed.",
+      "revId": "90a6efd79a738e043e13979d259174f1a3ec9a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e81e59e5_3b135093",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-12-13T06:23:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1392e74_a6189416",
       "revId": "90a6efd79a738e043e13979d259174f1a3ec9a49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
