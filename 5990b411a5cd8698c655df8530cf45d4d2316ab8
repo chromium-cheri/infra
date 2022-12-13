@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9357b7c_55407612",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-12-13T23:23:54Z",
+      "side": 1,
+      "message": "Dev deploy:\nhttps://53544-7dafc09-tainted-dtu-fix-logo-dot-monorail-dev.appspot.com/p/monkeyrail/admin",
+      "revId": "5990b411a5cd8698c655df8530cf45d4d2316ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd1f625c_1522a6f9",
+        "filename": "appengine/monorail/project/projectadmin.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-12-13T23:23:54Z",
+      "side": 1,
+      "message": "\"If the user does not select a file, the browser submits an empty file without a filename.\"\nhttps://flask.palletsprojects.com/en/2.2.x/patterns/fileuploads/",
+      "range": {
+        "startLine": 123,
+        "startChar": 31,
+        "endLine": 123,
+        "endChar": 63
+      },
+      "revId": "5990b411a5cd8698c655df8530cf45d4d2316ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "946a0d0e_710d14ab",
+        "filename": "appengine/monorail/project/projectadmin.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-12-13T23:23:54Z",
+      "side": 1,
+      "message": "\"All the attributes of the wrapper stream are proxied by the file storage so it’s possible to do storage.read() instead of the long form storage.stream.read().\"\nhttps://werkzeug.palletsprojects.com/en/2.2.x/datastructures/#werkzeug.datastructures.FileStorage",
+      "range": {
+        "startLine": 128,
+        "startChar": 28,
+        "endLine": 128,
+        "endChar": 39
+      },
+      "revId": "5990b411a5cd8698c655df8530cf45d4d2316ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
