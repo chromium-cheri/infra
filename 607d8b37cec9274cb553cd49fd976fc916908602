@@ -16,6 +16,23 @@
       "message": "Friendly ping",
       "revId": "607d8b37cec9274cb553cd49fd976fc916908602",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38b533a0_0ce1744a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-13T22:40:27Z",
+      "side": 1,
+      "message": "Some changes might be needed in https://chromium.googlesource.com/infra/infra/+/refs/heads/main/build/build.py#987 to recognize windows-arm64 (or maybe not).",
+      "revId": "607d8b37cec9274cb553cd49fd976fc916908602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
