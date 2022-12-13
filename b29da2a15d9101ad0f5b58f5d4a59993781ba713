@@ -423,6 +423,30 @@
       },
       "revId": "b29da2a15d9101ad0f5b58f5d4a59993781ba713",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cef6cee_751c4c90",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/ownership.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-12-13T00:23:09Z",
+      "side": 1,
+      "message": "My issue was more likely how frequent my method was being called. It only lists \u003c30 entities but the datastore connection was kept open the entire time and that seems to lead to timeout of the context. I could only stress test it in prod but good to keep an eye on how long the whole method call takes.",
+      "parentUuid": "5ccc9e68_84ebc183",
+      "range": {
+        "startLine": 100,
+        "startChar": 7,
+        "endLine": 100,
+        "endChar": 20
+      },
+      "revId": "b29da2a15d9101ad0f5b58f5d4a59993781ba713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
