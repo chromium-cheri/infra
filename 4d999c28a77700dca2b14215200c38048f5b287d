@@ -16,6 +16,24 @@
       "message": "I\u0027m not too familiar with these tests and mnot sure why they\u0027re failing. Checking if they pass on re-run",
       "revId": "4d999c28a77700dca2b14215200c38048f5b287d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb55c7a9_7a340ff5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2022-12-13T00:19:10Z",
+      "side": 1,
+      "message": "Still failing. Looks like \n```\ncros/internal/generator/suite_sort.go:55:25: req.GetVmTestCfg undefined (type *testplans.PerTargetTestRequirements has no field or method GetVmTestCfg)\n```\n\nI think https://crrev.com/c/4075254 removed something still referenced. Going to try a revert of that.",
+      "parentUuid": "8a37f53b_1ff6dd35",
+      "revId": "4d999c28a77700dca2b14215200c38048f5b287d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
