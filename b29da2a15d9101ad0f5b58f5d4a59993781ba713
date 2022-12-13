@@ -399,6 +399,30 @@
       },
       "revId": "b29da2a15d9101ad0f5b58f5d4a59993781ba713",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ccc9e68_84ebc183",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/ownership.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-12-13T00:16:10Z",
+      "side": 1,
+      "message": "It is hard to determine. May be max a few hundred per run. Also it will run every 10 minutes but there will be multiple runs. I will keep on eye on dev once I merge .Have you run into a problem in the dev environment?",
+      "parentUuid": "48b2c98b_dba5c6f1",
+      "range": {
+        "startLine": 100,
+        "startChar": 7,
+        "endLine": 100,
+        "endChar": 20
+      },
+      "revId": "b29da2a15d9101ad0f5b58f5d4a59993781ba713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
