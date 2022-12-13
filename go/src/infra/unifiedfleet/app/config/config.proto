@@ -84,6 +84,15 @@ message OwnershipConfig {
   }
 
   repeated ENCConfigFile enc_config = 4;
+
+  message ConfigFile {
+    // Name of the config file
+    string name = 1;
+    // Config file location in the given project
+    string remote_path = 2;
+  }
+
+  repeated ConfigFile security_config = 5;
 }
 
 message PubSub {
