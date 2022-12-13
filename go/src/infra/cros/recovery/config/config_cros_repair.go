@@ -2713,5 +2713,16 @@ func crosRepairActions() map[string]*Action {
 			RunControl:             RunControl_RUN_ONCE,
 			AllowFailAfterRecovery: true,
 		},
+		"Collect crash dumps before repair": {
+			Docs: []string{
+				"We collect the crash dumps on the DUT.",
+			},
+			ExecName: "cros_copy_crash_dumps",
+			ExecExtraArgs: []string{
+				"clean:true",
+			},
+			RunControl:             RunControl_RUN_ONCE,
+			AllowFailAfterRecovery: true,
+		},
 	}
 }
