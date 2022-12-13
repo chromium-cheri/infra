@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c50f8bcb_f189f325",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-12-13T00:37:03Z",
+      "side": 1,
+      "message": "please don\u0027t break up the parameters for this function.",
+      "revId": "90a6efd79a738e043e13979d259174f1a3ec9a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76113f31_3260c8aa",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-12-13T00:37:03Z",
+      "side": 1,
+      "message": "Should we return an error here rather than returning a bool?",
+      "range": {
+        "startLine": 296,
+        "startChar": 52,
+        "endLine": 296,
+        "endChar": 56
+      },
+      "revId": "90a6efd79a738e043e13979d259174f1a3ec9a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9665057e_5af89f44",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-12-13T00:37:03Z",
+      "side": 1,
+      "message": "What problems can we mark here by swallowing this error.",
+      "range": {
+        "startLine": 298,
+        "startChar": 1,
+        "endLine": 300,
+        "endChar": 2
+      },
+      "revId": "90a6efd79a738e043e13979d259174f1a3ec9a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc76c164_5daecd56",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-12-13T00:37:03Z",
+      "side": 1,
+      "message": "Consider `var botIDs []string`, the declaration doesn\u0027t allocate anything on the heap.",
+      "range": {
+        "startLine": 302,
+        "startChar": 1,
+        "endLine": 302,
+        "endChar": 22
+      },
+      "revId": "90a6efd79a738e043e13979d259174f1a3ec9a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1392e74_a6189416",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-12-13T00:37:03Z",
+      "side": 1,
+      "message": "please return an error if this function failed.",
+      "revId": "90a6efd79a738e043e13979d259174f1a3ec9a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
