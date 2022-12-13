@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f3205b4_7404cf61",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-12-13T01:11:12Z",
+      "side": 1,
+      "message": "please verify that `GetChromeos()` is not nil in ithis case and create secodn option to collect board/model for android.",
+      "range": {
+        "startLine": 472,
+        "startChar": 22,
+        "endLine": 472,
+        "endChar": 25
+      },
+      "revId": "b4e3a8d2aa40129d5d0543cb2cf8c7f238227f4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
