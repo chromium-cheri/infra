@@ -2667,7 +2667,6 @@ func crosRepairActions() map[string]*Action {
 			AllowFailAfterRecovery: true,
 		},
 		"Collect logs and crashinfo before repair": {
-			// TODO (vkjoshi@): Also need to collect the crash dump.
 			Docs: []string{
 				"We collect any pre-existing logs before executing repairs on ",
 				"the DUT. Any failures with this initial log collection are ",
@@ -2677,6 +2676,7 @@ func crosRepairActions() map[string]*Action {
 			Dependencies: []string{
 				"Collect logs before repair",
 				"Collect dmesg before repair",
+				"Collect crash dumps before repair",
 			},
 			ExecName: "sample_pass",
 		},
