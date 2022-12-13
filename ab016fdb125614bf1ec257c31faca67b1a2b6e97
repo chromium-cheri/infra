@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "68114085_161f10e0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-12-13T08:54:40Z",
+      "side": 1,
+      "message": "Please ignore the above comment, which was added by mistake.",
+      "parentUuid": "703c9ad4_0d5bd04a",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "ab016fdb125614bf1ec257c31faca67b1a2b6e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e1afc76d_1dd1a6d3",
         "filename": "go/src/infra/cmd/drone-agent/internal/bot/bot.go",
         "patchSetId": 2
