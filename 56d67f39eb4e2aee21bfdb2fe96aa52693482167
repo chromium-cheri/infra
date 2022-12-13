@@ -16,6 +16,24 @@
       "message": "Why is this required?",
       "revId": "56d67f39eb4e2aee21bfdb2fe96aa52693482167",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8ec057b_aa202f1c",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/ownership.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-12-13T20:14:18Z",
+      "side": 1,
+      "message": "This is for storing ownerships, a sort of cache to quickly lookup the ownership for a given host. Without having this we have to lookup the VM, Machine and Machine LSE tables to find the type of the host and then fetch the config for that host.\n\nThis will also help speed up the starlark config imports as we can quickly compare with the contents of this table and only update what has changed(we did discuss this last week when I was at the office). By using this table I was able to reduce the time taken to import and store configs from ~20mins to ~5mins.",
+      "parentUuid": "ed6c995f_e9096e1b",
+      "revId": "56d67f39eb4e2aee21bfdb2fe96aa52693482167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
