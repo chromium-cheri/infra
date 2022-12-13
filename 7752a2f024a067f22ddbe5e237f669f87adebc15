@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5c9dfc0_cfe23aec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-12-13T11:06:42Z",
+      "side": 1,
+      "message": "Otabek, this commit invokes the crash dump creation action within the umbrella action for collecting all the logs before repair.\n\nCan you please review this?",
+      "revId": "7752a2f024a067f22ddbe5e237f669f87adebc15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
