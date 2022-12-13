@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d65f2ce_15f012d4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-12-13T00:44:32Z",
+      "side": 1,
+      "message": "This is not a fix?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "ab016fdb125614bf1ec257c31faca67b1a2b6e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1afc76d_1dd1a6d3",
+        "filename": "go/src/infra/cmd/drone-agent/internal/bot/bot.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-12-13T00:44:32Z",
+      "side": 1,
+      "message": "Can we support v1 and v2 (fallback, etc)?",
+      "revId": "ab016fdb125614bf1ec257c31faca67b1a2b6e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bfde93e_3eb1fa5c",
+        "filename": "go/src/infra/cmd/drone-agent/internal/bot/bot.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-12-13T00:44:32Z",
+      "side": 1,
+      "message": "swap empty line down",
+      "revId": "ab016fdb125614bf1ec257c31faca67b1a2b6e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
