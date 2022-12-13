@@ -34,6 +34,24 @@
       "parentUuid": "d7c890a1_2517f7f6",
       "revId": "d3ac3da694a3015cd2b57620f8d96ea248b050b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8a4c95d_0735a0fb",
+        "filename": "go/src/infra/unifiedfleet/app/config/config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-12-13T23:13:24Z",
+      "side": 1,
+      "message": "Actually, my bad. Thinking again I see it is safe to rename the inner message to ConfigFile and it should be ok as long as we don\u0027t rename the repeated field label and keep it as \"enc_config\". Sorry about the confusion.",
+      "parentUuid": "ee6d237b_de839215",
+      "revId": "d3ac3da694a3015cd2b57620f8d96ea248b050b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
