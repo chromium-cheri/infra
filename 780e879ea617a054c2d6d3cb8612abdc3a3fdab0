@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da9943b1_3b153e70",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-12-13T19:38:55Z",
+      "side": 1,
+      "message": "I think this won\u0027t get triggered since `Device is SSHable` is now added as dependency action in other critical actions?",
+      "revId": "780e879ea617a054c2d6d3cb8612abdc3a3fdab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
