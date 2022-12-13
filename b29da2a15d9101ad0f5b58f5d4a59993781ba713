@@ -447,6 +447,30 @@
       },
       "revId": "b29da2a15d9101ad0f5b58f5d4a59993781ba713",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7211753b_fa25b2db",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/ownership.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-12-13T01:12:05Z",
+      "side": 1,
+      "message": "Will do..thanks for the heads up.",
+      "parentUuid": "2cef6cee_751c4c90",
+      "range": {
+        "startLine": 100,
+        "startChar": 7,
+        "endLine": 100,
+        "endChar": 20
+      },
+      "revId": "b29da2a15d9101ad0f5b58f5d4a59993781ba713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
