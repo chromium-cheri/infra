@@ -79,6 +79,29 @@
       },
       "revId": "5897dcce55a24ba67b4df965dc8462064e5cfeb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50548b18_74a10f59",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-12-13T17:45:44Z",
+      "side": 1,
+      "message": "nit: just question. is word collect fit more in this case? (cros_collect_crash_dumps)",
+      "range": {
+        "startLine": 214,
+        "startChar": 17,
+        "endLine": 214,
+        "endChar": 38
+      },
+      "revId": "5897dcce55a24ba67b4df965dc8462064e5cfeb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
