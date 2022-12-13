@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30b33b14_fe793ab4",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-12-13T01:11:51Z",
+      "side": 1,
+      "message": "delete \"of\"",
+      "range": {
+        "startLine": 61,
+        "startChar": 12,
+        "endLine": 61,
+        "endChar": 14
+      },
+      "revId": "b0108bd4b464f2e6500f061e932db2216af1ea30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e27a9709_cd3fc4de",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-12-13T01:11:51Z",
+      "side": 1,
+      "message": "just use h.a.BotResources here?",
+      "revId": "b0108bd4b464f2e6500f061e932db2216af1ea30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f76a228_842d9dec",
+        "filename": "go/src/infra/cmd/drone-agent/internal/bot/bot.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-12-13T01:11:51Z",
+      "side": 1,
+      "message": "comma after I/O (before etc.)",
+      "range": {
+        "startLine": 171,
+        "startChar": 45,
+        "endLine": 171,
+        "endChar": 47
+      },
+      "revId": "b0108bd4b464f2e6500f061e932db2216af1ea30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8da1adc_7284bcf3",
+        "filename": "go/src/infra/cmd/drone-agent/internal/bot/bot.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-12-13T01:11:51Z",
+      "side": 1,
+      "message": "Capitalize",
+      "range": {
+        "startLine": 171,
+        "startChar": 8,
+        "endLine": 171,
+        "endChar": 13
+      },
+      "revId": "b0108bd4b464f2e6500f061e932db2216af1ea30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8cf5826_b0680beb",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-12-13T01:11:51Z",
+      "side": 1,
+      "message": "function name is weird.  Sounds like it is doing something, but it\u0027s just creating a struct.  Should be something like makeBotResources()?",
+      "range": {
+        "startLine": 208,
+        "startChar": 5,
+        "endLine": 208,
+        "endChar": 25
+      },
+      "revId": "b0108bd4b464f2e6500f061e932db2216af1ea30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
