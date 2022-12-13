@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9aa28a87_3d2ab314",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2716,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-12-13T17:50:04Z",
+      "side": 1,
+      "message": "if we do not create special foler like after repair then probably we can call it `\"Collect crash dumps\"`",
+      "range": {
+        "startLine": 2716,
+        "startChar": 2,
+        "endLine": 2716,
+        "endChar": 37
+      },
+      "revId": "eae377c3fbc7353b4419cc1c6dc7b8f2d79200a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "038a51ec_d177d88d",
         "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
         "patchSetId": 1
