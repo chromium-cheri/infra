@@ -16,6 +16,69 @@
       "message": "Otabek, this CL is for the exec that collects the crash dumps from DUT.\n\nCan you please review this?",
       "revId": "5897dcce55a24ba67b4df965dc8462064e5cfeb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "046e1bc0_5501fe9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-12-13T17:44:48Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "5897dcce55a24ba67b4df965dc8462064e5cfeb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d58cfaf8_0d84e07f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-12-13T17:44:48Z",
+      "side": 1,
+      "message": "nit: it easier to update crashDir const instead of extra manipulation?",
+      "range": {
+        "startLine": 183,
+        "startChar": 50,
+        "endLine": 183,
+        "endChar": 78
+      },
+      "revId": "5897dcce55a24ba67b4df965dc8462064e5cfeb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27552e9c_533e9cc4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-12-13T17:44:48Z",
+      "side": 1,
+      "message": "please print the file name we working in info and other logs switch to debug, so we will have log what we worked with. if we need detail we can look to the debug logs",
+      "range": {
+        "startLine": 192,
+        "startChar": 20,
+        "endLine": 192,
+        "endChar": 27
+      },
+      "revId": "5897dcce55a24ba67b4df965dc8462064e5cfeb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
