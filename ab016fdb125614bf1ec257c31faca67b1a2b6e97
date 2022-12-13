@@ -26,6 +26,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5892ae99_dcff74dd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-12-13T08:53:08Z",
+      "side": 1,
+      "message": "Changed it to feature although my original thoughts was that it\u0027s not a feature because there\u0027s no changes from the customer perspective. But I agree that this is also not a fix.",
+      "parentUuid": "5d65f2ce_15f012d4",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "ab016fdb125614bf1ec257c31faca67b1a2b6e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "703c9ad4_0d5bd04a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-12-13T08:53:08Z",
+      "side": 1,
+      "message": "My",
+      "parentUuid": "5d65f2ce_15f012d4",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "ab016fdb125614bf1ec257c31faca67b1a2b6e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e1afc76d_1dd1a6d3",
         "filename": "go/src/infra/cmd/drone-agent/internal/bot/bot.go",
         "patchSetId": 2
@@ -60,6 +108,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc8455ba_16d26c40",
+        "filename": "go/src/infra/cmd/drone-agent/internal/bot/bot.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-12-13T08:53:08Z",
+      "side": 1,
+      "message": "The cgroup lib we use https://github.com/containerd/cgroups/tree/v1.0.4 doesn\u0027t have a doc to describe how to use it in cgroup v2. But there is a v2 folder and it should be the implementation for cgroup v2. But unfortunately, per some test cases, e.g. https://github.com/containerd/cgroups/blob/v1.0.4/v2/iov2_test.go,  it seems the code is very different for the v1, so support using a simple fall back to support v2 may not be easy.\n\nI guess when we switch v2, we have to rewrite some code.",
+      "parentUuid": "e1afc76d_1dd1a6d3",
+      "revId": "ab016fdb125614bf1ec257c31faca67b1a2b6e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fb939d4_b83c5016",
+        "filename": "go/src/infra/cmd/drone-agent/internal/bot/bot.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-12-13T08:53:08Z",
+      "side": 1,
+      "message": "I added tracking of the cgroup and remove it when we terminate/kill the bot.",
+      "parentUuid": "1850555f_a576547c",
+      "revId": "ab016fdb125614bf1ec257c31faca67b1a2b6e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8bfde93e_3eb1fa5c",
         "filename": "go/src/infra/cmd/drone-agent/internal/bot/bot.go",
         "patchSetId": 2
@@ -71,6 +155,24 @@
       "writtenOn": "2022-12-13T00:44:32Z",
       "side": 1,
       "message": "swap empty line down",
+      "revId": "ab016fdb125614bf1ec257c31faca67b1a2b6e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5916d44_0353877b",
+        "filename": "go/src/infra/cmd/drone-agent/internal/bot/bot.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-12-13T08:53:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bfde93e_3eb1fa5c",
       "revId": "ab016fdb125614bf1ec257c31faca67b1a2b6e97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
