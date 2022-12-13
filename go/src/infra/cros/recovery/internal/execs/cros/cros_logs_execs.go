@@ -161,7 +161,55 @@ func copyToLogsExec(ctx context.Context, info *execs.ExecInfo) error {
 	return nil
 }
 
+// copyCrashDumpsExec fetches the crash dumps from the DUT.
+//
+// This exec function accepts the following parameters from the action:
+// clean: remove the source file on the DUT, even if the copy attempt did not succeed.
+func copyCrashDumpsExec(ctx context.Context, info *execs.ExecInfo) error {
+	logRoot := info.GetLogRoot()
+	infoDir := filepath.Join(logRoot, fmt.Sprintf("crashinfo.%s", info.GetDut().Name))
+	if err := os.MkdirAll(infoDir, os.ModePerm); err != nil {
+		return errors.Annotate(err, "copy crash dumps execs").Err()
+	}
+	// Note: at this time we are only interested in the collection of
+	// logs. The legacy logic to additionally create the stacktrace
+	// for the crashdumps does not work correctly. We will eventually
+	// include a correct implementation of the same in Paris. Bug
+	// http://b/262346604 has been created to keep track of this.
+
+	// The location of crash dumps on the DUT.
+	const crashDir = "/var/spool/crash"
+	run := info.DefaultRunner()
+	output, err := run(ctx, time.Minute, "ls", "-1", filepath.Join(crashDir, "*"))
+	if err != nil {
+		return errors.Annotate(err, "copy crash dumps exec").Err()
+	}
+	log := info.NewLogger()
+	if output != "" {
+		orphans := strings.Split(output, "\n")
+		argMap := info.GetActionArgs(ctx)
+		cleanUp := argMap.AsBool(ctx, "clean", true)
+		for _, f := range orphans {
+			if err := info.CopyFrom(ctx, info.GetDut().Name, f, infoDir); err != nil {
+				log.Infof("Copy Crash Dumps Exec: (non-critical) error %s while copying %q to %q", err.Error(), f, infoDir)
+			}
+			if cleanUp {
+				if err := os.Remove(f); err != nil {
+					log.Infof("Copy Crash Dumps Exec: (non-critical) error %s while removing file %q on the DUT", err.Error(), f)
+				}
+			}
+		}
+		if len(orphans) == 0 {
+			if err := os.RemoveAll(infoDir); err != nil {
+				log.Infof("Copy Crash Dumps Exec: (non-critical) error %s while removing the source directory %q", err.Error(), infoDir)
+			}
+		}
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("cros_dmesg", dmesgExec)
 	execs.Register("cros_copy_to_logs", copyToLogsExec)
+	execs.Register("cros_copy_crash_dumps", copyCrashDumpsExec)
 }
