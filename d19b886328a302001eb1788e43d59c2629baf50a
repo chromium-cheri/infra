@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed0828a5_83d9eed3",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-12-13T18:32:17Z",
+      "side": 1,
+      "message": "Does using `var errs errors.MultiError` ... and then not detecting whether `errs` is nil or not at the end work here?",
+      "range": {
+        "startLine": 125,
+        "startChar": 1,
+        "endLine": 125,
+        "endChar": 35
+      },
+      "revId": "d19b886328a302001eb1788e43d59c2629baf50a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cda90674_fca1a719",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-12-13T18:32:17Z",
+      "side": 1,
+      "message": "same comment with the `var errs []errors.MultiError`.",
+      "revId": "d19b886328a302001eb1788e43d59c2629baf50a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f250ef1b_e8272f7d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-12-13T18:32:17Z",
+      "side": 1,
+      "message": "Can this step fail?",
+      "revId": "d19b886328a302001eb1788e43d59c2629baf50a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
