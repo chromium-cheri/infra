@@ -37,6 +37,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7afe934f_5b8ed24d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-12-13T17:48:18Z",
+      "side": 1,
+      "message": "please use active resource name and create runner with that for line 182",
+      "range": {
+        "startLine": 170,
+        "startChar": 63,
+        "endLine": 170,
+        "endChar": 81
+      },
+      "revId": "5897dcce55a24ba67b4df965dc8462064e5cfeb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d58cfaf8_0d84e07f",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
         "patchSetId": 1
