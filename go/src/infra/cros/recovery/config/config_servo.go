@@ -20,6 +20,7 @@ func servoRepairPlan() *Plan {
 			"Initialize docker container",
 			"Set state:NO_SSH",
 			"Device is SSHable",
+			"Read release info",
 			"Servo_v3 uptime is not long",
 			"Power-cycle by smart-hub",
 			"Set state:SERVO_HOST_ISSUE",
@@ -283,6 +284,9 @@ func servoRepairPlan() *Plan {
 				Conditions: []string{
 					"Servod container is not used",
 				},
+				Dependencies: []string{
+					"Device is SSHable",
+				},
 				ExecName: "cros_has_enough_storage_space",
 				ExecExtraArgs: []string{
 					"/mnt/stateful_partition:0.5",
@@ -297,6 +301,9 @@ func servoRepairPlan() *Plan {
 				Docs: []string{
 					"Clean up the old servod files as well as labstation.",
 				},
+				Conditions: []string{
+					"Device is SSHable",
+				},
 				Dependencies: []string{
 					"servo_labstation_disk_cleanup",
 					"Remove logs older 5 days",
@@ -306,6 +313,9 @@ func servoRepairPlan() *Plan {
 			"Remove logs older 5 days": {
 				Docs: []string{
 					"Clean up the old servod logs which older than 5 days.",
+				},
+				Conditions: []string{
+					"Device is SSHable",
 				},
 				ExecName: "servo_servod_old_logs_cleanup",
 				ExecExtraArgs: []string{
@@ -335,6 +345,9 @@ func servoRepairPlan() *Plan {
 			"Servo topology min one child": {
 				Conditions: []string{
 					"Is not servo_v3",
+				},
+				Dependencies: []string{
+					"Device is SSHable",
 				},
 				ExecName: "servo_topology_update",
 				ExecExtraArgs: []string{
@@ -1664,6 +1677,23 @@ func servoRepairPlan() *Plan {
 					"sleep:1",
 				},
 				RunControl: RunControl_ALWAYS_RUN,
+			},
+			"Read release info": {
+				// TODO(otabek): Think to save the result to logs.
+				Docs: []string{
+					"Read host release data for future analysis.",
+				},
+				Dependencies: []string{
+					"DUT is SSHable",
+				},
+				ExecName: "cros_run_command",
+				ExecExtraArgs: []string{
+					// Do not specify host to receive currect host.
+					"host:",
+					"command:cat /etc/lsb-release",
+				},
+				RunControl:             RunControl_RUN_ONCE,
+				AllowFailAfterRecovery: true,
 			},
 		},
 	}
