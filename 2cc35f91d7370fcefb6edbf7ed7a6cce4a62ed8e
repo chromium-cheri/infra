@@ -22,6 +22,30 @@
       },
       "revId": "2cc35f91d7370fcefb6edbf7ed7a6cce4a62ed8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23c3f690_70081ed6",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/dumper.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-12-13T20:20:05Z",
+      "side": 1,
+      "message": "Thanks for catching this, I updated it for my local testing and forgot to change it back. Reverted back to running every 24 hours. The run time for the job is currently 5-10mins. Once all the changes are in we will change it to every 10 or 15mins.",
+      "parentUuid": "8126024e_c68890fc",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 107
+      },
+      "revId": "2cc35f91d7370fcefb6edbf7ed7a6cce4a62ed8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
