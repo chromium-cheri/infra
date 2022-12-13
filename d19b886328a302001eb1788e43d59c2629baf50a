@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26b3f038_15924573",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-12-13T23:28:49Z",
+      "side": 1,
+      "message": "Yes it does, changed.",
+      "parentUuid": "ed0828a5_83d9eed3",
+      "range": {
+        "startLine": 125,
+        "startChar": 1,
+        "endLine": 125,
+        "endChar": 35
+      },
+      "revId": "d19b886328a302001eb1788e43d59c2629baf50a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cda90674_fca1a719",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98184d81_0c24a186",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-12-13T23:28:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cda90674_fca1a719",
+      "revId": "d19b886328a302001eb1788e43d59c2629baf50a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f250ef1b_e8272f7d",
@@ -54,6 +96,24 @@
       "writtenOn": "2022-12-13T18:32:17Z",
       "side": 1,
       "message": "Can this step fail?",
+      "revId": "d19b886328a302001eb1788e43d59c2629baf50a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3055748_b49a0655",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-12-13T23:28:49Z",
+      "side": 1,
+      "message": "Good Catch! missed this.",
+      "parentUuid": "f250ef1b_e8272f7d",
       "revId": "d19b886328a302001eb1788e43d59c2629baf50a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
