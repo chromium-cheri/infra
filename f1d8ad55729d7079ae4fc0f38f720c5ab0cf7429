@@ -16,6 +16,24 @@
       "message": "Can you also run make dev for unifliedfleet as a sanity check.",
       "revId": "f1d8ad55729d7079ae4fc0f38f720c5ab0cf7429",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81920ce5_8f2e4099",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2022-12-14T21:04:20Z",
+      "side": 1,
+      "message": "Yep. The service starts up without issue.",
+      "parentUuid": "1a9e67e8_ccc84f0b",
+      "revId": "f1d8ad55729d7079ae4fc0f38f720c5ab0cf7429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
