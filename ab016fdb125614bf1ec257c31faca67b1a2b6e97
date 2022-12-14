@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e2add45_afe924d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-12-14T01:58:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68114085_161f10e0",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "ab016fdb125614bf1ec257c31faca67b1a2b6e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1afc76d_1dd1a6d3",
@@ -162,6 +186,24 @@
       "side": 1,
       "message": "I added tracking of the cgroup and remove it when we terminate/kill the bot.",
       "parentUuid": "1850555f_a576547c",
+      "revId": "ab016fdb125614bf1ec257c31faca67b1a2b6e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dea2d17_b1ea4818",
+        "filename": "go/src/infra/cmd/drone-agent/internal/bot/bot.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-12-14T01:58:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc8455ba_16d26c40",
       "revId": "ab016fdb125614bf1ec257c31faca67b1a2b6e97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
