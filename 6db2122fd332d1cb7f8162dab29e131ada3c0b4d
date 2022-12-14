@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60434303_a5739650",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/git_manager.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-12-14T00:13:21Z",
+      "side": 1,
+      "message": "Even though `rev-parse` step doesn\u0027t raise any errors on failure. https://chromium.googlesource.com/chromium/tools/depot_tools/+/HEAD/recipes/recipe_modules/git/api.py#286. The default status algorithm `worst`, will treat it as a `infra_failure`. Change this to `last` will allow the status to be in par with any exceptions raised",
+      "range": {
+        "startLine": 69,
+        "startChar": 60,
+        "endLine": 69,
+        "endChar": 76
+      },
+      "revId": "6db2122fd332d1cb7f8162dab29e131ada3c0b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
