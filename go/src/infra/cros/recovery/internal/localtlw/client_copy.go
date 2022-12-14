@@ -69,6 +69,9 @@ func (c *tlwClient) CopyFileFrom(ctx context.Context, req *tlw.CopyRequest) (mai
 			PathSource:      req.PathSource,
 			PathDestination: req.PathDestination,
 		})
+		if mainErr != nil {
+			localproxy.Refresh(req.Resource)
+		}
 	}
 	return errors.Annotate(mainErr, "copy file from %q", req.Resource).Err()
 }

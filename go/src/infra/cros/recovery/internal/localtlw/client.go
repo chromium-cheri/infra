@@ -218,6 +218,7 @@ func (c *tlwClient) Run(ctx context.Context, req *tlw.RunRequest) *tlw.RunResult
 			return r
 		case <-ctx.Done():
 			// If we reached timeout first.
+			localproxy.Refresh(req.GetResource())
 			return &tlw.RunResult{
 				Command:  fullCmd,
 				ExitCode: 124,
