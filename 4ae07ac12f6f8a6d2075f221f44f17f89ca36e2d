@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7012cba_96c60df2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-12-14T23:05:59Z",
+      "side": 1,
+      "message": "See the presence of the config_source field in the $build/chromium_bootstrap property.\n\nLED build: https://luci-milo.appspot.com/raw/build/logs.chromium.org/chromium/led/gbeaty_google.com/85b1805bc49b46e9747b20c57a7a64b4fac538d61c5aba023df5994aa809bc82/+/build.proto\nproperties log of \"bootstrapped properties step\": https://logs.chromium.org/logs/chromium/led/gbeaty_google.com/85b1805bc49b46e9747b20c57a7a64b4fac538d61c5aba023df5994aa809bc82/+/u/bootstrapped_properties/properties\n\nIt comes from the bootstrapped_properties log",
+      "revId": "4ae07ac12f6f8a6d2075f221f44f17f89ca36e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
