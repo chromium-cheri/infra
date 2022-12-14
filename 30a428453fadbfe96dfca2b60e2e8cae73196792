@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a0d41fc_cb0a4be9",
+        "filename": "build/packages/infra_python.yaml",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-14T01:13:49Z",
+      "side": 1,
+      "message": "I\u0027m not sure about that one. It will use wheels from the super old https://chromium.googlesource.com/infra/infra/+/refs/heads/main/bootstrap/ There are no arm64 wheels there.",
+      "range": {
+        "startLine": 9,
+        "startChar": 2,
+        "endLine": 9,
+        "endChar": 17
+      },
+      "revId": "30a428453fadbfe96dfca2b60e2e8cae73196792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
