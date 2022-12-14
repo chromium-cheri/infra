@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14d350c0_83a31f85",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-12-14T20:49:53Z",
+      "side": 1,
+      "message": "Please also run \"make dev\"",
+      "revId": "0223c7fbb1a82135ce3ffcd8e67369dee1bdbb43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "993b01aa_7c5cc037",
+        "filename": "go/src/infra/unifiedfleet/app/config/config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-12-14T20:49:53Z",
+      "side": 1,
+      "message": "Please add a comment about what these two represent.",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 42
+      },
+      "revId": "0223c7fbb1a82135ce3ffcd8e67369dee1bdbb43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
