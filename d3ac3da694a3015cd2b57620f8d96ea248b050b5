@@ -70,6 +70,24 @@
       "parentUuid": "a8a4c95d_0735a0fb",
       "revId": "d3ac3da694a3015cd2b57620f8d96ea248b050b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69f11b15_2e00378c",
+        "filename": "go/src/infra/unifiedfleet/app/config/config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2022-12-14T21:13:15Z",
+      "side": 1,
+      "message": "In that case, I\u0027ll revert back to the previous changes.",
+      "parentUuid": "a8a4c95d_0735a0fb",
+      "revId": "d3ac3da694a3015cd2b57620f8d96ea248b050b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
