@@ -22,6 +22,30 @@
       },
       "revId": "30a428453fadbfe96dfca2b60e2e8cae73196792",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7cf7f9b_a44322eb",
+        "filename": "build/packages/infra_python.yaml",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-12-14T01:46:59Z",
+      "side": 1,
+      "message": "That\u0027s ok, we are using emulated amd64 python for now.",
+      "parentUuid": "4a0d41fc_cb0a4be9",
+      "range": {
+        "startLine": 9,
+        "startChar": 2,
+        "endLine": 9,
+        "endChar": 17
+      },
+      "revId": "30a428453fadbfe96dfca2b60e2e8cae73196792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
