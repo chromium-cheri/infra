@@ -7,6 +7,9 @@ package main
 import (
 	"context"
 	"encoding/json"
+	"strings"
+
+	"os"
 
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/common/cli"
@@ -14,7 +17,6 @@ import (
 	"go.chromium.org/luci/common/errors"
 	sinkpb "go.chromium.org/luci/resultdb/sink/proto/v1"
 	protojson "google.golang.org/protobuf/encoding/protojson"
-	"os"
 )
 
 func cmdNative() *subcommands.Command {
@@ -36,6 +38,13 @@ func cmdNative() *subcommands.Command {
 
 type nativeRun struct {
 	baseRun
+}
+
+func (r *nativeRun) validate() (err error) {
+	if r.artifactDir == "" {
+		return errors.Reason("-artifact-directory is required").Err()
+	}
+	return r.baseRun.validate()
 }
 
 func (r *nativeRun) Run(a subcommands.Application, args []string, env subcommands.Env) (ret int) {
@@ -69,7 +78,7 @@ func (r *nativeRun) generateTestResults(ctx context.Context, _ []byte) ([]*sinkp
 		if err := protojson.Unmarshal(m, &t); err != nil {
 			return nil, errors.Annotate(err, "failed to transform jsonl to pb").Err()
 		}
-		trs = append(trs, &t)
+		trs = append(trs, normalizeSkylabPath(&t, strings.TrimSuffix(r.artifactDir, "/")))
 	}
 	return trs, nil
 }

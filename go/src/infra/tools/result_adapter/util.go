@@ -16,6 +16,7 @@ import (
 	"github.com/golang/protobuf/ptypes/duration"
 	"go.chromium.org/luci/resultdb/pbutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
+	sinkpb "go.chromium.org/luci/resultdb/sink/proto/v1"
 )
 
 const (
@@ -106,6 +107,21 @@ func processArtifacts(artifactDir string) (normPathToFullPath map[string]string,
 		return nil, err
 	}
 	return normPathToFullPath, err
+}
+
+// Skylab tests are run inside LXC container, which is invisible to the result adapter.
+// If FilePath contains LXC path, replace it with the dir of autotest result.
+func normalizeSkylabPath(tr *sinkpb.TestResult, autotestResultDir string) *sinkpb.TestResult {
+	artifacts := tr.GetArtifacts()
+	for k, v := range artifacts {
+		if _, ok := v.GetBody().(*sinkpb.Artifact_FilePath); ok {
+			artifacts[k] = &sinkpb.Artifact{
+				Body:        &sinkpb.Artifact_FilePath{FilePath: strings.Replace(v.GetFilePath(), SkylabLxcJobFolder, autotestResultDir, 1)},
+				ContentType: v.GetContentType(),
+			}
+		}
+	}
+	return tr
 }
 
 // AppendTags appends a new tag to the tag slice if both key and value exist.
