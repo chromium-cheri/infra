@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4bfc813_9f26eefc",
+        "filename": "go/src/infra/cmd/drone-agent/internal/bot/bot.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-12-14T23:29:26Z",
+      "side": 1,
+      "message": "tiny driveby nit: s/control/cg/\n\ncontrol is a little ambiguous (esp for me since control files)",
+      "range": {
+        "startLine": 117,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 8
+      },
+      "revId": "4287298351e7ba82edf5a0b394c4a58bc178f1ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
