@@ -65,6 +65,17 @@ func convertKarteAllowFailToAllowFail(allowFail kartepb.Action_AllowFail) metric
 	}
 }
 
+func convertActionTypeToString(actionType kartepb.Action_ActionType) string {
+	if int32(actionType) == 0 {
+		return ""
+	}
+	return actionType.String()
+}
+
+func convertStringToActionType(actionType string) kartepb.Action_ActionType {
+	return kartepb.Action_ActionType(kartepb.Action_ActionType_value[actionType])
+}
+
 // ConvertTimeToProtobufTimestamp takes a time and converts it to a pointer to a protobuf timestamp.
 // This method sends the zero time to a nil pointer.
 func convertTimeToProtobufTimestamp(t time.Time) *timestamppb.Timestamp {
@@ -113,6 +124,7 @@ func convertActionToKarteAction(action *metrics.Action) *kartepb.Action {
 		Restarts:       action.Restarts,
 		AllowFail:      convertAllowFailToKarteAllowFail(action.AllowFail),
 		PlanName:       action.PlanName,
+		ActionType:     convertStringToActionType(action.ActionType),
 	}
 }
 
@@ -138,6 +150,7 @@ func convertKarteActionToAction(action *kartepb.Action) *metrics.Action {
 		Restarts:       action.GetRestarts(),
 		AllowFail:      convertKarteAllowFailToAllowFail(action.GetAllowFail()),
 		PlanName:       action.GetPlanName(),
+		ActionType:     convertActionTypeToString(action.GetActionType()),
 	}
 }
 
