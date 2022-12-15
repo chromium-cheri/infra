@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a349b31_ba717630",
+        "filename": "go/src/infra/tools/result_adapter/cmd_native.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2022-12-15T02:09:42Z",
+      "side": 1,
+      "message": "I don\u0027t think so. GPU should be the only users of this adapter and from CrOS recipe we pass all tests the artifact-directory.",
+      "parentUuid": "80af38ca_4e403170",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 31
+      },
+      "revId": "23c376a465170bb6211c6e8f7d3811e6353210dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c74ab36b_57682974",
