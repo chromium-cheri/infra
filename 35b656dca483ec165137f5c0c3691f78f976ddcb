@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a15705a_9e82eefb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-12-15T19:21:49Z",
+      "side": 1,
+      "message": "LGTM % commets",
+      "revId": "35b656dca483ec165137f5c0c3691f78f976ddcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ff56d2b_ce055000",
+        "filename": "go/src/infra/cros/karte/api/action.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-12-15T19:21:49Z",
+      "side": 1,
+      "message": "may I propose: `is any critical action and its dependencies.`",
+      "range": {
+        "startLine": 124,
+        "startChar": 34,
+        "endLine": 124,
+        "endChar": 44
+      },
+      "revId": "35b656dca483ec165137f5c0c3691f78f976ddcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ffdb440_3950ec2a",
+        "filename": "go/src/infra/cros/karte/api/action.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-12-15T19:21:49Z",
+      "side": 1,
+      "message": "may i propose: `is any condition action and its dependencies.`",
+      "range": {
+        "startLine": 126,
+        "startChar": 29,
+        "endLine": 126,
+        "endChar": 159
+      },
+      "revId": "35b656dca483ec165137f5c0c3691f78f976ddcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f56ced93_55894d49",
+        "filename": "go/src/infra/cros/karte/api/action.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-12-15T19:21:49Z",
+      "side": 1,
+      "message": "if I may: `actions used as recovery action and its dependencies.`",
+      "range": {
+        "startLine": 128,
+        "startChar": 28,
+        "endLine": 128,
+        "endChar": 157
+      },
+      "revId": "35b656dca483ec165137f5c0c3691f78f976ddcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
