@@ -7,6 +7,8 @@ package main
 import (
 	"context"
 	"encoding/json"
+	"os"
+	"strings"
 
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/common/cli"
@@ -14,7 +16,6 @@ import (
 	"go.chromium.org/luci/common/errors"
 	sinkpb "go.chromium.org/luci/resultdb/sink/proto/v1"
 	protojson "google.golang.org/protobuf/encoding/protojson"
-	"os"
 )
 
 func cmdNative() *subcommands.Command {
@@ -68,6 +69,22 @@ func (r *nativeRun) generateTestResults(ctx context.Context, _ []byte) ([]*sinkp
 		}
 		if err := protojson.Unmarshal(m, &t); err != nil {
 			return nil, errors.Annotate(err, "failed to transform jsonl to pb").Err()
+		}
+
+		if r.artifactDir != "" {
+			// Skylab tests are run inside LXC container, which is invisible to the result adapter.
+			// If Artifact_FilePath contains LXC path, replace it with r.artifactDir.
+			baseDir := strings.TrimSuffix(r.artifactDir, "/")
+			for k, v := range t.Artifacts {
+				if _, ok := v.GetBody().(*sinkpb.Artifact_FilePath); ok && strings.HasPrefix(v.GetFilePath(), SkylabLxcJobFolder) {
+					t.Artifacts[k] = &sinkpb.Artifact{
+						Body: &sinkpb.Artifact_FilePath{
+							FilePath: strings.Replace(v.GetFilePath(), SkylabLxcJobFolder, baseDir, 1),
+						},
+						ContentType: v.GetContentType(),
+					}
+				}
+			}
 		}
 		trs = append(trs, &t)
 	}
