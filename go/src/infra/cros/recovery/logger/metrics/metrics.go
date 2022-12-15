@@ -86,6 +86,8 @@ type Action struct {
 	AllowFail AllowFail
 	// Plan name is the name of the currently-executing plan.
 	PlanName string
+	// Action type is "entrypoint", "critical", "recovery", or "condition".
+	ActionType string
 }
 
 // UpdateStatus updates status of the action and error reason if error was provided.
