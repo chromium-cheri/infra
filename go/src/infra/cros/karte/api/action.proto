@@ -116,4 +116,17 @@ message Action {
     NO_ALLOW_FAIL = 2;
   };
   AllowFail allow_fail = 22;
+
+  // ActionType is the type of the action: verifier, condition, or recovery.
+  enum ActionType {
+    // ACTION_TYPE_UNSPECIFIED is the default action type.
+    ACTION_TYPE_UNSPECIFIED = 0;
+    // ACTION_TYPE_VERIFIER is an entrypoint critical action or the dependency of a critical action.
+    ACTION_TYPE_VERIFIER = 1;
+    // ACTION_TYPE_CONDITION marks actions that are reached by traversing a condition edge from the entrypoint, i.e. conditions and dependencies of conditions.
+    ACTION_TYPE_CONDITION = 2;
+    // ACTION_TYPE_RECOVERY marks actions that are reached by traversing a recovery edge from the entrypoint, i.e. recoveries and dependencies of recoveries.
+    ACTION_TYPE_RECOVERY = 3;
+  }
+  ActionType action_type = 23;
 }
