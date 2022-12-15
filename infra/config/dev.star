@@ -77,7 +77,7 @@ luci.project(
         # LED users.
         luci.binding(
             roles = "role/swarming.taskTriggerer",
-            groups = ["mdb/chrome-troopers"],
+            groups = ["mdb/chrome-troopers", "mdb/chrome-ops-sre-syd-interns"],
         ),
     ],
     enforce_realms_in = [
