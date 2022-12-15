@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb4bc2a9_066db356",
+        "filename": "go/src/infra/tools/result_adapter/cmd_native.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2022-12-15T03:56:18Z",
+      "side": 1,
+      "message": "Followed Matthew\u0027s comment and removed this function. \nI added an IF, so that it only works when -artifact-directory is not empty.",
+      "parentUuid": "6a349b31_ba717630",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 31
+      },
+      "revId": "23c376a465170bb6211c6e8f7d3811e6353210dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c74ab36b_57682974",
