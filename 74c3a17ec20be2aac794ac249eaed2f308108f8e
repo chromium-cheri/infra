@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76eaa3f7_d034bd4c",
+        "filename": "go/src/infra/cros/karte/api/action.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-12-15T01:45:54Z",
+      "side": 1,
+      "message": "Just for myself to understand this, assuming type_entrypoint is the first layer of critical actions in PARIS, and type_critical is for dependencies chain of entrypoints?",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 29
+      },
+      "revId": "74c3a17ec20be2aac794ac249eaed2f308108f8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
