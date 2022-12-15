@@ -33,6 +33,29 @@
       "message": "LGTM. Please wait for Matthew to double check.",
       "revId": "7c77e015701704d397f9470952202b34605cfc1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2650b9b_fcaf23f3",
+        "filename": "go/src/infra/tools/result_adapter/cmd_native.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-12-15T19:59:16Z",
+      "side": 1,
+      "message": "This is better now, but it is still highly specific to Skylab (because of this constant).\n\nYou could allow the user to specify the old base dir/new base dir, eg:\n-trim-artifact-prefix /lxc/container/path -artifact-dir /new/path  \n\nIf you don\u0027t want to go this far, please rename the argument to be specific to skylab to allow someone else to add more generic functionality later. (e.g. -skylab-artifact-dir)",
+      "range": {
+        "startLine": 81,
+        "startChar": 98,
+        "endLine": 81,
+        "endChar": 116
+      },
+      "revId": "7c77e015701704d397f9470952202b34605cfc1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
