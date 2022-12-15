@@ -16,6 +16,86 @@
       "message": "Otabek, I have addressed the review comments. \n\nCan you please review this once more?",
       "revId": "e68924dff1d029443a526ace5f9eb204f8f75e64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4decca30_087e6e43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-12-15T19:48:17Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "e68924dff1d029443a526ace5f9eb204f8f75e64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "035845d7_0104cac1",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 2705,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-12-15T19:48:17Z",
+      "side": 1,
+      "message": "if that is not specified only for work for before repair them better to keep name as just collect logs.",
+      "range": {
+        "startLine": 2705,
+        "startChar": 2,
+        "endLine": 2705,
+        "endChar": 31
+      },
+      "revId": "e68924dff1d029443a526ace5f9eb204f8f75e64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da79033f_c20a609c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-12-15T19:48:17Z",
+      "side": 1,
+      "message": "nit: do we want to move all folder preparation first and data reading after that?",
+      "revId": "e68924dff1d029443a526ace5f9eb204f8f75e64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20734ae5_0e668b7c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-12-15T19:48:17Z",
+      "side": 1,
+      "message": "we can leave like that but probably it is better to use active resource so we can use it for any host",
+      "range": {
+        "startLine": 50,
+        "startChar": 63,
+        "endLine": 50,
+        "endChar": 82
+      },
+      "revId": "e68924dff1d029443a526ace5f9eb204f8f75e64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
