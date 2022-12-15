@@ -93,6 +93,30 @@
       },
       "revId": "23c376a465170bb6211c6e8f7d3811e6353210dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24e38573_76a06942",
+        "filename": "go/src/infra/tools/result_adapter/cmd_native.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2022-12-15T03:54:48Z",
+      "side": 1,
+      "message": "Added the condition check and removed the function. Also updated the command\u0027s description.",
+      "parentUuid": "fd946022_d8dc3885",
+      "range": {
+        "startLine": 81,
+        "startChar": 20,
+        "endLine": 81,
+        "endChar": 39
+      },
+      "revId": "23c376a465170bb6211c6e8f7d3811e6353210dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
