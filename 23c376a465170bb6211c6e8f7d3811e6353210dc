@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80af38ca_4e403170",
+        "filename": "go/src/infra/tools/result_adapter/cmd_native.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-12-15T01:23:27Z",
+      "side": 1,
+      "message": "Will this change break the existing workflow? In other words, will `-artifact-directory` be added by all existing clients?",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 31
+      },
+      "revId": "23c376a465170bb6211c6e8f7d3811e6353210dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
