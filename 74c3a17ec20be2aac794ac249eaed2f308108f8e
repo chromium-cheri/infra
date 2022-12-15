@@ -19,6 +19,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a51cee6_57f5742c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-12-15T02:42:17Z",
+      "side": 1,
+      "message": "What is the advantage of making this a string and not an enum?",
+      "parentUuid": "12cad317_b9dcfa0b",
+      "revId": "74c3a17ec20be2aac794ac249eaed2f308108f8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76eaa3f7_d034bd4c",
