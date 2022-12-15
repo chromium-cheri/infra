@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be11bde5_6c64e594",
+        "filename": "go/src/infra/cros/karte/api/action.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-12-15T21:15:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ff56d2b_ce055000",
+      "range": {
+        "startLine": 124,
+        "startChar": 34,
+        "endLine": 124,
+        "endChar": 44
+      },
+      "revId": "35b656dca483ec165137f5c0c3691f78f976ddcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ffdb440_3950ec2a",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6fd5a03_ce6510cf",
+        "filename": "go/src/infra/cros/karte/api/action.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-12-15T21:15:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ffdb440_3950ec2a",
+      "range": {
+        "startLine": 126,
+        "startChar": 29,
+        "endLine": 126,
+        "endChar": 159
+      },
+      "revId": "35b656dca483ec165137f5c0c3691f78f976ddcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f56ced93_55894d49",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-12-15T19:21:49Z",
       "side": 1,
       "message": "if I may: `actions used as recovery action and its dependencies.`",
+      "range": {
+        "startLine": 128,
+        "startChar": 28,
+        "endLine": 128,
+        "endChar": 157
+      },
+      "revId": "35b656dca483ec165137f5c0c3691f78f976ddcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8568efd4_65912d9d",
+        "filename": "go/src/infra/cros/karte/api/action.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-12-15T21:15:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f56ced93_55894d49",
       "range": {
         "startLine": 128,
         "startChar": 28,
