@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddd253b5_188643ff",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-12-15T10:40:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7c46a5d_073f2051",
+      "range": {
+        "startLine": 14,
+        "startChar": 3,
+        "endLine": 14,
+        "endChar": 45
+      },
+      "revId": "3827e7479b43e7e7a8dc249dc8e4f38146fa37e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21a17665_114e5760",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-12-13T01:25:07Z",
       "side": 1,
       "message": "that can be umbrella action.\nplease make it allowed to fail.",
+      "range": {
+        "startLine": 2669,
+        "startChar": 2,
+        "endLine": 2669,
+        "endChar": 44
+      },
+      "revId": "3827e7479b43e7e7a8dc249dc8e4f38146fa37e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "497f5e7e_51710769",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2669,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-12-15T10:40:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21a17665_114e5760",
       "range": {
         "startLine": 2669,
         "startChar": 2,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcfff27f_d1ba10f9",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2683,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-12-15T10:40:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "462b6dfb_b797a0dd",
+      "range": {
+        "startLine": 2683,
+        "startChar": 2,
+        "endLine": 2683,
+        "endChar": 30
+      },
+      "revId": "3827e7479b43e7e7a8dc249dc8e4f38146fa37e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9397f0d3_5e55cdc3",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71c549e4_1cac3096",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2704,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-12-15T10:40:33Z",
+      "side": 1,
+      "message": "Yes, I have tested that this action is successfully copying the dmesg to the target directory.",
+      "parentUuid": "9397f0d3_5e55cdc3",
+      "range": {
+        "startLine": 2704,
+        "startChar": 17,
+        "endLine": 2704,
+        "endChar": 31
+      },
+      "revId": "3827e7479b43e7e7a8dc249dc8e4f38146fa37e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3db4a529_0452be8c",
@@ -123,6 +219,30 @@
       "writtenOn": "2022-12-13T01:25:07Z",
       "side": 1,
       "message": "please drop it as we do not need it. that was just testing the first log collections.",
+      "range": {
+        "startLine": 61,
+        "startChar": 1,
+        "endLine": 64,
+        "endChar": 85
+      },
+      "revId": "3827e7479b43e7e7a8dc249dc8e4f38146fa37e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52cde460_995233ec",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-12-15T10:40:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3db4a529_0452be8c",
       "range": {
         "startLine": 61,
         "startChar": 1,
