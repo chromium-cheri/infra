@@ -1,6 +1,24 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12cad317_b9dcfa0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-12-15T01:53:45Z",
+      "side": 1,
+      "message": "Can we do just string and not enum?",
+      "tag": "mailMessageId\u003d\u003cCAFBGm6ErSrFxgdD5PCHDO_nmw\u003d\u003dH0VF-3CMFvx9J9TH71gjf4A@mail.gmail.com\u003e",
+      "revId": "74c3a17ec20be2aac794ac249eaed2f308108f8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76eaa3f7_d034bd4c",
