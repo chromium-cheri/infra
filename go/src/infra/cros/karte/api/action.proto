@@ -116,4 +116,14 @@ message Action {
     NO_ALLOW_FAIL = 2;
   };
   AllowFail allow_fail = 22;
+
+  // ActionType is the type of the action: entrypoint, critical, condition, or recovery.
+  enum ActionType {
+    ACTION_TYPE_UNSPECIFIED = 0;
+    ACTION_TYPE_ENTRYPOINT = 1;
+    ACTION_TYPE_CRITICAL = 2;
+    ACTION_TYPE_CONDITION = 3;
+    ACTION_TYPE_RECOVERY = 4;
+  }
+  ActionType action_type = 23;
 }
