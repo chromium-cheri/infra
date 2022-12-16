@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab12c2d8_f2981646",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-12-16T01:14:27Z",
+      "side": 1,
+      "message": "LGTM with a minor comment.",
+      "revId": "56dd9ece2069d03e27a50ac0d2f8485801bc4946",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df3d2345_0c8d169c",
+        "filename": "go/src/infra/cros/cmd/prototype-tlw/cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-12-16T01:14:27Z",
+      "side": 1,
+      "message": "This can be 8082 also.",
+      "range": {
+        "startLine": 20,
+        "startChar": 36,
+        "endLine": 20,
+        "endChar": 40
+      },
+      "revId": "56dd9ece2069d03e27a50ac0d2f8485801bc4946",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
