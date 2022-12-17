@@ -16,6 +16,47 @@
       "message": "could you explain why I was added as a reviewer in this CL?",
       "revId": "103e7249889abcc6a3a858879c1fdecfa90ccd34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38c6e40a_6ffcda5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-12-17T02:07:12Z",
+      "side": 1,
+      "message": "You need to get a stamp from one of the OWNERS from [1], because this contains .go.\n\n[1]: https://chromium.googlesource.com/infra/infra/+/refs/heads/main/go/src/infra/OWNERS\n\nPlease create a separate CL for OWNERS only, like https://crrev.com/c/4113910, and then send the CL to me.",
+      "parentUuid": "f05a0290_cecb1b66",
+      "revId": "103e7249889abcc6a3a858879c1fdecfa90ccd34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40a904ea_1152600e",
+        "filename": "go/src/infra/libs/vmlab/api/image.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-12-17T02:07:12Z",
+      "side": 1,
+      "message": "I\u0027d recommend putting the description of the messages and fields first. Otherwise, reviewers wouldn\u0027t be able to justify the message and field designs.\n\nAlso, I\u0027d leave the same comment in other protos and interface. It\u0027s hard to justify and review proto, interface, and function designs, if they are missing doc strings describing what, why, and how.",
+      "range": {
+        "startLine": 19,
+        "startChar": 3,
+        "endLine": 19,
+        "endChar": 53
+      },
+      "revId": "103e7249889abcc6a3a858879c1fdecfa90ccd34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
