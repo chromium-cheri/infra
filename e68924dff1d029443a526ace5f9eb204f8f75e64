@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2f100b2_1508c03d",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 2705,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-12-18T22:31:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "035845d7_0104cac1",
+      "range": {
+        "startLine": 2705,
+        "startChar": 2,
+        "endLine": 2705,
+        "endChar": 31
+      },
+      "revId": "e68924dff1d029443a526ace5f9eb204f8f75e64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da79033f_c20a609c",
@@ -75,6 +99,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea4b4fca_677b5fab",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-12-18T22:31:09Z",
+      "side": 1,
+      "message": "Sure, I moved the statement that creates this crashinfo directory to the beginning of this function. \n\nThe creation of a directory should be done only of the dmesg command completes with success. Hence all that remains unchanged.",
+      "parentUuid": "da79033f_c20a609c",
+      "revId": "e68924dff1d029443a526ace5f9eb204f8f75e64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20734ae5_0e668b7c",
@@ -88,6 +130,30 @@
       "writtenOn": "2022-12-15T19:48:17Z",
       "side": 1,
       "message": "we can leave like that but probably it is better to use active resource so we can use it for any host",
+      "range": {
+        "startLine": 50,
+        "startChar": 63,
+        "endLine": 50,
+        "endChar": 82
+      },
+      "revId": "e68924dff1d029443a526ace5f9eb204f8f75e64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a4ad0a2_fc3633a0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-12-18T22:31:09Z",
+      "side": 1,
+      "message": "I see. \n\nI will make such a change in a separate CL because that will require introducing a parameter to the exec which will control the source of dmesg (i.e. DUT or servo-host).",
+      "parentUuid": "20734ae5_0e668b7c",
       "range": {
         "startLine": 50,
         "startChar": 63,
