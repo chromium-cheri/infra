@@ -43,8 +43,10 @@ func Convert(ctx context.Context, dutAttr *api.DutAttribute, flatConfig *payload
 		logging.Debugf(ctx, "Convert: convert TleSource")
 		return convertTleSource(ctx, dutAttr, lse, dutState)
 	}
+
+	// Disabling FlatConfig conversion for now
 	logging.Debugf(ctx, "Convert: convert FlatConfigSource")
-	return convertFlatConfigSource(ctx, dutAttr, flatConfig)
+	return nil, errors.New("convert FlatConfigSource is disabled; skipping")
 }
 
 // convertFlatConfigSource handles the label conversion of FlatConfig.
