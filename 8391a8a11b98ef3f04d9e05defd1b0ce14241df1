@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64750c3b_1edaa2f4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-12-19T17:55:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a3c7a91c_39bd5202",
+      "range": {
+        "startLine": 192,
+        "startChar": 18,
+        "endLine": 192,
+        "endChar": 26
+      },
+      "revId": "8391a8a11b98ef3f04d9e05defd1b0ce14241df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca61d88b_58fea73b",
@@ -114,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a46c34b_b52527d7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-12-19T17:55:05Z",
+      "side": 1,
+      "message": "i think the deleting need expected to be faster, maybe 10 sec. to expedite the exec? or receives it from args.",
+      "parentUuid": "fa585bbc_81baf51f",
+      "range": {
+        "startLine": 196,
+        "startChar": 14,
+        "endLine": 196,
+        "endChar": 26
+      },
+      "revId": "8391a8a11b98ef3f04d9e05defd1b0ce14241df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "42266f51_9954bd2d",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
         "patchSetId": 1
@@ -149,6 +197,30 @@
       "side": 1,
       "message": "In this case, the deletion needs to happen on the drone-side. \n\nThis is the logic in legacy: http://cs/chromeos_public/src/third_party/labpack/files/server/site_crashcollect.py;l\u003d220;rcl\u003d8e23266b914ffdfbae531c80dcd2eb646a791975\n\nI have also added a debug message about this.",
       "parentUuid": "42266f51_9954bd2d",
+      "range": {
+        "startLine": 202,
+        "startChar": 12,
+        "endLine": 202,
+        "endChar": 24
+      },
+      "revId": "8391a8a11b98ef3f04d9e05defd1b0ce14241df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd40fe97_7f3dc8e5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-12-19T17:55:05Z",
+      "side": 1,
+      "message": "oh i see it delete the folder if we did not copy any file in that. Thanks for details. Maybe rephrased as `orphaned` not clear tells without reading the code.",
+      "parentUuid": "87a6e1b4_69209810",
       "range": {
         "startLine": 202,
         "startChar": 12,
