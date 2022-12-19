@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b153a19_2ccd9472",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-12-19T00:52:27Z",
+      "side": 1,
+      "message": "This has been replaced by https://crrev.com/c/4115649\n\nSomething went wrong while rebasing, and I lost the change-id. Hence, a new CL was created.\n\nI have addressed all the review comments mentioned here in the other (new) CL. \n\nI will keep this CL here for reference during the review, and will abandon it later.",
+      "revId": "5897dcce55a24ba67b4df965dc8462064e5cfeb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7afe934f_5b8ed24d",
@@ -48,6 +65,30 @@
       "writtenOn": "2022-12-13T17:48:18Z",
       "side": 1,
       "message": "please use active resource name and create runner with that for line 182",
+      "range": {
+        "startLine": 170,
+        "startChar": 63,
+        "endLine": 170,
+        "endChar": 81
+      },
+      "revId": "5897dcce55a24ba67b4df965dc8462064e5cfeb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1984330e_c9e2770e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-12-19T00:52:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7afe934f_5b8ed24d",
       "range": {
         "startLine": 170,
         "startChar": 63,
@@ -81,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a82af394_79be2855",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-12-19T00:52:27Z",
+      "side": 1,
+      "message": "\u003e nit: it easier to update crashDir const instead of extra manipulation?\n\nDone, and I also renamed the variable to crashFiles to better reflect the intent of this variable.",
+      "parentUuid": "d58cfaf8_0d84e07f",
+      "range": {
+        "startLine": 183,
+        "startChar": 50,
+        "endLine": 183,
+        "endChar": 78
+      },
+      "revId": "5897dcce55a24ba67b4df965dc8462064e5cfeb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27552e9c_533e9cc4",
@@ -104,6 +169,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2296b1cb_616d6fa7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-12-19T00:52:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27552e9c_533e9cc4",
+      "range": {
+        "startLine": 192,
+        "startChar": 20,
+        "endLine": 192,
+        "endChar": 27
+      },
+      "revId": "5897dcce55a24ba67b4df965dc8462064e5cfeb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50548b18_74a10f59",
@@ -117,6 +206,30 @@
       "writtenOn": "2022-12-13T17:45:44Z",
       "side": 1,
       "message": "nit: just question. is word collect fit more in this case? (cros_collect_crash_dumps)",
+      "range": {
+        "startLine": 214,
+        "startChar": 17,
+        "endLine": 214,
+        "endChar": 38
+      },
+      "revId": "5897dcce55a24ba67b4df965dc8462064e5cfeb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df87df2f_b3b6c20e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-12-19T00:52:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50548b18_74a10f59",
       "range": {
         "startLine": 214,
         "startChar": 17,
