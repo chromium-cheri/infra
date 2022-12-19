@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3c7a91c_39bd5202",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-12-19T04:17:03Z",
+      "side": 1,
+      "message": "The logic in legacy is to treat each file separately, hence this has been done analogously here. \n\nRef: http://cs/chromeos_public/src/third_party/labpack/files/server/site_crashcollect.py;l\u003d280;rcl\u003d47d2f11d1cf6857e36074d16407380b3abb31594\n\nFor crash logs, it looks like source location contains only files, no directories. \n\nOne of the reasons to tread each file separately is to print the collected files in the status log in legacy. I kept the same logic in Paris also so that eventually, when the stacktrack generation is working, we can do the same in Paris too.\n\nIf you suggest that we just copy everything in one go, I will be happy to do that here.",
+      "parentUuid": "c4798b4a_e3f0a357",
+      "range": {
+        "startLine": 192,
+        "startChar": 18,
+        "endLine": 192,
+        "endChar": 26
+      },
+      "revId": "8391a8a11b98ef3f04d9e05defd1b0ce14241df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca61d88b_58fea73b",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
         "patchSetId": 1
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa585bbc_81baf51f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-12-19T04:17:03Z",
+      "side": 1,
+      "message": "Thanks for pointing this out, yes, this deletion needs to happen on the DUT side. \n\nI have changed this.",
+      "parentUuid": "ca61d88b_58fea73b",
+      "range": {
+        "startLine": 196,
+        "startChar": 14,
+        "endLine": 196,
+        "endChar": 26
+      },
+      "revId": "8391a8a11b98ef3f04d9e05defd1b0ce14241df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "42266f51_9954bd2d",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
         "patchSetId": 1
@@ -77,6 +125,30 @@
       "writtenOn": "2022-12-19T01:58:22Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 202,
+        "startChar": 12,
+        "endLine": 202,
+        "endChar": 24
+      },
+      "revId": "8391a8a11b98ef3f04d9e05defd1b0ce14241df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87a6e1b4_69209810",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-12-19T04:17:03Z",
+      "side": 1,
+      "message": "In this case, the deletion needs to happen on the drone-side. \n\nThis is the logic in legacy: http://cs/chromeos_public/src/third_party/labpack/files/server/site_crashcollect.py;l\u003d220;rcl\u003d8e23266b914ffdfbae531c80dcd2eb646a791975\n\nI have also added a debug message about this.",
+      "parentUuid": "42266f51_9954bd2d",
       "range": {
         "startLine": 202,
         "startChar": 12,
