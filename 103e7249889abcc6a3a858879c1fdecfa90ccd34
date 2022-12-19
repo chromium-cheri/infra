@@ -57,6 +57,40 @@
       },
       "revId": "103e7249889abcc6a3a858879c1fdecfa90ccd34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e67dc7d7_5a3293a5",
+        "filename": "go/src/infra/libs/vmlab/api/interfaces.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1145774
+      },
+      "writtenOn": "2022-12-19T04:28:17Z",
+      "side": 1,
+      "message": "I guess we can instead define a protobuf service and have it generate binding interfaces for us (depending on which RPC protocol we\u0027re going to use)?",
+      "revId": "103e7249889abcc6a3a858879c1fdecfa90ccd34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93fb017c_076e6512",
+        "filename": "go/src/infra/libs/vmlab/internal/instance/instance.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1145774
+      },
+      "writtenOn": "2022-12-19T04:28:17Z",
+      "side": 1,
+      "message": "Go generally encourages defining interfaces on the *consuming side* to allow decoupling dependencies (http://go/go-style/decisions#interfaces). For example:\n\n```\n// provider.go\nstruct Provider { ... }\nfunc New() *Provider { return \u0026Provider{ ... } }\nfunc (*Provider) Create() { ... }\nfunc (*Provider) Delete() { ... }\nfunc (*Provider) Cleanup() { ... }\n\n// instance.go\ninterface Provider {\n\tCreate()\n\tDelete()\n\tCleanup()\n}\n\nstruct Instance {\n\tp Provider\n}\n\nfunc New(p Provider) *Instance {\n\treturn \u0026Instance{p}\n}\n\nfunc (ins *Instance) Create() {\n\tins.p.Create()\n}\n\n// vmlab.go\np :\u003d provider.New()\nins :\u003d instance.New(p)\nins.Create()\n```\n\nSuppose we are to write a unit test for `Instance`:\n\n```\n// instance_test.go\nstruct MockProvider { ... }\nfunc (*MockProvider) Create() { ... }\nfunc (*MockProvider) Delete() { ... }\nfunc (*MockProvider) Cleanup() { ... }\n\nins :\u003d instance.New(\u0026MockProvider{ ... })\n```\n\nGiven that I guess there\u0027s no need for a factory in the beginning. If we find a need we can add it later following the same convention.",
+      "revId": "103e7249889abcc6a3a858879c1fdecfa90ccd34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
