@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8251b9c_8b824213",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-12-19T19:13:54Z",
+      "side": 1,
+      "message": "LGTM + nits",
+      "revId": "c73c65102f112ca5be50125b0da6af967bbd353b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "651ac196_859f2fd7",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/audit_duts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-12-19T19:13:54Z",
+      "side": 1,
+      "message": "A better option would be to use any tag for this right? I think you can also use instance id.",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 118
+      },
+      "revId": "c73c65102f112ca5be50125b0da6af967bbd353b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
