@@ -77,6 +77,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c05711e3_dbbdb538",
+        "filename": "go/src/infra/libs/vmlab/api/image.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-12-19T20:56:24Z",
+      "side": 1,
+      "message": "Done. Added more documentation. But this CL is only to show examples and code conventions. Things are subject to change based on alignment.",
+      "parentUuid": "40a904ea_1152600e",
+      "range": {
+        "startLine": 19,
+        "startChar": 3,
+        "endLine": 19,
+        "endChar": 53
+      },
+      "revId": "103e7249889abcc6a3a858879c1fdecfa90ccd34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e67dc7d7_5a3293a5",
@@ -90,6 +114,24 @@
       "writtenOn": "2022-12-19T04:28:17Z",
       "side": 1,
       "message": "I guess we can instead define a protobuf service and have it generate binding interfaces for us (depending on which RPC protocol we\u0027re going to use)?",
+      "revId": "103e7249889abcc6a3a858879c1fdecfa90ccd34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6618f09f_d37c2293",
+        "filename": "go/src/infra/libs/vmlab/api/interfaces.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-12-19T20:56:24Z",
+      "side": 1,
+      "message": "This is a library that will be built in the same binary as the caller. The caller is going to call the methods directly, not through RPC.\nIs this understanding correct or I have missed something?",
+      "parentUuid": "e67dc7d7_5a3293a5",
       "revId": "103e7249889abcc6a3a858879c1fdecfa90ccd34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -125,6 +167,24 @@
       "side": 1,
       "message": "Another good property is that, in my example above, `interface Provider` can freely ignore methods that Instance doesn\u0027t use:\n\n```\ninterface Provider {\n    Create()\n    // We don\u0027t need other methods for the time being.\n}\n```\n\nLikewise, when `struct Provider` gets a new method in the future there\u0027s no need to update `interface Provider` until it will be used.",
       "parentUuid": "93fb017c_076e6512",
+      "revId": "103e7249889abcc6a3a858879c1fdecfa90ccd34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58657df4_50d03528",
+        "filename": "go/src/infra/libs/vmlab/internal/instance/instance.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-12-19T20:56:24Z",
+      "side": 1,
+      "message": "It is so good to have you with go readability. I have learned more go\u0027s design philosophy.\n\nI removed the interface ProviderFactory and did a bit refactoring.\n\nI found this style guide about interfaces hard to follow:\n1. InstanceApi is defined to support polymorphism, as we are going to have multiple providers/implementations (https://crsrc.org/i/go/src/infra/vm_leaser). If for polymorphism interfaces are defined along with impl, it is inconsistent to this style guide. (Here we actually define interfaces in a third public API package that both the client and implementation depend on.)\n\n2. It makes sense when an impl doesn\u0027t initially provide interface, we create an interface in the client to decouple from the impl (esp when we can\u0027t change the impl). But I don\u0027t get it why intentionally not to provide interfaces in impl in the first place. Impl can have interfaces, clients can still define new interfaces if desired. They can coexist.\nI have been following my own conventions that always have interfaces along with impl to solve the same problem of dependency injection for unit testing (http://shortn/_XKlZ3xFywj)\n\n3. I read this article [1], and found it contradicting to my design process [2].\nThe article says: \"Always [abstract] things when you actually need them, never when you just foresee that you need them.\"\nWhile my design process stresses applying abstraction, and considers it is the most valuable artifact generated during the design phase.\n[1] https://medium.com/@cep21/what-accept-interfaces-return-structs-means-in-go-2fe879e25ee8\n[2] http://go/design-process\n\nAnd a couple of more questions:\nHow do we enforce this style guide in practice?\nIf clients forget to create new interfaces, we will end up with code tightly coupled to impl.\nWhere are some examples of good go code? Either in Gerrit or G3.",
+      "parentUuid": "6985c684_43b97271",
       "revId": "103e7249889abcc6a3a858879c1fdecfa90ccd34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
