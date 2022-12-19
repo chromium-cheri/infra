@@ -160,6 +160,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a88a478_3f2c29ae",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-12-19T23:35:11Z",
+      "side": 1,
+      "message": "Done. \n\nI have added this as a parameter that can be passed from the action, and its default value is 10 seconds.",
+      "parentUuid": "1a46c34b_b52527d7",
+      "range": {
+        "startLine": 196,
+        "startChar": 14,
+        "endLine": 196,
+        "endChar": 26
+      },
+      "revId": "8391a8a11b98ef3f04d9e05defd1b0ce14241df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42266f51_9954bd2d",
