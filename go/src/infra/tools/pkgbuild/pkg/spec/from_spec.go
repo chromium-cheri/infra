@@ -164,6 +164,7 @@ func (l *SpecLoader) FromSpec(fullName, hostCipdPlatform string) (*stdenv.Genera
 		Env: append([]string{
 			fmt.Sprintf("patches=%s", strings.Join(create.Patches, string(os.PathListSeparator))),
 			fmt.Sprintf("fromSpecInstall=%s", create.Installer),
+			fmt.Sprintf("_3PP_DEF={{.%s}}", defDerivation.Name),
 			fmt.Sprintf("_3PP_PLATFORM=%s", hostCipdPlatform),
 			fmt.Sprintf("_3PP_TOOL_PLATFORM=%s", platform.CurrentPlatform()),
 
@@ -393,7 +394,6 @@ func (p *createParser) ParseBuilder(drv *builtins.CopyFiles) error {
 	if len(installArgs) == 0 {
 		installArgs = []string{"install.sh"}
 	}
-	installArgs[0] = filepath.Join(fmt.Sprintf("{{.%s}}", drv.Name), installArgs[0])
 
 	installer, err := json.Marshal(installArgs)
 	if err != nil {
