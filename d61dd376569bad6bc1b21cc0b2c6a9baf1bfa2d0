@@ -16,6 +16,23 @@
       "message": "This CL has been raised in response to the comment https://chromium-review.googlesource.com/c/infra/infra/+/4115649/comment/42266f51_9954bd2d/\n\nIt adds more clarity to the intent behind a deletion of a folder during log collection by improving the wording.",
       "revId": "d61dd376569bad6bc1b21cc0b2c6a9baf1bfa2d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bb2b17f_719274cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-12-20T04:09:45Z",
+      "side": 1,
+      "message": "CC to Otabek for his information.",
+      "revId": "d61dd376569bad6bc1b21cc0b2c6a9baf1bfa2d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
