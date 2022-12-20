@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b431cace_fff625e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-12-20T08:50:48Z",
+      "side": 1,
+      "message": "This CL adds a condition on ssh-ability with the two actions contained within the umbrella action.\n\nThe umbrella action already contains this condition. However, by attaching this condition with the inner actions also, we will be assured that if we ever end up using this actions in any other situation, the condition will be checked for sure.",
+      "revId": "2317d2063e70b476f55737e65b2d87b1878b4fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
