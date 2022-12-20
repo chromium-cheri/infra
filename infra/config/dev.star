@@ -288,6 +288,28 @@ adhoc_builder(
     },
 )
 
+adhoc_builder(
+    name = "linux-rel-buildbucket-noop",
+    os = "Ubuntu-18.04",
+    executable = luci.recipe(
+        name = "placeholder",
+        cipd_package = "infra/recipe_bundles/chromium.googlesource.com/infra/luci/recipes-py",
+        use_python3 = True,
+    ),
+    properties = {
+        "status": "SUCCESS",
+        "steps": [
+            {
+                "name": "hello",
+                "fake_step": {
+                    "duration_secs": 0,
+                },
+            },
+        ],
+    },
+    schedule = "with 10m interval",
+)
+
 luci.notifier(
     name = "nodir-spam",
     on_success = True,
