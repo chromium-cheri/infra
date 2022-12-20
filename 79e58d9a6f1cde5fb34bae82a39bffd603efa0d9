@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81fb737d_291dd6ed",
+        "filename": "go/src/infra/libs/vmlab/vmlab_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-12-20T17:36:39Z",
+      "side": 1,
+      "message": "Just added this unit test. Please check if any style guides need to be applied?",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 13
+      },
+      "revId": "79e58d9a6f1cde5fb34bae82a39bffd603efa0d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

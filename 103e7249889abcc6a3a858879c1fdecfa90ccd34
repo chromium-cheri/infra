@@ -223,6 +223,24 @@
       "parentUuid": "58657df4_50d03528",
       "revId": "103e7249889abcc6a3a858879c1fdecfa90ccd34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76307961_6bfc24e8",
+        "filename": "go/src/infra/libs/vmlab/internal/instance/instance.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-12-20T17:36:39Z",
+      "side": 1,
+      "message": "Thanks for all the good discussions!\n\nIt seems I have been using both embedding and duck typing (and for embedding when I initialize the struct, I don\u0027t pass in an impl of the interface, but relies on duck typing). These combination creates some rather desirable behaviors: like when interface changes, my mock doesn\u0027t need to implement the new methods. LOL\n\nA couple of final questions:\n1. For duck typing, how do you find implementation of an interface? I got [this](http://g3doc/go/g3doc/dev/forjava/interface#finding-implementations), but more interested in how that\u0027s done during development, like in IDE.\n\n2. In general, because of the language design differences from OOP, do you find go is more suitable for certain applications than others? Or not really?",
+      "parentUuid": "8144d918_5b6917a0",
+      "revId": "103e7249889abcc6a3a858879c1fdecfa90ccd34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
