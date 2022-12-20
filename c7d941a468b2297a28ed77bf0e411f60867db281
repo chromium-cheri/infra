@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "757e5429_c5cc4d15",
+        "filename": "go/src/infra/appengine/drone-queen/internal/middleware/middleware.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-12-20T02:19:15Z",
+      "side": 1,
+      "message": "Please consider replacing this code with otil.EndSpan(span, err) similar to other files.",
+      "range": {
+        "startLine": 54,
+        "startChar": 3,
+        "endLine": 59,
+        "endChar": 4
+      },
+      "revId": "c7d941a468b2297a28ed77bf0e411f60867db281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
