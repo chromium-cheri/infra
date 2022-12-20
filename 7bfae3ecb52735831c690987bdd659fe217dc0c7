@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eab2854c_05cd9d25",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1330,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-12-20T19:45:58Z",
+      "side": 1,
+      "message": "I might have missed this, but not sure if we are parsing this param in the exec \"cros_is_file_system_writable\" (isFileSystemWritableExec). \n\nAlso spelling: \"pathes\" -\u003e \"paths\"",
+      "revId": "7bfae3ecb52735831c690987bdd659fe217dc0c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfa922f8_beed6b4a",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1347,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-12-20T19:45:58Z",
+      "side": 1,
+      "message": "same",
+      "revId": "7bfae3ecb52735831c690987bdd659fe217dc0c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
