@@ -136,6 +136,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01aa6141_e14b68a6",
+        "filename": "go/src/infra/libs/vmlab/api/interfaces.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1145774
+      },
+      "writtenOn": "2022-12-20T06:46:45Z",
+      "side": 1,
+      "message": "I see, thanks",
+      "parentUuid": "6618f09f_d37c2293",
+      "revId": "103e7249889abcc6a3a858879c1fdecfa90ccd34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93fb017c_076e6512",
@@ -185,6 +203,24 @@
       "side": 1,
       "message": "It is so good to have you with go readability. I have learned more go\u0027s design philosophy.\n\nI removed the interface ProviderFactory and did a bit refactoring.\n\nI found this style guide about interfaces hard to follow:\n1. InstanceApi is defined to support polymorphism, as we are going to have multiple providers/implementations (https://crsrc.org/i/go/src/infra/vm_leaser). If for polymorphism interfaces are defined along with impl, it is inconsistent to this style guide. (Here we actually define interfaces in a third public API package that both the client and implementation depend on.)\n\n2. It makes sense when an impl doesn\u0027t initially provide interface, we create an interface in the client to decouple from the impl (esp when we can\u0027t change the impl). But I don\u0027t get it why intentionally not to provide interfaces in impl in the first place. Impl can have interfaces, clients can still define new interfaces if desired. They can coexist.\nI have been following my own conventions that always have interfaces along with impl to solve the same problem of dependency injection for unit testing (http://shortn/_XKlZ3xFywj)\n\n3. I read this article [1], and found it contradicting to my design process [2].\nThe article says: \"Always [abstract] things when you actually need them, never when you just foresee that you need them.\"\nWhile my design process stresses applying abstraction, and considers it is the most valuable artifact generated during the design phase.\n[1] https://medium.com/@cep21/what-accept-interfaces-return-structs-means-in-go-2fe879e25ee8\n[2] http://go/design-process\n\nAnd a couple of more questions:\nHow do we enforce this style guide in practice?\nIf clients forget to create new interfaces, we will end up with code tightly coupled to impl.\nWhere are some examples of good go code? Either in Gerrit or G3.",
       "parentUuid": "6985c684_43b97271",
+      "revId": "103e7249889abcc6a3a858879c1fdecfa90ccd34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8144d918_5b6917a0",
+        "filename": "go/src/infra/libs/vmlab/internal/instance/instance.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1145774
+      },
+      "writtenOn": "2022-12-20T06:46:45Z",
+      "side": 1,
+      "message": "\u003e It is so good to have you with go readability. I have learned more go\u0027s design philosophy.\n\u003e \n\u003e I removed the interface ProviderFactory and did a bit refactoring.\n\u003e \n\u003e I found this style guide about interfaces hard to follow:\n\u003e 1. InstanceApi is defined to support polymorphism, as we are going to have multiple providers/implementations (https://crsrc.org/i/go/src/infra/vm_leaser). If for polymorphism interfaces are defined along with impl, it is inconsistent to this style guide. (Here we actually define interfaces in a third public API package that both the client and implementation depend on.)\n\nIf the interface definition needs to be reused across packages, then I think it makes a valid case to define it in a shared package. Go\u0027s [hash] library is an example of this (implemented in e.g. [crypto/sha512]). Just keep in mind that when we make a change to the interface all implementations have to be updated at the same time.\n\nThe principle is more for usual code I guess; library interfaces can possibly make an exception, but TBH I have little experience with making a library :(\n\n[hash]: https://pkg.go.dev/hash\n[crypto/sha512]: https://pkg.go.dev/crypto/sha512\n\n\u003e \n\u003e 2. It makes sense when an impl doesn\u0027t initially provide interface, we create an interface in the client to decouple from the impl (esp when we can\u0027t change the impl). But I don\u0027t get it why intentionally not to provide interfaces in impl in the first place. Impl can have interfaces, clients can still define new interfaces if desired. They can coexist.\n\u003e I have been following my own conventions that always have interfaces along with impl to solve the same problem of dependency injection for unit testing (http://shortn/_XKlZ3xFywj)\n\nLooking at examples you gave I guess you\u0027re trying to declare the mock struct \"implements\" an interface?\n\n```\n// mockPortDiscoverer implements portDiscoverer.\ntype mockPortDiscoverer struct {\n\tportDiscoverer\n\t...\n}\n```\n\nThe syntax is in fact [embedding]; as the mock struct itself satisfies the interface you should be able to remove `portDiscoverer` from the struct definition and the code should still compile.\n\nGo interfaces are more akin to duck typing: a type satisfies an interface as long as all required methods are in place. Dependency is removed as the implementing type need not reference the interface it implements (as in Java).\n\nThis article discussing \"preemptive interfaces\" may be useful (by the same author as the article you linked below): https://medium.com/@cep21/preemptive-interface-anti-pattern-in-go-54c18ac0668a\n\n[embedding]: https://eli.thegreenplace.net/2020/embedding-in-go-part-3-interfaces-in-structs/\n\n\u003e \n\u003e 3. I read this article [1], and found it contradicting to my design process [2].\n\u003e The article says: \"Always [abstract] things when you actually need them, never when you just foresee that you need them.\"\n\u003e While my design process stresses applying abstraction, and considers it is the most valuable artifact generated during the design phase.\n\u003e [1] https://medium.com/@cep21/what-accept-interfaces-return-structs-means-in-go-2fe879e25ee8\n\u003e [2] http://go/design-process\n\nIMO abstractions in design need not map 1:1 to `type interface`s in Go code. In Java it makes sense because interfaces are kind of ubiquitous (and required by using polymorphism due to language design), but in Go interfaces are more like declaring input requirements.\n\nI guess the Java mindset is like designing from top-down, while Go encourages a bottom-up approach. It takes some time to adopt such mindset indeed.\n\n\u003e \n\u003e And a couple of more questions:\n\u003e How do we enforce this style guide in practice?\n\u003e If clients forget to create new interfaces, we will end up with code tightly coupled to impl.\n\nI usually find myself creating interfaces for unit tests so I can inject fakes/mocks for testing. I guess unit test coverage helps prevent coupling.\n\nAlso as long as structs are properly encapsulated, such that users interact with it exclusively via methods (i.e. no access to data members, and creating structs via \"constructor\" functions), replacing a struct with an interface should be trivial.\n\n\u003e Where are some examples of good go code? Either in Gerrit or G3.\n\nFolks usually refer to the Go standard library for high-quality code :)\nhttps://cs.opensource.google/go/go/+/master:src/",
+      "parentUuid": "58657df4_50d03528",
       "revId": "103e7249889abcc6a3a858879c1fdecfa90ccd34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

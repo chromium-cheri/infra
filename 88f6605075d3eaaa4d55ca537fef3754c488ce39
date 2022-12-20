@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a505504_097754a3",
+        "filename": "go/src/infra/libs/vmlab/api/image.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1145774
+      },
+      "writtenOn": "2022-12-20T06:46:45Z",
+      "side": 1,
+      "message": "nit: 2022 (also for other files)",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "88f6605075d3eaaa4d55ca537fef3754c488ce39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abae4002_71d3fe5f",
+        "filename": "go/src/infra/libs/vmlab/internal/instance/gcloud/gcloud.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1145774
+      },
+      "writtenOn": "2022-12-20T06:46:45Z",
+      "side": 1,
+      "message": "`api.InstanceApi` here means *embedding* which is not necessary for implementing the interface. See also another comment.\n\nI think the following makes a better boilerplate:\n\n```\n// gcloudInstanceApi implements api.InstanceApi. The struct itself doesn\u0027t need to be public.\ntype gcloudInstanceApi struct {}\n\n// New constructs a new InstanceApi with gcloud backend.\n//\n// This function works like a constructor in Java. A user would write for example:\n//\n//     import (\n//         \"infra/libs/vmlab/api\"\n//         \"infra/libs/vmlab/internal/instance/gcloud\"\n//     )\n//\n//     ins, err :\u003d gcloud.New()\n//     if err !\u003d nil { ... }\n//     ins.Create(\u0026api.CreateVmInstanceRequest{ ... })\n//\nfunc New() (api.InstanceApi, error) {\n\treturn \u0026gcloudInstanceApi{}, nil\n}\n\nfunc (g *gcloudInstanceApi) Create(req api.CreateVmInstanceRequest) (api.VmInstance, error) {\n\treturn nil, errors.New(\"not implemented\")\n}\n\nfunc (g *gcloudInstanceApi) Delete(ins api.VmInstance) error {\n\treturn errors.New(\"not implemented\")\n}\n\nfunc (g *gcloudInstanceApi) Cleanup(req api.CleanupVmInstancesRequest) error {\n\treturn errors.New(\"not implemented\")\n}\n```",
+      "revId": "88f6605075d3eaaa4d55ca537fef3754c488ce39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3840598_40c3b6a5",
+        "filename": "go/src/infra/libs/vmlab/vmlab.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1145774
+      },
+      "writtenOn": "2022-12-20T06:46:45Z",
+      "side": 1,
+      "message": "I think we can just handle it here instead of forwarding the request to ProviderFactory?\n\nIf the logic will be shared among packages and we want to keep it internal, how about declaring `func GetProvider` under `internal/instance` without an intermediate Factory object? (a more go-style name I guess would be `func ApiFromProvider` so callers would write `api :\u003d instance.ApiFromProvider(...)`)",
+      "revId": "88f6605075d3eaaa4d55ca537fef3754c488ce39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
