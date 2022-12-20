@@ -2335,6 +2335,9 @@ func crosRepairActions() map[string]*Action {
 			ExecExtraArgs: []string{
 				"run_tpm_reset:true",
 				"run_os_install:true",
+				"run_fw_update:true",
+				"fw_update_wp:true",
+				"fw_update_critical:false",
 				"boot_timeout:480",
 				"boot_interval:10",
 				"boot_retry:2",
