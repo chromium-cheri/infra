@@ -33,6 +33,46 @@
       "message": "CC to Otabek for his information.",
       "revId": "d61dd376569bad6bc1b21cc0b2c6a9baf1bfa2d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2bd0d20_334b1aa7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-12-20T19:06:34Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "d61dd376569bad6bc1b21cc0b2c6a9baf1bfa2d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f717f10c_fd7abaf3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-12-20T19:06:34Z",
+      "side": 1,
+      "message": "nit: do you need `orphaned` here? just try to understand if there is standart to call this files as orphaned?",
+      "range": {
+        "startLine": 205,
+        "startChar": 54,
+        "endLine": 205,
+        "endChar": 62
+      },
+      "revId": "d61dd376569bad6bc1b21cc0b2c6a9baf1bfa2d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
