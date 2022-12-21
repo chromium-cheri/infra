@@ -33,6 +33,24 @@
       "message": "Can you add a comment with some context?",
       "revId": "1ac864a54ed343d70763a0875ba370f78f331ac0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2029be2_4e046d99",
+        "filename": "go/src/infra/libs/skylab/autotest/hostinfo/getter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-12-21T23:43:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e64f3e29_8d089642",
+      "revId": "1ac864a54ed343d70763a0875ba370f78f331ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
