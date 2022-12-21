@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48afaa0c_d5dbf7c0",
+        "filename": "go/src/infra/libs/cipkg/builtins/import.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-12-21T19:14:35Z",
+      "side": 1,
+      "message": "We should check for error results from these calls, I think?",
+      "revId": "1faad6c40d20752f2d8350741a8b5330f49dab5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f499092_f1075a40",
+        "filename": "go/src/infra/libs/cipkg/derivation.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-12-21T19:14:35Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused about the encoding change. Won\u0027t base64 let us fit more hash bits into the same number of encoded bytes, compared to base32?",
+      "range": {
+        "startLine": 50,
+        "startChar": 27,
+        "endLine": 50,
+        "endChar": 38
+      },
+      "revId": "1faad6c40d20752f2d8350741a8b5330f49dab5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a779bcb1_04b5089a",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-12-21T19:14:35Z",
+      "side": 1,
+      "message": "Can you elaborate on what\u0027s going on here? This seems to pass the \u0027build\u0027 platform to a function that expects the \u0027host\u0027 platform?",
+      "revId": "1faad6c40d20752f2d8350741a8b5330f49dab5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
