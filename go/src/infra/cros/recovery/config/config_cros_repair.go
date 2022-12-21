@@ -11,41 +11,10 @@ import (
 func crosRepairPlan() *Plan {
 	return &Plan{
 		CriticalActions: []string{
-			"Collect logs and crashinfo before repair",
-			"Set state: repair_failed",
-			"dut_has_board_name",
-			"dut_has_model_name",
-			"Device is pingable",
-			// Critical actions above this line are linearized. See b:255051938 for details.
-			"Device is SSHable",
-			"Verify internal storage",
-			"Set dev_boot_usb is enabled",
-			"Check if last provision was good",
-			"Check if OS on required version for camerabox tablet",
-			"Python is present",
-			"Verify that device is not enrolled",
-			"Check power sources",
-			"Check TPM statuses",
-			"Read TPM ownership",
-			"Verify tmp_fwver is updated correctly",
-			"Verify tpm_kernver is updated correctly",
-			"Verify present of gsctool",
-			"Audit",
-			"Firmware validations",
-			"Login UI is up",
-			"Can list RW VPD Keys",
-			"Verify keys of RW_VPD",
-			"Verify RO_VPD sku_number",
-			"Verify RO_VPD data on DUT",
-			"Verify system info",
-			"Update Servo NIC mac address",
-			"Match provision labels",
-			"Backup CBI",
-			"Check CBI",
-			"Set state: ready",
-			"Update special device labels",
-			"Collect dmesg logs from DUT",
-			"Record type C status",
+			"Quick provision OS (custom)",
+			"Download stable version OS image to servo usbkey if necessary (custom)",
+			"Update FW from fw-image by servo and reboot",
+			"Install OS in recovery mode by booting from servo USB-drive (custom)",
 		},
 		Actions: crosRepairActions(),
 	}
@@ -1573,6 +1542,24 @@ func crosRepairActions() map[string]*Action {
 			ExecTimeout:            &durationpb.Duration{Seconds: 3000},
 			AllowFailAfterRecovery: true,
 		},
+		"Download stable version OS image to servo usbkey if necessary (custom)": {
+			Docs: []string{
+				"This action will download model specific stable version OS image to servo usbkey.",
+				"The action will be skipped if the required image is already loaded.",
+			},
+			Conditions: []string{
+				"Setup has servo info",
+			},
+			Dependencies: []string{
+				"servo_servod_echo_host",
+			},
+			ExecName: "servo_download_image_to_usb",
+			ExecExtraArgs: []string{
+				"os_name:fizz-release/R106-15054.114.0",
+			},
+			ExecTimeout:            &durationpb.Duration{Seconds: 3000},
+			AllowFailAfterRecovery: true,
+		},
 		"Download stable image to USB-key": {
 			Docs: []string{
 				"Download lab stable image on servo USB-key",
@@ -1707,6 +1694,19 @@ func crosRepairActions() map[string]*Action {
 				"Device is SSHable",
 			},
 			ExecName:    "cros_provision",
+			ExecTimeout: &durationpb.Duration{Seconds: 3600},
+		},
+		"Quick provision OS (custom)": {
+			Docs: []string{
+				"Install stable OS on the device.",
+			},
+			Dependencies: []string{
+				"Device is SSHable",
+			},
+			ExecName: "cros_provision",
+			ExecExtraArgs: []string{
+				"os_name:fizz-release/R106-15054.114.0",
+			},
 			ExecTimeout: &durationpb.Duration{Seconds: 3600},
 		},
 		"Wait to be SSHable (normal boot)": {
@@ -2009,6 +2009,21 @@ func crosRepairActions() map[string]*Action {
 				"Setup has servo info",
 				"Servo USB-Key needs to be reflashed",
 				"Download stable version OS image to servo usbkey if necessary (allow fail)",
+				"Boot DUT in recovery and install from USB-drive",
+				"Wait to be SSHable (normal boot)",
+			},
+			ExecName:   "sample_pass",
+			RunControl: RunControl_ALWAYS_RUN,
+		},
+		"Install OS in recovery mode by booting from servo USB-drive (custom)": {
+			Docs: []string{
+				"This action installs the test image on DUT utilizing the features of servo.",
+				"DUT will be booted in recovery mode.",
+			},
+			Dependencies: []string{
+				"Setup has servo info",
+				// "Servo USB-Key needs to be reflashed",
+				// "Download stable version OS image to servo usbkey if necessary (allow fail)",
 				"Boot DUT in recovery and install from USB-drive",
 				"Wait to be SSHable (normal boot)",
 			},
