@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eb7a4ab_239c7eb4",
+        "filename": "3pp/devil/install.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-12-21T22:47:39Z",
+      "side": 1,
+      "message": "To my knowledge this is already the behavior of \"cp -r\". Can you describe more specifically what\u0027s happening?\n\n(I\u0027d prefer not to implicitly rely on system \u0027rsync\u0027 if there\u0027s no need to)",
+      "revId": "5046f3f2e13985b007c8ed92aaf573a966c2f31d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
