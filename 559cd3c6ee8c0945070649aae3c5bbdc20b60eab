@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3311055_83d80ae7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-12-21T04:10:59Z",
+      "side": 1,
+      "message": "LGTM. \n\nThe CL can be merged even if the suggested change is not accepted.",
+      "revId": "559cd3c6ee8c0945070649aae3c5bbdc20b60eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29ce33b4_ea4edd07",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/usb_drive.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-12-21T04:10:59Z",
+      "side": 1,
+      "message": "May I suggest that this function be names \"StorageIssuesExist\"? \n\nBecause, its use in the cross_install_exec will read as \n\"if cros.StorageIssuesExist(ctx, err) {\", and this if-statement feel more natural to understand.\n\nHowever, this is a very minor comment, and you are welcome keep the current version if this does not seem convincing enough.",
+      "range": {
+        "startLine": 121,
+        "startChar": 5,
+        "endLine": 121,
+        "endChar": 31
+      },
+      "revId": "559cd3c6ee8c0945070649aae3c5bbdc20b60eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
