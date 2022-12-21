@@ -19,7 +19,6 @@ import (
 	"log"
 	"net/url"
 	"os"
-	"runtime"
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -32,11 +31,6 @@ import (
 var tests embed.FS
 
 func TestMain(m *testing.M) {
-	if runtime.GOOS == "windows" {
-		log.Println("Skip pkgbuild tests: not implemented.")
-		return
-	}
-
 	if err := stdenv.Init(func(bin string) (string, error) {
 		// We don't need to import binaries from host.
 		return bin, nil
