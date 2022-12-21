@@ -73,6 +73,30 @@
       },
       "revId": "d61dd376569bad6bc1b21cc0b2c6a9baf1bfa2d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecb77d63_988fbc5d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-12-21T01:19:39Z",
+      "side": 1,
+      "message": "This just borrows the terminology from legacy repair, for example:\n\nhttp://cs/chromeos_public/src/third_party/labpack/files/server/site_crashcollect.py;l\u003d272;rcl\u003d8b5be6bd4fffc39cece8b194ddea01ec7a74aa52\n\nI will be happy to change this to a more appropriate name.",
+      "parentUuid": "f717f10c_fd7abaf3",
+      "range": {
+        "startLine": 205,
+        "startChar": 54,
+        "endLine": 205,
+        "endChar": 62
+      },
+      "revId": "d61dd376569bad6bc1b21cc0b2c6a9baf1bfa2d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
