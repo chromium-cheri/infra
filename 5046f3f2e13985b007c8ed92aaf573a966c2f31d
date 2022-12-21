@@ -34,6 +34,24 @@
       "parentUuid": "5eb7a4ab_239c7eb4",
       "revId": "5046f3f2e13985b007c8ed92aaf573a966c2f31d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d97b7d7_28c3fd28",
+        "filename": "3pp/devil/install.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2022-12-21T23:05:53Z",
+      "side": 1,
+      "message": "Looks like \"cp --parents\" works just fine, as the tryjob https://ci.chromium.org/ui/p/infra-internal/builders/try/3pp%20linux-amd64/b8794127273565603681/overview is green",
+      "parentUuid": "bc716917_61802d11",
+      "revId": "5046f3f2e13985b007c8ed92aaf573a966c2f31d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
