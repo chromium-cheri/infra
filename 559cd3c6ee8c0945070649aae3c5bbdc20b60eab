@@ -39,6 +39,30 @@
       },
       "revId": "559cd3c6ee8c0945070649aae3c5bbdc20b60eab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c124577c_d8f7aeca",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/usb_drive.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-12-21T18:14:32Z",
+      "side": 1,
+      "message": "That is good advice. Thank you for point it out.",
+      "parentUuid": "29ce33b4_ea4edd07",
+      "range": {
+        "startLine": 121,
+        "startChar": 5,
+        "endLine": 121,
+        "endChar": 31
+      },
+      "revId": "559cd3c6ee8c0945070649aae3c5bbdc20b60eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
