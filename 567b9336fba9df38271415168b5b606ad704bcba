@@ -16,6 +16,24 @@
       "message": "You shouldn\u0027t delete things in protobufs, you can mark as deprecated.",
       "revId": "567b9336fba9df38271415168b5b606ad704bcba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d2a3427_cf76c2c6",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-12-21T22:45:38Z",
+      "side": 0,
+      "message": "ty Allen!",
+      "parentUuid": "459423b3_7e375f11",
+      "revId": "567b9336fba9df38271415168b5b606ad704bcba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
