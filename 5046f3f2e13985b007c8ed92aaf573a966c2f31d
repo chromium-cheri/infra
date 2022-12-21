@@ -16,6 +16,24 @@
       "message": "To my knowledge this is already the behavior of \"cp -r\". Can you describe more specifically what\u0027s happening?\n\n(I\u0027d prefer not to implicitly rely on system \u0027rsync\u0027 if there\u0027s no need to)",
       "revId": "5046f3f2e13985b007c8ed92aaf573a966c2f31d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc716917_61802d11",
+        "filename": "3pp/devil/install.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2022-12-21T23:02:02Z",
+      "side": 1,
+      "message": "What I need here is to preserve the full path when copying the dirs. For example, for dir `common/py_utils`, I would like to have `$PREFIX/common/py_utils`.\n\n\"cr -r\" will lead to `$PREFIX/py_utils`.\n\"cp --parents\" and \"rsync -R\" will do the job.\n\nBut the tryjob just failed with the error \"rsync: command not found\". Let me try if \"cp --parents\" works.",
+      "parentUuid": "5eb7a4ab_239c7eb4",
+      "revId": "5046f3f2e13985b007c8ed92aaf573a966c2f31d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
