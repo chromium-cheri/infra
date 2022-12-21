@@ -64,9 +64,12 @@ func (g *Getter) GetContentsForHostname(ctx context.Context, hostname string) (s
 	}
 	di := crosDeviceData.GetDutV1()
 	hi := ConvertDut(di)
-	hi.StableVersions, err = g.GetStableVersionForHostname(ctx, hostname)
-	if err != nil {
-		return "", err
+	// Skip stable version for devboard device.
+	if crosDeviceData.GetMachine().GetDevboard() == nil {
+		hi.StableVersions, err = g.GetStableVersionForHostname(ctx, hostname)
+		if err != nil {
+			return "", err
+		}
 	}
 	bytes, err := MarshalIndent(hi)
 	if err != nil {
