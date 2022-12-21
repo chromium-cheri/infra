@@ -46,7 +46,9 @@ wheel: <
 * *linux-arm64-py3*
 * *linux-armv6-py3*
 * *mac-arm64-cp38*
+* *mac-arm64-py3.11*
 * *mac-x64-cp38*
+* *mac-x64-py3.11*
 * *manylinux-x64-py3*
 * *manylinux-x64-py3.11*
 * *windows-x64-py3*
@@ -245,7 +247,9 @@ wheel: <
 * *linux-arm64-py3*
 * *linux-armv6-py3*
 * *mac-arm64-cp38*
+* *mac-arm64-py3.11*
 * *mac-x64-cp38*
+* *mac-x64-py3.11*
 * *manylinux-x64-py3*
 * *manylinux-x64-py3.11*
 * *windows-x64-py3*
@@ -264,7 +268,9 @@ wheel: <
 * *linux-arm64-py3*
 * *linux-armv6-py3*
 * *mac-arm64-cp38*
+* *mac-arm64-py3.11*
 * *mac-x64-cp38*
+* *mac-x64-py3.11*
 * *manylinux-x64-py3*
 * *manylinux-x64-py3.11*
 * *windows-x64-py3*
@@ -313,7 +319,9 @@ wheel: <
 * *linux-arm64-py3*
 * *linux-armv6-py3*
 * *mac-arm64-cp38*
+* *mac-arm64-py3.11*
 * *mac-x64-cp38*
+* *mac-x64-py3.11*
 * *manylinux-x64-py3*
 * *manylinux-x64-py3.11*
 * *windows-x64-py3*
@@ -486,7 +494,9 @@ wheel: <
 * *linux-arm64-py3*
 * *linux-armv6-py3*
 * *mac-arm64-cp38*
+* *mac-arm64-py3.11*
 * *mac-x64-cp38*
+* *mac-x64-py3.11*
 * *manylinux-x64-py3*
 * *manylinux-x64-py3.11*
 * *windows-x64-py3*
@@ -1013,6 +1023,7 @@ wheel: <
 * *linux-arm64-py3*
 * *linux-armv6-py3*
 * *mac-x64-cp38*
+* *mac-x64-py3.11*
 * *manylinux-x64-py3*
 * *manylinux-x64-py3.11*
 * *windows-x64-py3*
@@ -1155,7 +1166,9 @@ wheel: <
 * *linux-arm64-py3*
 * *linux-armv6-py3*
 * *mac-arm64-cp38*
+* *mac-arm64-py3.11*
 * *mac-x64-cp38*
+* *mac-x64-py3.11*
 * *manylinux-x64-py3*
 * *manylinux-x64-py3.11*
 * *windows-x64-py3*
@@ -1267,7 +1280,9 @@ wheel: <
 * *linux-arm64-py3*
 * *linux-armv6-py3*
 * *mac-arm64-cp38*
+* *mac-arm64-py3.11*
 * *mac-x64-cp38*
+* *mac-x64-py3.11*
 * *manylinux-x64-py3*
 * *manylinux-x64-py3.11*
 * *windows-x64-py3*
@@ -1286,7 +1301,9 @@ wheel: <
 * *linux-arm64-py3*
 * *linux-armv6-py3*
 * *mac-arm64-cp38*
+* *mac-arm64-py3.11*
 * *mac-x64-cp38*
+* *mac-x64-py3.11*
 * *manylinux-x64-py3*
 * *manylinux-x64-py3.11*
 * *windows-x64-py3*
@@ -1466,7 +1483,9 @@ wheel: <
 * *linux-arm64-py3*
 * *linux-armv6-py3*
 * *mac-arm64-cp38*
+* *mac-arm64-py3.11*
 * *mac-x64-cp38*
+* *mac-x64-py3.11*
 * *manylinux-x64-py3*
 * *manylinux-x64-py3.11*
 * *windows-x64-py3*
@@ -1498,6 +1517,8 @@ wheel: <
 ```
 
 
+* *mac-arm64-py3.11*
+* *mac-x64-py3.11*
 * *manylinux-x64-py3*
 * *manylinux-x64-py3.11*
 
@@ -1514,7 +1535,9 @@ wheel: <
 * *linux-arm64-py3*
 * *linux-armv6-py3*
 * *mac-arm64-cp38*
+* *mac-arm64-py3.11*
 * *mac-x64-cp38*
+* *mac-x64-py3.11*
 * *manylinux-x64-py3*
 * *manylinux-x64-py3.11*
 * *windows-x64-py3*
@@ -1533,7 +1556,9 @@ wheel: <
 * *linux-arm64-py3*
 * *linux-armv6-py3*
 * *mac-arm64-cp38*
+* *mac-arm64-py3.11*
 * *mac-x64-cp38*
+* *mac-x64-py3.11*
 * *manylinux-x64-py3*
 * *manylinux-x64-py3.11*
 * *windows-x64-py3*
@@ -1891,7 +1916,9 @@ wheel: <
 
 
 * *mac-arm64-cp38*
+* *mac-arm64-py3.11*
 * *mac-x64-cp38*
+* *mac-x64-py3.11*
 * *manylinux-x64-py3*
 * *manylinux-x64-py3.11*
 * *windows-x64-py3*
@@ -2784,7 +2811,9 @@ wheel: <
 
 
 * *mac-arm64-cp38*
+* *mac-arm64-py3.11*
 * *mac-x64-cp38*
+* *mac-x64-py3.11*
 * *manylinux-x64-py3*
 * *manylinux-x64-py3.11*
 
@@ -3663,6 +3692,8 @@ wheel: <
 
 * *linux-armv6-py3*
 * *mac-arm64-cp38*
+* *mac-arm64-py3.11*
+* *mac-x64-py3.11*
 * *manylinux-x64-py3*
 * *manylinux-x64-py3.11*
 * *windows-x64-py3*
@@ -3680,7 +3711,9 @@ wheel: <
 
 * *linux-armv6-py3*
 * *mac-arm64-cp38*
+* *mac-arm64-py3.11*
 * *mac-x64-cp38*
+* *mac-x64-py3.11*
 * *manylinux-x64-py3*
 * *manylinux-x64-py3.11*
 * *windows-x64-py3*
@@ -4125,7 +4158,9 @@ wheel: <
 * *linux-arm64-py3*
 * *linux-armv6-py3*
 * *mac-arm64-cp38*
+* *mac-arm64-py3.11*
 * *mac-x64-cp38*
+* *mac-x64-py3.11*
 * *manylinux-x64-py3*
 * *manylinux-x64-py3.11*
 * *windows-x64-py3*
@@ -4216,7 +4251,9 @@ wheel: <
 
 * *linux-arm64-py3*
 * *mac-arm64-cp38*
+* *mac-arm64-py3.11*
 * *mac-x64-cp38*
+* *mac-x64-py3.11*
 * *manylinux-x64-py3*
 * *manylinux-x64-py3.11*
 * *windows-x64-py3*
@@ -4746,7 +4783,9 @@ wheel: <
 * *linux-arm64-py3*
 * *linux-armv6-py3*
 * *mac-arm64-cp38*
+* *mac-arm64-py3.11*
 * *mac-x64-cp38*
+* *mac-x64-py3.11*
 * *manylinux-x64-py3*
 * *manylinux-x64-py3.11*
 * *windows-x64-py3*
@@ -5198,7 +5237,9 @@ wheel: <
 
 * *linux-armv6-py3*
 * *mac-arm64-cp38*
+* *mac-arm64-py3.11*
 * *mac-x64-cp38*
+* *mac-x64-py3.11*
 * *windows-x64-py3*
 * *windows-x86-py3*
 
@@ -5215,7 +5256,9 @@ wheel: <
 * *linux-arm64-py3*
 * *linux-armv6-py3*
 * *mac-arm64-cp38*
+* *mac-arm64-py3.11*
 * *mac-x64-cp38*
+* *mac-x64-py3.11*
 * *manylinux-x64-py3*
 * *manylinux-x64-py3.11*
 * *windows-x64-py3*
@@ -5234,7 +5277,9 @@ wheel: <
 * *linux-arm64-py3*
 * *linux-armv6-py3*
 * *mac-arm64-cp38*
+* *mac-arm64-py3.11*
 * *mac-x64-cp38*
+* *mac-x64-py3.11*
 * *manylinux-x64-py3*
 * *manylinux-x64-py3.11*
 * *windows-x64-py3*
@@ -5281,7 +5326,9 @@ wheel: <
 * *linux-arm64-py3*
 * *linux-armv6-py3*
 * *mac-arm64-cp38*
+* *mac-arm64-py3.11*
 * *mac-x64-cp38*
+* *mac-x64-py3.11*
 * *manylinux-x64-py3*
 * *manylinux-x64-py3.11*
 * *windows-x64-py3*
@@ -5752,7 +5799,9 @@ wheel: <
 * *linux-arm64-py3*
 * *linux-armv6-py3*
 * *mac-arm64-cp38*
+* *mac-arm64-py3.11*
 * *mac-x64-cp38*
+* *mac-x64-py3.11*
 * *manylinux-x64-py3*
 * *manylinux-x64-py3.11*
 * *windows-x64-py3*
@@ -5770,6 +5819,8 @@ wheel: <
 ```
 
 
+* *mac-arm64-py3.11*
+* *mac-x64-py3.11*
 * *manylinux-x64-py3*
 * *manylinux-x64-py3.11*
 
@@ -5784,7 +5835,9 @@ wheel: <
 
 
 * *mac-arm64-cp38*
+* *mac-arm64-py3.11*
 * *mac-x64-cp38*
+* *mac-x64-py3.11*
 * *manylinux-x64-py3*
 * *manylinux-x64-py3.11*
 * *windows-x64-py3*
@@ -7701,7 +7754,9 @@ wheel: <
 * *linux-arm64-py3*
 * *linux-armv6-py3*
 * *mac-arm64-cp38*
+* *mac-arm64-py3.11*
 * *mac-x64-cp38*
+* *mac-x64-py3.11*
 * *manylinux-x64-py3*
 * *manylinux-x64-py3.11*
 * *windows-x64-py3*
@@ -7762,7 +7817,9 @@ wheel: <
 * *linux-arm64-py3*
 * *linux-armv6-py3*
 * *mac-arm64-cp38*
+* *mac-arm64-py3.11*
 * *mac-x64-cp38*
+* *mac-x64-py3.11*
 * *manylinux-x64-py3*
 * *manylinux-x64-py3.11*
 * *windows-x64-py3*
