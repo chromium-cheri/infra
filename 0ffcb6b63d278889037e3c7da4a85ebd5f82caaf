@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32258004_13bc3358",
+        "filename": "go/src/infra/appengine/drone-queen/appengine/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-12-21T01:46:05Z",
+      "side": 1,
+      "message": "Why 1/2 rate is chosen for sampling?",
+      "range": {
+        "startLine": 53,
+        "startChar": 64,
+        "endLine": 53,
+        "endChar": 67
+      },
+      "revId": "0ffcb6b63d278889037e3c7da4a85ebd5f82caaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
