@@ -116,6 +116,24 @@
       "parentUuid": "b3840598_40c3b6a5",
       "revId": "88f6605075d3eaaa4d55ca537fef3754c488ce39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "762b7e05_bad75138",
+        "filename": "go/src/infra/libs/vmlab/vmlab.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1145774
+      },
+      "writtenOn": "2022-12-21T07:04:19Z",
+      "side": 1,
+      "message": "Splitting into smaller packages under internal/ SGTM. Yet avoid having catch-all \"utility\" packages which cause ergonomic issues at the call site: http://go/go-style/best-practices#util-packages",
+      "parentUuid": "dec53435_b27d971a",
+      "revId": "88f6605075d3eaaa4d55ca537fef3754c488ce39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

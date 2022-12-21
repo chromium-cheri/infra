@@ -22,6 +22,76 @@
       },
       "revId": "79e58d9a6f1cde5fb34bae82a39bffd603efa0d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6321e065_b7cc9350",
+        "filename": "go/src/infra/libs/vmlab/vmlab_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1145774
+      },
+      "writtenOn": "2022-12-21T07:04:19Z",
+      "side": 1,
+      "message": "Added comments. PTAL also:\n- http://go/go-style/decisions#useful-test-failures\n- http://go/go-style/best-practices#tests",
+      "parentUuid": "81fb737d_291dd6ed",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 13
+      },
+      "revId": "79e58d9a6f1cde5fb34bae82a39bffd603efa0d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e142c31_63d880ab",
+        "filename": "go/src/infra/libs/vmlab/vmlab_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1145774
+      },
+      "writtenOn": "2022-12-21T07:04:19Z",
+      "side": 1,
+      "message": "Not quite applicable here, just noting that there\u0027s a convention to name variables to check `want` and `got`:\n\n```\nwant :\u003d \"something\"\ngot :\u003d GetSomething()\nif got !\u003d want {\n\tt.Errorf(\"GetSomething() \u003d %v, want %v\", got, want)\n} \n```",
+      "range": {
+        "startLine": 14,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 4
+      },
+      "revId": "79e58d9a6f1cde5fb34bae82a39bffd603efa0d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1f78b21_f0f5ed87",
+        "filename": "go/src/infra/libs/vmlab/vmlab_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1145774
+      },
+      "writtenOn": "2022-12-21T07:04:19Z",
+      "side": 1,
+      "message": "Identify which function / input caused failures in the error message.\n\nUse Fatalf if the test cannot proceed. Here we probably want Errorf. Ditto for the following.",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 10
+      },
+      "revId": "79e58d9a6f1cde5fb34bae82a39bffd603efa0d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

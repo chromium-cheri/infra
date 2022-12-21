@@ -241,6 +241,24 @@
       "parentUuid": "8144d918_5b6917a0",
       "revId": "103e7249889abcc6a3a858879c1fdecfa90ccd34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60d7dd08_ba82beb4",
+        "filename": "go/src/infra/libs/vmlab/internal/instance/instance.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1145774
+      },
+      "writtenOn": "2022-12-21T07:04:19Z",
+      "side": 1,
+      "message": "\u003e Thanks for all the good discussions!\n\u003e \n\u003e It seems I have been using both embedding and duck typing (and for embedding when I initialize the struct, I don\u0027t pass in an impl of the interface, but relies on duck typing). These combination creates some rather desirable behaviors: like when interface changes, my mock doesn\u0027t need to implement the new methods. LOL\n\nIn fact I realized it can be quite bad: since no actual implementation is provided at runtime, calls to the new methods become null dereference, and the compiler won\u0027t complain about it.\nhttps://go.dev/play/p/5GMP_pQ9Et1\n\n\u003e \n\u003e A couple of final questions:\n\u003e 1. For duck typing, how do you find implementation of an interface? I got [this](http://g3doc/go/g3doc/dev/forjava/interface#finding-implementations), but more interested in how that\u0027s done during development, like in IDE.\n\nI\u0027ve been developing in google3 and Cider automagically knows everything 😊\n\nFollowing the Go philosophy I guess there\u0027s little need to know all possible implementations of an interface. Usually I\u0027d look at variables that accept the interface and check for possible assignments.\n\n---\n\nIn fact this touches a problem with shared interfaces (as in our `InstanceApi`): when we change the interface we can\u0027t reliably know which types are _supposed to_ implement it. For our use case, as long as we always build the entire `infra/go` repository we can catch broken implementations, but the same doesn\u0027t apply if the implementer lives _outside_ our repository. It will only see breakages when e.g. performing an uprev of dependencies.\n\nI think this is solvable by reversing the relationship. Consider doing this instead:\n\n```\n// infra/libs/vmlab/api\nimport \"infra/libs/vmlab/internal/gcloud\"\n\ntype impl interface {\n\tCreate()\n\tDelete()\n\tCleanup()\n}\n\ntype InstanceApi struct {\n\timpl\n}\n\nfunc FromProvider(pid ProviderId) (*InstanceApi, error) {\n\tif pid \u003d\u003d ProviderId_GCLOUD {\n\t\t// Compile fails if `gcloud.New()` doesn\u0027t satisfy impl.\n\t\treturn \u0026InstanceApi{impl: gcloud.New()}, nil\n\t}\n\treturn nil, errors.New(\"meh\")\n}\n```\n\n\u003e \n\u003e 2. In general, because of the language design differences from OOP, do you find go is more suitable for certain applications than others? Or not really?\n\nI personally find Go most useful for network/asynchronous tasks thanks to goroutines/channels, but that\u0027s probably not what you\u0027re asking :P\nIt\u0027s a completely different mindset from Java indeed, but I think I got used to it pretty quickly once I see the benifits, mainly in reducing dependencies.",
+      "parentUuid": "76307961_6bfc24e8",
+      "revId": "103e7249889abcc6a3a858879c1fdecfa90ccd34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
