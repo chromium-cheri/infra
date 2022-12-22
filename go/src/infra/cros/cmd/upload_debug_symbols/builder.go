@@ -633,6 +633,29 @@ func filterTasksAlreadyUploaded(ctx context.Context, tasks []taskConfig, dryRun 
 	return filtered, nil
 }
 
+// RateCounter counts the number of invocation recently made
+type RateCounter struct {
+	Window  time.Duration
+	history []time.Time
+}
+
+func (r *RateCounter) Add(i time.Time) {
+	r.history = append(r.history, i)
+	r.removeStaleHistory(i)
+}
+
+func (r *RateCounter) GetRate(current time.Time) int {
+	r.removeStaleHistory(current)
+	return len(r.history)
+}
+
+func (r *RateCounter) removeStaleHistory(current time.Time) {
+	for len(r.history) > 0 && current.Sub(r.history[0]) > r.Window {
+		r.history[0] = time.Time{}
+		r.history = r.history[1:]
+	}
+}
+
 // uploadSymbols is the main loop that will spawn goroutines that will handle
 // the upload tasks. Should its worker fail it's upload and we have retries
 // left, send the task to the end of the channel's buffer.
@@ -659,6 +682,8 @@ func uploadSymbols(tasks []taskConfig, maximumWorkers, retryQuota uint64,
 	currentWorkerCount := uint64(0)
 
 	var waitgroup sync.WaitGroup
+	queryRateCounter := RateCounter{Window: time.Second}
+	const rateLimit = 1000
 
 	// This is the main driver loop for the distributed worker design.
 	for {
@@ -681,12 +706,19 @@ func uploadSymbols(tasks []taskConfig, maximumWorkers, retryQuota uint64,
 			continue
 		}
 
+		// Limit the query rate by limiting the frequency of spawning workers.
+		if queryRateCounter.GetRate(time.Now()) > rateLimit {
+			time.Sleep(time.Millisecond)
+			continue
+		}
+
 		// Perform a non-blocking check for a task in the queue.
 		select {
 		// If there is a task in the queue, create a worker to handle it.
 		case task := <-taskQueue:
 			atomic.AddUint64(&currentWorkerCount, uint64(1))
 			waitgroup.Add(1)
+			queryRateCounter.Add(time.Now())
 
 			// Spawn a worker to handle the task.
 			go func() {
