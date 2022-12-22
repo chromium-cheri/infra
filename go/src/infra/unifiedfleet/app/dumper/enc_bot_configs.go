@@ -18,5 +18,9 @@ import (
 func getBotConfigs(ctx context.Context) (retErr error) {
 	// TODO - Imported bot configs should be saved to DataStore
 	retErr = controller.ImportENCBotConfig(ctx)
+	if retErr != nil {
+		return retErr
+	}
+	retErr = controller.ImportSecurityConfig(ctx)
 	return retErr
 }
