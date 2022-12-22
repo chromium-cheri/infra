@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2cf9ff3_29db2e98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-22T22:30:32Z",
+      "side": 1,
+      "message": "lgtm if it works reliably\n\nI forgot how exactly \"copies\" works (i.e. where it actually places the copy: it might be overriding \"real\" vpython).",
+      "revId": "7cf825df8855f80515b2c9f6e210e6f12864a283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
