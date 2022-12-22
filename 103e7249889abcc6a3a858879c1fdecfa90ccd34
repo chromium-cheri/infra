@@ -259,6 +259,24 @@
       "parentUuid": "76307961_6bfc24e8",
       "revId": "103e7249889abcc6a3a858879c1fdecfa90ccd34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f2c3220_fbdbde17",
+        "filename": "go/src/infra/libs/vmlab/internal/instance/instance.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-12-22T00:23:56Z",
+      "side": 1,
+      "message": "Tried the new snippet, but ran into import cycle between gcloud and api packages. That can be resolved by moving the FromProvider method to vmlab and export the embedding Impl. But then it has the same problem of export the interface. I will play with it a bit more.\n\nI noticed the null pointer problem as well, but as I read more, this is actually acceptable for unit testing:\nhttp://g3doc/go/g3doc/dev/forjava/interface.md#lazy-interface-fulfillment\nBut I will need to fix it in my non-test code.\n\nThis reminds me of another problem: I had a bug in my a gRPC server (CTRv2) that panics because of a nil pointer, that ended up shutting down the server altogether. I wonder whether I should try to recover() from panic to keep the server running, or is this a bad idea? http://yaqs/5132096192512000 It looks like http serverrecover() [by default](https://cs.opensource.google/go/go/+/master:src/net/http/server.go;l\u003d1851)? \n\nFor the record, I also found this comment very helpful for me to understand go\u0027s interface.\nhttps://groups.google.com/a/google.com/g/go-style/c/uFrJLSUFu6M/m/4InKhx9NAAAJ",
+      "parentUuid": "60d7dd08_ba82beb4",
+      "revId": "103e7249889abcc6a3a858879c1fdecfa90ccd34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

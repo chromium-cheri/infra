@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "bf9db481_3fa7d1d7",
+        "filename": "go/src/infra/libs/vmlab/vmlab_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-12-22T00:23:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6321e065_b7cc9350",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 13
+      },
+      "revId": "79e58d9a6f1cde5fb34bae82a39bffd603efa0d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8e142c31_63d880ab",
         "filename": "go/src/infra/libs/vmlab/vmlab_test.go",
         "patchSetId": 7
@@ -84,6 +108,30 @@
       "writtenOn": "2022-12-21T07:04:19Z",
       "side": 1,
       "message": "Identify which function / input caused failures in the error message.\n\nUse Fatalf if the test cannot proceed. Here we probably want Errorf. Ditto for the following.",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 10
+      },
+      "revId": "79e58d9a6f1cde5fb34bae82a39bffd603efa0d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49cffd1e_168713f3",
+        "filename": "go/src/infra/libs/vmlab/vmlab_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-12-22T00:23:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1f78b21_f0f5ed87",
       "range": {
         "startLine": 16,
         "startChar": 4,

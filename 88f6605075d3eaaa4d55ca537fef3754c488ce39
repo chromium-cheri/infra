@@ -134,6 +134,24 @@
       "parentUuid": "dec53435_b27d971a",
       "revId": "88f6605075d3eaaa4d55ca537fef3754c488ce39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "167f1497_52d1a3fe",
+        "filename": "go/src/infra/libs/vmlab/vmlab.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-12-22T00:23:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "762b7e05_bad75138",
+      "revId": "88f6605075d3eaaa4d55ca537fef3754c488ce39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
