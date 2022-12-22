@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7e3db42_6c363e05",
+        "filename": "go/src/infra/unifiedfleet/app/util/input.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-12-22T21:33:09Z",
+      "side": 0,
+      "message": "Are we sure this doesn\u0027t crash any existing data?",
+      "revId": "28a6ea3c976fb17bcf6126c6c295dd4b3ee93884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
