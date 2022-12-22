@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47314e7d_45f59eef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2022-12-22T17:23:58Z",
+      "side": 1,
+      "message": "LGTM, but per the production freeze we shouldn\u0027t merge this until the new year.. http://g/chops-all/WELk_cxoMXo",
+      "revId": "f9a26357a8dc0cffae572f866ecffd5dce5f6939",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a9566ab_aabf7dc4",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/rate_counter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2022-12-22T17:23:58Z",
+      "side": 1,
+      "message": "Document public methods?",
+      "revId": "f9a26357a8dc0cffae572f866ecffd5dce5f6939",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
