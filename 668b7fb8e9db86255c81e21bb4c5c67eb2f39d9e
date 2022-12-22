@@ -87,6 +87,24 @@
       "parentUuid": "2b63aaf2_fa9cabf5",
       "revId": "668b7fb8e9db86255c81e21bb4c5c67eb2f39d9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfd7650d_b6e0f46d",
+        "filename": "go/src/infra/cros/cmd/try/properties.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2022-12-22T18:20:36Z",
+      "side": 1,
+      "message": "I\u0027m not aware of any style guides for this repo. The official guidance for the Go language guidance, from go/effective-go, says:\n\n\u003e Go has no line length limit. Don\u0027t worry about overflowing a punched card. If a line feels too long, wrap it and indent with an extra tab.\n\nGoogle\u0027s Go language style guide, at http://go/go-style/guide#line-length, has slightly more information:\n\n\u003e There is no fixed line length for Go source code. If a line feels too long, it should be refactored instead of broken. If it is already as short as it is practical for it to be, the line should be allowed to remain long.\n\u003e \n\u003e Do not split a line:\n\u003e \n\u003e * Before an indentation change (e.g., function declaration, conditional)\n\u003e * To make a long string (e.g., a URL) fit into multiple shorter lines",
+      "parentUuid": "6920b7e9_f5d6796e",
+      "revId": "668b7fb8e9db86255c81e21bb4c5c67eb2f39d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
