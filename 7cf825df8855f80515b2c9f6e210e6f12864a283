@@ -16,6 +16,24 @@
       "message": "lgtm if it works reliably\n\nI forgot how exactly \"copies\" works (i.e. where it actually places the copy: it might be overriding \"real\" vpython).",
       "revId": "7cf825df8855f80515b2c9f6e210e6f12864a283",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "469ff22d_e0a2e146",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-12-22T22:59:52Z",
+      "side": 1,
+      "message": "It looks fine, the copy is placed under the build_root: https://source.chromium.org/chromium/infra/infra/+/main:build/build.py;l\u003d279;drc\u003d4693beef9e565b07b62beaaa3a1a72bf65479f1c\n\nwhich is a unique per-package temp directory: https://source.chromium.org/chromium/infra/infra/+/main:build/build.py;l\u003d1104;drc\u003d4693beef9e565b07b62beaaa3a1a72bf65479f1c",
+      "parentUuid": "f2cf9ff3_29db2e98",
+      "revId": "7cf825df8855f80515b2c9f6e210e6f12864a283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
