@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "096e291d_7452f439",
+        "filename": "go/src/infra/libs/vmlab/vmlab.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1145774
+      },
+      "writtenOn": "2022-12-22T03:59:02Z",
+      "side": 1,
+      "message": "Final nit: use fmt.Errorf",
+      "range": {
+        "startLine": 20,
+        "startChar": 13,
+        "endLine": 20,
+        "endChar": 35
+      },
+      "revId": "1222379c82c9069711b510b10beae90d4506e2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
