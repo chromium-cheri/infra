@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3af949d_d952ac4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-12-22T16:53:44Z",
+      "side": 1,
+      "message": "This works:\njackneus@jneus:~/chrome_infra/infra/go/src/infra/cros$ go run ./cmd/try/ retry -bbid 8794230068334833057\n\nhttps://ci.chromium.org/ui/p/chromeos/builders/staging/staging-release-main-orchestrator/2430/overview",
+      "revId": "63eaf9c30fabc71ea53ee0092cc806025a738a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
