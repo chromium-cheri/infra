@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "05db0c39_0d502227",
+        "filename": "go/src/infra/libs/vmlab/api/instance.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-12-22T16:51:01Z",
+      "side": 1,
+      "message": "NewInstanceApi is public API, the entry point to the library. Added usage examples to that method.\n\nBut depending on how we will implement `Config`, we may replace ProviderId with something else.",
+      "parentUuid": "420f1f26_eaafeac8",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 0
+      },
+      "revId": "1222379c82c9069711b510b10beae90d4506e2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "096e291d_7452f439",
         "filename": "go/src/infra/libs/vmlab/vmlab.go",
         "patchSetId": 9
@@ -60,6 +84,54 @@
       "writtenOn": "2022-12-22T04:00:55Z",
       "side": 1,
       "message": "nit: Generally error messages should start with lower-case characters (unless it\u0027s a name/acronym/etc.)",
+      "range": {
+        "startLine": 20,
+        "startChar": 37,
+        "endLine": 20,
+        "endChar": 45
+      },
+      "revId": "1222379c82c9069711b510b10beae90d4506e2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afbeebdd_36c04f88",
+        "filename": "go/src/infra/libs/vmlab/vmlab.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-12-22T16:51:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "096e291d_7452f439",
+      "range": {
+        "startLine": 20,
+        "startChar": 13,
+        "endLine": 20,
+        "endChar": 35
+      },
+      "revId": "1222379c82c9069711b510b10beae90d4506e2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff87b6d9_017b69d1",
+        "filename": "go/src/infra/libs/vmlab/vmlab.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-12-22T16:51:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f4ab286_e9d8e251",
       "range": {
         "startLine": 20,
         "startChar": 37,
