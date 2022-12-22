@@ -22,6 +22,29 @@
       },
       "revId": "1222379c82c9069711b510b10beae90d4506e2cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f4ab286_e9d8e251",
+        "filename": "go/src/infra/libs/vmlab/vmlab.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1145774
+      },
+      "writtenOn": "2022-12-22T04:00:55Z",
+      "side": 1,
+      "message": "nit: Generally error messages should start with lower-case characters (unless it\u0027s a name/acronym/etc.)",
+      "range": {
+        "startLine": 20,
+        "startChar": 37,
+        "endLine": 20,
+        "endChar": 45
+      },
+      "revId": "1222379c82c9069711b510b10beae90d4506e2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
