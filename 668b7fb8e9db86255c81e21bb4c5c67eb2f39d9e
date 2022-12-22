@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1ba0831_82bc4592",
+        "filename": "go/src/infra/cros/cmd/try/properties.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1524007
+      },
+      "writtenOn": "2022-12-22T15:23:38Z",
+      "side": 1,
+      "message": "is there any kind of process to consider when bringing in a new library from the outside world? I don\u0027t see any prior art of us using this lib (http://source/search?q\u003dsavaki\u0026sq\u003dpackage:%5Echromeos)",
+      "revId": "668b7fb8e9db86255c81e21bb4c5c67eb2f39d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b63aaf2_fa9cabf5",
+        "filename": "go/src/infra/cros/cmd/try/properties.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1524007
+      },
+      "writtenOn": "2022-12-22T15:23:38Z",
+      "side": 1,
+      "message": "are there any style rules for this repo? this line is very long",
+      "revId": "668b7fb8e9db86255c81e21bb4c5c67eb2f39d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
