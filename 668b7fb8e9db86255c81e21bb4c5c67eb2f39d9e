@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6a26c5a_881c0400",
+        "filename": "go/src/infra/cros/cmd/try/properties.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-12-22T15:26:22Z",
+      "side": 1,
+      "message": "I had to add it in a previous CL in this stack (separated for OWNERS reasons): crrev.com/c/4121665\n\nIf you look at the go.mod file there are a lot of different github packages that are installed. I\u0027m not aware of any more formal/robust process for including new dependencies.",
+      "parentUuid": "b1ba0831_82bc4592",
+      "revId": "668b7fb8e9db86255c81e21bb4c5c67eb2f39d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2b63aaf2_fa9cabf5",
         "filename": "go/src/infra/cros/cmd/try/properties.go",
         "patchSetId": 2
