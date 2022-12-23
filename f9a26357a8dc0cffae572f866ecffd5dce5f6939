@@ -33,6 +33,47 @@
       "message": "Document public methods?",
       "revId": "f9a26357a8dc0cffae572f866ecffd5dce5f6939",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70723e10_892463d3",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/rate_counter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1166720
+      },
+      "writtenOn": "2022-12-23T01:02:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a9566ab_aabf7dc4",
+      "revId": "f9a26357a8dc0cffae572f866ecffd5dce5f6939",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01c7024f_c33f849b",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/rate_counter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1166720
+      },
+      "writtenOn": "2022-12-23T01:02:14Z",
+      "side": 1,
+      "message": "Changed the parameter name beacuse this is also subject to the \"monotonically increasing\" restriction described in the struct description.",
+      "range": {
+        "startLine": 19,
+        "startChar": 26,
+        "endLine": 19,
+        "endChar": 27
+      },
+      "revId": "f9a26357a8dc0cffae572f866ecffd5dce5f6939",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
