@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "70560d04_197f9c81",
+        "filename": "go/src/infra/libs/vmlab/api/instance.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1137124
+      },
+      "writtenOn": "2022-12-26T07:19:53Z",
+      "side": 1,
+      "message": "As post-submit comment,\n\nSure. if we want to expose a Provider-specific instance to caller in lib mode.\n\nbut this sounds like a duplicate to part of the config,\nand we should be able to provide an interface that caller shouldn\u0027t care about what provider it is, the interface should examine the config to determine the provider, rather than having callers to examine what config it is. And in CLI mode, auto-determined provider should \"probably?\" be the only method for caller.",
+      "parentUuid": "05db0c39_0d502227",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 0
+      },
+      "revId": "1222379c82c9069711b510b10beae90d4506e2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "096e291d_7452f439",
         "filename": "go/src/infra/libs/vmlab/vmlab.go",
         "patchSetId": 9
