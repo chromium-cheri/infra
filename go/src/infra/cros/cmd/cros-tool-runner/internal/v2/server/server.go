@@ -30,6 +30,7 @@ type ContainerServerImpl struct {
 
 // CreateNetwork creates a new docker network with the given name.
 func (s *ContainerServerImpl) CreateNetwork(ctx context.Context, request *api.CreateNetworkRequest) (*api.CreateNetworkResponse, error) {
+	defer s.handlePanic()
 	if request.Name == "" {
 		return nil, utils.invalidArgument("Missing name")
 	}
@@ -54,6 +55,7 @@ func (s *ContainerServerImpl) CreateNetwork(ctx context.Context, request *api.Cr
 
 // GetNetwork retrieves information of given docker network.
 func (s *ContainerServerImpl) GetNetwork(ctx context.Context, request *api.GetNetworkRequest) (*api.GetNetworkResponse, error) {
+	defer s.handlePanic()
 	id, err := s.getNetworkId(ctx, request.Name)
 	if err != nil {
 		return nil, err
@@ -90,6 +92,7 @@ func (s *ContainerServerImpl) Shutdown(context.Context, *api.ShutdownRequest) (*
 
 // LoginRegistry logs in a docker image registry server
 func (s *ContainerServerImpl) LoginRegistry(ctx context.Context, request *api.LoginRegistryRequest) (*api.LoginRegistryResponse, error) {
+	defer s.handlePanic()
 	if request.Username == "" {
 		return nil, utils.invalidArgument("Missing username")
 	}
@@ -152,6 +155,7 @@ func (s *ContainerServerImpl) handleLoginRegistryExtension(ctx context.Context, 
 
 // StartContainer pulls image and then calls docker run to start a container.
 func (s *ContainerServerImpl) StartContainer(ctx context.Context, request *api.StartContainerRequest) (*api.StartContainerResponse, error) {
+	defer s.handlePanic()
 	if request.Name == "" {
 		return nil, utils.invalidArgument("Missing name")
 	}
@@ -228,6 +232,7 @@ func (s *ContainerServerImpl) pullImage(ctx context.Context, image string) error
 // StartTemplatedContainer delegates to template processors to populate templates into valid StartContainerRequest,
 // and then passes over to the generic endpoint.
 func (s *ContainerServerImpl) StartTemplatedContainer(ctx context.Context, request *api.StartTemplatedContainerRequest) (*api.StartContainerResponse, error) {
+	defer s.handlePanic()
 	processedRequest, err := s.templateProcessor.Process(request)
 	if err != nil {
 		return nil, err
@@ -241,6 +246,7 @@ func (s *ContainerServerImpl) StartTemplatedContainer(ctx context.Context, reque
 
 // StackCommands provides a scripting mechanism to execute a series of commands in order.
 func (s *ContainerServerImpl) StackCommands(ctx context.Context, request *api.StackCommandsRequest) (*api.StackCommandsResponse, error) {
+	defer s.handlePanic()
 	outputs := make([]*api.StackCommandsResponse_Stackable, 0)
 	for _, r := range request.Requests {
 		switch t := r.Command.(type) {
@@ -289,6 +295,7 @@ func (s *ContainerServerImpl) StackCommands(ctx context.Context, request *api.St
 
 // GetContainer retrieves information of a container.
 func (s *ContainerServerImpl) GetContainer(ctx context.Context, request *api.GetContainerRequest) (*api.GetContainerResponse, error) {
+	defer s.handlePanic()
 	id, err := s.getContainerId(ctx, request.Name)
 	if err != nil {
 		return nil, err
@@ -367,4 +374,15 @@ func (s *ContainerServerImpl) removeNetworks() {
 func (s *ContainerServerImpl) cleanup() {
 	s.stopContainers()
 	s.removeNetworks()
+}
+
+// handlePanic recovers from panic, cleans up server state before panics again.
+func (s *ContainerServerImpl) handlePanic() {
+	if r := recover(); r != nil {
+		log.Println("recovered from panic", r)
+		log.Println("cleanup server state due to panic")
+		s.cleanup()
+		log.Println("finished state cleanup and panic again")
+		panic(fmt.Sprintf("rethrow panic: %v", r))
+	}
 }
