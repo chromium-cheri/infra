@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f61836ef_2a9725f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-12-27T17:48:57Z",
+      "side": 1,
+      "message": "```\n$ go run ./cmd/try/ retry -bbid 8793655178771984449\nhttp://ci.chromium.org/b/8793603703284560689 SCHEDULED \u0027chromeos/staging/staging-zork-release-main\u0027\n```",
+      "revId": "501682492a13d0062a0ebf4c64fd5add0ef60e93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
