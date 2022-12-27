@@ -16,6 +16,24 @@
       "message": "this part of code registers the options to our CLI, what you have modified above only changes what we do with the options themselves\n\nnot sure if we can remove as that might not be backwards compatible, but we should minimally update the docs on these flags (the final parameter) to indicate they are deprecated.",
       "revId": "e400dfba7b3c12c023dd702969b1869762aa4c1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "736bd316_4c3b4729",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/add_shivas_flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2022-12-27T20:08:37Z",
+      "side": 0,
+      "message": "Discussed with Eli: simply marked as DEPRECATED because outright removal may cause errors if users still try to pass these flags",
+      "parentUuid": "296ff325_f41f25d7",
+      "revId": "e400dfba7b3c12c023dd702969b1869762aa4c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
