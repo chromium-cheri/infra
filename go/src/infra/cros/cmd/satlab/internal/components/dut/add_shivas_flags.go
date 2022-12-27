@@ -77,18 +77,6 @@ func makeAddShivasFlags(c *addDUT) flagmap {
 	if len(c.deployTags) != 0 {
 		out["deploy-tags"] = []string{strings.Join(c.deployTags, ",")}
 	}
-	if c.deploySkipDownloadImage {
-		out["deploy-skip-download-image"] = []string{}
-	}
-	if c.deploySkipInstallFirmware {
-		out["deploy-skip-install-fw"] = []string{}
-	}
-	if c.deploySkipInstallOS {
-		out["deploy-skip-install-os"] = []string{}
-	}
-	if c.deploySkipRecoveryMode {
-		out["deploy-skip-recovery-mode"] = []string{}
-	}
 	if len(c.tags) != 0 {
 		out["tags"] = []string{strings.Join(c.tags, ",")}
 	}
@@ -157,12 +145,6 @@ func makeAddShivasFlags(c *addDUT) flagmap {
 	}
 	if c.envFlags.Namespace != "" {
 		out["namespace"] = []string{c.envFlags.Namespace}
-	}
-	if c.paris {
-		out["paris"] = []string{}
-	} else {
-		// false need provide with = or will be ignored with shivas.
-		out["paris=false"] = []string{}
 	}
 	return out
 }
