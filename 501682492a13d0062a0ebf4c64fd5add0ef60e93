@@ -33,6 +33,24 @@
       "message": "can remove this now?",
       "revId": "501682492a13d0062a0ebf4c64fd5add0ef60e93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f974927_91560f0c",
+        "filename": "go/src/infra/cros/cmd/try/retry.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-12-27T18:09:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8916ec3f_595b5c75",
+      "revId": "501682492a13d0062a0ebf4c64fd5add0ef60e93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
