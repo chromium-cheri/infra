@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32f268a8_11d6a70f",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1145774
+      },
+      "writtenOn": "2022-12-28T07:37:30Z",
+      "side": 1,
+      "message": "Would you share an example what/how panics are occurring in the field?\n\nIf this is persistent server process, a common pattern is to handle panics in the top-level server loop, instead of having each endpoint handle by themselves. For gRPC servers this seems doable with the [grpc_recover middleware][1].\n\n[1]: https://github.com/grpc-ecosystem/go-grpc-middleware#server",
+      "revId": "2e98e6c397d2cc3ff59e056087ca1a145c1a4064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
