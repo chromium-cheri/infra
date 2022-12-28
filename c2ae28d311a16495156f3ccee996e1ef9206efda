@@ -39,6 +39,30 @@
       },
       "revId": "c2ae28d311a16495156f3ccee996e1ef9206efda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc6d6ab3_4ef194a4",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/add_shivas_flags.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2022-12-28T19:30:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05df7eb1_b0af3952",
+      "range": {
+        "startLine": 149,
+        "startChar": 1,
+        "endLine": 154,
+        "endChar": 2
+      },
+      "revId": "c2ae28d311a16495156f3ccee996e1ef9206efda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
