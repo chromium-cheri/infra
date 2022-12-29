@@ -16,6 +16,52 @@
       "message": "That\u0027s no longer working with this change? Let\u0027s delete then.",
       "revId": "eb61b274ddc93ec65e74d2b1fee0764f0888109b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "849c4277_0cdabfcd",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/add_shivas_flags.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-12-29T01:24:05Z",
+      "side": 1,
+      "message": "that is not supported anymore.",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 254,
+        "endChar": 103
+      },
+      "revId": "eb61b274ddc93ec65e74d2b1fee0764f0888109b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efe22328_fa71747d",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/add_shivas_flags.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-12-29T01:24:05Z",
+      "side": 1,
+      "message": "that is also not needed anymore",
+      "range": {
+        "startLine": 283,
+        "startChar": 1,
+        "endLine": 283,
+        "endChar": 63
+      },
+      "revId": "eb61b274ddc93ec65e74d2b1fee0764f0888109b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
