@@ -248,10 +248,6 @@ func registerAddShivasFlags(c *addDUT) {
 	c.Flags.Int64Var(&c.deployTaskTimeout, "deploy-timeout", swarming.DeployTaskExecutionTimeout, "execution timeout for deploy task in seconds.")
 	c.Flags.BoolVar(&c.ignoreUFS, "ignore-ufs", false, "skip updating UFS create a deploy task.")
 	c.Flags.Var(utils.CSVString(&c.deployTags), "deploy-tags", "comma separated tags for deployment task.")
-	c.Flags.BoolVar(&c.deploySkipDownloadImage, "deploy-skip-download-image", false, "DEPRECATED: skips downloading image and staging usb")
-	c.Flags.BoolVar(&c.deploySkipInstallFirmware, "deploy-skip-install-fw", false, "DEPRECATED: skips installing firmware")
-	c.Flags.BoolVar(&c.deploySkipInstallOS, "deploy-skip-install-os", false, "DEPRECATED: skips installing os image")
-	c.Flags.BoolVar(&c.deploySkipRecoveryMode, "deploy-skip-recovery-mode", false, "DEPRECATED: skips recovery mode step for dut deployment")
 	c.Flags.StringVar(&c.deploymentTicket, "ticket", "", "the deployment ticket for this machine.")
 	c.Flags.Var(utils.CSVString(&c.tags), "tags", "comma separated tags.")
 	c.Flags.StringVar(&c.state, "state", "", cmdhelp.StateHelp)
@@ -280,5 +276,4 @@ func registerAddShivasFlags(c *addDUT) {
 	// crbug.com/1188488 showed us that it might be wise to add model/board during deployment if required.
 	c.Flags.StringVar(&c.model, "model", "", "model of the DUT undergoing deployment. If not given, HaRT data is used. Fails if model is not known for the DUT")
 	c.Flags.StringVar(&c.board, "board", "", "board of the DUT undergoing deployment. If not given, HaRT data is used. Fails if board is not known for the DUT")
-	c.Flags.BoolVar(&c.paris, "paris", true, "Use PARIS rather than legacy flow (dogfood).")
 }
