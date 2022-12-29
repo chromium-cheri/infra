@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "037e9956_779eeb67",
+        "filename": "go/src/infra/libs/cipkg/builtins/import.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-12-29T00:14:14Z",
+      "side": 1,
+      "message": "Thanks for remind :(",
+      "parentUuid": "48afaa0c_d5dbf7c0",
+      "revId": "1faad6c40d20752f2d8350741a8b5330f49dab5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f499092_f1075a40",
@@ -43,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dfe6d6a9_4794f996",
+        "filename": "go/src/infra/libs/cipkg/derivation.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-12-29T00:14:14Z",
+      "side": 1,
+      "message": "We were using `fmt.Sprintf(\"%s-%x\", d.Name, h.Sum(nil))` which use the hex representation (a.k.a base16). base64 uses both upper and lower case which won\u0027t work with case-insensitive filesystems (e.g. Mac\u0027s default).\n\nenc is also used in writeField which won\u0027t affect the hash bits since it\u0027s written to sha256 anyway.\n\nAdded a comment for explanation.",
+      "parentUuid": "6f499092_f1075a40",
+      "range": {
+        "startLine": 50,
+        "startChar": 27,
+        "endLine": 50,
+        "endChar": 38
+      },
+      "revId": "1faad6c40d20752f2d8350741a8b5330f49dab5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a779bcb1_04b5089a",
         "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
         "patchSetId": 7
@@ -54,6 +96,24 @@
       "writtenOn": "2022-12-21T19:14:35Z",
       "side": 1,
       "message": "Can you elaborate on what\u0027s going on here? This seems to pass the \u0027build\u0027 platform to a function that expects the \u0027host\u0027 platform?",
+      "revId": "1faad6c40d20752f2d8350741a8b5330f49dab5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c23fe76_9f02ce30",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-12-29T00:14:14Z",
+      "side": 1,
+      "message": "If we build a package on B platform and expect it running on H platform. Its tool dependency is intended to be used during the build. So the tool dependency\u0027s host platform should be B platform, which is the build platform of current package.",
+      "parentUuid": "a779bcb1_04b5089a",
       "revId": "1faad6c40d20752f2d8350741a8b5330f49dab5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
