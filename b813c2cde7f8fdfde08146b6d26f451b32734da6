@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62771c7e_eff3b722",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/add_shivas_flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-12-29T19:55:36Z",
+      "side": 1,
+      "message": "please remove this also",
+      "range": {
+        "startLine": 179,
+        "startChar": 1,
+        "endLine": 182,
+        "endChar": 31
+      },
+      "revId": "b813c2cde7f8fdfde08146b6d26f451b32734da6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3568742e_ffe6c14f",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/add_shivas_flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-12-29T19:55:36Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 11
+      },
+      "revId": "b813c2cde7f8fdfde08146b6d26f451b32734da6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
