@@ -2800,6 +2800,9 @@ func crosRepairActions() map[string]*Action {
 				"When the log collection completes, we create an info file that ",
 				"indicates the successful completion of the collection process.",
 			},
+			Conditions: []string{
+				"Confirm log collection info does not exist",
+			},
 			Dependencies: []string{
 				"Collect logs from DUT on /var/log/*",
 			},
