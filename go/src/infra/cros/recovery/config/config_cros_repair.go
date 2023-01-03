@@ -2801,6 +2801,9 @@ func crosRepairActions() map[string]*Action {
 				"When the log collection completes, we create an info file that ",
 				"indicates the successful completion of the collection process.",
 			},
+			Conditions: []string{
+				"Confirm log collection info does not exist",
+			},
 			ExecName: "cros_create_log_collection_info",
 			ExecExtraArgs: []string{
 				"info_file:log_collection_info",
