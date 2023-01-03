@@ -2734,7 +2734,7 @@ func crosRepairActions() map[string]*Action {
 				"Device is SSHable",
 			},
 			Dependencies: []string{
-				"Collect logs from DUT on /var/log/*",
+				"Create log collection info",
 				"Collect dmesg",
 				"Collect crash dumps",
 				"Create log collection info",
