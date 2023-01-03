@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5cbbc86_5a7642ed",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/security.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-01-03T18:39:07Z",
+      "side": 1,
+      "message": "Nit: Prefixes of the names for the hosts belonging to this group. Please add an example also.",
+      "revId": "9d526f420d889663e359b6154c41f5b158c2d23c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
