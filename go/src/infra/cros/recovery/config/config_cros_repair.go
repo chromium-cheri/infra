@@ -152,7 +152,7 @@ func crosRepairActions() map[string]*Action {
 				"Power cycle DUT by RPM and collect logs",
 				"Cold reset by servo and collect logs",
 				"Cr50 reset by servo and collect logs",
-				"Trigger kernel panic to reset the whole board and try ssh to DUT",
+				"Trigger kernel panic to reset the whole board and collect logs",
 				"Update FW from fw-image by servo and reboot",
 				"Install OS in recovery mode by booting from servo USB-drive",
 				"Download and install OS in DEV mode using USB-drive",
@@ -1734,7 +1734,6 @@ func crosRepairActions() map[string]*Action {
 		"Trigger kernel panic to reset the whole board and try ssh to DUT": {
 			Docs: []string{
 				"This repair action repairs a Chrome device by sending a system request to the kernel.",
-				"TODO: (blocked by: b/221083688) Collect logs from a successfully repaired DUT.",
 			},
 			Conditions: []string{
 				"Verify servod is responsive",
@@ -1745,6 +1744,20 @@ func crosRepairActions() map[string]*Action {
 				"Wait to be SSHable (normal boot)",
 			},
 			ExecName: "sample_pass",
+		},
+		"Trigger kernel panic to reset the whole board and collect logs": {
+			Docs: []string{
+				"This repair action repairs a Chrome device by sending a ",
+				"system request to the kernel. If the DUT becomes reachable ",
+				"by SSH after that, we will also attempt to recover any prior ",
+				"logs on the DUT.",
+			},
+			Dependencies: []string{
+				"Trigger kernel panic to reset the whole board and try ssh to DUT",
+				"Collect logs and crashinfo",
+			},
+			ExecName:   "sample_pass",
+			RunControl: RunControl_ALWAYS_RUN,
 		},
 		"Trigger kernel panic by servod": {
 			Docs: []string{
