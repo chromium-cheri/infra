@@ -39,6 +39,30 @@
       },
       "revId": "2f32245fd430346fda4af99bbe0586de29ea6d2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5656aa4_aec96840",
+        "filename": "go/src/infra/cros/recovery/internal/execs/chameleon/chameleon_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-01-03T18:54:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0a10ba6f_f8249f4f",
+      "range": {
+        "startLine": 34,
+        "startChar": 46,
+        "endLine": 34,
+        "endChar": 52
+      },
+      "revId": "2f32245fd430346fda4af99bbe0586de29ea6d2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
