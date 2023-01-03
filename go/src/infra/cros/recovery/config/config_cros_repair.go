@@ -150,7 +150,7 @@ func crosRepairActions() map[string]*Action {
 			ExecTimeout: &durationpb.Duration{Seconds: 15},
 			RecoveryActions: []string{
 				"Power cycle DUT by RPM and collect logs",
-				"Cold reset by servo and wait for SSH",
+				"Cold reset by servo and collect logs",
 				"Cr50 reset by servo wait for SSH",
 				"Trigger kernel panic to reset the whole board and try ssh to DUT",
 				"Update FW from fw-image by servo and reboot",
@@ -2087,6 +2087,19 @@ func crosRepairActions() map[string]*Action {
 				"Verify servod is responsive",
 				"Cold reset DUT by servo",
 				"Wait to be SSHable (normal boot)",
+			},
+			ExecName:   "sample_pass",
+			RunControl: RunControl_ALWAYS_RUN,
+		},
+		"Cold reset by servo and collect logs": {
+			Docs: []string{
+				"This repair action will use servod command to reset power_state ",
+				"on the DUT. We will then collect any pre-existing logs as soon ",
+				"as the DUT becomes SSH-able.",
+			},
+			Dependencies: []string{
+				"Cold reset by servo and wait for SSH",
+				"Collect logs and crashinfo",
 			},
 			ExecName:   "sample_pass",
 			RunControl: RunControl_ALWAYS_RUN,
