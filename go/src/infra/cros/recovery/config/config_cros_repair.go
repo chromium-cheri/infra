@@ -149,7 +149,7 @@ func crosRepairActions() map[string]*Action {
 			ExecName:    "cros_ssh",
 			ExecTimeout: &durationpb.Duration{Seconds: 15},
 			RecoveryActions: []string{
-				"Power cycle DUT by RPM and wait",
+				"Power cycle DUT by RPM and collect logs",
 				"Cold reset by servo and wait for SSH",
 				"Cr50 reset by servo wait for SSH",
 				"Trigger kernel panic to reset the whole board and try ssh to DUT",
@@ -1900,6 +1900,17 @@ func crosRepairActions() map[string]*Action {
 			ExecName:   "sample_pass",
 			RunControl: RunControl_ALWAYS_RUN,
 		},
+		"Power cycle DUT by RPM and collect logs": {
+			Docs: []string{
+				"Power cycle the DUT by RPM and then collect any logs as soon ",
+				"as the DUT becomes SSH-able.",
+			},
+			Dependencies: []string{
+				"Power cycle DUT by RPM and wait",
+				"Collect logs and crashinfo",
+			},
+			ExecName: "sample_pass",
+		},
 		"Set servo PD to src": {
 			Docs: []string{
 				"Set servo PD to src to power the DUT.",
@@ -2723,6 +2734,18 @@ func crosRepairActions() map[string]*Action {
 			RunControl:             RunControl_ALWAYS_RUN,
 			AllowFailAfterRecovery: true,
 		},
+		"Device is SSHable (only check)": {
+			Docs: []string{
+				"Verify that device is reachable by SSH. Limited to 15 seconds. ",
+				"This action only checks for SSH, and no recoveries are executed ",
+				"here. This is intended to be used only as a condition. This ",
+				"action avoids loops in the conditions for log collection when ",
+				"we check whether the DUT is SSH-able for retrieving logs.",
+			},
+			ExecName:    "cros_ssh",
+			ExecTimeout: &durationpb.Duration{Seconds: 15},
+			RunControl:  RunControl_ALWAYS_RUN,
+		},
 		"Collect logs and crashinfo": {
 			Docs: []string{
 				"We collect any pre-existing logs before the repair process ",
@@ -2731,7 +2754,7 @@ func crosRepairActions() map[string]*Action {
 				"DUT repair steps immediately after this.",
 			},
 			Conditions: []string{
-				"Device is SSHable",
+				"Device is SSHable (only check)",
 				"Confirm log collection info does not exist",
 			},
 			Dependencies: []string{
@@ -2751,7 +2774,7 @@ func crosRepairActions() map[string]*Action {
 				"immediately after this.",
 			},
 			Conditions: []string{
-				"Device is SSHable",
+				"Device is SSHable (only check)",
 			},
 			ExecName: "cros_copy_to_logs",
 			ExecExtraArgs: []string{
@@ -2769,7 +2792,7 @@ func crosRepairActions() map[string]*Action {
 				"We collect the dmesg output.",
 			},
 			Conditions: []string{
-				"Device is SSHable",
+				"Device is SSHable (only check)",
 			},
 			ExecName: "cros_dmesg",
 			ExecExtraArgs: []string{
@@ -2786,7 +2809,7 @@ func crosRepairActions() map[string]*Action {
 				"copy-attempt completes with success or not.",
 			},
 			Conditions: []string{
-				"Device is SSHable",
+				"Device is SSHable (only check)",
 			},
 			ExecName: "cros_collect_crash_dumps",
 			ExecExtraArgs: []string{
