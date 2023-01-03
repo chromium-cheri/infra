@@ -16,6 +16,69 @@
       "message": "Otabek, can you please review this?",
       "revId": "d1382302cf2a681dae09f59f6a87f374fb73be46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc6da986_607612cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-03T18:15:18Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "d1382302cf2a681dae09f59f6a87f374fb73be46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "380a054b_015bdb5c",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2740,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-03T18:15:18Z",
+      "side": 1,
+      "message": "q: do we want to put it as a first action to be sure that we reached the action to collet logs? If we fail to collect then we will fail always and we do not need to worry.",
+      "range": {
+        "startLine": 2740,
+        "startChar": 4,
+        "endLine": 2740,
+        "endChar": 33
+      },
+      "revId": "d1382302cf2a681dae09f59f6a87f374fb73be46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b549067_34a06e90",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2809,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-03T18:15:18Z",
+      "side": 1,
+      "message": "maybe not allowed to fail as if it fail the we have issue with access?",
+      "range": {
+        "startLine": 2808,
+        "startChar": 3,
+        "endLine": 2809,
+        "endChar": 32
+      },
+      "revId": "d1382302cf2a681dae09f59f6a87f374fb73be46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
