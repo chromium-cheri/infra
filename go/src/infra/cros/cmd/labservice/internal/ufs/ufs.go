@@ -50,6 +50,7 @@ type deviceInfo struct {
 	machineLse          *ufspb.MachineLSE
 	manufactoringConfig *manufacturing.ManufacturingConfig
 	hwidData            *ufspb.HwidData
+	dutState            *lab.DutState
 }
 
 // GetDutTopology returns a DutTopology constructed from UFS.
@@ -127,6 +128,7 @@ func appendDeviceInfo(deviceInfos []*deviceInfo, resp *ufsapi.GetDeviceDataRespo
 			machineLse:          resp.GetChromeOsDeviceData().GetLabConfig(),
 			manufactoringConfig: resp.GetChromeOsDeviceData().GetManufacturingConfig(),
 			hwidData:            resp.GetChromeOsDeviceData().GetHwidData(),
+			dutState:            resp.GetChromeOsDeviceData().GetDutState(),
 		}), nil
 	case ufsapi.GetDeviceDataResponse_RESOURCE_TYPE_ATTACHED_DEVICE:
 		return append(deviceInfos, &deviceInfo{
@@ -275,10 +277,20 @@ func getChameleon(p *lab.Peripherals) *labapi.Chameleon {
 	if c == nil {
 		return nil
 	}
-	return &labapi.Chameleon{
+	cham := &labapi.Chameleon{
 		AudioBoard:  c.GetAudioBoard(),
 		Peripherals: mapChameleonPeripherals(p, c),
+		Hostname:    c.GetHostname(),
 	}
+	switch c.GetState() {
+	case lab.PeripheralState_WORKING:
+		cham.State = labapi.PeripheralState_WORKING
+	case lab.PeripheralState_BROKEN:
+		cham.State = labapi.PeripheralState_BROKEN
+	case lab.PeripheralState_NOT_APPLICABLE:
+		cham.State = labapi.PeripheralState_NOT_APPLICABLE
+	}
+	return cham
 }
 
 func mapChameleonPeripherals(p *lab.Peripherals, c *lab.Chameleon) []labapi.Chameleon_Peripheral {
@@ -292,6 +304,10 @@ func mapChameleonPeripherals(p *lab.Peripherals, c *lab.Chameleon) []labapi.Cham
 			m = labapi.Chameleon_DP
 		case lab.ChameleonType_CHAMELEON_TYPE_HDMI:
 			m = labapi.Chameleon_HDMI
+		case lab.ChameleonType_CHAMELEON_TYPE_V2:
+			m = labapi.ChameleonType_CHAMELEON_TYPE_V2
+		case lab.ChameleonType_CHAMELEON_TYPE_V3:
+			m = labapi.ChameleonType_CHAMELEON_TYPE_V3
 		}
 		res = append(res, m)
 	}
