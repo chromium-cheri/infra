@@ -16,6 +16,24 @@
       "message": "Nit: Prefixes of the names for the hosts belonging to this group. Please add an example also.",
       "revId": "9d526f420d889663e359b6154c41f5b158c2d23c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ab73de5_75358052",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/security.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-01-03T19:26:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5cbbc86_5a7642ed",
+      "revId": "9d526f420d889663e359b6154c41f5b158c2d23c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
