@@ -16,6 +16,46 @@
       "message": "Otabek, can you please review this?",
       "revId": "fb4994e2a8ec13de81366c9680bf3945b6015d5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45c4de4c_22483779",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-03T18:30:05Z",
+      "side": 1,
+      "message": "LGTM % proposal",
+      "revId": "fb4994e2a8ec13de81366c9680bf3945b6015d5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b75b35b9_9b5da38d",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 2731,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-03T18:30:05Z",
+      "side": 1,
+      "message": "If I may. Here is another version\n```\nWe collect any pre-existing logs from before deletes such logs on the DUT. Any logs collection are not critical, and we marks that action attempt to perform to avoid repeating it.\n```",
+      "range": {
+        "startLine": 2728,
+        "startChar": 4,
+        "endLine": 2731,
+        "endChar": 47
+      },
+      "revId": "fb4994e2a8ec13de81366c9680bf3945b6015d5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
