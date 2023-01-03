@@ -107,6 +107,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13acefd1_f9a06984",
+        "filename": "go/src/infra/libs/cipkg/derivation.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-01-03T05:17:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2bc323c_02601cf0",
+      "range": {
+        "startLine": 50,
+        "startChar": 27,
+        "endLine": 50,
+        "endChar": 38
+      },
+      "revId": "1faad6c40d20752f2d8350741a8b5330f49dab5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a779bcb1_04b5089a",
