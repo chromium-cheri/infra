@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b935e6a5_0f784c80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-01-03T21:11:18Z",
+      "side": 1,
+      "message": "Do you have a reviewer that is working closer to the vmlab project?  I don\u0027t have much context",
+      "revId": "200c2816a99f23441e83bf9b2e229371f638d821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92ac1bc4_d715ceec",
+        "filename": "go/src/infra/cmd/vmlab/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-01-03T21:11:18Z",
+      "side": 1,
+      "message": "You should include a comment describing what this is and/or a README file.",
+      "revId": "200c2816a99f23441e83bf9b2e229371f638d821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
