@@ -85,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d2bc323c_02601cf0",
+        "filename": "go/src/infra/libs/cipkg/derivation.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-01-03T05:01:39Z",
+      "side": 1,
+      "message": "Got it. I think there should be a comment near the top of the function, clearly stating that these derivation ids are used as a file/directory name on disk (which adds some context to the two considerations in the comments at the end).",
+      "parentUuid": "dfe6d6a9_4794f996",
+      "range": {
+        "startLine": 50,
+        "startChar": 27,
+        "endLine": 50,
+        "endChar": 38
+      },
+      "revId": "1faad6c40d20752f2d8350741a8b5330f49dab5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a779bcb1_04b5089a",
         "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
         "patchSetId": 7
@@ -114,6 +138,24 @@
       "side": 1,
       "message": "If we build a package on B platform and expect it running on H platform. Its tool dependency is intended to be used during the build. So the tool dependency\u0027s host platform should be B platform, which is the build platform of current package.",
       "parentUuid": "a779bcb1_04b5089a",
+      "revId": "1faad6c40d20752f2d8350741a8b5330f49dab5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab5be267_5b72837e",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-01-03T05:01:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1c23fe76_9f02ce30",
       "revId": "1faad6c40d20752f2d8350741a8b5330f49dab5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
