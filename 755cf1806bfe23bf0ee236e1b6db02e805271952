@@ -16,6 +16,46 @@
       "message": "Otabek, can you please review this?",
       "revId": "755cf1806bfe23bf0ee236e1b6db02e805271952",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a80a60d0_00973c6e",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1903,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-03T18:33:06Z",
+      "side": 1,
+      "message": "can we add collection logs to `\"Power cycle DUT by RPM and wait\"`?",
+      "revId": "755cf1806bfe23bf0ee236e1b6db02e805271952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c5226e0_b2a16272",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2737,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-03T18:33:06Z",
+      "side": 1,
+      "message": "what is diff from `Device is SSHable`? why we need second one?",
+      "range": {
+        "startLine": 2737,
+        "startChar": 2,
+        "endLine": 2737,
+        "endChar": 34
+      },
+      "revId": "755cf1806bfe23bf0ee236e1b6db02e805271952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
