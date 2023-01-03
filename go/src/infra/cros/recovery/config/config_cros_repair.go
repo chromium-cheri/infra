@@ -153,7 +153,7 @@ func crosRepairActions() map[string]*Action {
 				"Cold reset by servo and collect logs",
 				"Cr50 reset by servo and collect logs",
 				"Trigger kernel panic to reset the whole board and collect logs",
-				"Update FW from fw-image by servo and reboot",
+				"Update FW from fw-image by servo and collect logs",
 				"Install OS in recovery mode by booting from servo USB-drive",
 				"Download and install OS in DEV mode using USB-drive",
 				"Reset power using servo if booted from USB",
@@ -2365,6 +2365,18 @@ func crosRepairActions() map[string]*Action {
 				"Cold reset by servo and wait for SSH",
 			},
 			ExecName: "sample_pass",
+		},
+		"Update FW from fw-image by servo and collect logs": {
+			Docs: []string{
+				"Repair the firmware on the DUT, and reboot, and once the DUT ",
+				"is SSH-able again, collect any previous logs.",
+			},
+			Dependencies: []string{
+				"Update FW from fw-image by servo and reboot",
+				"Collect logs and crashinfo",
+			},
+			ExecName:   "sample_pass",
+			RunControl: RunControl_ALWAYS_RUN,
 		},
 		"Update FW from fw-image by servo and set GBB to 0x18": {
 			Docs: []string{
