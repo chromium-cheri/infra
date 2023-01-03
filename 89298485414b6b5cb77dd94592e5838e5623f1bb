@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "183b9128_1be05e0f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-03T19:46:36Z",
+      "side": 0,
+      "message": "Yes, I just merged deleting configs data from service https://crrev.com/i/5273762. plan to merge it after 1/9/23",
+      "parentUuid": "30243244_d05e320b",
+      "revId": "89298485414b6b5cb77dd94592e5838e5623f1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8898c28e_d57ec58d",
         "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config.proto",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2023-01-03T18:34:53Z",
       "side": 0,
       "message": "Same as above",
+      "revId": "89298485414b6b5cb77dd94592e5838e5623f1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6331dff2_f538f1a8",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-03T19:46:36Z",
+      "side": 0,
+      "message": "Yes, I just merged deleting configs data from service https://crrev.com/i/5273762. plan to merge it after 1/9/23",
+      "parentUuid": "8898c28e_d57ec58d",
       "revId": "89298485414b6b5cb77dd94592e5838e5623f1bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
