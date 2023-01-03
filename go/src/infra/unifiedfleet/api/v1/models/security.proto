@@ -22,6 +22,8 @@ message SecurityInfo {
    string swarming_server_id = 5;
    // hosts that belong to this pool
    repeated string hosts = 6;
+   // prefixes of hosts that belong to this pool
+   repeated string host_prefixes = 7;
 }
 
 message SecurityInfos {
