@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1099bf3c_bdac3a3a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/chameleon/chameleon_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-01-03T12:56:21Z",
+      "side": 1,
+      "message": "AFAIK `chameleon` always exists in dutinfo. An empty chameleon is a chameleon with empty hostname.\n\nhttp://cs/chromium_infra/go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go;l\u003d282",
+      "parentUuid": "28fd2039_4335791a",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 34
+      },
+      "revId": "89af427539d80e23665dde59c0a9166be8fd98ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c2f9228_712b9f54",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-12-22T21:37:41Z",
       "side": 1,
       "message": "probably good to set mapping for new states http://cs/chromium_infra/go/src/infra/cros/recovery/internal/localtlw/dutinfo/ufs_converters.go?l\u003d109\n\nalso can we separate proto changes from this CL",
+      "revId": "89af427539d80e23665dde59c0a9166be8fd98ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21715a6a_a5683178",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-01-03T12:56:21Z",
+      "side": 1,
+      "message": "I believe you meant the `NOT_APPLICABLE` that is added\n```\nvar chameleonStates \u003d map[ufslab.PeripheralState]tlw.Chameleon_State{\n\tufslab.PeripheralState_WORKING:        tlw.Chameleon_WORKING,\n\tufslab.PeripheralState_BROKEN:         tlw.Chameleon_BROKEN,\n\tufslab.PeripheralState_NOT_APPLICABLE: tlw.Chameleon_NOT_APPLICABLE,\n}\n```\n\nAdding new CL to separate proto changes.",
+      "parentUuid": "2c2f9228_712b9f54",
       "revId": "89af427539d80e23665dde59c0a9166be8fd98ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
