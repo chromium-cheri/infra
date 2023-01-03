@@ -2734,7 +2734,7 @@ func crosRepairActions() map[string]*Action {
 				"Device is SSHable",
 			},
 			Dependencies: []string{
-				"Collect logs from DUT on /var/log/*",
+				"Create log collection info",
 				"Collect dmesg",
 				"Collect crash dumps",
 			},
@@ -2791,6 +2791,21 @@ func crosRepairActions() map[string]*Action {
 			ExecExtraArgs: []string{
 				"clean:true",
 				"cleanup_timeout:10",
+			},
+			RunControl:             RunControl_RUN_ONCE,
+			AllowFailAfterRecovery: true,
+		},
+		"Create log collection info": {
+			Docs: []string{
+				"When the log collection completes, we create an info file that ",
+				"indicates the successful completion of the collection process.",
+			},
+			Dependencies: []string{
+				"Collect logs from DUT on /var/log/*",
+			},
+			ExecName: "cros_create_log_collection_info",
+			ExecExtraArgs: []string{
+				"info_file:log_collection_info",
 			},
 			RunControl:             RunControl_RUN_ONCE,
 			AllowFailAfterRecovery: true,
