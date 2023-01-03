@@ -16,6 +16,46 @@
       "message": "Otabek, can you please review this?",
       "revId": "00b10fd8b653a072b7299610b9e592066adbb17d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0d37f2f_fb977c90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-03T18:19:18Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "00b10fd8b653a072b7299610b9e592066adbb17d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c02ee69c_59da6e64",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2815,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-03T18:19:18Z",
+      "side": 1,
+      "message": "maybe `tried to be collected`",
+      "range": {
+        "startLine": 2815,
+        "startChar": 57,
+        "endLine": 2815,
+        "endChar": 71
+      },
+      "revId": "00b10fd8b653a072b7299610b9e592066adbb17d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
