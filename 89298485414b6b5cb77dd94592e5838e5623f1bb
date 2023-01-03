@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30243244_d05e320b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-01-03T18:34:53Z",
+      "side": 0,
+      "message": "Is it totally safe to directly delete these instead of deprecating?",
+      "revId": "89298485414b6b5cb77dd94592e5838e5623f1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8898c28e_d57ec58d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-01-03T18:34:53Z",
+      "side": 0,
+      "message": "Same as above",
+      "revId": "89298485414b6b5cb77dd94592e5838e5623f1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
