@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed0fa8c7_f6e752f0",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_deploy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-04T18:21:29Z",
+      "side": 1,
+      "message": "proposal rename: `\"Collect HWID into inventory\"`",
+      "range": {
+        "startLine": 118,
+        "startChar": 4,
+        "endLine": 118,
+        "endChar": 48
+      },
+      "revId": "4e3e90d31ffded674e2343fac915dd6a5dc853f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adb06696_e3d2a8cc",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_deploy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-04T18:21:29Z",
+      "side": 1,
+      "message": "if we do it before, then do we need it here?",
+      "range": {
+        "startLine": 345,
+        "startChar": 4,
+        "endLine": 346,
+        "endChar": 34
+      },
+      "revId": "4e3e90d31ffded674e2343fac915dd6a5dc853f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36dbbbc4_c0f19e90",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_deploy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-04T18:21:29Z",
+      "side": 1,
+      "message": "please add condition `\"Device is SSHable\"`",
+      "range": {
+        "startLine": 408,
+        "startChar": 3,
+        "endLine": 408,
+        "endChar": 5
+      },
+      "revId": "4e3e90d31ffded674e2343fac915dd6a5dc853f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24ead8d7_d7e86c6d",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_deploy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-04T18:21:29Z",
+      "side": 1,
+      "message": "why it is allowed to fail? we expected some cases when we fail and we ok with that?",
+      "range": {
+        "startLine": 414,
+        "startChar": 3,
+        "endLine": 414,
+        "endChar": 32
+      },
+      "revId": "4e3e90d31ffded674e2343fac915dd6a5dc853f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
