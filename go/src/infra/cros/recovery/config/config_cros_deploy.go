@@ -115,6 +115,7 @@ func deployActions() map[string]*Action {
 			},
 			Dependencies: []string{
 				"Device is SSHable",
+				"Load hwid into inventory info (allow fail)",
 				"Disable software-controlled write-protect for 'host'",
 				"Disable software-controlled write-protect for 'ec'",
 				"Try to update FW from firmware image with factory mode",
@@ -133,6 +134,7 @@ func deployActions() map[string]*Action {
 			},
 			Dependencies: []string{
 				"Device is SSHable",
+				"Load hwid into inventory info (allow fail)",
 				"Disable software-controlled write-protect for 'host'",
 				"Disable software-controlled write-protect for 'ec'",
 				"Try to update FW from firmware image with factory mode",
@@ -399,6 +401,17 @@ func deployActions() map[string]*Action {
 				"has_stable_version_fw_image",
 			},
 			ExecName: "sample_fail",
+		},
+		"Load hwid into inventory info (allow fail)": {
+			Docs: []string{
+				"Load DUT hwid into inventory info during middle of deployment as we may need it during update firmware step.",
+			},
+			Dependencies: []string{
+				"Read HWID from DUT",
+				"Read HWID from DUT (Satlab)",
+			},
+			ExecName:               "sample_pass",
+			AllowFailAfterRecovery: true,
 		},
 	}
 }
