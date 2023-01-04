@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5724156_af5be2f0",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/parse_stable_version.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-04T19:36:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6da498f_67e61c3d",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "27478c12f9fd58f19b57392d2ea74478469f0cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dea7c1ed_e0efb9a3",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e09a231_c0bbcf8c",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/parse_stable_version.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-04T19:36:52Z",
+      "side": 1,
+      "message": "set empty so user need specify, forgot delete it before.",
+      "parentUuid": "dea7c1ed_e0efb9a3",
+      "range": {
+        "startLine": 32,
+        "startChar": 69,
+        "endLine": 32,
+        "endChar": 75
+      },
+      "revId": "27478c12f9fd58f19b57392d2ea74478469f0cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "204a112d_e4b0bade",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-01-04T00:45:39Z",
       "side": 1,
       "message": "Same here.",
+      "range": {
+        "startLine": 33,
+        "startChar": 71,
+        "endLine": 33,
+        "endChar": 77
+      },
+      "revId": "27478c12f9fd58f19b57392d2ea74478469f0cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f448fe5_67689db7",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/parse_stable_version.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-04T19:36:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "204a112d_e4b0bade",
       "range": {
         "startLine": 33,
         "startChar": 71,
