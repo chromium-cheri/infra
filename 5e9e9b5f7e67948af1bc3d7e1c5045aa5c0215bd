@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81b0c9f3_6f636a21",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1083,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-04T18:48:59Z",
+      "side": 1,
+      "message": "did we tested and it is working? I just try to avoid reboot and repair actions if we do not have the data of correct working actions.\n\nProposal to split it by 2 weeks.\n1) action to verify - then wait a week to see the data and verify action works as expected. also check manual that cold-reset recover the devices. \n2) apply recovery actions - required for that action.",
+      "range": {
+        "startLine": 1081,
+        "startChar": 3,
+        "endLine": 1083,
+        "endChar": 5
+      },
+      "revId": "5e9e9b5f7e67948af1bc3d7e1c5045aa5c0215bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "368c6359_7380e9dd",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-04T18:48:59Z",
+      "side": 1,
+      "message": "that is 2023 :) please update.",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "5e9e9b5f7e67948af1bc3d7e1c5045aa5c0215bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a7b43fa_18f906a1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-04T18:48:59Z",
+      "side": 1,
+      "message": "please keep timeout local for exec and pass when it needed. if possible receive them by args in case we need adjust them for execution.",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 51
+      },
+      "revId": "5e9e9b5f7e67948af1bc3d7e1c5045aa5c0215bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca138ec1_a004519c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-04T18:48:59Z",
+      "side": 1,
+      "message": "as we use it once please hardcode in exec. another option is reseive it from args with default value",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 43
+      },
+      "revId": "5e9e9b5f7e67948af1bc3d7e1c5045aa5c0215bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04592eeb_a7706ec1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-04T18:48:59Z",
+      "side": 1,
+      "message": "if that info for debug please keep it in debug level",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 10
+      },
+      "revId": "5e9e9b5f7e67948af1bc3d7e1c5045aa5c0215bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "870d6168_6d6a833c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-04T18:48:59Z",
+      "side": 1,
+      "message": "on line 116 we still use 120 seconds even we set timeout to 15 seconds, why? can we pass new timeout to the function? (maybe create request struct if provide complex set of data",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 28
+      },
+      "revId": "5e9e9b5f7e67948af1bc3d7e1c5045aa5c0215bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7a06214_0904a9cc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-04T18:48:59Z",
+      "side": 1,
+      "message": "do we verify expectation by DUt or we need expect by present info in device config?",
+      "range": {
+        "startLine": 88,
+        "startChar": 5,
+        "endLine": 88,
+        "endChar": 23
+      },
+      "revId": "5e9e9b5f7e67948af1bc3d7e1c5045aa5c0215bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76f8aa44_5b1b7452",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-04T18:48:59Z",
+      "side": 1,
+      "message": "please move to components package",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 137,
+        "endChar": 1
+      },
+      "revId": "5e9e9b5f7e67948af1bc3d7e1c5045aa5c0215bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
