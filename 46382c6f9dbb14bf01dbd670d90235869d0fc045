@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "bd15d2fb_52b0827a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-01-04T23:54:43Z",
+      "side": 1,
+      "message": "Tested on an octopus and the firmware flash action succeed.",
+      "parentUuid": "9e2f0d70_f97e544a",
+      "range": {
+        "startLine": 10,
+        "startChar": 5,
+        "endLine": 10,
+        "endChar": 18
+      },
+      "revId": "46382c6f9dbb14bf01dbd670d90235869d0fc045",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2680c2b8_7f703c1e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19811a4b_011407a0",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-01-04T23:54:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b3dfbbb_03e74bfe",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 1
+      },
+      "revId": "46382c6f9dbb14bf01dbd670d90235869d0fc045",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b13b249_6ae7c2c0",
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2decee3c_2f6cfe0c",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-01-04T23:54:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b13b249_6ae7c2c0",
+      "range": {
+        "startLine": 394,
+        "startChar": 41,
+        "endLine": 394,
+        "endChar": 51
+      },
+      "revId": "46382c6f9dbb14bf01dbd670d90235869d0fc045",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4dd6ebeb_ab15741e",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-01-04T18:14:10Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 440,
+        "startChar": 43,
+        "endLine": 440,
+        "endChar": 53
+      },
+      "revId": "46382c6f9dbb14bf01dbd670d90235869d0fc045",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d39fda4_46b142b5",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-01-04T23:54:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dd6ebeb_ab15741e",
       "range": {
         "startLine": 440,
         "startChar": 43,
