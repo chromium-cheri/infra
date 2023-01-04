@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7944c13_946d451a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-01-04T00:17:14Z",
+      "side": 1,
+      "message": "Otabek, this CL adds a flag to the exec that will help write the correct message into the log collection info file. \n\nThen, this will be called from two different actions - one for successful log collection, and another for loss of logs. \n\nNext CLs will make use of this exec while creating actions for these two cases. \n\nCan you please review this?",
+      "revId": "3ca8dd5e54aec6b8cd0c7313687a3e50aa1cbc9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
