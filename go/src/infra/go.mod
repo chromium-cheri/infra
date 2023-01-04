@@ -2,6 +2,7 @@ module infra
 
 go 1.19
 
+// this is a test
 require (
 	cloud.google.com/go v0.104.0
 	cloud.google.com/go/appengine v1.2.0
