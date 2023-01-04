@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbaebfea_5327deb2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-01-04T23:37:52Z",
+      "side": 1,
+      "message": "Thanks. Out of curiosity, why not use --other-repos?",
+      "parentUuid": "63f5e9ee_6bf7bd76",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 8
+      },
+      "revId": "26d42ff95e7d1ede39e62aee488c73934a6a1945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "dd9aeab4_1fb0d782",
