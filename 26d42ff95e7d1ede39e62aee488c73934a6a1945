@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "62262f0a_2bae4101",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1531147
+      },
+      "writtenOn": "2023-01-04T23:49:03Z",
+      "side": 1,
+      "message": "That\u0027s how I have instructed everyone to do it now, but I\u0027m hoping this becomes the standard, and using --other-repos is very verbose in this context:\n\n (outside) $ src/config/setup_project.sh --chipset\u003dmendocino –-other-repos\u003dchromeos/overlays/vendor-amd-private --program\u003dskyrim --project\u003dskyrim15w\n (outside) $ src/config/setup_project.sh --chipset\u003dmendocino –-other-repos\u003dchromeos/overlays/vendor-amd-private --program\u003dskyrim --project\u003dskyrim6w\n (outside) $ src/config/setup_project.sh --chipset\u003dmendocino –-other-repos\u003dchromeos/overlays/vendor-amd-private --program\u003dskyrim --project\u003dwinterhold\n (outside) $ src/config/setup_project.sh --chipset\u003dmendocino –-other-repos\u003dchromeos/overlays/vendor-amd-private --program\u003dskyrim --project\u003dcrystaldrift\n (outside) $ src/config/setup_project.sh --chipset\u003dmendocino –-other-repos\u003dchromeos/overlays/vendor-amd-private --program\u003dskyrim --project\u003dmorthal\n (outside) $ src/config/setup_project.sh --chipset\u003dmendocino –-other-repos\u003dchromeos/overlays/vendor-amd-private --program\u003dskyrim --project\u003dfrostflow",
+      "parentUuid": "bbaebfea_5327deb2",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 8
+      },
+      "revId": "26d42ff95e7d1ede39e62aee488c73934a6a1945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "dd9aeab4_1fb0d782",
