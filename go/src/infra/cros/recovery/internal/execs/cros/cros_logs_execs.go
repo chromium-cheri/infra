@@ -216,6 +216,7 @@ func collectCrashDumpsExec(ctx context.Context, info *execs.ExecInfo) error {
 //
 // This exec accepts the following parameters from the action:
 // info_file: the name of the info file that will be created.
+// logs_lost: conveys that logs have been lost due to storage reset.
 func createLogCollectionInfoExec(ctx context.Context, info *execs.ExecInfo) error {
 	argMap := info.GetActionArgs(ctx)
 	logRoot := info.GetLogRoot()
@@ -229,7 +230,14 @@ func createLogCollectionInfoExec(ctx context.Context, info *execs.ExecInfo) erro
 	if err != nil {
 		return errors.Annotate(err, "create log collection info").Err()
 	}
-	_, err = infoFile.WriteString(fmt.Sprintf("Retrieved the prior logs at %q\n", time.Now().In(loc)))
+	var infoMessage string
+	logsLost := argMap.AsBool(ctx, "logs_lost", false)
+	if logsLost {
+		infoMessage = "About to lose any prior logs because of upcoming storage reset to recover ssh access at %q\n"
+	} else {
+		infoMessage = "Retrieved the prior logs at %q\n"
+	}
+	_, err = infoFile.WriteString(fmt.Sprintf(infoMessage, time.Now().In(loc)))
 	return errors.Annotate(err, "create log collection info").Err()
 }
 
