@@ -1019,6 +1019,7 @@ func crosRepairActions() map[string]*Action {
 				"Audit storage (SMART only)",
 				"Audit wifi",
 				"Audit bluetooth",
+				"Audit cellular",
 				"Check DUT state and fail if needs replacement",
 			},
 			ExecName: "sample_pass",
@@ -1064,6 +1065,19 @@ func crosRepairActions() map[string]*Action {
 				"Device is SSHable",
 			},
 			ExecName: "cros_audit_bluetooth",
+			RecoveryActions: []string{
+				"Cold reset by servo and wait for SSH",
+			},
+			AllowFailAfterRecovery: true,
+		},
+		"Audit cellular": {
+			Docs: []string{
+				"Check cellular modem on the DUT is normal and update cellular modem state accordingly.",
+			},
+			Dependencies: []string{
+				"Device is SSHable",
+			},
+			ExecName: "cros_audit_cellular",
 			RecoveryActions: []string{
 				"Cold reset by servo and wait for SSH",
 			},
