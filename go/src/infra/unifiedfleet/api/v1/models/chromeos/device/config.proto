@@ -53,7 +53,7 @@ message Config {
 
   Graphics graphics = 5;
 
-  // Next Tag: 12
+  // Next Tag: 13
   enum HardwareFeature {
     HARDWARE_FEATURE_UNSPECIFIED = 0;
     HARDWARE_FEATURE_BLUETOOTH = 1;
@@ -76,6 +76,7 @@ message Config {
     HARDWARE_FEATURE_DETACHABLE_KEYBOARD = 10;
     // Indicate if the device has fingerprint sensor.
     HARDWARE_FEATURE_FINGERPRINT = 11;
+    HARDWARE_FEATURE_CELLULAR = 12;
   }
 
   // If a hardware feature isn't specified, one can assume that it doesn't
