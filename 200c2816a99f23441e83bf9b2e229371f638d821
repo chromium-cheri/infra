@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a32a975_5adb9126",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-01-04T16:58:32Z",
+      "side": 1,
+      "message": "Ack. They are cc\u0027ed in this CL.",
+      "parentUuid": "b935e6a5_0f784c80",
+      "revId": "200c2816a99f23441e83bf9b2e229371f638d821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92ac1bc4_d715ceec",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-01-03T21:11:18Z",
       "side": 1,
       "message": "You should include a comment describing what this is and/or a README file.",
+      "revId": "200c2816a99f23441e83bf9b2e229371f638d821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d06c61cb_6b102298",
+        "filename": "go/src/infra/cmd/vmlab/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-01-04T16:58:32Z",
+      "side": 1,
+      "message": "Design doc is included in the commit message: go/vmlab-client-leasing\n\nThis CL doesn\u0027t implement any features. It only sets up CIPD.",
+      "parentUuid": "92ac1bc4_d715ceec",
       "revId": "200c2816a99f23441e83bf9b2e229371f638d821",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
