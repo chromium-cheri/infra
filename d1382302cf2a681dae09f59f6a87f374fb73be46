@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca9b86ca_38d07222",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-01-05T09:28:41Z",
+      "side": 1,
+      "message": "Otabek, I have answered the questions raised in the review comments. \n\nI will wait for you to have a look before I merge this CL.",
+      "revId": "d1382302cf2a681dae09f59f6a87f374fb73be46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "380a054b_015bdb5c",
@@ -60,6 +77,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "157c725d_f2dd98a0",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2740,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-01-05T09:28:41Z",
+      "side": 1,
+      "message": "This creation of the info file is meant to indicate success. Hence, I think it should come only after all other log collection steps succeeded.",
+      "parentUuid": "380a054b_015bdb5c",
+      "range": {
+        "startLine": 2740,
+        "startChar": 4,
+        "endLine": 2740,
+        "endChar": 33
+      },
+      "revId": "d1382302cf2a681dae09f59f6a87f374fb73be46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b549067_34a06e90",
         "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
         "patchSetId": 2
@@ -71,6 +112,30 @@
       "writtenOn": "2023-01-03T18:15:18Z",
       "side": 1,
       "message": "maybe not allowed to fail as if it fail the we have issue with access?",
+      "range": {
+        "startLine": 2808,
+        "startChar": 3,
+        "endLine": 2809,
+        "endChar": 32
+      },
+      "revId": "d1382302cf2a681dae09f59f6a87f374fb73be46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db157b7b_bebf2cfa",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2809,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-01-05T09:28:41Z",
+      "side": 1,
+      "message": "The creation of this marker file will happen on the drone itself. So any errors here will be unrelated to the ssh access to DUT. They might be due to any file system issues on the drone itself. \n\nAny potential ssh-access issues to the DUT will get surfaced during the steps that collect various logs, since that log collection with occur over ssh. \n\nFor this reason I thought that we can make this marker file creation as non-critical, since the only impact this will have is that later, perhaps a log collection might get re-attempted. But we should not interrupt the repair process here since there is no recovery possible for the failure of this step. \n\nPlease let me know if you think otherwise about the (non-) criticality of this step.",
+      "parentUuid": "9b549067_34a06e90",
       "range": {
         "startLine": 2808,
         "startChar": 3,
