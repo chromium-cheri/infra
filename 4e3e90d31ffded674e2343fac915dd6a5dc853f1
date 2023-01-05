@@ -119,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbbf2b3a_52fec99e",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_deploy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-01-05T02:14:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "259c0861_f096887f",
+      "range": {
+        "startLine": 345,
+        "startChar": 4,
+        "endLine": 346,
+        "endChar": 34
+      },
+      "revId": "4e3e90d31ffded674e2343fac915dd6a5dc853f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36dbbbc4_c0f19e90",
@@ -227,6 +251,30 @@
       "side": 1,
       "message": "Ack. Please add todo and bug remove them.\n\nI think it should not block any deployment but i am ok with re-verify in prod first.",
       "parentUuid": "eb1ce32d_ee33d66f",
+      "range": {
+        "startLine": 414,
+        "startChar": 3,
+        "endLine": 414,
+        "endChar": 32
+      },
+      "revId": "4e3e90d31ffded674e2343fac915dd6a5dc853f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14597296_dd69e680",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_deploy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-01-05T02:14:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46cff5b7_92b0870c",
       "range": {
         "startLine": 414,
         "startChar": 3,
