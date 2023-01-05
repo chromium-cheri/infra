@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dad488f_78865930",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/modem.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-05T19:51:19Z",
+      "side": 1,
+      "message": "nit: do we want to mention that method wait for response and usually it can take up-to 2 minutes single boot of the device? if yes maybe add `Wait` to the method name to reflect it.",
+      "range": {
+        "startLine": 40,
+        "startChar": 16,
+        "endLine": 40,
+        "endChar": 21
+      },
+      "revId": "28847f8f26df29eb250049b018891ffc6ef74db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2024571c_f891c330",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/modem.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-05T19:51:19Z",
+      "side": 1,
+      "message": "please add tag to reflect the name of the method `get modem info:...`",
+      "range": {
+        "startLine": 61,
+        "startChar": 36,
+        "endLine": 61,
+        "endChar": 81
+      },
+      "revId": "28847f8f26df29eb250049b018891ffc6ef74db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "124ec72d_82b68a63",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-05T19:51:19Z",
+      "side": 1,
+      "message": "the description need reflect the copy of the method name or just use human name for that. mismatch can cause confusion of reading the doc.",
+      "range": {
+        "startLine": 25,
+        "startChar": 3,
+        "endLine": 25,
+        "endChar": 16
+      },
+      "revId": "28847f8f26df29eb250049b018891ffc6ef74db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8218adcf_1a312357",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-05T19:51:19Z",
+      "side": 1,
+      "message": "q: does that mean it is not expected?",
+      "range": {
+        "startLine": 29,
+        "startChar": 40,
+        "endLine": 29,
+        "endChar": 71
+      },
+      "revId": "28847f8f26df29eb250049b018891ffc6ef74db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f61be95_e7b4fe8f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-05T19:51:19Z",
+      "side": 1,
+      "message": "nit: that is part of state printed as part of begin DUT info and end DUT info when we run task.",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 4
+      },
+      "revId": "28847f8f26df29eb250049b018891ffc6ef74db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e90e907a_fb212bd0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-05T19:51:19Z",
+      "side": 1,
+      "message": "please receive it as part of args.\n```\nargsMap :\u003d info.GetActionArgs(ctx)\nsleepTimeout :\u003d argsMap.AsDuration(ctx, \"wait_manager_when_not_expected\", 120, time.Second)\nsleepTimeout :\u003d argsMap.AsDuration(ctx, \"wait_manager_when_expected\", 15, time.Second)\n```",
+      "range": {
+        "startLine": 40,
+        "startChar": 12,
+        "endLine": 40,
+        "endChar": 29
+      },
+      "revId": "28847f8f26df29eb250049b018891ffc6ef74db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
