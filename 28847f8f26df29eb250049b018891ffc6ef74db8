@@ -191,6 +191,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b82ad29a_087bd313",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-05T21:48:45Z",
+      "side": 1,
+      "message": "Ack. please specify what data is missed.",
+      "parentUuid": "fe50e841_7069b94c",
+      "range": {
+        "startLine": 29,
+        "startChar": 40,
+        "endLine": 29,
+        "endChar": 71
+      },
+      "revId": "28847f8f26df29eb250049b018891ffc6ef74db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f61be95_e7b4fe8f",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
         "patchSetId": 5
