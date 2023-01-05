@@ -39,6 +39,12 @@ func encTestingContext() context.Context {
 					RemotePath: "test_enc_git_path",
 				},
 			},
+			SecurityConfig: []*config.OwnershipConfig_ConfigFile{
+				{
+					Name:       "test_name",
+					RemotePath: "test_security_git_path",
+				},
+			},
 		},
 	})
 	c = external.WithTestingContext(c)
@@ -53,6 +59,19 @@ func mockBotConfig(botRange string, pool string) *configpb.BotsCfg {
 			{
 				BotId:      []string{botRange},
 				Dimensions: []string{"pool:" + pool},
+			},
+		},
+	}
+}
+
+// Dummy security config for bots
+func mockSecurityConfig(botRange string, pool string, swarmingServerId string) *ufspb.SecurityInfos {
+	return &ufspb.SecurityInfos{
+		Pools: []*ufspb.SecurityInfo{
+			{
+				Hosts:            []string{botRange},
+				PoolName:         pool,
+				SwarmingServerId: swarmingServerId,
 			},
 		},
 	}
@@ -199,7 +218,43 @@ func TestImportENCBotConfig(t *testing.T) {
 	})
 }
 
-// Tests the functionality for parsing and storing bot configs in Datastore
+// Tests the functionality for importing security configs from the config files
+func TestImportSecurityConfig(t *testing.T) {
+	t.Parallel()
+	ctx := encTestingContext()
+	Convey("Import Security Config", t, func() {
+		Convey("happy path", func() {
+			resp, err := registration.CreateMachine(ctx, mockChromeBrowserMachine("test1-1", "test1"))
+			So(resp, ShouldNotBeNil)
+			So(err, ShouldBeNil)
+
+			err = ImportSecurityConfig(ctx)
+			So(err, ShouldBeNil)
+
+			resp, err = registration.GetMachine(ctx, "test1-1")
+			So(resp, ShouldNotBeNil)
+			So(err, ShouldBeNil)
+			So(resp.Ownership, ShouldNotBeNil)
+		})
+		Convey("No Security Config - Security info not updated", func() {
+			ctx = config.Use(ctx, &config.Config{})
+			resp, err := registration.CreateMachine(ctx, mockChromeBrowserMachine("test2-1", "test2"))
+			So(resp, ShouldNotBeNil)
+			So(err, ShouldBeNil)
+
+			err = ImportSecurityConfig(ctx)
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, "no config found")
+
+			resp, err = registration.GetMachine(ctx, "test2-1")
+			So(resp, ShouldNotBeNil)
+			So(err, ShouldBeNil)
+			So(resp.Ownership, ShouldBeNil)
+		})
+	})
+}
+
+// Tests the functionality for parsing and storing bot ownership configs in Datastore
 func TestParseBotConfig(t *testing.T) {
 	t.Parallel()
 	ctx := encTestingContext()
@@ -220,6 +275,36 @@ func TestParseBotConfig(t *testing.T) {
 		})
 		Convey("Does not update non existent bots", func() {
 			ParseBotConfig(ctx, mockBotConfig("test{2,3}-1", "abc"), "testSwarming")
+
+			resp, err := registration.GetMachine(ctx, "test2-1")
+			So(resp, ShouldBeNil)
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, "NotFound")
+		})
+	})
+}
+
+// Tests the functionality for parsing and storing bot security configs in Datastore
+func TestParseSecurityConfig(t *testing.T) {
+	t.Parallel()
+	ctx := encTestingContext()
+	Convey("Parse ENC Bot Config", t, func() {
+		Convey("happy path", func() {
+			resp, err := registration.CreateMachine(ctx, mockChromeBrowserMachine("test1-1", "test1"))
+			So(resp, ShouldNotBeNil)
+			So(err, ShouldBeNil)
+
+			ParseSecurityConfig(ctx, mockSecurityConfig("test{1,2}-1", "abc", "testSwarming"))
+
+			resp, err = registration.GetMachine(ctx, "test1-1")
+			So(resp, ShouldNotBeNil)
+			So(err, ShouldBeNil)
+			So(resp.Ownership, ShouldNotBeNil)
+			So(resp.Ownership.PoolName, ShouldEqual, "abc")
+			So(resp.Ownership.SwarmingInstance, ShouldEqual, "testSwarming")
+		})
+		Convey("Does not update non existent bots", func() {
+			ParseSecurityConfig(ctx, mockSecurityConfig("test{2,3}-1", "abc", "testSwarming"))
 
 			resp, err := registration.GetMachine(ctx, "test2-1")
 			So(resp, ShouldBeNil)
