@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84cf7e70_14fbd71a",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-01-05T22:09:21Z",
+      "side": 1,
+      "message": "nit: PopulateProperties",
+      "revId": "2e8a2b6c3bb408dbbb182baa50067834d20e6c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5c2d203_dac28b96",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-01-05T22:09:21Z",
+      "side": 1,
+      "message": "do you need to check for nil TestResult?",
+      "revId": "2e8a2b6c3bb408dbbb182baa50067834d20e6c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
