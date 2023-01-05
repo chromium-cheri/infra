@@ -16,6 +16,29 @@
       "message": "For context, this is step 4 of https://docs.google.com/document/d/1nd22ryyJP6Y4ofzDxycxYs5UkwsAl28_uyvK4R6Molw/edit?usp\u003dsharing\u0026resourcekey\u003d0-439s22qr_TkjwDCz0D6nhg\n\nTo see the full diff between build/codesearch module[1] and this CL, see diff between PS1 and latest PS\n\n\n[1]https://source.chromium.org/chromium/chromium/tools/build/+/main:recipes/recipe_modules/codesearch/?q\u003dcodesearch%20module",
       "revId": "ec2b03945d3a8318a3349e45cc13c61de3bca7b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35d13d4a_aa80b459",
+        "filename": "recipes/recipe_modules/codesearch/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-01-05T22:58:21Z",
+      "side": 1,
+      "message": "To me, this file and all the other files in this code change are almost a pure code moving. So there is no need to update the year in the license header. See: http://g3doc/company/teams/opensource/copyright",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "ec2b03945d3a8318a3349e45cc13c61de3bca7b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
