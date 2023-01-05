@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbea8c80_34748b15",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_deploy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-01-05T00:05:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed0fa8c7_f6e752f0",
+      "range": {
+        "startLine": 118,
+        "startChar": 4,
+        "endLine": 118,
+        "endChar": 48
+      },
+      "revId": "4e3e90d31ffded674e2343fac915dd6a5dc853f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "adb06696_e3d2a8cc",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-01-04T18:21:29Z",
       "side": 1,
       "message": "if we do it before, then do we need it here?",
+      "range": {
+        "startLine": 345,
+        "startChar": 4,
+        "endLine": 346,
+        "endChar": 34
+      },
+      "revId": "4e3e90d31ffded674e2343fac915dd6a5dc853f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b102229f_0ff2d111",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_deploy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-01-05T00:05:48Z",
+      "side": 1,
+      "message": "This is a pre-caution and I want to the load hwid in middle of deployment works well. I\u0027ll consolidate them once we confirmed things are good with Karte data.",
+      "parentUuid": "adb06696_e3d2a8cc",
       "range": {
         "startLine": 345,
         "startChar": 4,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23a7fd3c_6d0d12e1",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_deploy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-01-05T00:05:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36dbbbc4_c0f19e90",
+      "range": {
+        "startLine": 408,
+        "startChar": 3,
+        "endLine": 408,
+        "endChar": 5
+      },
+      "revId": "4e3e90d31ffded674e2343fac915dd6a5dc853f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24ead8d7_d7e86c6d",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-01-04T18:21:29Z",
       "side": 1,
       "message": "why it is allowed to fail? we expected some cases when we fail and we ok with that?",
+      "range": {
+        "startLine": 414,
+        "startChar": 3,
+        "endLine": 414,
+        "endChar": 32
+      },
+      "revId": "4e3e90d31ffded674e2343fac915dd6a5dc853f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb1ce32d_ee33d66f",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_deploy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-01-05T00:05:48Z",
+      "side": 1,
+      "message": "This is a pre-caution since only a few new models depends on this, and I want to avoid any failure of this action(not likely) block other deployments. I\u0027ll consolidate them once we confirmed things are good with Karte data.",
+      "parentUuid": "24ead8d7_d7e86c6d",
       "range": {
         "startLine": 414,
         "startChar": 3,
