@@ -185,8 +185,14 @@ func ParseSecurityConfig(ctx context.Context, config *ufspb.SecurityInfos) {
 			Customer:         pool.Customer,
 		}
 
+		// Update the ownership for the botIdPrefixes (ie. HostPrefixes)
+		err := updateBotConfigForBotIdPrefix(ctx, pool.HostPrefixes, ownershipData)
+		if err != nil {
+			logging.Debugf(ctx, "Got errors while parsing bot id prefix config for %s - %v", pool.SwarmingServerId, err)
+		}
+
 		// Update the ownership data for the botIds (ie. Hosts) collected so far.
-		err := updateBotConfigForBotIds(ctx, hosts, ownershipData)
+		err = updateBotConfigForBotIds(ctx, hosts, ownershipData)
 		if err != nil {
 			logging.Debugf(ctx, "Got errors while parsing bot id config for %s - %v", pool.SwarmingServerId, err)
 		}
