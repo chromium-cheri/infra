@@ -70,6 +70,24 @@
       "parentUuid": "95ff0b50_622ded6c",
       "revId": "42c6552d915110e483322218eed822596e6bba59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3473213_cb238b5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-01-05T02:56:49Z",
+      "side": 1,
+      "message": "I\u0027ve rolled infra_libs to 2.4.0 in https://chromium-review.googlesource.com/c/infra/infra/+/4113769 . Hopefully this fixes it for you.",
+      "parentUuid": "d681549d_20e8bead",
+      "revId": "42c6552d915110e483322218eed822596e6bba59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
