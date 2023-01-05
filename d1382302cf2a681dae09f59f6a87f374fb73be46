@@ -101,6 +101,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a48d6da2_81a10d54",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2740,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-05T20:29:30Z",
+      "side": 1,
+      "message": "if any log collection fail then we will try to do it again, right? if we do not want to do so then we need create flag first. SSH will be checked first so we do not need extra check here.",
+      "parentUuid": "157c725d_f2dd98a0",
+      "range": {
+        "startLine": 2740,
+        "startChar": 4,
+        "endLine": 2740,
+        "endChar": 33
+      },
+      "revId": "d1382302cf2a681dae09f59f6a87f374fb73be46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b549067_34a06e90",
         "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
         "patchSetId": 2
@@ -136,6 +160,30 @@
       "side": 1,
       "message": "The creation of this marker file will happen on the drone itself. So any errors here will be unrelated to the ssh access to DUT. They might be due to any file system issues on the drone itself. \n\nAny potential ssh-access issues to the DUT will get surfaced during the steps that collect various logs, since that log collection with occur over ssh. \n\nFor this reason I thought that we can make this marker file creation as non-critical, since the only impact this will have is that later, perhaps a log collection might get re-attempted. But we should not interrupt the repair process here since there is no recovery possible for the failure of this step. \n\nPlease let me know if you think otherwise about the (non-) criticality of this step.",
       "parentUuid": "9b549067_34a06e90",
+      "range": {
+        "startLine": 2808,
+        "startChar": 3,
+        "endLine": 2809,
+        "endChar": 32
+      },
+      "revId": "d1382302cf2a681dae09f59f6a87f374fb73be46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4a43161_f6998a80",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2809,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-05T20:29:30Z",
+      "side": 1,
+      "message": "if we have issue with drone then no logs will be collected. so if that is reason we wan to know it first before we try to collect any logs.",
+      "parentUuid": "db157b7b_bebf2cfa",
       "range": {
         "startLine": 2808,
         "startChar": 3,

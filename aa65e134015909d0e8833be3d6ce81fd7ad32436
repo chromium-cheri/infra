@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4ebd7c0_9deedd47",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 2714,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-05T20:29:30Z",
+      "side": 1,
+      "message": "do we want to add condition to check if the flag file is present to prevent run in that case?",
+      "range": {
+        "startLine": 2714,
+        "startChar": 3,
+        "endLine": 2714,
+        "endChar": 13
+      },
+      "revId": "aa65e134015909d0e8833be3d6ce81fd7ad32436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
