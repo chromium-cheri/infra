@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "243b9f83_ececd826",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-01-06T23:41:59Z",
+      "side": 1,
+      "message": "Thank you so much for a quick implementation!",
+      "revId": "2502a930db2c12f45765c3d92ac5f598278597d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "105683da_da6b0d87",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/server/controller.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-01-06T23:41:59Z",
+      "side": 1,
+      "message": "nit: should it be `ctrmeta`?",
+      "range": {
+        "startLine": 99,
+        "startChar": 35,
+        "endLine": 99,
+        "endChar": 42
+      },
+      "revId": "2502a930db2c12f45765c3d92ac5f598278597d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39ac065f_442e6d1a",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/server/controller.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-01-06T23:41:59Z",
+      "side": 1,
+      "message": "nit: let\u0027s just say CTR as there is no CTRv1 server implementation.",
+      "range": {
+        "startLine": 118,
+        "startChar": 19,
+        "endLine": 118,
+        "endChar": 24
+      },
+      "revId": "2502a930db2c12f45765c3d92ac5f598278597d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
