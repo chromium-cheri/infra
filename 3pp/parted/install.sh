@@ -1,0 +1,27 @@
+#!/bin/bash
+# Copyright 2023 The Chromium Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+set -e # Exit immediately if a command exits with a non-zero status.
+set -x # Print commands and their arguments as they are executed.
+set -o pipefail
+
+PREFIX="$1"
+DEPS="$2"
+# Include path for gperf and rsync
+export PATH=$PATH:$DEPS/bin
+# Lib path for libuuid
+export LDFLAGS="$LDFLAGS -L$DEPS/lib"
+# libuuid headers
+export CFLAGS="$CFLAGS -I$DEPS/include"
+# fix for pkg.m4 (probably a bug as it should check the default locations)
+export ACLOCAL_FLAGS="$ACLOCALFLAGS -I/usr/share/aclocal"
+./bootstrap
+./configure --prefix=${PREFIX} \
+  --disable-device-mapper \
+  --without-readline \
+  --disable-shared \
+  --enable-static
+
+make install -j$(nproc)
