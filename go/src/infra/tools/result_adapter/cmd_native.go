@@ -7,6 +7,8 @@ package main
 import (
 	"context"
 	"encoding/json"
+	"os"
+	"strings"
 
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/common/cli"
@@ -14,7 +16,6 @@ import (
 	"go.chromium.org/luci/common/errors"
 	sinkpb "go.chromium.org/luci/resultdb/sink/proto/v1"
 	protojson "google.golang.org/protobuf/encoding/protojson"
-	"os"
 )
 
 func cmdNative() *subcommands.Command {
@@ -25,6 +26,8 @@ func cmdNative() *subcommands.Command {
 			Runs the test command and waits for it to finish. The result file should be a jsonl, where
 			each line is a json string of sinkpb.TestResult message. Native adapter uploads them directly
 			to ResultDB via ResultSink.
+			Use -artifact-directory to pass the result dir for Skylab tests, because they are running in an
+			LXC container. Adapter replaces the LXC path in the artifact's file path to the result dir.
 		`),
 		CommandRun: func() subcommands.CommandRun {
 			r := &nativeRun{}
@@ -68,6 +71,24 @@ func (r *nativeRun) generateTestResults(ctx context.Context, _ []byte) ([]*sinkp
 		}
 		if err := protojson.Unmarshal(m, &t); err != nil {
 			return nil, errors.Annotate(err, "failed to transform jsonl to pb").Err()
+		}
+
+		// Skylab tests run inside SSP container, which is invisible to the result adapter.
+		// If Artifact_FilePath contains SSP path(passed by trimArtifactPrefix), replace it
+		// with r.artifactDir.
+		if r.artifactDir != "" && r.trimArtifactPrefix != "" {
+			baseDir := strings.TrimSuffix(r.artifactDir, "/")
+			trimArtifactPrefix := strings.TrimSuffix(r.trimArtifactPrefix, "/")
+			for k, v := range t.Artifacts {
+				if _, ok := v.GetBody().(*sinkpb.Artifact_FilePath); ok && strings.HasPrefix(v.GetFilePath(), SkylabLxcJobFolder) {
+					t.Artifacts[k] = &sinkpb.Artifact{
+						Body: &sinkpb.Artifact_FilePath{
+							FilePath: strings.Replace(v.GetFilePath(), trimArtifactPrefix, baseDir, 1),
+						},
+						ContentType: v.GetContentType(),
+					}
+				}
+			}
 		}
 		trs = append(trs, &t)
 	}

@@ -32,8 +32,9 @@ type baseRun struct {
 	subcommands.CommandRunBase
 
 	// Flags.
-	artifactDir string
-	resultFile  string
+	artifactDir        string
+	trimArtifactPrefix string
+	resultFile         string
 
 	sinkCtx       *lucictx.ResultSink
 	sinkC         sinkpb.SinkClient
@@ -48,6 +49,9 @@ func (r *baseRun) RegisterGlobalFlags() {
 			`))
 	r.Flags.StringVar(&r.resultFile, "result-file", "", text.Doc(`
 				Path to the result output file. Required.
+			`))
+	r.Flags.StringVar(&r.trimArtifactPrefix, "trim-artifact-prefix", "", text.Doc(`
+				Path that is invisible to result_adapter, e.g. test run in a container. Optional.
 			`))
 }
 
