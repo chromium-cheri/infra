@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "765447b6_157afe2a",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-01-06T00:11:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84cf7e70_14fbd71a",
+      "revId": "2e8a2b6c3bb408dbbb182baa50067834d20e6c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5c2d203_dac28b96",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-01-05T22:09:21Z",
       "side": 1,
       "message": "do you need to check for nil TestResult?",
+      "revId": "2e8a2b6c3bb408dbbb182baa50067834d20e6c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c99fc8e_33edb08e",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-01-06T00:11:47Z",
+      "side": 1,
+      "message": "Added. \n\nThe nil check here is not necessary for the current workflow. Since the `\u0026sinkpb.TestResult` is always created at line 54, the TestResult here won\u0027t be nil, but add the extra nil check to make this function more robust.",
+      "parentUuid": "f5c2d203_dac28b96",
       "revId": "2e8a2b6c3bb408dbbb182baa50067834d20e6c14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
