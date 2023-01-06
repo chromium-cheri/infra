@@ -39,6 +39,30 @@
       },
       "revId": "ec2b03945d3a8318a3349e45cc13c61de3bca7b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c70fc1c2_b31b51bc",
+        "filename": "recipes/recipe_modules/codesearch/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2023-01-06T00:29:09Z",
+      "side": 1,
+      "message": "Restored copyright years, PTAL",
+      "parentUuid": "35d13d4a_aa80b459",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "ec2b03945d3a8318a3349e45cc13c61de3bca7b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
