@@ -260,7 +260,7 @@ func isMojomTarget(t *gnTarget) bool {
 
 	// TODO(crbug.com/1057746): Fix cross reference support for auto-generated files.
 	for _, src := range t.targetInfo.Sources {
-		if strings.HasPrefix(src, "//out") {
+		if strings.HasPrefix(src, "//out") && !strings.HasSuffix(src, "cpp_templates.zip") && !strings.HasSuffix(src, "mojolpm_templates.zip") {
 			return false
 		}
 	}
