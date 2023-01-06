@@ -22,6 +22,30 @@
       },
       "revId": "aa65e134015909d0e8833be3d6ce81fd7ad32436",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8932b5d5_b0b297c1",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 2714,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-01-06T01:30:58Z",
+      "side": 1,
+      "message": "Another CL further up in this CL-chain does that:\n\nhttps://crrev.com/c/4130932\n\nIn that CL, we invoke this action twice, and we condition the second invocation on the presence (or absence) or the marker file. \n\nIn the current CL, this action is called only once, since the log collection feature has been spread over multiple CLs.",
+      "parentUuid": "f4ebd7c0_9deedd47",
+      "range": {
+        "startLine": 2714,
+        "startChar": 3,
+        "endLine": 2714,
+        "endChar": 13
+      },
+      "revId": "aa65e134015909d0e8833be3d6ce81fd7ad32436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

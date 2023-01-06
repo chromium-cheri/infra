@@ -123,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8543e5f_029a0a3d",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2740,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-01-06T01:30:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a48d6da2_81a10d54",
+      "range": {
+        "startLine": 2740,
+        "startChar": 4,
+        "endLine": 2740,
+        "endChar": 33
+      },
+      "revId": "d1382302cf2a681dae09f59f6a87f374fb73be46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b549067_34a06e90",
@@ -184,6 +208,30 @@
       "side": 1,
       "message": "if we have issue with drone then no logs will be collected. so if that is reason we wan to know it first before we try to collect any logs.",
       "parentUuid": "db157b7b_bebf2cfa",
+      "range": {
+        "startLine": 2808,
+        "startChar": 3,
+        "endLine": 2809,
+        "endChar": 32
+      },
+      "revId": "d1382302cf2a681dae09f59f6a87f374fb73be46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49fe9246_762578d1",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2809,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-01-06T01:30:58Z",
+      "side": 1,
+      "message": "Done.\n\nI have removed this, so the default behavior of failing on error will occur.",
+      "parentUuid": "e4a43161_f6998a80",
       "range": {
         "startLine": 2808,
         "startChar": 3,
