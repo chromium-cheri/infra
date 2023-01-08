@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1303fd41_988fdbb0",
+        "filename": "go/src/infra/tools/result_adapter/baserun.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-01-08T22:59:38Z",
+      "side": 1,
+      "message": "nit: sort them in alphabetical order?",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 26
+      },
+      "revId": "a36ee3da3b19ec1785e5bbe121fe7522256fbe73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
