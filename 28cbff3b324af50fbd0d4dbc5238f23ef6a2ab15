@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08ffb58f_65f0279a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-01-09T04:14:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "364fd9ac_05feb76a",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 11
+      },
+      "revId": "28cbff3b324af50fbd0d4dbc5238f23ef6a2ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e81f7084_56de12f0",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-01-04T04:27:53Z",
       "side": 1,
       "message": "Maybe just add a comment about what this mode check does. Even better if there is some reference about submodules you can link to.",
+      "revId": "28cbff3b324af50fbd0d4dbc5238f23ef6a2ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e388e933_476e3723",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/git_archive.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-01-09T04:14:47Z",
+      "side": 1,
+      "message": "I can\u0027t find documentation for mode so I added a link to its implementation.",
+      "parentUuid": "e81f7084_56de12f0",
       "revId": "28cbff3b324af50fbd0d4dbc5238f23ef6a2ab15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
