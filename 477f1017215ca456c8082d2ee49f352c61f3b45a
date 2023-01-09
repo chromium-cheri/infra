@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "70de7a4e_b5e0e5a0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-01-09T20:15:22Z",
+      "side": 1,
+      "message": "please add BUG\u003dxxx \u0026 TEST\u003dxxx",
+      "revId": "477f1017215ca456c8082d2ee49f352c61f3b45a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "91b09c67_71bac6af",
@@ -32,6 +49,23 @@
       "side": 1,
       "message": "Please check go/starfishtestdd and https://docs.google.com/document/d/1yinPO0iOJ9P2SJdATfvhe9ja5GKVS66NqHqzCSvnPu4/edit#heading\u003dh.pw907kk6qi7m for details regarding Starfish \ntl;dr; Starfish is a multi-sim cartridge module which should help simplify lab deployment of Cellular ChromeOS devices.",
       "parentUuid": "91b09c67_71bac6af",
+      "revId": "477f1017215ca456c8082d2ee49f352c61f3b45a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "421231cb_61656ae6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-01-09T20:15:22Z",
+      "side": 1,
+      "message": "Thanks, defer Justin to review.",
       "revId": "477f1017215ca456c8082d2ee49f352c61f3b45a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
