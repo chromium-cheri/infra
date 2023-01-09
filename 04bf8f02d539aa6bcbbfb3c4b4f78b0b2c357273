@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebc4413c_0c312c4c",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-01-09T19:09:29Z",
+      "side": 1,
+      "message": "This logic should be extracted to a new function instead of duplicating.",
+      "range": {
+        "startLine": 86,
+        "startChar": 1,
+        "endLine": 100,
+        "endChar": 0
+      },
+      "revId": "04bf8f02d539aa6bcbbfb3c4b4f78b0b2c357273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd8dad2a_e2c03995",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-01-09T19:09:29Z",
+      "side": 1,
+      "message": "Nit: Rename.",
+      "range": {
+        "startLine": 291,
+        "startChar": 9,
+        "endLine": 291,
+        "endChar": 29
+      },
+      "revId": "04bf8f02d539aa6bcbbfb3c4b4f78b0b2c357273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
