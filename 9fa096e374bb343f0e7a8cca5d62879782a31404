@@ -34,6 +34,108 @@
       "parentUuid": "8641b09a_eb639c27",
       "revId": "9fa096e374bb343f0e7a8cca5d62879782a31404",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32a18737_cc9995c7",
+        "filename": "3pp/gperf/3pp.pb",
+        "patchSetId": 31
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-01-09T23:50:33Z",
+      "side": 1,
+      "message": "Typically we omit this from the pb when using the default script name of install.sh",
+      "revId": "9fa096e374bb343f0e7a8cca5d62879782a31404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69315f2f_c277068d",
+        "filename": "3pp/gperf/install.sh",
+        "patchSetId": 31
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-01-09T23:50:33Z",
+      "side": 1,
+      "message": "the 3pp recipe automatically puts DEPS/bin in the PATH for you",
+      "revId": "9fa096e374bb343f0e7a8cca5d62879782a31404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20f8e256_3b7bbc4c",
+        "filename": "3pp/parted/3pp.pb",
+        "patchSetId": 31
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-01-09T23:50:33Z",
+      "side": 1,
+      "message": "Yes, please omit it for consistency with our other specs",
+      "revId": "9fa096e374bb343f0e7a8cca5d62879782a31404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4256b282_2087f5e1",
+        "filename": "3pp/parted/install.sh",
+        "patchSetId": 31
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-01-09T23:50:33Z",
+      "side": 1,
+      "message": "the recipe does this automatically",
+      "revId": "9fa096e374bb343f0e7a8cca5d62879782a31404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a15b79bf_de4895cb",
+        "filename": "3pp/parted/install.sh",
+        "patchSetId": 31
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-01-09T23:50:33Z",
+      "side": 1,
+      "message": "Hm, what\u0027s happening here? What is the error if you don\u0027t include this?",
+      "revId": "9fa096e374bb343f0e7a8cca5d62879782a31404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b67bbfd0_de4f7862",
+        "filename": "3pp/rsync/3pp.pb",
+        "patchSetId": 31
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-01-09T23:50:33Z",
+      "side": 1,
+      "message": "As in other files, please omit this for consistency",
+      "revId": "9fa096e374bb343f0e7a8cca5d62879782a31404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
