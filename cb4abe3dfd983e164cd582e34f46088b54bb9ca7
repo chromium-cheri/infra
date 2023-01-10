@@ -16,6 +16,24 @@
       "message": "Always? Why not support patches?",
       "revId": "cb4abe3dfd983e164cd582e34f46088b54bb9ca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4aee8b4_d2c276ab",
+        "filename": "go/src/infra/cros/cmd/try/release.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-01-10T19:17:24Z",
+      "side": 1,
+      "message": "I feel like the public builders have a specific purpose, namely generating artifacts for eventual inclusion in the LKGM. I can\u0027t think of a use case where we\u0027d want a public build tryjob (nor is this something we supported in legacy). I\u0027m inclined to remove it for now -- we can always add support if this becomes an ask.",
+      "parentUuid": "441011cb_755588da",
+      "revId": "cb4abe3dfd983e164cd582e34f46088b54bb9ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
