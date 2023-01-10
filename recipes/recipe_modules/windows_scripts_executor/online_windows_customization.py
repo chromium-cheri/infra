@@ -305,12 +305,19 @@ class OnlineWindowsCustomization(customization.Customization):
           include=include)
     else:
       disk_image = self._source.get_local_src(drive.input_src)
-      self.m.archive.extract(
-          'Unpack {} to staging dir'.format(drive.name),
-          disk_image,
-          self.m.qemu.disks,
-          include_files=[drive.name],
-          archive_type='zip')
+      disk_folder = self.m.qemu.disks
+      if str(disk_image).endswith('iso') or str(disk_image).endswith('ISO'):
+        self.m.file.symlink('Link {} to {}'.format(disk_image, disk_folder),
+                            disk_image, disk_folder.join(drive.name))
+      elif str(disk_image).endswith('zip') or str(disk_image).endswith('tar'):
+        self.m.archive.extract(
+            'Unpack {} to staging dir'.format(drive.name),
+            disk_image,
+            disk_folder,
+            include_files=[drive.name],
+            archive_type='zip')
+      else:
+        raise Exception('Unknown disk type {}'.format(disk_image))
 
   def start_qemu(self, oc):
     ''' start_qemu starts a qemu vm with given config and drives.
@@ -387,7 +394,7 @@ class OnlineWindowsCustomization(customization.Customization):
     '''
     try:
       self.execute_powershell(
-          'Shutdown {}'.format(vm_name), ctx={}, expr='robocopy')
+          'Shutdown {}'.format(vm_name), ctx={}, expr='Stop-Computer')
       # The command was sent successfully. VM must be shutting down
       return True
     except Exception:
@@ -640,6 +647,7 @@ class OnlineWindowsCustomization(customization.Customization):
       res.presentation.logs['stdout'] = ret['Output']
     if 'Error' in ret and ret['Error']:
       res.presentation.logs['stderr'] = ret['Error']
-    # Throw error if return code is not what we expect. Ignore success
-    if 'RetCode' in ret and int(ret['RetCode']) not in retcode:
+    # Throw error if return code is not what we expect. Or on failure
+    if 'RetCode' in ret and int(
+        ret['RetCode']) not in retcode or not ret['Success']:
       raise self.m.step.StepFailure('Error in execution. Check stdout, stderr')
