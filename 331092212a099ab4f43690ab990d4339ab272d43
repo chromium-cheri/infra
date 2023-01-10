@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ac43dc4_c176ff3a",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/add_dut_cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-10T22:42:55Z",
+      "side": 1,
+      "message": "right, my bad.",
+      "parentUuid": "d30eda84_075f9396",
+      "range": {
+        "startLine": 233,
+        "startChar": 2,
+        "endLine": 233,
+        "endChar": 83
+      },
+      "revId": "331092212a099ab4f43690ab990d4339ab272d43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35dc0cb1_32643cb0",
