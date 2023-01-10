@@ -136,7 +136,8 @@ class WinISOCustomization(customization.Customization):
     """
     output = self.customization().windows_iso_customization
     with self.m.step.nest('Windows iso customization {}'.format(output.name)):
-      iso_dir = self._workdir
+      # Use a dir named base to copy all the base data
+      iso_dir = self._workdir.join('base')
       boot = None
       if output.base_image:
         self.copy_base_image(output.base_image, iso_dir)
@@ -147,7 +148,7 @@ class WinISOCustomization(customization.Customization):
         # Copy the boot_image to /boot dir
         self.m.file.copy('Add {}'.format(src), src, iso_dir.join('boot'))
         boot = iso_dir.join('boot', self.m.path.basename(src))
-      output_image = iso_dir.join(output.name + '.iso')
+      output_image = self._workdir.join(output.name + '.iso')
       # package everything into an iso
       self.generate_iso_image(
           output.name, boot=boot, directory=iso_dir, output=output_image)
@@ -168,6 +169,8 @@ class WinISOCustomization(customization.Customization):
         self._source.get_local_src(base_image), partitions=None)
     # Copy the base image to the staging dir (iso_dir)
     self.m.file.copytree('Copy base image', mount_loc[0], iso_staging)
+    self.m.step(
+        'Make image user writable', cmd=['chmod', '-R', '755', iso_staging])
     self.m.qemu.unmount_disk_image(loop, partitions=None)
 
   def copy_files_to_image(self, cf, iso_staging):
@@ -186,12 +189,13 @@ class WinISOCustomization(customization.Customization):
     loop = ''
     if cf.mount:
       if str(src).endswith('.zip') or str(src).endswith('.tar'):
-        # If this is a archive. Extract the required file to the destination
+        # If this is a archive. Extract the required file to scratchpad
         self.m.archive.extract(
-            'Unpack {} to {}'.format(cf.source, cf.dest),
+            'Unpack {} to {}'.format(cf.source, self._scratchpad),
             archive_file=src,
-            output=iso_staging.join(cf.dest),
+            output=self._scratchpad,
             include_files=[cf.source])
+        self.copy(self._scratchpad.join(cf.source), iso_staging.join(cf.dest))
       else:
         # If we are copying from an iso. There are no partitions
         partitions = None if str(src).endswith('iso') else [1]
