@@ -16,6 +16,24 @@
       "message": "Please create a separate CL for the hash refactoring changes. Our goal is to get a new has every-time so our test runs. Otherwise it will stop when it finds the hash to be the same as before. So we should either generate a random hash every-time or atomically increment the hash int so there are no race conditions.",
       "revId": "66375392fb990c54f34ae7953fd5451817b19ad7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "359856ef_8c4c0597",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-01-10T23:44:50Z",
+      "side": 1,
+      "message": "Separate CL: https://crrev.com/c/4150931\n\nI\u0027ll rebase and rework this CL once the linked CL is merged.",
+      "parentUuid": "7d74db44_14c40277",
+      "revId": "66375392fb990c54f34ae7953fd5451817b19ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
