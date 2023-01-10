@@ -301,6 +301,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfe296af_eef8baca",
+        "filename": "3pp/parted/install.sh",
+        "patchSetId": 31
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-01-10T03:00:34Z",
+      "side": 1,
+      "message": "Nice, thanks for checking that.",
+      "parentUuid": "e7122169_53d61ef1",
+      "revId": "9fa096e374bb343f0e7a8cca5d62879782a31404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b67bbfd0_de4f7862",

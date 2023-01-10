@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23eab6a9_ad6e1cae",
+        "filename": "3pp/gperf/install.sh",
+        "patchSetId": 40
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-01-10T03:00:34Z",
+      "side": 1,
+      "message": "Ok, so now with texinfo as \u0027tool\u0027, you should be able to remove this line.",
+      "revId": "a14dcb895dde19d625d56f24d8ef6d1e87854a7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
