@@ -22,6 +22,7 @@ import (
 	"google.golang.org/protobuf/encoding/prototext"
 	"google.golang.org/protobuf/testing/protocmp"
 
+	"infra/libs/git"
 	"infra/unifiedfleet/app/config"
 	"infra/unifiedfleet/app/external"
 	"infra/unifiedfleet/app/model/inventory"
@@ -36,31 +37,51 @@ const (
 
 var prevSha1 = ""
 
-// ImportENCBotConfig imports Bot Config files and stores the bot configs for ownership data in the DataStore.
-func ImportENCBotConfig(ctx context.Context) error {
-	es, err := external.GetServerInterface(ctx)
+func ImportBotConfigs(ctx context.Context) error {
+	ownershipConfig, gitClient, err := GetConfigAndGitClient(ctx)
 	if err != nil {
 		return err
+	}
+	if ownershipConfig == nil {
+		return nil
+	}
+
+	err = ImportENCBotConfig(ctx, ownershipConfig, gitClient)
+	if err != nil {
+		return err
+	}
+	err = ImportSecurityConfig(ctx, ownershipConfig, gitClient)
+	return err
+}
+
+func GetConfigAndGitClient(ctx context.Context) (*config.OwnershipConfig, git.ClientInterface, error) {
+	es, err := external.GetServerInterface(ctx)
+	if err != nil {
+		return nil, nil, err
 	}
 	ownershipConfig := config.Get(ctx).GetOwnershipConfig()
 	gitTilesClient, err := es.NewGitTilesInterface(ctx, ownershipConfig.GetGitilesHost())
 	currentSha1, err := fetchLatestSHA1(ctx, gitTilesClient, ownershipConfig.GetProject(), ownershipConfig.GetBranch())
 	if currentSha1 == prevSha1 {
-		logging.Infof(ctx, "Nothing changed for enc config files - lastest SHA1 : %s", prevSha1)
-		return nil
+		logging.Infof(ctx, "Nothing changed for enc/security config files - lastest SHA1 : %s", prevSha1)
+		return nil, nil, nil
 	}
 	prevSha1 = currentSha1
 
 	gitClient, err := es.NewGitInterface(ctx, ownershipConfig.GetGitilesHost(), ownershipConfig.GetProject(), ownershipConfig.GetBranch())
 	if err != nil {
 		logging.Errorf(ctx, "Got Error for git client : %s", err.Error())
-		return fmt.Errorf("failed to initialize connection to Gitiles while importing enc bot configs")
+		return nil, nil, fmt.Errorf("failed to initialize connection to Gitiles while importing enc bot configs")
 	}
 	if ownershipConfig == nil {
 		logging.Errorf(ctx, "No config found to read ownership data")
-		return fmt.Errorf("no config found to read ownership data")
+		return nil, nil, fmt.Errorf("no config found to read ownership data")
 	}
+	return ownershipConfig, gitClient, nil
+}
 
+// ImportENCBotConfig imports Bot Config files and stores the bot configs for ownership data in the DataStore.
+func ImportENCBotConfig(ctx context.Context, ownershipConfig *config.OwnershipConfig, gitClient git.ClientInterface) error {
 	logging.Infof(ctx, "Parsing Ownership config for %d files", len(ownershipConfig.GetEncConfig()))
 	for _, cfg := range ownershipConfig.GetEncConfig() {
 		start := time.Now()
@@ -75,6 +96,28 @@ func ImportENCBotConfig(ctx context.Context) error {
 			return err
 		}
 		ParseBotConfig(ctx, content, cfg.GetName())
+		duration := time.Since(start)
+		logging.Debugf(ctx, "########### Done Parsing %s; Time taken %s ###########", cfg.GetName(), fmt.Sprintf(duration.String()))
+	}
+	return nil
+}
+
+// ImportSecurityConfig imports Security Config files and stores security data for each bot in the DataStore.
+func ImportSecurityConfig(ctx context.Context, ownershipConfig *config.OwnershipConfig, gitClient git.ClientInterface) error {
+	logging.Infof(ctx, "Parsing Security config for %d files", len(ownershipConfig.GetSecurityConfig()))
+	for _, cfg := range ownershipConfig.GetSecurityConfig() {
+		start := time.Now()
+		logging.Debugf(ctx, "########### Parse %s ###########", cfg.GetName())
+		conf, err := gitClient.GetFile(ctx, cfg.GetRemotePath())
+		if err != nil {
+			return err
+		}
+		content := &ufspb.SecurityInfos{}
+		err = prototext.Unmarshal([]byte(conf), content)
+		if err != nil {
+			return err
+		}
+		ParseSecurityConfig(ctx, content)
 		duration := time.Since(start)
 		logging.Debugf(ctx, "########### Done Parsing %s; Time taken %s ###########", cfg.GetName(), fmt.Sprintf(duration.String()))
 	}
@@ -112,11 +155,47 @@ func ParseBotConfig(ctx context.Context, config *configpb.BotsCfg, swarmingInsta
 
 		// Update the ownership for the botIdPrefixes
 		err := updateBotConfigForBotIdPrefix(ctx, botGroup.BotIdPrefix, ownershipData)
-		logging.Debugf(ctx, "Got errors while parsing bot id prefix config for %s - %v", swarmingInstance, err)
+		if err != nil {
+			logging.Debugf(ctx, "Got errors while parsing bot id prefix config for %s - %v", swarmingInstance, err)
+		}
 
 		// Update the ownership data for the botIds collected so far.
 		err = updateBotConfigForBotIds(ctx, botsIds, ownershipData)
-		logging.Debugf(ctx, "Got errors while parsing bot id config for %s - %v", swarmingInstance, err)
+		if err != nil {
+			logging.Debugf(ctx, "Got errors while parsing bot id config for %s - %v", swarmingInstance, err)
+		}
+	}
+}
+
+// ParseSecurityConfig parses the Security Config files and stores the security data in the DataStore for every bot in the config.
+func ParseSecurityConfig(ctx context.Context, config *ufspb.SecurityInfos) {
+	for _, pool := range config.Pools {
+		if len(pool.Hosts) == 0 {
+			continue
+		}
+		hosts := []string{}
+		for _, host := range pool.Hosts {
+			if strings.Contains(host, "{") {
+				// Parse the Host Range
+				hosts = append(hosts, parseBotIds(host)...)
+			} else {
+				hosts = append(hosts, host)
+			}
+		}
+
+		ownershipData := &ufspb.OwnershipData{
+			SecurityLevel:    pool.SecurityLevel,
+			PoolName:         pool.PoolName,
+			SwarmingInstance: pool.SwarmingServerId,
+			MibaRealm:        pool.MibaRealm,
+			Customer:         pool.Customer,
+		}
+
+		// Update the ownership data for the botIds (ie. Hosts) collected so far.
+		err := updateBotConfigForBotIds(ctx, hosts, ownershipData)
+		if err != nil {
+			logging.Debugf(ctx, "Got errors while parsing bot id config for %s - %v", pool.SwarmingServerId, err)
+		}
 	}
 }
 
