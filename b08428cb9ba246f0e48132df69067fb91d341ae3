@@ -34,6 +34,24 @@
       "parentUuid": "5cee0cf9_7d250fb5",
       "revId": "b08428cb9ba246f0e48132df69067fb91d341ae3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e58acea_20fa7ac9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-01-10T23:37:17Z",
+      "side": 1,
+      "message": "Retrying with no loop: https://ci.chromium.org/swarming/task/5fb6dccaaf29e910?server\u003dchromium-swarm.appspot.com",
+      "parentUuid": "075869c3_754268d6",
+      "revId": "b08428cb9ba246f0e48132df69067fb91d341ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
