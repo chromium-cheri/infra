@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "105877d2_e29c0522",
+        "filename": "3pp/gperf/install.sh",
+        "patchSetId": 31
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-01-10T02:06:39Z",
+      "side": 1,
+      "message": "Ah, you\u0027re right. I think \u0027texinfo\u0027 should be a tool: rather than a dep:",
+      "parentUuid": "6f750c0b_de2fdbeb",
+      "revId": "9fa096e374bb343f0e7a8cca5d62879782a31404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "20f8e256_3b7bbc4c",
         "filename": "3pp/parted/3pp.pb",
         "patchSetId": 31
@@ -207,6 +225,24 @@
       "side": 1,
       "message": "https://ci.chromium.org/ui/p/infra-internal/builders/try/3pp%20linux-amd64/b8792399140181714481/overview\n\n```\n./configure: line 51965: syntax error near unexpected token `CHECK,\u0027\n./configure: line 51965: `PKG_CHECK_MODULES(CHECK, check \u003e\u003d 0.9.3, have_check\u003dyes, have_check\u003dno)\u0027\n```",
       "parentUuid": "a15b79bf_de4895cb",
+      "revId": "9fa096e374bb343f0e7a8cca5d62879782a31404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f28efea_777ab09a",
+        "filename": "3pp/parted/install.sh",
+        "patchSetId": 31
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-01-10T02:06:39Z",
+      "side": 1,
+      "message": "Ok. So my main concern would be that the resulting binary relies on libcheck from the docker container, which might not be present on the system running parted.\n\nHowever, looking at https://libcheck.github.io/check/ it sounds like this package may just be used for tests, is that right? If so, (and since we are not running the tests) is there a configure flag to just disable it?",
+      "parentUuid": "bb095479_8984dd95",
       "revId": "9fa096e374bb343f0e7a8cca5d62879782a31404",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
