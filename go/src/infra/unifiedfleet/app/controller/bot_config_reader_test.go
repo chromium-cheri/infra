@@ -2,6 +2,8 @@ package controller
 
 import (
 	"context"
+	"fmt"
+	"sync/atomic"
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -22,28 +24,41 @@ import (
 	"infra/unifiedfleet/app/model/registration"
 )
 
+var sha1 uint32 = 0
+
 // encTestingContext creates a testing context which mocks the logging and datastore services.
 // Also loads a custom config, which will allow the loading of a dummy bot config file
 func encTestingContext() context.Context {
 	c := gaetesting.TestingContextWithAppID("dev~infra-unified-fleet-system")
 	c = gologger.StdConfig.Use(c)
 	c = logging.SetLevel(c, logging.Error)
-	c = config.Use(c, &config.Config{
+	c = config.Use(c, &config.Config{})
+	c = external.WithTestingContext(c)
+	datastore.GetTestable(c).Consistent(true)
+	return c
+}
+
+// Dummy UFS config with ownership config
+func mockOwnershipConfig() *config.Config {
+	return &config.Config{
 		OwnershipConfig: &config.OwnershipConfig{
 			GitilesHost: "test_gitiles",
 			Project:     "test_project",
-			Branch:      "test_branch",
+			Branch:      fmt.Sprintf("test_branch_%d", atomic.AddUint32(&sha1, 1)),
 			EncConfig: []*config.OwnershipConfig_ConfigFile{
 				{
 					Name:       "test_name",
 					RemotePath: "test_enc_git_path",
 				},
 			},
+			SecurityConfig: []*config.OwnershipConfig_ConfigFile{
+				{
+					Name:       "test_name",
+					RemotePath: "test_security_git_path",
+				},
+			},
 		},
-	})
-	c = external.WithTestingContext(c)
-	datastore.GetTestable(c).Consistent(true)
-	return c
+	}
 }
 
 // Dummy config for bots
@@ -53,6 +68,19 @@ func mockBotConfig(botRange string, pool string) *configpb.BotsCfg {
 			{
 				BotId:      []string{botRange},
 				Dimensions: []string{"pool:" + pool},
+			},
+		},
+	}
+}
+
+// Dummy security config for bots
+func mockSecurityConfig(botRange string, pool string, swarmingServerId string) *ufspb.SecurityInfos {
+	return &ufspb.SecurityInfos{
+		Pools: []*ufspb.SecurityInfo{
+			{
+				Hosts:            []string{botRange},
+				PoolName:         pool,
+				SwarmingServerId: swarmingServerId,
 			},
 		},
 	}
@@ -77,17 +105,18 @@ func mockMachineLSE(id string) *ufspb.MachineLSE {
 	}
 }
 
-// Tests the functionality for importing bot configs from the config files
-func TestImportENCBotConfig(t *testing.T) {
-	t.Parallel()
+// Tests the functionality for fetching the config file and importing the configs
+func TestImportBotConfigs(t *testing.T) {
 	ctx := encTestingContext()
-	Convey("Import ENC Bot Config", t, func() {
+	Convey("Import Bot Configs", t, func() {
+		contextConfig := mockOwnershipConfig()
+		ctx = config.Use(ctx, contextConfig)
 		Convey("happy path", func() {
 			resp, err := registration.CreateMachine(ctx, mockChromeBrowserMachine("test1-1", "test1"))
 			So(resp, ShouldNotBeNil)
 			So(err, ShouldBeNil)
 
-			err = ImportENCBotConfig(ctx)
+			err = ImportBotConfigs(ctx)
 			So(err, ShouldBeNil)
 
 			resp, err = registration.GetMachine(ctx, "test1-1")
@@ -105,13 +134,75 @@ func TestImportENCBotConfig(t *testing.T) {
 			So(pm, ShouldResembleProto, resp.Ownership)
 
 			// Import Again, should not update the Asset
-			err = ImportENCBotConfig(ctx)
+			err = ImportBotConfigs(ctx)
 			So(err, ShouldBeNil)
 			resp2, err := registration.GetMachine(ctx, "test1-1")
 			So(resp2, ShouldNotBeNil)
 			So(err, ShouldBeNil)
 			So(resp2.Ownership, ShouldNotBeNil)
 			So(resp2.GetUpdateTime(), ShouldResemble, resp.GetUpdateTime())
+		})
+	})
+}
+
+// Tests the functionality for reading config files and fetching git client
+func TestGetConfigAndGitClient(t *testing.T) {
+	ctx := encTestingContext()
+	Convey("Get Ownership Config and Git Client", t, func() {
+		contextConfig := mockOwnershipConfig()
+		ctx = config.Use(ctx, contextConfig)
+		Convey("happy path", func() {
+			ownershipConfig, gitClient, err := GetConfigAndGitClient(ctx)
+			So(err, ShouldBeNil)
+			So(ownershipConfig, ShouldNotBeNil)
+			So(gitClient, ShouldNotBeNil)
+
+			// Fetch Again, should not return ownership config
+			ownershipConfig, gitClient, err = GetConfigAndGitClient(ctx)
+			So(err, ShouldBeNil)
+			So(ownershipConfig, ShouldBeNil)
+			So(gitClient, ShouldBeNil)
+		})
+		Convey("No Ownership Config - Ownership not updated", func() {
+			ctx = config.Use(ctx, &config.Config{})
+			ownershipConfig, gitClient, err := GetConfigAndGitClient(ctx)
+			So(err, ShouldNotBeNil)
+			So(ownershipConfig, ShouldBeNil)
+			So(gitClient, ShouldBeNil)
+		})
+	})
+}
+
+// Tests the functionality for importing bot configs from the config files
+func TestImportENCBotConfig(t *testing.T) {
+	t.Parallel()
+	ctx := encTestingContext()
+	Convey("Import ENC Bot Config", t, func() {
+		contextConfig := mockOwnershipConfig()
+		ctx = config.Use(ctx, contextConfig)
+		ownershipConfig, gitClient, err := GetConfigAndGitClient(ctx)
+		So(err, ShouldBeNil)
+		Convey("happy path", func() {
+			resp, err := registration.CreateMachine(ctx, mockChromeBrowserMachine("test1-1", "test1"))
+			So(resp, ShouldNotBeNil)
+			So(err, ShouldBeNil)
+
+			err = ImportENCBotConfig(ctx, ownershipConfig, gitClient)
+			So(err, ShouldBeNil)
+
+			resp, err = registration.GetMachine(ctx, "test1-1")
+			So(resp, ShouldNotBeNil)
+			So(err, ShouldBeNil)
+			So(resp.Ownership, ShouldNotBeNil)
+
+			botResp, err := inventory.GetOwnershipData(ctx, "test1-1")
+			So(err, ShouldBeNil)
+			So(botResp, ShouldNotBeNil)
+			So(botResp.OwnershipData, ShouldNotBeNil)
+			p, err := botResp.GetProto()
+			So(err, ShouldBeNil)
+			pm := p.(*ufspb.OwnershipData)
+			So(pm, ShouldResembleProto, resp.Ownership)
 		})
 		Convey("happy path - Bot ID Prefix", func() {
 			resp, err := registration.CreateMachine(ctx, mockChromeBrowserMachine("testing-1", "testing1"))
@@ -122,7 +213,7 @@ func TestImportENCBotConfig(t *testing.T) {
 			So(resp, ShouldNotBeNil)
 			So(err, ShouldBeNil)
 
-			err = ImportENCBotConfig(ctx)
+			err = ImportENCBotConfig(ctx, ownershipConfig, gitClient)
 			So(err, ShouldBeNil)
 
 			resp, err = registration.GetMachine(ctx, "testing-1")
@@ -140,22 +231,13 @@ func TestImportENCBotConfig(t *testing.T) {
 			So(resp, ShouldNotBeNil)
 			So(err, ShouldBeNil)
 
-			err = ImportENCBotConfig(ctx)
+			err = ImportENCBotConfig(ctx, ownershipConfig, gitClient)
 			So(err, ShouldBeNil)
 
 			resp, err = inventory.GetMachineLSE(ctx, "testLSE1")
 			So(resp, ShouldNotBeNil)
 			So(err, ShouldBeNil)
 			So(resp.Ownership, ShouldNotBeNil)
-
-			// Import Again, should not update the Asset
-			err = ImportENCBotConfig(ctx)
-			So(err, ShouldBeNil)
-			resp2, err := inventory.GetMachineLSE(ctx, "testLSE1")
-			So(resp2, ShouldNotBeNil)
-			So(err, ShouldBeNil)
-			So(resp2.Ownership, ShouldNotBeNil)
-			So(resp2.GetUpdateTime(), ShouldResemble, resp.GetUpdateTime())
 		})
 		Convey("happy path - Bot ID Prefix for VM", func() {
 			vm1 := &ufspb.VM{
@@ -164,46 +246,49 @@ func TestImportENCBotConfig(t *testing.T) {
 			_, err := inventory.BatchUpdateVMs(ctx, []*ufspb.VM{vm1})
 			So(err, ShouldBeNil)
 
-			err = ImportENCBotConfig(ctx)
+			err = ImportENCBotConfig(ctx, ownershipConfig, gitClient)
 			So(err, ShouldBeNil)
 
 			resp, err := inventory.GetVM(ctx, "vm-1")
 			So(resp, ShouldNotBeNil)
 			So(err, ShouldBeNil)
 			So(resp.Ownership, ShouldNotBeNil)
-
-			// Import Again, should not update the Asset
-			err = ImportENCBotConfig(ctx)
-			So(err, ShouldBeNil)
-			resp2, err := inventory.GetVM(ctx, "vm-1")
-			So(resp2, ShouldNotBeNil)
-			So(err, ShouldBeNil)
-			So(resp2.Ownership, ShouldNotBeNil)
-			So(resp2.GetUpdateTime(), ShouldResemble, resp.GetUpdateTime())
-		})
-		Convey("No ENC Config - Ownership not updated", func() {
-			ctx = config.Use(ctx, &config.Config{})
-			resp, err := registration.CreateMachine(ctx, mockChromeBrowserMachine("test2-1", "test2"))
-			So(resp, ShouldNotBeNil)
-			So(err, ShouldBeNil)
-
-			err = ImportENCBotConfig(ctx)
-			So(err, ShouldNotBeNil)
-			So(err.Error(), ShouldContainSubstring, "no config found")
-
-			resp, err = registration.GetMachine(ctx, "test2-1")
-			So(resp, ShouldNotBeNil)
-			So(err, ShouldBeNil)
-			So(resp.Ownership, ShouldBeNil)
 		})
 	})
 }
 
-// Tests the functionality for parsing and storing bot configs in Datastore
+// Tests the functionality for importing security configs from the config files
+func TestImportSecurityConfig(t *testing.T) {
+	t.Parallel()
+	ctx := encTestingContext()
+	Convey("Import Security Config", t, func() {
+		contextConfig := mockOwnershipConfig()
+		ctx = config.Use(ctx, contextConfig)
+		ownershipConfig, gitClient, err := GetConfigAndGitClient(ctx)
+		So(err, ShouldBeNil)
+		Convey("happy path", func() {
+			resp, err := registration.CreateMachine(ctx, mockChromeBrowserMachine("test1-1", "test1"))
+			So(resp, ShouldNotBeNil)
+			So(err, ShouldBeNil)
+
+			err = ImportSecurityConfig(ctx, ownershipConfig, gitClient)
+			So(err, ShouldBeNil)
+
+			resp, err = registration.GetMachine(ctx, "test1-1")
+			So(resp, ShouldNotBeNil)
+			So(err, ShouldBeNil)
+			So(resp.Ownership, ShouldNotBeNil)
+		})
+	})
+}
+
+// Tests the functionality for parsing and storing bot ownership configs in Datastore
 func TestParseBotConfig(t *testing.T) {
 	t.Parallel()
 	ctx := encTestingContext()
 	Convey("Parse ENC Bot Config", t, func() {
+		contextConfig := mockOwnershipConfig()
+		ctx = config.Use(ctx, contextConfig)
 		Convey("happy path", func() {
 			resp, err := registration.CreateMachine(ctx, mockChromeBrowserMachine("test1-1", "test1"))
 			So(resp, ShouldNotBeNil)
@@ -220,6 +305,38 @@ func TestParseBotConfig(t *testing.T) {
 		})
 		Convey("Does not update non existent bots", func() {
 			ParseBotConfig(ctx, mockBotConfig("test{2,3}-1", "abc"), "testSwarming")
+
+			resp, err := registration.GetMachine(ctx, "test2-1")
+			So(resp, ShouldBeNil)
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, "NotFound")
+		})
+	})
+}
+
+// Tests the functionality for parsing and storing bot security configs in Datastore
+func TestParseSecurityConfig(t *testing.T) {
+	t.Parallel()
+	ctx := encTestingContext()
+	Convey("Parse Security Config", t, func() {
+		contextConfig := mockOwnershipConfig()
+		ctx = config.Use(ctx, contextConfig)
+		Convey("happy path", func() {
+			resp, err := registration.CreateMachine(ctx, mockChromeBrowserMachine("test1-1", "test1"))
+			So(resp, ShouldNotBeNil)
+			So(err, ShouldBeNil)
+
+			ParseSecurityConfig(ctx, mockSecurityConfig("test{1,2}-1", "abc", "testSwarming"))
+
+			resp, err = registration.GetMachine(ctx, "test1-1")
+			So(resp, ShouldNotBeNil)
+			So(err, ShouldBeNil)
+			So(resp.Ownership, ShouldNotBeNil)
+			So(resp.Ownership.PoolName, ShouldEqual, "abc")
+			So(resp.Ownership.SwarmingInstance, ShouldEqual, "testSwarming")
+		})
+		Convey("Does not update non existent bots", func() {
+			ParseSecurityConfig(ctx, mockSecurityConfig("test{2,3}-1", "abc", "testSwarming"))
 
 			resp, err := registration.GetMachine(ctx, "test2-1")
 			So(resp, ShouldBeNil)
@@ -261,12 +378,16 @@ func TestGetOwnershipData(t *testing.T) {
 	t.Parallel()
 	ctx := encTestingContext()
 	Convey("GetOwnership Data", t, func() {
+		contextConfig := mockOwnershipConfig()
+		ctx = config.Use(ctx, contextConfig)
+		ownershipConfig, gitClient, err := GetConfigAndGitClient(ctx)
+		So(err, ShouldBeNil)
 		Convey("happy path - machine", func() {
 			resp, err := registration.CreateMachine(ctx, mockChromeBrowserMachine("testing-1", "testing1"))
 			So(resp, ShouldNotBeNil)
 			So(err, ShouldBeNil)
 
-			err = ImportENCBotConfig(ctx)
+			err = ImportENCBotConfig(ctx, ownershipConfig, gitClient)
 			So(err, ShouldBeNil)
 			ownership, err := GetOwnershipData(ctx, "testing-1")
 
@@ -282,7 +403,7 @@ func TestGetOwnershipData(t *testing.T) {
 			_, err := inventory.BatchUpdateVMs(ctx, []*ufspb.VM{vm1})
 			So(err, ShouldBeNil)
 
-			err = ImportENCBotConfig(ctx)
+			err = ImportENCBotConfig(ctx, ownershipConfig, gitClient)
 			So(err, ShouldBeNil)
 			ownership, err := GetOwnershipData(ctx, "vm-1")
 
@@ -296,7 +417,7 @@ func TestGetOwnershipData(t *testing.T) {
 			So(resp, ShouldNotBeNil)
 			So(err, ShouldBeNil)
 
-			err = ImportENCBotConfig(ctx)
+			err = ImportENCBotConfig(ctx, ownershipConfig, gitClient)
 			So(err, ShouldBeNil)
 			ownership, err := GetOwnershipData(ctx, "testLSE1")
 
