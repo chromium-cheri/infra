@@ -14,6 +14,8 @@ SERIAL_HOST = 'localhost:4445'
 QMP_SOCKET = 'tcp:' + QMP_HOST + ',server,nowait'
 SERIAL_SOCKET = 'tcp:' + SERIAL_HOST + ',server,nowait'
 
+PARTED = 'infra/3pp/tools/parted/linux-amd64'
+
 
 class QEMUError(Exception):
   """ Base QEMU exception class """
@@ -57,6 +59,7 @@ class QEMUAPI(recipe_api.RecipeApi):
     e = self.m.cipd.EnsureFile()
     # download latest if nothing is given
     e.add_package(QEMU_PKG, version if version else 'latest')
+    e.add_package(PARTED, 'latest')
     self.m.cipd.ensure(self._install_dir, e, name="Download qemu")
 
   def create_disk(self, disk_name, fs_format='fat', min_size=0, include=None):
@@ -67,12 +70,14 @@ class QEMUAPI(recipe_api.RecipeApi):
     increased to fit all the files.
 
     Args:
-      * name: name of the disk image file
+      * disk_name: name of the disk image file
       * fs_format: one of [exfat, ext3, fat, msdos, vfat, ext2, ext4, ntfs]
-      * min_size: minimum size of the disk in bytes
+      * min_size: minimum size of the disk in Megabytes(1048576 bytes)
                   (bigger size used if required)
       * include: sequence of files and directories to copy to image
     """
+    # Get the number of bytes
+    min_size = min_size * 1048576
     if include:
       # mock output for testing
       test_res = dedent('''
@@ -101,7 +106,7 @@ class QEMUAPI(recipe_api.RecipeApi):
         loop_file, mount_loc = self.mount_disk_image(self.disks.join(disk_name))
         try:
           for src, dest in include.items():
-            dest = '{}/{}'.format(mount_loc, dest)
+            dest = mount_loc[0] + '/' + dest
             self.m.file.copytree(
                 name='Copy {}'.format(src),
                 source=src
@@ -138,7 +143,7 @@ class QEMUAPI(recipe_api.RecipeApi):
         name='Check free space on disk for {}'.format(disk_name),
         cmd=['df', '--output=avail', self.disks],
         stdout=self.m.raw_io.output())
-    free_disk = int(res.stdout.splitlines()[-1].strip())
+    free_disk = int(res.stdout.splitlines()[-1].strip()) * 1024
     if size > free_disk:
       raise self.m.step.StepFailure(
           'No space on the bot. Required {}, available {}'.format(
@@ -157,9 +162,11 @@ class QEMUAPI(recipe_api.RecipeApi):
         name='Create blank image {} {}'.format(disk_name, self.disks),
         cmd=[
             'python3',
-            self.resource('mk_virt_disk.py'), '-p',
-            'pe_type=primary,pe_fs={},fs={},size={}'.format(
-                FILESYSTEM_AND_PARTITION_ENTRY[fs_format], fs_format, size),
+            self.resource('mk_virt_disk.py'), '-pt', 'gpt', '-ps', ' 4MiB',
+            '-p', 'pe_type=primary,pe_fs={},fs={},size={},name={}'.format(
+                FILESYSTEM_AND_PARTITION_ENTRY[fs_format], fs_format, size,
+                disk_name), '-g',
+            self._install_dir.join('sbin', 'parted'),
             self.disks.join(disk_name)
         ])
 
