@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ba18968_6101e245",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-01-10T19:08:41Z",
+      "side": 1,
+      "message": "This is how the config file hash gets mutated between tests.",
+      "revId": "92f930336bcb5ff863e92cf87704ac22d0cd77a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2c4cd95_627eb8c2",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-01-10T19:08:41Z",
+      "side": 1,
+      "message": "I\u0027m getting a race condition when I add `t.Parallel()` here. Sometimes, the test just hangs and never finishes.",
+      "revId": "92f930336bcb5ff863e92cf87704ac22d0cd77a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dbfac12_74a2a325",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-01-10T19:08:41Z",
+      "side": 1,
+      "message": "I\u0027m getting a race condition when I add `t.Parallel()` here. Sometimes, the test will fail because the hash check within `GetConfigAndGitClient()` finds that the hashes are different when they should be the same.",
+      "revId": "92f930336bcb5ff863e92cf87704ac22d0cd77a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

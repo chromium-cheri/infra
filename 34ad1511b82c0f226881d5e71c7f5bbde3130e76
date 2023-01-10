@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c53729e4_5d1ca9e7",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/fake/git.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-01-10T19:08:41Z",
+      "side": 0,
+      "message": "This mock meant that the configs would be updated every time, and the tests couldn\u0027t detect it. I\u0027ve changed the way this hash is calculated during testing so that we have repeated hashes.",
+      "revId": "34ad1511b82c0f226881d5e71c7f5bbde3130e76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
