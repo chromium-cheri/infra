@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5dd96ec_b0c1aceb",
+        "filename": "3pp/gperf/3pp.pb",
+        "patchSetId": 31
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-01-10T01:01:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32a18737_cc9995c7",
+      "revId": "9fa096e374bb343f0e7a8cca5d62879782a31404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69315f2f_c277068d",
@@ -72,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f750c0b_de2fdbeb",
+        "filename": "3pp/gperf/install.sh",
+        "patchSetId": 31
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-01-10T01:01:07Z",
+      "side": 1,
+      "message": "I checked. It doesn\u0027t seem to do that. It seems to do it for tools_prefix, not deps_prefix.\nhttps://ci.chromium.org/ui/p/infra-internal/builders/try/3pp%20linux-amd64/b8792401065284125617/steps\n```\n/bin/sh: texi2pdf: command not found\nmake[1]: *** [gperf.pdf] Error 127\n```",
+      "parentUuid": "69315f2f_c277068d",
+      "revId": "9fa096e374bb343f0e7a8cca5d62879782a31404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "20f8e256_3b7bbc4c",
         "filename": "3pp/parted/3pp.pb",
         "patchSetId": 31
@@ -83,6 +119,24 @@
       "writtenOn": "2023-01-09T23:50:33Z",
       "side": 1,
       "message": "Yes, please omit it for consistency with our other specs",
+      "revId": "9fa096e374bb343f0e7a8cca5d62879782a31404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfe60a69_9305fb57",
+        "filename": "3pp/parted/3pp.pb",
+        "patchSetId": 31
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-01-10T01:01:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20f8e256_3b7bbc4c",
       "revId": "9fa096e374bb343f0e7a8cca5d62879782a31404",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -106,6 +160,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "302c9c39_699adeec",
+        "filename": "3pp/parted/install.sh",
+        "patchSetId": 31
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-01-10T01:01:07Z",
+      "side": 1,
+      "message": "Same as `gpref`",
+      "parentUuid": "4256b282_2087f5e1",
+      "revId": "9fa096e374bb343f0e7a8cca5d62879782a31404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a15b79bf_de4895cb",
         "filename": "3pp/parted/install.sh",
         "patchSetId": 31
@@ -123,6 +195,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb095479_8984dd95",
+        "filename": "3pp/parted/install.sh",
+        "patchSetId": 31
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-01-10T01:01:07Z",
+      "side": 1,
+      "message": "https://ci.chromium.org/ui/p/infra-internal/builders/try/3pp%20linux-amd64/b8792399140181714481/overview\n\n```\n./configure: line 51965: syntax error near unexpected token `CHECK,\u0027\n./configure: line 51965: `PKG_CHECK_MODULES(CHECK, check \u003e\u003d 0.9.3, have_check\u003dyes, have_check\u003dno)\u0027\n```",
+      "parentUuid": "a15b79bf_de4895cb",
+      "revId": "9fa096e374bb343f0e7a8cca5d62879782a31404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b67bbfd0_de4f7862",
         "filename": "3pp/rsync/3pp.pb",
         "patchSetId": 31
@@ -134,6 +224,24 @@
       "writtenOn": "2023-01-09T23:50:33Z",
       "side": 1,
       "message": "As in other files, please omit this for consistency",
+      "revId": "9fa096e374bb343f0e7a8cca5d62879782a31404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c104865_390151c9",
+        "filename": "3pp/rsync/3pp.pb",
+        "patchSetId": 31
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-01-10T01:01:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b67bbfd0_de4f7862",
       "revId": "9fa096e374bb343f0e7a8cca5d62879782a31404",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
