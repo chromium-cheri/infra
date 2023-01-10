@@ -48,7 +48,7 @@ def GenTests(api):
       ip=sources.Src(
           gcs_src=sources.GCSSrc(
               bucket='ms-windows-images',
-              source='Release/22621.1_MULTI_ARM64_EN-US.ISO')),
+              source='Release/22621.1_MULTI_ARM64_EN-US.iso')),
   )
 
   WIN_VM = t.VM_CONFIG(
