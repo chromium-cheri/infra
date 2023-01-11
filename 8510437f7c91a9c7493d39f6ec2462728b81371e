@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8658d76f_895cb1af",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/crossystem.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-01-11T19:44:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a15eb880_ab792d7e",
+      "range": {
+        "startLine": 31,
+        "startChar": 21,
+        "endLine": 31,
+        "endChar": 32
+      },
+      "revId": "8510437f7c91a9c7493d39f6ec2462728b81371e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1419b47_331455aa",
@@ -55,6 +79,24 @@
       "writtenOn": "2023-01-11T17:19:23Z",
       "side": 1,
       "message": "i think we need check if splittedOut and  splittedExpectedValue has length 2 otherwise the values will be wrong. and if one of the empty then nothing to compare.\n\nother possibility is `Google.` \u003d\u003d ``\n\n\nnit: maybe print found value to debug just for debugging.",
+      "revId": "8510437f7c91a9c7493d39f6ec2462728b81371e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1be88fc7_91d7e20d",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/crossystem.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-01-11T19:44:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1419b47_331455aa",
       "revId": "8510437f7c91a9c7493d39f6ec2462728b81371e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -76,6 +118,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cb5afa3_d849bc29",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-01-11T19:44:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6568e5f_10fc1335",
+      "revId": "8510437f7c91a9c7493d39f6ec2462728b81371e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01b43057_b49fb4eb",
@@ -93,6 +153,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "850ea1d6_b43640b8",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-01-11T19:44:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01b43057_b49fb4eb",
+      "revId": "8510437f7c91a9c7493d39f6ec2462728b81371e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "027de6e5_cd5236d7",
@@ -106,6 +184,30 @@
       "writtenOn": "2023-01-11T17:19:23Z",
       "side": 1,
       "message": "why do we need a minute to read it? maybe upto 10-15 seconds?",
+      "range": {
+        "startLine": 548,
+        "startChar": 22,
+        "endLine": 548,
+        "endChar": 36
+      },
+      "revId": "8510437f7c91a9c7493d39f6ec2462728b81371e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "981b933d_86808cfa",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-01-11T19:44:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "027de6e5_cd5236d7",
       "range": {
         "startLine": 548,
         "startChar": 22,
@@ -139,6 +241,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbb043ef_e3a0a1c1",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-01-11T19:44:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29d6adf7_d61714be",
+      "range": {
+        "startLine": 552,
+        "startChar": 11,
+        "endLine": 552,
+        "endChar": 33
+      },
+      "revId": "8510437f7c91a9c7493d39f6ec2462728b81371e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2d8a119_139638a9",
@@ -152,6 +278,30 @@
       "writtenOn": "2023-01-11T17:19:23Z",
       "side": 1,
       "message": "nit: maybe keep `\u003d\u003d` as it will be easy to read.",
+      "range": {
+        "startLine": 553,
+        "startChar": 4,
+        "endLine": 553,
+        "endChar": 16
+      },
+      "revId": "8510437f7c91a9c7493d39f6ec2462728b81371e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b79c9cdf_5d858927",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-01-11T19:44:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2d8a119_139638a9",
       "range": {
         "startLine": 553,
         "startChar": 4,
@@ -179,6 +329,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "565dbcdc_3da50369",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-01-11T19:44:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7726f29d_b59c42e5",
+      "revId": "8510437f7c91a9c7493d39f6ec2462728b81371e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58cdd768_13f9117f",
@@ -202,6 +370,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49f125e4_8c7f4728",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-01-11T19:44:28Z",
+      "side": 1,
+      "message": "Good catch, done.",
+      "parentUuid": "58cdd768_13f9117f",
+      "range": {
+        "startLine": 620,
+        "startChar": 1,
+        "endLine": 623,
+        "endChar": 13
+      },
+      "revId": "8510437f7c91a9c7493d39f6ec2462728b81371e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43759a82_6a679f05",
@@ -215,6 +407,30 @@
       "writtenOn": "2023-01-11T17:19:23Z",
       "side": 1,
       "message": "just an idea: why not use suffics checks always as in both cases we compare version of the build. or we expecting that name of fw can be different?",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 11
+      },
+      "revId": "8510437f7c91a9c7493d39f6ec2462728b81371e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ec809e7_1f234d38",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-01-11T19:44:28Z",
+      "side": 1,
+      "message": "Yes, historically we have seen wrong firmware(where name is different) been installed cross a board family, even though it\u0027s rare it can happens.",
+      "parentUuid": "43759a82_6a679f05",
       "range": {
         "startLine": 82,
         "startChar": 2,
