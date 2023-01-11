@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bb9682c_5a50d490",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-01-11T06:36:30Z",
+      "side": 1,
+      "message": "Looks good to me. Thanks for refactoring the tests!",
+      "revId": "ea2a89d71b1013658c02dddd2a39a36352bdb3d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec8ee424_20699235",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-01-11T06:36:30Z",
+      "side": 1,
+      "message": "Please add a comment describing this method.",
+      "revId": "ea2a89d71b1013658c02dddd2a39a36352bdb3d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7701b1a9_33eb9242",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-01-11T06:36:30Z",
+      "side": 1,
+      "message": "Please add a comment describing this method.",
+      "revId": "ea2a89d71b1013658c02dddd2a39a36352bdb3d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
