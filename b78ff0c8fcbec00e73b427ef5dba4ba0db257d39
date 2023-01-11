@@ -16,6 +16,24 @@
       "message": "the struct above is camelCase and this one is UpperCamelCase. Is there a standard to follow?",
       "revId": "b78ff0c8fcbec00e73b427ef5dba4ba0db257d39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78a5c6b1_0297defb",
+        "filename": "go/src/infra/cros/cmd/try/retry.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2023-01-11T22:54:17Z",
+      "side": 1,
+      "message": "You\u0027re going to love this, but the case determines the visibility (e.g. public private in java).",
+      "parentUuid": "44b6abc4_39091e65",
+      "revId": "b78ff0c8fcbec00e73b427ef5dba4ba0db257d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
