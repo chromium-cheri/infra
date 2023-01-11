@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc804eff_806143ee",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/data/hwtest_statekeeper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-01-11T20:25:16Z",
+      "side": 1,
+      "message": "Somewhat misleading since GcsUrl, StainlessUrl, and GcsPublishSrcDir are also set by the input/configs but are grouped with the publish related material",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 29
+      },
+      "revId": "e2dbe6d8929e0fd5de290456ba420eb40079f170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8967e87c_a3eceb29",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/tools/crostoolrunner/cros_tool_runner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-01-11T20:25:16Z",
+      "side": 1,
+      "message": "Not a blocker, but from what I can tell in the led build provided, this step.End doesn\u0027t seem to get called",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 33
+      },
+      "revId": "e2dbe6d8929e0fd5de290456ba420eb40079f170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eb92b67_1f4b5ead",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/tools/crostoolrunner/cros_tool_runner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-01-11T20:25:16Z",
+      "side": 1,
+      "message": "This also never gets called as it doesn\u0027t show up in logs and ctr.isServerRunning stays set to false as indicated from when you try to run the shutdown command. The log for the shutdown step shows that it says ctr server isn\u0027t running.\n\nSource seems to be the fact that the cmd running is a server which means that the cmd will never return unless it errors out or is shutdown, except that shutdown cant be called since ctr.isServerRunning appears to be false",
+      "range": {
+        "startLine": 71,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 55
+      },
+      "revId": "e2dbe6d8929e0fd5de290456ba420eb40079f170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
