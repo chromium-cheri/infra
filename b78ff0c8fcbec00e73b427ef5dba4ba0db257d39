@@ -34,6 +34,24 @@
       "parentUuid": "44b6abc4_39091e65",
       "revId": "b78ff0c8fcbec00e73b427ef5dba4ba0db257d39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f69aef5e_e78eae14",
+        "filename": "go/src/infra/cros/cmd/try/retry.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1524007
+      },
+      "writtenOn": "2023-01-11T23:01:19Z",
+      "side": 1,
+      "message": "I\u0027m acking this comment but I do so under duress",
+      "parentUuid": "78a5c6b1_0297defb",
+      "revId": "b78ff0c8fcbec00e73b427ef5dba4ba0db257d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
