@@ -6,9 +6,10 @@ package buildbucket
 import (
 	"context"
 	"fmt"
-	"infra/cros/internal/cmd"
 	"os/exec"
 	"strings"
+
+	"infra/cros/internal/cmd"
 
 	"go.chromium.org/luci/common/errors"
 )
