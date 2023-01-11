@@ -16,8 +16,6 @@ import (
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 )
 
-var ()
-
 func (c *collectRun) Collect(ctx context.Context, config *pb.CollectConfig) error {
 	watchSet := c.bbids
 
