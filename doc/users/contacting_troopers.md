@@ -110,7 +110,7 @@ Other available team trooper queues within Chrome Operations.
 * [LUCI Tests trooper queue]
 * [Source trooper queue]
 * [Workflow trooper queue]
-* [Task Distribution trooper queue]
+* [Browser Build trooper queue]
 
 Common Non-Trooper Requests:
 
@@ -131,6 +131,6 @@ Common Non-Trooper Requests:
 [Foundation trooper queue]: https://bugs.chromium.org/p/chromium/issues/list?can=2&q=Foundation%3DTroopers+-has%3Aowner+OR+owner%3Ame+Foundation%3DTroopers+OR+Foundation%3DTroopers+Pri%3D0&sort=-modified&groupby=pri&colspec=ID+Component+Status+Owner+Summary+Blocking+BlockedOn+Opened+Modified&x=m&y=releaseblock&cells=ids
 [Source trooper queue]: https://bugs.chromium.org/p/chromium/issues/list?q=Source%3DTroopers+OR+Ops-Alerts%3DSource+OR+Source%3DTroopers+Pri%3D0+OR+Ops-Alerts%3DSource+Pri%3D0&can=2
 [Workflow trooper queue]: https://bugs.chromium.org/p/chromium/issues/list?q=Workflow%3DTroopers+OR+Ops-Alerts%3DWorkflow+OR+Workflow%3DTroopers+Pri%3D0+OR+Ops-Alerts%3DWorkflow+Pri%3D0&can=2
-[Task Distrbution trooper queue]: https://bugs.chromium.org/p/chromium/issues/list?q=TD%3DTroopers+OR+Ops-Alerts%3DTD+OR+TD%3DTroopers+Pri%3D0+OR+Ops-Alerts%3DTD+Pri%3D0&can=2
+[Browser Build trooper queue]: https://bugs.chromium.org/p/chromium/issues/list?q=Browser%3DBuild-Troopers&can=2
 [go/bug-a-trooper]: http://go/bug-a-trooper
 [go/fix-chrome-git]: http://go/fix-chrome-git
