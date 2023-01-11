@@ -463,6 +463,30 @@
       },
       "revId": "8510437f7c91a9c7493d39f6ec2462728b81371e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15b8f1d6_bca76b38",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-01-11T22:24:46Z",
+      "side": 1,
+      "message": "Technically we still want to compare the full string, though we need to address mutli-firmware in stable version(e.g. store different versions for a model based on different hwid).",
+      "parentUuid": "5aaa7f6b_8bd48608",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 11
+      },
+      "revId": "8510437f7c91a9c7493d39f6ec2462728b81371e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
