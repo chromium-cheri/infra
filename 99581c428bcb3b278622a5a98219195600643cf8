@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97da537c_b151884b",
+        "filename": "3pp/parted/install.sh",
+        "patchSetId": 42
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-01-11T05:28:30Z",
+      "side": 1,
+      "message": "It appears this \u0027bootstrap\u0027 step does not work when we build from cached source, which does not have .git metadata. See https://logs.chromium.org/logs/infra-internal/buildbucket/cr-buildbucket/8792291313799397441/+/u/building_tools_parted/run_installation/install.sh__b_s_w_ir_x_w_3pp_wd_tools_parted_linux-amd64_3.5_out__b_s_w_ir_x_w_3pp_wd_tools_parted_linux-amd64_3.5_deps_prefix/stdout\n\nIs there a different way to do this?",
+      "revId": "99581c428bcb3b278622a5a98219195600643cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
