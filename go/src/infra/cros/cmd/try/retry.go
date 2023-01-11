@@ -68,6 +68,10 @@ type retryRun struct {
 	propsFile *os.File
 }
 
+func InitRetryRun(bbid string) {
+	// Allow other things to hook into `cros try` directly.
+}
+
 // validate validates retry-specific args for the command.
 func (r *retryRun) validate() error {
 	return nil
@@ -354,8 +358,12 @@ func (r *retryRun) processPaygenRetry(ctx context.Context, buildData *bbpb.Build
 
 // Run provides the logic for a `try retry` command run.
 func (r *retryRun) Run(_ subcommands.Application, _ []string, _ subcommands.Env) int {
-	r.stdoutLog = log.New(os.Stdout, "", log.LstdFlags|log.Lmicroseconds)
-	r.stderrLog = log.New(os.Stderr, "", log.LstdFlags|log.Lmicroseconds)
+	if r.stdoutLog == nil {
+		r.stdoutLog = log.New(os.Stdout, "", log.LstdFlags|log.Lmicroseconds)
+	}
+	if r.stderrLog == nil {
+		r.stderrLog = log.New(os.Stderr, "", log.LstdFlags|log.Lmicroseconds)
+	}
 
 	if err := r.validate(); err != nil {
 		r.LogErr(err.Error())

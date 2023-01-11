@@ -93,7 +93,7 @@ func (c *collectRun) Run(a subcommands.Application, args []string, env subcomman
 	c.bbClient = bb.NewClient(c.cmdRunner)
 
 	ctx := context.Background()
-	if err := c.bbClient.EnsureLUCIToolsAuthed(ctx, "bb"); err != nil {
+	if err := c.bbClient.EnsureLUCIToolsAuthed(ctx, "bb", "led"); err != nil {
 		c.LogErr(err.Error())
 		// TODO(b/264680777): Factor return_codes.go out of try and use those.
 		return 1
