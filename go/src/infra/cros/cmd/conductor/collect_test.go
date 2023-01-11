@@ -11,6 +11,7 @@ import (
 	"testing"
 
 	bbpb "go.chromium.org/luci/buildbucket/proto"
+	"infra/cros/cmd/try/try"
 	"infra/cros/internal/assert"
 	bb "infra/cros/internal/buildbucket"
 	"infra/cros/internal/cmd"
@@ -61,6 +62,19 @@ type collectResult struct {
 	status bbpb.Status
 }
 
+type FakeTryClient struct {
+	t                   *testing.T
+	originalToRetryBBID map[string]string
+}
+
+func (c *FakeTryClient) DoRetry(opts *try.RetryRunOpts) (string, error) {
+	retryBBID, ok := c.originalToRetryBBID[opts.BBID]
+	if !ok {
+		return "", fmt.Errorf("unexpected retry for BBID %v", opts.BBID)
+	}
+	return retryBBID, nil
+}
+
 type collectTestConfig struct {
 	configJSON     string
 	bbids          []int64
@@ -81,6 +95,7 @@ func doTestRun(t *testing.T, tc *collectTestConfig) {
 	var initialBBIDs []string
 	commandRunners := []cmd.FakeCommandRunner{
 		bb.FakeAuthInfoRunner("bb", 0),
+		bb.FakeAuthInfoRunner("led", 0),
 	}
 	for _, collectResults := range tc.collectResults {
 		var stdout string
@@ -108,6 +123,9 @@ func doTestRun(t *testing.T, tc *collectTestConfig) {
 		})
 	}
 	c := collectRun{
+		tryClient: &FakeTryClient{
+			t: t,
+		},
 		cmdRunner: &cmd.FakeCommandRunnerMulti{
 			CommandRunners: commandRunners,
 		},
