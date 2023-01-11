@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d8a9a2d_cc1d7a71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-11T20:24:26Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "020be89fabcde5ba83d8cc0b195db680bdcc7160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3970982_8665dd1e",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-11T20:24:26Z",
+      "side": 1,
+      "message": "t/determine/determines/",
+      "range": {
+        "startLine": 625,
+        "startChar": 23,
+        "endLine": 625,
+        "endChar": 32
+      },
+      "revId": "020be89fabcde5ba83d8cc0b195db680bdcc7160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

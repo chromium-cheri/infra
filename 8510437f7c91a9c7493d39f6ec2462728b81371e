@@ -439,6 +439,30 @@
       },
       "revId": "8510437f7c91a9c7493d39f6ec2462728b81371e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5aaa7f6b_8bd48608",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-11T20:24:26Z",
+      "side": 1,
+      "message": "does compare only by build version is enough for other cases or we need compare that it starting from the same part? (that is just a question and it is not blocking cl)",
+      "parentUuid": "5ec809e7_1f234d38",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 11
+      },
+      "revId": "8510437f7c91a9c7493d39f6ec2462728b81371e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
