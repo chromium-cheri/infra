@@ -3696,7 +3696,7 @@ func (x *License) GetIdentifier() string {
 }
 
 // ModemInfo
-// Next Tag: 5
+// Next Tag: 6
 type ModemInfo struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache

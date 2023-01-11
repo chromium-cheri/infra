@@ -676,7 +676,7 @@ enum LicenseType {
 }
 
 // ModemInfo
-// Next Tag: 5
+// Next Tag: 6
 message ModemInfo {
   optional ModemType type = 1;
   // Equipment Identifier
