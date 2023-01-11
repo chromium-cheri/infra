@@ -22,6 +22,30 @@
       },
       "revId": "ff1309f9cec9762e1f3a802a0ccf6ec0107be3ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ec43f66_079fdf77",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1934,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-01-11T21:44:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "83a4c869_d6212a99",
+      "range": {
+        "startLine": 1934,
+        "startChar": 0,
+        "endLine": 1934,
+        "endChar": 50
+      },
+      "revId": "ff1309f9cec9762e1f3a802a0ccf6ec0107be3ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
