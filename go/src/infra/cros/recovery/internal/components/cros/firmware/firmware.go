@@ -8,6 +8,7 @@ import (
 	"context"
 	"fmt"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"time"
 
@@ -34,6 +35,8 @@ type ReadAPInfoResponse struct {
 	GBBFlags    int
 	Keys        []string
 }
+
+var firmwareManifestRegexp = regexp.MustCompile("FIRMWARE_MANIFEST_KEY='(.*)'")
 
 // ReadAPInfoByServo read AP info from DUT.
 //
@@ -321,6 +324,15 @@ func installFirmwareImageViaUpdater(ctx context.Context, req *InstallFirmwareIma
 		}
 		updaterReq.ApImage = apImage
 	}
+	// Override firmware model if target DUT is with hwid that using mult-firmware.
+	if IsMultiFirmwareHwid(req.Hwid) {
+		fwModel, err := getFirmwareManifestKeyFromDUT(ctx, req.DutRunner, log)
+		if err != nil {
+			return errors.Annotate(err, "install firmware via updater").Err()
+		}
+		log.Debugf(fmt.Sprintf("Multi-firmware hwid detected, override firmware model to %s", fwModel))
+		updaterReq.Model = fwModel
+	}
 	return RunFirmwareUpdater(ctx, &updaterReq, req.DutRunner, log)
 }
 
@@ -531,6 +543,19 @@ func getFirmwareTargetFromDUT(ctx context.Context, run components.Runner, log lo
 	return strings.ToLower(out), nil
 }
 
+// getFirmwareManifestKeyFromDUT read FIRMWARE_MANIFEST_KEY of crosid output from the DUT.
+func getFirmwareManifestKeyFromDUT(ctx context.Context, run components.Runner, log logger.Logger) (string, error) {
+	out, err := run(ctx, time.Second*60, "crosid")
+	if err != nil {
+		return "", errors.Annotate(err, "get firmware manifest key from DUT").Err()
+	}
+	fwLine := firmwareManifestRegexp.FindString(out)
+	if fwLine != "" {
+		return strings.TrimLeft(strings.TrimRight(fwLine, "'"), "FIRMWARE_MANIFEST_KEY='"), nil
+	}
+	return "", errors.Reason("get firmware manifest key: empty content from crosid").Err()
+}
+
 // Helper function to decide firmware candidate image.
 // A ChromeOS device may use firmware image name other than its own board/model, a.k.a firmware target.
 // For extract firmware image, we're following below orders to decide firmware target on the DUT:
@@ -589,4 +614,11 @@ func getFirmwareImageCandidates(ctx context.Context, req *InstallFirmwareImageRe
 		candidates = append(candidates, fmt.Sprintf(p, req.Board))
 	}
 	return candidates
+}
+
+func IsMultiFirmwareHwid(hwid string) bool {
+	if _, ok := targetOverridebyHwid[hwid]; ok {
+		return true
+	}
+	return false
 }
