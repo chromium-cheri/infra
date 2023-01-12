@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44379e86_78dd800b",
+        "filename": "go/src/infra/cros/cmd/conductor/collect_state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-01-12T02:09:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "585fcd18_d48b54b0",
+      "range": {
+        "startLine": 17,
+        "startChar": 15,
+        "endLine": 17,
+        "endChar": 20
+      },
+      "revId": "15ae914dceb78e6ad3d44558622db650dcd1d529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08fae336_b001a0c6",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03e2d54c_99ae964f",
+        "filename": "go/src/infra/cros/cmd/conductor/collect_state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-01-12T02:09:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08fae336_b001a0c6",
+      "revId": "15ae914dceb78e6ad3d44558622db650dcd1d529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a039a9cd_039a123a",
@@ -54,6 +96,24 @@
       "writtenOn": "2023-01-11T20:59:41Z",
       "side": 1,
       "message": "debug logging perhaps?",
+      "revId": "15ae914dceb78e6ad3d44558622db650dcd1d529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a374a685_924bc40d",
+        "filename": "go/src/infra/cros/cmd/conductor/collect_state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-01-12T02:09:40Z",
+      "side": 1,
+      "message": "Seems potentially very noisy -- will leave out for now and then tweak as this fleshes out more.",
+      "parentUuid": "a039a9cd_039a123a",
       "revId": "15ae914dceb78e6ad3d44558622db650dcd1d529",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
