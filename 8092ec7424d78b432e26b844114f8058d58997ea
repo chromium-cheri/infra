@@ -51,6 +51,23 @@
       "parentUuid": "18e4436b_2d91d5ed",
       "revId": "8092ec7424d78b432e26b844114f8058d58997ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "520b3eed_cb883673",
+        "filename": "go/src/infra/vm_leaser/server/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-01-12T01:17:51Z",
+      "side": 1,
+      "message": "We should also replace instanceName here to be consistent.",
+      "revId": "8092ec7424d78b432e26b844114f8058d58997ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
