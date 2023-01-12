@@ -16,6 +16,24 @@
       "message": "surely there\u0027s something better to print out here?",
       "revId": "e794b7a4ebc6dc867141874bc7be81eef04ff5b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a527aa14_afe46c1b",
+        "filename": "go/src/infra/cros/internal/buildbucket/bb.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-01-12T16:02:08Z",
+      "side": 1,
+      "message": "fair, done.",
+      "parentUuid": "b7dc89f3_7a3b4e92",
+      "revId": "e794b7a4ebc6dc867141874bc7be81eef04ff5b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
