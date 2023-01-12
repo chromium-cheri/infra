@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f9eaa8b_da69e164",
+        "filename": "3pp/ninja/install.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-01-12T01:54:59Z",
+      "side": 1,
+      "message": "It might be more correct to use ${SYSTEMROOT}\\\\\\\\System32",
+      "revId": "a11701d78831449f17caf209199bb09135bbca24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
