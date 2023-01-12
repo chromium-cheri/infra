@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd0f2b12_021dbe6e",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-12T02:09:51Z",
+      "side": 1,
+      "message": "Is this a strong dependency? This version doesn\u0027t compile on go1.16 which breaks GAE code e.g. https://logs.chromium.org/logs/infradata-gae/buildbucket/cr-buildbucket/8792214178606673041/+/u/actuating_poros-dev/deploying/stdout\n\ngo1.19 on GAE is now in public preview (since Dec 7, see https://issuetracker.google.com/issues/241957454). Maybe we should just switch everything to 1.19 now without waiting for it to become stable...",
+      "range": {
+        "startLine": 75,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 24
+      },
+      "revId": "647f75fb50759699bb8aa57ab6f7cf56ccee2cb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
