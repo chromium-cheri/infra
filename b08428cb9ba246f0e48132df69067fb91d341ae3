@@ -159,6 +159,24 @@
       "parentUuid": "70d6f69f_efb5e90b",
       "revId": "b08428cb9ba246f0e48132df69067fb91d341ae3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71b78c3b_ab20c554",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-01-12T18:45:05Z",
+      "side": 1,
+      "message": "Validated the test cases too. Without the changes, the test fails.",
+      "parentUuid": "44baa827_c52f136d",
+      "revId": "b08428cb9ba246f0e48132df69067fb91d341ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
