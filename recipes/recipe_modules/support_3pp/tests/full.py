@@ -636,9 +636,9 @@ def GenTests(api):
       + api.override_step_data(
           mk_name('building deps/bottom_dep_git',
                   'fetch sources',
-                  'cipd describe 3pp/sources/git/go.repo/dep'),
+                  'cipd describe 3pp/sources/git/go.repo/dep/linux-amd64'),
         api.cipd.example_describe(
-        '3pp/sources/git/go.repo/dep',
+        '3pp/sources/git/go.repo/dep/linux-amd64',
         version='version:1.5.0-rc1',
         test_data_tags=['version:1.5.0-rc1','external_hash:deadbeef']),
       )
