@@ -25,6 +25,8 @@ import tq
 _REQUEST_ROWS_SIZE_LIMIT = 9e6
 _SUCCESS, _TRANSIENT_FAILURE, _PERMANENT_FAILURE = range(3)
 
+# Some change.
+
 
 def enqueue_bq_export_async(build):
   """Enqueues a task to export a completed build to BigQuery."""
