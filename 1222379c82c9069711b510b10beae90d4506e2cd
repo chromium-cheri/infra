@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37ec5e79_27f1cbc6",
+        "filename": "go/src/infra/libs/vmlab/api/instance.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-01-12T22:13:46Z",
+      "side": 1,
+      "message": "Ack, this and the Config part needs more thoughts. will address during implementation.",
+      "parentUuid": "70560d04_197f9c81",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 0
+      },
+      "revId": "1222379c82c9069711b510b10beae90d4506e2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "096e291d_7452f439",
