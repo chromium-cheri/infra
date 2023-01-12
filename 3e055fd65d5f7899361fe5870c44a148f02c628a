@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b16dee74_b2191429",
+        "filename": "go/src/infra/vm_leaser/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-01-12T00:48:20Z",
+      "side": 1,
+      "message": "Done. Temporarily uploaded it to that path.",
+      "parentUuid": "d41a68d1_5f71cbb6",
+      "revId": "3e055fd65d5f7899361fe5870c44a148f02c628a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1766b386_fa093ef8",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8475751a_1e8c21c1",
+        "filename": "go/src/infra/vm_leaser/server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-01-12T00:48:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1766b386_fa093ef8",
+      "revId": "3e055fd65d5f7899361fe5870c44a148f02c628a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c652d38a_b5bd1cea",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-01-10T02:11:00Z",
       "side": 1,
       "message": "This func would be easier to maintain if it receives LeaseVMRequest as an argument instead of individual fields.",
+      "revId": "3e055fd65d5f7899361fe5870c44a148f02c628a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60ff785b_f3c6ee34",
+        "filename": "go/src/infra/vm_leaser/server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-01-12T00:48:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c652d38a_b5bd1cea",
       "revId": "3e055fd65d5f7899361fe5870c44a148f02c628a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
