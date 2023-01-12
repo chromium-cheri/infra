@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dd27de2_9c41f9a7",
+        "filename": "go/src/infra/cros/cmd/conductor/collect.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1524007
+      },
+      "writtenOn": "2023-01-12T17:21:11Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand why you\u0027re doing this. returnSet is a brand new value, and it\u0027s not used for anything else. Why not just skip the add on line 106, and return the set as is without filtering?",
+      "revId": "2ffc1a77654cb6c20ee8a09c1488922deeacede2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
