@@ -34,6 +34,24 @@
       "parentUuid": "97da537c_b151884b",
       "revId": "99581c428bcb3b278622a5a98219195600643cf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f9609d6_20d175c0",
+        "filename": "3pp/parted/install.sh",
+        "patchSetId": 42
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-01-12T00:45:19Z",
+      "side": 1,
+      "message": "Yes, I believe this was to reduce the size of the source archives. @akashmukherjee@google.com might have more context on this.\n\nA secondary concern also is that we should ideally not be pulling down any more code during the \u0027build\u0027 phase (I didn\u0027t realize that the `bootstrap` script does this). A future implementation of the 3pp builder may remove network access during install.sh execution to enforce this.\n\nIs there a way we can download all of the required sources explicitly?\n\n(In the meantime, this package is failing on all of our tryjobs due to this issue, so I may send a CL to temporarily disable it)",
+      "parentUuid": "d6a8d659_cd64ab44",
+      "revId": "99581c428bcb3b278622a5a98219195600643cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
