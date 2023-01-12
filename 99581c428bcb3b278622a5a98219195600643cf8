@@ -52,6 +52,24 @@
       "parentUuid": "d6a8d659_cd64ab44",
       "revId": "99581c428bcb3b278622a5a98219195600643cf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fcd1c5f_b4f102c5",
+        "filename": "3pp/parted/install.sh",
+        "patchSetId": 42
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-01-12T01:41:10Z",
+      "side": 1,
+      "message": "Moved the discussion to https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1406706",
+      "parentUuid": "3f9609d6_20d175c0",
+      "revId": "99581c428bcb3b278622a5a98219195600643cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
