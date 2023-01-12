@@ -34,6 +34,24 @@
       "parentUuid": "4dd27de2_9c41f9a7",
       "revId": "2ffc1a77654cb6c20ee8a09c1488922deeacede2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68dd246d_d8a8f71b",
+        "filename": "go/src/infra/cros/cmd/conductor/collect.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1524007
+      },
+      "writtenOn": "2023-01-12T19:04:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f3f0ecf2_0e0c00d1",
+      "revId": "2ffc1a77654cb6c20ee8a09c1488922deeacede2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
