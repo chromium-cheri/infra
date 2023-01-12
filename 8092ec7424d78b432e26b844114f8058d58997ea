@@ -33,6 +33,24 @@
       "message": "Yes if they pass presubmit bots and don\u0027t break any post-submit checks (in particular deploys to GAE, which still uses go1.16 and may not be compatible with these newer versions of libraries). I\u0027ll ping this CL if it breaks anything.",
       "revId": "8092ec7424d78b432e26b844114f8058d58997ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fa25ed5_67cbde53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-12T01:15:22Z",
+      "side": 1,
+      "message": "Actually, what\u0027s wrong with `cloud.google.com/go/compute v1.10.0` which was already present in dependencies? Is it not fresh enough?",
+      "parentUuid": "18e4436b_2d91d5ed",
+      "revId": "8092ec7424d78b432e26b844114f8058d58997ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
