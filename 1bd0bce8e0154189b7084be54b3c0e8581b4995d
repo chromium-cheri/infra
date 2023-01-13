@@ -16,6 +16,24 @@
       "message": "lgtm, but\n1. It might need to actually be referenced by something, otherwise \"go mod tidy\" presubmit might want to clean it up. The presubmit check will tell.\n2. Updates to other libraries it brings (in particular golang.org/x/*) might break stuff that runs on Appengine.\n\nAlso note that other ChromiumOS go dependencies are handled via DEPS with auto-rollers. There are no auto-rollers for go.mod, you\u0027ll need to manually bump the module version.",
       "revId": "1bd0bce8e0154189b7084be54b3c0e8581b4995d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02c8da9a_984d0d64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-13T20:11:33Z",
+      "side": 1,
+      "message": "Problem (2) should disappear if/when https://chromium-review.googlesource.com/c/infra/infra/+/4166561 lands.",
+      "parentUuid": "a36530a0_8507afd0",
+      "revId": "1bd0bce8e0154189b7084be54b3c0e8581b4995d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
