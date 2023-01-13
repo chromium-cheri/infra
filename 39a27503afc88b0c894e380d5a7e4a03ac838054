@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c3b63d6_f702ea7a",
+        "filename": "go/src/infra/unifiedfleet/app/util/input.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-01-13T15:57:54Z",
+      "side": 1,
+      "message": "Should we rename this to something more readable? I made it \"nocamera\" to be consistent with the request, but something like \"none\" could also work.",
+      "revId": "39a27503afc88b0c894e380d5a7e4a03ac838054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
