@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab5dfc35_f00b4b0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-01-13T23:21:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1c40d3a3_9b7f3a65",
+      "revId": "e2dbe6d8929e0fd5de290456ba420eb40079f170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1413e84_4b0abc3b",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-01-11T22:10:37Z",
       "side": 1,
       "message": "There is a space in the file name?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "e2dbe6d8929e0fd5de290456ba420eb40079f170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9a020cd_ac0cd9ae",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/ctr_service_start_async_cmd copy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-01-13T23:21:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1413e84_4b0abc3b",
       "range": {
         "startLine": 1,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a431af9_e53d178e",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/configs/command_configs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-01-13T23:21:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e26be13f_346afac6",
+      "range": {
+        "startLine": 11,
+        "startChar": 43,
+        "endLine": 11,
+        "endChar": 44
+      },
+      "revId": "e2dbe6d8929e0fd5de290456ba420eb40079f170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7901d7b_8fcfb5c2",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-01-11T22:10:37Z",
       "side": 1,
       "message": "Shouldn\u0027t GenerateConfig be part of constructor?\nOr Execute() can be called before GenerateConfig()?",
+      "range": {
+        "startLine": 40,
+        "startChar": 34,
+        "endLine": 40,
+        "endChar": 48
+      },
+      "revId": "e2dbe6d8929e0fd5de290456ba420eb40079f170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcd8859a_63051bd7",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/configs/test_execution_configs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-01-13T23:21:42Z",
+      "side": 1,
+      "message": "Constructor then will have to support returning an error.\n\nExecute will throw an error if called first saying \"Please generate configs first.\"",
+      "parentUuid": "e7901d7b_8fcfb5c2",
       "range": {
         "startLine": 40,
         "startChar": 34,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b82335e_73c101de",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/data/hwtest_statekeeper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-01-13T23:21:42Z",
+      "side": 1,
+      "message": "removed set by configs and organized more based on what each data is related to.",
+      "parentUuid": "fc804eff_806143ee",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 29
+      },
+      "revId": "e2dbe6d8929e0fd5de290456ba420eb40079f170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed6a775a_9802346b",
@@ -123,6 +237,30 @@
       "writtenOn": "2023-01-11T22:10:37Z",
       "side": 1,
       "message": "Add documentation to what exactly does this do?",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 15,
+        "endChar": 20
+      },
+      "revId": "e2dbe6d8929e0fd5de290456ba420eb40079f170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93ba87b5_ef454841",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/interfaces/cmd_interfaces.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-01-13T23:21:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed6a775a_9802346b",
       "range": {
         "startLine": 15,
         "startChar": 1,
@@ -156,6 +294,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f4c3cbe_0667e900",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/tools/crostoolrunner/cros_tool_runner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-01-13T23:21:42Z",
+      "side": 1,
+      "message": "Good catch! Will have to investigate. My guess is that the program is quitting before the step was wrapped up. Most probably I will have to wait for the step before exiting whole execution.\n\n\nWill fix in future cl.",
+      "parentUuid": "8967e87c_a3eceb29",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 33
+      },
+      "revId": "e2dbe6d8929e0fd5de290456ba420eb40079f170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1eb92b67_1f4b5ead",
@@ -169,6 +331,30 @@
       "writtenOn": "2023-01-11T20:25:16Z",
       "side": 1,
       "message": "This also never gets called as it doesn\u0027t show up in logs and ctr.isServerRunning stays set to false as indicated from when you try to run the shutdown command. The log for the shutdown step shows that it says ctr server isn\u0027t running.\n\nSource seems to be the fact that the cmd running is a server which means that the cmd will never return unless it errors out or is shutdown, except that shutdown cant be called since ctr.isServerRunning appears to be false",
+      "range": {
+        "startLine": 71,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 55
+      },
+      "revId": "e2dbe6d8929e0fd5de290456ba420eb40079f170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eb4a285_78b1f645",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/tools/crostoolrunner/cros_tool_runner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-01-13T23:21:42Z",
+      "side": 1,
+      "message": "Again, great catch. StartCtrServer actually hangs the process for the whole duration until stop command is called. That\u0027s why this line was never hit.\n\nMoved the `ctr.isServerRunning \u003d true` to ConnectToCtrServer instead which is a better confirmation that the server is actually running.",
+      "parentUuid": "1eb92b67_1f4b5ead",
       "range": {
         "startLine": 71,
         "startChar": 1,
