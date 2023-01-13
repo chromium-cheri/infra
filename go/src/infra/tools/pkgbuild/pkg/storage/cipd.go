@@ -12,6 +12,7 @@ import (
 	"infra/libs/cipkg"
 
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/system/filesystem"
 )
 
 type CIPDStorage struct {
@@ -99,6 +100,7 @@ func cipdExport(serviceURL string, pkg cipkg.Package) error {
 	cmd := exec.Command(cipd, "export", "-service-url", serviceURL, "-root", rootDir, "-ensure-file", "-")
 	cmd.Stdin = strings.NewReader(fmt.Sprintf("%s version:%s", key.Path, tag))
 	if err := cmd.Run(); err != nil {
+		_ = filesystem.RemoveAll(filepath.Join(rootDir, ".cipd"))
 		return err
 	}
 
