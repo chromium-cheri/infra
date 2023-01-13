@@ -8,7 +8,9 @@ import (
 	"crypto"
 	"embed"
 	"fmt"
+	"io"
 	"io/fs"
+	"os"
 	"os/exec"
 	"path"
 	"path/filepath"
@@ -55,10 +57,11 @@ var common struct {
 	Git     cipkg.Generator
 	Python3 cipkg.Generator
 
-	// Import from host environment
+	// Import or copy from host environment
 	PosixUtils cipkg.Generator
 	Docker     cipkg.Generator
 	Darwin     cipkg.Generator
+	Winsdk     cipkg.Generator
 }
 
 var cipdPackages = []ensure.PackageDef{}
@@ -71,6 +74,10 @@ const (
 // Initialize the stdenv. If finder is nil, binaries will be imported from
 // PATH.
 func Init(finder builtins.FindBinaryFunc) (err error) {
+	if finder == nil {
+		finder = exec.LookPath
+	}
+
 	common.Git = &builtins.CIPDEnsure{
 		Name: "stdenv_git",
 		Ensure: ensure.File{
@@ -145,17 +152,23 @@ func Init(finder builtins.FindBinaryFunc) (err error) {
 		"uname",
 	}
 
-	// Optional posix tools
 	if runtime.GOOS == "linux" || runtime.GOOS == "darwin" {
 		posixUtils = append(posixUtils,
 			"cpio",
 			"egrep",
 			"fgrep",
 		)
-	}
-
-	if common.PosixUtils, err = builtins.FromPathBatch("posixUtils_import", finder, posixUtils...); err != nil {
-		return
+		if common.PosixUtils, err = builtins.FromPathBatch("posixUtils_import", finder, posixUtils...); err != nil {
+			return
+		}
+	} else if runtime.GOOS == "windows" {
+		posixUtils = append(posixUtils,
+			"cygpath",
+			"nproc",
+		)
+		if common.PosixUtils, err = importWindows(finder, posixUtils...); err != nil {
+			return
+		}
 	}
 
 	// OS specified
@@ -166,6 +179,10 @@ func Init(finder builtins.FindBinaryFunc) (err error) {
 		}
 	case "darwin":
 		if common.Darwin, err = importDarwin(); err != nil {
+			return
+		}
+	case "windows":
+		if common.Winsdk, err = importWinSDK(); err != nil {
 			return
 		}
 	}
@@ -212,6 +229,55 @@ func importDarwin() (cipkg.Generator, error) {
 	}, nil
 }
 
+func importWinSDK() (cipkg.Generator, error) {
+	vsDir := os.Getenv("VSINSTALLDIR")
+	if vsDir == "" {
+		return nil, fmt.Errorf("failed to find visual studio: VSINSTALLDIR not set")
+	}
+	vsFs := os.DirFS(vsDir)
+	mf, err := vsFs.Open("win_sdk/SDKManifest.xml")
+	if err != nil {
+		return nil, fmt.Errorf("failed to open sdk manifest: %w", err)
+	}
+	defer mf.Close()
+	ver, err := io.ReadAll(mf)
+	if err != nil {
+		return nil, fmt.Errorf("failed to read sdk manifest: %w", err)
+	}
+
+	return &builtins.CopyFiles{
+		Name:    "winsdk_files",
+		Files:   vsFs,
+		Version: string(ver),
+	}, nil
+}
+
+func importWindows(finder builtins.FindBinaryFunc, bins ...string) (cipkg.Generator, error) {
+	ret := &builtins.Import{
+		Name: "posixUtils_import",
+		Targets: []builtins.ImportTarget{
+			{Source: "C:\\\\Windows\\System32\\attrib.exe", Destination: "bin", Type: builtins.ImportExecutable},
+			{Source: "C:\\\\Windows\\System32\\cmd.exe", Destination: "bin", Type: builtins.ImportExecutable},
+			{Source: "C:\\\\Windows\\System32\\where.exe", Destination: "bin", Type: builtins.ImportExecutable},
+		},
+	}
+
+	// We use bash.exe to locate where MinGW is installed.
+	path, err := finder("bash.exe")
+	if err != nil {
+		return nil, fmt.Errorf("failed to find MinGW: %w", err)
+	}
+	path = filepath.Dir(path)
+	for _, bin := range bins {
+		ret.Targets = append(ret.Targets, builtins.ImportTarget{
+			Source:      filepath.Join(path, bin+".exe"),
+			Destination: "bin",
+			Type:        builtins.ImportExecutable,
+		})
+	}
+	return ret, nil
+}
+
 type Generator struct {
 	Name         string
 	Source       Source
@@ -230,13 +296,14 @@ func (g *Generator) fetchSource() (cipkg.Generator, string, error) {
 	// srcs to pointing to the location of source file(s), which will be expanded
 	// to absolute path by utilities.BaseGenerator.
 	name := fmt.Sprintf("%s_source", g.Name)
+	srcPath := fmt.Sprintf("{{.%s}}", name)
 	switch s := g.Source.(type) {
 	case *SourceGit:
 		return &utilities.BaseGenerator{
 			Name:    name,
-			Builder: "{{.stdenv_python3}}/bin/python3",
-			Args:    []string{"{{.git_source}}/git_archive.py", s.URL, s.Ref},
-			Env:     []string{"PATH={{.stdenv_git}}/bin"},
+			Builder: filepath.Join("{{.stdenv_python3}}", "bin", "python3"),
+			Args:    []string{"-I", "-B", filepath.Join("{{.git_source}}", "git_archive.py"), s.URL, s.Ref},
+			Env:     []string{"PATH=" + filepath.Join("{{.stdenv_git}}", "bin")},
 			Dependencies: append([]utilities.BaseDependency{
 				{Type: cipkg.DepsBuildHost, Generator: common.Git},
 				{Type: cipkg.DepsBuildHost, Generator: common.Python3},
@@ -247,7 +314,7 @@ func (g *Generator) fetchSource() (cipkg.Generator, string, error) {
 			}),
 			Version:  s.Version,
 			CacheKey: s.CacheKey,
-		}, fmt.Sprintf("srcs={{.%s}}/src.tar", name), nil
+		}, "srcs=" + filepath.Join(srcPath, "src.tar"), nil
 	case *SourceURLs:
 		urls := builtins.FetchURLs{
 			Name: name,
@@ -261,7 +328,7 @@ func (g *Generator) fetchSource() (cipkg.Generator, string, error) {
 				HashAlgorithm: u.HashAlgorithm,
 				HashString:    u.HashString,
 			})
-			srcs = append(srcs, fmt.Sprintf("{{.%s}}/%s", name, u.Filename))
+			srcs = append(srcs, filepath.Join(srcPath, u.Filename))
 		}
 		return &utilities.WithMetadata{
 			Generator: &urls,
