@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f1a32e4_fd447d3e",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/testcommon.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-01-13T16:34:42Z",
+      "side": 0,
+      "message": "this logic is in the CTP library",
+      "revId": "1bd0bce8e0154189b7084be54b3c0e8581b4995d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "517b8756_c781c37b",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/testcommon.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-01-13T16:34:42Z",
+      "side": 0,
+      "message": "lines 387-395 in CTP library",
+      "revId": "1bd0bce8e0154189b7084be54b3c0e8581b4995d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
