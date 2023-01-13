@@ -34,6 +34,24 @@
       "parentUuid": "a36530a0_8507afd0",
       "revId": "1bd0bce8e0154189b7084be54b3c0e8581b4995d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "465b5011_4998eecf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-01-13T20:33:30Z",
+      "side": 1,
+      "message": "For (2), should I just wait until the above lands? This can sit for at least a few days and I don\u0027t want to be responsible for breaking various Appengine stuff if possible\n\n\u003e Also note that other ChromiumOS go dependencies are handled via DEPS with auto-rollers. There are no auto-rollers for go.mod, you\u0027ll need to manually bump the module version.\n\nI am having trouble interpreting the action item here. How am I finding what other dependencies I need to bump?",
+      "parentUuid": "02c8da9a_984d0d64",
+      "revId": "1bd0bce8e0154189b7084be54b3c0e8581b4995d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
