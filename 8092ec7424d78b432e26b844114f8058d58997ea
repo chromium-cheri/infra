@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8421d1b0_8ba377b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-01-13T00:10:44Z",
+      "side": 1,
+      "message": "I got this error initially:\n```\nno required module provides package cloud.google.com/go/compute/apiv1/computepb; to add it:\n        go get cloud.google.com/go/compute/apiv1/computepb\n```\n\nOnce I ran `go get`, it automatically upgraded all the packages listed.",
+      "parentUuid": "1fa25ed5_67cbde53",
+      "revId": "8092ec7424d78b432e26b844114f8058d58997ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "520b3eed_cb883673",
@@ -66,6 +84,24 @@
       "writtenOn": "2023-01-12T01:17:51Z",
       "side": 1,
       "message": "We should also replace instanceName here to be consistent.",
+      "revId": "8092ec7424d78b432e26b844114f8058d58997ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ee8b9da_6895b8ac",
+        "filename": "go/src/infra/vm_leaser/server/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-01-13T00:10:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "520b3eed_cb883673",
       "revId": "8092ec7424d78b432e26b844114f8058d58997ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
