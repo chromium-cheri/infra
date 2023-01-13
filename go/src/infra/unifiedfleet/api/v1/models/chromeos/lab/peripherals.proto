@@ -159,6 +159,8 @@ message Camerabox {
     FACING_BACK = 1;
     // DUT's front camera is facing to chart tablet.
     FACING_FRONT = 2;
+    // DUT has no camera
+    FACING_NOCAMERA = 3;
   }
   // Light provision of camerabox, if LED is present or not.
   // Next Tag: 3
