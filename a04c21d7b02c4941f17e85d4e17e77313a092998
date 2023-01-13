@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "102fc7ab_f52b141c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/appengine/app.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-01-13T21:17:16Z",
+      "side": 1,
+      "message": "This application uses compatibility APIs. Have those been dropped in the go119 runtime?",
+      "revId": "a04c21d7b02c4941f17e85d4e17e77313a092998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
