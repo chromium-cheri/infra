@@ -33,7 +33,6 @@ var AddDUTCmd = &subcommands.Command{
 		// Manual_tags must be key:value form.
 		c.deployTags = []string{"satlab:true"}
 		// TODO(gregorynisbet): Consider skipping actions for satlab by default.
-		c.deployActions = defaultDeployTaskActions
 		c.assetType = "dut"
 
 		c.Flags.StringVar(&c.address, "address", "", "IP address of host")
