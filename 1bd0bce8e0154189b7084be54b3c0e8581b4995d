@@ -70,6 +70,24 @@
       "parentUuid": "465b5011_4998eecf",
       "revId": "1bd0bce8e0154189b7084be54b3c0e8581b4995d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bb264fb_41f3b3e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-01-14T00:13:32Z",
+      "side": 1,
+      "message": "Ah, thank you. Misunderstood what you meant. I think go.mod is fine for the moment",
+      "parentUuid": "739f00e1_0a6de739",
+      "revId": "1bd0bce8e0154189b7084be54b3c0e8581b4995d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
