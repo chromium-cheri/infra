@@ -16,6 +16,29 @@
       "message": "Though I\u0027m not sure whether we should increase the epoch :/ My understanding is it only affects packages update their version so it should be fine?",
       "revId": "5acfe50f900f3428e739f9ea71f9909369d86e51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42b4d2a6_b2b00baa",
+        "filename": "recipes/recipe_modules/support_3pp/resolved_spec.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-01-15T23:09:08Z",
+      "side": 1,
+      "message": "Did you test for sure that this works ok in CIPD, to create a/b/c/d when a/b/c is itself a package?",
+      "range": {
+        "startLine": 131,
+        "startChar": 33,
+        "endLine": 131,
+        "endChar": 42
+      },
+      "revId": "5acfe50f900f3428e739f9ea71f9909369d86e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
