@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "529ae1ea_6ab7f1c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-01-16T00:37:08Z",
+      "side": 1,
+      "message": "I don\u0027t think we need to increment the epoch. If the package has already been built for the platform, there\u0027s no need to force a rebuild just because the source cache package moved. If the package has not been built successfully (i.e. because of this symlink problem), then it will rebuild using the new package location.",
+      "parentUuid": "947f2aaa_cb814c0e",
+      "revId": "5acfe50f900f3428e739f9ea71f9909369d86e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42b4d2a6_b2b00baa",
