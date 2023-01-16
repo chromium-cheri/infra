@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c647222_231938c4",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-01-16T04:11:26Z",
+      "side": 1,
+      "message": "Maybe just add a comment that 3.11 is not yet supported.",
+      "range": {
+        "startLine": 810,
+        "startChar": 31,
+        "endLine": 810,
+        "endChar": 34
+      },
+      "revId": "a7761b994b408b7a33fe675b36de991c96f32636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
