@@ -16,6 +16,24 @@
       "message": "went with explicit getters here rather than externalizing the fields, idea being that it slightly reduces coupling on the specific fields within the Client object. happy to just externalize the fields if preferred",
       "revId": "996acf2c79bd65bc1efb26cebf7f96314f40018b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceb8de0d_af3bd7aa",
+        "filename": "go/src/infra/cmd/crosfleet/internal/buildbucket/buildbucket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-01-17T16:33:50Z",
+      "side": 1,
+      "message": "Ack, good pattern to follow IMO.",
+      "parentUuid": "7d63e033_5ac3b9cd",
+      "revId": "996acf2c79bd65bc1efb26cebf7f96314f40018b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
