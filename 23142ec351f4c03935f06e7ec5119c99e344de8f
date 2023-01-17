@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea9e9185_b4614960",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/build_input_validation_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-01-17T21:13:06Z",
+      "side": 1,
+      "message": "Is this different from `defer step.End(err)`?",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 33
+      },
+      "revId": "23142ec351f4c03935f06e7ec5119c99e344de8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b9008e8_869c2f1a",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/build_input_validation_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-01-17T21:13:06Z",
+      "side": 1,
+      "message": "More readable as `\"Cmd %q missing dependency: CftTestRequest\", cmd.GetCommandType())`. If you expect to use a variable for the second `%q` later, just change it back then?",
+      "range": {
+        "startLine": 69,
+        "startChar": 20,
+        "endLine": 69,
+        "endChar": 91
+      },
+      "revId": "23142ec351f4c03935f06e7ec5119c99e344de8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab05e3e9_18d438a2",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/parse_env_info_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-01-17T21:13:06Z",
+      "side": 1,
+      "message": "Clean up by breaking this initialization into a separate line?",
+      "range": {
+        "startLine": 78,
+        "startChar": 55,
+        "endLine": 78,
+        "endChar": 158
+      },
+      "revId": "23142ec351f4c03935f06e7ec5119c99e344de8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9a292b8_bfb057ac",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/configs/command_configs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-01-17T21:13:06Z",
+      "side": 1,
+      "message": "Nit: Do you plan to add more possible command types here? If so, might make sense to add a `GetCmd()` function to the shared interface so you don\u0027t have to go back and update this function every time you add a new supported command.",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 37
+      },
+      "revId": "23142ec351f4c03935f06e7ec5119c99e344de8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee7e5b9a_9886d440",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/configs/command_configs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-01-17T21:13:06Z",
+      "side": 1,
+      "message": "I believe the `default` case handles this, so this code is redundant.",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 2
+      },
+      "revId": "23142ec351f4c03935f06e7ec5119c99e344de8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcb99751_c133f870",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/configs/supported_test_execution_configs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-01-17T21:13:06Z",
+      "side": 1,
+      "message": "Why not just\n```\nmainConfigs :\u003d []*CommandExecutorPairedConfig{\n\tInputValidation_NoExecutor\n\tParseEnvInfo_NoExecutor\n}\n```\n?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 0
+      },
+      "revId": "23142ec351f4c03935f06e7ec5119c99e344de8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b72b0266_3e0e0f42",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/configs/test_execution_configs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-01-17T21:13:06Z",
+      "side": 1,
+      "message": "Nit: more readable if you initialize the inputs for AbstractTestExecutionConfig and executedCommands as separate variables first then pass them in.",
+      "range": {
+        "startLine": 44,
+        "startChar": 57,
+        "endLine": 44,
+        "endChar": 211
+      },
+      "revId": "23142ec351f4c03935f06e7ec5119c99e344de8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
