@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2065de00_ad460118",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-01-17T07:29:58Z",
+      "side": 1,
+      "message": "I tried to test these changes and looks like the problem is line 144. For some reason this assertion is causing a panic. Removing this line allows the test to work correctly.",
+      "parentUuid": "e2c4cd95_627eb8c2",
+      "revId": "92f930336bcb5ff863e92cf87704ac22d0cd77a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0dbfac12_74a2a325",
         "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader_test.go",
         "patchSetId": 10
