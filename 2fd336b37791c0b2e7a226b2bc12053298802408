@@ -16,6 +16,24 @@
       "message": "docs?",
       "revId": "2fd336b37791c0b2e7a226b2bc12053298802408",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fde676b_77ac6023",
+        "filename": "go/src/infra/cros/cmd/conductor/collect_state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-01-17T18:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a30c5203_133cf6bc",
+      "revId": "2fd336b37791c0b2e7a226b2bc12053298802408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
