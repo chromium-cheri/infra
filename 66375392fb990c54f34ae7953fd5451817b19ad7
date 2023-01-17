@@ -34,6 +34,24 @@
       "parentUuid": "7d74db44_14c40277",
       "revId": "66375392fb990c54f34ae7953fd5451817b19ad7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f6ade75_ce30ffee",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-01-17T21:51:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "359856ef_8c4c0597",
+      "revId": "66375392fb990c54f34ae7953fd5451817b19ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43d382e7_ada3ac42",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-01-17T21:51:37Z",
+      "side": 1,
+      "message": "After some conversations on gChat, I turned off parallelization for the tests and created a buganizer ticket for tracking this issue.",
+      "parentUuid": "2065de00_ad460118",
+      "revId": "92f930336bcb5ff863e92cf87704ac22d0cd77a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0dbfac12_74a2a325",
