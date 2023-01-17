@@ -32,7 +32,14 @@ import (
 )
 
 // Retry count on transient errors
-const RetryCountOnTransientError = 5
+const (
+	hour                       = 60 * 60
+	day                        = 24 * hour
+	RetryCountOnTransientError = 5
+
+	// Remarkably long as to not actually interfere with the testing.
+	SuiteTestExecutionMaximumSeconds = 30 * day
+)
 
 // RequestTaskSet encapsulates the running state of the set of tasks for one
 // cros_test_platform request.
@@ -210,22 +217,96 @@ func (r *RequestTaskSet) getInvocationStep(iid types.InvocationID) *build.Invoca
 	return s
 }
 
+// updateTestExecutionTracking calculates the amount of time it's been since
+// this task was last seen. It then increase the global value tracking test
+// execution and returns the updated map with a new timestamp for the current iid.
+func updateTestExecutionTracking(ctx context.Context, iid types.InvocationID, lastSeen time.Time, lastSeenRuntimePerTask map[types.InvocationID]time.Time) (map[types.InvocationID]time.Time, error) {
+
+	// Mark the current time for calculation of the duration since last seen.
+	lastSeenRuntimePerTask[iid] = time.Now()
+
+	// Calculate the duration of time it has been since the last time we've seen
+	// this iid running.
+	delta := lastSeenRuntimePerTask[iid].Sub(lastSeen)
+
+	// Increase the total test execution time for the suite.
+	totalTestExecutionTime += delta
+
+	logging.Infof(ctx, "SuiteTestExecutionTracking: task %s tracked. Increasing total run time by %d seconds.", iid, delta.Seconds())
+	logging.Infof(ctx, "SuiteTestExecutionTracking: total test execution time at %.2f hours. maximum: %.2f hours", totalTestExecutionTime.Hours(), float64(SuiteTestExecutionMaximumSeconds)/hour)
+
+	// Check if we've exceeded the maximum time allowed for test execution.
+	if totalTestExecutionTime.Seconds() > SuiteTestExecutionMaximumSeconds {
+		return lastSeenRuntimePerTask, fmt.Errorf("TestExecutionLimit: Maximum suite execution runtime exceeded.")
+	}
+
+	return lastSeenRuntimePerTask, nil
+}
+
 // CheckTasksAndRetry checks the status of currently running tasks for this
 // request and retries failed tasks when allowed.
 //
 // Returns whether all tasks are complete (so future calls to this function are
 // unnecessary)
 func (r *RequestTaskSet) CheckTasksAndRetry(ctx context.Context, c trservice.Client) (bool, error) {
-	completedTests := make([]types.InvocationID, len(r.activeTasks))
+	completedTests := make(map[types.InvocationID]bool, len(r.activeTasks))
 	newTasks := make(map[types.InvocationID]*testrunner.Build)
+
+	// Map recording the last time each task was seen running.
+	lastSeenRuntimePerTask := make(map[types.InvocationID]time.Time)
+
 	for iid, task := range r.activeTasks {
 		rerr := task.Refresh(ctx, c)
 		tr := task.Result()
 		if rerr != nil {
 			return false, errors.Annotate(rerr, "tick for task %s", tr.LogUrl).Err()
 		}
+		if task.Running() {
+			logging.Infof(ctx, "SuiteTestExecutionTracking: task %s running.", string(iid))
+			// If we're tracking this running task update it's last seen time then use
+			// that to increase the overall tracking time.
+			if lastSeen, ok := lastSeenRuntimePerTask[iid]; ok {
+				lastSeenRuntimePerTask, rerr = updateTestExecutionTracking(ctx, iid, lastSeen, lastSeenRuntimePerTask)
+
+				// If we've exceeded the limit, fail the run.
+				if rerr != nil {
+					return false, rerr
+				}
+			} else {
+				// If the task hasn't already finished but isn't being tracked as
+				// running then add it to the running list. This will be seen when tasks
+				// first transition from pending to running. This will bring a slight
+				// amount of inaccuracy since this loop will run on ~15 second delays
+				// and we'll miss some of that sleep in this first iteration.
+				if _, completed := completedTests[iid]; !completed {
+					logging.Infof(ctx, "SuiteTestExecutionTracking: First appearance of %s, adding to tracking set.", iid)
+					lastSeenRuntimePerTask[iid] = time.Now()
+				}
+			}
+		}
+
 		if !task.Completed() {
 			continue
+		}
+
+		// If the task completed then we need to add time to the tracker one last
+		// time then remove it from the tracking map. If it needs to retry then that
+		// will be re added to the activeTasks set and then we'll begin the
+		// tracking loop once more.
+		if task.Completed() {
+			// Update the runtime one last time with
+			if lastSeen, ok := lastSeenRuntimePerTask[iid]; ok {
+				lastSeenRuntimePerTask, rerr = updateTestExecutionTracking(ctx, iid, lastSeen, lastSeenRuntimePerTask)
+
+				// If we've exceeded the limit, fail the run.
+				if rerr != nil {
+					return false, rerr
+				}
+
+				// Remove the task from the tracking map.
+				logging.Infof(ctx, "SuiteTestExecutionTracking: task %s completed, removing from tracking set.", iid)
+				delete(lastSeenRuntimePerTask, iid)
+			}
 		}
 
 		ts := r.getInvocationResponse(iid)
@@ -236,7 +317,8 @@ func (r *RequestTaskSet) CheckTasksAndRetry(ctx context.Context, c trservice.Cli
 		// attention set... as long as we don't have to retry.
 		shouldRetry := retry.IsNeeded(task.Result()) && r.retryCounter.CanRetry(ctx, iid)
 		if !shouldRetry {
-			completedTests = append(completedTests, iid)
+			completedTests[iid] = true
+			delete(r.activeTasks, iid)
 			continue
 		}
 
@@ -251,9 +333,6 @@ func (r *RequestTaskSet) CheckTasksAndRetry(ctx context.Context, c trservice.Cli
 		r.retryCounter.NotifyRetry(iid)
 	}
 
-	for _, iid := range completedTests {
-		delete(r.activeTasks, iid)
-	}
 	for iid, task := range newTasks {
 		r.activeTasks[iid] = task
 	}

@@ -38,6 +38,11 @@ type Args struct {
 	Deadline     time.Time
 }
 
+// Tracking number for total number of seconds that the test has executed tests
+// for. This value is a package global variable since CheckTasksAndRetry appears
+// to be launched in a loop.
+var totalTestExecutionTime = time.Duration(0)
+
 // Run runs an execution until success.
 //
 // Run may be aborted by cancelling the supplied context.
