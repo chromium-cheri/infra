@@ -16,6 +16,24 @@
       "message": "makes sense. just food for thought - what if we legitimately want to retry a successful build. should we have a `--force` flag?",
       "revId": "23c848677a2ae5627789eb36f5ec254e2143b036",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc39647a_43bfa791",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-01-17T16:10:57Z",
+      "side": 1,
+      "message": "Right now a naive (full) retry of a build has undefined behavior (for example, signing will fail). I would err on the side of \"we don\u0027t have a means of retrying a failure mode that is not explicitly supported in `cros try`\" even though we /technically/ can relaunch a build today.",
+      "parentUuid": "1185074a_fa082313",
+      "revId": "23c848677a2ae5627789eb36f5ec254e2143b036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
