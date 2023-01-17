@@ -7,6 +7,8 @@ package execution
 import (
 	"context"
 	"fmt"
+	"path/filepath"
+	"sync"
 	"time"
 
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
@@ -21,6 +23,7 @@ import (
 	"google.golang.org/grpc/status"
 
 	trservice "infra/cmd/cros_test_platform/internal/execution/testrunner/service"
+	"infra/cmd/cros_test_platform/internal/execution/types"
 	ufsapi "infra/unifiedfleet/api/v1/rpc"
 )
 
@@ -41,7 +44,7 @@ type Args struct {
 // Run runs an execution until success.
 //
 // Run may be aborted by cancelling the supplied context.
-func Run(ctx context.Context, c trservice.Client, args Args) (map[string]*steps.ExecuteResponse, error) {
+func Run(ctx context.Context, c trservice.Client, args Args, inputPath string) (map[string]*steps.ExecuteResponse, error) {
 	// Build may be updated as each of the task sets is Close()ed by a deferred
 	// function. Send() one last time to capture those changes.
 	defer args.Send()
@@ -113,7 +116,7 @@ func Run(ctx context.Context, c trservice.Client, args Args) (map[string]*steps.
 		requestTaskSets: ts,
 		send:            args.Send,
 	}
-	err := r.LaunchAndWait(ctx, c)
+	err := r.LaunchAndWait(ctx, c, filepath.Dir(inputPath))
 	if isFatalError(ctx, err) {
 		return nil, err
 	}
@@ -175,7 +178,26 @@ type runner struct {
 // If the supplied context is cancelled prior to completion, or some other error
 // is encountered, this method returns whatever partial execution response
 // was visible to it prior to that error.
-func (r *runner) LaunchAndWait(ctx context.Context, c trservice.Client) error {
+func (r *runner) LaunchAndWait(ctx context.Context, c trservice.Client, workingDirectory string) error {
+	// Launch the goroutine to collect metrics from the run.
+	var wg sync.WaitGroup
+	go func(wg *sync.WaitGroup) {
+		wg.Add(1)
+		defer wg.Done()
+
+		logMetrics(ctx, logChan, workingDirectory)
+
+	}(&wg)
+
+	// Once everything is done write the metrics to the proper files so that we
+	// can attach them to the builder steps in recipes.
+	defer func(wg *sync.WaitGroup) {
+		// Closing the channel here flushes all the logs to the appropriate CSVs
+		logTotals(ctx, workingDirectory)
+		close(logChan)
+		wg.Wait()
+	}(&wg)
+
 	if err := r.launchTasks(ctx, c); err != nil {
 		return err
 	}
@@ -221,10 +243,21 @@ func (r *runner) launchTasks(ctx context.Context, c trservice.Client) error {
 func (r *runner) checkTasksAndRetry(ctx context.Context, c trservice.Client) (bool, error) {
 	allDone := true
 	for t, ts := range r.requestTaskSets {
-		c, err := ts.CheckTasksAndRetry(ctx, c)
+
+		// Make an entry for the suite the first time it is ran.
+		if _, ok := lastSeenRuntimePerTask[t]; !ok {
+			lastSeenRuntimePerTask[t] = &suiteTestExecutionTrackerEntry{
+				allDone:                false,
+				totalSuiteTrackingTime: time.Duration(0),
+				lastSeenMap:            make(map[types.InvocationID]time.Time),
+			}
+		}
+
+		c, err := ts.CheckTasksAndRetry(ctx, c, t)
 		if err != nil {
 			return false, errors.Annotate(err, "check tasks and retry for %s", t).Err()
 		}
+		lastSeenRuntimePerTask[t].allDone = c
 		allDone = allDone && c
 	}
 	return allDone, nil
