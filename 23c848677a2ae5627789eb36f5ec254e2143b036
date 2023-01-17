@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1185074a_fa082313",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524007
+      },
+      "writtenOn": "2023-01-17T15:56:12Z",
+      "side": 1,
+      "message": "makes sense. just food for thought - what if we legitimately want to retry a successful build. should we have a `--force` flag?",
+      "revId": "23c848677a2ae5627789eb36f5ec254e2143b036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
