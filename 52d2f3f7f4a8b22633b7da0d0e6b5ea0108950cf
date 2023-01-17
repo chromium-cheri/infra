@@ -16,6 +16,24 @@
       "message": "I feel like this would be marginally clearer flipped. easy to not notice the `!`",
       "revId": "52d2f3f7f4a8b22633b7da0d0e6b5ea0108950cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21e5f27b_ee97120a",
+        "filename": "go/src/infra/cros/cmd/conductor/collect_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-01-17T17:11:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9241089f_897a6409",
+      "revId": "52d2f3f7f4a8b22633b7da0d0e6b5ea0108950cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
