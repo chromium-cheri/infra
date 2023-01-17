@@ -34,6 +34,24 @@
       "parentUuid": "4a836267_12bbdf68",
       "revId": "e78a34f96d194d913b9f5b4e85de10285fe55948",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef0387a3_583f0c97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-01-17T19:35:46Z",
+      "side": 1,
+      "message": "My understanding of the general ctp behavior turned out to be wrong for #1. So ignore #1.\n\nSGTM for #2.\n\nThanks for the clarification!",
+      "parentUuid": "5119f34e_fdbea08c",
+      "revId": "e78a34f96d194d913b9f5b4e85de10285fe55948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
