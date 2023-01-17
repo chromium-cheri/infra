@@ -16,6 +16,24 @@
       "message": "nit: add design doc to CL description.\nConsider adding a reviewer with go readability",
       "revId": "f65fa8048a2a70f73a63befe66ed59ddaa48cda5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c122b499_8654313c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2023-01-17T19:06:47Z",
+      "side": 1,
+      "message": "@aziz: can you add Jard? He has go readability.",
+      "parentUuid": "caea22e1_0b21edd7",
+      "revId": "f65fa8048a2a70f73a63befe66ed59ddaa48cda5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
