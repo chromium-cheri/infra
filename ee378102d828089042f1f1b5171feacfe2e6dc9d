@@ -53,6 +53,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e91f77c9_f49b9690",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-01-18T22:43:23Z",
+      "side": 1,
+      "message": "note to self: I need to run this locally and verify the workflows again.\n\nto unblock others I\u0027m probably going to land this as-is and add tests in a follow-up.",
+      "revId": "ee378102d828089042f1f1b5171feacfe2e6dc9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b97c4ead_4526dc95",
@@ -66,6 +83,30 @@
       "writtenOn": "2023-01-18T01:27:01Z",
       "side": 1,
       "message": "extra space 😊",
+      "range": {
+        "startLine": 17,
+        "startChar": 21,
+        "endLine": 17,
+        "endChar": 22
+      },
+      "revId": "ee378102d828089042f1f1b5171feacfe2e6dc9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ced44b7a_05c1e625",
+        "filename": "go/src/infra/experimental/golangbuild/golangbuildpb/params.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-01-18T22:43:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b97c4ead_4526dc95",
       "range": {
         "startLine": 17,
         "startChar": 21,
@@ -136,6 +177,54 @@
       "side": 1,
       "message": "oops, yeah. I had to switch that to run it locally. will fix this.",
       "parentUuid": "621c3905_60daa618",
+      "range": {
+        "startLine": 43,
+        "startChar": 48,
+        "endLine": 43,
+        "endChar": 69
+      },
+      "revId": "ee378102d828089042f1f1b5171feacfe2e6dc9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4263c41e_97d89f33",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-01-18T22:43:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e62f0f6_5fd53a96",
+      "range": {
+        "startLine": 43,
+        "startChar": 83,
+        "endLine": 43,
+        "endChar": 101
+      },
+      "revId": "ee378102d828089042f1f1b5171feacfe2e6dc9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e11449fa_3e267d81",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-01-18T22:43:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "891ac720_1a121169",
       "range": {
         "startLine": 43,
         "startChar": 48,
@@ -239,6 +328,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee1520b1_ad38dddb",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-01-18T22:43:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fcdfab8_d812ab8f",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 2
+      },
+      "revId": "ee378102d828089042f1f1b5171feacfe2e6dc9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2aa8dfe_0b455a2d",
@@ -286,6 +399,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e611820_74c43f05",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-01-18T22:43:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46548e5d_de102ca5",
+      "range": {
+        "startLine": 140,
+        "startChar": 16,
+        "endLine": 140,
+        "endChar": 53
+      },
+      "revId": "ee378102d828089042f1f1b5171feacfe2e6dc9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99930198_9f964c51",
@@ -323,6 +460,30 @@
       "side": 1,
       "message": "nice. I\u0027ll switch to the magic refs.\n\nFTR we already use the +archive endpoint for this because we have machines without a reliable git (sadly). I suppose we should only use the endpoint on those machines (their CI volume is going to be way lower than e.g. linux/amd64).",
       "parentUuid": "99930198_9f964c51",
+      "range": {
+        "startLine": 218,
+        "startChar": 9,
+        "endLine": 218,
+        "endChar": 24
+      },
+      "revId": "ee378102d828089042f1f1b5171feacfe2e6dc9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d91b713d_3970d58a",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-01-18T22:43:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db702deb_072eb2ef",
       "range": {
         "startLine": 218,
         "startChar": 9,
