@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4524edd_31637adb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-01-18T22:16:32Z",
+      "side": 1,
+      "message": "please change this to be the bug id (and consider reopening bug). i wanted to refresh my context and had to manually find this",
+      "revId": "9e2ce8063825ee6758e6c126784567b76a41245a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe735a5c_37f7b175",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/add_dut_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-01-18T22:16:32Z",
+      "side": 1,
+      "message": "nit: misspelling/unclear",
+      "revId": "9e2ce8063825ee6758e6c126784567b76a41245a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
