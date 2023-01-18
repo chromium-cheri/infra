@@ -48,18 +48,6 @@ func (g *Generator) Generate(ctx *cipkg.BuildContext) (cipkg.Derivation, cipkg.P
 		return cipkg.Derivation{}, cipkg.PackageMetadata{}, fmt.Errorf("containers not available for %s", ctx.Platforms.Host)
 	}
 
-	var deps []utilities.BaseDependency
-	deps = append(deps, g.Dependencies...)
-	deps = append(deps,
-		utilities.BaseDependency{Type: cipkg.DepsBuildHost, Generator: src},
-		utilities.BaseDependency{Type: cipkg.DepsBuildHost, Generator: setup},
-		utilities.BaseDependency{Type: cipkg.DepsBuildHost, Generator: common.Stdenv},
-		utilities.BaseDependency{Type: cipkg.DepsBuildHost, Generator: common.Git},
-		utilities.BaseDependency{Type: cipkg.DepsBuildHost, Generator: common.Python3},
-		utilities.BaseDependency{Type: cipkg.DepsBuildHost, Generator: common.PosixUtils},
-		utilities.BaseDependency{Type: cipkg.DepsBuildHost, Generator: common.Docker},
-	)
-
 	base := &utilities.BaseGenerator{
 		Name:    g.Name,
 		Builder: "{{.stdenv_python3}}/bin/python3",
@@ -70,9 +58,12 @@ func (g *Generator) Generate(ctx *cipkg.BuildContext) (cipkg.Derivation, cipkg.P
 			srcsEnv,
 			fmt.Sprintf("dockerImage=%s", containers),
 		}, g.Env...),
-		Dependencies: deps,
-		CacheKey:     g.CacheKey,
-		Version:      g.Version,
+		Dependencies: dependencies(
+			[]cipkg.Generator{src, setup},
+			g.Dependencies,
+		),
+		CacheKey: g.CacheKey,
+		Version:  g.Version,
 	}
 	return base.Generate(ctx)
 }

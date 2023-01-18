@@ -31,7 +31,7 @@ import (
 var tests embed.FS
 
 func TestMain(m *testing.M) {
-	if err := stdenv.Init(func(bin string) (string, error) {
+	if err := stdenv.Init("linux", func(bin string) (string, error) {
 		// We don't need to import binaries from host.
 		return bin, nil
 	}); err != nil {

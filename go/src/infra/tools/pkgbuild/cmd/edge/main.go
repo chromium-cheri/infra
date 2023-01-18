@@ -7,6 +7,7 @@ import (
 	"context"
 	"fmt"
 	"os"
+	"runtime"
 	"time"
 
 	"infra/libs/cipkg"
@@ -40,7 +41,7 @@ func main() {
 		os.Exit(0)
 	}
 
-	if err := stdenv.Init(nil); err != nil {
+	if err := stdenv.Init(runtime.GOOS, nil); err != nil {
 		logging.WithError(err).Errorf(ctx, "failed to init stdenv")
 		os.Exit(1)
 	}

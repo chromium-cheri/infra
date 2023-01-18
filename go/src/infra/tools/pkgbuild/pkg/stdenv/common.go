@@ -8,7 +8,9 @@ import (
 	"crypto"
 	"embed"
 	"fmt"
+	"io"
 	"io/fs"
+	"os"
 	"os/exec"
 	"path"
 	"path/filepath"
@@ -55,10 +57,8 @@ var common struct {
 	Git     cipkg.Generator
 	Python3 cipkg.Generator
 
-	// Import from host environment
-	PosixUtils cipkg.Generator
-	Docker     cipkg.Generator
-	Darwin     cipkg.Generator
+	// Import or copy from host environment
+	Imports []cipkg.Generator
 }
 
 var cipdPackages = []ensure.PackageDef{}
@@ -68,9 +68,37 @@ const (
 	cipdVersionCPython = "version:2@3.8.10.chromium.24"
 )
 
+// Generate list of dependencies including all common components
+func dependencies(stdenv []cipkg.Generator, extra []utilities.BaseDependency) (deps []utilities.BaseDependency) {
+	for _, g := range stdenv {
+		deps = append(deps, utilities.BaseDependency{
+			Type:      cipkg.DepsBuildHost,
+			Generator: g,
+		})
+	}
+	deps = append(deps, extra...)
+
+	deps = append(deps,
+		utilities.BaseDependency{Type: cipkg.DepsBuildHost, Generator: common.Stdenv},
+		utilities.BaseDependency{Type: cipkg.DepsBuildHost, Generator: common.Git},
+		utilities.BaseDependency{Type: cipkg.DepsBuildHost, Generator: common.Python3},
+	)
+	for _, g := range common.Imports {
+		deps = append(deps, utilities.BaseDependency{
+			Type:      cipkg.DepsBuildHost,
+			Generator: g,
+		})
+	}
+	return
+}
+
 // Initialize the stdenv. If finder is nil, binaries will be imported from
 // PATH.
-func Init(finder builtins.FindBinaryFunc) (err error) {
+func Init(os string, finder builtins.FindBinaryFunc) (err error) {
+	if finder == nil {
+		finder = exec.LookPath
+	}
+
 	common.Git = &builtins.CIPDEnsure{
 		Name: "stdenv_git",
 		Ensure: ensure.File{
@@ -145,27 +173,21 @@ func Init(finder builtins.FindBinaryFunc) (err error) {
 		"uname",
 	}
 
-	// Optional posix tools
-	if runtime.GOOS == "linux" || runtime.GOOS == "darwin" {
-		posixUtils = append(posixUtils,
-			"cpio",
-			"egrep",
-			"fgrep",
-		)
-	}
-
-	if common.PosixUtils, err = builtins.FromPathBatch("posixUtils_import", finder, posixUtils...); err != nil {
-		return
-	}
-
 	// OS specified
-	switch runtime.GOOS {
+	switch os {
 	case "linux":
-		if common.Docker, err = builtins.FromPathBatch("docker_import", finder, "docker"); err != nil {
+		posixUtils = append(posixUtils, "cpio", "egrep", "fgrep")
+		if common.Imports, err = importLinux(finder, posixUtils...); err != nil {
 			return
 		}
 	case "darwin":
-		if common.Darwin, err = importDarwin(); err != nil {
+		posixUtils = append(posixUtils, "cpio", "egrep", "fgrep")
+		if common.Imports, err = importDarwin(finder, posixUtils...); err != nil {
+			return
+		}
+	case "windows":
+		posixUtils = append(posixUtils, "cygpath", "nproc")
+		if common.Imports, err = importWindows(finder, posixUtils...); err != nil {
 			return
 		}
 	}
@@ -173,7 +195,33 @@ func Init(finder builtins.FindBinaryFunc) (err error) {
 	return
 }
 
-func importDarwin() (cipkg.Generator, error) {
+func importLinux(finder builtins.FindBinaryFunc, bins ...string) (gs []cipkg.Generator, err error) {
+	// Import posix utilities
+	g, err := builtins.FromPathBatch("posix_import", finder, bins...)
+	if err != nil {
+		return nil, err
+	}
+	gs = append(gs, g)
+
+	// Import docker
+	g, err = builtins.FromPathBatch("docker_import", finder, "docker")
+	if err != nil {
+		return nil, err
+	}
+	gs = append(gs, g)
+
+	return
+}
+
+func importDarwin(finder builtins.FindBinaryFunc, bins ...string) (gs []cipkg.Generator, err error) {
+	// Import posix utilities
+	g, err := builtins.FromPathBatch("posix_import", finder, bins...)
+	if err != nil {
+		return nil, err
+	}
+	gs = append(gs, g)
+
+	// Import xcode directory
 	cmd := exec.Command("xcode-select", "--print-path")
 	out, err := cmd.Output()
 	if err != nil {
@@ -188,10 +236,17 @@ func importDarwin() (cipkg.Generator, error) {
 	}
 	ver := string(bytes.TrimSpace(out))
 
-	return &builtins.Import{
-		Name: "darwin_import",
+	gs = append(gs, &builtins.Import{
+		Name: "xcode_import",
 		Targets: []builtins.ImportTarget{
 			{Source: path, Destination: "Developer", Version: ver, Type: builtins.ImportDirectory},
+		},
+	})
+
+	// Import platform-specific tools
+	gs = append(gs, &builtins.Import{
+		Name: "darwin_import",
+		Targets: []builtins.ImportTarget{
 			{Source: "/usr/bin/codesign", Destination: "bin", Type: builtins.ImportExecutable},
 			{Source: "/usr/bin/sw_vers", Destination: "bin", Type: builtins.ImportExecutable},
 			{Source: "/usr/bin/xcode-select", Destination: "bin", Type: builtins.ImportExecutable},
@@ -209,7 +264,60 @@ func importDarwin() (cipkg.Generator, error) {
 			{Source: "/usr/bin/gcc", Destination: "bin", Type: builtins.ImportExecutable},
 			{Source: "/usr/bin/g++", Destination: "bin", Type: builtins.ImportExecutable},
 		},
-	}, nil
+	})
+
+	return
+}
+
+func importWindows(finder builtins.FindBinaryFunc, bins ...string) (gs []cipkg.Generator, err error) {
+	// Import posix utilities from MinGW
+	// We use bash.exe to locate where MinGW is installed.
+	path, err := finder("bash.exe")
+	if err != nil {
+		return nil, fmt.Errorf("failed to find MinGW: %w", err)
+	}
+	path = filepath.Dir(path)
+
+	g := &builtins.Import{Name: "posixUtils_import"}
+	for _, bin := range bins {
+		g.Targets = append(g.Targets, builtins.ImportTarget{
+			Source:      filepath.Join(path, bin+".exe"),
+			Destination: "bin",
+			Type:        builtins.ImportExecutable,
+		})
+	}
+	gs = append(gs, g)
+
+	// Copy windows sdk
+	vsDir := os.Getenv("VSINSTALLDIR")
+	if vsDir == "" {
+		return nil, fmt.Errorf("failed to find visual studio: VSINSTALLDIR not set")
+	}
+	vsFs := os.DirFS(vsDir)
+	mf, err := vsFs.Open("win_sdk/SDKManifest.xml")
+	if err != nil {
+		return nil, fmt.Errorf("failed to open sdk manifest: %w", err)
+	}
+	defer mf.Close()
+	ver, err := io.ReadAll(mf)
+	if err != nil {
+		return nil, fmt.Errorf("failed to read sdk manifest: %w", err)
+	}
+	gs = append(gs, &builtins.CopyFiles{
+		Name:    "winsdk_files",
+		Files:   vsFs,
+		Version: string(ver),
+	})
+
+	// Import platform-specific tools
+	g, err = builtins.FromPathBatch("windows_import", finder,
+		"attrib",
+		"cmd",
+		"where",
+	)
+	gs = append(gs, g)
+
+	return
 }
 
 type Generator struct {
@@ -230,13 +338,14 @@ func (g *Generator) fetchSource() (cipkg.Generator, string, error) {
 	// srcs to pointing to the location of source file(s), which will be expanded
 	// to absolute path by utilities.BaseGenerator.
 	name := fmt.Sprintf("%s_source", g.Name)
+	srcPath := fmt.Sprintf("{{.%s}}", name)
 	switch s := g.Source.(type) {
 	case *SourceGit:
 		return &utilities.BaseGenerator{
 			Name:    name,
-			Builder: "{{.stdenv_python3}}/bin/python3",
-			Args:    []string{"{{.git_source}}/git_archive.py", s.URL, s.Ref},
-			Env:     []string{"PATH={{.stdenv_git}}/bin"},
+			Builder: filepath.Join("{{.stdenv_python3}}", "bin", "python3"),
+			Args:    []string{"-I", "-B", filepath.Join("{{.git_source}}", "git_archive.py"), s.URL, s.Ref},
+			Env:     []string{"PATH=" + filepath.Join("{{.stdenv_git}}", "bin")},
 			Dependencies: append([]utilities.BaseDependency{
 				{Type: cipkg.DepsBuildHost, Generator: common.Git},
 				{Type: cipkg.DepsBuildHost, Generator: common.Python3},
@@ -247,7 +356,7 @@ func (g *Generator) fetchSource() (cipkg.Generator, string, error) {
 			}),
 			Version:  s.Version,
 			CacheKey: s.CacheKey,
-		}, fmt.Sprintf("srcs={{.%s}}/src.tar", name), nil
+		}, "srcs=" + filepath.Join(srcPath, "src.tar"), nil
 	case *SourceURLs:
 		urls := builtins.FetchURLs{
 			Name: name,
@@ -261,7 +370,7 @@ func (g *Generator) fetchSource() (cipkg.Generator, string, error) {
 				HashAlgorithm: u.HashAlgorithm,
 				HashString:    u.HashString,
 			})
-			srcs = append(srcs, fmt.Sprintf("{{.%s}}/%s", name, u.Filename))
+			srcs = append(srcs, filepath.Join(srcPath, u.Filename))
 		}
 		return &utilities.WithMetadata{
 			Generator: &urls,
