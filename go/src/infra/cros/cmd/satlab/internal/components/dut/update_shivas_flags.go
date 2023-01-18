@@ -13,7 +13,6 @@ import (
 	"infra/cmd/shivas/cmdhelp"
 	"infra/cmd/shivas/utils"
 	"infra/cros/cmd/satlab/internal/site"
-	"infra/libs/swarming"
 )
 
 // MakeUpdateShivasFlags serializes the command line arguments of updateDUT into a flagmap
@@ -55,9 +54,6 @@ func makeUpdateShivasFlags(c *updateDUT) flagmap {
 	}
 	if c.rpmOutlet != "" {
 		out["rpm-outlet"] = []string{c.rpmOutlet}
-	}
-	if c.deployTaskTimeout != 0 {
-		// Do nothing.
 	}
 	if len(c.deployTags) != 0 {
 		out["deploy-tags"] = []string{strings.Join(c.deployTags, ",")}
@@ -158,7 +154,6 @@ type shivasUpdateDUT struct {
 
 	// Deploy task inputs.
 	forceDeploy          bool
-	deployTaskTimeout    int64
 	deployTags           []string
 	forceDownloadImage   bool
 	forceInstallOS       bool
@@ -214,7 +209,6 @@ func registerUpdateShivasFlags(c *updateDUT) {
 	c.Flags.Var(utils.CSVString(&c.tags), "tags", "comma separated tags. You can only append new tags or delete all of them. "+cmdhelp.ClearFieldHelpText)
 	c.Flags.StringVar(&c.description, "desc", "", "description for the machine. "+cmdhelp.ClearFieldHelpText)
 
-	c.Flags.Int64Var(&c.deployTaskTimeout, "deploy-timeout", swarming.DeployTaskExecutionTimeout, "execution timeout for deploy task in seconds.")
 	c.Flags.BoolVar(&c.forceDeploy, "force-deploy", false, "forces a deploy task for all the updates.")
 	c.Flags.Var(utils.CSVString(&c.deployTags), "deploy-tags", "comma seperated tags for deployment task.")
 	c.Flags.BoolVar(&c.forceDownloadImage, "force-download-image", false, "force download image and stage usb if deploy task is run.")

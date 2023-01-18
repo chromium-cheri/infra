@@ -103,6 +103,8 @@ func (c *addDUT) innerRun(a subcommands.Application, args []string, env subcomma
 
 	c.qualifiedHostname = site.MaybePrepend(site.Satlab, dockerHostBoxIdentifier, c.hostname)
 	c.qualifiedRack = site.MaybePrepend(site.Satlab, dockerHostBoxIdentifier, c.rack)
+	// Fro easy track we check if servo is expected to be supported.
+	c.setupServoArguments(dockerHostBoxIdentifier)
 
 	if c.zone == "" {
 		c.zone = site.DefaultZone
