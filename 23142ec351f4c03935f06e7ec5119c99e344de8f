@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a032721_64bfb6d8",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/build_input_validation_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-01-18T23:44:12Z",
+      "side": 1,
+      "message": "Followed the recommended way to call this lib: http://go/luciexe/build#StartStep",
+      "parentUuid": "ea9e9185_b4614960",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 33
+      },
+      "revId": "23142ec351f4c03935f06e7ec5119c99e344de8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b9008e8_869c2f1a",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc6a0503_a634afb3",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/build_input_validation_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-01-18T23:44:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b9008e8_869c2f1a",
+      "range": {
+        "startLine": 69,
+        "startChar": 20,
+        "endLine": 69,
+        "endChar": 91
+      },
+      "revId": "23142ec351f4c03935f06e7ec5119c99e344de8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab05e3e9_18d438a2",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-01-17T21:13:06Z",
       "side": 1,
       "message": "Clean up by breaking this initialization into a separate line?",
+      "range": {
+        "startLine": 78,
+        "startChar": 55,
+        "endLine": 78,
+        "endChar": 158
+      },
+      "revId": "23142ec351f4c03935f06e7ec5119c99e344de8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c018a85f_50d583c8",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/parse_env_info_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-01-18T23:44:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab05e3e9_18d438a2",
       "range": {
         "startLine": 78,
         "startChar": 55,
@@ -116,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cd8e819_e191b5b8",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/configs/command_configs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-01-18T23:44:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee7e5b9a_9886d440",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 2
+      },
+      "revId": "23142ec351f4c03935f06e7ec5119c99e344de8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcb99751_c133f870",
@@ -139,6 +235,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99ce97b6_345b3b94",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/configs/supported_test_execution_configs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-01-18T23:44:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcb99751_c133f870",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 0
+      },
+      "revId": "23142ec351f4c03935f06e7ec5119c99e344de8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b72b0266_3e0e0f42",
@@ -152,6 +272,30 @@
       "writtenOn": "2023-01-17T21:13:06Z",
       "side": 1,
       "message": "Nit: more readable if you initialize the inputs for AbstractTestExecutionConfig and executedCommands as separate variables first then pass them in.",
+      "range": {
+        "startLine": 44,
+        "startChar": 57,
+        "endLine": 44,
+        "endChar": 211
+      },
+      "revId": "23142ec351f4c03935f06e7ec5119c99e344de8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33806e48_85bed610",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/configs/test_execution_configs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-01-18T23:44:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b72b0266_3e0e0f42",
       "range": {
         "startLine": 44,
         "startChar": 57,
