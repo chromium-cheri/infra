@@ -18,6 +18,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a185dfe2_b04e471a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-01-18T14:14:44Z",
+      "side": 1,
+      "message": "thanks for the review!",
+      "revId": "ee378102d828089042f1f1b5171feacfe2e6dc9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a55e5a2_417bf69a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-01-18T14:14:44Z",
+      "side": 1,
+      "message": "yeah, just an experiment. luckily this code is \"tested\" since the untar stuff all comes from our existing codebase and we\u0027ve been using it for years (and likely has its own tests that we should just port over).\n\nthat being said, yeah, this definitely needs more tests in general.",
+      "parentUuid": "17e2954d_ce6bfc3e",
+      "revId": "ee378102d828089042f1f1b5171feacfe2e6dc9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b97c4ead_4526dc95",
@@ -87,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "891ac720_1a121169",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-01-18T14:14:44Z",
+      "side": 1,
+      "message": "oops, yeah. I had to switch that to run it locally. will fix this.",
+      "parentUuid": "621c3905_60daa618",
+      "range": {
+        "startLine": 43,
+        "startChar": 48,
+        "endLine": 43,
+        "endChar": 69
+      },
+      "revId": "ee378102d828089042f1f1b5171feacfe2e6dc9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "dd3fbcfb_24b3f01f",
@@ -123,6 +182,30 @@
       "writtenOn": "2023-01-18T01:27:01Z",
       "side": 1,
       "message": "This one is not. It might be in the base image at some undetermined version. Ideally, for production things, the recipe should bootstrap it itself at a known version. It appears Fuchsia maintains a CIPD package with up-to-date clang https://chrome-infra-packages.appspot.com/p/fuchsia/third_party/clang/linux-amd64/+/ but I\u0027m not sure how appropriate it is to reference it.\n\n(Chromium carries clang via its DEPS mechanism IIRC and requires a python script to bootstrap it).\n\nDoesn\u0027t matter for the experiment.",
+      "range": {
+        "startLine": 119,
+        "startChar": 6,
+        "endLine": 119,
+        "endChar": 21
+      },
+      "revId": "ee378102d828089042f1f1b5171feacfe2e6dc9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d79e6418_537dc7e3",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-01-18T14:14:44Z",
+      "side": 1,
+      "message": "I think we expect to bake it into the image of our own machines. we update the C/C++ toolchain very rarely.",
+      "parentUuid": "1452133b_63d24c5f",
       "range": {
         "startLine": 119,
         "startChar": 6,
@@ -181,6 +264,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "46548e5d_de102ca5",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-01-18T14:14:44Z",
+      "side": 1,
+      "message": "got it, thanks for the context. I think for this purpose I\u0027ll just toss it. (but I\u0027ll write this down for later!)",
+      "parentUuid": "c2aa8dfe_0b455a2d",
+      "range": {
+        "startLine": 140,
+        "startChar": 16,
+        "endLine": 140,
+        "endChar": 53
+      },
+      "revId": "ee378102d828089042f1f1b5171feacfe2e6dc9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99930198_9f964c51",
         "filename": "go/src/infra/experimental/golangbuild/main.go",
         "patchSetId": 5
@@ -192,6 +299,30 @@
       "writtenOn": "2023-01-18T01:27:01Z",
       "side": 1,
       "message": "I think you can also use magic refs e.g. https://chromium.googlesource.com/infra/infra/+archive/refs/changes/26/4074826/5.tar.gz\n\nEither way, Gerrit people will possibly be grumpy about abusing tar.gz endpoint for cloning. Better to use git in conjunction with local git cache. Most objects won\u0027t change across CLs.\n\nDoesn\u0027t matter for the experiment.",
+      "range": {
+        "startLine": 218,
+        "startChar": 9,
+        "endLine": 218,
+        "endChar": 24
+      },
+      "revId": "ee378102d828089042f1f1b5171feacfe2e6dc9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db702deb_072eb2ef",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-01-18T14:14:44Z",
+      "side": 1,
+      "message": "nice. I\u0027ll switch to the magic refs.\n\nFTR we already use the +archive endpoint for this because we have machines without a reliable git (sadly). I suppose we should only use the endpoint on those machines (their CI volume is going to be way lower than e.g. linux/amd64).",
+      "parentUuid": "99930198_9f964c51",
       "range": {
         "startLine": 218,
         "startChar": 9,
