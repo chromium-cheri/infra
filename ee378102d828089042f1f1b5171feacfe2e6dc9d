@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17e2954d_ce6bfc3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-18T01:27:01Z",
+      "side": 1,
+      "message": "lgtm assuming it is an experiment\n\nfor the real thing it needs more structure and tests and stuff... TBH this looks somewhat scary compared to Python recipes (but Python recipes have lots of building blocks in place already, e.g. one line for untar instead of 130).",
+      "revId": "ee378102d828089042f1f1b5171feacfe2e6dc9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b97c4ead_4526dc95",
+        "filename": "go/src/infra/experimental/golangbuild/golangbuildpb/params.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-18T01:27:01Z",
+      "side": 1,
+      "message": "extra space 😊",
+      "range": {
+        "startLine": 17,
+        "startChar": 21,
+        "endLine": 17,
+        "endChar": 22
+      },
+      "revId": "ee378102d828089042f1f1b5171feacfe2e6dc9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e62f0f6_5fd53a96",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-18T01:27:01Z",
+      "side": 1,
+      "message": "This doesn\u0027t have gerritcodereview scope. Gerrit will not like the token (or perhaps will just ignore it).\n\n```\n... \u003d auth.NewAuthenticator(..., chromeinfra.SetDefaultAuthOptions(auth.Options{\n  Scopes: []string{\n    \"https://www.googleapis.com/auth/userinfo.email\",\n    \"https://www.googleapis.com/auth/gerritcodereview\",\n  },\n})\n```",
+      "range": {
+        "startLine": 43,
+        "startChar": 83,
+        "endLine": 43,
+        "endChar": 101
+      },
+      "revId": "ee378102d828089042f1f1b5171feacfe2e6dc9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "621c3905_60daa618",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-18T01:27:01Z",
+      "side": 1,
+      "message": "do you run this locally? If it is intended only for bots (that aren\u0027t suppose to ask users to do anything in the terminal), then better to use auth.SilentLogin.",
+      "range": {
+        "startLine": 43,
+        "startChar": 48,
+        "endLine": 43,
+        "endChar": 69
+      },
+      "revId": "ee378102d828089042f1f1b5171feacfe2e6dc9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd3fbcfb_24b3f01f",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-18T01:27:01Z",
+      "side": 1,
+      "message": "this one is guaranteed by Buildbucket https://chrome-internal.googlesource.com/infradata/config/+/refs/heads/main/configs/cr-buildbucket/settings.cfg#40",
+      "range": {
+        "startLine": 118,
+        "startChar": 6,
+        "endLine": 118,
+        "endChar": 9
+      },
+      "revId": "ee378102d828089042f1f1b5171feacfe2e6dc9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1452133b_63d24c5f",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-18T01:27:01Z",
+      "side": 1,
+      "message": "This one is not. It might be in the base image at some undetermined version. Ideally, for production things, the recipe should bootstrap it itself at a known version. It appears Fuchsia maintains a CIPD package with up-to-date clang https://chrome-infra-packages.appspot.com/p/fuchsia/third_party/clang/linux-amd64/+/ but I\u0027m not sure how appropriate it is to reference it.\n\n(Chromium carries clang via its DEPS mechanism IIRC and requires a python script to bootstrap it).\n\nDoesn\u0027t matter for the experiment.",
+      "range": {
+        "startLine": 119,
+        "startChar": 6,
+        "endLine": 119,
+        "endChar": 21
+      },
+      "revId": "ee378102d828089042f1f1b5171feacfe2e6dc9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fcdfab8_d812ab8f",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-18T01:27:01Z",
+      "side": 1,
+      "message": "Ensure files are supposed to be human-writable.\n\nIt is OK to just do\n\n```\nensureFileBuf :\u003d strings.NewReader(`infra/3pp/tools/go/${platform} version:2@1.19.3`)\n```",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 2
+      },
+      "revId": "ee378102d828089042f1f1b5171feacfe2e6dc9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2aa8dfe_0b455a2d",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-18T01:27:01Z",
+      "side": 1,
+      "message": "This is not an appropriate place to put this into.\n\nA builder can have 0 or more \"named caches\" defined in its configs. A named cache is basically a tuple (\u003clogical name\u003e, \u003cmount name\u003e). \"Logical name\" is ID of this cache in the list of all caches known to a bot, and it is also used during scheduling (a bot exposes a list of logical names of caches it has, the task gets matched to a bot with an existing cache). \"Mount name\" is a directory name **relative to the GetLUCIExe(ctx).GetCacheDir()** to expose the cache under.\n\nOne example of a named cache is the default per-builder cache:\n  \u003clogical name\u003e \u003d hash(full builder name)\n  \u003cmount name\u003e \u003d \"builder\"\n  \ni.e. each builder can put stuff into `filepath.Join(GetCacheDir(), \"builder\")` and it will be preserved across invocations of this builder (but other builders with different names won\u0027t see it, since \"builder\" is mounted to a cache with different logical name)\n\n(This is somewhat explained in https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/lucicfg/doc/README.md#swarming.cache).\n\nPutting stuff directly under GetCacheDir() will not do anything (this directory is wiped after every task). It is also undefined behavior, kind of.\n\nSo here I can see following possibilities:\n1. Use `GetCacheDir() + \"/builder/tools\"` as the root. Stuff there will be preserved across builds of a particular builder (and only it). \".../tools\" is to allow putting other things there (e.g. like caching the git checkout under \".../checkout\" or whatever).\n2. If you will have a lot of different builders that all need the same tools, then better to define a new named cache just for them (\u003clogical name\u003e \u003d \"tools\", \u003cmount name\u003e \u003d \"tools\") and reference it in configs of all builders. The recipe then can install stuff into `GetCacheDir() + \"/tools\"`.\n3. If caching is not important, avoid GetCacheDir() and just install stuff in some subdirectory of os.Getcwd(). It will be wiped after every build. But for CIPD packages specifically, there\u0027s also a bot-global CIPD package cache (it is part of the default functionality). It caches CIPD package files (which are zips). So \"cipd ensure\" will effectively just do unzipping with no network IO.",
+      "range": {
+        "startLine": 140,
+        "startChar": 16,
+        "endLine": 140,
+        "endChar": 53
+      },
+      "revId": "ee378102d828089042f1f1b5171feacfe2e6dc9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99930198_9f964c51",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-18T01:27:01Z",
+      "side": 1,
+      "message": "I think you can also use magic refs e.g. https://chromium.googlesource.com/infra/infra/+archive/refs/changes/26/4074826/5.tar.gz\n\nEither way, Gerrit people will possibly be grumpy about abusing tar.gz endpoint for cloning. Better to use git in conjunction with local git cache. Most objects won\u0027t change across CLs.\n\nDoesn\u0027t matter for the experiment.",
+      "range": {
+        "startLine": 218,
+        "startChar": 9,
+        "endLine": 218,
+        "endChar": 24
+      },
+      "revId": "ee378102d828089042f1f1b5171feacfe2e6dc9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
