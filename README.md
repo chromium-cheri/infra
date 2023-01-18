@@ -65,3 +65,4 @@ to autoformat new code.
 Added in A - should be A.1
 Added in A - should be in A.2
 
+Added in B
