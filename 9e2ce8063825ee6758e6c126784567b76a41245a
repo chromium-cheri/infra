@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3166e05_6dc96061",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/add_dut_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-18T23:45:23Z",
+      "side": 1,
+      "message": "i think this also deprecated.",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 78
+      },
+      "revId": "9e2ce8063825ee6758e6c126784567b76a41245a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fe735a5c_37f7b175",
         "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/add_dut_cmd.go",
         "patchSetId": 2
@@ -31,6 +54,52 @@
       "writtenOn": "2023-01-18T22:16:32Z",
       "side": 1,
       "message": "nit: misspelling/unclear",
+      "revId": "9e2ce8063825ee6758e6c126784567b76a41245a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c47fce7c_36a3505c",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/update_shivas_flags.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-18T23:45:23Z",
+      "side": 1,
+      "message": "these fields are deprecated.",
+      "range": {
+        "startLine": 214,
+        "startChar": 1,
+        "endLine": 217,
+        "endChar": 114
+      },
+      "revId": "9e2ce8063825ee6758e6c126784567b76a41245a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a120544_a3f98bd8",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/update_shivas_flags.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-18T23:45:23Z",
+      "side": 1,
+      "message": "please drop it lalso.",
+      "range": {
+        "startLine": 238,
+        "startChar": 1,
+        "endLine": 238,
+        "endChar": 89
+      },
       "revId": "9e2ce8063825ee6758e6c126784567b76a41245a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
