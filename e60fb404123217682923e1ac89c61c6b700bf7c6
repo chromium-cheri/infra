@@ -16,6 +16,24 @@
       "message": "LGTM but can you paste in some before/after crosfleet runs just to confirm all the tags we\u0027re no longer setting here still get applied from the new library?",
       "revId": "e60fb404123217682923e1ac89c61c6b700bf7c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3467ab9f_76d59c90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-01-18T15:38:50Z",
+      "side": 1,
+      "message": "resolved, runs in CL desc",
+      "parentUuid": "f9b1a142_957e8fe8",
+      "revId": "e60fb404123217682923e1ac89c61c6b700bf7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
