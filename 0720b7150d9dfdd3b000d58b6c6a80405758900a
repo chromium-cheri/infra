@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e97bbeb2_a6b3fa73",
+        "filename": "infra/config/dev.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-01-19T04:35:37Z",
+      "side": 1,
+      "message": "Do we need these steps?\n\nI think for now a simple builder (like http://cs/chops_infra_internal/infra/infra/config/dev.star;l\u003d297;rcl\u003d72f9de760e194453eb855f77b9cc5de70f68714f) should be good enough?",
+      "range": {
+        "startLine": 351,
+        "startChar": 0,
+        "endLine": 385,
+        "endChar": 10
+      },
+      "revId": "0720b7150d9dfdd3b000d58b6c6a80405758900a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a255826d_d22c9de9",
+        "filename": "infra/config/dev.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-01-19T04:35:37Z",
+      "side": 1,
+      "message": "change this to  \"schedule \u003d \"triggered\",  # triggered manually via Scheduler UI\"\n\nThen you could use https://luci-scheduler-dev.appspot.com/ to trigger it whenever you want.\n\nI expect this builder to be constantly failing at first, so I don\u0027t think it\u0027s a good idea to run it automatically every 10min.",
+      "range": {
+        "startLine": 387,
+        "startChar": 0,
+        "endLine": 387,
+        "endChar": 35
+      },
+      "revId": "0720b7150d9dfdd3b000d58b6c6a80405758900a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
