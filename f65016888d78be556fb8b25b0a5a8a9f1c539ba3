@@ -16,6 +16,23 @@
       "message": "Bump for review and approval",
       "revId": "f65016888d78be556fb8b25b0a5a8a9f1c539ba3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d359511_c24591df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-19T16:43:18Z",
+      "side": 1,
+      "message": "go.mod lgtm",
+      "revId": "f65016888d78be556fb8b25b0a5a8a9f1c539ba3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
