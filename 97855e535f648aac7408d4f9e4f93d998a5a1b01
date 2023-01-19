@@ -16,6 +16,24 @@
       "message": "Typically we do not delete the old version, we just add the new one.",
       "revId": "97855e535f648aac7408d4f9e4f93d998a5a1b01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f84f1f3e_d3965dd4",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1476,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-01-19T22:23:40Z",
+      "side": 1,
+      "message": "Whoops, I missed your comment explaining this. Seems reasonable.",
+      "parentUuid": "80f85773_9fb9affd",
+      "revId": "97855e535f648aac7408d4f9e4f93d998a5a1b01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
