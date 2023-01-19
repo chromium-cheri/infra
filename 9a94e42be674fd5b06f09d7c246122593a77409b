@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3b477b5_2ad59fb1",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2023-01-19T00:25:24Z",
+      "side": 1,
+      "message": "big nit: since the getter is called GetParentRevision, I\u0027d expect the var holding its return to be called \"parentRevision\"? Granted, base and parent are pretty interchangeable.",
+      "range": {
+        "startLine": 279,
+        "startChar": 2,
+        "endLine": 279,
+        "endChar": 14
+      },
+      "revId": "9a94e42be674fd5b06f09d7c246122593a77409b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11a1e819_22beab92",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2023-01-19T00:25:24Z",
+      "side": 1,
+      "message": "Not sure if it\u0027s kosher, but replace this with the `err` from the line above (since it\u0027s not getting checked)",
+      "range": {
+        "startLine": 301,
+        "startChar": 22,
+        "endLine": 301,
+        "endChar": 25
+      },
+      "revId": "9a94e42be674fd5b06f09d7c246122593a77409b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
