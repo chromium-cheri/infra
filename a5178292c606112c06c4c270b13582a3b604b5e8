@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ff507db_10ce415a",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/request_task_set.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-01-19T18:32:31Z",
+      "side": 1,
+      "message": "Is this like a start value that we will slowly reduce down to something that will actually start timing out suites?",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 44
+      },
+      "revId": "a5178292c606112c06c4c270b13582a3b604b5e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd991fa4_9b60a526",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/request_task_set.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-01-19T18:32:31Z",
+      "side": 1,
+      "message": "looks like we execute the same code below. may help avoiding repetition by making this a func?",
+      "range": {
+        "startLine": 243,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 194
+      },
+      "revId": "a5178292c606112c06c4c270b13582a3b604b5e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
