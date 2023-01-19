@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3542e0ea_3a1612c7",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-01-19T19:33:30Z",
+      "side": 1,
+      "message": "aesthetic nit: for a function with this much code I\u0027d rather extract it and get rid of a level of indentation.",
+      "revId": "1e1354436abc7211f7267b4626f64ea39fd80966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb20d8d5_3c54de30",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-01-19T19:33:30Z",
+      "side": 1,
+      "message": "What benefit is there to being picky? My understanding is that the CIPD package should be cached, so it should be harmless to do it every time?",
+      "revId": "1e1354436abc7211f7267b4626f64ea39fd80966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9257941_d5c68e03",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-01-19T19:33:30Z",
+      "side": 1,
+      "message": "TODO: make sure 1.17 still works, since it\u0027s our published minimum.",
+      "revId": "1e1354436abc7211f7267b4626f64ea39fd80966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a8fcae3_996f5aba",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-01-19T19:33:30Z",
+      "side": 1,
+      "message": "Wow, I had no idea that\u0027s what this is.",
+      "range": {
+        "startLine": 208,
+        "startChar": 102,
+        "endLine": 208,
+        "endChar": 119
+      },
+      "revId": "1e1354436abc7211f7267b4626f64ea39fd80966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "423c83ca_ceec35a8",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-01-19T19:33:30Z",
+      "side": 1,
+      "message": "Can at least do a shallow clone here, I think?",
+      "revId": "1e1354436abc7211f7267b4626f64ea39fd80966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80861fec_b7e8901e",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-01-19T19:33:30Z",
+      "side": 1,
+      "message": "Seems like we could use a helper for this stuff.",
+      "range": {
+        "startLine": 281,
+        "startChar": 0,
+        "endLine": 283,
+        "endChar": 33
+      },
+      "revId": "1e1354436abc7211f7267b4626f64ea39fd80966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a04a65b2_ea3872db",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-01-19T19:33:30Z",
+      "side": 1,
+      "message": "We don\u0027t want 200 specifically?",
+      "revId": "1e1354436abc7211f7267b4626f64ea39fd80966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
