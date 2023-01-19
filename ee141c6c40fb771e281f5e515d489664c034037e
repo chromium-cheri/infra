@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "995c2065_be8333de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-01-19T20:33:58Z",
+      "side": 1,
+      "message": "Could you provide some more information of how this fix related to linked bug(265995588)? I think most of actions in common close plan are not needed for deep_repair.",
+      "revId": "ee141c6c40fb771e281f5e515d489664c034037e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
