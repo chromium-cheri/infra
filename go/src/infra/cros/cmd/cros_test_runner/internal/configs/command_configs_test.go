@@ -49,5 +49,17 @@ func TestGetCommand_SupportedCmdType(t *testing.T) {
 		cmd, err = cmdConfig.GetCommand(commands.LoadDutTopologyCmdType, executors.InvServiceExecutorType)
 		So(cmd, ShouldNotBeNil)
 		So(err, ShouldBeNil)
+
+		cmd, err = cmdConfig.GetCommand(commands.CtrServiceStartAsyncCmdType, executors.CtrExecutorType)
+		So(cmd, ShouldNotBeNil)
+		So(err, ShouldBeNil)
+
+		cmd, err = cmdConfig.GetCommand(commands.CtrServiceStopCmdType, executors.CtrExecutorType)
+		So(cmd, ShouldNotBeNil)
+		So(err, ShouldBeNil)
+
+		cmd, err = cmdConfig.GetCommand(commands.GcloudAuthCmdType, executors.CtrExecutorType)
+		So(cmd, ShouldNotBeNil)
+		So(err, ShouldBeNil)
 	})
 }
