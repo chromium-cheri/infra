@@ -16,6 +16,24 @@
       "message": "LGTM. Considering that this is already an automated pipeline. Who is this warning for?",
       "revId": "af792eb51e4c4b05690f76ab4c8c41eef279673c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "075be501_8c8ee86b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-01-19T14:38:12Z",
+      "side": 1,
+      "message": "all of these fields are okay to expose to partners, so adding data to a \u003cmodel\u003e.star file with the current schema is okay\n\nthe goal here is to prevent the schema itself from drifting in a way that would introduce new fields unacceptable to expose",
+      "parentUuid": "571a5c13_4a2a6d32",
+      "revId": "af792eb51e4c4b05690f76ab4c8c41eef279673c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
