@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34a2e43a_0553d508",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-01-19T17:19:15Z",
+      "side": 1,
+      "message": "Every commit has a parent (except for the root commit), but this parent is specifically the base of the CL, so I think using base here makes sense.",
+      "parentUuid": "d3b477b5_2ad59fb1",
+      "range": {
+        "startLine": 279,
+        "startChar": 2,
+        "endLine": 279,
+        "endChar": 14
+      },
+      "revId": "9a94e42be674fd5b06f09d7c246122593a77409b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11a1e819_22beab92",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-01-19T00:25:24Z",
       "side": 1,
       "message": "Not sure if it\u0027s kosher, but replace this with the `err` from the line above (since it\u0027s not getting checked)",
+      "range": {
+        "startLine": 301,
+        "startChar": 22,
+        "endLine": 301,
+        "endChar": 25
+      },
+      "revId": "9a94e42be674fd5b06f09d7c246122593a77409b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22d67c08_22cd454a",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-01-19T17:19:15Z",
+      "side": 1,
+      "message": "That was an accidental omission, added in error checking.",
+      "parentUuid": "11a1e819_22beab92",
       "range": {
         "startLine": 301,
         "startChar": 22,
