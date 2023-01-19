@@ -8,11 +8,13 @@ import (
 	"fmt"
 	"infra/cros/cmd/cros_test_runner/internal/executors"
 	"infra/cros/cmd/cros_test_runner/internal/interfaces"
+	"infra/cros/cmd/cros_test_runner/internal/tools/crostoolrunner"
 )
 
 // ExecutorConfig represents executor configs.
 type ExecutorConfig struct {
 	InvServiceAddress string
+	Ctr               *crostoolrunner.CrosToolRunner
 
 	execsMap map[interfaces.ExecutorType]interfaces.ExecutorInterface
 }
@@ -38,6 +40,12 @@ func (cfg *ExecutorConfig) GetExecutor(execType interfaces.ExecutorType) (interf
 			invServiceAddress = cfg.InvServiceAddress
 		}
 		exec = executors.NewInvServiceExecutor(invServiceAddress)
+
+	case executors.CtrExecutorType:
+		if cfg.Ctr == nil {
+			return nil, fmt.Errorf("CrosToolRunner is nil!")
+		}
+		exec = executors.NewCtrExecutor(cfg.Ctr)
 
 	default:
 		return nil, fmt.Errorf("Executor type %s not supported in executor configs!", execType)
