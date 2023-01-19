@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5b8451c_1b726db5",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/inv_service_executor_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-01-19T21:36:43Z",
+      "side": 1,
+      "message": "shorten line length by initializing some of these params separately",
+      "range": {
+        "startLine": 179,
+        "startChar": 58,
+        "endLine": 179,
+        "endChar": 188
+      },
+      "revId": "fbbf8d180dc40f52954f384d1683b4462c00fce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cad6d51_39557526",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/mocked_services/inventory_service_mock.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-01-19T21:36:43Z",
+      "side": 1,
+      "message": "(sorry if i didn\u0027t catch this last CL.) Here and elsewhere in the CL, can you add line breaks to any comment that breaks the 80char limit?",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 100
+      },
+      "revId": "fbbf8d180dc40f52954f384d1683b4462c00fce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30d6b395_b22729a5",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/mocked_services/inventory_service_mock.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-01-19T21:36:43Z",
+      "side": 1,
+      "message": "here and elsewhere in this file, can you initialize this as a separate var to keep line length down?",
+      "range": {
+        "startLine": 94,
+        "startChar": 68,
+        "endLine": 94,
+        "endChar": 143
+      },
+      "revId": "fbbf8d180dc40f52954f384d1683b4462c00fce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd3cc298_a534d90d",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/mocked_services/inventory_service_mock.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-01-19T21:36:43Z",
+      "side": 1,
+      "message": "Here and elsewhere: do we know for sure ret will have two return values?\n\nI\u0027m not sure if you did, but if you wrote the code for m.ctrl.Call, it would be clearer if it returned multiple values into multiple vars, rather than a slice.",
+      "range": {
+        "startLine": 114,
+        "startChar": 32,
+        "endLine": 116,
+        "endChar": 26
+      },
+      "revId": "fbbf8d180dc40f52954f384d1683b4462c00fce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
