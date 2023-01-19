@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9b71b53_cf27640e",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-01-19T20:21:55Z",
+      "side": 1,
+      "message": "nit: let\u0027s put a comment here explaining that `names` field takes priority and `name` will only be checked when `names` are not provided.",
+      "range": {
+        "startLine": 649,
+        "startChar": 1,
+        "endLine": 649,
+        "endChar": 3
+      },
+      "revId": "6ab27f5bed01448c4d58e976f69713c39b015b94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
