@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b43b1c7e_e5b4c325",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-01-19T23:16:30Z",
+      "side": 1,
+      "message": "@vadimsh@chromium.org Seems like go.mod may be causing some problems?\n\n```\n--- FAIL: TestExtractCloudErrorCode (0.00s)\n    --- FAIL: TestExtractCloudErrorCode/403_cloud_error (0.00s)\npanic: cannot handle unexported field at {*googleapi.Error}.err:\n\t\"google.golang.org/api/googleapi\".Error\nconsider using cmpopts.EquateErrors to compare error values [recovered]\n\tpanic: cannot handle unexported field at {*googleapi.Error}.err:\n\t\"google.golang.org/api/googleapi\".Error\nconsider using cmpopts.EquateErrors to compare error values\n```",
+      "revId": "fb4dd3a75a01c8f6e23bbe69e9db6c317a02591b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
