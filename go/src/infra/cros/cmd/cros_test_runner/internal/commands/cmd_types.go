@@ -15,6 +15,11 @@ const (
 	InvServiceStopCmdType  interfaces.CommandType = "InvServiceStop"
 	LoadDutTopologyCmdType interfaces.CommandType = "LoadDutTopology"
 
+	// Ctr service related commands
+	CtrServiceStartAsyncCmdType interfaces.CommandType = "CtrServiceStartAsync"
+	CtrServiceStopCmdType       interfaces.CommandType = "CtrServiceStop"
+	GcloudAuthCmdType           interfaces.CommandType = "GcloudAuth"
+
 	// For testing purposes only
 	UnSupportedCmdType interfaces.CommandType = "UnSupportedCmd"
 )
