@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4266762_51a0ee58",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/request_task_set.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2023-01-19T22:03:22Z",
+      "side": 1,
+      "message": "Yeah, we currently don\u0027t have a solidified number for the limit on testing. I feel that 30 days worth of DUT time(per suite run) should never be hit.",
+      "parentUuid": "1ff507db_10ce415a",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 44
+      },
+      "revId": "a5178292c606112c06c4c270b13582a3b604b5e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd991fa4_9b60a526",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-01-19T18:32:31Z",
       "side": 1,
       "message": "looks like we execute the same code below. may help avoiding repetition by making this a func?",
+      "range": {
+        "startLine": 243,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 194
+      },
+      "revId": "a5178292c606112c06c4c270b13582a3b604b5e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c67dbe4_6a009092",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/request_task_set.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2023-01-19T22:03:22Z",
+      "side": 1,
+      "message": "Ack. Good call",
+      "parentUuid": "fd991fa4_9b60a526",
       "range": {
         "startLine": 243,
         "startChar": 0,
