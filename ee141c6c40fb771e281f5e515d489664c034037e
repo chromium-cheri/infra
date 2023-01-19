@@ -16,6 +16,24 @@
       "message": "Could you provide some more information of how this fix related to linked bug(265995588)? I think most of actions in common close plan are not needed for deep_repair.",
       "revId": "ee141c6c40fb771e281f5e515d489664c034037e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c009dde5_58b44e1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-19T20:59:11Z",
+      "side": 1,
+      "message": "The common plan just reduce duplicates and simplify maintenance. The main diff is update state for peripherals  which if not effect the state if everything is in the place. That is only dev version for testing which is not update states in UFS, so we safe for anything.",
+      "parentUuid": "995c2065_be8333de",
+      "revId": "ee141c6c40fb771e281f5e515d489664c034037e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
