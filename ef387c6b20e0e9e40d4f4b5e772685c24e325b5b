@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f1a3c788_1c208866",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/add_dut_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-01-19T18:37:18Z",
+      "side": 0,
+      "message": "i think we can delete this if we remove the CLI option and dont use it in the codebase",
+      "revId": "ef387c6b20e0e9e40d4f4b5e772685c24e325b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d52de5f_d117a72e",
         "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/update_shivas_flags.go",
         "patchSetId": 2
@@ -32,6 +49,40 @@
       "side": 0,
       "message": "It is removed automatically when deleting line 217, because that\u0027s the only line that uses it.",
       "parentUuid": "2d52de5f_d117a72e",
+      "revId": "ef387c6b20e0e9e40d4f4b5e772685c24e325b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4bae8c4_bc29c344",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/update_shivas_flags.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-01-19T18:37:18Z",
+      "side": 0,
+      "message": "if we remove the `paris` CLI option should we also remove this code?",
+      "revId": "ef387c6b20e0e9e40d4f4b5e772685c24e325b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f3d28ea_8607f112",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/update_shivas_flags.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-01-19T18:37:18Z",
+      "side": 0,
+      "message": "i think many of these fields can be deleted from the struct since we are removing from the options below",
       "revId": "ef387c6b20e0e9e40d4f4b5e772685c24e325b5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
