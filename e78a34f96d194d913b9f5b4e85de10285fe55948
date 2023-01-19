@@ -79,6 +79,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8a710519_13be6424",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/retry_modifier.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-01-19T23:09:29Z",
+      "side": 1,
+      "message": "as derek brought up in the chat, let\u0027s add if tags were provided in the request here. If not provided, we execute old logic.",
+      "range": {
+        "startLine": 29,
+        "startChar": 58,
+        "endLine": 29,
+        "endChar": 59
+      },
+      "revId": "e78a34f96d194d913b9f5b4e85de10285fe55948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "692d1935_a94f58a9",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/testrunner/build.go",
         "patchSetId": 1
