@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b842acd2_b714fb8e",
+        "filename": "go/src/infra/libs/skylab/gs/gs_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-01-20T22:15:37Z",
+      "side": 1,
+      "message": "needed as bumping the googleapis version introduces a new unexported field into `Error`. since this test is asserting that the error we extra \u003d\u003d the error we want, i think a full comparison is okay",
+      "revId": "398e697b62805f8c952074b6df63df57fe5ce6bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
