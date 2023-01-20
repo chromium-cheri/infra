@@ -102,6 +102,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ff28651d_767458ca",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/retry_modifier.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-01-20T17:09:30Z",
+      "side": 1,
+      "message": "http://go/crrv/c/4157551/2/go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go\n\nLooking at these changes I\u0027m fairly certain that the request doesn\u0027t have information on the tags. The tags got converted into test case ids in CTP recipe and the golang only knows about the test case ids. I think an alternative check would be if we check the length of the test list since old logic only ever sent one test over.\n\nLet me know your thoughts",
+      "parentUuid": "8a710519_13be6424",
+      "range": {
+        "startLine": 29,
+        "startChar": 58,
+        "endLine": 29,
+        "endChar": 59
+      },
+      "revId": "e78a34f96d194d913b9f5b4e85de10285fe55948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "692d1935_a94f58a9",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/testrunner/build.go",
         "patchSetId": 1
@@ -113,6 +137,30 @@
       "writtenOn": "2023-01-19T21:58:46Z",
       "side": 1,
       "message": "im pulling on this thread and not seeing where we reduce this number? Is there somewhere that ensures we don\u0027t just end up looking forever retrying?",
+      "range": {
+        "startLine": 288,
+        "startChar": 23,
+        "endLine": 288,
+        "endChar": 34
+      },
+      "revId": "e78a34f96d194d913b9f5b4e85de10285fe55948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "347ff31b_0ff19db8",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/testrunner/build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-01-20T17:09:30Z",
+      "side": 1,
+      "message": "http://cs/chromium_infra/go/src/infra/cmd/cros_test_platform/internal/execution/request_task_set.go;l\u003d251;rcl\u003d82a392a141d2cd7599293dac6faaaa4687a7dea6\n\nThis is where the retry counter is controlled. Before a retry it checks if the maximum retries has been reached, and after a retry it increments the counter",
+      "parentUuid": "692d1935_a94f58a9",
       "range": {
         "startLine": 288,
         "startChar": 23,
