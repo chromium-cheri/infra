@@ -591,6 +591,18 @@ func servoRepairPlan() *Plan {
 				},
 				ExecName: "servo_main_device_is_gcs",
 			},
+			"Is not C2D2": {
+				ExecName: "is_servo_c2d2",
+				ExecExtraArgs: []string{
+					"reverse:true",
+				},
+			},
+			"Is not servo_micro": {
+				ExecName: "is_servo_micro",
+				ExecExtraArgs: []string{
+					"reverse:true",
+				},
+			},
 			"Verify cr50 console": {
 				Docs: []string{
 					"Verify that Cr50 console is responsive.",
@@ -626,6 +638,8 @@ func servoRepairPlan() *Plan {
 					"Expect that cr50/GSC will required to set cr50 testlab is enabled.",
 				},
 				Conditions: []string{
+					"Is not C2D2",
+					"Is not servo_micro",
 					"Servo main device is GSC chip",
 				},
 				Dependencies: []string{
