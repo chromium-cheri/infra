@@ -16,6 +16,24 @@
       "message": "can you add tests for this?",
       "revId": "80e46926efc7fad919f0acdee71a690d42b6aeb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48d6ba6d_dc0ca00d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-01-20T20:41:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59df292b_d6fecbcf",
+      "revId": "80e46926efc7fad919f0acdee71a690d42b6aeb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
