@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03e52e57_b9f139ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1136059
+      },
+      "writtenOn": "2023-01-20T19:49:59Z",
+      "side": 1,
+      "message": "I forgot to check this, but it\u0027s wrong.\n\nGSC is google security chip. We have two types right now: cr50 and ti50\nCCD is case closed debugging provided by GSC chips (cr50 and ti50)\nOCD is open case debugging. C2D2, servo micro, servo v2, and servo v3 are used for OCD.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "23bd7bf46c72339f6d0953322cb8660311189e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
