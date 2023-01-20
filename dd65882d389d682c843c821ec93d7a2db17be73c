@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ddb2c2a_31ed6d54",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1136059
+      },
+      "writtenOn": "2023-01-20T15:34:19Z",
+      "side": 1,
+      "message": "Conditions can be is_servo_type_ccd. This only applies to ccd devices.",
+      "range": {
+        "startLine": 641,
+        "startChar": 0,
+        "endLine": 643,
+        "endChar": 37
+      },
+      "revId": "dd65882d389d682c843c821ec93d7a2db17be73c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
