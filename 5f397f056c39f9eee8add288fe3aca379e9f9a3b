@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc46667b_15c9fdde",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/common.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-01-20T05:11:33Z",
+      "side": 1,
+      "message": "Would this be another good use of build tags, since we already have separate files for each OS implementation? (i.e. just have one function \u0027import\u0027 that is defined in different ways)",
+      "revId": "5f397f056c39f9eee8add288fe3aca379e9f9a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
