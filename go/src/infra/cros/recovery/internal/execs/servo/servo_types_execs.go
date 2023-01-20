@@ -144,8 +144,6 @@ func mainDeviceIsGSCExec(ctx context.Context, info *execs.ExecInfo) error {
 	}
 	md := sType.MainDevice()
 	switch md {
-	case servo.C2D2:
-		fallthrough
 	case servo.CCD_CR50:
 		fallthrough
 	case servo.CCD_GSC:
