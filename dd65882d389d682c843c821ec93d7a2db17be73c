@@ -22,6 +22,30 @@
       },
       "revId": "dd65882d389d682c843c821ec93d7a2db17be73c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c96239ff_9fb7ea3b",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-20T17:54:48Z",
+      "side": 1,
+      "message": "yes, is_servo_type_ccd will check if servo_type contains `ccd_` but it will not check if servo has seconds child. I think the goal to avoid this check if we have ccd with c2d2|servo_micro as in that cases second can open testlab as needed. Am i got it right?",
+      "parentUuid": "3ddb2c2a_31ed6d54",
+      "range": {
+        "startLine": 641,
+        "startChar": 0,
+        "endLine": 643,
+        "endChar": 37
+      },
+      "revId": "dd65882d389d682c843c821ec93d7a2db17be73c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
