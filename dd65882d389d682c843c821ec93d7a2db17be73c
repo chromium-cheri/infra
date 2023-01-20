@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac9117f6_74606ff3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-20T18:28:34Z",
+      "side": 1,
+      "message": "I will repurpose this cl to just update exec function for future use",
+      "revId": "dd65882d389d682c843c821ec93d7a2db17be73c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ddb2c2a_31ed6d54",
@@ -62,6 +79,30 @@
       "side": 1,
       "message": "c2d2 and servo micro are always the primary devices. Maybe this should be main_device_is_ccd.",
       "parentUuid": "c96239ff_9fb7ea3b",
+      "range": {
+        "startLine": 641,
+        "startChar": 0,
+        "endLine": 643,
+        "endChar": 37
+      },
+      "revId": "dd65882d389d682c843c821ec93d7a2db17be73c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f7fd93d_4dd55c9e",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-20T18:28:34Z",
+      "side": 1,
+      "message": "after offline chat with Mary we found the issue and created cl go/crrv/c/4179139",
+      "parentUuid": "83f3cb9e_d8490ba5",
       "range": {
         "startLine": 641,
         "startChar": 0,
