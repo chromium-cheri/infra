@@ -110,6 +110,9 @@ func TestGetChromeOsDutTopology_single(t *testing.T) {
 						Model:       "model",
 					},
 				},
+				Location: &ufspb.Location{
+					Zone: ufspb.Zone_ZONE_SFO36_OS,
+				},
 			},
 			ManufacturingConfig: &manufacturing.ManufacturingConfig{
 				HwidComponent: []string{
@@ -233,6 +236,7 @@ func TestGetChromeOsDutTopology_single(t *testing.T) {
 						Port:    55,
 					},
 				},
+				DnsZone: "cr.sfo36.cr.dev",
 			},
 		},
 	}

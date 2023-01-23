@@ -206,6 +206,7 @@ func (inv *Inventory) makeChromeOsDutProto(di *deviceInfo) (*labapi.Dut, error) 
 		CacheServer: &labapi.CacheServer{
 			Address: cs,
 		},
+		DnsZone: getDNSZone(di.machine),
 	}, nil
 }
 
@@ -484,6 +485,17 @@ func getRPM(p *lab.Peripherals) *labapi.RPM {
 			// Currently the frontend_uri is the same for all rpm services in the lab.
 			ret.FrontendUri = "http://rpm-service:9999"
 		}
+	}
+	return ret
+}
+
+func getDNSZone(m *ufspb.Machine) string {
+	ret := ""
+	switch m.GetLocation().GetZone() {
+	case ufspb.Zone_ZONE_MTV97:
+		ret = "cros.chromium.org"
+	case ufspb.Zone_ZONE_SFO36_OS:
+		ret = "cr.sfo36.cr.dev"
 	}
 	return ret
 }
