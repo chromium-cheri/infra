@@ -124,6 +124,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3954e5e_14012722",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/retry_modifier.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-01-23T19:51:04Z",
+      "side": 1,
+      "message": "Updated with check for amount of test cases in a suite before using new logic",
+      "parentUuid": "ff28651d_767458ca",
+      "range": {
+        "startLine": 29,
+        "startChar": 58,
+        "endLine": 29,
+        "endChar": 59
+      },
+      "revId": "e78a34f96d194d913b9f5b4e85de10285fe55948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "992c63e6_94fb544a",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/retry_modifier.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-01-23T19:51:04Z",
+      "side": 1,
+      "message": "Updated, exposed a problem with the request nil checking, so implemented a fix for that as well.",
+      "parentUuid": "b14757b8_61b60e60",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 57
+      },
+      "revId": "e78a34f96d194d913b9f5b4e85de10285fe55948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "692d1935_a94f58a9",
