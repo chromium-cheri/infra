@@ -205,8 +205,7 @@ func crosClosePlan() *Plan {
 			},
 			"Failure count above threshold": {
 				Conditions: []string{
-					// Apply conditions in separate CL.
-					// "DUT state is not ready",
+					"DUT state is not ready",
 				},
 				Docs: []string{
 					"Check if the number of times the recovery task ",
