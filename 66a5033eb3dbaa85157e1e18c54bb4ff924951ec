@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aed858c2_3fdcf154",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2023-01-23T21:35:47Z",
+      "side": 1,
+      "message": "\u003e \"mulitple\" is a possible misspelling of \"multiple\".\n\nPlease fix.",
+      "parentUuid": "cfc5f169_55ba75e2",
+      "range": {
+        "startLine": 10,
+        "startChar": 44,
+        "endLine": 10,
+        "endChar": 52
+      },
+      "revId": "66a5033eb3dbaa85157e1e18c54bb4ff924951ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
