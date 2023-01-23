@@ -16,6 +16,24 @@
       "message": "not sure we need it as the chain show that we apply state change only if the DUT was in repair_failed state.",
       "revId": "42e4fccb8b098ad6cb8924011fdbe3a58c4e7699",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5707d409_a5f4a60c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-01-23T23:27:27Z",
+      "side": 1,
+      "message": "That is true, but I don\u0027t want to log incorrect information because that will make debugging more difficult.\n\nI think the cleanest way to do this is to insist that we only call `check...` in cases where we know the test is on its way to failing.",
+      "parentUuid": "baca0365_acf55b8b",
+      "revId": "42e4fccb8b098ad6cb8924011fdbe3a58c4e7699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
