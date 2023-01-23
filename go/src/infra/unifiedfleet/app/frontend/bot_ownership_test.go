@@ -82,3 +82,40 @@ func TestGetOwnershipData(t *testing.T) {
 		})
 	})
 }
+
+// Tests the RPC for listing ownership data
+func TestListOwnershipData(t *testing.T) {
+	t.Parallel()
+	ctx := encTestingContext()
+	tf, validate := newTestFixtureWithContext(ctx, t)
+	defer validate()
+	Convey("List Ownership Data for Bots", t, func() {
+		Convey("happy path", func() {
+			err := controller.ImportBotConfigs(ctx)
+			So(err, ShouldBeNil)
+			req := &api.ListOwnershipDataRequest{
+				PageSize: 10,
+			}
+
+			res, err := tf.Fleet.ListOwnershipData(ctx, req)
+
+			So(err, ShouldBeNil)
+			So(res, ShouldNotBeNil)
+			So(len(res.OwnershipData), ShouldEqual, 10)
+			So(res.NextPageToken, ShouldNotBeBlank)
+
+			// Get next set of entities
+			req = &api.ListOwnershipDataRequest{
+				PageSize:  10,
+				PageToken: res.NextPageToken,
+			}
+
+			res, err = tf.Fleet.ListOwnershipData(ctx, req)
+
+			So(err, ShouldBeNil)
+			So(res, ShouldNotBeNil)
+			So(len(res.OwnershipData), ShouldEqual, 1)
+			So(res.NextPageToken, ShouldBeBlank)
+		})
+	})
+}
