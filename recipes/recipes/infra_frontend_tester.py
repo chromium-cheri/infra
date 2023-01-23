@@ -55,7 +55,13 @@ def RunInfraInternalFrontendTests(api, env):
   # cwd = api.path['checkout'].join('path', 'to', 'ui', 'root')
   # RunFrontendTests(api, env, cwd, 'myapp')
   # `myapp` is the name that will show up in the step.
-  pass
+
+  # This variable defnies the base directory for app engine projects
+  app_engine_directory = 'go/src/infra_internal/appengine'
+
+  cwd = api.path['checkout'].join(app_engine_directory, 'testhaus', 'frontend',
+                                  'ui')
+  RunFrontendTests(api, env, cwd, 'testhaus')
 
 
 def RunInfraFrontendTests(api, env):
