@@ -16,6 +16,24 @@
       "message": "What are the commands we\u0027re using to generate these new hashes?",
       "revId": "4dddfac94e216811783fc1fe36cd66602d465e7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b16eb6b9_e1a015a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-01-23T20:35:41Z",
+      "side": 1,
+      "message": "Oh, literally `npm audit fix`",
+      "parentUuid": "0a6f4ac1_4d9044e5",
+      "revId": "4dddfac94e216811783fc1fe36cd66602d465e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
