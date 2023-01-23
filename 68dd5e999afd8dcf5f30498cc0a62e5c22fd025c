@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e80af15_02e48e97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-01-23T21:30:34Z",
+      "side": 1,
+      "message": "+1 in principle. Two things: 1) is it better to distribute an experimental tool like this a part of mallet? 2) Can we print the asset tag too if we know it?",
+      "revId": "68dd5e999afd8dcf5f30498cc0a62e5c22fd025c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
