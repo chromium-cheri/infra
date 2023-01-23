@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "edb1c053_71544b9b",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/retry_modifier.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-01-23T22:12:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4414f3eb_cd21fdd1",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 20
+      },
+      "revId": "b9b65a6da23f3f769009f7bcd4334ba9c30a0e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3648b1ba_8367cd96",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-01-23T20:03:44Z",
       "side": 1,
       "message": "Please use proto.equal from \"google.golang.org/protobuf/proto\" (official api to compare protos).",
+      "range": {
+        "startLine": 31,
+        "startChar": 37,
+        "endLine": 31,
+        "endChar": 110
+      },
+      "revId": "b9b65a6da23f3f769009f7bcd4334ba9c30a0e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "072be017_1f6209d1",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/retry_modifier.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-01-23T22:12:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3648b1ba_8367cd96",
       "range": {
         "startLine": 31,
         "startChar": 37,
