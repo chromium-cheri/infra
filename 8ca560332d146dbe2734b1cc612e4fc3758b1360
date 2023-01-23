@@ -22,6 +22,30 @@
       },
       "revId": "8ca560332d146dbe2734b1cc612e4fc3758b1360",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "505464d1_974a2558",
+        "filename": "go/src/infra/cros/recovery/internal/execs/metrics/metrics_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-01-23T23:25:01Z",
+      "side": 1,
+      "message": "Please check b:264309811 comment #14 . We have an example of one-too-many retries being run in prod.\n\nAnd the reason for that seems pretty clear, at every point, the count of repair failures corresponds to previous repair tasks that have failed and completed, which is not the policy that we want.",
+      "parentUuid": "60909872_f1796951",
+      "range": {
+        "startLine": 82,
+        "startChar": 1,
+        "endLine": 82,
+        "endChar": 57
+      },
+      "revId": "8ca560332d146dbe2734b1cc612e4fc3758b1360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
