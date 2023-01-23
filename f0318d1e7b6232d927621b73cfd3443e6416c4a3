@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06912558_93f7be2f",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/tests_execution_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-01-23T22:46:23Z",
+      "side": 1,
+      "message": "no camel_case 😭",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 60
+      },
+      "revId": "f0318d1e7b6232d927621b73cfd3443e6416c4a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71eef91a_821eed59",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/tests_execution_cmd_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-01-23T22:46:23Z",
+      "side": 1,
+      "message": "Just caught this issue, you might want to fix it more broadly in a separate CL since I now see it is also happening in previous ones:\n\n(1) package names should not be camel_case\n(2) test files should share the package they\u0027re testing, i.e. this should just be `package commands`",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 21
+      },
+      "revId": "f0318d1e7b6232d927621b73cfd3443e6416c4a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1316c0c_86e4ff9e",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/tests_execution_cmd_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-01-23T22:46:23Z",
+      "side": 1,
+      "message": "no camel_case 😭",
+      "range": {
+        "startLine": 17,
+        "startChar": 48,
+        "endLine": 19,
+        "endChar": 60
+      },
+      "revId": "f0318d1e7b6232d927621b73cfd3443e6416c4a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa666d60_0417f9ef",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/data/hwtest_statekeeper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-01-23T22:46:23Z",
+      "side": 1,
+      "message": "no camel_case 😭",
+      "range": {
+        "startLine": 8,
+        "startChar": 1,
+        "endLine": 8,
+        "endChar": 9
+      },
+      "revId": "f0318d1e7b6232d927621b73cfd3443e6416c4a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "481eea0a_3c448e5c",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_test_executor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-01-23T22:46:23Z",
+      "side": 1,
+      "message": "no camel_case 😭",
+      "range": {
+        "startLine": 9,
+        "startChar": 1,
+        "endLine": 9,
+        "endChar": 9
+      },
+      "revId": "f0318d1e7b6232d927621b73cfd3443e6416c4a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "375e8d47_54116137",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_test_executor_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-01-23T22:46:23Z",
+      "side": 1,
+      "message": "no camel_case 😭",
+      "range": {
+        "startLine": 14,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 9
+      },
+      "revId": "f0318d1e7b6232d927621b73cfd3443e6416c4a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
