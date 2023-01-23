@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4414f3eb_cd21fdd1",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/retry_modifier.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-01-23T20:03:44Z",
+      "side": 1,
+      "message": "nit: looks like we need a map for test results for this object. Will it be possible to create the map while constructing the object. That way we do not need to make a map filterTestsWithoutVerdictPassed on every iteration.",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 20
+      },
+      "revId": "b9b65a6da23f3f769009f7bcd4334ba9c30a0e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3648b1ba_8367cd96",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/retry_modifier.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-01-23T20:03:44Z",
+      "side": 1,
+      "message": "Please use proto.equal from \"google.golang.org/protobuf/proto\" (official api to compare protos).",
+      "range": {
+        "startLine": 31,
+        "startChar": 37,
+        "endLine": 31,
+        "endChar": 110
+      },
+      "revId": "b9b65a6da23f3f769009f7bcd4334ba9c30a0e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
