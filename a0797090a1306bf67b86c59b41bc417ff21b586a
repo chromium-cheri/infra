@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2592ae84_749f9be2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-01-23T22:39:35Z",
+      "side": 1,
+      "message": "re",
+      "revId": "a0797090a1306bf67b86c59b41bc417ff21b586a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06f03ad2_ca576220",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/common/constants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-01-23T22:39:35Z",
+      "side": 1,
+      "message": "are you gluing multiple of these constants together to form a whole file path? If so, misremembering which ones have leading/trailing `/`\u0027s and which ones don\u0027t can lead to bugs. Better to leave all leading/trailing `/`\u0027s off and use `path.Join` to take care of those.",
+      "range": {
+        "startLine": 15,
+        "startChar": 29,
+        "endLine": 15,
+        "endChar": 30
+      },
+      "revId": "a0797090a1306bf67b86c59b41bc417ff21b586a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4116a5d1_58f8ea9e",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/common/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-01-23T22:39:35Z",
+      "side": 1,
+      "message": "no camel_case 😭",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 15,
+        "endChar": 8
+      },
+      "revId": "a0797090a1306bf67b86c59b41bc417ff21b586a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1abbb88_c97e8af3",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/dut_service_start_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-01-23T22:39:35Z",
+      "side": 1,
+      "message": "no camel_case 😭",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "a0797090a1306bf67b86c59b41bc417ff21b586a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b11ad5a0_b0d5e20a",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/provision_install_cmd_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-01-23T22:39:35Z",
+      "side": 1,
+      "message": "line length 😭",
+      "range": {
+        "startLine": 71,
+        "startChar": 29,
+        "endLine": 72,
+        "endChar": 258
+      },
+      "revId": "a0797090a1306bf67b86c59b41bc417ff21b586a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "080b49b8_f8f788be",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/provision_service_start_cmd_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-01-23T22:39:35Z",
+      "side": 1,
+      "message": "line length 😭",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 279
+      },
+      "revId": "a0797090a1306bf67b86c59b41bc417ff21b586a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68057c28_14dd28ff",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/configs/container_configs_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-01-23T22:39:35Z",
+      "side": 1,
+      "message": "line length 😭",
+      "range": {
+        "startLine": 54,
+        "startChar": 8,
+        "endLine": 54,
+        "endChar": 161
+      },
+      "revId": "a0797090a1306bf67b86c59b41bc417ff21b586a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "592f5432_c7d352b4",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/configs/supported_test_execution_configs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-01-23T22:39:35Z",
+      "side": 1,
+      "message": "can this be a constant or var defined on the package?",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 36
+      },
+      "revId": "a0797090a1306bf67b86c59b41bc417ff21b586a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cd0a040_267f4d9b",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_dut_executor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-01-23T22:39:35Z",
+      "side": 1,
+      "message": "😭",
+      "range": {
+        "startLine": 12,
+        "startChar": 1,
+        "endLine": 13,
+        "endChar": 60
+      },
+      "revId": "a0797090a1306bf67b86c59b41bc417ff21b586a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22da95d5_e9af0dac",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_dut_executor_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-01-23T22:39:35Z",
+      "side": 1,
+      "message": "no camelcase",
+      "range": {
+        "startLine": 14,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "a0797090a1306bf67b86c59b41bc417ff21b586a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77e549b7_92055bce",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_provision_executor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-01-23T22:39:35Z",
+      "side": 1,
+      "message": "`testapi` maybe? No camel_case",
+      "range": {
+        "startLine": 12,
+        "startChar": 1,
+        "endLine": 12,
+        "endChar": 9
+      },
+      "revId": "a0797090a1306bf67b86c59b41bc417ff21b586a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af84c0a5_b0e3ebbf",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-01-23T22:39:35Z",
+      "side": 1,
+      "message": "line length is high (😭) and you might want to check for the key value to risk an error calling GetImages() if the container isn\u0027t found:\n```\nmetadataContainers :\u003d req.GetContainerMetadata().GetContainers()\nprimaryDutKey :\u003d req.GetPrimaryDut().GetContainerMetadataKey()\nprimaryDutContainer, ok :\u003d metadataContainers[primaryDutKey]\nif !ok {\n\t// handle error\n}\ncontainerImagesMap :\u003d primaryDutContainer.GetImages()\n``",
+      "range": {
+        "startLine": 55,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 124
+      },
+      "revId": "a0797090a1306bf67b86c59b41bc417ff21b586a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
