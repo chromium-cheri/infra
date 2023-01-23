@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9365d3e9_a0a05414",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-01-23T22:15:44Z",
+      "side": 1,
+      "message": "n",
+      "revId": "3d0d5741d0b58d865cb1322def0584ad29503011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc23fc5f_04b9dd83",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/common/cli_cmd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-01-23T22:15:44Z",
+      "side": 1,
+      "message": "Minor nit: seems like you can do without these? i.e.\n```\ncmd.Stderr \u003d \u0026bytes.Buffer{}\ncmd.Stdout \u003d \u0026bytes.Buffer{}\n```\nSeems like your way is slightly DRYer but since you\u0027re envoking se and so once each I am not sure it\u0027s any better. Up to you to keep it or not though.",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 24
+      },
+      "revId": "3d0d5741d0b58d865cb1322def0584ad29503011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "170234b0_fb59149c",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/common/file.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-01-23T22:15:44Z",
+      "side": 1,
+      "message": "simpler as an if/else unless you\u0027re going to add more cases?",
+      "range": {
+        "startLine": 170,
+        "startChar": 17,
+        "endLine": 177,
+        "endChar": 4
+      },
+      "revId": "3d0d5741d0b58d865cb1322def0584ad29503011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e37113d_d0611697",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/common/file.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-01-23T22:15:44Z",
+      "side": 1,
+      "message": "initialize at beginning of file so it can be exported if needed?",
+      "range": {
+        "startLine": 196,
+        "startChar": 1,
+        "endLine": 196,
+        "endChar": 32
+      },
+      "revId": "3d0d5741d0b58d865cb1322def0584ad29503011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da82f46d_6fd68510",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/common/server.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-01-23T22:15:44Z",
+      "side": 1,
+      "message": "saw a couple of these in this CL; common mistake that I do too: package names should be one word and not camel_case. Maybe just `testapi`?",
+      "range": {
+        "startLine": 12,
+        "startChar": 1,
+        "endLine": 12,
+        "endChar": 9
+      },
+      "revId": "3d0d5741d0b58d865cb1322def0584ad29503011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bc19ccd_3984d67e",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/tools/crostoolrunner/cros_tool_runner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-01-23T22:15:44Z",
+      "side": 1,
+      "message": "nit: remove these newlines so that all the types line up?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 0
+      },
+      "revId": "3d0d5741d0b58d865cb1322def0584ad29503011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
