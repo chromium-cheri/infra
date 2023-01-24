@@ -221,11 +221,10 @@ func crosClosePlan() *Plan {
 					"extra args.",
 				},
 				Conditions: []string{
-					"DUT state is repair_failed",
+					"DUT state is not ready",
+					"DUT state is not needs_replacement",
+					"DUT state is not needs_deploy",
 					"Failure count above threshold",
-					// Apply conditions in separate CL.
-					// "DUT state is not ready",
-					// "DUT state is not needs_replacement",
 				},
 				ExecName: "dut_set_state",
 				ExecExtraArgs: []string{
@@ -261,6 +260,16 @@ func crosClosePlan() *Plan {
 				ExecExtraArgs: []string{
 					"invert:true",
 					"state:needs_replacement",
+				},
+			},
+			"DUT state is not needs_deploy": {
+				Docs: []string{
+					`Check if the DUT state is anything other than "needs_deploy".`,
+				},
+				ExecName: "dut_state_match",
+				ExecExtraArgs: []string{
+					"invert:true",
+					"state:needs_deploy",
 				},
 			},
 			"DUT state is repair_failed": {
