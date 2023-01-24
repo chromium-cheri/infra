@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7add644a_4e72a49d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1377969
+      },
+      "writtenOn": "2023-01-24T01:36:25Z",
+      "side": 1,
+      "message": "have you tested this regex? I would prefer a positive and negative matcher. this is likely to fail closed",
+      "revId": "af21e93c79c53a79e7f443d245d4865b28f61e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
