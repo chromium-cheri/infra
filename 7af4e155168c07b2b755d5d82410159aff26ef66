@@ -16,6 +16,24 @@
       "message": "Are we still planning on using this? I think it makes the c2d2 and servo micro checks harder to understand, and I don\u0027t think we need it.",
       "revId": "7af4e155168c07b2b755d5d82410159aff26ef66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "200f877a_ca3cdd89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-24T17:31:43Z",
+      "side": 1,
+      "message": "yes, that is something we made as experiment and it can help in future. so just keep the options.",
+      "parentUuid": "7d6d861a_6ce7d66b",
+      "revId": "7af4e155168c07b2b755d5d82410159aff26ef66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
