@@ -67,7 +67,18 @@ func TestDutServiceStartCmd_ExtractDepsSuccess(t *testing.T) {
 
 	Convey("DutServiceStartCmd extract deps", t, func() {
 		ctx := context.Background()
-		dutTopo := &lab_api.DutTopology{Duts: []*lab_api.Dut{{CacheServer: &lab_api.CacheServer{Address: &lab_api.IpEndpoint{}}, DutType: &lab_api.Dut_Chromeos{Chromeos: &lab_api.Dut_ChromeOS{Ssh: &lab_api.IpEndpoint{}}}}}}
+		dutTopo := &lab_api.DutTopology{
+			Duts: []*lab_api.Dut{
+				{
+					CacheServer: &lab_api.CacheServer{Address: &lab_api.IpEndpoint{}},
+					DutType: &lab_api.Dut_Chromeos{
+						Chromeos: &lab_api.Dut_ChromeOS{
+							Ssh: &lab_api.IpEndpoint{},
+						},
+					},
+				},
+			},
+		}
 		sk := &data.HwTestStateKeeper{DutTopology: dutTopo}
 		ctrCipd := crostoolrunner.CtrCipdInfo{Version: "prod"}
 		ctr := &crostoolrunner.CrosToolRunner{CtrCipdInfo: ctrCipd}

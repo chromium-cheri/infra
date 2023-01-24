@@ -128,7 +128,13 @@ func TestProvisionServiceInstall(t *testing.T) {
 		exec.CrosProvisionServiceClient = mocked_client
 		wantResp := &test_api.InstallResponse{}
 		wantRespAnypb, _ := anypb.New(wantResp)
-		getMockedProvisionInstall(mocked_client).Return(&longrunning.Operation{Done: true, Result: &longrunning.Operation_Response{Response: wantRespAnypb}}, nil)
+		getMockedProvisionInstall(mocked_client).Return(&longrunning.Operation{
+			Done: true,
+			Result: &longrunning.Operation_Response{
+				Response: wantRespAnypb,
+			},
+		},
+			nil)
 		resp, err := exec.Install(ctx, &test_api.InstallRequest{})
 		So(err, ShouldBeNil)
 		So(resp, ShouldNotBeNil)
@@ -172,5 +178,7 @@ func TestProvisionServiceExecuteCommand(t *testing.T) {
 }
 
 func getMockedProvisionInstall(mockClient *mocked_services.MockGenericProvisionServiceClient) *gomock.Call {
-	return mockClient.EXPECT().Install(gomock.Any(), gomock.AssignableToTypeOf(&test_api.InstallRequest{}), gomock.Any())
+	return mockClient.EXPECT().Install(gomock.Any(),
+		gomock.AssignableToTypeOf(&test_api.InstallRequest{}),
+		gomock.Any())
 }

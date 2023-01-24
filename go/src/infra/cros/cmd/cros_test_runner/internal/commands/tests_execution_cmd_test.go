@@ -70,7 +70,19 @@ func TestTestsExecutionCmd_ExtractDepsSuccess(t *testing.T) {
 
 	Convey("TestsExecutionCmd extract deps", t, func() {
 		ctx := context.Background()
-		sk := &data.HwTestStateKeeper{CftTestRequest: &skylab_test_runner.CFTTestRequest{TestSuites: []*api.TestSuite{&test_api.TestSuite{}}}, DutTopology: &lab_api.DutTopology{Duts: []*lab_api.Dut{{}}}, DutServerAddress: &lab_api.IpEndpoint{}}
+		sk := &data.HwTestStateKeeper{
+			CftTestRequest: &skylab_test_runner.CFTTestRequest{
+				TestSuites: []*api.TestSuite{
+					&test_api.TestSuite{},
+				},
+			},
+			DutTopology: &lab_api.DutTopology{
+				Duts: []*lab_api.Dut{
+					{},
+				},
+			},
+			DutServerAddress: &lab_api.IpEndpoint{},
+		}
 		ctrCipd := crostoolrunner.CtrCipdInfo{Version: "prod"}
 		ctr := &crostoolrunner.CrosToolRunner{CtrCipdInfo: ctrCipd}
 		cont := containers.NewCrosTestTemplatedContainer("container/image/path", ctr)
@@ -93,7 +105,13 @@ func TestTestsExecutionCmd_UpdateSKSuccess(t *testing.T) {
 		exec := executors.NewCrosTestExecutor(cont)
 		cmd := commands.NewTestsExecutionCmd(exec)
 
-		wantTestResp := &test_api.CrosTestResponse{TestCaseResults: []*test_api.TestCaseResult{{TestCaseId: &test_api.TestCase_Id{}}}}
+		wantTestResp := &test_api.CrosTestResponse{
+			TestCaseResults: []*test_api.TestCaseResult{
+				{
+					TestCaseId: &test_api.TestCase_Id{},
+				},
+			},
+		}
 		wantTkoPublishSrcDir := "tko/src/dir"
 		cmd.TestResponses = wantTestResp
 		cmd.TkoPublishSrcDir = wantTkoPublishSrcDir

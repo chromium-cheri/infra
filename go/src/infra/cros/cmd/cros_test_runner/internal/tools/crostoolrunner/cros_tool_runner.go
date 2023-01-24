@@ -58,7 +58,10 @@ func (ctr *CrosToolRunner) StartCTRServer(ctx context.Context) error {
 	writer := step.Log("CTR Stdout")
 	cmdArgs := []string{}
 	if len(ctr.EnvVarsToPreserve) > 0 {
-		cmdArgs = append(cmdArgs, fmt.Sprintf("--preserve-env=%s", strings.Join(ctr.EnvVarsToPreserve, ",")))
+		cmdArgs = append(cmdArgs, fmt.Sprintf(
+			"--preserve-env=%s",
+			strings.Join(ctr.EnvVarsToPreserve, ","),
+		))
 	}
 	cmdArgs = append(cmdArgs, ctr.CtrPath, "server")
 	logging.Infof(ctx, "Starting CTR server...")
@@ -72,8 +75,8 @@ func (ctr *CrosToolRunner) StartCTRServer(ctx context.Context) error {
 	return nil
 }
 
-// StartCTRServerAsync starts the server asynchronously. This is necessary as we would want the server
-// to run in background.
+// StartCTRServerAsync starts the server asynchronously.
+// This is necessary as we would want the server to run in background.
 func (ctr *CrosToolRunner) StartCTRServerAsync(ctx context.Context) (err error) {
 	// Do not start a server if an existing server is running.
 	if ctr.wg != nil {
@@ -95,7 +98,9 @@ func (ctr *CrosToolRunner) StartCTRServerAsync(ctx context.Context) (err error) 
 }
 
 // ConnectToCTRServer connects to the CTR server in provided server address.
-func (ctr *CrosToolRunner) ConnectToCTRServer(ctx context.Context, serverAddress string) (test_api.CrosToolRunnerContainerServiceClient, error) {
+func (ctr *CrosToolRunner) ConnectToCTRServer(
+	ctx context.Context,
+	serverAddress string) (test_api.CrosToolRunnerContainerServiceClient, error) {
 	var err error
 	step, ctx := build.StartStep(ctx, fmt.Sprintf("CrosToolRunner: Connect to cros-tool-runner server"))
 	defer func() { step.End(err) }()
@@ -167,7 +172,9 @@ func (ctr *CrosToolRunner) StopCTRServer(ctx context.Context) error {
 // -- Container commands --
 
 // StartContainer starts a non-templated container using ctr client.
-func (ctr *CrosToolRunner) StartContainer(ctx context.Context, startContainerReq *test_api.StartContainerRequest) (*test_api.StartContainerResponse, error) {
+func (ctr *CrosToolRunner) StartContainer(
+	ctx context.Context,
+	startContainerReq *test_api.StartContainerRequest) (*test_api.StartContainerResponse, error) {
 	if startContainerReq == nil {
 		return nil, fmt.Errorf("start container request cannot be nil for start container command.")
 	}
@@ -195,7 +202,10 @@ func (ctr *CrosToolRunner) StartContainer(ctx context.Context, startContainerReq
 }
 
 // StartContainer starts a templated container using ctr client.
-func (ctr *CrosToolRunner) StartTemplatedContainer(ctx context.Context, startContainerReq *test_api.StartTemplatedContainerRequest) (*test_api.StartContainerResponse, error) {
+func (ctr *CrosToolRunner) StartTemplatedContainer(
+	ctx context.Context,
+	startContainerReq *test_api.StartTemplatedContainerRequest) (*test_api.StartContainerResponse, error) {
+
 	if startContainerReq == nil {
 		return nil, fmt.Errorf("start templated container request cannot be nil for start templated container command.")
 	}
@@ -244,7 +254,10 @@ func (ctr *CrosToolRunner) StopContainer(ctx context.Context, containerName stri
 }
 
 // GetContainer gets the container with provided name.
-func (ctr *CrosToolRunner) GetContainer(ctx context.Context, containerName string) (*test_api.GetContainerResponse, error) {
+func (ctr *CrosToolRunner) GetContainer(
+	ctx context.Context,
+	containerName string) (*test_api.GetContainerResponse, error) {
+
 	if containerName == "" {
 		return nil, fmt.Errorf("Cannot execute get container with empty container name.")
 	}
@@ -288,7 +301,9 @@ func (ctr *CrosToolRunner) GetContainer(ctx context.Context, containerName strin
 }
 
 // GcloudAuth does auth to the registry.
-func (ctr *CrosToolRunner) GcloudAuth(ctx context.Context, dockerFileLocation string) (*test_api.LoginRegistryResponse, error) {
+func (ctr *CrosToolRunner) GcloudAuth(
+	ctx context.Context,
+	dockerFileLocation string) (*test_api.LoginRegistryResponse, error) {
 	step, ctx := build.StartStep(ctx, fmt.Sprintf("CrosToolRunner: Auth Gcloud with user %s", Username))
 	var err error
 	defer func() { step.End(err) }()
@@ -299,7 +314,9 @@ func (ctr *CrosToolRunner) GcloudAuth(ctx context.Context, dockerFileLocation st
 
 	extension := test_api.LoginRegistryExtensions{}
 	if dockerFileLocation != "" {
-		extension = test_api.LoginRegistryExtensions{GcloudAuthServiceAccountArgs: []string{"--key-file", dockerFileLocation}}
+		extension = test_api.LoginRegistryExtensions{
+			GcloudAuthServiceAccountArgs: []string{"--key-file",
+				dockerFileLocation}}
 	}
 
 	loginReq := test_api.LoginRegistryRequest{Username: Username, Password: Password, Registry: ImageRegistry, Extensions: &extension}

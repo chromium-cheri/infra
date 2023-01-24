@@ -117,7 +117,13 @@ func TestTestServiceExecuteTests(t *testing.T) {
 		exec.CrosTestServiceClient = mocked_client
 		wantResp := &test_api.CrosTestResponse{}
 		wantRespAnypb, _ := anypb.New(wantResp)
-		getMockedExecuteTests(mocked_client).Return(&longrunning.Operation{Done: true, Result: &longrunning.Operation_Response{Response: wantRespAnypb}}, nil)
+		getMockedExecuteTests(mocked_client).Return(&longrunning.Operation{
+			Done: true,
+			Result: &longrunning.Operation_Response{
+				Response: wantRespAnypb,
+			},
+		},
+			nil)
 		resp, err := exec.ExecuteTests(ctx, &test_api.CrosTestRequest{})
 		So(err, ShouldBeNil)
 		So(resp, ShouldNotBeNil)
@@ -160,5 +166,7 @@ func TestTestServiceExecuteCommand(t *testing.T) {
 }
 
 func getMockedExecuteTests(mockClient *mocked_services.MockExecutionServiceClient) *gomock.Call {
-	return mockClient.EXPECT().RunTests(gomock.Any(), gomock.AssignableToTypeOf(&test_api.CrosTestRequest{}), gomock.Any())
+	return mockClient.EXPECT().RunTests(gomock.Any(),
+		gomock.AssignableToTypeOf(&test_api.CrosTestRequest{}),
+		gomock.Any())
 }

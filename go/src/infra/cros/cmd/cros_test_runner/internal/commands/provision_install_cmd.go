@@ -23,7 +23,10 @@ type ProvisionInstallCmd struct {
 }
 
 // ExtractDependencies extracts all the command dependencies from state keeper.
-func (cmd *ProvisionInstallCmd) ExtractDependencies(ctx context.Context, ski interfaces.StateKeeperInterface) error {
+func (cmd *ProvisionInstallCmd) ExtractDependencies(
+	ctx context.Context,
+	ski interfaces.StateKeeperInterface) error {
+
 	var err error
 	switch sk := ski.(type) {
 	case *data.HwTestStateKeeper:
@@ -40,7 +43,10 @@ func (cmd *ProvisionInstallCmd) ExtractDependencies(ctx context.Context, ski int
 	return nil
 }
 
-func (cmd *ProvisionInstallCmd) extractDepsFromHwTestStateKeeper(ctx context.Context, sk *data.HwTestStateKeeper) error {
+func (cmd *ProvisionInstallCmd) extractDepsFromHwTestStateKeeper(
+	ctx context.Context,
+	sk *data.HwTestStateKeeper) error {
+
 	var err error
 	if sk.CftTestRequest == nil || sk.CftTestRequest.GetPrimaryDut().GetProvisionState().GetSystemImage().GetSystemImagePath() == nil {
 		return fmt.Errorf("Cmd %q missing dependency: OsImagePath", cmd.GetCommandType())
@@ -62,7 +68,8 @@ func (cmd *ProvisionInstallCmd) extractDepsFromHwTestStateKeeper(ctx context.Con
 }
 
 func NewProvisionInstallCmd(executor interfaces.ExecutorInterface) *ProvisionInstallCmd {
-	cmd := &ProvisionInstallCmd{SingleCmdByExecutor: interfaces.NewSingleCmdByExecutor(ProvisonInstallCmdType, executor)}
+	singleCmdByExec := interfaces.NewSingleCmdByExecutor(ProvisonInstallCmdType, executor)
+	cmd := &ProvisionInstallCmd{SingleCmdByExecutor: singleCmdByExec}
 	cmd.ConcreteCmd = cmd
 	return cmd
 }
