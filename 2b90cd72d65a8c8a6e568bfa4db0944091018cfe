@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a16224c_608f5a87",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-01-24T06:53:07Z",
+      "side": 1,
+      "message": "Do we need py2 here?",
+      "revId": "2b90cd72d65a8c8a6e568bfa4db0944091018cfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
