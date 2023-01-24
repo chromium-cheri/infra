@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a9a5152_e8ed1d7c",
+        "filename": "go/src/infra/cros/recovery/config/config_cros.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-24T23:00:30Z",
+      "side": 1,
+      "message": "i think it need be applied instead line 229",
+      "range": {
+        "startLine": 208,
+        "startChar": 5,
+        "endLine": 210,
+        "endChar": 45
+      },
+      "revId": "b500d3502089772afd82ce37e2fbf2211ac2cbbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5673e615_3a98041e",
         "filename": "go/src/infra/cros/recovery/internal/execs/metrics/metrics_execs.go",
         "patchSetId": 3
