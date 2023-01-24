@@ -16,6 +16,24 @@
       "message": "+1 in principle. Two things: 1) is it better to distribute an experimental tool like this a part of mallet? 2) Can we print the asset tag too if we know it?",
       "revId": "68dd5e999afd8dcf5f30498cc0a62e5c22fd025c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2221a9d1_4f10f07a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-01-24T00:49:47Z",
+      "side": 1,
+      "message": "1) don\u0027t feel it\u0027s part of mallet, it\u0027s mature functionality that everyone can use. \n\n2) what do you mean by print asset tag? e.g. where to print?",
+      "parentUuid": "5e80af15_02e48e97",
+      "revId": "68dd5e999afd8dcf5f30498cc0a62e5c22fd025c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
