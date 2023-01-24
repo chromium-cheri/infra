@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35a9eca2_9e2765a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-24T23:45:07Z",
+      "side": 1,
+      "message": "All our Go code (appengine or not) is using go119 now, so this CL can be reattempted.",
+      "revId": "647f75fb50759699bb8aa57ab6f7cf56ccee2cb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd0f2b12_021dbe6e",
