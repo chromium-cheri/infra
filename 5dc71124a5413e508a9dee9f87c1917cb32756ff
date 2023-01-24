@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9703bbc_aade4592",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-24T23:14:03Z",
+      "side": 1,
+      "message": "LGTM % comments\n\nIs there another Cl to enable the action for labstations?",
+      "revId": "5dc71124a5413e508a9dee9f87c1917cb32756ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04433f59_a0844047",
+        "filename": "go/src/infra/cros/recovery/config/labstation_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-24T23:14:03Z",
+      "side": 1,
+      "message": "please add details of the doc if required. maybe bug for more details.",
+      "range": {
+        "startLine": 323,
+        "startChar": 7,
+        "endLine": 323,
+        "endChar": 9
+      },
+      "revId": "5dc71124a5413e508a9dee9f87c1917cb32756ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "507b861a_cc91133d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/labstation_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-24T23:14:03Z",
+      "side": 1,
+      "message": "t/check/checks/",
+      "range": {
+        "startLine": 135,
+        "startChar": 40,
+        "endLine": 135,
+        "endChar": 45
+      },
+      "revId": "5dc71124a5413e508a9dee9f87c1917cb32756ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcdbc04e_4c985b4e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/labstation_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-24T23:14:03Z",
+      "side": 1,
+      "message": "nit fyi: this can be done by cros_run_command with providing everything in the plan. that isnot proposal for any changes.",
+      "revId": "5dc71124a5413e508a9dee9f87c1917cb32756ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
