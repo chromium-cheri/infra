@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5673e615_3a98041e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/metrics/metrics_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-24T22:57:43Z",
+      "side": 1,
+      "message": "i think all of that is related of particular usage of the method and not related to the exec ion the first  place.\n\nplease only include details that current task will be counted additionally   included to target value.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 71
+      },
+      "revId": "b500d3502089772afd82ce37e2fbf2211ac2cbbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d0345be_67427732",
+        "filename": "go/src/infra/cros/recovery/internal/execs/metrics/metrics_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-24T22:57:43Z",
+      "side": 1,
+      "message": "nit proposal: \n```\n// The number of previous attempts do not include the current run.\n// To count the current run in the target count we apply +1.\n```",
+      "range": {
+        "startLine": 86,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 112
+      },
+      "revId": "b500d3502089772afd82ce37e2fbf2211ac2cbbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
