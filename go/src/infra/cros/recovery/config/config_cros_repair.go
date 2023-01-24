@@ -8,45 +8,18 @@ import (
 	"google.golang.org/protobuf/types/known/durationpb"
 )
 
+// go run ../../cmd/mallet/main.go config > /tr/plan &&  go run ../../cmd/mallet/main.go recovery -config /tr/plan -latest satlab-0wgtfqin2033836b-treeya-v41
 func crosRepairPlan() *Plan {
 	return &Plan{
 		CriticalActions: []string{
-			"Collect logs and crashinfo",
-			"Set state: repair_failed",
-			"dut_has_board_name",
-			"dut_has_model_name",
-			"Device is pingable",
-			// Critical actions above this line are linearized. See b:255051938 for details.
-			"Device is SSHable",
-			"Collect logs and crashinfo",
-			"Verify internal storage",
-			"Set dev_boot_usb is enabled",
-			"Check if last provision was good",
-			"Check if OS on required version for camerabox tablet",
-			"Python is present",
-			"Verify that device is not enrolled",
-			"Check power sources",
-			"Check TPM statuses",
-			"Read TPM ownership",
-			"Verify tmp_fwver is updated correctly",
-			"Verify tpm_kernver is updated correctly",
-			"Verify present of gsctool",
-			"Audit",
-			"Firmware validations",
-			"Login UI is up",
-			"Can list RW VPD Keys",
-			"Verify keys of RW_VPD",
-			"Verify RO_VPD sku_number",
-			"Verify RO_VPD data on DUT",
-			"Verify system info",
-			"Update Servo NIC mac address",
-			"Match provision labels",
-			"Backup CBI",
-			"Check CBI",
-			"Set state: ready",
-			"Update special device labels",
-			"Collect dmesg logs from DUT",
-			"Record type C status",
+			// "Device is SSHable",
+			// "Verify internal storage",
+			// "Set dev_boot_usb is enabled",
+			"Setup has servo info",
+			"Verify servod is responsive",
+			"test recovery by dut-control",
+			"test recovery by servod",
+			"dut-control image_usbkey_direction:dut_sees_usbkey",
 		},
 		Actions: crosRepairActions(),
 	}
@@ -54,6 +27,158 @@ func crosRepairPlan() *Plan {
 
 func crosRepairActions() map[string]*Action {
 	return map[string]*Action{
+		"test recovery by servod": {
+			Dependencies: []string{
+				"Cold reset by servo and wait for SSH",
+				"Device NOT booted from USB-drive",
+				"servo servo_pd_role:src",
+				// "servo image_usbkey_direction:servo_sees_usbkey",
+				"sleep:10",
+				"servo power_state:off",
+				"servo image_usbkey_direction:dut_sees_usbkey",
+				"servo servo_pd_role:snk",
+				"servo power_state:rec",
+				"Wait to be SSHable (normal boot)",
+				"Device booted from USB-drive",
+			},
+			ExecName:               "sample_pass",
+			RunControl:             RunControl_RUN_ONCE,
+			AllowFailAfterRecovery: true,
+		},
+		"test recovery by dut-control": {
+			Dependencies: []string{
+				"Cold reset by servo and wait for SSH",
+				"Device NOT booted from USB-drive",
+				"dut-control servo_pd_role:src",
+				// "dut-control image_usbkey_direction:servo_sees_usbkey",
+				"sleep:10",
+				"dut-control power_state:off",
+				"dut-control image_usbkey_direction:dut_sees_usbkey",
+				"dut-control servo_pd_role:snk",
+				"dut-control power_state:rec",
+				"Wait to be SSHable (normal boot)",
+				"Device booted from USB-drive",
+			},
+			ExecName:               "sample_pass",
+			RunControl:             RunControl_RUN_ONCE,
+			AllowFailAfterRecovery: true,
+		},
+		"servo power_state:off": {
+			ExecName: "servo_set",
+			ExecExtraArgs: []string{
+				"command:power_state",
+				"string_value:off",
+			},
+			RunControl:             RunControl_ALWAYS_RUN,
+			AllowFailAfterRecovery: true,
+		},
+		"servo power_state:rec": {
+			ExecName: "servo_set",
+			ExecExtraArgs: []string{
+				"command:power_state",
+				"string_value:rec",
+			},
+			RunControl:             RunControl_ALWAYS_RUN,
+			AllowFailAfterRecovery: true,
+		},
+		"servo servo_pd_role:snk": {
+			ExecName: "servo_set",
+			ExecExtraArgs: []string{
+				"command:servo_pd_role",
+				"string_value:snk",
+			},
+			RunControl:             RunControl_ALWAYS_RUN,
+			AllowFailAfterRecovery: true,
+		},
+		"servo servo_pd_role:src": {
+			ExecName: "servo_set",
+			ExecExtraArgs: []string{
+				"command:servo_pd_role",
+				"string_value:src",
+			},
+			RunControl:             RunControl_ALWAYS_RUN,
+			AllowFailAfterRecovery: true,
+		},
+		"servo image_usbkey_direction:servo_sees_usbkey": {
+			ExecName: "servo_set",
+			ExecExtraArgs: []string{
+				"command:image_usbkey_direction",
+				"string_value:servo_sees_usbkey",
+			},
+			RunControl:             RunControl_ALWAYS_RUN,
+			AllowFailAfterRecovery: true,
+		},
+		"servo image_usbkey_direction:dut_sees_usbkey": {
+			ExecName: "servo_set",
+			ExecExtraArgs: []string{
+				"command:image_usbkey_direction",
+				"string_value:dut_sees_usbkey",
+			},
+			RunControl:             RunControl_ALWAYS_RUN,
+			AllowFailAfterRecovery: true,
+		},
+		"sleep:10": {
+			ExecName: "sample_sleep",
+			ExecExtraArgs: []string{
+				"sleep:10",
+			},
+			RunControl:             RunControl_ALWAYS_RUN,
+			AllowFailAfterRecovery: true,
+		},
+		"dut-control power_state:off": {
+			ExecName: "cros_run_command",
+			ExecExtraArgs: []string{
+				"host:servo",
+				"command:dut-control power_state:off",
+			},
+			RunControl:             RunControl_ALWAYS_RUN,
+			AllowFailAfterRecovery: true,
+		},
+		"dut-control power_state:rec": {
+			ExecName: "cros_run_command",
+			ExecExtraArgs: []string{
+				"host:servo",
+				"command:dut-control power_state:rec",
+			},
+			RunControl:             RunControl_ALWAYS_RUN,
+			AllowFailAfterRecovery: true,
+		},
+		"dut-control servo_pd_role:snk": {
+			ExecName: "cros_run_command",
+			ExecExtraArgs: []string{
+				"host:servo",
+				"command:dut-control servo_pd_role:snk",
+			},
+			RunControl:             RunControl_ALWAYS_RUN,
+			AllowFailAfterRecovery: true,
+		},
+		"dut-control servo_pd_role:src": {
+			ExecName: "cros_run_command",
+			ExecExtraArgs: []string{
+				"host:servo",
+				"command:dut-control servo_pd_role:src",
+			},
+			RunControl:             RunControl_ALWAYS_RUN,
+			AllowFailAfterRecovery: true,
+		},
+		"dut-control image_usbkey_direction:servo_sees_usbkey": {
+			ExecName: "cros_run_command",
+			ExecExtraArgs: []string{
+				"host:servo",
+				"command:dut-control image_usbkey_direction:servo_sees_usbkey",
+			},
+			RunControl:             RunControl_ALWAYS_RUN,
+			AllowFailAfterRecovery: true,
+		},
+		"dut-control image_usbkey_direction:dut_sees_usbkey": {
+			ExecName: "cros_run_command",
+			ExecExtraArgs: []string{
+				"host:servo",
+				"command:dut-control image_usbkey_direction:dut_sees_usbkey",
+			},
+			RunControl:             RunControl_ALWAYS_RUN,
+			AllowFailAfterRecovery: true,
+		},
 		"Set state: ready": {
 			Docs: []string{
 				"The action set devices with state ready for the testing.",
