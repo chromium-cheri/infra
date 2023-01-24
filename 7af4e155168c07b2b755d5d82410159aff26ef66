@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d6d861a_6ce7d66b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1136059
+      },
+      "writtenOn": "2023-01-24T17:18:02Z",
+      "side": 1,
+      "message": "Are we still planning on using this? I think it makes the c2d2 and servo micro checks harder to understand, and I don\u0027t think we need it.",
+      "revId": "7af4e155168c07b2b755d5d82410159aff26ef66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
