@@ -16,6 +16,24 @@
       "message": "Is there a bug for this?",
       "revId": "0618f15d84ebb14f953b2b2acd40f486f8581000",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a181066_f4c9144c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-01-24T21:19:50Z",
+      "side": 1,
+      "message": "No, just something I realized while writing documentation for the bootstrapper.",
+      "parentUuid": "fe240d9e_ebd10d77",
+      "revId": "0618f15d84ebb14f953b2b2acd40f486f8581000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
