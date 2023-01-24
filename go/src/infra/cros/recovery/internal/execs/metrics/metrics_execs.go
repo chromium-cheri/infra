@@ -64,7 +64,7 @@ func metricsFoundAtLastTimeExec(ctx context.Context, info *execs.ExecInfo) error
 }
 
 // checkTaskFailuresExec counts the number of failed attempts (including the current attempt) and
-// sets the DUT state to `needs_manual_repair` if the threshold is reached or exceeded.
+// exits successfully if the threshold is reached or exceeded.
 //
 // This exec assumes that the current repair task is failing and *counts it towards the number of
 // currently-failing tasks*. Whenever it is called, care should be taken to exit early without
@@ -83,8 +83,11 @@ func checkTaskFailuresExec(ctx context.Context, info *execs.ExecInfo) error {
 	if err != nil {
 		return errors.Annotate(err, "check task failures").Err()
 	}
-	// We DO count the current repair attempt in the target.
-	// The number of current repair attempts is one more than the number of failures that have previously occurred.
+	// When determining whether we have reached or exceeded the target or not,
+	// we DO count the current repair attempt.
+	//
+	// The current repair attempt is not a previous repair attempt, therefore we
+	// must add one to the previous repair failure count.
 	repairFailedCount := previousRepairFailedCount + 1
 	if repairFailedCount >= repairFailedCountTarget {
 		log.Infof(ctx, "The number of repair attempts including current attempt %d reached or exceeded the threshold of %d", repairFailedCount, repairFailedCountTarget)

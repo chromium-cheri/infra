@@ -204,11 +204,6 @@ func crosClosePlan() *Plan {
 				AllowFailAfterRecovery: true,
 			},
 			"Failure count above threshold": {
-				Conditions: []string{
-					// Apply conditions in separate CL.
-					// "DUT state is not ready",
-					// "DUT state is not needs_replacement",
-				},
 				Docs: []string{
 					"Check if the number of times the recovery task ",
 					"has failed is greater than a threshold value or ",
@@ -228,6 +223,9 @@ func crosClosePlan() *Plan {
 				Conditions: []string{
 					"DUT state is repair_failed",
 					"Failure count above threshold",
+					// Apply conditions in separate CL.
+					// "DUT state is not ready",
+					// "DUT state is not needs_replacement",
 				},
 				ExecName: "dut_set_state",
 				ExecExtraArgs: []string{
