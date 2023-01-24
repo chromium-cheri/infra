@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ace147c6_fb139419",
+        "filename": "recipes/recipes/infra_frontend_tester.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-24T23:29:07Z",
+      "side": 1,
+      "message": "This isn\u0027t exactly analogous to the appengine directory in infra (which is not a subdir of the go directory).\n\nMaybe\n\n```\ntesthaus \u003d api.path[\u0027checkout\u0027].join(\u0027go\u0027, \u0027src\u0027, \u0027infra_internal\u0027, \u0027testhaus\u0027)\nRunFrontendTests(api, env, testhaus.join(\u0027frontend\u0027, \u0027ui\u0027), \u0027testhaus\u0027)\n```\n\n?",
+      "revId": "4dbc1037d3f889f712592d566ebfa540425383a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
