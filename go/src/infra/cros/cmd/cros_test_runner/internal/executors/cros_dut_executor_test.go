@@ -75,7 +75,14 @@ func TestDutServiceStart(t *testing.T) {
 		mocked_client := mocked_services.NewMockCrosToolRunnerContainerServiceClient(ctrl)
 		ctr.CtrClient = mocked_client
 		getMockedStartTemplatedContainer(mocked_client).Return(&test_api.StartContainerResponse{}, nil)
-		getMockedGetContainer(mocked_client).Return(&test_api.GetContainerResponse{Container: &test_api.Container{PortBindings: []*test_api.Container_PortBinding{{}}}}, nil)
+		getMockedGetContainer(mocked_client).Return(&test_api.GetContainerResponse{
+			Container: &test_api.Container{
+				PortBindings: []*test_api.Container_PortBinding{
+					{},
+				},
+			},
+		},
+			nil)
 		cont := containers.NewCrosDutTemplatedContainer("container/image/path", ctr)
 		exec := NewCrosDutExecutor(cont)
 		err := exec.Start(ctx, &lab_api.IpEndpoint{}, &lab_api.IpEndpoint{})
@@ -108,9 +115,13 @@ func TestDutServiceExecuteCommand(t *testing.T) {
 }
 
 func getMockedStartTemplatedContainer(mctrclient *mocked_services.MockCrosToolRunnerContainerServiceClient) *gomock.Call {
-	return mctrclient.EXPECT().StartTemplatedContainer(gomock.Any(), gomock.AssignableToTypeOf(&test_api.StartTemplatedContainerRequest{}), gomock.Any())
+	return mctrclient.EXPECT().StartTemplatedContainer(gomock.Any(),
+		gomock.AssignableToTypeOf(&test_api.StartTemplatedContainerRequest{}),
+		gomock.Any())
 }
 
 func getMockedGetContainer(mctrclient *mocked_services.MockCrosToolRunnerContainerServiceClient) *gomock.Call {
-	return mctrclient.EXPECT().GetContainer(gomock.Any(), gomock.AssignableToTypeOf(&test_api.GetContainerRequest{}), gomock.Any())
+	return mctrclient.EXPECT().GetContainer(gomock.Any(),
+		gomock.AssignableToTypeOf(&test_api.GetContainerRequest{}),
+		gomock.Any())
 }

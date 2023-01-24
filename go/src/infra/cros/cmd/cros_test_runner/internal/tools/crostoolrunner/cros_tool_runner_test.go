@@ -307,7 +307,17 @@ func TestGetContainer(t *testing.T) {
 		mocked_client := mocked_services.NewMockCrosToolRunnerContainerServiceClient(ctrl)
 		ctr.CtrClient = mocked_client
 
-		getMockedGetContainer(mocked_client).Return(&test_api.GetContainerResponse{Container: &test_api.Container{PortBindings: []*test_api.Container_PortBinding{{HostIp: "localhost", HostPort: 1234}}}}, nil)
+		getMockedGetContainer(mocked_client).Return(&test_api.GetContainerResponse{
+			Container: &test_api.Container{
+				PortBindings: []*test_api.Container_PortBinding{
+					{
+						HostIp:   "localhost",
+						HostPort: 1234,
+					},
+				},
+			},
+		},
+			nil)
 		resp, err := ctr.GetContainer(ctx, containerName)
 		So(err, ShouldBeNil)
 		So(resp, ShouldNotBeNil)
@@ -358,21 +368,36 @@ func TestGcloudAuth(t *testing.T) {
 }
 
 func getMockedShutdown(mctrclient *mocked_services.MockCrosToolRunnerContainerServiceClient) *gomock.Call {
-	return mctrclient.EXPECT().Shutdown(gomock.Any(), gomock.AssignableToTypeOf(&test_api.ShutdownRequest{}), gomock.Any())
+	return mctrclient.EXPECT().Shutdown(
+		gomock.Any(),
+		gomock.AssignableToTypeOf(&test_api.ShutdownRequest{}),
+		gomock.Any())
 }
 
 func getMockedStartContainer(mctrclient *mocked_services.MockCrosToolRunnerContainerServiceClient) *gomock.Call {
-	return mctrclient.EXPECT().StartContainer(gomock.Any(), gomock.AssignableToTypeOf(&test_api.StartContainerRequest{}), gomock.Any())
+	return mctrclient.EXPECT().StartContainer(
+		gomock.Any(),
+		gomock.AssignableToTypeOf(&test_api.StartContainerRequest{}),
+		gomock.Any())
 }
 
 func getMockedStartTemplatedContainer(mctrclient *mocked_services.MockCrosToolRunnerContainerServiceClient) *gomock.Call {
-	return mctrclient.EXPECT().StartTemplatedContainer(gomock.Any(), gomock.AssignableToTypeOf(&test_api.StartTemplatedContainerRequest{}), gomock.Any())
+	return mctrclient.EXPECT().StartTemplatedContainer(
+		gomock.Any(),
+		gomock.AssignableToTypeOf(&test_api.StartTemplatedContainerRequest{}),
+		gomock.Any())
 }
 
 func getMockedGetContainer(mctrclient *mocked_services.MockCrosToolRunnerContainerServiceClient) *gomock.Call {
-	return mctrclient.EXPECT().GetContainer(gomock.Any(), gomock.AssignableToTypeOf(&test_api.GetContainerRequest{}), gomock.Any())
+	return mctrclient.EXPECT().GetContainer(
+		gomock.Any(),
+		gomock.AssignableToTypeOf(&test_api.GetContainerRequest{}),
+		gomock.Any())
 }
 
 func getMockedLoginRegistry(mctrclient *mocked_services.MockCrosToolRunnerContainerServiceClient) *gomock.Call {
-	return mctrclient.EXPECT().LoginRegistry(gomock.Any(), gomock.AssignableToTypeOf(&test_api.LoginRegistryRequest{}), gomock.Any())
+	return mctrclient.EXPECT().LoginRegistry(
+		gomock.Any(),
+		gomock.AssignableToTypeOf(&test_api.LoginRegistryRequest{}),
+		gomock.Any())
 }

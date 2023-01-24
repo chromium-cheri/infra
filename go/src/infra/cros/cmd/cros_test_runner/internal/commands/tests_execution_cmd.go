@@ -27,7 +27,10 @@ type TestsExecutionCmd struct {
 }
 
 // ExtractDependencies extracts all the command dependencies from state keeper.
-func (cmd *TestsExecutionCmd) ExtractDependencies(ctx context.Context, ski interfaces.StateKeeperInterface) error {
+func (cmd *TestsExecutionCmd) ExtractDependencies(
+	ctx context.Context,
+	ski interfaces.StateKeeperInterface) error {
+
 	var err error
 	switch sk := ski.(type) {
 	case *data.HwTestStateKeeper:
@@ -45,7 +48,10 @@ func (cmd *TestsExecutionCmd) ExtractDependencies(ctx context.Context, ski inter
 }
 
 // UpdateStateKeeper updates the state keeper with info from the cmd.
-func (cmd *TestsExecutionCmd) UpdateStateKeeper(ctx context.Context, ski interfaces.StateKeeperInterface) error {
+func (cmd *TestsExecutionCmd) UpdateStateKeeper(
+	ctx context.Context,
+	ski interfaces.StateKeeperInterface) error {
+
 	var err error
 	switch sk := ski.(type) {
 	case *data.HwTestStateKeeper:
@@ -59,7 +65,10 @@ func (cmd *TestsExecutionCmd) UpdateStateKeeper(ctx context.Context, ski interfa
 	return nil
 }
 
-func (cmd *TestsExecutionCmd) extractDepsFromHwTestStateKeeper(ctx context.Context, sk *data.HwTestStateKeeper) error {
+func (cmd *TestsExecutionCmd) extractDepsFromHwTestStateKeeper(
+	ctx context.Context,
+	sk *data.HwTestStateKeeper) error {
+
 	if sk.CftTestRequest == nil || sk.CftTestRequest.GetTestSuites() == nil || len(sk.CftTestRequest.GetTestSuites()) == 0 {
 		return fmt.Errorf("Cmd %q missing dependency: TestSuites", cmd.GetCommandType())
 	}
@@ -86,7 +95,10 @@ func (cmd *TestsExecutionCmd) extractDepsFromHwTestStateKeeper(ctx context.Conte
 	return nil
 }
 
-func (cmd *TestsExecutionCmd) updateHwTestStateKeeper(ctx context.Context, sk *data.HwTestStateKeeper) error {
+func (cmd *TestsExecutionCmd) updateHwTestStateKeeper(
+	ctx context.Context,
+	sk *data.HwTestStateKeeper) error {
+
 	if cmd.TestResponses != nil {
 		sk.TestResponses = cmd.TestResponses
 	}
@@ -98,7 +110,8 @@ func (cmd *TestsExecutionCmd) updateHwTestStateKeeper(ctx context.Context, sk *d
 }
 
 func NewTestsExecutionCmd(executor interfaces.ExecutorInterface) *TestsExecutionCmd {
-	cmd := &TestsExecutionCmd{SingleCmdByExecutor: interfaces.NewSingleCmdByExecutor(TestsExecutionCmdType, executor)}
+	singleCmdByExec := interfaces.NewSingleCmdByExecutor(TestsExecutionCmdType, executor)
+	cmd := &TestsExecutionCmd{SingleCmdByExecutor: singleCmdByExec}
 	cmd.ConcreteCmd = cmd
 	return cmd
 }

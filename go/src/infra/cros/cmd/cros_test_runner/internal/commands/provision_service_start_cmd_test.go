@@ -69,7 +69,17 @@ func TestProvisionStartCmd_ExtractDepsSuccess(t *testing.T) {
 
 	Convey("ProvisionStartCmd extract deps", t, func() {
 		ctx := context.Background()
-		sk := &data.HwTestStateKeeper{CftTestRequest: &skylab_test_runner.CFTTestRequest{PrimaryDut: &skylab_test_runner.CFTTestRequest_Device{ProvisionState: &api.ProvisionState{}}}, DutTopology: &lab_api.DutTopology{Duts: []*lab_api.Dut{{}}}, DutServerAddress: &lab_api.IpEndpoint{}}
+		sk := &data.HwTestStateKeeper{
+			CftTestRequest: &skylab_test_runner.CFTTestRequest{
+				PrimaryDut: &skylab_test_runner.CFTTestRequest_Device{
+					ProvisionState: &api.ProvisionState{},
+				},
+			},
+			DutTopology: &lab_api.DutTopology{
+				Duts: []*lab_api.Dut{
+					{},
+				},
+			}, DutServerAddress: &lab_api.IpEndpoint{}}
 		ctrCipd := crostoolrunner.CtrCipdInfo{Version: "prod"}
 		ctr := &crostoolrunner.CrosToolRunner{CtrCipdInfo: ctrCipd}
 		cont := containers.NewCrosProvisionTemplatedContainer("container/image/path", ctr)
