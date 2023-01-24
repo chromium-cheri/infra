@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "980e972d_960a03f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-01-24T09:14:05Z",
+      "side": 1,
+      "message": "LGTM, kindly resolve the merge conflict, and merge. \n\nI have placed a comment that you may or may not want to accept, and it is fine with me either way.",
+      "revId": "99e4f35626334c9199c067b575efcd54c05d5328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b18c89f_71490762",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 2391,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-01-24T09:14:05Z",
+      "side": 1,
+      "message": "Does this need a doc-string?",
+      "revId": "99e4f35626334c9199c067b575efcd54c05d5328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
