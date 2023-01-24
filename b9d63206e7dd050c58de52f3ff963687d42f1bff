@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abc00370_a2728a0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-01-24T22:37:17Z",
+      "side": 1,
+      "message": "Per the PSA there will be some changes required to OAuth Client ID\u0027s. This won\u0027t be submitted until http://go/crrv/c/4189303 lands.",
+      "revId": "b9d63206e7dd050c58de52f3ff963687d42f1bff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
