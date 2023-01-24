@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f3096fb_2228b506",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-01-24T23:21:48Z",
+      "side": 1,
+      "message": "Not yet, that\u0027s will depends on result we get from canary pool.",
+      "parentUuid": "c9703bbc_aade4592",
+      "revId": "5dc71124a5413e508a9dee9f87c1917cb32756ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04433f59_a0844047",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-01-24T23:14:03Z",
       "side": 1,
       "message": "please add details of the doc if required. maybe bug for more details.",
+      "range": {
+        "startLine": 323,
+        "startChar": 7,
+        "endLine": 323,
+        "endChar": 9
+      },
+      "revId": "5dc71124a5413e508a9dee9f87c1917cb32756ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4490051c_b9fa0e65",
+        "filename": "go/src/infra/cros/recovery/config/labstation_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-01-24T23:21:48Z",
+      "side": 1,
+      "message": "Oh, somehow I forgot to fix this placeholder, thanks for point it out.",
+      "parentUuid": "04433f59_a0844047",
       "range": {
         "startLine": 323,
         "startChar": 7,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee3b517c_3054ebde",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/labstation_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-01-24T23:21:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "507b861a_cc91133d",
+      "range": {
+        "startLine": 135,
+        "startChar": 40,
+        "endLine": 135,
+        "endChar": 45
+      },
+      "revId": "5dc71124a5413e508a9dee9f87c1917cb32756ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fcdbc04e_4c985b4e",
@@ -77,6 +143,24 @@
       "writtenOn": "2023-01-24T23:14:03Z",
       "side": 1,
       "message": "nit fyi: this can be done by cros_run_command with providing everything in the plan. that isnot proposal for any changes.",
+      "revId": "5dc71124a5413e508a9dee9f87c1917cb32756ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efb02cb6_63f01fbb",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/labstation_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-01-24T23:21:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fcdbc04e_4c985b4e",
       "revId": "5dc71124a5413e508a9dee9f87c1917cb32756ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
