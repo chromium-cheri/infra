@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6375b959_b80370b6",
+        "filename": "3pp/automake/install.sh",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-01-24T04:47:14Z",
+      "side": 1,
+      "message": "Do you need to bump the patch_version for this change?",
+      "revId": "5f397f056c39f9eee8add288fe3aca379e9f9a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bc46667b_15c9fdde",
         "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/common.go",
         "patchSetId": 11
@@ -32,6 +49,24 @@
       "side": 1,
       "message": "Using build tags makes unit testing for other os more difficult. We are generating derivations with a mock executer regardless of the platform. This can\u0027t be done if these branches are behind build tags and in that case we have to guard tests to only be executed on their own platform.",
       "parentUuid": "bc46667b_15c9fdde",
+      "revId": "5f397f056c39f9eee8add288fe3aca379e9f9a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e6c47be_32f24be6",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/common.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-01-24T04:47:14Z",
+      "side": 1,
+      "message": "Makes sense, thanks.",
+      "parentUuid": "e936d497_05f65a60",
       "revId": "5f397f056c39f9eee8add288fe3aca379e9f9a3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
