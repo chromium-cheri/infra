@@ -64,6 +64,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e9c0ff0_f9de0fd7",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/common/file.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-01-24T19:01:28Z",
+      "side": 1,
+      "message": "Need select statement for channel blocking. It blocks until one of its cases can run.",
+      "parentUuid": "170234b0_fb59149c",
+      "range": {
+        "startLine": 170,
+        "startChar": 17,
+        "endLine": 177,
+        "endChar": 4
+      },
+      "revId": "3d0d5741d0b58d865cb1322def0584ad29503011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e37113d_d0611697",
@@ -87,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dffe909_e43cf473",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/common/file.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-01-24T19:01:28Z",
+      "side": 1,
+      "message": "Was not really using this function. Ended up deleting it here:",
+      "parentUuid": "7e37113d_d0611697",
+      "range": {
+        "startLine": 196,
+        "startChar": 1,
+        "endLine": 196,
+        "endChar": 32
+      },
+      "revId": "3d0d5741d0b58d865cb1322def0584ad29503011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da82f46d_6fd68510",
@@ -100,6 +148,30 @@
       "writtenOn": "2023-01-23T22:15:44Z",
       "side": 1,
       "message": "saw a couple of these in this CL; common mistake that I do too: package names should be one word and not camel_case. Maybe just `testapi`?",
+      "range": {
+        "startLine": 12,
+        "startChar": 1,
+        "endLine": 12,
+        "endChar": 9
+      },
+      "revId": "3d0d5741d0b58d865cb1322def0584ad29503011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b452027b_786a690a",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/common/server.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-01-24T19:01:28Z",
+      "side": 1,
+      "message": "Fixed here: http://go/crrv/c/4192051",
+      "parentUuid": "da82f46d_6fd68510",
       "range": {
         "startLine": 12,
         "startChar": 1,
