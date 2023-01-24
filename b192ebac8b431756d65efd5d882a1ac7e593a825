@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7acf5e25_50e8e0d2",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-01-24T23:38:50Z",
+      "side": 1,
+      "message": "This will panic if the type is wrong. Do we want to panic or just error out?",
+      "range": {
+        "startLine": 236,
+        "startChar": 9,
+        "endLine": 236,
+        "endChar": 33
+      },
+      "revId": "b192ebac8b431756d65efd5d882a1ac7e593a825",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5915df53_601c503d",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/fake/bots.cfg",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-01-24T23:38:50Z",
+      "side": 1,
+      "message": "Is it possible to make this change in a separate CL?",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 25
+      },
+      "revId": "b192ebac8b431756d65efd5d882a1ac7e593a825",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96cb2c8a_6a8dbec8",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/ownership.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-01-24T23:38:50Z",
+      "side": 1,
+      "message": "Can we get rid of the `field` variable and `return AssetType, nil` on success?",
+      "revId": "b192ebac8b431756d65efd5d882a1ac7e593a825",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
