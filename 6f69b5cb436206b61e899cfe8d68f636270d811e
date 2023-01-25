@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2baad9e_38b5dc34",
+        "filename": "go/src/infra/cros/recovery/config/config_cros.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-25T01:25:59Z",
+      "side": 1,
+      "message": "oh, just after reading i think we need exclude involving when state set to the needs_deploy state also.",
+      "range": {
+        "startLine": 224,
+        "startChar": 5,
+        "endLine": 224,
+        "endChar": 30
+      },
+      "revId": "6f69b5cb436206b61e899cfe8d68f636270d811e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
