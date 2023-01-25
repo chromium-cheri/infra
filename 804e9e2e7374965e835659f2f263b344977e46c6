@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e12a90f7_c9852b3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-25T19:04:59Z",
+      "side": 1,
+      "message": "Sorry again, i just. try to look to how we flow will go. The closing plan used for deploy/repair/audit tasks. if we look inside each task uses different states\n\nDeploy:\nunknown\nneeds_deploy\nneeds_replacement\n\nAudit:\nready\nneeds_manual_repair\n\nRepair:\nrepair_failed\nneeds_deploy\nneeds_replacement\n\n\nOther states\nreserved\nneeds_manual_attention\nneeds_repair\n\nthe previous state wa based on the fact tat repair always set state repair_failed first and then run any tasks on that, but with new option we need count all this cases or change the closing plan to be applied only for repair task.",
+      "revId": "804e9e2e7374965e835659f2f263b344977e46c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
