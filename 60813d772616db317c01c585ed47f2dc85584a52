@@ -16,6 +16,24 @@
       "message": "Nothing here that would be secret, and we should not log/expose?",
       "revId": "60813d772616db317c01c585ed47f2dc85584a52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4c0731e_984cc7c4",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest/atutil/atutil.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2023-01-25T23:56:32Z",
+      "side": 1,
+      "message": "No, it is printed out later also with missing information. This new log is to make sure, it has the missing information to begin with.",
+      "parentUuid": "8123a69b_ed679638",
+      "revId": "60813d772616db317c01c585ed47f2dc85584a52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
