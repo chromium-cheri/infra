@@ -7,6 +7,7 @@ package inventory
 import (
 	"context"
 	"fmt"
+	"strings"
 
 	"github.com/golang/protobuf/proto"
 	"go.chromium.org/luci/common/errors"
@@ -17,10 +18,11 @@ import (
 
 	ufspb "infra/unifiedfleet/api/v1/models"
 	ufsds "infra/unifiedfleet/app/model/datastore"
+	"infra/unifiedfleet/app/util"
 )
 
 // OwnershipDataKind is the datastore entity kind OwnershipData.
-const OwnershipDataKind string = "OwnershipData"
+const OwnershipDataKind string = "Ownership"
 
 // AssetType Machine
 const AssetTypeMachine string = "Machine"
@@ -84,6 +86,17 @@ func GetOwnershipData(ctx context.Context, name string) (*OwnershipDataEntity, e
 	return entity, nil
 }
 
+// ListOwnerships lists the owmerships
+// Does a query over Ownership entities. Returns up to pageSize entities, plus non-nil cursor (if
+// there are more results). pageSize must be positive.
+func ListOwnerships(ctx context.Context, pageSize int32, pageToken string, filterMap map[string][]interface{}, keysOnly bool) (res []OwnershipDataEntity, nextPageToken string, err error) {
+	q, err := ufsds.ListQuery(ctx, OwnershipDataKind, pageSize, pageToken, filterMap, keysOnly)
+	if err != nil {
+		return nil, "", err
+	}
+	return runListOwnershipQuery(ctx, q, pageSize, pageToken, keysOnly)
+}
+
 // ListHostsByIdPrefixSearch lists the hosts
 //
 // Does a query over OwnershipData entities using ID prefix.
@@ -119,4 +132,17 @@ func runListOwnershipQuery(ctx context.Context, query *datastore.Query, pageSize
 		nextPageToken = nextCur.String()
 	}
 	return
+}
+
+// GetOwnershipIndexedFieldName returns the index name
+func GetOwnershipIndexedFieldName(input string) (string, error) {
+	var field string
+	input = strings.TrimSpace(input)
+	switch strings.ToLower(input) {
+	case util.AssetType:
+		field = "AssetType"
+	default:
+		return "", status.Errorf(codes.InvalidArgument, "Invalid field name %s - field name for host are assettype", input)
+	}
+	return field, nil
 }
