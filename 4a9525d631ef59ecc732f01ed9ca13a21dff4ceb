@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06650a16_1ec08c08",
+        "filename": "go/src/infra/cros/recovery/config/config_cros.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-25T00:19:58Z",
+      "side": 1,
+      "message": "please keep then in order as first we need check the state to see if we need run that check. We need set first light actions to reduce time for execution\n```\n\"DUT state is not ready\",\n\"DUT state is not needs_replacement\",\n\"Failure count above threshold\",\n```\n\nwe do not need `\"DUT state is repair_failed\",` as we replacing it with new actions",
+      "range": {
+        "startLine": 224,
+        "startChar": 6,
+        "endLine": 228,
+        "endChar": 0
+      },
+      "revId": "4a9525d631ef59ecc732f01ed9ca13a21dff4ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
