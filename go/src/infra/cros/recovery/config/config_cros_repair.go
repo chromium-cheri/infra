@@ -154,7 +154,7 @@ func crosRepairActions() map[string]*Action {
 				"Cold reset by servo and wait for SSH",
 				"Cr50 reset by servo wait for SSH",
 				"Trigger kernel panic to reset the whole board and try ssh to DUT",
-				"Update FW from fw-image by servo and reboot",
+				"Update FW with GBB 0x18 by servo and wait for ping",
 				"Install OS in recovery mode by booting from servo USB-drive",
 				"Download and install OS in DEV mode using USB-drive",
 				"Reset power using servo if booted from USB",
