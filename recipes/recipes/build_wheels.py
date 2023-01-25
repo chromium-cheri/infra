@@ -21,6 +21,7 @@ DEPS = [
     'recipe_engine/buildbucket',
     'recipe_engine/context',
     'recipe_engine/file',
+    'recipe_engine/golang',
     'recipe_engine/json',
     'recipe_engine/path',
     'recipe_engine/platform',
@@ -52,10 +53,18 @@ PROPERTIES = {
             kind=bool,
             default=False,
         ),
+    'experimental':
+        Property(
+            help=("If true, wheels are built in a sub-build that runs a "
+                  "luciexe binary."),
+            kind=bool,
+            default=False,
+        ),
 }
 
 
-def RunSteps(api, platforms, dry_run, rebuild):
+# TODO: Add experimental flag to configured properties.json for tryjobs
+def RunSteps(api, platforms, dry_run, rebuild, experimental):
   solution_path = api.path['cache'].join('builder', 'build_wheels')
   api.file.ensure_directory("init cache if it doesn't exist", solution_path)
   try:
@@ -153,8 +162,47 @@ def RunSteps(api, platforms, dry_run, rebuild):
       for wheel in wheels:
         args.extend(['--wheel', wheel])
 
-    api.step('dockerbuild',
-             ['vpython3', '-m', 'infra.tools.dockerbuild'] + args)
+    if experimental:
+      # TODO: Remove for swarming
+      # Copy over entire infra directory to replace the checkout repo.
+      # This is a workaround for local testing, so experimental/buildwheel
+      # can be found even when not part of a previous revision.
+      # TODO: checkout go/src/infra/experimental instead of cp
+      api.step("copy directory over into checkout)", [
+          'cp', '-r', '/usr/local/google/home/ranijiang/chrome_infra/infra/' +
+          'go/src/infra/experimental/buildwheel/',
+          '/usr/local/google/home/ranijiang/chrome_infra/infra/' +
+          'recipes-py/workdir/cache/builder/build_wheels/infra/' +
+          'go/src/infra/experimental/'
+      ])
+
+      # Use Golang recipe module
+      # This module ensures Golang itself is available in the environment
+      # TODO: update golang version to match cipd version (automatic?)
+      with api.golang(version='1.19.5'):
+
+        go_path = solution_path.join('infra', 'go', 'src', 'infra')
+        build_path = go_path.join("experimental", "buildwheel")
+
+        tmp_binary_path = api.path.mkdtemp('.goexe').join('buildwheel')
+
+        # We build the binary rather than directly running the script as luciexe
+        # inserts an --output flag after the first command-line space-separated
+        # word i.e. `go run` -> `go --output ...`
+        with api.context(cwd=go_path):
+          api.step('build go build_wheel binary',
+                   ['go', 'build', '-o', tmp_binary_path, build_path])
+
+        with api.context(cwd=solution_path.join('infra')):
+          ret = api.step.sub_build(
+              'launch luciexe binary for dockerbuild',
+              [tmp_binary_path] + ['--'] + args,
+              api.buildbucket.build,
+              output_path=api.path['cleanup'].join('build.json'))
+
+    else:
+      api.step('dockerbuild',
+               ['vpython3', '-m', 'infra.tools.dockerbuild'] + args)
 
 
 @contextmanager
