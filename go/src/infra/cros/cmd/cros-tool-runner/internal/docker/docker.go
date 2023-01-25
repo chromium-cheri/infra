@@ -435,7 +435,7 @@ func droneName() string {
 	if err != nil {
 		droneName = "NOT_FOUND"
 	}
-	log.Printf("Drone name used for metrics: %s", droneName)
+	log.Printf("INFORMATIONAL: Drone name used for metrics: %s", droneName)
 	return droneName
 }
 
