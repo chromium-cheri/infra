@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81455d66_4ad104a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-01-25T03:19:27Z",
+      "side": 1,
+      "message": "The +1 is revoked because of a non-trivial rebase (caused by go.mod/go.sum). Do you mind take another look?\n\nAlso we still have to fix try-job for git first :(",
+      "revId": "1fa371b88e33373555cf6f5391104d377499c91c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
