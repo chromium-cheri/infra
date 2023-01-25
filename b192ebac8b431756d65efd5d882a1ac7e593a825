@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "817dcab5_fdfb9c6a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-01-25T01:34:38Z",
+      "side": 1,
+      "message": "The only way this will panic is if we got the wrong proto message from the datastore which should never happen. So I guess letting it panic is ok/better.",
+      "parentUuid": "7acf5e25_50e8e0d2",
+      "range": {
+        "startLine": 236,
+        "startChar": 9,
+        "endLine": 236,
+        "endChar": 33
+      },
+      "revId": "b192ebac8b431756d65efd5d882a1ac7e593a825",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5915df53_601c503d",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c58bf7a2_2f76e33f",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/fake/bots.cfg",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-01-25T01:34:38Z",
+      "side": 1,
+      "message": "Will do",
+      "parentUuid": "5915df53_601c503d",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 25
+      },
+      "revId": "b192ebac8b431756d65efd5d882a1ac7e593a825",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96cb2c8a_6a8dbec8",
@@ -60,6 +108,24 @@
       "writtenOn": "2023-01-24T23:38:50Z",
       "side": 1,
       "message": "Can we get rid of the `field` variable and `return AssetType, nil` on success?",
+      "revId": "b192ebac8b431756d65efd5d882a1ac7e593a825",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f8ae608_8b7bff7d",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/ownership.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-01-25T01:34:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96cb2c8a_6a8dbec8",
       "revId": "b192ebac8b431756d65efd5d882a1ac7e593a825",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
