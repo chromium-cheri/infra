@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8123a69b_ed679638",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest/atutil/atutil.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1529142
+      },
+      "writtenOn": "2023-01-25T23:52:48Z",
+      "side": 1,
+      "message": "Nothing here that would be secret, and we should not log/expose?",
+      "revId": "60813d772616db317c01c585ed47f2dc85584a52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
