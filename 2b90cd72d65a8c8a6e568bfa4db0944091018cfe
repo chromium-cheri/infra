@@ -16,6 +16,24 @@
       "message": "Do we need py2 here?",
       "revId": "2b90cd72d65a8c8a6e568bfa4db0944091018cfe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "280006dd_87381185",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-01-25T00:51:58Z",
+      "side": 1,
+      "message": "It is used as part of the CIPD package name. I\u0027d rather not change it for existing wheels especially for a minor version update.",
+      "parentUuid": "2a16224c_608f5a87",
+      "revId": "2b90cd72d65a8c8a6e568bfa4db0944091018cfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
