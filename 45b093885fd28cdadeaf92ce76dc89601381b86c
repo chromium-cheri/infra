@@ -16,6 +16,46 @@
       "message": "Otabek, can you please review this?",
       "revId": "45b093885fd28cdadeaf92ce76dc89601381b86c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b099289_df1295a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-25T17:47:13Z",
+      "side": 1,
+      "message": "I think previous option is more effective as doing both separate and if ec failed we still try ap update. also ping and ssh better to keep in sync",
+      "revId": "45b093885fd28cdadeaf92ce76dc89601381b86c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd6698ea_9f9a7ca6",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-25T17:47:13Z",
+      "side": 1,
+      "message": "that is flashing ec+ap(0x18) in single action which is not allowed to fail. also if ec flash failed it won\u0027t try AP flash.",
+      "range": {
+        "startLine": 157,
+        "startChar": 4,
+        "endLine": 157,
+        "endChar": 56
+      },
+      "revId": "45b093885fd28cdadeaf92ce76dc89601381b86c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
