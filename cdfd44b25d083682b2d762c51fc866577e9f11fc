@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b536cc32_c6933bee",
+        "filename": "go/src/infra/cros/recovery/internal/execs/metrics/metrics_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-01-25T00:23:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e738543_758795af",
+      "range": {
+        "startLine": 69,
+        "startChar": 30,
+        "endLine": 69,
+        "endChar": 49
+      },
+      "revId": "cdfd44b25d083682b2d762c51fc866577e9f11fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "145c3947_578c0d0b",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60190f12_49aaf772",
+        "filename": "go/src/infra/cros/recovery/internal/execs/metrics/metrics_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-01-25T00:23:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "145c3947_578c0d0b",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 26
+      },
+      "revId": "cdfd44b25d083682b2d762c51fc866577e9f11fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2afa0daf_a707af2e",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-01-25T00:18:04Z",
       "side": 1,
       "message": "t/attempt/attempts/",
+      "range": {
+        "startLine": 89,
+        "startChar": 56,
+        "endLine": 89,
+        "endChar": 63
+      },
+      "revId": "cdfd44b25d083682b2d762c51fc866577e9f11fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72f16244_4a454f29",
+        "filename": "go/src/infra/cros/recovery/internal/execs/metrics/metrics_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-01-25T00:23:03Z",
+      "side": 1,
+      "message": "`attempt` in this case is grammatically correct. I\u0027m saying that the current repair attempt is not a previous repair attempt. It is also correct to say \"the current repair attempt is not one of the previous repair attempts\", but the first one is shorter so I am going with that.",
+      "parentUuid": "2afa0daf_a707af2e",
       "range": {
         "startLine": 89,
         "startChar": 56,
