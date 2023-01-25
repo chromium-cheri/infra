@@ -396,8 +396,35 @@ func crosRepairActions() map[string]*Action {
 				"host:dut",
 				"command:hwsec-ownership-id id",
 			},
-			// Action is only for analysis at this stage.
+			RecoveryActions: []string{
+				"Set request to clear TPM owner request with reboot and wait to boot",
+			},
 			AllowFailAfterRecovery: true,
+		},
+		"Set request to clear TPM owner request with reboot and wait to boot": {
+			Docs: []string{
+				"Reset TMP with reboot is the way to restore TPM on the DUT.",
+				"Mode details b/246476353",
+			},
+			Conditions: []string{
+				"Device is SSHable",
+			},
+			Dependencies: []string{
+				"Set request to clear TPM owner request",
+				"Simple reboot",
+				"Wait to be SSHable (normal boot)",
+			},
+			ExecName: "sample_pass",
+		},
+		"Set request to clear TPM owner request": {
+			Docs: []string{
+				"Set request by setting `crossystem clear_tpm_owner_request=1`",
+			},
+			ExecName: "cros_run_command",
+			ExecExtraArgs: []string{
+				"host:dut",
+				"command:crossystem clear_tpm_owner_request=1",
+			},
 		},
 		"Is hwsec-ownership-id expected": {
 			Docs: []string{
