@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cddc315_2a19c54a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-25T23:50:19Z",
+      "side": 1,
+      "message": "as we have issue i think we can first rollback to previous flow to reduce possible mistakes and then push again when fix will be ready.",
+      "revId": "b47d7517f1de091ed5d9301924b244c67b1fb6c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
