@@ -249,7 +249,8 @@ func (d *Docker) logRunTime(ctx context.Context, service string) {
 	// File not found? Log the timeout duration.
 	if err != nil {
 		logRunTime(ctx, startTime, service)
-		log.Println("Log file not found, logged max tiemout. Task will fail.")
+		log.Println("CRITICAL ERROR: Service unable to start. Likely underlying environmental issues. Task will fail.")
+		log.Println("Log file not found, logged max tiemout.")
 		return
 	}
 }
@@ -435,7 +436,7 @@ func droneName() string {
 	if err != nil {
 		droneName = "NOT_FOUND"
 	}
-	log.Printf("Drone name used for metrics: %s", droneName)
+	log.Printf("INFORMATIONAL: Drone name used for metrics: %s", droneName)
 	return droneName
 }
 
