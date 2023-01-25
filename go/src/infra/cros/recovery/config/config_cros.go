@@ -19,19 +19,21 @@ func CrosRepairConfig() *Configuration {
 	return &Configuration{
 		PlanNames: []string{
 			PlanServo,
+			// "servo_recovery",
 			PlanCrOS,
-			PlanChameleon,
-			PlanBluetoothPeer,
-			PlanWifiRouter,
+			// PlanChameleon,
+			// PlanBluetoothPeer,
+			// PlanWifiRouter,
 			PlanClosing,
 		},
 		Plans: map[string]*Plan{
-			PlanServo:         setAllowFail(servoRepairPlan(), true),
-			PlanCrOS:          setAllowFail(crosRepairPlan(), false),
-			PlanChameleon:     setAllowFail(chameleonPlan(), true),
-			PlanBluetoothPeer: setAllowFail(btpeerRepairPlan(), true),
-			PlanWifiRouter:    setAllowFail(wifiRouterRepairPlan(), true),
-			PlanClosing:       setAllowFail(crosClosePlan(), true),
+			PlanServo:        setAllowFail(servoRepairPlan(), true),
+			"servo_recovery": setAllowFail(servoRecoveryBootPlan(), false),
+			PlanCrOS:         setAllowFail(crosRepairPlan(), false),
+			// PlanChameleon:     setAllowFail(chameleonPlan(), true),
+			// PlanBluetoothPeer: setAllowFail(btpeerRepairPlan(), true),
+			// PlanWifiRouter:    setAllowFail(wifiRouterRepairPlan(), true),
+			PlanClosing: setAllowFail(crosClosePlan(), true),
 		}}
 }
 
@@ -87,10 +89,10 @@ func CrosDeployConfig() *Configuration {
 func crosClosePlan() *Plan {
 	return &Plan{
 		CriticalActions: []string{
-			"Update peripheral wifi state",
-			"Update chameleon state for chameleonless dut",
-			"Update DUT state for failures more than threshold",
-			"Update DUT state based on servo state",
+			// "Update peripheral wifi state",
+			// "Update chameleon state for chameleonless dut",
+			// "Update DUT state for failures more than threshold",
+			// "Update DUT state based on servo state",
 			"Close Servo-host",
 		},
 		Actions: map[string]*Action{
