@@ -11,42 +11,30 @@ import (
 func crosRepairPlan() *Plan {
 	return &Plan{
 		CriticalActions: []string{
-			"Collect logs and crashinfo",
-			"Set state: repair_failed",
-			"dut_has_board_name",
-			"dut_has_model_name",
-			"Device is pingable",
-			// Critical actions above this line are linearized. See b:255051938 for details.
-			"Device is SSHable",
-			"Collect logs and crashinfo",
-			"Verify internal storage",
-			"Set dev_boot_usb is enabled",
-			"Check if last provision was good",
-			"Check if OS on required version for camerabox tablet",
-			"Python is present",
-			"Verify that device is not enrolled",
-			"Check power sources",
-			"Check TPM statuses",
-			"Read TPM ownership",
-			"Verify tmp_fwver is updated correctly",
-			"Verify tpm_kernver is updated correctly",
-			"Verify present of gsctool",
-			"Audit",
-			"Firmware validations",
-			"Login UI is up",
-			"Can list RW VPD Keys",
-			"Verify keys of RW_VPD",
-			"Verify RO_VPD sku_number",
-			"Verify RO_VPD data on DUT",
-			"Verify system info",
-			"Update Servo NIC mac address",
-			"Match provision labels",
-			"Backup CBI",
-			"Check CBI",
-			"Set state: ready",
-			"Update special device labels",
-			"Collect dmesg logs from DUT",
-			"Record type C status",
+			"Verify servod is responsive",
+			"Cold reset DUT by servo",
+			"Sleep 30s",
+			"Verify servod is responsive",
+			"Trigger kernel panic by servod",
+			"Sleep 30s",
+			"Verify servod is responsive",
+			"Servo recover AC power",
+			"Wait to be SSHable (normal boot)",
+
+			// "Cold reset by servo and wait for SSH",
+			"servo power_state:off",
+			"Sleep 30s",
+			"Verify servod is responsive",
+			"Cold reset DUT by servo",
+			"Sleep 3s",
+			"Verify boot in recovery mode",
+			"Wait to be SSHable (normal boot)",
+			"Cold reset by servo and wait for SSH",
+			"servo power_state:off",
+			"Sleep 30s",
+			"Verify servod is responsive",
+			"Verify boot in recovery mode",
+			"Wait to be SSHable (normal boot)",
 		},
 		Actions: crosRepairActions(),
 	}
@@ -54,6 +42,15 @@ func crosRepairPlan() *Plan {
 
 func crosRepairActions() map[string]*Action {
 	return map[string]*Action{
+		"servo power_state:off": {
+			ExecName: "servo_set",
+			ExecExtraArgs: []string{
+				"command:power_state",
+				"string_value:off",
+			},
+			RunControl:             RunControl_ALWAYS_RUN,
+			AllowFailAfterRecovery: true,
+		},
 		"Set state: ready": {
 			Docs: []string{
 				"The action set devices with state ready for the testing.",
@@ -1836,6 +1833,20 @@ func crosRepairActions() map[string]*Action {
 			},
 			RunControl: RunControl_ALWAYS_RUN,
 		},
+		"Sleep 30s": {
+			ExecName: "sample_sleep",
+			ExecExtraArgs: []string{
+				"sleep:30",
+			},
+			RunControl: RunControl_ALWAYS_RUN,
+		},
+		"Sleep 3s": {
+			ExecName: "sample_sleep",
+			ExecExtraArgs: []string{
+				"sleep:30",
+			},
+			RunControl: RunControl_ALWAYS_RUN,
+		},
 		"Read BIOS from DUT by servo": {
 			Docs: []string{
 				"Read GBB flags from the DUT by servo.",
@@ -2824,6 +2835,35 @@ func crosRepairActions() map[string]*Action {
 			ExecExtraArgs: []string{
 				"target_file:log_collection_info",
 			},
+		},
+		"Verify boot in recovery mode": {
+			Docs: []string{
+				"Devices deployed with servo in the pools required secure mode need to be able to be boot in recovery mode.",
+			},
+			// Dependencies: []string{
+			// 	"dut_servo_host_present",
+			// 	"servod_echo",
+			// 	"Wait to be SSHable (normal boot)",
+			// },
+			ExecName: "cros_verify_boot_in_recovery_mode",
+			ExecExtraArgs: []string{
+				"boot_timeout:480",
+				"boot_retry:1",
+				"boot_interval:10",
+				"halt_timeout:120",
+				"ignore_reboot_failure:false",
+				"after_reboot_check:true",
+				"after_reboot_timeout:150",
+				"after_reboot_allow_use_servo_reset:false",
+			},
+			ExecTimeout:            &durationpb.Duration{Seconds: 1500},
+			RunControl:             RunControl_ALWAYS_RUN,
+			AllowFailAfterRecovery: true,
+			// RecoveryActions: []string{
+			// 	"Cold reset DUT by servo and wait to boot",
+			// 	// The other reason why it fail on good DUT is that USB-key has not good image.
+			// 	"Download stable image to USB-key",
+			// },
 		},
 	}
 }
