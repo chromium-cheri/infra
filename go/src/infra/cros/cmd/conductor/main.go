@@ -32,11 +32,12 @@ var (
 
 type collectRun struct {
 	subcommands.CommandRunBase
-	stdoutLog *log.Logger
-	stderrLog *log.Logger
-	cmdRunner cmd.CommandRunner
-	bbClient  *bb.Client
-	tryClient try.RetryClient
+	stdoutBuffer []string
+	stdoutLog    *log.Logger
+	stderrLog    *log.Logger
+	cmdRunner    cmd.CommandRunner
+	bbClient     *bb.Client
+	tryClient    try.RetryClient
 
 	inputJSON              string
 	outputJSON             string
