@@ -16,6 +16,23 @@
       "message": "Otabek, can you kindly review this?",
       "revId": "97fe6faf6cc2d614a927b4a67c9fe24b13a4413a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65c55e64_611eff30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-26T01:05:37Z",
+      "side": 1,
+      "message": "please use dependency instead of changes the exec",
+      "revId": "97fe6faf6cc2d614a927b4a67c9fe24b13a4413a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
