@@ -142,6 +142,30 @@
       },
       "revId": "9e920e0bd18bd3ad1e8a78c1989befe96b456980",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "233b7e52_7b68aa0c",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/testcommon.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1496803
+      },
+      "writtenOn": "2023-01-26T21:42:25Z",
+      "side": 1,
+      "message": "Hi Garry, would this be an inconsistency between this usage and secondary_image which is expecting \"skip\" (https://chromium-review.googlesource.com/c/infra/infra/+/4190448/1..3/go/src/infra/cmd/crosfleet/internal/run/testcommon.go#670)?",
+      "parentUuid": "5c5caa68_6daabdbc",
+      "range": {
+        "startLine": 677,
+        "startChar": 2,
+        "endLine": 677,
+        "endChar": 77
+      },
+      "revId": "9e920e0bd18bd3ad1e8a78c1989befe96b456980",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
