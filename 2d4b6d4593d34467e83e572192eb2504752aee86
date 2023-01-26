@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b31acabc_c3014400",
+        "filename": "go/src/infra/cmd/drone-agent/internal/tracing/tracing.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-01-26T02:26:10Z",
+      "side": 1,
+      "message": "don\u0027t capitalize",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 7
+      },
+      "revId": "2d4b6d4593d34467e83e572192eb2504752aee86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0505a512_b00fbd92",
+        "filename": "go/src/infra/cmd/drone-agent/internal/tracing/tracing.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-01-26T02:26:10Z",
+      "side": 1,
+      "message": "go style: GCP all caps, keep the capitalization\n\nread more by searching go style Initialisms",
+      "range": {
+        "startLine": 44,
+        "startChar": 8,
+        "endLine": 44,
+        "endChar": 11
+      },
+      "revId": "2d4b6d4593d34467e83e572192eb2504752aee86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfd27764_7b2018f4",
+        "filename": "go/src/infra/cmd/drone-agent/internal/tracing/tracing.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-01-26T02:26:10Z",
+      "side": 1,
+      "message": "note to self: revisit this",
+      "range": {
+        "startLine": 49,
+        "startChar": 7,
+        "endLine": 49,
+        "endChar": 16
+      },
+      "revId": "2d4b6d4593d34467e83e572192eb2504752aee86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05c0210d_4a082380",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-01-26T02:26:10Z",
+      "side": 1,
+      "message": "Better to define or use a custom flag type to handle the value validation.\n\ne.g. like https://chromium.googlesource.com/infra/infra/+/557f8a654ff8c918c743a1f464821bfb19e0651d/go/src/infra/cros/cmd/lucifer/internal/flagx/flagx.go#22\n\nthere might be something available in infra repo, search/ask around a bit.  Otherwise we can define our own internal one\n\nSuggest rewording the flag description like: \"Exporter to use for traces\".  The wording here sounds like the start of a tutorial guide, not for the flag description (hopefully that makes sense).",
+      "range": {
+        "startLine": 89,
+        "startChar": 23,
+        "endLine": 89,
+        "endChar": 29
+      },
+      "revId": "2d4b6d4593d34467e83e572192eb2504752aee86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e1a2507_63df147d",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-01-26T02:26:10Z",
+      "side": 1,
+      "message": "Avoid \"special\" chars like `|`.  Plain English is better: \"Valid options are \"foo\", \"bar\", ...\"\n\nThe default value should be explained and included as a valid option, e.g.\n\nValid values are ...., and \"none\".  Default value is \"none\".\n\n(I think the flag lib includes the default value automatically, don\u0027t remember if it works if the default is empty though)",
+      "range": {
+        "startLine": 90,
+        "startChar": 15,
+        "endLine": 90,
+        "endChar": 18
+      },
+      "revId": "2d4b6d4593d34467e83e572192eb2504752aee86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2a67d9d_f1674c90",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-01-26T02:26:10Z",
+      "side": 1,
+      "message": "a span here is probably not good.\n\nspans/traces should be on requests/tasks, e.g. the requests drone agent sends to queen, or for each internal loop e.g. `runOnce`\n\ntraces not good for long lived, \"indefinite\" daemon span.",
+      "revId": "2d4b6d4593d34467e83e572192eb2504752aee86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9002e853_12bf2ad8",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-01-26T02:26:10Z",
+      "side": 1,
+      "message": "Recommend not using the global var here.\n\nBetter to only reference global vars in main func.\n\nglobal state is hard to track/test, can cause \"spooky\" behavior when debugging at 2am\n\nInstead, pass in as an argument\n\n    main() { blah(myFlag) }\n    blah(option) { ... }",
+      "range": {
+        "startLine": 298,
+        "startChar": 15,
+        "endLine": 298,
+        "endChar": 26
+      },
+      "revId": "2d4b6d4593d34467e83e572192eb2504752aee86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
