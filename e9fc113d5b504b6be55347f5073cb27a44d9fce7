@@ -16,6 +16,24 @@
       "message": "why not create a file on the labstation to block updates or force update/re-image?",
       "revId": "e9fc113d5b504b6be55347f5073cb27a44d9fce7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4317abea_5b242fcc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-01-26T01:59:39Z",
+      "side": 1,
+      "message": "I want a easy way to find all labstations that are blocking autoupdate, while creating file on it doesn\u0027t give such visibility.",
+      "parentUuid": "c30767bd_d4c3bb6f",
+      "revId": "e9fc113d5b504b6be55347f5073cb27a44d9fce7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
