@@ -46,6 +46,30 @@
       },
       "revId": "9e920e0bd18bd3ad1e8a78c1989befe96b456980",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaeae6bf_48b454f0",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/testcommon.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-01-26T19:10:41Z",
+      "side": 1,
+      "message": "If `secondaryLacrosPaths` is entirely empty then it will be skipped for all secondary DUTs. The use case of `skip` here is to skip lacro provision for selected secondary DUTs while still need that for others, e.g. `--secondaryLacrosPaths $VALID_LACROS_PATH,skip,$VALID_LACROS_PATH2`. I want user to explicitly specify `skip` in this case to avoid typo or human error.",
+      "parentUuid": "39a214cf_d7fd0a62",
+      "range": {
+        "startLine": 677,
+        "startChar": 2,
+        "endLine": 677,
+        "endChar": 77
+      },
+      "revId": "9e920e0bd18bd3ad1e8a78c1989befe96b456980",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
