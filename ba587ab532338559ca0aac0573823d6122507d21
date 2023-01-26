@@ -33,6 +33,92 @@
       "message": "please do not changes the exec as we try to keep one functionality per exec if possible. we have separate exec to check ssh please use them in the plan if that is not required something more complicated",
       "revId": "ba587ab532338559ca0aac0573823d6122507d21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af8827fa_27edeb24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-26T01:23:56Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "ba587ab532338559ca0aac0573823d6122507d21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0dc4d55_fe4d3073",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servod_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-26T01:23:56Z",
+      "side": 1,
+      "message": "please use `IsSSHable` as single attempt to check ssh access.",
+      "range": {
+        "startLine": 35,
+        "startChar": 17,
+        "endLine": 35,
+        "endChar": 33
+      },
+      "revId": "ba587ab532338559ca0aac0573823d6122507d21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d71df4a8_3a9926b2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servod_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-26T01:23:56Z",
+      "side": 1,
+      "message": "please use `fail`",
+      "range": {
+        "startLine": 36,
+        "startChar": 66,
+        "endLine": 36,
+        "endChar": 71
+      },
+      "revId": "ba587ab532338559ca0aac0573823d6122507d21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3630f7bc_7e588fa5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servod_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-26T01:23:56Z",
+      "side": 1,
+      "message": "please use `pass`",
+      "range": {
+        "startLine": 39,
+        "startChar": 66,
+        "endLine": 39,
+        "endChar": 70
+      },
+      "revId": "ba587ab532338559ca0aac0573823d6122507d21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
