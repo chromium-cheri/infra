@@ -118,6 +118,30 @@
       },
       "revId": "9e920e0bd18bd3ad1e8a78c1989befe96b456980",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c5caa68_6daabdbc",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/testcommon.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-01-26T20:54:56Z",
+      "side": 1,
+      "message": "It won\u0027t, `-secondary-lacros-paths` won\u0027t be accepted by `crosfleet` as it has to have a value after, in the case all secondary want skip lacros provision, no `-secondary-lacros-paths` needed.\n\n`-secondary-lacros-paths $valid_path1,$valid_path2,` will generated a valid input of []{\"$valid_path1\", \"$valid_path2\", \"\"}, so the third DUTs in secondary-devices will skip.",
+      "parentUuid": "a5825079_0243f872",
+      "range": {
+        "startLine": 677,
+        "startChar": 2,
+        "endLine": 677,
+        "endChar": 77
+      },
+      "revId": "9e920e0bd18bd3ad1e8a78c1989befe96b456980",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
