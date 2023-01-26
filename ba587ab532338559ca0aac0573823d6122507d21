@@ -16,6 +16,23 @@
       "message": "Otabek, can you kindly review this?",
       "revId": "ba587ab532338559ca0aac0573823d6122507d21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb750ddd_178ec973",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-26T01:06:55Z",
+      "side": 1,
+      "message": "please do not changes the exec as we try to keep one functionality per exec if possible. we have separate exec to check ssh please use them in the plan if that is not required something more complicated",
+      "revId": "ba587ab532338559ca0aac0573823d6122507d21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
