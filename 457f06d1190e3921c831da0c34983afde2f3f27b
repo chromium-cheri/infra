@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b943432a_42ef0b69",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/avro.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-01-26T06:40:25Z",
+      "side": 1,
+      "message": "made https://crrev.com/c/4189749",
+      "parentUuid": "ebef9ba6_f091da4c",
+      "revId": "457f06d1190e3921c831da0c34983afde2f3f27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2a8d2f2_80df663f",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-01-26T06:31:42Z",
       "side": 1,
       "message": "got before want\ngo/go-style/decisions#got-before-want",
+      "revId": "457f06d1190e3921c831da0c34983afde2f3f27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63829605_236678c6",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/avro_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-01-26T06:40:25Z",
+      "side": 1,
+      "message": "made https://crrev.com/c/4189749",
+      "parentUuid": "c2a8d2f2_80df663f",
       "revId": "457f06d1190e3921c831da0c34983afde2f3f27b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
