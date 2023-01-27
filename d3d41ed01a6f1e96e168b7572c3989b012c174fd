@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31ced3ba_138c48f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-27T08:41:25Z",
+      "side": 1,
+      "message": "\u003e There\u0027s git revision information there.\n\nI mean, given a CIPD package name and instance ID returned by GetStartupVersion one can lookup the git revision used to build the package, but it is a manual process, e.g. visiting the UI and looking at the tags https://chrome-infra-packages.appspot.com/p/infra/tools/dirmd/windows-amd64/+/lYYy3Dab8ID4DIS07-wJnbdi05N0QZOVNfuK6QDJAVkC",
+      "parentUuid": "ef2c3634_e38d9ee9",
+      "revId": "d3d41ed01a6f1e96e168b7572c3989b012c174fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c554775e_6f1cc9fb",
