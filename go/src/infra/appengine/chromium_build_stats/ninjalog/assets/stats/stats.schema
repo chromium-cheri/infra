@@ -1,0 +1,294 @@
+[
+ {
+  "name": "num_records",
+  "type": "INTEGER",
+  "mode": "NULLABLE",
+  "description": "Number of actions in the build."
+ },
+ {
+  "name": "stats",
+  "type": "RECORD",
+  "mode": "REPEATED",
+  "description": "Aggregated build stats.",
+  "fields": [
+   {
+    "name": "name",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "The metric/stat name."
+   },
+   {
+    "name": "count",
+    "type": "INTEGER",
+    "mode": "NULLABLE",
+    "description": "The number of all the true values for booleans, the sum of all the\n values for ints."
+   },
+   {
+    "name": "counts_by_value",
+    "type": "RECORD",
+    "mode": "REPEATED",
+    "description": "For enum stats, the count of each value.",
+    "fields": [
+     {
+      "name": "name",
+      "type": "STRING",
+      "mode": "NULLABLE"
+     },
+     {
+      "name": "count",
+      "type": "INTEGER",
+      "mode": "NULLABLE"
+     }
+    ]
+   },
+   {
+    "name": "outliers",
+    "type": "RECORD",
+    "mode": "REPEATED",
+    "description": "A list of commands that have the highest values.",
+    "fields": [
+     {
+      "name": "command_id",
+      "type": "STRING",
+      "mode": "NULLABLE"
+     },
+     {
+      "name": "value",
+      "type": "INTEGER",
+      "mode": "NULLABLE"
+     }
+    ]
+   },
+   {
+    "name": "median",
+    "type": "INTEGER",
+    "mode": "NULLABLE"
+   },
+   {
+    "name": "percentile75",
+    "type": "INTEGER",
+    "mode": "NULLABLE"
+   },
+   {
+    "name": "percentile85",
+    "type": "INTEGER",
+    "mode": "NULLABLE"
+   },
+   {
+    "name": "percentile95",
+    "type": "INTEGER",
+    "mode": "NULLABLE"
+   },
+   {
+    "name": "average",
+    "type": "FLOAT",
+    "mode": "NULLABLE"
+   }
+  ]
+ },
+ {
+  "name": "verification",
+  "type": "RECORD",
+  "mode": "NULLABLE",
+  "description": "Verification results, if exist.",
+  "fields": [
+   {
+    "name": "mismatches",
+    "type": "RECORD",
+    "mode": "REPEATED",
+    "description": "Any SHA mismatches in the action.",
+    "fields": [
+     {
+      "name": "path",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The output path."
+     },
+     {
+      "name": "non_deterministic",
+      "type": "BOOLEAN",
+      "mode": "NULLABLE",
+      "description": "Determines if the action inherently non-deterministic."
+     },
+     {
+      "name": "remote_digests",
+      "type": "STRING",
+      "mode": "REPEATED",
+      "description": "Lists the various output digests we got from multiple remote-execution\n retries."
+     },
+     {
+      "name": "action_digest",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Action digest that produced the mismatching remote digests."
+     },
+     {
+      "name": "local_digests",
+      "type": "STRING",
+      "mode": "REPEATED",
+      "description": "Lists the various output digests we got from multiple local reruns"
+     },
+     {
+      "name": "ignored",
+      "type": "BOOLEAN",
+      "mode": "NULLABLE",
+      "description": "If true, the mismatch is considered expected/known thus can be ignored."
+     }
+    ]
+   },
+   {
+    "name": "total_mismatches",
+    "type": "INTEGER",
+    "mode": "NULLABLE",
+    "description": "The number of overall mismatches. This includes both ignored and\n non-ignored mismatches"
+   },
+   {
+    "name": "total_ignored_mismatches",
+    "type": "INTEGER",
+    "mode": "NULLABLE",
+    "description": "The number of ignored mismatches."
+   },
+   {
+    "name": "total_verified",
+    "type": "INTEGER",
+    "mode": "NULLABLE",
+    "description": "The number of digests verified."
+   }
+  ]
+ },
+ {
+  "name": "tool_version",
+  "type": "STRING",
+  "mode": "NULLABLE",
+  "description": "RBE tooling version."
+ },
+ {
+  "name": "invocation_ids",
+  "type": "STRING",
+  "mode": "REPEATED",
+  "description": "Unique invocation IDs of the aggregated actions."
+ },
+ {
+  "name": "machine_info",
+  "type": "RECORD",
+  "mode": "NULLABLE",
+  "description": "Information about the build machine.",
+  "fields": [
+   {
+    "name": "num_cpu",
+    "type": "INTEGER",
+    "mode": "NULLABLE",
+    "description": "Number of CPU cores that the machine has."
+   },
+   {
+    "name": "ram_mbs",
+    "type": "INTEGER",
+    "mode": "NULLABLE",
+    "description": "Amount of RAM that the machine has in megabytes."
+   },
+   {
+    "name": "os_family",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "Type of operating system of the build machine."
+   },
+   {
+    "name": "arch",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "The architecture of the machine's CPU."
+   }
+  ]
+ },
+ {
+  "name": "proxy_info",
+  "type": "RECORD",
+  "mode": "REPEATED",
+  "description": "Information relative to each reproxy invocation.",
+  "fields": [
+   {
+    "name": "event_times",
+    "type": "RECORD",
+    "mode": "REPEATED",
+    "description": "Times of various singular events in the lifetime of reproxy.",
+    "fields": [
+     {
+      "name": "key",
+      "type": "STRING",
+      "mode": "NULLABLE"
+     },
+     {
+      "name": "value",
+      "type": "RECORD",
+      "mode": "NULLABLE",
+      "fields": [
+       {
+        "name": "from",
+        "type": "TIMESTAMP",
+        "mode": "NULLABLE"
+       },
+       {
+        "name": "to",
+        "type": "TIMESTAMP",
+        "mode": "NULLABLE"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "metrics",
+    "type": "RECORD",
+    "mode": "REPEATED",
+    "description": "Metrics relevant to a single reproxy.",
+    "fields": [
+     {
+      "name": "key",
+      "type": "STRING",
+      "mode": "NULLABLE"
+     },
+     {
+      "name": "value",
+      "type": "RECORD",
+      "mode": "NULLABLE",
+      "fields": [
+       {
+        "name": "int64_value",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+       },
+       {
+        "name": "bool_value",
+        "type": "BOOLEAN",
+        "mode": "NULLABLE"
+       },
+       {
+        "name": "double_value",
+        "type": "FLOAT",
+        "mode": "NULLABLE"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "flags",
+    "type": "RECORD",
+    "mode": "REPEATED",
+    "description": "Flag values from environment variables and command-line args.",
+    "fields": [
+     {
+      "name": "key",
+      "type": "STRING",
+      "mode": "NULLABLE"
+     },
+     {
+      "name": "value",
+      "type": "STRING",
+      "mode": "NULLABLE"
+     }
+    ]
+   }
+  ]
+ }
+]

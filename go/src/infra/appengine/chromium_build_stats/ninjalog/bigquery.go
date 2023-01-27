@@ -8,6 +8,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"infra/appengine/chromium_build_stats/ninjalog/assets"
 	"net/http"
 	"time"
 
@@ -88,9 +89,26 @@ var bqSchema = bigquery.Schema{
 		Repeated: true,
 	},
 	{
+		Name:   "rbe_metrics",
+		Type:   bigquery.RecordFieldType,
+		Schema: LoadRbeMetricsSchema().Relax(),
+	},
+	{
 		Name: "created_at",
 		Type: bigquery.TimestampFieldType,
 	},
+	{
+		Name: "rbe_metrics",
+		Type: bigquery.RecordFieldType,
+	},
+}
+
+func LoadRbeMetricsSchema() bigquery.Schema {
+	schema, err := bigquery.SchemaFromJSON(assets.GetAsset("stats/stats.schema"))
+	if err != nil {
+		panic(err)
+	}
+	return schema
 }
 
 // CreateBQTable creates BigQuery table storing ninjalog.

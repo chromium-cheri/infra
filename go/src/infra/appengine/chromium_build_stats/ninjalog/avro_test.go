@@ -108,6 +108,99 @@ func TestToAVRO(t *testing.T) {
 				"weighted_duration_sec": float64(0.0025),
 			},
 		},
+		"rbe_metrics": map[string]interface{}{
+			"num_records":    map[string]interface{}{"long": int64(5)},
+			"tool_version":   map[string]interface{}{"string": string("")},
+			"invocation_ids": map[string]interface{}{"array": []interface{}{}},
+			"machine_info": map[string]interface{}{
+				"stats.MachineInfo": map[string]interface{}{
+					"arch":      map[string]interface{}{"string": string("arm64")},
+					"num_cpu":   map[string]interface{}{"long": int64(3)},
+					"os_family": map[string]interface{}{"string": string("darwin")},
+					"ram_mbs":   map[string]interface{}{"long": int64(15)},
+				},
+			},
+			"stats": map[string]interface{}{
+				"array": []interface{}{
+					map[string]interface{}{
+						"stats.Stat": map[string]interface{}{
+							"name":            map[string]interface{}{"string": string("a")},
+							"count":           map[string]interface{}{"long": int64(6)},
+							"median":          map[string]interface{}{"long": int64(10)},
+							"percentile75":    map[string]interface{}{"long": int64(11)},
+							"percentile85":    map[string]interface{}{"long": int64(12)},
+							"percentile95":    map[string]interface{}{"long": int64(13)},
+							"average":         map[string]interface{}{"double": float64(9.8)},
+							"counts_by_value": map[string]interface{}{"array": []interface{}{}},
+							"outliers": map[string]interface{}{
+								"array": []interface{}{
+									map[string]interface{}{
+										"stats.Outlier": map[string]interface{}{
+											"command_id": map[string]interface{}{"string": string("foo")},
+											"value":      map[string]interface{}{"long": int64(15)},
+										},
+									},
+									map[string]interface{}{
+										"stats.Outlier": map[string]interface{}{
+											"command_id": map[string]interface{}{"string": string("foo")},
+											"value":      map[string]interface{}{"long": int64(14)},
+										},
+									},
+								},
+							},
+						},
+					},
+					map[string]interface{}{
+						"stats.Stat": map[string]interface{}{
+							"name":         map[string]interface{}{"string": string("b")},
+							"count":        map[string]interface{}{"long": int64(3)},
+							"median":       map[string]interface{}{"long": int64(0)},
+							"percentile75": map[string]interface{}{"long": int64(0)},
+							"percentile85": map[string]interface{}{"long": int64(0)},
+							"percentile95": map[string]interface{}{"long": int64(0)},
+							"average":      map[string]interface{}{"double": float64(0)},
+							"counts_by_value": map[string]interface{}{"array": []interface{}{
+								map[string]interface{}{
+									"stats.Stat.Value": map[string]interface{}{
+										"count": map[string]interface{}{"long": int64(4)},
+										"name":  map[string]interface{}{"string": string("v1")},
+									},
+								},
+								map[string]interface{}{
+									"stats.Stat.Value": map[string]interface{}{
+										"count": map[string]interface{}{"long": int64(5)},
+										"name":  map[string]interface{}{"string": string("v2")},
+									},
+								},
+							}},
+							"outliers": map[string]interface{}{"array": []interface{}{}},
+						},
+					},
+				},
+			},
+			"proxy_info": map[string]interface{}{"array": []interface{}{
+				map[string]interface{}{
+					"proxy.ProxyInfo": map[string]interface{}{
+						"event_times": map[string]interface{}{"array": []interface{}{
+							map[string]interface{}{
+								"key": map[string]interface{}{"string": string("Event")},
+								"value": map[string]interface{}{
+									"proxy.TimeInterval": map[string]interface{}{
+										"from": map[string]interface{}{
+											"long.timestamp-micros": int64(1514768400012345),
+										},
+										"to": nil,
+									},
+								},
+							},
+						}},
+						"flags":   map[string]interface{}{"array": []interface{}{}},
+						"metrics": map[string]interface{}{"array": []interface{}{}},
+					},
+				},
+			}},
+			"verification": nil,
+		},
 	}, got); diff != "" {
 		t.Errorf("ToAVRO(%v) mismatch (-want +got):\n%s", info, diff)
 	}

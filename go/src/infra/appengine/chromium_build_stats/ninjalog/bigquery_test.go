@@ -13,6 +13,14 @@ import (
 	"cloud.google.com/go/bigquery"
 )
 
+func TestLoadRbeMetricsSchema(t *testing.T) {
+	schema := LoadRbeMetricsSchema()
+	if schema == nil {
+		t.Error("Loaded schema was nil")
+	}
+	t.Logf("%#v", schema)
+}
+
 func TestUpdateBQTable(t *testing.T) {
 	if os.Getenv("ENABLE_NINJA_LOG_BQ_INTEGRATION_TEST") != "1" {
 		t.Skipf("ENABLE_NINJA_LOG_BQ_INTEGRATION_TEST env var is not set")

@@ -8,7 +8,9 @@ import (
 	"context"
 	"crypto/rand"
 	"encoding/binary"
+	"encoding/json"
 	"fmt"
+	"log"
 	"sort"
 	"strings"
 	"sync"
@@ -16,9 +18,11 @@ import (
 
 	"cloud.google.com/go/storage"
 	goavro "github.com/linkedin/goavro/v2"
+	"go.einride.tech/protobuf-avro/encoding/protoavro"
 	"sigs.k8s.io/yaml"
 
 	"infra/appengine/chromium_build_stats/ninjalog/assets"
+	"infra/appengine/chromium_build_stats/ninjalog/reclient/api/stats"
 )
 
 var yamlSchema []byte = assets.GetAsset("avro_schema.yaml")
@@ -35,8 +39,21 @@ func avroCodec() (*goavro.Codec, error) {
 			codecErr = fmt.Errorf("failed to convert %s: %w", yamlSchema, err)
 			return
 		}
+		rbeMetricsSchema, err := protoavro.InferSchema((&stats.Stats{}).ProtoReflect().Descriptor())
+		if err != nil {
+			codecErr = fmt.Errorf("failed to generate rbe_metrics schema: %w", err)
+			return
+		}
+		rbeMetricsJsonSchema, err := json.Marshal(rbeMetricsSchema)
+		if err != nil {
+			codecErr = fmt.Errorf("failed to convert %v: %w", rbeMetricsSchema, err)
+			return
+		}
 
-		codec, err = goavro.NewCodec(string(jsonSchema))
+		jsonSchemaStr := string(jsonSchema)
+		jsonSchemaStr = strings.Replace(jsonSchemaStr, "\"$stats_avro_schema$\"", string(rbeMetricsJsonSchema), 1)
+
+		codec, err = goavro.NewCodec(jsonSchemaStr)
 		if err != nil {
 			codecErr = fmt.Errorf("failed to create codec: %w", err)
 			return
@@ -110,9 +127,18 @@ func toAVRO(info *NinjaLog) (map[string]interface{}, error) {
 		"cpu_core":      int(info.Metadata.CPUCore),
 		"build_configs": buildConfigs,
 		"log_entries":   logEntries,
+		"rbe_metrics":   rbeMetricsToAVRO(info.Metadata.RbeMetrics),
 		"created_at":    timeNow(),
 	}, nil
 
+}
+
+func rbeMetricsToAVRO(metrics *stats.Stats) interface{} {
+	m, err := protoavro.SchemaOptions{OmitRootElement: true}.Encode(metrics)
+	if err != nil {
+		log.Fatalf("%v", err)
+	}
+	return m
 }
 
 // WriteNinjaLogToGCS upload ninja log to GCS in avro format.
