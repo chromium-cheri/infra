@@ -21,8 +21,11 @@ import (
 	"time"
 
 	specs "github.com/opencontainers/runtime-spec/specs-go"
+
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/grpc/prpc"
+	"go.opentelemetry.io/otel/sdk/trace"
+
 	"google.golang.org/grpc/metadata"
 
 	"infra/appengine/drone-queen/api"
@@ -31,6 +34,8 @@ import (
 	"infra/cmd/drone-agent/internal/draining"
 	"infra/cmd/drone-agent/internal/metrics"
 	"infra/cmd/drone-agent/internal/tokman"
+	"infra/cmd/drone-agent/internal/tracing"
+	"infra/libs/otil"
 )
 
 const (
@@ -79,6 +84,11 @@ var (
 var versionFilePath = flag.String("version-file", "", "Path for drone-agent version file."+
 	"  This is reported to drone queen for analytics.")
 
+// traceOptions denotes the backend used for OTel traces.
+// Options are: gcp or console.
+var traceOption = flag.String("trace", "", "Traces can be exported to different backends."+
+	" Options are gcp|console")
+
 func main() {
 	flag.Parse()
 	if err := innerMain(); err != nil {
@@ -105,6 +115,18 @@ func innerMain() error {
 	defer wg.Wait()
 	defer cancel()
 	defer metrics.Shutdown(ctx)
+
+	var err error
+	if *traceOption != "" {
+		// Initialize tracing.
+		exp, e, close := initSpanExporter(ctx)
+		defer close()
+		cleanup := tracing.InitTracer(ctx, exp, version)
+		defer cleanup(ctx)
+		err = e
+	}
+	ctx, span := otil.FuncSpan(ctx)
+	defer func() { otil.EndSpan(span, err) }()
 
 	authn := auth.NewAuthenticator(ctx, auth.SilentLogin, authOptions)
 
@@ -265,4 +287,26 @@ func newThrottleDevice(major, minor int64, rate uint64) *specs.LinuxThrottleDevi
 	dev.Major = major
 	dev.Minor = minor
 	return &dev
+}
+
+// initSpanExporter uses the traceOption flag to instantiate the relevant span exporter.
+// It defaults to GCP.
+func initSpanExporter(ctx context.Context) (trace.SpanExporter, error, func() error) {
+	var exp trace.SpanExporter
+	var err error
+	var cleanup func() error
+	switch to := *traceOption; to {
+	case "console":
+		log.Print("trace option: console")
+		f, err := os.Create("traces.txt")
+		if err != nil {
+			return nil, err, nil
+		}
+		cleanup = f.Close
+		exp, err = tracing.NewConsoleExporter(f)
+	default:
+		log.Print("trace option: gcp")
+		exp, err = tracing.NewGcpExporter(ctx)
+	}
+	return exp, err, cleanup
 }
