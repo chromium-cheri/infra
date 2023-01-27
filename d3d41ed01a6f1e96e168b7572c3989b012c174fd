@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef2c3634_e38d9ee9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-27T08:37:00Z",
+      "side": 1,
+      "message": "Note that binaries uploaded to CIPD are built with -buildvcs\u003dfalse, see https://chromium.googlesource.com/infra/infra/+/4693beef9e565b07b62beaaa3a1a72bf65479f1c\n\nAn approximate replacement is https://pkg.go.dev/go.chromium.org/luci/cipd/version#GetStartupVersion which would return a pointer to an exact CIPD package version used to install the binary. There\u0027s git revision information there.",
+      "revId": "d3d41ed01a6f1e96e168b7572c3989b012c174fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c554775e_6f1cc9fb",
