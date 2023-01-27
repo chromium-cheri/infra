@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "024e3ebd_0d550e53",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-01-27T23:08:04Z",
+      "side": 1,
+      "message": "\u003e \"genereate\" is a possible misspelling of \"generate\".\n\nPlease fix.",
+      "parentUuid": "6403d8f9_1710946f",
+      "range": {
+        "startLine": 10,
+        "startChar": 9,
+        "endLine": 10,
+        "endChar": 18
+      },
+      "revId": "cf9831fe892fa34764de2e4bc4ffc8b6d14c8466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
