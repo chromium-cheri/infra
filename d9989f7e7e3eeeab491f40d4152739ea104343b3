@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6262c75_f10b28c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-27T05:15:20Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "d9989f7e7e3eeeab491f40d4152739ea104343b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4b51a80_77cbf1de",
+        "filename": "go/src/infra/cros/recovery/config/custom_plans.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-27T05:15:20Z",
+      "side": 1,
+      "message": "nit: I think servod is critical for that so we can set false to be sure servo is good.",
+      "range": {
+        "startLine": 101,
+        "startChar": 46,
+        "endLine": 101,
+        "endChar": 50
+      },
+      "revId": "d9989f7e7e3eeeab491f40d4152739ea104343b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85fe443e_043eee3c",
@@ -19,6 +59,29 @@
         "startChar": 22,
         "endLine": 270,
         "endChar": 110
+      },
+      "revId": "d9989f7e7e3eeeab491f40d4152739ea104343b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "139e9481_d90c4bae",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_by_servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-27T05:15:20Z",
+      "side": 1,
+      "message": "nit: good to use getters to avoid nil pointer if topology is missed.",
+      "range": {
+        "startLine": 177,
+        "startChar": 31,
+        "endLine": 177,
+        "endChar": 50
       },
       "revId": "d9989f7e7e3eeeab491f40d4152739ea104343b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
