@@ -410,6 +410,7 @@ message Peripherals {
     CHAMELEON_TYPE_HDMI = 5;
     CHAMELEON_TYPE_V2 = 9;
     CHAMELEON_TYPE_V3 = 10;
+    CHAMELEON_TYPE_RPI = 11;
   }
   repeated ChameleonType chameleon_type = 10;
   optional PeripheralState chameleon_state = 33;
