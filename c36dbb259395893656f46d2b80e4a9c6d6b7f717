@@ -69,6 +69,24 @@
       "parentUuid": "0d58732b_d5055533",
       "revId": "c36dbb259395893656f46d2b80e4a9c6d6b7f717",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce13bc44_d614d849",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-01-27T21:54:27Z",
+      "side": 1,
+      "message": "Right now it is about 8000 entries. There is no limit at this time but we are reading from swarming bot configs for browser lab so the maximum number of entries will not grow substantially without our knowledge.",
+      "parentUuid": "58c7b81d_33f668d9",
+      "revId": "c36dbb259395893656f46d2b80e4a9c6d6b7f717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
