@@ -19,7 +19,6 @@ import (
 	buildbucket_pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/buildbucket/protoutil"
 	"go.chromium.org/luci/common/clock"
-	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/grpcutil"
@@ -141,14 +140,6 @@ func parseArgs(args []string) (cmdArgs, error) {
 	}, nil
 }
 
-var hideCompSteps = stringset.NewFromSlice(
-	"setup_build", "report builders", "use rts: False", "use rts: True",
-	"gclient config", "gerrit fetch current CL info",
-	"gclient runhooks", "set_output_gitiles_commit", "read test spec",
-	"get compile targets for scripts", "git diff to analyze patch",
-	"create .code-coverage",
-)
-
 func getLatestBuildStepName(build *buildbucket_pb.Build) string {
 	buildSteps := build.GetSteps()
 	buildStepsLen := len(buildSteps)
@@ -176,14 +167,8 @@ func getStepsUntilSwarmingTriggerProps(
 	for _, compBuildStep := range compBuild.GetSteps() {
 		name := compBuildStep.GetName()
 
-		if !hideCompSteps.Has(name) {
-			filteredSteps = append(filteredSteps, compBuildStep)
-		} else {
-			// Only display hidden step if somethings wrong with it
-			if compBuildStep.Status != buildbucket_pb.Status_STARTED && compBuildStep.Status != buildbucket_pb.Status_SUCCESS {
-				filteredSteps = append(filteredSteps, compBuildStep)
-			}
-		}
+		filteredSteps = append(filteredSteps, compBuildStep)
+
 		if name == swarmingTriggerPropsStepName {
 			break
 		}
@@ -199,19 +184,7 @@ func updateLastStep(luciBuild *buildbucket_pb.Build, compBuild *buildbucket_pb.B
 	latestCompStep := compBuildSteps[len(compBuildSteps)-1]
 
 	luciBuildSteps := luciBuild.GetSteps()
-
-	if !hideCompSteps.Has(latestCompStep.GetName()) {
-		luciBuildSteps[len(luciBuildSteps)-1] = latestCompStep
-	} else {
-		// Only display hidden step if somethings wrong with it
-		if protoutil.IsEnded(latestCompStep.Status) && latestCompStep.Status != buildbucket_pb.Status_SUCCESS {
-			if len(luciBuildSteps) == 0 || luciBuildSteps[len(luciBuildSteps)-1].GetName() != latestCompStep.GetName() {
-				luciBuild.Steps = append(luciBuild.Steps, latestCompStep)
-			} else {
-				luciBuildSteps[len(luciBuildSteps)-1] = latestCompStep
-			}
-		}
-	}
+	luciBuildSteps[len(luciBuildSteps)-1] = latestCompStep
 }
 
 func getStepsAfterSwarmingTriggerProps(
