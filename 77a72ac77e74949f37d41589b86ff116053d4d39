@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5d39fe6_dc9ed1d1",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-01-27T07:40:44Z",
+      "side": 1,
+      "message": "It might be better to use https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/system/signals/interrupt.go;l\u003d30;drc\u003df98c556b0e62fd2f85f155b629e292ee959416dd like\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/client/cmd/cas/casimpl/archive.go;l\u003d112;drc\u003d46ea5c9bb33751b92688c3af742dab99c10e808a",
+      "revId": "77a72ac77e74949f37d41589b86ff116053d4d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
