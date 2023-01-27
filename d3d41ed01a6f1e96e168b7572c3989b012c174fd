@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3fe76d31_0155d20a",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-01-27T11:42:30Z",
+      "side": 1,
+      "message": "Mhm, maybe I don\u0027t understand the question.. do you mean whether this results in the binary not being reproducible, because it changes on every build, even when nothing has changed?",
+      "parentUuid": "c554775e_6f1cc9fb",
+      "revId": "d3d41ed01a6f1e96e168b7572c3989b012c174fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d4ad552b_a4dbfd60",
         "filename": "go/src/infra/build/siso/main.go",
         "patchSetId": 1
@@ -84,6 +102,30 @@
       "writtenOn": "2023-01-27T07:43:32Z",
       "side": 1,
       "message": "This comment is not necessary anymore.",
+      "range": {
+        "startLine": 86,
+        "startChar": 3,
+        "endLine": 86,
+        "endChar": 51
+      },
+      "revId": "d3d41ed01a6f1e96e168b7572c3989b012c174fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc147b1a_0e5a9e3c",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-01-27T11:42:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4ad552b_a4dbfd60",
       "range": {
         "startLine": 86,
         "startChar": 3,
