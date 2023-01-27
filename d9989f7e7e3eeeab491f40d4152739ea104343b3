@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b06fa0b_14902c35",
+        "filename": "go/src/infra/cros/recovery/config/custom_plans.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-01-27T06:14:51Z",
+      "side": 1,
+      "message": "Will do in a follow-up CL.",
+      "parentUuid": "d4b51a80_77cbf1de",
+      "range": {
+        "startLine": 101,
+        "startChar": 46,
+        "endLine": 101,
+        "endChar": 50
+      },
+      "revId": "d9989f7e7e3eeeab491f40d4152739ea104343b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85fe443e_043eee3c",
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba1efba6_43b21fbf",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-01-27T06:14:51Z",
+      "side": 1,
+      "message": "`clear_mrc_data` quirk in `futility` landed recently in https://chromium-review.googlesource.com/c/chromiumos/platform/vboot_reference/+/4018593 so it haven\u0027t made into labstations(servohost in lab) yet.",
+      "parentUuid": "85fe443e_043eee3c",
+      "range": {
+        "startLine": 270,
+        "startChar": 22,
+        "endLine": 270,
+        "endChar": 110
+      },
+      "revId": "d9989f7e7e3eeeab491f40d4152739ea104343b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "139e9481_d90c4bae",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_by_servo_execs.go",
         "patchSetId": 3
@@ -77,6 +125,30 @@
       "writtenOn": "2023-01-27T05:15:20Z",
       "side": 1,
       "message": "nit: good to use getters to avoid nil pointer if topology is missed.",
+      "range": {
+        "startLine": 177,
+        "startChar": 31,
+        "endLine": 177,
+        "endChar": 50
+      },
+      "revId": "d9989f7e7e3eeeab491f40d4152739ea104343b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eeaa21e_0a5b87b9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_by_servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-01-27T06:14:51Z",
+      "side": 1,
+      "message": "Will do in a follow up CL.",
+      "parentUuid": "139e9481_d90c4bae",
       "range": {
         "startLine": 177,
         "startChar": 31,
