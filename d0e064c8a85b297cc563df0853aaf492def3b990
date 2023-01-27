@@ -22,6 +22,30 @@
       },
       "revId": "d0e064c8a85b297cc563df0853aaf492def3b990",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6c99fb0_0cb492e0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-01-27T04:45:49Z",
+      "side": 1,
+      "message": "Well, hopefully we can close it soon then.",
+      "parentUuid": "bba25618_84550162",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 15
+      },
+      "revId": "d0e064c8a85b297cc563df0853aaf492def3b990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
