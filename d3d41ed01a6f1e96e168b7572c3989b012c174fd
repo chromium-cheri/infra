@@ -16,6 +16,52 @@
       "message": "Does this always change built binary even if there\u0027s no other diff between commit?",
       "revId": "d3d41ed01a6f1e96e168b7572c3989b012c174fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4ad552b_a4dbfd60",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-01-27T07:43:32Z",
+      "side": 1,
+      "message": "This comment is not necessary anymore.",
+      "range": {
+        "startLine": 86,
+        "startChar": 3,
+        "endLine": 86,
+        "endChar": 51
+      },
+      "revId": "d3d41ed01a6f1e96e168b7572c3989b012c174fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c310f5e_091e5e93",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-01-27T07:43:32Z",
+      "side": 1,
+      "message": "Nothing interesting info is displayed now. Maybe, I will remove this log later.\n\n```\n     7 I0127 15:46:30.590956 2812382 main.go:160] main module: path:infra_internal version:(devel) sum: replace:\u003cnil\u003e vcs[revision\u003d time\u003d modified\u003d]\n     ```",
+      "range": {
+        "startLine": 106,
+        "startChar": 1,
+        "endLine": 106,
+        "endChar": 93
+      },
+      "revId": "d3d41ed01a6f1e96e168b7572c3989b012c174fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
