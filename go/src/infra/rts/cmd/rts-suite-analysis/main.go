@@ -39,6 +39,7 @@ func main() {
 		},
 		Commands: []*subcommands.Command{
 			cmdAnalyze(&authOpt),
+			cmdGetBuilderSuites(&authOpt),
 
 			{}, // a separator
 			chromium.SubcommandCommandFetchRejections(&authOpt),
