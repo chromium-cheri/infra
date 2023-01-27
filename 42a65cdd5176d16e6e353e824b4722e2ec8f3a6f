@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7552c703_997de4e9",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2023-01-27T00:54:31Z",
+      "side": 1,
+      "message": "nit: \u0027else\u0027 is redundant and can be safely removed for better readability.",
+      "range": {
+        "startLine": 356,
+        "startChar": 2,
+        "endLine": 356,
+        "endChar": 9
+      },
+      "revId": "42a65cdd5176d16e6e353e824b4722e2ec8f3a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
