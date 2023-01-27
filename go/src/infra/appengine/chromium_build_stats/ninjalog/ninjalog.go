@@ -13,6 +13,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	"infra/appengine/chromium_build_stats/ninjalog/reclient/api/stats"
 )
 
 // Step is one step in ninja_log file.
@@ -130,6 +132,9 @@ type Metadata struct {
 
 	// Build target.
 	Targets []string `json:"targets"`
+
+	// Contents of rbe_metrics file produced by reproxy
+	RbeMetrics *stats.Stats `json:"rbe_metrics"`
 
 	// Raw is raw string for metadata.
 	Raw string

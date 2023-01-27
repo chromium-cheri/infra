@@ -7,13 +7,17 @@ package ninjalog
 import (
 	"bytes"
 	_ "embed"
+	"infra/appengine/chromium_build_stats/ninjalog/reclient/api/proxy"
+	"infra/appengine/chromium_build_stats/ninjalog/reclient/api/stats"
 	"reflect"
+	"runtime"
 	"sort"
 	"strings"
 	"testing"
 	"time"
 
 	"github.com/google/go-cmp/cmp"
+	"google.golang.org/protobuf/types/known/timestamppb"
 )
 
 var (
@@ -137,6 +141,45 @@ var (
 		},
 		CompilerProxyInfo: "/tmp/compiler_proxy.build48-m1.chrome-bot.log.INFO.20140907-203827.14676",
 		Jobs:              50,
+		RbeMetrics: &stats.Stats{
+			NumRecords: 5,
+			Stats: []*stats.Stat{
+				{
+					Name:         "a",
+					Count:        6,
+					Median:       10,
+					Percentile75: 11,
+					Percentile85: 12,
+					Percentile95: 13,
+					Average:      9.8,
+					Outliers: []*stats.Outlier{
+						{CommandId: "foo", Value: 15},
+						{CommandId: "foo", Value: 14},
+					},
+				},
+				{
+					Name:  "b",
+					Count: 3,
+					CountsByValue: []*stats.Stat_Value{
+						{Name: "v1", Count: 4},
+						{Name: "v2", Count: 5},
+					},
+				},
+			},
+			MachineInfo: &stats.MachineInfo{
+				NumCpu:   3,
+				RamMbs:   15,
+				OsFamily: runtime.GOOS,
+				Arch:     runtime.GOARCH,
+			},
+			ProxyInfo: []*proxy.ProxyInfo{{
+				EventTimes: map[string]*proxy.TimeInterval{
+					"Event": {
+						From: timestamppb.New(time.Unix(1514768400, 12345678)),
+					},
+				},
+			}},
+		},
 	}
 )
 

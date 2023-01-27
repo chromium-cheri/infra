@@ -8,6 +8,7 @@ import (
 	"context"
 	"crypto/rand"
 	"encoding/binary"
+	"encoding/json"
 	"fmt"
 	"sort"
 	"strings"
@@ -16,9 +17,11 @@ import (
 
 	"cloud.google.com/go/storage"
 	goavro "github.com/linkedin/goavro/v2"
+	"go.einride.tech/protobuf-avro/encoding/protoavro"
 	"sigs.k8s.io/yaml"
 
 	"infra/appengine/chromium_build_stats/ninjalog/assets"
+	"infra/appengine/chromium_build_stats/ninjalog/reclient/api/stats"
 )
 
 var yamlSchema []byte = assets.GetAsset("avro_schema.yaml")
@@ -35,8 +38,21 @@ func avroCodec() (*goavro.Codec, error) {
 			codecErr = fmt.Errorf("failed to convert %s: %w", yamlSchema, err)
 			return
 		}
+		rbeMetricsSchema, err := protoavro.InferSchema((&stats.Stats{}).ProtoReflect().Descriptor())
+		if err != nil {
+			codecErr = fmt.Errorf("failed to generate rbe_metrics schema: %w", err)
+			return
+		}
+		rbeMetricsJsonSchema, err := json.Marshal(rbeMetricsSchema)
+		if err != nil {
+			codecErr = fmt.Errorf("failed to convert %v: %w", rbeMetricsSchema, err)
+			return
+		}
 
-		codec, err = goavro.NewCodec(string(jsonSchema))
+		jsonSchemaStr := string(jsonSchema)
+		jsonSchemaStr = strings.Replace(jsonSchemaStr, "\"$stats_avro_schema$\"", string(rbeMetricsJsonSchema), 1)
+
+		codec, err = goavro.NewCodec(jsonSchemaStr)
 		if err != nil {
 			codecErr = fmt.Errorf("failed to create codec: %w", err)
 			return
@@ -100,6 +116,14 @@ func toAVRO(info *NinjaLog) (map[string]interface{}, error) {
 			"weighted_duration_sec": weightedTime[s.Out].Seconds(),
 		})
 	}
+	var rbeMetrics interface{}
+	if info.Metadata.RbeMetrics != nil {
+		var err error
+		rbeMetrics, err = protoavro.SchemaOptions{OmitRootElement: true}.Encode(info.Metadata.RbeMetrics)
+		if err != nil {
+			return nil, fmt.Errorf("Failed to encode rbe_metrics: %v", err)
+		}
+	}
 
 	return map[string]interface{}{
 		"targets":       info.Metadata.getTargets(),
@@ -110,6 +134,7 @@ func toAVRO(info *NinjaLog) (map[string]interface{}, error) {
 		"cpu_core":      int(info.Metadata.CPUCore),
 		"build_configs": buildConfigs,
 		"log_entries":   logEntries,
+		"rbe_metrics":   rbeMetrics,
 		"created_at":    timeNow(),
 	}, nil
 

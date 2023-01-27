@@ -16,6 +16,7 @@ import (
 	_ "golang.org/x/tools/cmd/stringer"
 	_ "google.golang.org/grpc/cmd/protoc-gen-go-grpc"
 
+	_ "github.com/GoogleCloudPlatform/protoc-gen-bq-schema"
 	_ "go.chromium.org/luci/gae/tools/proto-gae"
 	_ "go.chromium.org/luci/grpc/cmd/cproto"
 	_ "go.chromium.org/luci/grpc/cmd/svcdec"
