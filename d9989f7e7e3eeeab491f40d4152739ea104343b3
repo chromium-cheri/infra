@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a0ca085_db489ad2",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1314079
+      },
+      "writtenOn": "2023-01-28T23:39:04Z",
+      "side": 1,
+      "message": "ACK, can you put a commend by this with a bug to follow up with a replacement as soon as it has made it into labstations?",
+      "parentUuid": "ba1efba6_43b21fbf",
+      "range": {
+        "startLine": 270,
+        "startChar": 22,
+        "endLine": 270,
+        "endChar": 110
+      },
+      "revId": "d9989f7e7e3eeeab491f40d4152739ea104343b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "139e9481_d90c4bae",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_by_servo_execs.go",
         "patchSetId": 3
