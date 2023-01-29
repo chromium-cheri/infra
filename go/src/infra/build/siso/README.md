@@ -16,6 +16,14 @@ Siso is an experimental build tool that aims to significantly speed up Chromium'
 
 Siso is under development and not yet ready for general use.
 
+## Development
+
+### Profiling
+
+If you call Siso with the flag `--go_pprof_addr=localhost:6060`, it will start an HTTP server on this socket that serves runtime profiling data. 
+This is useful for inspecting and debugging various aspects of Siso's performance.
+Please see the documentation of [go tool pprof](https://pkg.go.dev/net/http/pprof) for instructions and examples how to use it effectively. 
+
 ## References
 
  * [Previous location of Siso's source](https://chrome-internal.googlesource.com/infra/infra_internal/+/refs/heads/main/go/src/infra_internal/experimental/siso)
