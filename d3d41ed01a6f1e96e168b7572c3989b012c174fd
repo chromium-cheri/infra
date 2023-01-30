@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "382a7d43_3cd48d6c",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-01-30T01:36:55Z",
+      "side": 1,
+      "message": "\u003e do you mean whether this results in the binary not being reproducible, because it changes on every build, even when nothing has changed?\n\nI guess so if you build this from different commit even with no diff.",
+      "parentUuid": "3fe76d31_0155d20a",
+      "revId": "d3d41ed01a6f1e96e168b7572c3989b012c174fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d4ad552b_a4dbfd60",
         "filename": "go/src/infra/build/siso/main.go",
         "patchSetId": 1
