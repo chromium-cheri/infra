@@ -46,6 +46,30 @@
       },
       "revId": "f1854852400b0eb35f98420084e526b6f41345af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0baaeaec_481c292b",
+        "filename": "infra/config/lib/infra.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-01-30T02:22:20Z",
+      "side": 1,
+      "message": "gclient hooks is not a only blocker for this?\nhttps://ci.chromium.org/ui/p/infra/builders/try/Build%20downstream%20Recipe%20Roll%20tester%20from%20Depot%20Tools/b8790584252924042721/overview",
+      "parentUuid": "a68174c4_7a2399a0",
+      "range": {
+        "startLine": 158,
+        "startChar": 39,
+        "endLine": 158,
+        "endChar": 51
+      },
+      "revId": "f1854852400b0eb35f98420084e526b6f41345af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
