@@ -138,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eba129a4_e13aacfe",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-01-30T21:57:55Z",
+      "side": 1,
+      "message": "We can switch to that once it landed in labstation. Some questions:\n1. `futility update` with `clear_mrc_data` quirk will do clear MRC + flash firmware, while current command will only clear MRC. Just want to make sure that we want to do clear MRC and flash firmware at the same time.\n2. Is this kind of action recommended to other boards as a standard way to flash firmware in auto-repair? E.g. Would there be any risk on clear MRC while flash firmware vs not to?",
+      "parentUuid": "0a0ca085_db489ad2",
+      "range": {
+        "startLine": 270,
+        "startChar": 22,
+        "endLine": 270,
+        "endChar": 110
+      },
+      "revId": "d9989f7e7e3eeeab491f40d4152739ea104343b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "139e9481_d90c4bae",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_by_servo_execs.go",
         "patchSetId": 3
