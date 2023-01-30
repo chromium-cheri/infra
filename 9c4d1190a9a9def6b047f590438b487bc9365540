@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b08198e_07e0e076",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-01-30T06:54:29Z",
+      "side": 1,
+      "message": "The error comes from\nhttps://source.chromium.org/chromium/infra/infra/+/main:recipes/recipes.py;l\u003d255;drc\u003dcf0f0999f06f0ee70f25ec99c6239a9e3f2f4ac4\nare you sure that this will fix for that?",
+      "revId": "9c4d1190a9a9def6b047f590438b487bc9365540",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
