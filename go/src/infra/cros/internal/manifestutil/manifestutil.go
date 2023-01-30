@@ -87,7 +87,11 @@ func getRepoToRemoteBranchToSourceRootFromLoadedManifests(manifests map[string]*
 			}
 			branch := p.Upstream
 			if branch == "" {
-				branch = "refs/heads/master"
+				if strings.HasPrefix(p.Revision, "refs/heads/") {
+					branch = p.Revision
+				} else {
+					branch = "refs/heads/main"
+				}
 			}
 			if !strings.HasPrefix(branch, "refs/heads/") {
 				branch = "refs/heads/" + branch
