@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d65aaab_250795d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-01-30T05:58:18Z",
+      "side": 1,
+      "message": "I have tested it locally. Sadly in try-job when apr is built, the sed path is available in filesystem anyway.",
+      "revId": "82ece736590eb5e046a8f350c748040bcca7f0c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
