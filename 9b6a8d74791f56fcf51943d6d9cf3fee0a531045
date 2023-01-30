@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c31a661b_e31f89f0",
+        "filename": "go/src/infra/cros/internal/manifestutil/manifestutil.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2023-01-30T18:54:24Z",
+      "side": 1,
+      "message": "Could we add comments and/or logging for when/why each of these branches would be taken? It\u0027s kind of non-obvious from reading when `Upstream` would be set vs. `Revision`.",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 4
+      },
+      "revId": "9b6a8d74791f56fcf51943d6d9cf3fee0a531045",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
