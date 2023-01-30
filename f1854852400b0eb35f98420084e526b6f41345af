@@ -70,6 +70,30 @@
       },
       "revId": "f1854852400b0eb35f98420084e526b6f41345af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd19a8a0_ac3c4d6a",
+        "filename": "infra/config/lib/infra.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-01-30T02:26:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0baaeaec_481c292b",
+      "range": {
+        "startLine": 158,
+        "startChar": 39,
+        "endLine": 158,
+        "endChar": 51
+      },
+      "revId": "f1854852400b0eb35f98420084e526b6f41345af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
