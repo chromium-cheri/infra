@@ -166,6 +166,10 @@ luci.realm(
 )
 
 luci.realm(
+    name = "pools/ci.shadow",
+)
+
+luci.realm(
     name = "pools/try",
 )
 
