@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d14ba845_19b7324b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-01-30T18:07:13Z",
+      "side": 1,
+      "message": "LGTM, with a minor comment.",
+      "revId": "33a932181cab89577c063f28fb388bc803489db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e1aa243_25fcf1fb",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-01-30T18:07:13Z",
+      "side": 1,
+      "message": "Can you please also update the next tag, now that the value 11 is being used in this CL?",
+      "revId": "33a932181cab89577c063f28fb388bc803489db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
