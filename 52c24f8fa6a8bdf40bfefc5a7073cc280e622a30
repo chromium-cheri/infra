@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6e3bdaa_aa1bd524",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521022
+      },
+      "writtenOn": "2023-01-30T20:18:16Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "52c24f8fa6a8bdf40bfefc5a7073cc280e622a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec2c5afb_97c4ec42",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1521022
+      },
+      "writtenOn": "2023-01-30T20:18:16Z",
+      "side": 1,
+      "message": "I don\u0027t have the greatest understanding of pointers in go so I\u0027m not sure if this change will persist",
+      "revId": "52c24f8fa6a8bdf40bfefc5a7073cc280e622a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
