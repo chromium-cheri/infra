@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a68174c4_7a2399a0",
+        "filename": "infra/config/lib/infra.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-01-30T02:20:18Z",
+      "side": 1,
+      "message": "\"remove this flag after migrating all gclient hooks to Python3.\"",
+      "range": {
+        "startLine": 158,
+        "startChar": 39,
+        "endLine": 158,
+        "endChar": 51
+      },
+      "revId": "f1854852400b0eb35f98420084e526b6f41345af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
