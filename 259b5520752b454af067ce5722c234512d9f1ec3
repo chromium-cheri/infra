@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44721fe6_dc6f3b89",
+        "filename": "go/src/infra/cmd/drone-agent/flag_options.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2023-01-30T16:50:28Z",
+      "side": 1,
+      "message": "unused",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 5
+      },
+      "revId": "259b5520752b454af067ce5722c234512d9f1ec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37d230f8_23d56668",
+        "filename": "go/src/infra/cmd/drone-agent/flag_options.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2023-01-30T16:50:28Z",
+      "side": 1,
+      "message": "trace",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 16
+      },
+      "revId": "259b5520752b454af067ce5722c234512d9f1ec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe04668b_4ef76fc6",
+        "filename": "go/src/infra/cmd/drone-agent/internal/tracing/tracing.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2023-01-30T16:50:28Z",
+      "side": 1,
+      "message": "Add comment for consistency.",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 19
+      },
+      "revId": "259b5520752b454af067ce5722c234512d9f1ec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef46c112_417701ba",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2023-01-30T16:50:28Z",
+      "side": 1,
+      "message": "none",
+      "range": {
+        "startLine": 282,
+        "startChar": 18,
+        "endLine": 282,
+        "endChar": 21
+      },
+      "revId": "259b5520752b454af067ce5722c234512d9f1ec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29f756f0_fc740477",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2023-01-30T16:50:28Z",
+      "side": 1,
+      "message": "adding \u0027default\u0027 case can add clarity.\nLike so\ndefault: log.Print(\"Unexpected trace option, got %v. Valid values are .... Will fallback to default value none\")",
+      "range": {
+        "startLine": 287,
+        "startChar": 1,
+        "endLine": 287,
+        "endChar": 7
+      },
+      "revId": "259b5520752b454af067ce5722c234512d9f1ec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
