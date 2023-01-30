@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c3df147_31ee4bae",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1521022
+      },
+      "writtenOn": "2023-01-30T21:46:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fc1beea_29e74eaf",
+      "revId": "52c24f8fa6a8bdf40bfefc5a7073cc280e622a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec2c5afb_97c4ec42",
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "`e` is a reference to a value of type `experimentTelemetryRun` (aka `*experimentTelemetryRun`), so this will indeed modify `e` as it is seen from callers of this function.\n\nIf `e` was of type `experimentTelemetryRun` (no `*`), then this code would not modify `e` from the caller\u0027s point of view.\n\nIIUC, this is one of the reasons that receiver types are almost always references, like `func (foo *fooType) myFunc() { foo.bar \u003d \"Baz\" } // foo.bar is now \"Baz\"` instead of values like `func (foo fooType) myFunc() { foo.bar \u003d \"Baz\" } // foo.bar is dstill whatever it was before this call` (especially if `fooType` is a struct). If the function needs to modify the receiver as a side-effect, then it needs to use a reference to the receiver, not the value (i.e. a copy, pushed onto the stack) of the receiver. In the latter case, the change would be visible only inside that particular `myFunc()` call, and the `foo` value itself would disappear from the stack after `myFunc()` returns.\n\nHere\u0027s an interactive snippet I made to demo the concept https://go.dev/play/p/TupbxrykN3a\n\nI\u0027m kinda mangling the reference/value terminology here (Go functions use pass-by-value, but in this case the type of value is a, ummmm, ...reference) so let me know if it doesn\u0027t answer your question.",
       "parentUuid": "ec2c5afb_97c4ec42",
+      "revId": "52c24f8fa6a8bdf40bfefc5a7073cc280e622a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dcef90c_6c7ab819",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1521022
+      },
+      "writtenOn": "2023-01-30T21:46:31Z",
+      "side": 1,
+      "message": "Thanks for the thorough explanation! I guess Go does not care whether this reference showed up in the arguments or as a receiver.\n\nIs it considered better practice to modify the priority under Run when `e *ExperimentTelemetryRun` is a receiver or does it not matter?",
+      "parentUuid": "89812f69_01d2dee3",
       "revId": "52c24f8fa6a8bdf40bfefc5a7073cc280e622a30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

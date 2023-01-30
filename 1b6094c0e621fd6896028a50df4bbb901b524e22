@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7240dfd_b8f43cbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521022
+      },
+      "writtenOn": "2023-01-30T21:46:31Z",
+      "side": 1,
+      "message": "Confirmed working via `go run main.go` with --priority\u003d5: https://pinpoint-dot-chromeperf.appspot.com/job/17ec8faaba0000\n\nseparately confirmed priority\u003d-1 ends up being priority\u003d0",
+      "revId": "1b6094c0e621fd6896028a50df4bbb901b524e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
