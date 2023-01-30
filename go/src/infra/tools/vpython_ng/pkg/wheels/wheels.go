@@ -97,7 +97,7 @@ func ensureWheels(ctx context.Context, cmd *exec.Cmd) error {
 
 	// Construct CIPD command and execute
 	// TODO: Replacing it with executing cipd binary directly
-	cipd := exec.CommandContext(ctx, builtins.CIPDEnsureBuilder, efs.String())
+	cipd := exec.CommandContext(ctx, builtins.CIPDExportBuilder, efs.String())
 	cipd.Env = cmd.Env
 	cipd.Stdin = cmd.Stdin
 	cipd.Stdout = cmd.Stdout
