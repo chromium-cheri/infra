@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e74aaac4_57c86b0b",
+        "filename": "go/src/infra/tricium/appengine/backend/driver_handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-01-31T19:55:33Z",
+      "side": 1,
+      "message": "Yes, please see the schema proto here[1]. It\u0027s different from the global pubsub that I sent a PSA before. It\u0027s per-build level.  Tricium sets `NotificationConfig` field(see the save file above) in each ScheduleBuild request. So that BB publish notification to the topic that Tricium specifies in reqs. \n\n\n[1]https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto/notification.proto;l\u003d73;drc\u003dc2913c083ca715597bd6f041580a3a9e9bb2bc59",
+      "parentUuid": "1c0a15dd_94f36a8f",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 19
+      },
+      "revId": "231a95db661db6dece71ae095c9ffdc39fd9de12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76a0ae8f_3d049460",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-01-31T14:55:28Z",
       "side": 1,
       "message": "I was looking into the buildbucket v2 implementation and I don\u0027t see userData gets included? Can you point me to where userData is included when publishing to pub/sub topic?",
+      "revId": "231a95db661db6dece71ae095c9ffdc39fd9de12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e9e4e40_12ffbfb1",
+        "filename": "go/src/infra/tricium/appengine/backend/driver_handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-01-31T19:55:33Z",
+      "side": 1,
+      "message": "Explained above. I\u0027m working on the implementation in BB. But the downstream services need to be compatible with both schemas first.",
+      "parentUuid": "76a0ae8f_3d049460",
       "revId": "231a95db661db6dece71ae095c9ffdc39fd9de12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
