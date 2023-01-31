@@ -104,6 +104,24 @@
       "parentUuid": "89812f69_01d2dee3",
       "revId": "52c24f8fa6a8bdf40bfefc5a7073cc280e622a30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e9f74df_55a9c29a",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2023-01-31T00:32:12Z",
+      "side": 1,
+      "message": "In general, I don\u0027t think there\u0027s a blanket answer for that (depends on the situation) but in this particular case I\u0027d probably put this check inside `Run` like you suggest. That way you can this part of the code can focus on the details of how to run the batch job assuming the parameters are all valid, and let `Run` do things like flag value validation to make sure the flags actually make sense before doing so.",
+      "parentUuid": "0dcef90c_6c7ab819",
+      "revId": "52c24f8fa6a8bdf40bfefc5a7073cc280e622a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
