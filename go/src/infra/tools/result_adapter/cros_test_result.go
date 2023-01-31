@@ -14,6 +14,7 @@ import (
 	apipb "go.chromium.org/chromiumos/config/go/test/api"
 	artifactpb "go.chromium.org/chromiumos/config/go/test/artifact"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/resultdb/pbutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 	sinkpb "go.chromium.org/luci/resultdb/sink/proto/v1"
@@ -51,8 +52,17 @@ func (r *CrosTestResult) ToProtos(ctx context.Context) ([]*sinkpb.TestResult, er
 		testCaseResult := testCaseInfo.GetTestCaseResult()
 		status := genTestResultStatus(testCaseResult)
 
+		testCase := testCaseMatadata.GetTestCase()
+		testId := getTestId(testCase)
+		if testId == "" {
+			logging.Warningf(ctx,
+				"TestId is unspecified due to the missing id in test case: %d",
+				testCase)
+			continue
+		}
+
 		tr := &sinkpb.TestResult{
-			TestId: testCaseMatadata.GetTestCase().GetName(),
+			TestId: testId,
 			Status: status,
 			// The status is expected if the test passed or was skipped
 			// expectedly.
@@ -83,6 +93,20 @@ func (r *CrosTestResult) ToProtos(ctx context.Context) ([]*sinkpb.TestResult, er
 		ret = append(ret, tr)
 	}
 	return ret, nil
+}
+
+// getTestId gets the test id based on the test case info.
+func getTestId(testCase *apipb.TestCase) string {
+	if testCase == nil {
+		return ""
+	}
+
+	// Sets the test case id as test id. Otherwise, fall back to test case name.
+	id := testCase.GetId()
+	if id != nil && id.GetValue() != "" {
+		return id.GetValue()
+	}
+	return testCase.GetName()
 }
 
 // Converts a TestCase Verdict into a ResultSink Status.
