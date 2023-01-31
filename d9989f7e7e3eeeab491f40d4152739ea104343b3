@@ -162,6 +162,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8806f1d6_b0cd58e9",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1314079
+      },
+      "writtenOn": "2023-01-31T05:34:49Z",
+      "side": 1,
+      "message": "ACK re landing in labstation.\n\n1./ Shouldn\u0027t be a problem however we _could_ make a option to only do MRC cache evictions as to be more targeted about it?\n\n2./ So the ramification of clearing MRC cache is a slower first cold boot the first time and normal subsequent boot times after that. While preserving the MRC cache means that previous state lives which arguably you probably don\u0027t want to do in a auto-repair as you have no idea what broke thus want to evict all possible state?\n\nEither way, we should pin down any additional requirements here if they are not already covered by the futility MRC cache eviction functionality and have futility fixed over using native flashrom subprocess to fill the requirements gap.",
+      "parentUuid": "eba129a4_e13aacfe",
+      "range": {
+        "startLine": 270,
+        "startChar": 22,
+        "endLine": 270,
+        "endChar": 110
+      },
+      "revId": "d9989f7e7e3eeeab491f40d4152739ea104343b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "139e9481_d90c4bae",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_by_servo_execs.go",
         "patchSetId": 3
