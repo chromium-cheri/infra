@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d471387_8914dc9e",
+        "filename": "recipes/recipe_modules/qemu/resources/mk_virt_disk.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-01-31T21:04:37Z",
+      "side": 1,
+      "message": "\u003e \"partion\" is a possible misspelling of \"partition\" or \"portion\"\nFixed",
+      "parentUuid": "2084ae26_329c848c",
+      "range": {
+        "startLine": 164,
+        "startChar": 48,
+        "endLine": 164,
+        "endChar": 55
+      },
+      "revId": "7fc7f494e585c2aef7dd4e3a9c3e7e6ff7b56bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
