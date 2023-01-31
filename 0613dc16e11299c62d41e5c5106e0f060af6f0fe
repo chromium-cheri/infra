@@ -16,6 +16,24 @@
       "message": "This should be an error?\n\nWarning and letting the problem propagate to a more difficult to debug place makes these problems harder to spot and fix in the future.",
       "revId": "0613dc16e11299c62d41e5c5106e0f060af6f0fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c4e57bd_09af068d",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-01-31T03:30:39Z",
+      "side": 1,
+      "message": "Sounds good. Throw an error if test_id is missing in order to surface the problem explicitly.",
+      "parentUuid": "6c898f53_b6f9ba1f",
+      "revId": "0613dc16e11299c62d41e5c5106e0f060af6f0fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
