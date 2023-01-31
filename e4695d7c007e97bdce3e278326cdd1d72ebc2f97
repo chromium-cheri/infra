@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3b7ac8ba_09303702",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-01-31T22:39:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46df7126_5c0b8ca1",
+      "revId": "e4695d7c007e97bdce3e278326cdd1d72ebc2f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "38f07558_831dd3f0",
         "filename": "go/src/infra/tools/result_adapter/cros_test_result_test.go",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2023-01-31T20:23:31Z",
       "side": 1,
       "message": "optional: If this is only for the 3rd one, could just mention the 3rd one only?",
+      "revId": "e4695d7c007e97bdce3e278326cdd1d72ebc2f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2259552_b4a4feed",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-01-31T22:39:52Z",
+      "side": 1,
+      "message": "Since the first two test cases have different situations, I think it\u0027s worth mentioning them.",
+      "parentUuid": "38f07558_831dd3f0",
       "revId": "e4695d7c007e97bdce3e278326cdd1d72ebc2f97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
