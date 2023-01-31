@@ -8,6 +8,7 @@ set -x
 set -o pipefail
 
 PREFIX="$1"
+DEPS_PREFIX="$2"
 
 mkdir cmake-build
 cd cmake-build
@@ -19,7 +20,8 @@ cmake .. \
   -GNinja \
   -DCMAKE_BUILD_TYPE:STRING=Release \
   -DCMAKE_INSTALL_PREFIX:STRING="$PREFIX" \
-  -DCMAKE_USE_OPENSSL:BOOL=OFF \
+  -DCMAKE_USE_OPENSSL:BOOL=ON \
+  -DOPENSSL_ROOT_DIR="$DEPS_PREFIX" \
   -DBUILD_TESTING:BOOL=ON \
   -DCMAKE_CXX_STANDARD:STRING=14
 # Our dockcross environment should automatically set the CMAKE toolchain to
