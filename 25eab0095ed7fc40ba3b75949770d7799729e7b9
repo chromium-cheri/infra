@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8112fbdc_626a358f",
+        "filename": "go/src/infra/cmd/shivas/internal/experimental/check_dut_availability_difference.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-01-31T06:14:35Z",
+      "side": 1,
+      "message": "I think there is risk of nil pointer here, if b not exists in before or after, you might want add a check or implement a getter(getTotal) for dutAvalability.",
+      "revId": "25eab0095ed7fc40ba3b75949770d7799729e7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99583383_a9e724af",
+        "filename": "go/src/infra/cmd/shivas/internal/experimental/check_dut_availability_difference.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-01-31T06:14:35Z",
+      "side": 1,
+      "message": "Same here, may hit nil pointer.",
+      "revId": "25eab0095ed7fc40ba3b75949770d7799729e7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
