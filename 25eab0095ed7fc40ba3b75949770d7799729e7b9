@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed6f8a7e_7cf63c39",
+        "filename": "go/src/infra/cmd/shivas/internal/experimental/check_dut_availability_difference.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-01-31T06:16:20Z",
+      "side": 1,
+      "message": "nit: It would be nice to also include a total number of DUTs increased for state, as well as DUTs decreased below.",
+      "revId": "25eab0095ed7fc40ba3b75949770d7799729e7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8112fbdc_626a358f",
         "filename": "go/src/infra/cmd/shivas/internal/experimental/check_dut_availability_difference.go",
         "patchSetId": 2
