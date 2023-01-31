@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9535245_d44f3fa5",
+        "filename": "3pp/cmake/install.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-01-31T06:02:44Z",
+      "side": 1,
+      "message": "Maybe add the type? I guess it should be OPENSSL_ROOT_DIR:PATH but also can be OPENSSL_ROOT_DIR:STRING.",
+      "revId": "2335ba1f878695678fbe9b7e990f4a384e89d54e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
