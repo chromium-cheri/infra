@@ -43,6 +43,8 @@ class Customization(object):
     self._key = ''
     self._configs = configs
     self._name = ''
+    self._mode = self._customization.mode
+
 
   def name(self):
     """ name returns the name of the customization object. This needs to be
@@ -77,6 +79,9 @@ class Customization(object):
   def needs_build(self):
     """ needs_build returns True if this customization needs to be built.
     False otherwise """
+    # If we have to force build the image then this needs build
+    if self._mode == wib.CustomizationMode.CUST_FORCE_BUILD:
+      return True
     for output in self.outputs:
       # If all the outputs exist. We need not build the image
       if output and not self._source.exists(output):

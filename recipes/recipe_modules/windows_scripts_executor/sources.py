@@ -181,3 +181,15 @@ class Source:
       return src_pb.Src(gcs_src=dest.gcs_src)
     if dest.WhichOneof('dest') == 'cipd_src':  # pragma: no cover
       return src_pb.Src(cipd_src=dest.cipd_src)
+
+  def stage_upload(self, dest, source):
+    """ stage_upload performs a pseudo upload of the given source. To be used
+    if the data doesn't need upload, but is required in some other cust.
+
+    Args:
+      * dest: dest.Dest proto object representing an upload location
+      * source: path to the package on disk to be uploaded
+    """
+    if isinstance(dest, dest_pb.Dest) and dest.WhichOneof('dest') == 'gcs_src':
+      return self._gcs.stage_upload(dest, source)
+    raise self.m.step.StepFailure('{} is not supported'.format(dest))

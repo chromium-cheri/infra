@@ -28,6 +28,7 @@ message Image {
 
 // Customization is a union of all possible customizations that are supported
 message Customization{
+
   oneof customization{
     // Customize a WinPE image
     offline_winpe_customization.OfflineWinPECustomization offline_winpe_customization = 1;
@@ -38,6 +39,17 @@ message Customization{
     // Customize a windows iso image
     windows_iso.WinISOImage windows_iso_customization = 3;
   }
+
+  CustomizationMode mode = 4;
+}
+
+enum CustomizationMode{
+  // Default build. Will only build if the outputs don't exist
+  CUST_NORMAL = 0;
+  // Debug build, Don't submit confings with DEBUG enabled
+  CUST_DEBUG = 1;
+  // Always build the image.
+  CUST_FORCE_BUILD = 2;
 }
 
 enum Arch {
