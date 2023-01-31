@@ -5,7 +5,11 @@
 package gcloud
 
 import (
+	"crypto/rand"
+	"encoding/json"
 	"errors"
+	"fmt"
+	"os/exec"
 
 	"infra/libs/vmlab/api"
 )
@@ -15,13 +19,107 @@ import (
 // to be public.
 type gcloudInstanceApi struct{}
 
+var alphanum = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890"
+
+func randHex(l int) string {
+	b := make([]byte, l/2+1)
+	rand.Read(b)
+	return fmt.Sprintf("%x", b)[:l]
+}
+
+type commander interface {
+	GetCommandOutput(string, ...string) ([]byte, error)
+}
+
+type realCommander struct{}
+
+func (c realCommander) GetCommandOutput(command string, args ...string) ([]byte, error) {
+	return exec.Command(command, args...).Output()
+}
+
+var execCommand commander = realCommander{}
+
 // New constructs a new api.InstanceApi with gcloud backend.
 func New() (api.InstanceApi, error) {
 	return &gcloudInstanceApi{}, nil
 }
 
+func checkGCloudConfig(gcloudConfig *api.Config_GCloudBackend) error {
+	if gcloudConfig.GetProject() == "" {
+		return errors.New("project must be set")
+	}
+	if gcloudConfig.GetZone() == "" {
+		return errors.New("zone must be set")
+	}
+	if gcloudConfig.GetMachineType() == "" {
+		return errors.New("machine type must be set")
+	}
+	if gcloudConfig.GetInstancePrefix() == "" {
+		return errors.New("instance prefix must be set")
+	}
+	return nil
+}
+
+func checkImage(image *api.GceImage) error {
+	if image.GetName() == "" {
+		return errors.New("image name must be set")
+	}
+	if image.GetProject() == "" {
+		return errors.New("image project must be set")
+	}
+	return nil
+}
+
 func (g *gcloudInstanceApi) Create(req *api.CreateVmInstanceRequest) (*api.VmInstance, error) {
-	return nil, errors.New("not implemented")
+	switch v := req.GetConfig().GetBackend().(type) {
+	case *api.Config_GcloudBackend:
+
+	default:
+		return nil, fmt.Errorf("invalid argument: bad backend: want gcloud, got %v", v)
+	}
+	gcloudConfig := req.GetConfig().GetGcloudBackend()
+	if err := checkGCloudConfig(gcloudConfig); err != nil {
+		return nil, fmt.Errorf("invalid config argument: %w", err)
+	}
+	if err := checkImage(req.GetImage()); err != nil {
+		return nil, fmt.Errorf("invalid image argument: %w", err)
+	}
+
+	// TODO: support internal IP address
+	if !gcloudConfig.GetPublicIp() {
+		return nil, errors.New("only public IP address is supported.")
+	}
+
+	name := fmt.Sprintf("%s%s", gcloudConfig.GetInstancePrefix(), randHex(25))
+
+	_, err := execCommand.GetCommandOutput("gcloud", "config", "set", "project", gcloudConfig.GetProject())
+	if err != nil {
+		return nil, fmt.Errorf("failed to set gcloud project: %w", err)
+	}
+
+	// TODO: implement tags
+	out, err := execCommand.GetCommandOutput(
+		"gcloud", "compute", "instance", "create", name,
+		"--image="+req.GetImage().GetName(), "--project="+req.GetImage().GetProject(),
+		"--machine-type="+gcloudConfig.GetMachineType(), "--no-scopes",
+		"--zone="+gcloudConfig.GetZone(), "--format=json", "--network=default", "--subnet=default")
+	if err != nil {
+		return nil, fmt.Errorf("failed to launch instance: %w", err)
+	}
+	var gcloudResult []map[string]any
+	if err := json.Unmarshal(out, &gcloudResult); err != nil {
+		return nil, fmt.Errorf("unable to parse gcloud result: %w", err)
+	}
+
+	publicIpAddress := gcloudResult[0]["networkInterfaces"].([]any)[0].(map[string]any)["accessConfigs"].([]any)[0].(map[string]any)["natIP"].(string)
+
+	return &api.VmInstance{
+		Name: name,
+		Ssh: &api.AddressPort{
+			Address: publicIpAddress,
+			Port:    22,
+		},
+	}, nil
 }
 
 func (g *gcloudInstanceApi) Delete(ins *api.VmInstance) error {
