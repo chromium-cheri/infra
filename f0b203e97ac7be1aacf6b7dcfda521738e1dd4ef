@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac787bc4_560b5466",
+        "filename": "go/src/infra/libs/cipkg/builtins/copy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-01-31T05:43:43Z",
+      "side": 1,
+      "message": "Especially now that this is an exported function, can you add a function-level comment?",
+      "revId": "f0b203e97ac7be1aacf6b7dcfda521738e1dd4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
