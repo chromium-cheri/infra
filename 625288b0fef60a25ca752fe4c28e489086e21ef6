@@ -16,6 +16,23 @@
       "message": "I think eventually we should implement e.g. CIPD, http or git in a content-addressable way because we don\u0027t need to rebuild everything if a CIPD env changed and we don\u0027t care where the file comes from if the content is same. But this works fine for now.",
       "revId": "625288b0fef60a25ca752fe4c28e489086e21ef6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7741753_a35c8624",
+        "filename": "go/src/infra/tools/vpython_ng/pkg/wheels/wheels.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-01-31T03:00:49Z",
+      "side": 1,
+      "message": "Maybe add a comment about what these environment variables do.",
+      "revId": "625288b0fef60a25ca752fe4c28e489086e21ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
