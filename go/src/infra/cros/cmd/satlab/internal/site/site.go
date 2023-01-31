@@ -21,6 +21,13 @@ import (
 // AppPrefix is the prefix to use the satlab CLI.
 var AppPrefix = "satlab"
 
+// Buildbucket builder ID
+var (
+	LUCIProjectEnv   = "LUCI_PROJECT"
+	BuilderBucketEnv = "BUILDER_BUCKET"
+	CTPBuilder       = "CTP_BUILDER"
+)
+
 // DevCrosAdmService is the dev CrOSSkylabAdmin service.
 const DevCrosAdmService = "staging-skylab-bot-fleet.appspot.com"
 
