@@ -49,7 +49,9 @@ def try_builder(
         experiment_percentage = None,
         properties = None,
         in_cq = True,
-        use_python3 = True):
+        use_python3 = True,
+        location_filters = None,
+        mode_allowlist = None):
     infra.builder(
         name = name,
         bucket = "try",
@@ -63,6 +65,8 @@ def try_builder(
             builder = name,
             cq_group = "infra",
             experiment_percentage = experiment_percentage,
+            location_filters = location_filters,
+            mode_allowlist = mode_allowlist,
         )
 
 # Linux as the main platform to test with the most recent Go version (aka
@@ -139,6 +143,16 @@ try_builder(
         "analyzers": ["Copyright", "Eslint", "Gosec", "Spellchecker", "InclusiveLanguageCheck"],
     },
     in_cq = False,
+)
+
+try_builder(
+    name = "infra-go-lint",
+    os = "Ubuntu-18.04",
+    properties = {
+        "run_lint": True,
+    },
+    location_filters = [cq.location_filter(path_regexp = ".+\\.go")],
+    mode_allowlist = [cq.MODE_ANALYZER_RUN],
 )
 
 # Experimental trybot for building docker images out of infra.git CLs.
