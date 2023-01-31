@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c898f53_b6f9ba1f",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-01-31T01:48:36Z",
+      "side": 1,
+      "message": "This should be an error?\n\nWarning and letting the problem propagate to a more difficult to debug place makes these problems harder to spot and fix in the future.",
+      "revId": "0613dc16e11299c62d41e5c5106e0f060af6f0fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
