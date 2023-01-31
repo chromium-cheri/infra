@@ -16,6 +16,24 @@
       "message": "Especially now that this is an exported function, can you add a function-level comment?",
       "revId": "f0b203e97ac7be1aacf6b7dcfda521738e1dd4ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "111fc6ad_d81840e4",
+        "filename": "go/src/infra/libs/cipkg/builtins/copy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-01-31T05:53:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac787bc4_560b5466",
+      "revId": "f0b203e97ac7be1aacf6b7dcfda521738e1dd4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
