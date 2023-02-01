@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecb043bb_e6fc8cdf",
+        "filename": "go/src/infra/build/siso/auth/cred/cred_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-01T08:43:23Z",
+      "side": 1,
+      "message": "this is redundant.",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 19
+      },
+      "revId": "8529cf81d07f8ec654eadfbefe4029d4e2833b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9861f2db_ef771fc4",
+        "filename": "go/src/infra/build/siso/auth/cred/cred_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-01T08:43:23Z",
+      "side": 1,
+      "message": "this is redundant.",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 19
+      },
+      "revId": "8529cf81d07f8ec654eadfbefe4029d4e2833b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
