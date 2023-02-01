@@ -46,6 +46,30 @@
       },
       "revId": "2d744ab60c40cf51d6f4b0b376b2ffa2d94a95b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "928e35f6_8c56dd2c",
+        "filename": "infra/config/dev.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-02-01T19:50:23Z",
+      "side": 1,
+      "message": "The first part has been taken care of (https://screenshot.googleplex.com/B6q8Aw9yVAiJwLf).\n\nI\u0027ll do the second part in https://crrev.com/i/5402681.",
+      "parentUuid": "5cc1646a_fbf21e27",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 113
+      },
+      "revId": "2d744ab60c40cf51d6f4b0b376b2ffa2d94a95b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
