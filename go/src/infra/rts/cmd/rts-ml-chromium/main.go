@@ -44,6 +44,7 @@ func main() {
 			cmdCreateModel(&authOpt),
 			cmdSelect(),
 			cmdGenTrainingData(&authOpt),
+			cmdBackfillDailySummary(&authOpt),
 
 			{}, // a separator
 			chromium.SubcommandCommandFetchRejections(&authOpt),
