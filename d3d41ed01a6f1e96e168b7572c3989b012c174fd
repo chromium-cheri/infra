@@ -127,6 +127,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "47aeef67_57de7419",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-01T22:53:58Z",
+      "side": 1,
+      "message": "But note that our binary building pipeline has -buildvcs\u003dfalse as vadimsh said. So currently I think this won\u0027t work as you expected when it is uploaded to CIPD from our pipeline.\n\nAlso uploading different binary in every commit is not so good for strage usage if other functionalities are not changed.",
+      "parentUuid": "ce25077e_4f753084",
+      "revId": "d3d41ed01a6f1e96e168b7572c3989b012c174fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d4ad552b_a4dbfd60",
         "filename": "go/src/infra/build/siso/main.go",
         "patchSetId": 1
