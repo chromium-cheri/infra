@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ce25077e_4f753084",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-02-01T11:08:47Z",
+      "side": 1,
+      "message": "If I understand correctly how this works, then yes, building from a different commit hash in the infra repository, even if Siso\u0027s code itself did not change, results in a new binary with that embedded stamp. But that\u0027s WAI because it\u0027s often important to know at which commit exactly a binary was built, in case one wants to reproduce an issue.",
+      "parentUuid": "382a7d43_3cd48d6c",
+      "revId": "d3d41ed01a6f1e96e168b7572c3989b012c174fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d4ad552b_a4dbfd60",
         "filename": "go/src/infra/build/siso/main.go",
         "patchSetId": 1
