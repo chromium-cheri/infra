@@ -16,6 +16,24 @@
       "message": "Maybe add the type? I guess it should be OPENSSL_ROOT_DIR:PATH but also can be OPENSSL_ROOT_DIR:STRING.",
       "revId": "2335ba1f878695678fbe9b7e990f4a384e89d54e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2250c7eb_9319fb6e",
+        "filename": "3pp/cmake/install.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-02-01T03:48:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9535245_d44f3fa5",
+      "revId": "2335ba1f878695678fbe9b7e990f4a384e89d54e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
