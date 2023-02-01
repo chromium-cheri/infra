@@ -101,10 +101,11 @@ func (c *addAsset) innerRun(ctx context.Context, a subcommands.Application, args
 	if err := c.validateArgs(); err != nil {
 		return err
 	}
-	if ns, _ := c.envFlags.Namespace(site.AllNamespaces); ns != "" && ns != ufsUtil.OSNamespace {
-		return fmt.Errorf("refusing to override explicitly set non-OS namespace %q", ns)
+	ns, err := c.envFlags.Namespace(site.OSLikeNamespaces)
+	if err != nil {
+		return err
 	}
-	ctx = utils.SetupContext(ctx, ufsUtil.OSNamespace)
+	ctx = utils.SetupContext(ctx, ns)
 	hc, err := cmdlib.NewHTTPClient(ctx, &c.authFlags)
 	if err != nil {
 		return err
