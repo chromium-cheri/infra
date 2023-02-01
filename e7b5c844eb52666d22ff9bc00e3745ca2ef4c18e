@@ -16,6 +16,24 @@
       "message": "Could you follow https://google.github.io/styleguide/go/decisions#import-grouping ?",
       "revId": "e7b5c844eb52666d22ff9bc00e3745ca2ef4c18e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ebe7640_14e8a756",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-01T01:16:10Z",
+      "side": 1,
+      "message": "made https://crrev.com/c/4211469",
+      "parentUuid": "68e36dd5_3ec613f3",
+      "revId": "e7b5c844eb52666d22ff9bc00e3745ca2ef4c18e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
