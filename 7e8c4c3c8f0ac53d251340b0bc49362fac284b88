@@ -122,6 +122,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "23bfd0ea_3a9a8815",
+        "filename": "go/src/infra/build/siso/auth/cred/cred.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-01T11:35:17Z",
+      "side": 1,
+      "message": "If it needs only application default, it doesn\u0027t need this entire package at all.\nSo, I will wait for Ukai-san\u0027s reply for now.",
+      "parentUuid": "64313d0f_225d5b63",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 8
+      },
+      "revId": "7e8c4c3c8f0ac53d251340b0bc49362fac284b88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e52073ef_52ad8c12",
         "filename": "go/src/infra/build/siso/auth/cred/cred_test.go",
         "patchSetId": 9
