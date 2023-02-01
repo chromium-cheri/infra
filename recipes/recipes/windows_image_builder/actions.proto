@@ -149,4 +149,9 @@ message PowershellExpr {
 
   // Expression to be executed.
   string expr = 6;
+
+  // If set there is no exception thrown if we get no response from the system.
+  // This can be used if the expr turns off the VM and kills the PS hook script
+  // before it can spit out a response.
+  bool will_timeout = 7;
 }

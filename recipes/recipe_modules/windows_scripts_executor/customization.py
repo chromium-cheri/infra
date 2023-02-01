@@ -43,6 +43,8 @@ class Customization(object):
     self._key = ''
     self._configs = configs
     self._name = ''
+    self._mode = self._customization.mode
+
 
   def name(self):
     """ name returns the name of the customization object. This needs to be

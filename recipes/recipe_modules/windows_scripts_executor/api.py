@@ -111,14 +111,16 @@ class WindowsPSExecutorAPI(recipe_api.RecipeApi):
     with self.m.step.nest('Process the customizations'):
       resolved_cust = []
       while len(custs) != len(resolved_cust):
-        pinnable_cust = [
-            cust for cust in custs
-            if cust.pinnable(ctx) and cust not in resolved_cust
-        ]
+        pinnable_cust = []
+        for cust in custs:
+          if cust not in resolved_cust:
+            if cust.pinnable(ctx) and cust not in resolved_cust:
+              pinnable_cust.append(cust)
         if pinnable_cust:
           self.pin_customizations(pinnable_cust, ctx)
           self.gen_canonical_configs(pinnable_cust)
           ctx = self.update_context(pinnable_cust, ctx)
+          self.m.step('Pin', cmd=['echo']+[key+':'+str(values) for key, values in ctx.items()])
           resolved_cust.extend(pinnable_cust)
         else:
           raise self.m.step.StepFailure(
@@ -283,7 +285,7 @@ class WindowsPSExecutorAPI(recipe_api.RecipeApi):
       with self.m.step.nest('Download resources for {}'.format(cust.name())):
         cust.download_sources()
 
-  def execute_customizations(self, custs):
+  def execute_customizations(self, custs, **kwargs):
     """ Executes the windows image builder user config.
 
     Args:
@@ -291,7 +293,7 @@ class WindowsPSExecutorAPI(recipe_api.RecipeApi):
     """
     with self.m.step.nest('execute config {}'.format(custs[0].image().name)):
       for cust in custs:
-        cust.execute_customization()
+        cust.execute_customization(**kwargs)
 
   def get_executable_configs(self, custs):
     """ get_executable_configs returns a list of images that can be executed at

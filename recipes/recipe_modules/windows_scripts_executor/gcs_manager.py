@@ -3,7 +3,7 @@
 # found in the LICENSE file.
 
 from PB.recipes.infra.windows_image_builder import windows_image_builder as wib
-from PB.recipes.infra.windows_image_builder import sources
+from PB.recipes.infra.windows_image_builder import sources as src_pb
 from . import helper
 
 
@@ -34,7 +34,7 @@ class GCSManager:
     """ pin_package takes a gcs_src and returns a pinned gcs_src
 
     Args:
-      * gcs_src: sources.GCSSrc type referring to a package
+      * gcs_src: src_pb.GCSSrc type referring to a package
     """
     pkg_url = self.get_gs_url(gcs_src)
     if pkg_url in self._pinned_srcs:
@@ -80,7 +80,7 @@ class GCSManager:
     """ exists returns True if the given ref exists on GCS
 
     Args:
-      * src: sources.Src proto object to check for existence
+      * src: src_pb.Src proto object to check for existence
     """
     url = self.get_gs_url(src)
     if url in self._existence:
@@ -111,7 +111,7 @@ class GCSManager:
     """ get_local_src returns the path to the source on disk
 
     Args:
-      * gcs_src: sources.GCSSrc proto object referencing an artifact in GCS
+      * gcs_src: src_pb.GCSSrc proto object referencing an artifact in GCS
     """
     # source is usually given as a unix path. Ensure this works on windows
     source = gcs_src.source.split('/')
@@ -121,7 +121,7 @@ class GCSManager:
     """ get_gs_url returns the gcs url for the given gcs src
 
     Args:
-      * gcs_src: sources.GCSSrc proto object referencing an artifact in GCS
+      * gcs_src: src_pb.GCSSrc proto object referencing an artifact in GCS
     """
     return 'gs://{}/{}'.format(gcs_src.bucket, gcs_src.source)
 

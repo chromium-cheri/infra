@@ -33,22 +33,28 @@ class OnlineWindowsCustomization(customization.Customization):
     self._workdir = self.m.path['cleanup'].join(self._name, 'workdir')
     self._scratchpad = self.m.path['cleanup'].join(self._name, 'sp')
     self._canon_cust = None
+    # If you ref in same customization
+    self._key = 'PENDING'
 
   def pin_sources(self, ctx):
     """ pins the given config by replacing the sources in customization
     Args:
       * ctx: dict containing the context for the customization
     """
+    # Create a new context to handle the internal refs
+    new_ctx = ctx.copy()
     # pin the input images
     owc = self.customization().online_windows_customization
     for boot in owc.online_customizations:
       for drive in boot.vm_config.qemu_vm.drives:
         if drive.input_src.WhichOneof('src'):
-          drive.input_src.CopyFrom(self._source.pin(drive.input_src, ctx))
+          drive.input_src.CopyFrom(self._source.pin(drive.input_src, new_ctx))
+          new_ctx = self.update_drive_context(boot.name, drive, new_ctx)
       # pin the refs in the actions
       for online_action in boot.online_actions:
         for action in online_action.actions:
-          helper.pin_src_from_action(action, self._source, ctx)
+          helper.pin_src_from_action(action, self._source, new_ctx)
+    return ctx
 
   def download_sources(self):
     """ download_sources downloads the sources in the given config to disk"""
@@ -231,26 +237,25 @@ class OnlineWindowsCustomization(customization.Customization):
     """ return the output of executing this config. Doesn't guarantee that the
     output exists"""
     outputs = []
-    if self.get_key():
+    if "PENDING" != self.get_key():
       owc = self.customization().online_windows_customization
       for boot in owc.online_customizations:
         for drive in boot.vm_config.qemu_vm.drives:
-          if not drive.readonly:
-            file = 'WIB-ONLINE-CACHE/{}-{}'.format(self.get_key(), drive.name)
-            # Check if this drive is already accounted for
-            existing = [
-                output for output in outputs if output.gcs_src.source == file
-            ]
-            if not existing:
-              # add to the list if it wasn't already included
-              output = src_pb.GCSSrc(bucket='chrome-gce-images', source=file)
-              outputs.append(
-                  dest_pb.Dest(
-                      gcs_src=output,
-                      tags={
-                          'orig':
-                              self._source.get_url(src_pb.Src(gcs_src=output))
-                      }))
+          if drive.output_dests:
+            # If we need the output for this. Upload to cache
+            ctx = self.update_drive_context(boot.name, drive, {})
+            src = list(ctx.values())[0]
+            output = src.gcs_src
+            outputs.append(
+                dest_pb.Dest(
+                    gcs_src=output,
+                    tags={
+                        'orig':
+                            self._source.get_url(src_pb.Src(gcs_src=output))
+                    }))
+            # Include all the outputs requested
+            for dest in drive.output_dests:
+              outputs.append(dest)
     return outputs
 
   @property
@@ -278,13 +283,27 @@ class OnlineWindowsCustomization(customization.Customization):
       for boot in owc.online_customizations:
         for drive in boot.vm_config.qemu_vm.drives:
           if not drive.readonly:
-            key = '{}-drive({})-output'.format(self.id, drive.name)
-            outputs[key] = src_pb.Src(
-                gcs_src=src_pb.GCSSrc(
-                    bucket='chrome-gce-images',
-                    source='WIB-ONLINE-CACHE/{}-{}'.format(
-                        self.get_key(), drive.name)))
+            outputs = self.update_drive_context(boot.name, drive, outputs)
     return outputs
+
+  @property
+  def mode(self):
+    return self.customization().mode
+
+  def update_drive_context(self, oc_name, drive, ctx):
+    """ update_drive_context updates the context with the output ref
+
+    Args:
+      * oc_name: online customization (boot) name
+      * drive: drives proto object representing a drive
+      * ctx: context dictionary that needs to be updated
+    Returns updated context
+    """
+    key = '{}-boot({})-drive({})-output'.format(self.id, oc_name, drive.name)
+    ctx[key] = src_pb.Src(gcs_src=src_pb.GCSSrc(
+        bucket='chrome-gce-images',
+        source='WIB-ONLINE-CACHE/{}-{}.zip'.format(self.get_key(), key)))
+    return ctx
 
   def process_disks(self, drive, include=None):
     ''' process_disks processes the disk and prepares them to be used on a VM.
@@ -296,21 +315,28 @@ class OnlineWindowsCustomization(customization.Customization):
       * drive: Drive proto object
       * include: dict containing the files to be copied
     '''
-    if not drive.input_src.WhichOneof('src'):
-      # create a new drive and copy the files to it.
-      self.m.qemu.create_disk(
-          disk_name=drive.name,
-          fs_format=drive.filesystem,
-          min_size=drive.size,
-          include=include)
-    else:
-      disk_image = self._source.get_local_src(drive.input_src)
-      self.m.archive.extract(
-          'Unpack {} to staging dir'.format(drive.name),
-          disk_image,
-          self.m.qemu.disks,
-          include_files=[drive.name],
-          archive_type='zip')
+    if not self.m.path.exists(self.m.qemu.disks.join(drive.name)):
+      if not drive.input_src.WhichOneof('src'):
+        # create a new drive and copy the files to it.
+        self.m.qemu.create_disk(
+            disk_name=drive.name,
+            fs_format=drive.filesystem,
+            min_size=drive.size,
+            include=include)
+      else:
+        disk_image = self._source.get_local_src(drive.input_src)
+        disk_folder = self.m.qemu.disks
+        if str(disk_image).endswith('zip') or str(disk_image).endswith('tar'):
+          self.m.archive.extract(
+              'Unpack {} to staging dir'.format(drive.name),
+              disk_image,
+              disk_folder,
+              include_files=[drive.name],
+              archive_type='zip')
+        else:
+          # Everything else, just link them to disk dir (isos, flash image,...)
+          self.m.file.symlink('Link {} to {}'.format(disk_image, disk_folder),
+                              disk_image, disk_folder.join(drive.name))
 
   def start_qemu(self, oc):
     ''' start_qemu starts a qemu vm with given config and drives.
@@ -375,8 +401,9 @@ class OnlineWindowsCustomization(customization.Customization):
         if oc.win_vm_config.boot_time > 0:
           boot_time = oc.win_vm_config.boot_time
       # Wait for the vm to boot up
-      self.m.step('Wait for the vm to boot up',
-                  ['sleep', '{}'.format(boot_time)])
+      self.execute_powershell(
+          'Wait for boot up', ctx={}, expr='Get-Date',
+          timeout=boot_time)
       return qemu_vm
 
   def shutdown_vm(self, vm_name):
@@ -385,9 +412,10 @@ class OnlineWindowsCustomization(customization.Customization):
     Args:
       * vm_name: name of the vm
     '''
+    #self.m.step(name="----", cmd=["sleep", "2400"], timeout=2410)
     try:
       self.execute_powershell(
-          'Shutdown {}'.format(vm_name), ctx={}, expr='robocopy')
+          'Shutdown {}'.format(vm_name), ctx={}, expr='Stop-Computer')
       # The command was sent successfully. VM must be shutting down
       return True
     except Exception:
@@ -449,7 +477,7 @@ class OnlineWindowsCustomization(customization.Customization):
       raise self.m.step.StepFailure(
           'Unable to shutdown vm {}. Force killed'.format(vm_name))
 
-  def upload_disks(self):
+  def upload_disks(self, oc):
     """ upload_disks compresses and then uploads the disk image.
 
     Ideally this should be used minimally to avoid network traffic. But in
@@ -457,44 +485,67 @@ class OnlineWindowsCustomization(customization.Customization):
     another build. Unlike offline builder. This only uploads the disk if
     specified by the config. The disk images are compressed before upload.
     """
-    owc = self.customization().online_windows_customization
-    if owc and len(owc.online_customizations) > 0:
-      for oc in owc.online_customizations:
-        drives = oc.vm_config.qemu_vm.drives
-        for drive in drives:
-          if drive.output_dests:
-            pkg = self.m.qemu.disks.join(drive.name)
-            # compress disk images as they are pretty big
-            compressed_pkg = self.m.qemu.disks.join('{}.zip'.format(drive.name))
-            self.m.archive.package(pkg).archive(
-                'Archive {} for upload'.format(drive.name), compressed_pkg)
-            for dest in drive.output_dests:
-              self._source.upload_package(dest, compressed_pkg)
-            # delete the compressed disk image
-            self.m.file.remove(
-                'Delete compressed {} after upload'.format(drive.name),
-                compressed_pkg)
+    for drive in oc.vm_config.qemu_vm.drives:
+      if drive.output_dests:
+        pkg = self.m.qemu.disks.join(drive.name)
+        # compress disk images as they are pretty big
+        compressed_pkg = self.m.qemu.disks.join('{}.zip'.format(drive.name))
+        (self.m.archive.package(self.m.qemu.disks).
+          with_file(pkg).
+          archive('Archive {} for upload'.format(drive.name),
+                  compressed_pkg))
+        # Upload a cached copy first
+        ctx = self.update_drive_context(oc.name, drive, {})
+        url = ''
+        # there is only one value here
+        for src in ctx.values():
+          url = self._source.get_url(src)
+          self._source.upload_package(dest_pb.Dest(
+              gcs_src=src.gcs_src,
+              tags={'orig': url}), compressed_pkg)
+        for dest in drive.output_dests:
+          # Avoid reuploading cached copy
+          if self._source.get_url(dest) != url:
+            if url:
+              # update the tags
+              dest.tags['orig'] = url
+            self._source.upload_package(dest, compressed_pkg)
+        # delete the compressed disk image
+        self.m.file.remove(
+            'Delete compressed {} after upload'.format(drive.name),
+            compressed_pkg)
 
-  def execute_customization(self):
+  def stage_disks(self, oc_name, drives, inputs):
+    for drive in drives:
+      ctx = self.update_drive_context(oc_name, drive, {})
+      up_url = self._source.get_url(list(ctx.values())[0])
+      if up_url in inputs:
+        self._source.stage_upload(dest_pb.Dest(gcs_src=ctx.values()[0]))
+
+  def execute_customization(self, inputs=()):
     ''' execute_customization runs all the online customizations included in
     the given customization.
     '''
+    # get a list of urls to the artifacts required
+    url_inputs = [self._source.get_url(ip) for ip in inputs]
     owc = self.customization().online_windows_customization
     if owc and len(owc.online_customizations) > 0:
       with self.m.step.nest('Execute online windows customization {}'.format(
           owc.name)):
         for oc in owc.online_customizations:
-          self.execute_online_customization(oc)
-    # upload the results of the customization
-    self.upload_disks()
+          self.execute_online_customization(oc, url_inputs)
+        # Clear out the disks, free up space
+        with self.m.step.nest('Cleanup after {}'.format(owc.name)):
+          self.m.qemu.cleanup_disks()
 
-  def execute_online_customization(self, oc):
+  def execute_online_customization(self, oc, inputs=()):
     ''' execute_online_customization performs all the required initialization,
     Boots the VM, waits for the VM to boot and then executes all the given
     actions
 
     Args:
       * oc: an OnlineCustomization proto object containing the data
+      * inputs: list of urls of inputs that are required by other custs
     '''
     with self.m.step.nest('Execute online customization {}'.format(
         oc.name)) as s:
@@ -521,7 +572,12 @@ class OnlineWindowsCustomization(customization.Customization):
               cmd=['sleep', debug_time])
         raise e
       finally:
-        self.safely_shutdown_vm(oc)
+        with self.m.step.nest('Deint online customization {}'.format(oc.name)):
+          self.safely_shutdown_vm(oc)
+          # upload the disk(s) if required
+          self.upload_disks(oc)
+          if self.m.path.exists(self.m.qemu.disks.join("DEPS")):
+            self.m.file.remove("Delete deps disk", self.m.qemu.disks.join("DEPS"))
 
   def execute_action(self, action, ctx):
     ''' execute_action runs the given action in the given context
@@ -585,7 +641,7 @@ class OnlineWindowsCustomization(customization.Customization):
     if pwsh_expr.srcs:
       for var, src in pwsh_expr.srcs.items():
         win_src = helper.conv_to_win_path(self._source.get_rel_src(src))
-        ps_ctx[var] = '$deps_img\\{}'.format(win_src)
+        ps_ctx[var] = '${DRIVE_DEPS}:\\'+win_src
 
     r_codes = pwsh_expr.return_codes
     # Default successful return code is 0
@@ -598,7 +654,9 @@ class OnlineWindowsCustomization(customization.Customization):
         cont=pwsh_expr.continue_ctx,
         logs=pwsh_expr.logs,
         timeout=timeout,
-        retcode=r_codes)
+        retcode=r_codes,
+        will_timeout=pwsh_expr.will_timeout,
+    )
 
   def execute_powershell(self,
                          name,
@@ -607,7 +665,8 @@ class OnlineWindowsCustomization(customization.Customization):
                          logs=(),
                          cont=False,
                          timeout=300,
-                         retcode=(0,)):
+                         retcode=(0,),
+                         will_timeout=False):
     ''' execute_powershell runs the given powershell expression on the vm.
 
     If cont is true, the session is kept alive. This means the next expression
@@ -625,6 +684,8 @@ class OnlineWindowsCustomization(customization.Customization):
       * timeout: time in seconds to wait for the expression to execute.
       * retcode: iterable containing all possible return codes to treat as
       success
+      * will_timeout: If set, doesn't raise an exeception if we timeout waiting
+      for the response.
     '''
     # use the serial_port_over_tcp script to execute the expression
     cmd = [
@@ -644,17 +705,35 @@ class OnlineWindowsCustomization(customization.Customization):
     # continue session if required
     if cont:
       cmd += ['-c']  # pragma: nocover
-    res = self.m.step(
-        'Powershell> {}'.format(name), cmd=cmd, stdout=self.m.json.output())
-    ret = res.stdout
-    # Update the step presentation
-    if 'Logs' in ret and ret['Logs']:  # pragma: nocover
-      for log_file, log in ret['Logs'].items():
-        res.presentation.logs[log_file] = log
-    if 'Output' in ret and ret['Output']:
-      res.presentation.logs['stdout'] = ret['Output']
-    if 'Error' in ret and ret['Error']:
-      res.presentation.logs['stderr'] = ret['Error']
-    # Throw error if return code is not what we expect. Ignore success
-    if 'RetCode' in ret and int(ret['RetCode']) not in retcode:
-      raise self.m.step.StepFailure('Error in execution. Check stdout, stderr')
+    # Wait longer for response. Ping takes a while sometimes. Timeouts might
+    # take longer.
+    res = self.m.step('Powershell> {}'.format(name), cmd=cmd,
+                      stdout=self.m.raw_io.output(), timeout=(timeout+300))
+    res.presentation.logs['RawResp'] = res.stdout
+    try:
+      ret = self.m.json.loads(res.stdout)
+    except Exception as e:
+      ret = {'Output': '',
+             'Error': 'No output',
+             'Success': False}
+    finally:
+      if ret:
+        # Update the step presentation
+        if 'Logs' in ret and ret['Logs']:  # pragma: nocover
+          for log_file, log in ret['Logs'].items():
+            res.presentation.logs[log_file] = log
+        if 'Output' in ret and ret['Output']:
+          res.presentation.logs['Output'] = ret['Output']
+        if 'Error' in ret and ret['Error']:
+          res.presentation.logs['WarnError'] = ret['Error']
+          if 'Timeout' in ret['Error'] and not ret['Success']:
+            if will_timeout:
+              # This was expected
+              return
+            else:
+              # Stop execution as we don't know if the step completed.
+              raise self.m.step.StepFailure('Timeout')
+        # Throw error if return code is not what we expect. Or on failure
+        if 'RetCode' in ret and int(
+            ret['RetCode']) not in retcode or not ret['Success']:
+          raise self.m.step.StepFailure('Error in execution. Check stdout, stderr')
