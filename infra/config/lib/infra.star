@@ -83,7 +83,11 @@ def builder(
         triggered_by = None,
 
         # LUCI-Notify config.
-        notifies = None):
+        notifies = None,
+
+        # Shadow builder adjustments for led builds.
+        shadow_service_account = None,
+        shadow_pool = None):
     """Defines a basic infra builder (CI or Try).
 
     It is a builder that needs an infra.git checkout to do stuff.
@@ -105,6 +109,10 @@ def builder(
       extra_dimensions: a dict with additional Swarming dimensions.
       triggered_by: builders that trigger this one.
       notifies: what luci.notifier(...) to notify when its done.
+      shadow_service_account: if set, led builds of the builder will use it as
+        the service account.
+      shadow_pool: if set, led builds of the builder will use it as
+        the pool.
     """
     if bucket == "ci":
         if os.startswith("Mac"):
@@ -158,6 +166,8 @@ def builder(
             # TODO(crbug.com/1393420): remove this.
             "luci.buildbucket.omit_python2": 0,
         },
+        shadow_service_account = shadow_service_account,
+        shadow_pool = shadow_pool,
     )
 
 def _tree_closing_notifiers():

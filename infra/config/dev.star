@@ -141,6 +141,9 @@ def ci_builder(
         service_account = "adhoc-testing@luci-token-server-dev.iam.gserviceaccount.com",
         triggered_by = [infra.poller()],
         notifies = ["dev tree closer"] if tree_closing else None,
+        # TODO(crbug.com/1114804): remove after verifying shadow_service_account and shadow_pool WAI.
+        shadow_service_account = "chromium-ci-builder-shadow-dev@chops-service-accounts.iam.gserviceaccount.com",
+        shadow_pool = "luci.chromium.ci.shadow",
     )
 
 luci.tree_closer(
