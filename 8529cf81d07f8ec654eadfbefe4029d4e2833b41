@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9e9bad9_50f52328",
+        "filename": "go/src/infra/build/siso/auth/cred/cred.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-01T11:25:39Z",
+      "side": 1,
+      "message": "It seems to be used at initializations of REAPI client, logger, trace etc.\nhttp://shortn/_F0fg651hoz\n\nOnly, main.go sets it at the very beginning.\n\nGiven the number of the references, it\u0027s better to pass the Cred object from main to each init function.\n\nI will remove it.",
+      "parentUuid": "cff0dffb_d8551171",
+      "revId": "8529cf81d07f8ec654eadfbefe4029d4e2833b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ecb043bb_e6fc8cdf",
         "filename": "go/src/infra/build/siso/auth/cred/cred_test.go",
         "patchSetId": 6
