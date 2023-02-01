@@ -17,6 +17,7 @@ import (
 	"infra/cros/recovery/internal/components"
 	"infra/cros/recovery/internal/components/cache"
 	"infra/cros/recovery/internal/components/servo"
+	"infra/cros/recovery/internal/execs"
 	"infra/cros/recovery/logger"
 )
 
@@ -303,6 +304,19 @@ func InstallFirmwareImage(ctx context.Context, req *InstallFirmwareImageRequest,
 	if !req.UseCacheToExtractor {
 		// No need to download the file if we use cache extractor.
 		if err := cache.CurlFile(ctx, run, req.DownloadImagePath, tarballPath, req.DownloadImageTimeout); err != nil {
+			stdErr, ok := errors.TagValueIn(execs.StdErrTag, err)
+			if !ok {
+				log.Debugf("Install Firmware Image: could not extract error string from the error.")
+			} else {
+				stdErrStr := stdErr.(string)
+				re := regexp.MustCompile("(returned error: )([0-9]*)")
+				matchParts := re.FindAllStringSubmatch(stdErrStr, -1)
+				if len(matchParts) != 1 {
+					log.Debugf("Install Firmware Image: error string does not contain exactly one return code.")
+				} else {
+					log.Debugf("Install Firmware Image: HTTP return code is :%s.", matchParts[0][2])
+				}
+			}
 			return errors.Annotate(err, "install firmware image").Err()
 		}
 	}
