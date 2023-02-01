@@ -592,6 +592,8 @@ func getFirmwareImageCandidates(ctx context.Context, req *InstallFirmwareImageRe
 		for _, p := range imageNamePatterns {
 			candidates = append(candidates, fmt.Sprintf(p, m))
 		}
+		// We don't need to try other candidates if an override is detected.
+		return candidates
 	}
 	// Handle special case where some model use non-regular firmware mapping.
 	if m, ok := targetOverrideModels[req.Model]; ok {
@@ -599,13 +601,15 @@ func getFirmwareImageCandidates(ctx context.Context, req *InstallFirmwareImageRe
 		for _, p := range imageNamePatterns {
 			candidates = append(candidates, fmt.Sprintf(p, m))
 		}
+		// We don't need to try other candidates if an override is detected.
+		return candidates
 	}
 	if req.Servod != nil {
 		fwTarget, err := servo.GetString(ctx, req.Servod, "ec_board")
 		if err != nil {
 			log.Debugf("Fail to read `ec_board` value from servo. Skipping.")
 		}
-		// Based on b:220157423 some board report name is upper case.
+		// Based on b:220157423 some board report name in upper case.
 		fwTarget = strings.ToLower(fwTarget)
 		if fwTarget != "" && fwTarget != req.Model && fwTarget != req.Board {
 			for _, p := range imageNamePatterns {
