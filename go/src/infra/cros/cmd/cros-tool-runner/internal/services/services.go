@@ -8,6 +8,7 @@ import (
 	"bufio"
 	"context"
 	"fmt"
+	"io"
 	"log"
 	"os"
 	"path"
@@ -123,6 +124,8 @@ func startDutService(ctx context.Context, imagePath, registerName, dutName, netw
 	if err != nil {
 		log.Printf("DUT Service polling for port err: %s", err)
 		logStatus(ctx, "fail")
+		TestScanner(d.Stdoutbuf, "cros-dut Stdout")
+		TestScanner(d.Stdouterrbuf, "cros-dut StdErr")
 		return d, err
 	}
 
@@ -130,7 +133,27 @@ func startDutService(ctx context.Context, imagePath, registerName, dutName, netw
 	logStatus(ctx, "pass")
 
 	d.ServicePort = dsPort
+
+	TestScanner(d.Stdoutbuf, "cros-dut Stdout")
+	TestScanner(d.Stdouterrbuf, "cros-dut StdErr")
+
 	return d, nil
+}
+
+// TestScanner makes a scanner to read from test streams.
+func TestScanner(stream io.Reader, logtag string) {
+	const maxCapacity = 4096 * 1024
+	scanner := bufio.NewScanner(stream)
+	// Expand the buffer size to avoid deadlocks on heavy logs
+	buf := make([]byte, maxCapacity)
+	scanner.Buffer(buf, maxCapacity)
+	scanner.Split(bufio.ScanLines)
+	for scanner.Scan() {
+		log.Printf("[%v] %v", logtag, scanner.Text())
+	}
+	if scanner.Err() != nil {
+		log.Println("Failed to read pipe: ", scanner.Err())
+	}
 }
 
 type DutServerInfo struct {
