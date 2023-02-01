@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cff0dffb_d8551171",
+        "filename": "go/src/infra/build/siso/auth/cred/cred.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-02-01T09:29:11Z",
+      "side": 1,
+      "message": "Do you know what the contract for this global variable is - who sets it and who uses it under what circumstances? Maybe we can add just a bit more info to this comment while we\u0027re here.",
+      "revId": "8529cf81d07f8ec654eadfbefe4029d4e2833b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ecb043bb_e6fc8cdf",
         "filename": "go/src/infra/build/siso/auth/cred/cred_test.go",
         "patchSetId": 6
