@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "456c0cd9_aecb65d3",
+        "filename": "go/src/infra/cmd/drone-agent/flag_options.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2023-02-01T16:44:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88fc2e78_bd7b399f",
+      "revId": "f6377b1c6fee8195e8151f0fd3fe35e38a1a13fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19e33336_92db9ae1",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-01-31T19:30:46Z",
       "side": 1,
       "message": "use switch case for this test (e.g. default is error handler)",
+      "revId": "f6377b1c6fee8195e8151f0fd3fe35e38a1a13fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75ed1c00_34cbad07",
+        "filename": "go/src/infra/cmd/drone-agent/flag_options.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2023-02-01T16:44:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19e33336_92db9ae1",
       "revId": "f6377b1c6fee8195e8151f0fd3fe35e38a1a13fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0124fd2_65233512",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2023-02-01T16:44:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "464b1a6e_ac1b7a29",
+      "revId": "f6377b1c6fee8195e8151f0fd3fe35e38a1a13fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3437876d_9243b467",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-01-31T19:30:46Z",
       "side": 1,
       "message": "should check the error here (or explicitly ignore it with _, or don\u0027t return it at all)",
+      "revId": "f6377b1c6fee8195e8151f0fd3fe35e38a1a13fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a59cf67_5171eb18",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2023-02-01T16:44:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3437876d_9243b467",
       "revId": "f6377b1c6fee8195e8151f0fd3fe35e38a1a13fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5220a40_4f3f1fd8",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2023-02-01T16:44:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c76bd190_c8d59fce",
+      "revId": "f6377b1c6fee8195e8151f0fd3fe35e38a1a13fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ec39b87_ecf0d307",
@@ -99,6 +189,24 @@
       "writtenOn": "2023-01-31T19:30:46Z",
       "side": 1,
       "message": "you can panic for empty/invalid value case.  Based on the flag logic, it should not happen.  Prefer panic/crash if there\u0027s a case that simply shouldn\u0027t happen based on the code logic, like an assertion.\n\nAnything caused by external state like missing files, network issues, etc should still be errors/logs instead of panic because those are external to the code and can happen no matter how well the code is written.",
+      "revId": "f6377b1c6fee8195e8151f0fd3fe35e38a1a13fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bf483b2_957b19c9",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2023-02-01T16:44:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ec39b87_ecf0d307",
       "revId": "f6377b1c6fee8195e8151f0fd3fe35e38a1a13fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
