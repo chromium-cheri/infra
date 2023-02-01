@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d0ece10_6164e2c1",
+        "filename": "recipes/recipes/windows_image_builder/windows_image_builder.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-02-01T03:16:54Z",
+      "side": 1,
+      "message": "\u003e \"everytime\" is a possible misspelling of \"every time\".\n\nFixed",
+      "parentUuid": "5f4fe18e_237f6ec8",
+      "range": {
+        "startLine": 62,
+        "startChar": 5,
+        "endLine": 62,
+        "endChar": 14
+      },
+      "revId": "f7f14635240300c741a5e6585d9793f096865264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
