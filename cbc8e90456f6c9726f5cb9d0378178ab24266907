@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f74360a2_76cde19d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-01T06:16:08Z",
+      "side": 1,
+      "message": "Should fix https://ci.chromium.org/ui/p/infra-internal/builders/prod/infra-images-pins-roller/b8790398419899733425/overview",
+      "revId": "cbc8e90456f6c9726f5cb9d0378178ab24266907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "753c9daa_6d29b2eb",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/registry/registry.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-01T06:16:08Z",
+      "side": 1,
+      "message": "This is what happened essentially.",
+      "range": {
+        "startLine": 93,
+        "startChar": 26,
+        "endLine": 94,
+        "endChar": 54
+      },
+      "revId": "cbc8e90456f6c9726f5cb9d0378178ab24266907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
