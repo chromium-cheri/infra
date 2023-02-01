@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67c90b44_e0bec66a",
+        "filename": "go/src/infra/tricium/appengine/backend/driver_handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-02-01T22:36:38Z",
+      "side": 1,
+      "message": "ah I see. so my followup question is can we directly the proto message instead of defining a anonymous struct? i.e. `p:\u003d \u0026bbpb.PubSubCallback{}` Otherwise, this code may easily break if the server side changes the data schema of pubsub message.\n\n\nAlso a slight naming nit: I\u0027d consider naming the [top level field](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto/notification.proto;l\u003d75;drc\u003dc2913c083ca715597bd6f041580a3a9e9bb2bc59) build_pubsub or pubsub_build as two fields both named with build looks confusing to me.",
+      "parentUuid": "e74aaac4_57c86b0b",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 19
+      },
+      "revId": "231a95db661db6dece71ae095c9ffdc39fd9de12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76a0ae8f_3d049460",
         "filename": "go/src/infra/tricium/appengine/backend/driver_handlers.go",
         "patchSetId": 2
@@ -79,6 +103,24 @@
       "side": 1,
       "message": "Explained above. I\u0027m working on the implementation in BB. But the downstream services need to be compatible with both schemas first.",
       "parentUuid": "76a0ae8f_3d049460",
+      "revId": "231a95db661db6dece71ae095c9ffdc39fd9de12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cbdfc1a_9d291665",
+        "filename": "go/src/infra/tricium/appengine/backend/driver_handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-02-01T22:36:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3e9e4e40_12ffbfb1",
       "revId": "231a95db661db6dece71ae095c9ffdc39fd9de12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
