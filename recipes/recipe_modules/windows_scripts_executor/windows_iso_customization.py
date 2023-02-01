@@ -127,6 +127,8 @@ class WinISOCustomization(customization.Customization):
     """ context returns a dict containing the local_src id mapping to output
     src.
     """
+    if not self.outputs:
+      return {}
     return {
         '{}-output'.format(self.id): self._source.dest_to_src(self.outputs[0])
     }
@@ -183,27 +185,37 @@ class WinISOCustomization(customization.Customization):
     """
     src = self._source.get_local_src(cf.artifact)
     partitions = None
+    dest = iso_staging.join(cf.dest)
     loop = ''
-    if cf.mount:
-      if str(src).endswith('.zip') or str(src).endswith('.tar'):
-        # If this is a archive. Extract the required file to the destination
-        self.m.archive.extract(
-            'Unpack {} to {}'.format(cf.source, cf.dest),
-            archive_file=src,
-            output=iso_staging.join(cf.dest),
-            include_files=[cf.source])
+    if str(src).endswith('.zip') or str(src).endswith('.tar'):
+      # If this is a archive. Extract the required file to scratchpad
+      self.m.archive.extract(
+          'Unpack {} to {}'.format(src, self._scratchpad),
+          archive_file=src,
+          output=self._scratchpad)
+      # In the situation that this archive contains an image to extract. Let's
+      # figure out the path for the image
+      if cf.mount:
+        contents = self.m.file.listdir(
+            name='Checking the contents of {}'.format(src),
+            source=self._scratchpad,
+            recursive=False)
+        if (len(contents) > 1):
+          raise self.m.step.StepFailure('Cannot determine what to mount')
+        else:
+          src = contents[0]
       else:
-        # If we are copying from an iso. There are no partitions
-        partitions = None if str(src).endswith('iso') else [1]
-        loop, mount_loc = self.m.qemu.mount_disk_image(
-            src, partitions=partitions)
-        # Copy the file from mounted location
-        src = mount_loc[0] + cf.source
-        dest = iso_staging.join(cf.dest)
-        self.copy(src, dest)
-        self.m.qemu.unmount_disk_image(loop, partitions=partitions)
+        src = self._scratchpad.join(cf.source)
+    if cf.mount:
+      # If we are copying from an iso. There are no partitions
+      partitions = None if str(src).endswith('iso') else [1]
+      loop, mount_loc = self.m.qemu.mount_disk_image(
+          src, partitions=partitions)
+      # Copy the file from mounted location
+      src = mount_loc[0] + '/' + cf.source
+      self.copy(src, dest)
+      self.m.qemu.unmount_disk_image(loop, partitions=partitions)
     else:
-      dest = iso_staging.join(cf.dest)
       # Copy the given file as is to the target location
       self.copy(src, dest)
 
@@ -253,7 +265,7 @@ class WinISOCustomization(customization.Customization):
         '-allow-limited-size',  # support files larger than 2 GB
         '-relaxed-filenames',  # allow filenames to include all 7-bit ASCII
         '-V',
-        '"{}"'.format(name),  # name for the iso being generated
+        '{}'.format(name),  # name for the iso being generated
         '-o',
         output,  # write to this file
         directory  # directory to be used for this image

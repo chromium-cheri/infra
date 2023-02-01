@@ -28,6 +28,7 @@ message Image {
 
 // Customization is a union of all possible customizations that are supported
 message Customization{
+
   oneof customization{
     // Customize a WinPE image
     offline_winpe_customization.OfflineWinPECustomization offline_winpe_customization = 1;

@@ -40,7 +40,8 @@ def send_expr(sock, expr, timeout=60, retries=1):
 
   Args:
     sock: socket to send the expression over
-    expr: dict representing the powershell expression request
+    expr: dict representing the powershell expression request, if empty listens
+    on the socket.
     timeout: timeout in seconds to receive the response
     retries: number of times to retry the expression
   """
@@ -114,7 +115,6 @@ def resp(sock, timeout=60):
           logging.info('Socket closed unexpectedly')
           return
     if not read_sock and not exceptions:
-      logging.info('Select gave up waiting. Socket probably closed')
       # socket closed
       return
     # update time spent and attempt to get rest of the json
