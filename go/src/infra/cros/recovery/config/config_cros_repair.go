@@ -1085,6 +1085,9 @@ func crosRepairActions() map[string]*Action {
 			ExecTimeout: &durationpb.Duration{
 				Seconds: 180,
 			},
+			RecoveryActions: []string{
+				"Cold reset by servo and wait for SSH",
+			},
 			AllowFailAfterRecovery: true,
 		},
 		"Verify tmp_fwver is updated correctly": {
