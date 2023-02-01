@@ -21,8 +21,11 @@ import (
 	"time"
 
 	specs "github.com/opencontainers/runtime-spec/specs-go"
+
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/grpc/prpc"
+	"go.opentelemetry.io/otel/sdk/trace"
+
 	"google.golang.org/grpc/metadata"
 
 	"infra/appengine/drone-queen/api"
@@ -31,6 +34,7 @@ import (
 	"infra/cmd/drone-agent/internal/draining"
 	"infra/cmd/drone-agent/internal/metrics"
 	"infra/cmd/drone-agent/internal/tokman"
+	"infra/cmd/drone-agent/internal/tracing"
 )
 
 const (
@@ -74,23 +78,18 @@ var (
 	botBlkIOWriteBPS = getIntEnv("DRONE_AGENT_BOT_BLKIO_WRITE_BPS", 0)
 )
 
-// versionFilePath is the path to a drone-agent version file.
-// This file should only contain the version i.e. 12345.
-var versionFilePath = flag.String("version-file", "", "Path for drone-agent version file."+
-	"  This is reported to drone queen for analytics.")
-
 func main() {
-	flag.Parse()
 	if err := innerMain(); err != nil {
 		log.Fatal(err)
 	}
 }
 
 func innerMain() error {
+	flag.Parse()
 	// TODO(ayatane): Add environment validation.
 	ctx, cancel := context.WithCancel(context.Background())
 
-	version := readVersionFile(*versionFilePath)
+	version := readVersionFile(opts.versionFilePath)
 	log.Printf("version: %v\n", version)
 	ctx = metadata.AppendToOutgoingContext(ctx, "drone-agent-version", version)
 
@@ -105,6 +104,17 @@ func innerMain() error {
 	defer wg.Wait()
 	defer cancel()
 	defer metrics.Shutdown(ctx)
+
+	if opts.trace != "" && opts.trace != "none" {
+		// Initialize tracing.
+		exp, err, close := initSpanExporter(ctx, opts.trace)
+		if err != nil {
+			return err
+		}
+		defer close()
+		cleanup := tracing.InitTracer(ctx, exp, version)
+		defer cleanup(ctx)
+	}
 
 	authn := auth.NewAuthenticator(ctx, auth.SilentLogin, authOptions)
 
@@ -265,4 +275,28 @@ func newThrottleDevice(major, minor int64, rate uint64) *specs.LinuxThrottleDevi
 	dev.Major = major
 	dev.Minor = minor
 	return &dev
+}
+
+// initSpanExporter uses the traceOption flag to instantiate the relevant span exporter.
+func initSpanExporter(ctx context.Context, traceOption string) (trace.SpanExporter, error, func() error) {
+	var exp trace.SpanExporter
+	var err error
+	var cleanup func() error
+	switch traceOption {
+	case "console":
+		log.Print("trace option: console")
+		f, err := os.Create("traces.txt")
+		if err != nil {
+			return nil, err, nil
+		}
+		cleanup = f.Close
+		exp, err = tracing.NewConsoleExporter(f)
+	case "gcp":
+		log.Print("trace option: gcp")
+		exp, err = tracing.NewGCPExporter(ctx)
+	// Should never reach.
+	default:
+		log.Panicf("unexpected trace option: %v.", traceOption)
+	}
+	return exp, err, cleanup
 }
