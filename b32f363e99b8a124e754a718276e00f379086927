@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adf07988_c802853c",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/examples/powershell_expression.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-02-01T23:34:37Z",
+      "side": 1,
+      "message": "\u003e \"successfull\" is a possible misspelling of \"successful.\n\nFixed",
+      "parentUuid": "d7150fc4_4e2356d6",
+      "range": {
+        "startLine": 149,
+        "startChar": 9,
+        "endLine": 149,
+        "endChar": 20
+      },
+      "revId": "b32f363e99b8a124e754a718276e00f379086927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
