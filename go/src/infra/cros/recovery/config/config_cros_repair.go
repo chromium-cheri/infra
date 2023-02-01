@@ -2564,7 +2564,11 @@ func crosRepairActions() map[string]*Action {
 			},
 		},
 		"Verify servod is responsive": {
-			ExecName:   "servod_echo",
+			ExecName:    "servod_echo",
+			ExecTimeout: &durationpb.Duration{Seconds: 10},
+			ExecExtraArgs: []string{
+				"ssh_check:false",
+			},
 			RunControl: RunControl_ALWAYS_RUN,
 			MetricsConfig: &MetricsConfig{
 				UploadPolicy: MetricsConfig_UPLOAD_ON_ERROR,
