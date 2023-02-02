@@ -123,6 +123,8 @@ func startDutService(ctx context.Context, imagePath, registerName, dutName, netw
 	if err != nil {
 		log.Printf("DUT Service polling for port err: %s", err)
 		logStatus(ctx, "fail")
+		common.StreamScanner(d.Stdoutbuf, "cros-dut Stdout")
+		common.StreamScanner(d.Stdouterrbuf, "cros-dut StdErr")
 		return d, err
 	}
 
@@ -130,6 +132,10 @@ func startDutService(ctx context.Context, imagePath, registerName, dutName, netw
 	logStatus(ctx, "pass")
 
 	d.ServicePort = dsPort
+
+	common.StreamScanner(d.Stdoutbuf, "cros-dut Stdout")
+	common.StreamScanner(d.Stdouterrbuf, "cros-dut StdErr")
+
 	return d, nil
 }
 
