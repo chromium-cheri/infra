@@ -200,6 +200,7 @@ func (inv *Inventory) makeChromeOsDutProto(di *deviceInfo) (*labapi.Dut, error) 
 				Sku:            di.hwidData.GetSku(),
 				Hwid:           di.hwidData.GetHwid(),
 				Phase:          getPhase(di.hwidData),
+				Rpm:            getRPM(p),
 			},
 		},
 		CacheServer: &labapi.CacheServer{
@@ -473,4 +474,19 @@ func getPhase(hd *ufspb.HwidData) labapi.Phase {
 		}
 	}
 	return labapi.Phase_PHASE_UNSPECIFIED
+}
+
+func getRPM(p *lab.Peripherals) *labapi.RPM {
+	ret := &labapi.RPM{}
+	if r := p.GetRpm(); r != nil {
+		if r.GetPowerunitName() != "" {
+			ret.Present = true
+			// Currently the frontend address is the same for all rpm services in the lab.
+			ret.FrontendAddress = &labapi.IpEndpoint{
+				Address: "http://rpm-service",
+				Port:    9999,
+			}
+		}
+	}
+	return ret
 }

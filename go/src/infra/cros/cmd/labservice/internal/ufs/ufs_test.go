@@ -90,6 +90,10 @@ func TestGetChromeOsDutTopology_single(t *testing.T) {
 													},
 												},
 											},
+											Rpm: &lab.OSRPM{
+												PowerunitName:   "fake-rpm",
+												PowerunitOutlet: "AA02",
+											},
 										},
 									},
 								},
@@ -217,6 +221,13 @@ func TestGetChromeOsDutTopology_single(t *testing.T) {
 						Sku:   "fake-sku",
 						Hwid:  "fake-hwid",
 						Phase: labapi.Phase_EVT_MAPLE,
+						Rpm: &labapi.RPM{
+							Present: true,
+							FrontendAddress: &labapi.IpEndpoint{
+								Address: "http://rpm-service",
+								Port:    9999,
+							},
+						},
 					},
 				},
 				CacheServer: &labapi.CacheServer{
