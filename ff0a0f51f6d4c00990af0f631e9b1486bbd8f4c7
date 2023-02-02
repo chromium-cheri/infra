@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70036b06_db0b63f1",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2890,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-02-02T23:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32a68153_72668992",
+      "range": {
+        "startLine": 2890,
+        "startChar": 2,
+        "endLine": 2890,
+        "endChar": 43
+      },
+      "revId": "ff0a0f51f6d4c00990af0f631e9b1486bbd8f4c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f3f169b_f9d43bae",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-02-02T23:08:13Z",
       "side": 1,
       "message": "please add\n```\nMetricsConfig: \u0026MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},\n```",
+      "range": {
+        "startLine": 2898,
+        "startChar": 3,
+        "endLine": 2898,
+        "endChar": 14
+      },
+      "revId": "ff0a0f51f6d4c00990af0f631e9b1486bbd8f4c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10cdc6b4_91853081",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2898,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-02-02T23:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f3f169b_f9d43bae",
       "range": {
         "startLine": 2898,
         "startChar": 3,
