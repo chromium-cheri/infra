@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eda5c85_2eb988fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-02T02:05:48Z",
+      "side": 1,
+      "message": "added comment http://b/262762267#comment13 and seems like the cellular is failing a lot.\n\nplease separate recovery from change in the exec to be sure we need to do reset.\n\nmy assumption that we need add condition when cellular to avoid extra. restart of the DUT, as it takes time.",
+      "revId": "25c187d9b8aef2786f2816e0ee075cfe32c939a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a5a0d26_f0006247",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-02T02:05:48Z",
+      "side": 1,
+      "message": "does it count as error? as cli is not present",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 12
+      },
+      "revId": "25c187d9b8aef2786f2816e0ee075cfe32c939a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
