@@ -218,7 +218,11 @@ func (c *addDUT) innerRun(a subcommands.Application, args []string, env subcomma
 		return err
 	}
 	ctx := cli.GetContext(a, c, env)
-	ctx = utils.SetupContext(ctx, ufsUtil.OSNamespace)
+	ns, err := c.envFlags.Namespace(site.OSLikeNamespaces)
+	if err != nil {
+		return err
+	}
+	ctx = utils.SetupContext(ctx, ns)
 	hc, err := cmdlib.NewHTTPClient(ctx, &c.authFlags)
 	if err != nil {
 		return err

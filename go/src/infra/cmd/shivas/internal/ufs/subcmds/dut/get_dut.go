@@ -103,7 +103,11 @@ func (c *getDut) Run(a subcommands.Application, args []string, env subcommands.E
 
 func (c *getDut) innerRun(a subcommands.Application, args []string, env subcommands.Env) error {
 	ctx := cli.GetContext(a, c, env)
-	ctx = utils.SetupContext(ctx, ufsUtil.OSNamespace)
+	ns, err := c.envFlags.Namespace(site.OSLikeNamespaces)
+	if err != nil {
+		return err
+	}
+	ctx = utils.SetupContext(ctx, ns)
 	hc, err := cmdlib.NewHTTPClient(ctx, &c.authFlags)
 	if err != nil {
 		return err
