@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "39bc8754_519d96cd",
+        "filename": "go/src/infra/cmd/drone-agent/flag_options.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-02-02T03:01:24Z",
+      "side": 1,
+      "message": "I think there\u0027s less of a need for this struct if you use the init func to set up the special check for trace.  It\u0027s more conventional to have the flag vars declared individually like the version before this CL.",
+      "revId": "b08f0803dc14d1bb81a7906b5b40022bd15cf917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "550b3f6e_84f0c617",
         "filename": "go/src/infra/cmd/drone-agent/internal/tracing/tracing.go",
         "patchSetId": 8
