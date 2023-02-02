@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0f9a321_0ecf4cb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-02-02T22:28:00Z",
+      "side": 1,
+      "message": "After applies this we\u0027re seeing success that had been failed in current repair(without delay), https://chromeos-swarming.appspot.com/tasklist?c\u003dname\u0026c\u003dcreated_ts\u0026c\u003dpending_time\u0026c\u003dduration\u0026c\u003dbot\u0026c\u003dpool-tag\u0026c\u003dstate\u0026d\u003ddesc\u0026et\u003d1675376269489\u0026f\u003dadmin-session-tag%3A0a7f6111-0f70-4370-8d86-ddac1223d6d3\u0026s\u003dbot\u0026st\u003d1675289869000",
+      "revId": "ff0a0f51f6d4c00990af0f631e9b1486bbd8f4c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
