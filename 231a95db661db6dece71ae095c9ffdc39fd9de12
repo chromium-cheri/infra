@@ -120,6 +120,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1022a452_0cc84d23",
+        "filename": "go/src/infra/tricium/appengine/backend/driver_handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-02-02T01:22:19Z",
+      "side": 1,
+      "message": "That would add much unnecessary work. Tricium is a much-less-used service. It only has **1** instance. Besides, it falls into the **free** tier of PubSub usage. The cost is $0 - https://screenshot.googleplex.com/6v9gdTNsnaDKwN3. Considering the cost of Eng time vs the $$ it saves. I don\u0027t think it\u0027s a wise decision.",
+      "parentUuid": "3d6874ea_b8070d6f",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 19
+      },
+      "revId": "231a95db661db6dece71ae095c9ffdc39fd9de12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76a0ae8f_3d049460",
