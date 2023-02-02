@@ -182,13 +182,14 @@ func TestGetConfigAndGitClient(t *testing.T) {
 // Tests the functionality for importing bot configs from the config files
 func TestImportENCBotConfig(t *testing.T) {
 	t.Parallel()
-	ctx := encTestingContext()
 	Convey("Import ENC Bot Config", t, func() {
 		contextConfig := mockOwnershipConfig()
-		ctx = config.Use(ctx, contextConfig)
-		ownershipConfig, gitClient, err := GetConfigAndGitClient(ctx)
-		So(err, ShouldBeNil)
 		Convey("happy path", func() {
+			ctx := encTestingContext()
+			ctx = config.Use(ctx, contextConfig)
+			ownershipConfig, gitClient, err := GetConfigAndGitClient(ctx)
+			So(err, ShouldBeNil)
+
 			resp, err := registration.CreateMachine(ctx, mockChromeBrowserMachine("test1-1", "test1"))
 			So(resp, ShouldNotBeNil)
 			So(err, ShouldBeNil)
@@ -220,6 +221,10 @@ func TestImportENCBotConfig(t *testing.T) {
 			So(resp2.GetUpdateTime(), ShouldResemble, resp.GetUpdateTime())
 		})
 		Convey("happy path - Bot ID Prefix", func() {
+			ctx := encTestingContext()
+			ctx = config.Use(ctx, contextConfig)
+			ownershipConfig, gitClient, err := GetConfigAndGitClient(ctx)
+			So(err, ShouldBeNil)
 			resp, err := registration.CreateMachine(ctx, mockChromeBrowserMachine("testing-1", "testing1"))
 			So(resp, ShouldNotBeNil)
 			So(err, ShouldBeNil)
@@ -236,12 +241,25 @@ func TestImportENCBotConfig(t *testing.T) {
 			So(err, ShouldBeNil)
 			So(resp.Ownership, ShouldNotBeNil)
 
+			botResp, err := inventory.GetOwnershipData(ctx, "testing")
+			So(err, ShouldBeNil)
+			So(botResp, ShouldNotBeNil)
+			So(botResp.OwnershipData, ShouldNotBeNil)
+			p, err := botResp.GetProto()
+			So(err, ShouldBeNil)
+			pm := p.(*ufspb.OwnershipData)
+			So(pm, ShouldResembleProto, resp.Ownership)
+
 			resp, err = registration.GetMachine(ctx, "tester-1")
 			So(resp, ShouldNotBeNil)
 			So(err, ShouldBeNil)
 			So(resp.Ownership, ShouldBeNil)
 		})
 		Convey("happy path - Bot ID Prefix for MachineLSE", func() {
+			ctx := encTestingContext()
+			ctx = config.Use(ctx, contextConfig)
+			ownershipConfig, gitClient, err := GetConfigAndGitClient(ctx)
+			So(err, ShouldBeNil)
 			resp, err := inventory.CreateMachineLSE(ctx, mockMachineLSE("testLSE1"))
 			So(resp, ShouldNotBeNil)
 			So(err, ShouldBeNil)
@@ -264,10 +282,15 @@ func TestImportENCBotConfig(t *testing.T) {
 			So(resp2.GetUpdateTime(), ShouldResemble, resp.GetUpdateTime())
 		})
 		Convey("happy path - Bot ID Prefix for VM", func() {
+			ctx := encTestingContext()
+			ctx = config.Use(ctx, contextConfig)
+			ownershipConfig, gitClient, err := GetConfigAndGitClient(ctx)
+			So(err, ShouldBeNil)
+
 			vm1 := &ufspb.VM{
 				Name: "vm-1",
 			}
-			_, err := inventory.BatchUpdateVMs(ctx, []*ufspb.VM{vm1})
+			_, err = inventory.BatchUpdateVMs(ctx, []*ufspb.VM{vm1})
 			So(err, ShouldBeNil)
 
 			err = ImportENCBotConfig(ctx, ownershipConfig, gitClient)
