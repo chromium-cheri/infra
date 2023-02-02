@@ -418,7 +418,10 @@ def _download_source(api, download_manifest):
         artifact = 'raw_source_' + str(i) + download_manifest.ext
       else:  # pragma: no cover
         artifact = download_manifest.artifact_names[i]
-      api.url.get_file(uri, api.path.join(download_manifest.path, artifact))
+      api.url.get_file(
+          uri,
+          api.path.join(download_manifest.path, artifact),
+          skip_placeholder=True)
   elif download_manifest.protocol == 'script':
     script = download_manifest.source_uri
     args = download_manifest.protocol_args + [download_manifest.path]
