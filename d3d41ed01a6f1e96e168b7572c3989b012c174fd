@@ -145,6 +145,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dcd1f120_54a4dd18",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-02-02T23:42:20Z",
+      "side": 1,
+      "message": "On a high level: It is very useful to be able to map a binary to the exact source code that it was built from. Otherwise when we later read bug reports from users, logs, test results or benchmarks, we will not understand to which version of the code they actually refer and will not be able to reproduce or let the user know that the issue should already be fixed in a later version. Verifiable builds also require a mechanism like this.\n\nRegarding the concrete implementation: I agree that it is not perfect and not working in the CIPD case (why are we building with `-buildvcs\u003dfalse`, by the way?). So we should improve this implementation later to correctly work in these cases, too.\n\n\u003e uploading different binary in every commit is not so good for strage usage if other functionalities are not changed\n\nAre Siso binaries built and uploaded automatically at each commit in the `infra` repository?\n\nIf the storage layer cannot efficiently handle binaries that only differ in a few bytes, then I think the storage layer is not good for this purpose and should be improved, for example by using a rolling hash to cut and store files in content-addressed chunks. This is a proven highly efficient method for exactly this problem and saves a lot of disk space.",
+      "parentUuid": "47aeef67_57de7419",
+      "revId": "d3d41ed01a6f1e96e168b7572c3989b012c174fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d4ad552b_a4dbfd60",
         "filename": "go/src/infra/build/siso/main.go",
         "patchSetId": 1
