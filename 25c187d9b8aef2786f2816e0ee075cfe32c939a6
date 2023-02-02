@@ -81,6 +81,30 @@
       },
       "revId": "25c187d9b8aef2786f2816e0ee075cfe32c939a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fb2732c_acae74e4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-02T18:23:49Z",
+      "side": 1,
+      "message": "if we want to fail then probably it is good to create condition for action to check if required tool is present on the host before we will try to run it, as restart won\u0027t bring it to the host.",
+      "parentUuid": "77d18caa_cab9b97f",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 12
+      },
+      "revId": "25c187d9b8aef2786f2816e0ee075cfe32c939a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
