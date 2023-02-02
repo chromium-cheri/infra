@@ -16,6 +16,23 @@
       "message": "wait for details before review",
       "revId": "2227931e59cba8da419e06b10c5708aeedd35701",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81580e12_3aae93ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-02-02T20:58:43Z",
+      "side": 1,
+      "message": "Abe confirmed these two ufs zones used special dns zone. Others are default to cros corp zone. \n\nZONE_SFO36_OS \u003d\u003e cr.sfo36.cr.dev\nZONE_MTV97 \u003d\u003e cros.chromeium.org",
+      "revId": "2227931e59cba8da419e06b10c5708aeedd35701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
