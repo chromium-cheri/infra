@@ -22,6 +22,30 @@
       },
       "revId": "4060908eb48ef51e96f2d98d3a11f34b7057117c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "141d5d65_064d51d7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-02-02T21:59:42Z",
+      "side": 1,
+      "message": "Moved to `hasCellularInfoExec` and added as a condition",
+      "parentUuid": "1abed41b_d81597a2",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 2
+      },
+      "revId": "4060908eb48ef51e96f2d98d3a11f34b7057117c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

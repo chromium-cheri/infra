@@ -105,6 +105,30 @@
       },
       "revId": "25c187d9b8aef2786f2816e0ee075cfe32c939a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b66dc96a_8e72853b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-02-02T21:59:42Z",
+      "side": 1,
+      "message": "Moved check to `hasModemManagerCLIExec` and added as condition",
+      "parentUuid": "0fb2732c_acae74e4",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 12
+      },
+      "revId": "25c187d9b8aef2786f2816e0ee075cfe32c939a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
