@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "943dbcc6_dbe8de10",
+        "filename": "go/src/infra/tricium/appengine/backend/driver_handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-02-02T00:49:55Z",
+      "side": 1,
+      "message": "Server(BB) side shouldn\u0027t change the schema without backward compatibility. Defining an anonymous struct is *better* actually. Tricium only cares about Id and userdata. It can discard other useless information and save some memory. The entire build can be really huge sometimes (~MB level).  In practice, subscribers don\u0027t need to decode the info they don\u0027t want. `PubSubCallback` is just a convenience for users who really want all messages. \n\n\u003e I\u0027d consider naming the top level field build_pubsub or pubsub_build \nSG. rename it to build_pubsub",
+      "parentUuid": "67c90b44_e0bec66a",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 19
+      },
+      "revId": "231a95db661db6dece71ae095c9ffdc39fd9de12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76a0ae8f_3d049460",
