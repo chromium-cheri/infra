@@ -144,6 +144,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fbdc232_e0ad13de",
+        "filename": "go/src/infra/tricium/appengine/backend/driver_handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-02-02T01:31:13Z",
+      "side": 1,
+      "message": "Besides, in the old way, Tricium also receive entire build message in an **legacy** format and discard the fields it doesn\u0027t need. So in the new way, the cost won\u0027t be increased. I don\u0027t see anything wrong in the current approach. Also it\u0027s a common practice that subscribers only parse the field they desire.",
+      "parentUuid": "1022a452_0cc84d23",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 19
+      },
+      "revId": "231a95db661db6dece71ae095c9ffdc39fd9de12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76a0ae8f_3d049460",
