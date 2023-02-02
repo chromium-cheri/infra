@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fabd9aeb_874bbeb2",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/schema/schema.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1560543
+      },
+      "writtenOn": "2023-02-02T18:23:39Z",
+      "side": 1,
+      "message": "nit: remove executable flag from this file",
+      "revId": "f4416705fe2c013ca3d3b65d11884fafd24629a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2359a94_20135130",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/schema/schema.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1560543
+      },
+      "writtenOn": "2023-02-02T18:23:39Z",
+      "side": 1,
+      "message": "nit: This could be repeated string; or repeated EnvVar (so we have EnvVar message with key: string, value: string properties). This change will require updating depot_tools.",
+      "revId": "f4416705fe2c013ca3d3b65d11884fafd24629a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
