@@ -16,6 +16,24 @@
       "message": "I think it\u0027s too old to revert(conflicts), I can create a CL to disable this. Assuming what we want is just remove use of `--quirks external_flashrom` in here?",
       "revId": "f00d3cb2aa8716e045fe91f750ee2a36436736c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d00aacc_cf3e4686",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314079
+      },
+      "writtenOn": "2023-02-02T08:42:46Z",
+      "side": 1,
+      "message": "I think it just needs a minor rebase. https://chromium-review.googlesource.com/c/chromiumos/platform/vboot_reference/+/4147407",
+      "parentUuid": "e6069c42_ef8a46aa",
+      "revId": "f00d3cb2aa8716e045fe91f750ee2a36436736c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
