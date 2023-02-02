@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "00fad9be_4f5bd776",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/schema/schema.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-02-02T20:50:16Z",
+      "side": 1,
+      "message": "could you highlight specifically what needs to be removed?",
+      "parentUuid": "fabd9aeb_874bbeb2",
+      "revId": "f4416705fe2c013ca3d3b65d11884fafd24629a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2359a94_20135130",
         "filename": "go/src/infra/appengine/depot_tools_metrics/schema/schema.proto",
         "patchSetId": 3
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "+1 to making this a repeated `EnvVar`",
       "parentUuid": "d2359a94_20135130",
+      "revId": "f4416705fe2c013ca3d3b65d11884fafd24629a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12b8693a_6d11e1a0",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/schema/schema.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-02-02T20:50:16Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/chromium/tools/depot_tools/+/4219772\n\nDone",
+      "parentUuid": "8bd50e06_45b143ad",
       "revId": "f4416705fe2c013ca3d3b65d11884fafd24629a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
