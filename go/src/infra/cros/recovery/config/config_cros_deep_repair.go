@@ -29,6 +29,7 @@ func deepRepairCrosPlan() *Plan {
 	return &Plan{
 		CriticalActions: []string{
 			"Flash EC (FW) by servo",
+			"Wait 60 seconds between EC and AP flash",
 			"Flash AP (FW) and set GBB to 0x18 from fw-image by servo (without reboot)",
 			"Download stable version OS image to servo usbkey if necessary (allow fail)",
 			"Install OS in DEV mode by USB-drive",
