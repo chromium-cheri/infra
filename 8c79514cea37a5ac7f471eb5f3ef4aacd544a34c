@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5baf790_94d6b97a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-02T03:08:54Z",
+      "side": 1,
+      "message": "I wonder if you are going to use ADC, how would developers log in? Do you require installing `gcloud` to use siso?\n\nHave you considered using https://go.chromium.org/luci/auth which is used by almost all other tools in infra.git? It natively supports LUCI builder environment, it supports a login flow for human accounts, the credentials cache is shared with other tools (that use same OAuth scopes).",
+      "revId": "8c79514cea37a5ac7f471eb5f3ef4aacd544a34c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
