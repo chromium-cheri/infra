@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb06d6f1_8fd60e6c",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/schema/schema.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2023-02-02T22:07:52Z",
+      "side": 1,
+      "message": "add `[deprecated\u003dtrue]`",
+      "range": {
+        "startLine": 198,
+        "startChar": 34,
+        "endLine": 198,
+        "endChar": 36
+      },
+      "revId": "26fd48ceccb91c606f50d133afcd463cc5638e99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
