@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6072d708_161b34ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-02-02T03:13:25Z",
+      "side": 1,
+      "message": "Removed the changes to `config_cros_repair` will push them separately once confirmed.\n\nfwiw, nearly all of those failures are on DUTs where cellular isn\u0027t expected anyway, this would only report the audit as a failure if cellular was expected and not found. So the number of DUTs with `cellular_modem_state:NEED_REPLACEMENT` would be closer to the number of failures to expect.",
+      "parentUuid": "1eda5c85_2eb988fc",
+      "revId": "25c187d9b8aef2786f2816e0ee075cfe32c939a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a5a0d26_f0006247",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-02-02T02:05:48Z",
       "side": 1,
       "message": "does it count as error? as cli is not present",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 12
+      },
+      "revId": "25c187d9b8aef2786f2816e0ee075cfe32c939a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77d18caa_cab9b97f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-02-02T03:13:25Z",
+      "side": 1,
+      "message": "Removed the check for `CLINotFound` I think we should still report `SSHErrorInternal` as a failure though",
+      "parentUuid": "7a5a0d26_f0006247",
       "range": {
         "startLine": 58,
         "startChar": 2,
