@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1ba803b_3d84014f",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/schema/schema.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2023-02-02T21:15:08Z",
+      "side": 1,
+      "message": "http://screen/6i8kGWry6VJnuA4",
+      "parentUuid": "db9b264b_dc33c6a3",
+      "revId": "f4416705fe2c013ca3d3b65d11884fafd24629a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2359a94_20135130",
         "filename": "go/src/infra/appengine/depot_tools_metrics/schema/schema.proto",
         "patchSetId": 3
