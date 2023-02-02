@@ -16,6 +16,92 @@
       "message": "Otabek, this CL is about extracting the HTTP Response Code for curl command. \n\nI have addressed the comment you had placed on this CL. \n\nCan you please review this?",
       "revId": "a034577184f6d9fafdf9971e177ec576ee756c7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5cb364b_1c268f74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-02T18:19:59Z",
+      "side": 1,
+      "message": "LGTM % comments\n\nmostly is it good to receive code as number from the beginning to avoid following conversion everywhere.",
+      "revId": "a034577184f6d9fafdf9971e177ec576ee756c7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44237175_8bbf88d9",
+        "filename": "go/src/infra/cros/recovery/internal/components/cache/http_code_extractor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-02T18:19:59Z",
+      "side": 1,
+      "message": "we do expect the code to be a number, right?",
+      "range": {
+        "startLine": 12,
+        "startChar": 40,
+        "endLine": 12,
+        "endChar": 46
+      },
+      "revId": "a034577184f6d9fafdf9971e177ec576ee756c7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8f53b73_305fe9a5",
+        "filename": "go/src/infra/cros/recovery/internal/components/cache/http_code_extractor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-02T18:19:59Z",
+      "side": 1,
+      "message": "nit: i think the methods is expected always start from verb like `ExtractHttpResponseCodeFromCurlMessage`. feel ignore if that is overkill\n\nWe can also just try to extract from `error` as we know the tag we want to use and if error is nil then tag will give us empty and we can just return 0, in other cases found value.",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 21
+      },
+      "revId": "a034577184f6d9fafdf9971e177ec576ee756c7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c362e1e3_c2d1a786",
+        "filename": "go/src/infra/cros/recovery/internal/components/cache/http_code_extractor_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-02T18:19:59Z",
+      "side": 1,
+      "message": "nit: formatting of the mesage",
+      "range": {
+        "startLine": 1,
+        "startChar": 64,
+        "endLine": 1,
+        "endChar": 70
+      },
+      "revId": "a034577184f6d9fafdf9971e177ec576ee756c7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
