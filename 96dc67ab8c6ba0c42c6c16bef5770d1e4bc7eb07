@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0946188c_7fb73e6c",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2023-02-02T17:54:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2288607d_d2ea6c5c",
+      "range": {
+        "startLine": 236,
+        "startChar": 14,
+        "endLine": 236,
+        "endChar": 45
+      },
+      "revId": "96dc67ab8c6ba0c42c6c16bef5770d1e4bc7eb07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9375ecb_7706e108",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-01T21:48:10Z",
       "side": 1,
       "message": "same for this. try to use errors.annotate()",
+      "range": {
+        "startLine": 240,
+        "startChar": 14,
+        "endLine": 240,
+        "endChar": 45
+      },
+      "revId": "96dc67ab8c6ba0c42c6c16bef5770d1e4bc7eb07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3ed2ca7_a70bd2d3",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2023-02-02T17:54:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9375ecb_7706e108",
       "range": {
         "startLine": 240,
         "startChar": 14,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "753b9510_bcbdd635",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2023-02-02T17:54:18Z",
+      "side": 1,
+      "message": "not sure i understand this one, there is no need to put an else when the return in the `if` is enough?",
+      "parentUuid": "fd47f0ba_faeafdc8",
+      "range": {
+        "startLine": 124,
+        "startChar": 1,
+        "endLine": 140,
+        "endChar": 14
+      },
+      "revId": "96dc67ab8c6ba0c42c6c16bef5770d1e4bc7eb07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8d946605_78898eab",
         "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
         "patchSetId": 4
@@ -83,6 +155,30 @@
       "writtenOn": "2023-02-01T21:48:10Z",
       "side": 1,
       "message": "looks like a helper function.. don\u0027t we have any helper function package in ctr? If yes, let\u0027s put it there.",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 1
+      },
+      "revId": "96dc67ab8c6ba0c42c6c16bef5770d1e4bc7eb07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7be58a3d_3f3a12c0",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2023-02-02T17:54:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d946605_78898eab",
       "range": {
         "startLine": 143,
         "startChar": 0,
