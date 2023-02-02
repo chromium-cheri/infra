@@ -68,6 +68,24 @@
       "message": "her is my +1 if we want  to merge to avoid keeping tree in bad state.",
       "revId": "f00d3cb2aa8716e045fe91f750ee2a36436736c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9402c61_e075c7c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291807
+      },
+      "writtenOn": "2023-02-02T18:35:44Z",
+      "side": 1,
+      "message": "I think the key thing here is that external flashrom quirk in futility itself should be reverted soon.  So any use of it will become non-functional.",
+      "parentUuid": "3bb3ac35_136c0782",
+      "revId": "f00d3cb2aa8716e045fe91f750ee2a36436736c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
