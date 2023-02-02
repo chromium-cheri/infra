@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e1341017_6f6873bb",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-02-02T18:07:18Z",
+      "side": 1,
+      "message": "as some steps always happens, figured that an \u0027else\u0027 would help to not repeat code.\nFor example these steps dont repeat here:\n```\nTestScanner(d.Stdoutbuf, \"cros-dut Stdout\")\nTestScanner(d.Stdouterrbuf, \"cros-dut StdErr\")\n```",
+      "parentUuid": "753b9510_bcbdd635",
+      "range": {
+        "startLine": 124,
+        "startChar": 1,
+        "endLine": 140,
+        "endChar": 14
+      },
+      "revId": "96dc67ab8c6ba0c42c6c16bef5770d1e4bc7eb07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8d946605_78898eab",
         "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
         "patchSetId": 4
