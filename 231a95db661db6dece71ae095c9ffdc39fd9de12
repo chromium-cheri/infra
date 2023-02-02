@@ -192,6 +192,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01cec716_39cc2bba",
+        "filename": "go/src/infra/tricium/appengine/backend/driver_handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-02-02T02:07:26Z",
+      "side": 1,
+      "message": "I\u0027m okay to land this CL as is given Tricium will go away eventually. But I still think this is a good feature to add for all users of per-build notification. Consider add a to-do or a bug.",
+      "parentUuid": "564a879b_4909fffc",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 19
+      },
+      "revId": "231a95db661db6dece71ae095c9ffdc39fd9de12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76a0ae8f_3d049460",
