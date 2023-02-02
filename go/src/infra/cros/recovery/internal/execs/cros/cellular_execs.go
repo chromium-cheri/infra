@@ -13,6 +13,7 @@ import (
 
 	"infra/cros/recovery/internal/components/cros/cellular"
 	"infra/cros/recovery/internal/execs"
+	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/logger/metrics"
 	"infra/cros/recovery/tlw"
 )
@@ -51,15 +52,21 @@ func auditCellularExec(ctx context.Context, info *execs.ExecInfo) error {
 		return nil
 	}
 
-	if execs.SSHErrorInternal.In(err) || execs.SSHErrorCLINotFound.In(err) {
+	err = errors.Annotate(err, "audit cellular").Err()
+	if execs.SSHErrorInternal.In(err) {
 		cellularState.ModemState = tlw.HardwareState_HARDWARE_UNSPECIFIED
-	} else if expected {
+		return err
+	}
+
+	if expected {
 		// no modem detected but was expected by setup info
 		// then we set needs_replacement as it is probably a hardware issue.
 		cellularState.ModemState = tlw.HardwareState_HARDWARE_NEED_REPLACEMENT
-	} else {
-		cellularState.ModemState = tlw.HardwareState_HARDWARE_NOT_DETECTED
+		return err
 	}
 
-	return errors.Annotate(err, "audit cellular").Err()
+	// not found and not expected, don't report an error, instead just log it
+	log.Errorf(ctx, err.Error())
+	cellularState.ModemState = tlw.HardwareState_HARDWARE_NOT_DETECTED
+	return nil
 }
