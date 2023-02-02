@@ -18,6 +18,7 @@ import (
 	"infra/cros/recovery/internal/components/cache"
 	"infra/cros/recovery/internal/components/servo"
 	"infra/cros/recovery/logger"
+	"infra/cros/recovery/logger/metrics"
 )
 
 // ReadAPInfoRequest holds request date to read AP info.
@@ -604,6 +605,9 @@ func getFirmwareImageCandidates(ctx context.Context, req *InstallFirmwareImageRe
 		fwTarget, err := servo.GetString(ctx, req.Servod, "ec_board")
 		if err != nil {
 			log.Debugf("Fail to read `ec_board` value from servo. Skipping.")
+		}
+		if execMetric := metrics.GetDefaultAction(ctx); execMetric != nil {
+			execMetric.Observations = append(execMetric.Observations, metrics.NewStringObservation("servod_ec_board", fwTarget))
 		}
 		// Based on b:220157423 some board report name is upper case.
 		fwTarget = strings.ToLower(fwTarget)
