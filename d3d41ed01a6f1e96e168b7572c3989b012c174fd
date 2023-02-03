@@ -181,6 +181,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09b97c51_e8a0f00e",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-02-03T01:04:51Z",
+      "side": 1,
+      "message": "Thank you so much for taking the time to write the detailed explanation! That is very helpful for me. I\u0027m still figuring out the specifics of how Chrome \"does stuff\" and of course compare it to what I know from google3 and how we did it in Bazel / Blaze.\n\nIt sounds like a good way forward is:\n- CIPD continues to build with `-buildvcs\u003dfalse`, so the Siso binaries that CIPD builds do not contain an embedded version stamp in that case. This avoids the creation of unnecessary Siso CIPD package versions.\n- We keep the current code, so that when people build Siso manually or on a different release infrastructure, the binaries contain useful version information.\n- We extend Siso eventually to be able to print its version information from CIPD, in case it does not contain any embedded information. This is tracked in b/266913717.\n\nWDYT?",
+      "parentUuid": "596fd559_482cfdf0",
+      "revId": "d3d41ed01a6f1e96e168b7572c3989b012c174fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d4ad552b_a4dbfd60",
         "filename": "go/src/infra/build/siso/main.go",
         "patchSetId": 1
