@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c7a79db_a6f7dfe1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-02-03T00:49:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "eebd1a71_ff672bc8",
+      "revId": "85ee09e37eae0180b162a1c0610cd2a8e4096b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "037499a3_71fd973b",
