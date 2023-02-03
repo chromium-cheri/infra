@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "44990b5f_4f6cf602",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-03T06:01:38Z",
+      "side": 1,
+      "message": "Ack. This should still be submitted to unblock migrating other packages.",
+      "parentUuid": "9f3990a4_56047fe6",
+      "revId": "cf89aa95a892a814af7c7e3d9c101e63f5e7475e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d6f8e1aa_065bb733",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 19
@@ -65,6 +83,24 @@
       "writtenOn": "2023-02-03T05:47:27Z",
       "side": 1,
       "message": "prefer Exit than Fatal.\n\nThe reason we want to use Exit (not Fatal) is to omit unnecessary stacktrace.",
+      "revId": "cf89aa95a892a814af7c7e3d9c101e63f5e7475e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f092f9a_a4453d83",
+        "filename": "go/src/infra/build/siso/o11y/clog/clog.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-03T06:01:38Z",
+      "side": 1,
+      "message": "I changed the severity to `logging.Emergency`, which will be handled as `glog.ExitDepth()`.",
+      "parentUuid": "79bdb797_b259b3dd",
       "revId": "cf89aa95a892a814af7c7e3d9c101e63f5e7475e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

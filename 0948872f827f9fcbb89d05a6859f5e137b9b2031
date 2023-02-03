@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86256f3c_408f5af2",
+        "filename": "go/src/infra/build/siso/o11y/clog/clog_test.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-03T06:01:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "198e342f_7c738842",
+      "revId": "0948872f827f9fcbb89d05a6859f5e137b9b2031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99347c14_bfd34b8e",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2968256_8d37f1a1",
+        "filename": "go/src/infra/build/siso/o11y/clog/clog_test.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-03T06:01:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99347c14_bfd34b8e",
+      "revId": "0948872f827f9fcbb89d05a6859f5e137b9b2031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64fde9b2_06ca5d74",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-02-03T05:49:23Z",
       "side": 1,
       "message": "what is this trying to test?",
+      "revId": "0948872f827f9fcbb89d05a6859f5e137b9b2031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d99510fe_2ab7e269",
+        "filename": "go/src/infra/build/siso/o11y/clog/clog_test.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-03T06:01:38Z",
+      "side": 1,
+      "message": "This is for testing if each child context can prepend id to the logs. \nI think it should write a log to a temp file, and read it to see if the expected contents are generated. \nBut I didn\u0027t spend time to write these assertion, yet.",
+      "parentUuid": "64fde9b2_06ca5d74",
       "revId": "0948872f827f9fcbb89d05a6859f5e137b9b2031",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
