@@ -14,6 +14,7 @@ import (
 	"os/signal"
 	"runtime"
 	"runtime/debug"
+	"runtime/trace"
 	"strings"
 
 	log "github.com/golang/glog"
@@ -36,6 +37,8 @@ func main() {
 	// https://golang.org/doc/diagnostics
 	var goPprofAddr string
 	flag.StringVar(&goPprofAddr, "go_pprof_addr", goPprofAddr, `listen address for "go tool pprof". e.g. "localhost:6060"`)
+	var goTraceFile string
+	flag.StringVar(&goTraceFile, "go_trace_file", goTraceFile, "capture an execution trace to be interpreted by `go tool trace`")
 
 	flag.Parse()
 	if flag.NArg() == 0 {
@@ -51,6 +54,25 @@ func main() {
 		go func() {
 			log.Infof("pprof http listener: %v", http.ListenAndServe(goPprofAddr, nil))
 		}()
+	}
+	if goTraceFile != "" {
+		// https://pkg.go.dev/runtime/trace
+		fmt.Printf("enable go trace in %q\n", goTraceFile)
+		f, err := os.Create(goTraceFile)
+		if err != nil {
+			log.Fatalf("Failed to create go trace output file: %v", err)
+		}
+		defer func() {
+			fmt.Printf("go trace: go tool trace %s\n", goTraceFile)
+			cerr := f.Close()
+			if cerr != nil {
+				log.Fatalf("Failed to close go trace output file: %v", cerr)
+			}
+		}()
+		if err := trace.Start(f); err != nil {
+			log.Fatalf("Failed to start go trace: %v", err)
+		}
+		defer trace.Stop()
 	}
 
 	err = sisoMain(ctx, flag.Args())
