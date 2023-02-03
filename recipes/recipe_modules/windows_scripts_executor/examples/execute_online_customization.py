@@ -96,65 +96,66 @@ def GenTests(api):
             boot_time=boot_time,
             context={
                 '$system_img': 'C:',
-                '$deps_img': 'D:'
+                '$DEPS': 'D:'
             },
             shutdown_time=300),
         mode=mode,
     )
 
   key_win = '58d14c6fc3a92d22be294beda85d0a471c70af02dad2cfddfa80626ac1604d12'
+  system = 'boot(windows_cust)-drive(system.img)-output.zip'
 
   yield (api.test('execute_customization_happy_path[AARCH64_KVM]') +
          api.platform('linux', 64, 'arm') +
          api.properties(IMAGE(wib.ARCH_AARCH64)) +
          t.DISK_SPACE(api, image, cust, vm_name, 'system.img') +
-         t.DISK_SPACE(api, image, cust, vm_name, 'deps.img') +
-         t.MOUNT_DISK(api, image, cust, vm_name, 'deps.img') +
+         t.DISK_SPACE(api, image, cust, vm_name, 'DEPS') +
+         t.MOUNT_DISK(api, image, cust, vm_name, 'DEPS') +
          t.STARTUP_VM(api, image, cust, vm_name, True) +
          t.ADD_FILE_VM(api, image, cust, 'Bootstrap example.py', 1) +
          t.SHUTDOWN_VM(api, image, cust, vm_name, 1) +
          t.STATUS_VM(api, image, cust, vm_name) + t.MOCK_CUST_OUTPUT(
-             api, 'gs://chrome-gce-images/WIB-ONLINE-CACHE/{}-system.img'
-             .format(key_win), False) + api.post_process(DropExpectation))
+             api, 'gs://chrome-gce-images/WIB-ONLINE-CACHE/{}-{}'.format(
+                 key_win, system), False) + api.post_process(DropExpectation))
 
   yield (api.test('execute_customization_happy_path[AMD64_KVM]') +
          api.platform('linux', 64, 'intel') +
          api.properties(IMAGE(wib.ARCH_AMD64)) +
          t.DISK_SPACE(api, image, cust, vm_name, 'system.img') +
-         t.DISK_SPACE(api, image, cust, vm_name, 'deps.img') +
-         t.MOUNT_DISK(api, image, cust, vm_name, 'deps.img') +
+         t.DISK_SPACE(api, image, cust, vm_name, 'DEPS') +
+         t.MOUNT_DISK(api, image, cust, vm_name, 'DEPS') +
          t.STARTUP_VM(api, image, cust, vm_name, True) +
          t.ADD_FILE_VM(api, image, cust, 'Bootstrap example.py', 1) +
          t.SHUTDOWN_VM(api, image, cust, vm_name, 0) +
          t.STATUS_VM(api, image, cust, vm_name) + t.MOCK_CUST_OUTPUT(
-             api, 'gs://chrome-gce-images/WIB-ONLINE-CACHE/{}-system.img'
-             .format(key_win), False) + api.post_process(DropExpectation))
+             api, 'gs://chrome-gce-images/WIB-ONLINE-CACHE/{}-{}'.format(
+                 key_win, system), False) + api.post_process(DropExpectation))
 
   yield (api.test('execute_customization_happy_path[X86_KVM]') +
          api.platform('linux', 32, 'intel') +
          api.properties(IMAGE(wib.ARCH_X86)) +
          t.DISK_SPACE(api, image, cust, vm_name, 'system.img') +
-         t.DISK_SPACE(api, image, cust, vm_name, 'deps.img') +
-         t.MOUNT_DISK(api, image, cust, vm_name, 'deps.img') +
+         t.DISK_SPACE(api, image, cust, vm_name, 'DEPS') +
+         t.MOUNT_DISK(api, image, cust, vm_name, 'DEPS') +
          t.STARTUP_VM(api, image, cust, vm_name, True) +
          t.ADD_FILE_VM(api, image, cust, 'Bootstrap example.py', 1) +
          t.SHUTDOWN_VM(api, image, cust, vm_name, 0) +
          t.STATUS_VM(api, image, cust, vm_name) + t.MOCK_CUST_OUTPUT(
-             api, 'gs://chrome-gce-images/WIB-ONLINE-CACHE/{}-system.img'
-             .format(key_win), False) + api.post_process(DropExpectation))
+             api, 'gs://chrome-gce-images/WIB-ONLINE-CACHE/{}-{}'.format(
+                 key_win, system), False) + api.post_process(DropExpectation))
 
   yield (api.test('execute_customization_fail_add_file') +
          api.platform('linux', 64, 'intel') +
          api.properties(IMAGE(wib.ARCH_AMD64)) +
          t.DISK_SPACE(api, image, cust, vm_name, 'system.img') +
-         t.DISK_SPACE(api, image, cust, vm_name, 'deps.img') +
-         t.MOUNT_DISK(api, image, cust, vm_name, 'deps.img') + t.ADD_FILE_VM(
+         t.DISK_SPACE(api, image, cust, vm_name, 'DEPS') +
+         t.MOUNT_DISK(api, image, cust, vm_name, 'DEPS') + t.ADD_FILE_VM(
              api, image, cust, 'Bootstrap example.py', 8, success=False) +
          t.STARTUP_VM(api, image, cust, vm_name, True) +
          t.SHUTDOWN_VM(api, image, cust, vm_name, 0) +
          t.STATUS_VM(api, image, cust, vm_name) + t.MOCK_CUST_OUTPUT(
-             api, 'gs://chrome-gce-images/WIB-ONLINE-CACHE/{}-system.img'
-             .format(key_win), False) + api.post_process(StatusFailure) +
+             api, 'gs://chrome-gce-images/WIB-ONLINE-CACHE/{}-{}'.format(
+                 key_win, system), False) + api.post_process(StatusFailure) +
          api.post_process(DropExpectation))
 
   yield (api.test('execute_customization_fail_add_file_debug') +
@@ -163,29 +164,29 @@ def GenTests(api):
          api.properties(
              IMAGE(wib.ARCH_AMD64, mode=wib.CustomizationMode.CUST_DEBUG)) +
          t.DISK_SPACE(api, image, cust, vm_name, 'system.img') +
-         t.DISK_SPACE(api, image, cust, vm_name, 'deps.img') +
-         t.MOUNT_DISK(api, image, cust, vm_name, 'deps.img') + t.ADD_FILE_VM(
+         t.DISK_SPACE(api, image, cust, vm_name, 'DEPS') +
+         t.MOUNT_DISK(api, image, cust, vm_name, 'DEPS') + t.ADD_FILE_VM(
              api, image, cust, 'Bootstrap example.py', 8, success=False) +
          t.STARTUP_VM(api, image, cust, vm_name, True) +
          t.SHUTDOWN_VM(api, image, cust, vm_name, 0) +
          t.CHECK_DEBUG_SLEEP(api, image, cust, time=boot_time) +
          t.STATUS_VM(api, image, cust, vm_name) + t.MOCK_CUST_OUTPUT(
-             api, 'gs://chrome-gce-images/WIB-ONLINE-CACHE/{}-system.img'
-             .format(key_win), False) + api.post_process(StatusFailure) +
+             api, 'gs://chrome-gce-images/WIB-ONLINE-CACHE/{}-{}'.format(
+                 key_win, system), False) + api.post_process(StatusFailure) +
          api.post_process(DropExpectation))
 
   yield (api.test('execute_customization_fail_safe_shutdown') +
          api.platform('linux', 64, 'intel') +
          api.properties(IMAGE(wib.ARCH_AMD64)) +
          t.DISK_SPACE(api, image, cust, vm_name, 'system.img') +
-         t.DISK_SPACE(api, image, cust, vm_name, 'deps.img') +
-         t.MOUNT_DISK(api, image, cust, vm_name, 'deps.img') + t.ADD_FILE_VM(
+         t.DISK_SPACE(api, image, cust, vm_name, 'DEPS') +
+         t.MOUNT_DISK(api, image, cust, vm_name, 'DEPS') + t.ADD_FILE_VM(
              api, image, cust, 'Bootstrap example.py', 8, success=False) +
          t.STARTUP_VM(api, image, cust, vm_name, True) +
          t.SHUTDOWN_VM(api, image, cust, vm_name, 0) +
          t.STATUS_VM(api, image, cust, vm_name, running=True) +
          t.QUIT_VM(api, image, cust, vm_name, success=True) +
          t.MOCK_CUST_OUTPUT(
-             api, 'gs://chrome-gce-images/WIB-ONLINE-CACHE/{}-system.img'
-             .format(key_win), False) + api.post_process(StatusFailure) +
+             api, 'gs://chrome-gce-images/WIB-ONLINE-CACHE/{}-{}'.format(
+                 key_win, system), False) + api.post_process(StatusFailure) +
          api.post_process(DropExpectation))

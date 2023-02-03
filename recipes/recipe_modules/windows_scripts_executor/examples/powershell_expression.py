@@ -82,16 +82,16 @@ def GenTests(api):
         win_config=windows_pb.WindowsVMConfig(
             boot_time=300, context={
                 '$system_img': 'C:',
-                '$deps_img': 'D:'
+                '$DEPS': 'D:'
             }))
 
   yield (api.test('powershell_expr test happy path') +
          api.platform('linux', 64, 'arm') +
          api.properties(IMAGE(wib.ARCH_AARCH64)) +
-         # Mock deps.img disk space check
-         t.DISK_SPACE(api, image, cust, vm_name, 'deps.img') +
-         # Mock disk mount for deps.img
-         t.MOUNT_DISK(api, image, cust, vm_name, 'deps.img') +
+         # Mock DEPS disk space check
+         t.DISK_SPACE(api, image, cust, vm_name, 'DEPS') +
+         # Mock disk mount for DEPS
+         t.MOUNT_DISK(api, image, cust, vm_name, 'DEPS') +
          # Mock the VM startup check
          t.STARTUP_VM(api, image, cust, vm_name, True) +
          # Mock successful execution of powershell expression
@@ -107,10 +107,10 @@ def GenTests(api):
   yield (api.test('powershell_expr test fail') +
          api.platform('linux', 64, 'intel') +
          api.properties(IMAGE(wib.ARCH_AARCH64)) +
-         # Mock deps.img disk space check
-         t.DISK_SPACE(api, image, cust, vm_name, 'deps.img') +
-         # Mock disk mount for deps.img
-         t.MOUNT_DISK(api, image, cust, vm_name, 'deps.img') +
+         # Mock DEPS disk space check
+         t.DISK_SPACE(api, image, cust, vm_name, 'DEPS') +
+         # Mock disk mount for DEPS
+         t.MOUNT_DISK(api, image, cust, vm_name, 'DEPS') +
          # Mock the VM startup check
          t.STARTUP_VM(api, image, cust, vm_name, True) +
          # Mock failed execution of powershell expression
@@ -132,10 +132,10 @@ def GenTests(api):
   yield (api.test('powershell_expr timeout fail') +
          api.platform('linux', 64, 'intel') +
          api.properties(IMAGE(wib.ARCH_AARCH64)) +
-         # Mock deps.img disk space check
-         t.DISK_SPACE(api, image, cust, vm_name, 'deps.img') +
-         # Mock disk mount for deps.img
-         t.MOUNT_DISK(api, image, cust, vm_name, 'deps.img') +
+         # Mock DEPS disk space check
+         t.DISK_SPACE(api, image, cust, vm_name, 'DEPS') +
+         # Mock disk mount for DEPS
+         t.MOUNT_DISK(api, image, cust, vm_name, 'DEPS') +
          # Mock the VM startup check
          t.STARTUP_VM(api, image, cust, vm_name, True) +
          # Mock failed execution of powershell expression
@@ -151,10 +151,10 @@ def GenTests(api):
   yield (api.test('powershell_expr timeout ignore') +
          api.platform('linux', 64, 'intel') +
          api.properties(IMAGE(wib.ARCH_AARCH64)) +
-         # Mock deps.img disk space check
-         t.DISK_SPACE(api, image, cust, vm_name, 'deps.img') +
-         # Mock disk mount for deps.img
-         t.MOUNT_DISK(api, image, cust, vm_name, 'deps.img') +
+         # Mock DEPS disk space check
+         t.DISK_SPACE(api, image, cust, vm_name, 'DEPS') +
+         # Mock disk mount for DEPS
+         t.MOUNT_DISK(api, image, cust, vm_name, 'DEPS') +
          # Mock the VM startup check
          t.STARTUP_VM(api, image, cust, vm_name, True) +
          # Mock failed execution of powershell expression

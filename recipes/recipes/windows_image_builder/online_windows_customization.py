@@ -48,17 +48,52 @@ def RunSteps(api, image):
   # pinning all the refs and generating unique keys
   custs = api.windows_scripts_executor.process_customizations(custs, {})
 
-  # download all the required refs
-  api.windows_scripts_executor.download_all_packages(custs)
-
-  # execute the customizations given
-  api.windows_scripts_executor.execute_customizations(custs)
-
-  summary = 'Built:\n'
+  # Execute customizations one by one
+  built_custs = []
+  failed_custs = []
+  while len(built_custs) + len(failed_custs) != len(custs):
+    to_build = []
+    for cust in custs:
+      if cust not in built_custs and cust not in failed_custs:
+        if cust.executable():
+          to_build.append(cust)
+    if to_build:
+      # We can't parallelize this, because we need to ensure that these
+      # get executed in order. Otherwise we might fail when we try to
+      # fetch something that doesn't exist yet.
+      for to_exec in to_build:
+        try:
+          # download all the required refs
+          api.windows_scripts_executor.download_all_packages([to_exec])
+          # execute the customizations given
+          api.windows_scripts_executor.execute_customizations([to_exec])
+          built_custs.extend([to_exec])
+        except Exception as e:
+          # Collect failed custs and attempt to execute others
+          failed_custs = [(to_exec, e)]
+    else:
+      # We are done building. We can't build anything else
+      break
+  # Customizations that we couldn't execute
+  couldnot_exec = []
   for cust in custs:
-    summary += '{}\n'.format(cust.get_key())
+    if cust not in failed_custs and cust not in built_custs:
+      couldnot_exec.append(cust)
+  # Report back
+  summary = 'Built:\n'
+  for cust in built_custs:
+    summary += '{}--{}\n'.format(cust.id, cust.get_key())
+  summary = 'Did not build:\n'
+  for cust in couldnot_exec:
+    summary += '{}--{}\n'.format(cust.id, cust.get_key())
+  summary = 'Failed:\n'
+  for cust, err in failed_custs:
+    summary += '{}--{}: {}\n'.format(cust.id, cust.get_key(), err)
+  status = common.SUCCESS
+  if len(failed_custs) + len(couldnot_exec) > 0:
+    status = common.FAILURE
   # looks like everything executed properly, return result
-  return RawResult(status=common.SUCCESS, summary_markdown=summary)
+  return RawResult(status=status, summary_markdown=summary)
 
 
 image = 'Win10'

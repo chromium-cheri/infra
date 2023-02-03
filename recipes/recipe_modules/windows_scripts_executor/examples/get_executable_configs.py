@@ -247,6 +247,8 @@ def GenTests(api):
   key_boot = 'bbcff59ef2de5ccb05c8b9679ef78b371d35cc5d58dec639422e34b16bd25219'
   key_img = 'e4eb670abbd2e02a9abe006c36aa439c7e931740b6ca1cd4ee48ec4ca5eab363'
 
+  system = 'boot(test_boot1)-drive(system.img)-output.zip'
+
   def mock_gsutil(api, url, index):
     """ mock_wim mocks the existence of output given by the url
 
@@ -285,8 +287,8 @@ def GenTests(api):
       mock_gsutil(api, 'gs://chrome-gce-images/WIB-ISO/{}.iso'.format(key_boot),
                   1) +
       mock_gsutil(
-          api, 'gs://chrome-gce-images/WIB-ONLINE-CACHE/{}-system.img'.format(
-              key_img), 1) + api.post_process(StatusSuccess) +
+          api, 'gs://chrome-gce-images/WIB-ONLINE-CACHE/{}-{}'.format(
+              key_img, system), 1) + api.post_process(StatusSuccess) +
       api.post_process(DropExpectation))
 
   yield (
@@ -309,8 +311,8 @@ def GenTests(api):
       mock_gsutil(api, 'gs://chrome-gce-images/WIB-ISO/{}.iso'.format(key_boot),
                   1) +
       mock_gsutil(
-          api, 'gs://chrome-gce-images/WIB-ONLINE-CACHE/{}-system.img'.format(
-              key_img), 2) + api.post_process(StatusSuccess) +
+          api, 'gs://chrome-gce-images/WIB-ONLINE-CACHE/{}-{}'.format(
+              key_img, system), 2) + api.post_process(StatusSuccess) +
       api.post_process(DropExpectation))
 
   yield (
@@ -331,8 +333,8 @@ def GenTests(api):
       mock_gsutil(api, 'gs://chrome-gce-images/WIB-ISO/{}.iso'.format(key_boot),
                   2) +
       mock_gsutil(
-          api, 'gs://chrome-gce-images/WIB-ONLINE-CACHE/{}-system.img'.format(
-              key_img), 1) + api.post_process(StatusSuccess) +
+          api, 'gs://chrome-gce-images/WIB-ONLINE-CACHE/{}-{}'.format(
+              key_img, system), 1) + api.post_process(StatusSuccess) +
       api.post_process(DropExpectation))
 
   yield (
@@ -353,8 +355,8 @@ def GenTests(api):
       mock_gsutil(api, 'gs://chrome-gce-images/WIB-ISO/{}.iso'.format(key_boot),
                   1) +
       mock_gsutil(
-          api, 'gs://chrome-gce-images/WIB-ONLINE-CACHE/{}-system.img'.format(
-              key_img), 1) + api.post_process(StatusSuccess) +
+          api, 'gs://chrome-gce-images/WIB-ONLINE-CACHE/{}-{}'.format(
+              key_img, system), 1) + api.post_process(StatusSuccess) +
       api.post_process(DropExpectation))
 
   yield (
@@ -375,6 +377,6 @@ def GenTests(api):
       mock_gsutil(api, 'gs://chrome-gce-images/WIB-ISO/{}.iso'.format(key_boot),
                   6) +
       mock_gsutil(
-          api, 'gs://chrome-gce-images/WIB-ONLINE-CACHE/{}-system.img'.format(
-              key_img), 4) + api.post_process(StatusSuccess) +
+          api, 'gs://chrome-gce-images/WIB-ONLINE-CACHE/{}-{}'.format(
+              key_img, system), 4) + api.post_process(StatusSuccess) +
       api.post_process(DropExpectation))
