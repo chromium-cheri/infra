@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f3990a4_56047fe6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-03T05:47:27Z",
+      "side": 1,
+      "message": "cloud logging will be important for builders\n\n(cloudtail will not give nice logging as clog...)",
+      "revId": "cf89aa95a892a814af7c7e3d9c101e63f5e7475e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d6f8e1aa_065bb733",
@@ -31,6 +48,23 @@
       "writtenOn": "2023-02-03T05:41:02Z",
       "side": 1,
       "message": "For all reviewers, PTAL again.",
+      "revId": "cf89aa95a892a814af7c7e3d9c101e63f5e7475e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79bdb797_b259b3dd",
+        "filename": "go/src/infra/build/siso/o11y/clog/clog.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-03T05:47:27Z",
+      "side": 1,
+      "message": "prefer Exit than Fatal.\n\nThe reason we want to use Exit (not Fatal) is to omit unnecessary stacktrace.",
       "revId": "cf89aa95a892a814af7c7e3d9c101e63f5e7475e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
