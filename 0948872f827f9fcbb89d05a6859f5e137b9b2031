@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "198e342f_7c738842",
+        "filename": "go/src/infra/build/siso/o11y/clog/clog_test.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-03T05:49:23Z",
+      "side": 1,
+      "message": "don\u0027t use exported name for local variable",
+      "revId": "0948872f827f9fcbb89d05a6859f5e137b9b2031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99347c14_bfd34b8e",
+        "filename": "go/src/infra/build/siso/o11y/clog/clog_test.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-03T05:49:23Z",
+      "side": 1,
+      "message": "unnecessary \\n for log",
+      "revId": "0948872f827f9fcbb89d05a6859f5e137b9b2031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64fde9b2_06ca5d74",
+        "filename": "go/src/infra/build/siso/o11y/clog/clog_test.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-03T05:49:23Z",
+      "side": 1,
+      "message": "what is this trying to test?",
+      "revId": "0948872f827f9fcbb89d05a6859f5e137b9b2031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
