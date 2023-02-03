@@ -116,6 +116,29 @@
       },
       "revId": "22fd627c20bf9793eb8b4badeb143ff6ee812738",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2781dcb2_3b9b72ed",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-03T05:44:17Z",
+      "side": 1,
+      "message": "What does a channel operator used like this do? https://go.dev/tour/concurrency/2 doesn\u0027t seem to explain this case, since the value received from sigch isn\u0027t being assigned to something?",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 9
+      },
+      "revId": "22fd627c20bf9793eb8b4badeb143ff6ee812738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
