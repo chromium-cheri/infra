@@ -48,17 +48,37 @@ def RunSteps(api, image):
   # pinning all the refs and generating unique keys
   custs = api.windows_scripts_executor.process_customizations(custs, {})
 
-  # download all the required refs
-  api.windows_scripts_executor.download_all_packages(custs)
+  # Execute customizations one by one
+  built_custs = []
+  inputs = []
+  #  try:
+  while len(built_custs) != len(custs):
+    to_build = []
+    for cust in custs:
+      if cust not in built_custs and cust.executable(inputs):
+        to_build.append(cust)
+    if to_build:
+      for cust in to_build:
+        # download all the required refs
+        api.windows_scripts_executor.download_all_packages([cust])
+        # execute the customizations given
+        api.windows_scripts_executor.execute_customizations([cust])
+        built_custs.extend([cust])
+        inputs.extend(cust.inputs)
+    else:
+      # We are done building. We can't build anything else
+      break
 
-  # execute the customizations given
-  api.windows_scripts_executor.execute_customizations(custs)
 
-  summary = 'Built:\n'
-  for cust in custs:
-    summary += '{}\n'.format(cust.get_key())
-  # looks like everything executed properly, return result
-  return RawResult(status=common.SUCCESS, summary_markdown=summary)
+#  finally:
+#    summary = 'Built:\n'
+#    for cust in built_custs:
+#      summary += '{}\n'.format(cust.get_key())
+#    status=common.SUCCESS
+#    if len(built_custs) != len(custs):
+#      status=common.FAILURE
+#    # looks like everything executed properly, return result
+#    return RawResult(status=status, summary_markdown=summary)
 
 
 image = 'Win10'
