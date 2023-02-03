@@ -16,6 +16,24 @@
       "message": "@prasadv@chromium.org looking for specific feedback on naming of this, LMK if you have concerns",
       "revId": "3672f6fa0ba113768e28c4c7ef89ef180da4c950",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c538acc6_e142c3e4",
+        "filename": "go/src/infra/unifiedfleet/app/util/input.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-02-03T21:18:53Z",
+      "side": 1,
+      "message": "this works but may be cros-partner or os-partner, to mark it more specific as UFS is common for both browser and os",
+      "parentUuid": "c8db4440_400999bb",
+      "revId": "3672f6fa0ba113768e28c4c7ef89ef180da4c950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
