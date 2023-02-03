@@ -216,6 +216,30 @@
       },
       "revId": "f00d3cb2aa8716e045fe91f750ee2a36436736c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8715237e_841d0e13",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2120,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-02-03T20:28:40Z",
+      "side": 1,
+      "message": "The wait time between attempts is more come from experience we had in previous auto-repair cases. We haven\u0027t root cause the reason caused flakiness due to complexity of entire servo eco system(servo, labstation, usbhubs, CCD) and priority of our focus, but as I mentioned it helped with mitigation. Here is an example of where re-attempt of flash EC helps https://logs.chromium.org/logs/chromeos/buildbucket/cr-buildbucket/8791462213009751105/+/u/step/319/log/1, and we have seen the same scenario in flash AP.\n\nBut If you think there are down sides(beside spend more time) for retrying, then we can re-evaluate this use case.",
+      "parentUuid": "274643f9_8da3301f",
+      "range": {
+        "startLine": 2119,
+        "startChar": 4,
+        "endLine": 2120,
+        "endChar": 32
+      },
+      "revId": "f00d3cb2aa8716e045fe91f750ee2a36436736c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
