@@ -163,6 +163,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "596fd559_482cfdf0",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-03T00:40:25Z",
+      "side": 1,
+      "message": "The storage cost is not the primary concern. \n\nIn CIPD data model, package\u0027s **identity** is its hash. It is a content-addressed storage. If a binary is built on every git commit (even unrelated to this binary), and the binary includes the commit revision, it will get a new identity. Among other things, this will complicate figuring out when the package *actually* changes. For example, looking at the list of instances here https://chrome-infra-packages.appspot.com/p/infra/tools/prpc/linux-amd64/+/ I can tell exactly when changes were happening and can trace them to root causes. Staging builders (that use \u0027latest\u0027 version of the binary updated after every upload) will also have to spend time refetching it every time it changes (though, I guess, you can say that simple file-based cache is not good for this purpose and should be replaced with chunking too).\n\nCIPD package instances (identified by hash of the package file), have metadata attached to them in the CIPD metadata storage on the backend. This includes details of where and how they were built.\n\nPackages installed through CIPD know their identity and can report it to logs or wherever. This is enough to later identify exactly where the binary came from, by looking up CIPD metadata associated with this package instance using CIPD UI or API.\n\nIf you want the binary to dump such metadata into logs itself when it starts, it is possible to teach the CIPD client to look it up at the installation time and store somewhere locally where the binary will be able to read it. This doesn\u0027t exist now, but it is a relatively easy to add and it seems like a nice overall improvement.\n\nIf is also possible to add an option to the package definition to build siso package specifically with vcs info included, if you insist. But it will make this package a snowflake.\n\nThe third hacky option is to build the binary with vcsinfo stripped, use the hash of such binary as a version alias, lookup in the CIPD storage if there\u0027s already a package with this alias, and, if no, add vcsinfo back, upload it (getting some new instance package ID), and set the alias to point to this new instance. Something similar happens right now for binaries that needs to be code-signed for OSX. The signing process is non-deterministic. The complication with vcsinfo specifically is that, I believe, there\u0027s no mechanism to \"add it back\", we\u0027ll need to rebuild (which should be relatively fast, but still kind of hacky).\n\nThe fourth option (not sure how viable it is) is to use a build system that can do dependency analysis and rebuild/reupload packages only if this build system thinks there were changes since the last uploaded version. This seems fragile...\n\nBut I think changing the entire CIPD data model, build and release pipelines just to allow embedding vcs info by default is not going to happen any time soon. Content-addressed package storage is something that is well understood and it has served us well for many years.",
+      "parentUuid": "dcd1f120_54a4dd18",
+      "revId": "d3d41ed01a6f1e96e168b7572c3989b012c174fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d4ad552b_a4dbfd60",
         "filename": "go/src/infra/build/siso/main.go",
         "patchSetId": 1
