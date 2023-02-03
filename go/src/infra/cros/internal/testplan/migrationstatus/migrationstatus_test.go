@@ -2,6 +2,7 @@ package migrationstatus_test
 
 import (
 	"context"
+	"strings"
 	"testing"
 
 	"infra/cros/internal/repo"
@@ -260,5 +261,47 @@ staging-cq-orchestrator: 2 / 2 projects migrated
 `
 	if diff := cmp.Diff(expectedSummary, summary); diff != "" {
 		t.Errorf("TextSummary returned unexpected summary (-want +got):\n%s", diff)
+	}
+}
+
+func TestCSV(t *testing.T) {
+	ctx := context.Background()
+
+	statuses := []*migrationstatus.MigrationStatus{
+		{
+			BuilderName:            "cq-orchestrator",
+			ProjectName:            "projectB",
+			MatchesMigrationConfig: false,
+			IncludedByToT:          true,
+			IncludedByBuilder:      true,
+		},
+		{
+			BuilderName:            "staging-cq-orchestrator",
+			ProjectName:            "projectA",
+			MatchesMigrationConfig: true,
+			IncludedByToT:          true,
+			IncludedByBuilder:      true,
+		},
+		{
+			BuilderName:            "cq-orchestrator",
+			ProjectName:            "projectA",
+			MatchesMigrationConfig: false,
+			IncludedByToT:          true,
+			IncludedByBuilder:      true,
+		},
+	}
+
+	outputCSV := &strings.Builder{}
+	if err := migrationstatus.CSV(ctx, statuses, outputCSV); err != nil {
+		t.Fatalf("CSV returned error: %s", err)
+	}
+
+	expectedCSV := `builder,project,matches migration config,included by ToT,included by builder
+cq-orchestrator,projectA,false,true,true
+cq-orchestrator,projectB,false,true,true
+staging-cq-orchestrator,projectA,true,true,true
+`
+	if diff := cmp.Diff(expectedCSV, outputCSV.String()); diff != "" {
+		t.Errorf("CSV returned unexpected summary (-want +got):\n%s", diff)
 	}
 }
