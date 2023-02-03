@@ -9,13 +9,18 @@ import (
 	"errors"
 	"flag"
 	"fmt"
+	"net/http"
 	"os"
+	"os/signal"
 	"runtime"
 	"runtime/debug"
 	"strings"
 
 	log "github.com/golang/glog"
 	"go.chromium.org/luci/common/system/signals"
+
+	// Import pprof for the side effect of registering its HTTP handlers.
+	_ "net/http/pprof"
 )
 
 // Siso is an experimental build tool.
@@ -28,6 +33,10 @@ func main() {
 		flag.PrintDefaults()
 	}
 
+	// https://golang.org/doc/diagnostics
+	var goPprofAddr string
+	flag.StringVar(&goPprofAddr, "go_pprof_addr", goPprofAddr, `listen address for "go tool pprof". e.g. "localhost:6060"`)
+
 	flag.Parse()
 	if flag.NArg() == 0 {
 		flag.Usage()
@@ -36,7 +45,25 @@ func main() {
 	ctx := context.Background()
 	var err error
 
+	if goPprofAddr != "" {
+		// https://pkg.go.dev/net/http/pprof
+		fmt.Printf("enable go pprofiler: go tool pprof http://%s/debug/pprof/{profile,heap,block}\n", goPprofAddr)
+		go func() {
+			log.Infof("pprof http listener: %v", http.ListenAndServe(goPprofAddr, nil))
+		}()
+	}
+
 	err = sisoMain(ctx, flag.Args())
+
+	if goPprofAddr != "" {
+		fmt.Println("finished: ", err)
+		fmt.Printf("pprof at http://%s/debug/pprof/\n", goPprofAddr)
+
+		fmt.Println("Press Ctrl-C to terminate the process")
+		sigch := make(chan os.Signal, 1)
+		signal.Notify(sigch, signals.Interrupts()...)
+		<-sigch
+	}
 
 	if errors.Is(err, flag.ErrHelp) {
 		fmt.Fprintf(os.Stderr, "Error: %v\n", err)
