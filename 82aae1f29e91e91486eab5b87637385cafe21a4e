@@ -16,6 +16,24 @@
       "message": "Is this the only way to determine if the asset belongs to chromium realm? What if  an asset is not correctly named? Will it be possible to be more deterministic about this?",
       "revId": "82aae1f29e91e91486eab5b87637385cafe21a4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8170dcad_30afd251",
+        "filename": "go/src/infra/unifiedfleet/app/util/realm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-02-03T23:49:44Z",
+      "side": 1,
+      "message": "not aware of anything as when they deploy DUT, they only pass asset name to us. I have a deployment doc for them to explicitly as them to deploy chromium DUTs with proper prefix.\n\nI could add some following check when they deploy DUTs to pool:chromium, that if their corresponding assetname is not prefixed with chromium, the deployment will be denied by UFS.",
+      "parentUuid": "473caf2c_108d8167",
+      "revId": "82aae1f29e91e91486eab5b87637385cafe21a4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
