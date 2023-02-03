@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "036dfae1_14f78ae7",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-02-03T05:37:52Z",
+      "side": 1,
+      "message": "I was about to remove this import, when I migrated this code, because it looked like an unused import, but then I googled it and found out that it\u0027s needed for the side effect only.\n\nHappy to follow best practices here, but I think having a comment to explain why an \"_\" import is there is friendly and helps avoid cargo culting (\"don\u0027t know why it\u0027s here but there must be a good reason, so let\u0027s not touch it\")?",
+      "parentUuid": "3a63d37f_b5a7996e",
+      "revId": "22fd627c20bf9793eb8b4badeb143ff6ee812738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8cc785ed_3b9d03b2",
         "filename": "go/src/infra/build/siso/main.go",
         "patchSetId": 5
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1af17331_6f8a06b4",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-02-03T05:37:52Z",
+      "side": 1,
+      "message": "Shall we add this as a comment somewhere?",
+      "parentUuid": "8cc785ed_3b9d03b2",
+      "revId": "22fd627c20bf9793eb8b4badeb143ff6ee812738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa477c09_6404e1c1",
         "filename": "go/src/infra/build/siso/main.go",
         "patchSetId": 5
@@ -48,6 +84,30 @@
       "writtenOn": "2023-02-03T04:31:42Z",
       "side": 1,
       "message": "set empty string explicitly?",
+      "range": {
+        "startLine": 38,
+        "startChar": 47,
+        "endLine": 38,
+        "endChar": 58
+      },
+      "revId": "22fd627c20bf9793eb8b4badeb143ff6ee812738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95678075_8cfff6e0",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-02-03T05:37:52Z",
+      "side": 1,
+      "message": "We could argue that gophers know that string variables cannot be `nil` and are implicitly initialized to an empty string (https://go.dev/ref/spec#The_zero_value) ;)\n\nBut initializing it explicitly makes it clear and works fine for me.",
+      "parentUuid": "aa477c09_6404e1c1",
       "range": {
         "startLine": 38,
         "startChar": 47,
