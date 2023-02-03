@@ -16,6 +16,8 @@ import (
 
 	log "github.com/golang/glog"
 	"go.chromium.org/luci/common/system/signals"
+	"google.golang.org/grpc/credentials"
+	"google.golang.org/grpc/credentials/oauth"
 )
 
 // Siso is an experimental build tool.
@@ -36,7 +38,14 @@ func main() {
 	ctx := context.Background()
 	var err error
 
-	err = sisoMain(ctx, flag.Args())
+	// TODO(b/267435657): After GCP reauth, developers need to authenticate every day.
+	// Use application default credentials for now.
+	cred, err := oauth.NewApplicationDefault(ctx, "https://www.googleapis.com/auth/cloud-platform")
+	if err != nil {
+		log.Exit(err)
+	}
+
+	err = sisoMain(ctx, flag.Args(), cred)
 
 	if errors.Is(err, flag.ErrHelp) {
 		fmt.Fprintf(os.Stderr, "Error: %v\n", err)
@@ -48,7 +57,7 @@ func main() {
 	}
 }
 
-func sisoMain(ctx context.Context, args []string) error {
+func sisoMain(ctx context.Context, args []string, cred credentials.PerRPCCredentials) error {
 	ctx, cancel := context.WithCancel(ctx)
 	defer signals.HandleInterrupt(cancel)()
 
