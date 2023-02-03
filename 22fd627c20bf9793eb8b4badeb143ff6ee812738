@@ -199,6 +199,30 @@
       },
       "revId": "22fd627c20bf9793eb8b4badeb143ff6ee812738",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ad9d0b6_b410d941",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-02-03T06:04:15Z",
+      "side": 1,
+      "message": "IIUC, this blocks on receiving a value out of this channel.\n\nThe value is written to the channel by the handler that signal.Notify sets up, once it receives a SIGINT or SIGTERM.\n\nBecause we\u0027re not actually interested in the value here, but just the fact that a signal that we were waiting for has arrived, we can use the `\u003c-sigch` way to achieve that.",
+      "parentUuid": "2781dcb2_3b9b72ed",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 9
+      },
+      "revId": "22fd627c20bf9793eb8b4badeb143ff6ee812738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
