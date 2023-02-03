@@ -223,6 +223,30 @@
       },
       "revId": "22fd627c20bf9793eb8b4badeb143ff6ee812738",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aa7e79e_3af644d9",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-03T06:10:38Z",
+      "side": 1,
+      "message": "Ah, and I see this is after sisoMain so it\u0027s waiting for Ctrl-C as suggested by the Println. That makes more sense, thanks!",
+      "parentUuid": "0ad9d0b6_b410d941",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 9
+      },
+      "revId": "22fd627c20bf9793eb8b4badeb143ff6ee812738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
