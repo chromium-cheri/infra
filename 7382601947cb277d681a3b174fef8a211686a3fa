@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eb13d93_d337bcaa",
+        "filename": "go/src/infra/chromium/compilator_watcher/main_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-02-03T00:00:12Z",
+      "side": 1,
+      "message": "nit: put these fields on their own lines",
+      "range": {
+        "startLine": 300,
+        "startChar": 50,
+        "endLine": 300,
+        "endChar": 136
+      },
+      "revId": "7382601947cb277d681a3b174fef8a211686a3fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
