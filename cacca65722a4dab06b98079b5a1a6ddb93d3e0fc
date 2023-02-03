@@ -16,6 +16,24 @@
       "message": "As discussed offline, I don\u0027t think we should run the real dockerbuild in a test like this (especially not with --upload-sources, which can create CIPD source packages if the user has permission to do so).\n\nOne way to accomplish this might be to add a flag or parameter that swaps out the command to run, so that it runs a simple python script in testdata/ instead. There are other options too, like injecting a replacement for the call to exec.Cmd.Run()",
       "revId": "cacca65722a4dab06b98079b5a1a6ddb93d3e0fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90c41c67_d652e191",
+        "filename": "go/src/infra/experimental/buildwheel/build_wheels_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1563642
+      },
+      "writtenOn": "2023-02-03T00:02:16Z",
+      "side": 1,
+      "message": "Have uploaded a change with this now! (Sorry Brian - I forgot to hit `git cl upload` for it before).",
+      "parentUuid": "be6cd080_ecf27b82",
+      "revId": "cacca65722a4dab06b98079b5a1a6ddb93d3e0fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

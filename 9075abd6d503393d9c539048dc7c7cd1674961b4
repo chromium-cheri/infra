@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f177ae23_b78ee523",
+        "filename": "go/src/infra/experimental/buildwheel/build_wheels.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1563642
+      },
+      "writtenOn": "2023-02-03T00:02:16Z",
+      "side": 1,
+      "message": "Removed! Unlikely command will be reused. List is okay for debug output?",
+      "parentUuid": "9ebbf330_8b039e93",
+      "revId": "9075abd6d503393d9c539048dc7c7cd1674961b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd670ae2_a829219d",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ecb1ccc_ce47f9ea",
+        "filename": "go/src/infra/experimental/buildwheel/build_wheels.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1563642
+      },
+      "writtenOn": "2023-02-03T00:02:16Z",
+      "side": 1,
+      "message": "Removed - originally intended to be called in `build_wheels_main.go` to remove experimental flags, but we no longer passing properties via flags.",
+      "parentUuid": "cd670ae2_a829219d",
+      "revId": "9075abd6d503393d9c539048dc7c7cd1674961b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d74b490a_30946a4f",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-02-02T04:56:43Z",
       "side": 1,
       "message": "Using https://pkg.go.dev/flag#NewFlagSet to parse the arguments may be better?",
+      "revId": "9075abd6d503393d9c539048dc7c7cd1674961b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4233eefa_e4e5106a",
+        "filename": "go/src/infra/experimental/buildwheel/build_wheels_main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1563642
+      },
+      "writtenOn": "2023-02-03T00:02:16Z",
+      "side": 1,
+      "message": "Based on Robbie\u0027s comment - likely no longer passing an additional \"--dryrun\" flag and instead directly accessing top-level property from luciexe binary.",
+      "parentUuid": "d74b490a_30946a4f",
       "revId": "9075abd6d503393d9c539048dc7c7cd1674961b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
