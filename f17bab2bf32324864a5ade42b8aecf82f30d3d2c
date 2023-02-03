@@ -34,6 +34,24 @@
       "parentUuid": "b432aa20_5f5534d1",
       "revId": "f17bab2bf32324864a5ade42b8aecf82f30d3d2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6354c92_20dd8138",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2023-02-03T19:34:32Z",
+      "side": 1,
+      "message": "`clone` has definitely been having issues lately (see my comment in the bug). But agreed that it hasn\u0027t really affected bots. (Well... all bots except this one.)",
+      "parentUuid": "f62a4c61_4b23a7c6",
+      "revId": "f17bab2bf32324864a5ade42b8aecf82f30d3d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
