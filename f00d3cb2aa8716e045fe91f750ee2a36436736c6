@@ -144,6 +144,30 @@
       },
       "revId": "f00d3cb2aa8716e045fe91f750ee2a36436736c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e798a0ce_483fbd7a",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2120,
+      "author": {
+        "id": 1314079
+      },
+      "writtenOn": "2023-02-03T02:11:43Z",
+      "side": 1,
+      "message": "`futility(1)` already has retry loop logic though?",
+      "parentUuid": "4c174494_22fe3016",
+      "range": {
+        "startLine": 2119,
+        "startChar": 4,
+        "endLine": 2120,
+        "endChar": 32
+      },
+      "revId": "f00d3cb2aa8716e045fe91f750ee2a36436736c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
