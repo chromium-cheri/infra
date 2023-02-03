@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6290bf9a_5480dbd0",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-03T04:33:29Z",
+      "side": 1,
+      "message": "set empty string explicitly?",
+      "range": {
+        "startLine": 41,
+        "startChar": 47,
+        "endLine": 41,
+        "endChar": 58
+      },
+      "revId": "850d822805c98d17c77b2e2a73611eed3428b7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
