@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42b6a0f9_af8a06e2",
+        "filename": "go/src/infra/build/siso/o11y/clog/clog.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-03T06:26:52Z",
+      "side": 1,
+      "message": "Thanks! Fixed.",
+      "parentUuid": "70b37c8b_e8fa0fa8",
+      "range": {
+        "startLine": 111,
+        "startChar": 61,
+        "endLine": 111,
+        "endChar": 62
+      },
+      "revId": "ae05c7e32c92e84a107dcb28a88b2e7525a682a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12bbf0b3_36d963c9",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-02-03T06:13:49Z",
       "side": 1,
       "message": "Do we really need ln suffixed log in addition to normal log?",
+      "revId": "ae05c7e32c92e84a107dcb28a88b2e7525a682a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b04ac6e3_76c3a281",
+        "filename": "go/src/infra/build/siso/o11y/clog/clog.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-03T06:26:52Z",
+      "side": 1,
+      "message": "That\u0027s a good question, and another YAGNI discussion. \nBut these are necessary to implement `grpclog.LoggerV2` interface.\nhttps://pkg.go.dev/google.golang.org/grpc/grpclog#LoggerV2\n\nThis is how we will pass the logger to `grpclog.SetLoggerV2()`.\nhttp://cs/chops_infra_internal/infra_internal/go/src/infra_internal/experimental/siso/subcmd/ninja/ninja.go;l\u003d189;rcl\u003df814a9e2393aead18ad897ea44ea3a4b0ce8db88",
+      "parentUuid": "12bbf0b3_36d963c9",
       "revId": "ae05c7e32c92e84a107dcb28a88b2e7525a682a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
