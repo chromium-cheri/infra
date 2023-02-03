@@ -168,6 +168,30 @@
       },
       "revId": "f00d3cb2aa8716e045fe91f750ee2a36436736c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b71ce8f4_def925a8",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2120,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-02-03T03:49:31Z",
+      "side": 1,
+      "message": "IIUC retry in `futility` doesn\u0027t have delay in between? While retry here will wait 10 seconds for each attempt that sometimes can address timing issues(e.g. from servod, CCD) caused flakiness. Wondering if there is downside of retry here?",
+      "parentUuid": "e798a0ce_483fbd7a",
+      "range": {
+        "startLine": 2119,
+        "startChar": 4,
+        "endLine": 2120,
+        "endChar": 32
+      },
+      "revId": "f00d3cb2aa8716e045fe91f750ee2a36436736c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
