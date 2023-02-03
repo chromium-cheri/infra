@@ -192,6 +192,30 @@
       },
       "revId": "f00d3cb2aa8716e045fe91f750ee2a36436736c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "274643f9_8da3301f",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2120,
+      "author": {
+        "id": 1314079
+      },
+      "writtenOn": "2023-02-03T09:43:08Z",
+      "side": 1,
+      "message": "10s is a really long time. I feel like there is a lot of paper stacked on top of ghosts||issues with no meaningful scientific reasoning behind them.",
+      "parentUuid": "b71ce8f4_def925a8",
+      "range": {
+        "startLine": 2119,
+        "startChar": 4,
+        "endLine": 2120,
+        "endChar": 32
+      },
+      "revId": "f00d3cb2aa8716e045fe91f750ee2a36436736c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
