@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "03420fd7_17b21ba9",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-02-03T06:17:31Z",
+      "side": 1,
+      "message": "That\u0027s a good idea, I\u0027ll change it.",
+      "parentUuid": "c5f10c6e_e2258db0",
+      "revId": "22fd627c20bf9793eb8b4badeb143ff6ee812738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8cc785ed_3b9d03b2",
         "filename": "go/src/infra/build/siso/main.go",
         "patchSetId": 5
@@ -103,6 +121,24 @@
       "side": 1,
       "message": "Sorry, wrong link.\nI meant to paste https://google.github.io/styleguide/go/decisions#import-grouping",
       "parentUuid": "1af17331_6f8a06b4",
+      "revId": "22fd627c20bf9793eb8b4badeb143ff6ee812738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b962b39a_d3569218",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-02-03T06:17:31Z",
+      "side": 1,
+      "message": "Thanks! As discussed in chat, proposed grouping is \"1. stdlib, 2. third party, 3. infra repository\", I\u0027ll change it.",
+      "parentUuid": "a8131f8e_e259b806",
       "revId": "22fd627c20bf9793eb8b4badeb143ff6ee812738",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -168,6 +204,30 @@
       "side": 1,
       "message": "I feel it is better to use empty string explicitly, otherwise we need to check which value is set to goPprofAddr as a default value for this flag.",
       "parentUuid": "95678075_8cfff6e0",
+      "range": {
+        "startLine": 38,
+        "startChar": 47,
+        "endLine": 38,
+        "endChar": 58
+      },
+      "revId": "22fd627c20bf9793eb8b4badeb143ff6ee812738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3387d57_d4d8abed",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-02-03T06:17:31Z",
+      "side": 1,
+      "message": "Sorry, I misunderstood you here. I agree that the default value should be given as an explicit string in this case and will change it.",
+      "parentUuid": "75e9cbe5_af1db027",
       "range": {
         "startLine": 38,
         "startChar": 47,
