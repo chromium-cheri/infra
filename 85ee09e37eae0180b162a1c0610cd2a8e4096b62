@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87a7e335_7708eae1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-03T00:11:04Z",
+      "side": 1,
+      "message": "removed.",
+      "parentUuid": "cad94cce_88cef1ef",
+      "revId": "85ee09e37eae0180b162a1c0610cd2a8e4096b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "323b5de6_6520f4a6",
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eebd1a71_ff672bc8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-03T00:11:04Z",
+      "side": 1,
+      "message": "we have only one case for now and keep it only for this log. after lab pick the usb-drive we will remove this line also. for now just keep as it is.",
+      "parentUuid": "323b5de6_6520f4a6",
+      "revId": "85ee09e37eae0180b162a1c0610cd2a8e4096b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "037499a3_71fd973b",
         "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
         "patchSetId": 2
@@ -48,6 +84,24 @@
       "writtenOn": "2023-02-02T23:35:22Z",
       "side": 1,
       "message": "Nit: \"Google device found\" instead of \"The Google device found\". Same with the other two debug logs, \"The\" can be removed.",
+      "revId": "85ee09e37eae0180b162a1c0610cd2a8e4096b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1167f6b2_648b37ca",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-03T00:11:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "037499a3_71fd973b",
       "revId": "85ee09e37eae0180b162a1c0610cd2a8e4096b62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
