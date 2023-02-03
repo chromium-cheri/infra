@@ -104,6 +104,24 @@
       "parentUuid": "64fde9b2_06ca5d74",
       "revId": "0948872f827f9fcbb89d05a6859f5e137b9b2031",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78d4dd8a_4316c70b",
+        "filename": "go/src/infra/build/siso/o11y/clog/clog_test.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-03T06:38:57Z",
+      "side": 1,
+      "message": "As I left a TODO, let me close this.",
+      "parentUuid": "d99510fe_2ab7e269",
+      "revId": "0948872f827f9fcbb89d05a6859f5e137b9b2031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
