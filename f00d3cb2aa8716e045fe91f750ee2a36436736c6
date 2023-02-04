@@ -240,6 +240,30 @@
       },
       "revId": "f00d3cb2aa8716e045fe91f750ee2a36436736c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eed2da6_88a446f8",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2120,
+      "author": {
+        "id": 1314079
+      },
+      "writtenOn": "2023-02-04T01:32:30Z",
+      "side": 1,
+      "message": "The delay between retries should perhaps go into the futility retry logic then not be a level above it.\n\nWhile the delay seems highly highly suspicious to me and potentially papering over real, serious issues that need to be addressed I think a good compromise is to say that the delay should at least be implemented at the correct layer in the stack. Otherwise, repairs \u0027works\u0027 however vanilla futility does not \u0027work\u0027 depending on astrology. The repair logic should just be the flow implementation, quirks of components should be implemented within the relevant component.\n\nThe current situation is pure, unfettered, unreasonable compounding hacks that externalise cost of maintenance of the component and conceal real issues.",
+      "parentUuid": "8715237e_841d0e13",
+      "range": {
+        "startLine": 2119,
+        "startChar": 4,
+        "endLine": 2120,
+        "endChar": 32
+      },
+      "revId": "f00d3cb2aa8716e045fe91f750ee2a36436736c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
