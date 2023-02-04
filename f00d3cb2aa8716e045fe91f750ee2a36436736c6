@@ -288,6 +288,30 @@
       },
       "revId": "f00d3cb2aa8716e045fe91f750ee2a36436736c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eea4885_634e5173",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2120,
+      "author": {
+        "id": 1314079
+      },
+      "writtenOn": "2023-02-04T02:16:28Z",
+      "side": 1,
+      "message": "That is right however automated tests cannot adequately instrument broken behavior if the underlying test infra is actively obstructing revealing it. The problem here is that repair is actually a primary use-case of flashing and so repair is simultaneously important for availability to your point however also a directly user requirement to this specific component stack to my point. Thus it is a bit of a exceptional case in that regard. That is to say, repair _is_ the test in this highly specific case.",
+      "parentUuid": "2f2257c6_ef3b575c",
+      "range": {
+        "startLine": 2119,
+        "startChar": 4,
+        "endLine": 2120,
+        "endChar": 32
+      },
+      "revId": "f00d3cb2aa8716e045fe91f750ee2a36436736c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
