@@ -264,6 +264,30 @@
       },
       "revId": "f00d3cb2aa8716e045fe91f750ee2a36436736c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f2257c6_ef3b575c",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2120,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-02-04T02:06:05Z",
+      "side": 1,
+      "message": "While I agree with your statement of how this can be architected in our upstream(tooling). The purpose of this component(auto-repair) is not to test/reveal specific tooling issue, instead it\u0027s to maximum devices availability for HW testing, and reduce workload for manual operation in labs and datacenter sites. The efforts to reveal issues and root cause the flakiness should goes into automated tests.",
+      "parentUuid": "7eed2da6_88a446f8",
+      "range": {
+        "startLine": 2119,
+        "startChar": 4,
+        "endLine": 2120,
+        "endChar": 32
+      },
+      "revId": "f00d3cb2aa8716e045fe91f750ee2a36436736c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
