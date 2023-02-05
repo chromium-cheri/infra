@@ -77,6 +77,10 @@ func main() {
 			}.Format(input)
 			log.Printf("%s\n", string(b))
 
+			if input.GetDryRun() {
+				log.Printf("\n")
+			}
+
 			err := mainRunInternal(ctx, input, state, writeOutputProps)
 			return errors.Annotate(err, "main").Err()
 		},
