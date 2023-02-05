@@ -84,6 +84,8 @@ func executeHwTests(ctx context.Context, req *skylab_test_runner.CFTTestRequest,
 	// Create state keeper
 	gcsurl := configs.GetHwConfigsGcsUrl()
 	sk := &data.HwTestStateKeeper{CftTestRequest: req, Ctr: ctr, DockerKeyFileLocation: common.LabDockerKeyFileLocation, GcsPublishSrcDir: os.Getenv("TEMPDIR"), GcsUrl: gcsurl, StainlessUrl: configs.GetHwConfigsStainlessUrl(gcsurl)}
+	// Delete it
+	sk.TkoPublishSrcDir = os.Getenv("TEMPDIR")
 
 	// Generate config
 	hwTestConfig := configs.NewTestExecutionConfig(configs.HwTestExecutionConfigType, cmdCfg, sk)

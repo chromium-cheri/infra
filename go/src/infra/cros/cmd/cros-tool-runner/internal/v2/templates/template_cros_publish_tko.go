@@ -7,15 +7,19 @@ package templates
 import (
 	"fmt"
 
+	"infra/cros/cmd/cros-tool-runner/internal/v2/commands"
+
 	"go.chromium.org/chromiumos/config/go/test/api"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
-	"infra/cros/cmd/cros-tool-runner/internal/v2/commands"
 )
 
 const DockerTkoPublishLogsDir = "/tmp/tko-publish/"
 const DockerTkoPublishTestArtifactsDir = "/tmp/tko-publish-test-artifacts/"
-const DockerTkoPublishPort = "43148"
+const DockerTkoPublishPort = "43148" // hello
+const TkoSocketHostDir = "/var/run/mysqld"
+
+const TkoSocketContDir = "/var/run/"
 
 type crosTkoPublishProcessor struct {
 	TemplateProcessor
@@ -43,10 +47,11 @@ func (p *crosTkoPublishProcessor) Process(request *api.StartTemplatedContainerRe
 	volumes := []string{}
 	volumes = append(volumes, fmt.Sprintf("%s:%s", request.GetArtifactDir(), p.dockerArtifactDirName))
 	volumes = append(volumes, fmt.Sprintf("%s:%s", t.GetPublishSrcDir(), p.dockerPublishSrcDirName))
+	volumes = append(volumes, fmt.Sprintf("%s:%s", TkoSocketContDir, TkoSocketContDir))
 
 	port := portZero
 	expose := make([]string, 0)
-	if request.GetNetwork() != hostNetworkName {
+	if request.GetNetwork() == hostNetworkName {
 		port = p.defaultServerPort
 		expose = append(expose, port)
 	}

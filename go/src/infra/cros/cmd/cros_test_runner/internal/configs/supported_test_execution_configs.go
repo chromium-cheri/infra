@@ -54,18 +54,18 @@ func GenerateHwConfigs(ctx context.Context) *Configs {
 		InvServiceStop_InvExecutor,
 		CtrStartAsync_CtrExecutor,
 		GcloudAuth_CtrExecutor,
-		DutServerStart_CrosDutExecutor,
-		ProvisionServerStart_CrosProvisionExecutor,
-		ProvisionInstall_CrosProvisionExecutor,
-		TestServerStart_CrosTestExecutor,
-		TestsExecution_CrosTestExecutor,
-		RdbPublishStart_CrosRdbPublishExecutor,
-		RdbPublishUpload_CrosRdbPublishExecutor,
+		// DutServerStart_CrosDutExecutor,
+		// ProvisionServerStart_CrosProvisionExecutor,
+		// ProvisionInstall_CrosProvisionExecutor,
+		// TestServerStart_CrosTestExecutor,
+		// TestsExecution_CrosTestExecutor,
+		// RdbPublishStart_CrosRdbPublishExecutor,
+		// RdbPublishUpload_CrosRdbPublishExecutor,
 		// TODO (b/241155482): Enable TKO publish after tko publish issues are fixed.
-		//TkoPublishStart_CrosTkoPublishExecutor,
-		//TkoPublishUpload_CrosTkoPublishExecutor,
-		GcsPublishStart_CrosGcsPublishExecutor,
-		GcsPublishUpload_CrosGcsPublishExecutor,
+		TkoPublishStart_CrosTkoPublishExecutor,
+		TkoPublishUpload_CrosTkoPublishExecutor,
+		//GcsPublishStart_CrosGcsPublishExecutor,
+		//GcsPublishUpload_CrosGcsPublishExecutor,
 		CtrStop_CtrExecutor,
 	}
 
@@ -73,8 +73,8 @@ func GenerateHwConfigs(ctx context.Context) *Configs {
 	// in main configs. If any of the cleanup cmd is already executed,
 	// they will be skipped.
 	cleanupConfigs := []*CommandExecutorPairedConfig{
-		GcsPublishStart_CrosGcsPublishExecutor,
-		GcsPublishUpload_CrosGcsPublishExecutor,
+		//GcsPublishStart_CrosGcsPublishExecutor,
+		//GcsPublishUpload_CrosGcsPublishExecutor,
 		CtrStop_CtrExecutor,
 	}
 

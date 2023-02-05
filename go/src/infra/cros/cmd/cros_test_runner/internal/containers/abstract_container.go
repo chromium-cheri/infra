@@ -169,15 +169,17 @@ func (cont *AbstractContainer) ProcessContainer(
 		return "", errors.Annotate(err, "error during starting container: ").Err()
 	}
 
-	getContResp, err := cont.ConcreteContainer.GetContainer(ctx)
-	if err != nil {
-		return "", errors.Annotate(err, "error during getting container: ").Err()
-	}
+	serverAddress := ""
 
-	serverAddress, err := common.GetServerAddressFromGetContResponse(getContResp)
-	if err != nil {
-		return "", errors.Annotate(err, "error getting server address: ").Err()
-	}
+	// getContResp, err := cont.ConcreteContainer.GetContainer(ctx)
+	// if err != nil {
+	// 	return "", errors.Annotate(err, "error during getting container: ").Err()
+	// }
+
+	// serverAddress, err := common.GetServerAddressFromGetContResponse(getContResp)
+	// if err != nil {
+	// 	return "", errors.Annotate(err, "error getting server address: ").Err()
+	// }
 
 	return serverAddress, nil
 

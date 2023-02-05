@@ -38,6 +38,7 @@ type HwTestStateKeeper struct {
 	GcsPublishSrcDir    string
 	CurrentInvocationId string
 	TkoPublishSrcDir    string
+	TkoSocketPath       string
 
 	// Tools and their related dependencies
 	Ctr                   *crostoolrunner.CrosToolRunner

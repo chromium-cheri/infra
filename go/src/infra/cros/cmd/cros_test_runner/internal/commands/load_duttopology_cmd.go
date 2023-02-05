@@ -22,7 +22,8 @@ type LoadDutTopologyCmd struct {
 	HostName string
 
 	// Updates
-	DutTopology *labapi.DutTopology
+	DutTopology   *labapi.DutTopology
+	TkoSocketPath string
 }
 
 // ExtractDependencies extracts all the command dependencies from state keeper.
@@ -82,6 +83,10 @@ func (cmd *LoadDutTopologyCmd) updateHwTestStateKeeper(
 
 	if cmd.DutTopology != nil {
 		sk.DutTopology = cmd.DutTopology
+	}
+
+	if cmd.TkoSocketPath != "" {
+		sk.TkoSocketPath = cmd.TkoSocketPath
 	}
 
 	return nil

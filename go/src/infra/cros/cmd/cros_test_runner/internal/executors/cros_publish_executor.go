@@ -279,7 +279,9 @@ func (ex *CrosPublishExecutor) Start(
 		return nil, errors.Annotate(err, "error processing container: ").Err()
 	}
 
-	ex.ServerAddress = serverAddress
+	// delete this
+	serverAddress = "localhost:43148"
+	ex.ServerAddress = "localhost:43148"
 
 	// Connect with the service.
 	conn, err := common.ConnectWithService(ctx, serverAddress)

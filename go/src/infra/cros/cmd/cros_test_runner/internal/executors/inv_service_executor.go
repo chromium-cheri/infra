@@ -13,6 +13,8 @@ import (
 	"go.chromium.org/luci/luciexe/build"
 	"google.golang.org/grpc"
 
+	lsapi "infra/cros/cmd/labservice/api"
+
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 
 	"infra/cros/cmd/cros_test_runner/common"
@@ -31,8 +33,10 @@ type InvServiceExecutor struct {
 
 	InventoryServiceAddress string
 	InventoryServiceClient  labapi.InventoryServiceClient
+	LabServiceClient        lsapi.LabServiceClient
 	GrpcConn                *grpc.ClientConn
 	DutTopology             *labapi.DutTopology
+	TkoSocketPath           string
 }
 
 // NewInvServiceExecutor creates a new InvServiceExecutor object.
@@ -99,7 +103,21 @@ func (ex *InvServiceExecutor) loadDutTopologyCommandExecution(
 	}
 
 	common.WriteProtoToStepLog(ctx, step, dutTopology, "Dut Topology")
+
+	// Get TKO socket path ------------
+	tkoAddressResp, err := ex.LabServiceClient.GetTkoAddress(ctx, &lsapi.GetTkoAddressRequest{})
+	if err != nil {
+		return errors.Annotate(err, "labServer get response: ").Err()
+	}
+
+	common.WriteProtoToStepLog(ctx, step, tkoAddressResp, "TkoAddressResponse")
+
+	ex.TkoSocketPath = tkoAddressResp.GetSocketPath()
+	logging.Infof(ctx, "Tko socket path found: %s", ex.TkoSocketPath)
+
+	// ----------
 	cmd.DutTopology = dutTopology
+	cmd.TkoSocketPath = ex.TkoSocketPath
 
 	return nil
 }
@@ -152,6 +170,26 @@ func (ex *InvServiceExecutor) Start(ctx context.Context, invServerAddress string
 	}
 
 	ex.InventoryServiceClient = invClient
+
+	// lab client
+	conn1, err := common.ConnectWithService(ctx, invServerAddress)
+	if err != nil {
+		logging.Infof(
+			ctx,
+			"error during connecting with lab server at %s: %s",
+			invServerAddress,
+			err.Error())
+		return err
+	}
+	ex.GrpcConn = conn
+	logging.Infof(ctx, "Connected with lab service.")
+
+	labClient := lsapi.NewLabServiceClient(conn1)
+	if invClient == nil {
+		return fmt.Errorf("LabServiceClient is nil")
+	}
+
+	ex.LabServiceClient = labClient
 
 	return nil
 }
