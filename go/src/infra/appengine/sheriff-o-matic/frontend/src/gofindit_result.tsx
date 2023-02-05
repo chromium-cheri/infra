@@ -3,7 +3,7 @@ import React from 'react';
 import { render } from 'react-dom';
 import { CacheProvider } from '@emotion/react';
 import createCache, { EmotionCache } from '@emotion/cache';
-import Tooltip from '@mui/material/Tooltip';
+import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
 import HelpOutline from '@mui/icons-material/HelpOutline';
 import Table from '@mui/material/Table';
@@ -29,6 +29,7 @@ interface LuciBisectionResult {
 interface LuciBisectionAnalysis {
   analysis_id: string;
   heuristic_result: HeuristicAnalysis;
+  nth_section_result: NthSectionAnalysis;
   culprits: Culprit[];
 }
 
@@ -42,6 +43,28 @@ interface HeuristicSuspect {
   justification: string;
   score: number;
   confidence_level: number;
+}
+
+interface NthSectionAnalysis {
+  suspect: NthSectionSuspect;
+  remaining_nth_section_range: RegressionRange;
+}
+
+interface NthSectionSuspect {
+  reviewUrl: string,
+  reviewTitle: string,
+}
+
+interface RegressionRange {
+  last_passed: GitilesCommit,
+  first_failed: GitilesCommit,
+}
+
+interface GitilesCommit {
+  host: string,
+  project: string,
+  ref: string,
+  id: string,
 }
 
 interface Culprit {
@@ -61,76 +84,58 @@ export const LuciBisectionCulpritSection = ({ culprits, failed_bbid }: LuciBisec
     </Link>
     &nbsp; has identified the following CL(s) as culprit(s) of the failure:
     <List>
-    {
-      culprits.map((c) => (
-        <ListItem>
-          <Link
-            href={c.review_url}
-            target='_blank'
-            rel='noopener'
-            onClick={() => {
-              ga('send', {
-                hitType: 'event',
-                eventCategory: 'GoFindit',
-                eventAction: 'ClickCulpritLink',
-                eventLabel: c.review_url,
-                transport: 'beacon',
-              });
-            }}
-          >
-            {getCulpritDisplayUrl(c)}
-          </Link>
-        </ListItem>
-      ))
-    }
+      {
+        culprits.map((c) => (
+          <ListItem>
+            <Link
+              href={c.review_url}
+              target='_blank'
+              rel='noopener'
+              onClick={() => {
+                ga('send', {
+                  hitType: 'event',
+                  eventCategory: 'LuciBisection',
+                  eventAction: 'ClickCulpritLink',
+                  eventLabel: c.review_url,
+                  transport: 'beacon',
+                });
+              }}
+            >
+              {getCulpritDisplayUrl(c)}
+            </Link>
+          </ListItem>
+        ))
+      }
     </List>
   </>
 }
 
-export const LuciBisectionResultSection = (props: LuciBisectionResultSectionProps) => {
-  if (props.result == null) {
-    return <></>
-  }
+interface LuciBisectionHeuristicResultProps {
+  heuristic_result: HeuristicAnalysis;
+}
 
-  if (!props.result.is_supported) {
-    return <>LUCI Bisection does not support the failure in this builder.</>
-  }
-
-  if (!props.result.analysis) {
-    return <>LUCI Bisection couldn't find an analysis for this failure.</>
-  }
-
-  // If there is a culprit, display it
-  const culprits = props.result.analysis.culprits ?? []
-  if (culprits.length > 0) {
-    return <LuciBisectionCulpritSection culprits={culprits} failed_bbid={props.result.failed_bbid}></LuciBisectionCulpritSection>
-  }
-
-  const suspects = props.result.analysis.heuristic_result?.suspects ?? []
+export const LuciBisectionHeuristicResult = ({ heuristic_result }: LuciBisectionHeuristicResultProps) => {
+  const suspects = heuristic_result?.suspects ?? []
   if (suspects.length == 0) {
-    return <>LUCI Bisection couldn't find any suspect for this failure.</>;
+    return <>LUCI Bisection couldn't find any heuristic suspect for this failure.</>;
   }
-
-  const goFinditTooltipTitle = "LUCI Bisection (http://luci-bisection.appspot.com) has identified the following CLs as suspects.\nThis was based on best-guess effort, so it may not be 100% accurate."
+  const heuristicTooltipTitle = "The heuristic suspects were based on best-guess effort, so they may not be 100% accurate."
   return <>
     <TableContainer>
-      <Table sx={{ maxWidth: "1000px", tableLayout: "fixed"}}>
+      <Table sx={{ maxWidth: "1000px", tableLayout: "fixed" }}>
         <TableHead>
           <TableRow>
-            <TableCell align="left" sx={{ width: "350px"}}>
-              <Link href={generateAnalysisUrl(props.result.failed_bbid)} target='_blank' rel='noopener'>
-                LUCI Bisection
-              </Link>
-              &nbsp; Suspected CL
+            <TableCell align="left" sx={{ width: "350px" }}>
+              Heuristic result
               {/* We dont use Tooltip from MUI here as the MUI tooltip is attached in <body> tag
                   so style cannot be applied. */}
-              <span title={goFinditTooltipTitle}>
+              <span title={heuristicTooltipTitle}>
                 <IconButton>
                   <HelpOutline></HelpOutline>
                 </IconButton>
               </span>
             </TableCell>
-            <TableCell align="left" sx={{ width: "60px"}}>
+            <TableCell align="left" sx={{ width: "60px" }}>
               Confidence
             </TableCell>
             <TableCell align="left">Justification</TableCell>
@@ -167,6 +172,110 @@ export const LuciBisectionResultSection = (props: LuciBisectionResultSectionProp
       </Table>
     </TableContainer>
   </>
+}
+
+interface LuciBisectionNthSectionResultProps {
+  nth_section_result: NthSectionAnalysis | undefined;
+}
+
+export const LuciBisectionNthSectionResult = ({ nth_section_result }: LuciBisectionNthSectionResultProps) => {
+  if (nth_section_result === undefined) {
+    return <></>
+  }
+  if (!nth_section_result.suspect && !nth_section_result.remaining_nth_section_range) {
+    return <>Nthsection could not find any result</>
+  }
+
+  if (nth_section_result.suspect) {
+    return <>
+      Nthsection suspect: &nbsp;
+      <Link
+        href={nth_section_result.suspect.reviewUrl}
+        target='_blank'
+        rel='noopener'
+        onClick={() => {
+          ga('send', {
+            hitType: 'event',
+            eventCategory: 'LuciBisection',
+            eventAction: 'ClickSuspectLink',
+            eventLabel: nth_section_result.suspect.reviewUrl,
+            transport: 'beacon',
+          });
+        }}
+      >
+        {nth_section_result.suspect.reviewTitle ?? nth_section_result.suspect.reviewUrl}
+      </Link>
+    </>;
+  }
+
+  if (nth_section_result.remaining_nth_section_range) {
+    const rr = nth_section_result.remaining_nth_section_range;
+    const rrLink = linkForRegressionRange(rr);
+    return <>
+      Nthsection remaining regression range: &nbsp;
+      <Link
+        href={rrLink}
+        target='_blank'
+        rel='noopener'
+        onClick={() => {
+          ga('send', {
+            hitType: 'event',
+            eventCategory: 'LuciBisection',
+            eventAction: 'ClickRegressionLink',
+            eventLabel: rrLink,
+            transport: 'beacon',
+          });
+        }}
+      >
+        {displayForRegressionRange(rr)}
+      </Link>
+    </>;
+  }
+  return <></>;
+}
+
+function linkForRegressionRange(rr: RegressionRange): string {
+  return `https://${rr.last_passed.host}/${rr.last_passed.project}/+log/${rr.last_passed.id}..${rr.first_failed.id}`;
+}
+
+function displayForRegressionRange(rr: RegressionRange): string {
+  return shortHash(rr.last_passed) + ":" + shortHash(rr.first_failed);
+}
+
+function shortHash(commit: GitilesCommit): string {
+  return commit.id.substring(0, 7);
+}
+
+export const LuciBisectionResultSection = (props: LuciBisectionResultSectionProps) => {
+  if (props.result == null) {
+    return <></>
+  }
+
+  if (!props.result.is_supported) {
+    return <>LUCI Bisection does not support the failure in this builder.</>
+  }
+
+  if (!props.result.analysis) {
+    return <>LUCI Bisection couldn't find an analysis for this failure.</>
+  }
+
+  // If there is a culprit, display it
+  const culprits = props.result.analysis.culprits ?? []
+  if (culprits.length > 0) {
+    return <LuciBisectionCulpritSection culprits={culprits} failed_bbid={props.result.failed_bbid}></LuciBisectionCulpritSection>
+  }
+
+  return <>
+    <Link href={generateAnalysisUrl(props.result.failed_bbid)} target='_blank' rel='noopener'>
+      LUCI Bisection
+    </Link>&nbsp; results
+    <Box sx={{ margin: "5px" }}>
+      <LuciBisectionNthSectionResult nth_section_result={props.result.analysis.nth_section_result} ></LuciBisectionNthSectionResult>
+    </Box>
+    <Box sx={{ margin: "5px"}}>
+      <LuciBisectionHeuristicResult heuristic_result={props.result.analysis.heuristic_result}></LuciBisectionHeuristicResult>
+    </Box>
+  </>;
 }
 
 // Sometimes justification is too long if a CL touches many files.
