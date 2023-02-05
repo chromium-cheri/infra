@@ -10,6 +10,10 @@ option go_package = "infra/cros/cmd/labpack/internal/steps;stepspb";
 
 // LabpackInput represents list of input parameters.
 message LabpackInput {
+  // Dry run controls whether this is a dry-run of labpack or not.
+  // If true, labpack should not take any expensive actions, but may validate its input.
+  // If false, labpack should perform a normal run.
+  bool dry_run = 10;
   // Unit name represents some device setup against which running the task.
   string unit_name = 1;
   // Task name running against unit.
