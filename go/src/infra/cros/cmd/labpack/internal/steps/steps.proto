@@ -14,6 +14,14 @@ message LabpackInput {
   // If true, labpack should not take any expensive actions, but may validate its input.
   // If false, labpack should perform a normal run.
   bool dry_run = 10;
+  message TestInfo {
+    // version determines what type of test info we are receiving and gives us the
+    // ability to provide more or less test information to labpack in a backwards-compatible way.
+    int32 version = 1;
+    // payload is the test information itself.
+    string payload = 2;
+  };
+  repeated TestInfo test_info = 11;
   // Unit name represents some device setup against which running the task.
   string unit_name = 1;
   // Task name running against unit.
