@@ -10,6 +10,14 @@ option go_package = "infra/cros/cmd/labpack/internal/steps;stepspb";
 
 // LabpackInput represents list of input parameters.
 message LabpackInput {
+  message TestInfo {
+    // version determines what type of test info we are receiving and gives us the
+    // ability to provide more or less test information to labpack in a backwards-compatible way.
+    int32 version = 1;
+    // payload is the test information itself.
+    string payload = 2;
+  };
+  repeated TestInfo test_info = 11;
   // Unit name represents some device setup against which running the task.
   string unit_name = 1;
   // Task name running against unit.
