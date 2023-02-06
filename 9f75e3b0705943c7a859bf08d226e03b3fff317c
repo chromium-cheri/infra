@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4c583814_03364a15",
+        "filename": "go/src/infra/build/siso/toolsupport/shutil/join.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-06T06:46:38Z",
+      "side": 1,
+      "message": "@ukai@google.com Thoughts?",
+      "parentUuid": "626d32cb_e5c20d00",
+      "revId": "9f75e3b0705943c7a859bf08d226e03b3fff317c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "39b45acb_1ae7b032",
         "filename": "go/src/infra/build/siso/toolsupport/shutil/join.go",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2023-02-06T06:27:57Z",
       "side": 1,
       "message": "What is this for?",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "9f75e3b0705943c7a859bf08d226e03b3fff317c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67e4ae0a_9bff20b2",
+        "filename": "go/src/infra/build/siso/toolsupport/shutil/join.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-06T06:46:38Z",
+      "side": 1,
+      "message": "@ukai@google.com If this is a TODO what should the comment be?",
+      "parentUuid": "39b45acb_1ae7b032",
       "range": {
         "startLine": 7,
         "startChar": 1,
@@ -60,6 +102,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fe58b954_6593d438",
+        "filename": "go/src/infra/build/siso/toolsupport/shutil/split.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-06T06:46:38Z",
+      "side": 1,
+      "message": "Do you mean move comment below above this check?",
+      "parentUuid": "76f16107_06fbd18e",
+      "revId": "9f75e3b0705943c7a859bf08d226e03b3fff317c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "967b0d7d_ee64e9a0",
         "filename": "go/src/infra/build/siso/toolsupport/shutil/split.go",
         "patchSetId": 1
@@ -71,6 +131,30 @@
       "writtenOn": "2023-02-06T06:27:57Z",
       "side": 1,
       "message": "TODO?",
+      "range": {
+        "startLine": 71,
+        "startChar": 7,
+        "endLine": 71,
+        "endChar": 10
+      },
+      "revId": "9f75e3b0705943c7a859bf08d226e03b3fff317c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b975c791_253ab3ed",
+        "filename": "go/src/infra/build/siso/toolsupport/shutil/split.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-06T06:46:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "967b0d7d_ee64e9a0",
       "range": {
         "startLine": 71,
         "startChar": 7,
