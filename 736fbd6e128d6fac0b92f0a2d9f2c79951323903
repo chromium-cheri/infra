@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62f2b294_be6a8343",
+        "filename": "go/src/infra/tools/result_adapter/baserun.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-02-06T03:12:04Z",
+      "side": 1,
+      "message": "nit: remove the extra line?",
+      "revId": "736fbd6e128d6fac0b92f0a2d9f2c79951323903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb04698b_7f4573b5",
+        "filename": "go/src/infra/tools/result_adapter/baserun.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-02-06T03:12:04Z",
+      "side": 1,
+      "message": "nit: add a colon \":\" before the param, e.g. \"pair: %q\"?\n\nDitto below.",
+      "range": {
+        "startLine": 164,
+        "startChar": 60,
+        "endLine": 164,
+        "endChar": 64
+      },
+      "revId": "736fbd6e128d6fac0b92f0a2d9f2c79951323903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
