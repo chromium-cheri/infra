@@ -153,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afac18c7_0b05448a",
+        "filename": "go/src/infra/cros/recovery/internal/components/cache/http_code_extractor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-02-06T10:02:28Z",
+      "side": 1,
+      "message": "Made this change.",
+      "parentUuid": "c8959cee_96684f13",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 21
+      },
+      "revId": "a034577184f6d9fafdf9971e177ec576ee756c7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c362e1e3_c2d1a786",
@@ -214,6 +238,30 @@
       "side": 1,
       "message": "I have been referring to rows slit\n```\n// Copyright 2023 The Chromium OS Authors. All rights reserved. Use of\n// this source code is governed by a BSD-style license that can be\n// found in the LICENSE file.\n```\nvs \n```\n// Copyright 2021 The Chromium OS Authors. All rights reserved.\n// Use of this source code is governed by a BSD-style license that can be\n// found in the LICENSE file.\n```\n\nwhere `Use of` is on the second row.\n\nI think, I sound like a picky person.",
       "parentUuid": "e9ae5f61_dbaea358",
+      "range": {
+        "startLine": 1,
+        "startChar": 64,
+        "endLine": 1,
+        "endChar": 70
+      },
+      "revId": "a034577184f6d9fafdf9971e177ec576ee756c7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5889478_0cc64d61",
+        "filename": "go/src/infra/cros/recovery/internal/components/cache/http_code_extractor_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-02-06T10:02:28Z",
+      "side": 1,
+      "message": "Made this change.",
+      "parentUuid": "0e33590e_cc232e2d",
       "range": {
         "startLine": 1,
         "startChar": 64,
