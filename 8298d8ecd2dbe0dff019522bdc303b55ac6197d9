@@ -34,6 +34,64 @@
       "parentUuid": "9b615acb_df79d9e4",
       "revId": "8298d8ecd2dbe0dff019522bdc303b55ac6197d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0494028_7bcec1d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-02-06T20:31:24Z",
+      "side": 1,
+      "message": "Sure, left two comments.",
+      "parentUuid": "964bc05a_a3c8caf0",
+      "revId": "8298d8ecd2dbe0dff019522bdc303b55ac6197d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97e787dd_84efcaec",
+        "filename": "go/src/infra/cros/support/internal/gerrit/changes.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-02-06T20:31:24Z",
+      "side": 1,
+      "message": "Added this prefix in some places to fix imports.",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 13
+      },
+      "revId": "8298d8ecd2dbe0dff019522bdc303b55ac6197d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29ac11c2_38698200",
+        "filename": "go/src/infra/cros/support/internal/gerrit/files.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-02-06T20:31:24Z",
+      "side": 1,
+      "message": "This is the only non-trivial change (the `Format` field was dropped).\nhttps://source.corp.google.com/chromeos_public/infra/recipes/support/internal/gerrit/files.go;l\u003d48",
+      "revId": "8298d8ecd2dbe0dff019522bdc303b55ac6197d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
