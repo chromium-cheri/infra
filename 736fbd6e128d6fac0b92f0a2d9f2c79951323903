@@ -39,6 +39,52 @@
       },
       "revId": "736fbd6e128d6fac0b92f0a2d9f2c79951323903",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84523f5b_e15cec8b",
+        "filename": "go/src/infra/tools/result_adapter/baserun.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-02-06T03:15:31Z",
+      "side": 1,
+      "message": "Just wondering why this is `log.Printf` instead of `logging.Warningf`?",
+      "range": {
+        "startLine": 164,
+        "startChar": 3,
+        "endLine": 164,
+        "endChar": 22
+      },
+      "revId": "736fbd6e128d6fac0b92f0a2d9f2c79951323903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55b16a91_5bccc88a",
+        "filename": "go/src/infra/tools/result_adapter/baserun.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-02-06T03:15:31Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 172,
+        "startChar": 2,
+        "endLine": 172,
+        "endChar": 21
+      },
+      "revId": "736fbd6e128d6fac0b92f0a2d9f2c79951323903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
