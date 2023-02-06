@@ -444,6 +444,9 @@ func crosRepairActions() map[string]*Action {
 				"Ensure that firmware is in good state.",
 			},
 			Dependencies: []string{
+				"Hardware write protection is disabled",
+				"Disable software-controlled write-protect for 'host'",
+				"Disable software-controlled write-protect for 'ec'",
 				"Internal storage is responsive",
 			},
 			ExecName: "cros_is_firmware_in_good_state",
