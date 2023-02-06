@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d47e0b3f_3c91210b",
+        "filename": "go/src/infra/tools/result_adapter/baserun.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-02-06T03:22:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62f2b294_be6a8343",
+      "revId": "736fbd6e128d6fac0b92f0a2d9f2c79951323903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb04698b_7f4573b5",
@@ -64,6 +82,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43aabf8a_4448929a",
+        "filename": "go/src/infra/tools/result_adapter/baserun.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-02-06T03:22:18Z",
+      "side": 1,
+      "message": "Thanks for the catch.",
+      "parentUuid": "84523f5b_e15cec8b",
+      "range": {
+        "startLine": 164,
+        "startChar": 3,
+        "endLine": 164,
+        "endChar": 22
+      },
+      "revId": "736fbd6e128d6fac0b92f0a2d9f2c79951323903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5ca6959_496d837d",
+        "filename": "go/src/infra/tools/result_adapter/baserun.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-02-06T03:22:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb04698b_7f4573b5",
+      "range": {
+        "startLine": 164,
+        "startChar": 60,
+        "endLine": 164,
+        "endChar": 64
+      },
+      "revId": "736fbd6e128d6fac0b92f0a2d9f2c79951323903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55b16a91_5bccc88a",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-02-06T03:15:31Z",
       "side": 1,
       "message": "Ditto.",
+      "range": {
+        "startLine": 172,
+        "startChar": 2,
+        "endLine": 172,
+        "endChar": 21
+      },
+      "revId": "736fbd6e128d6fac0b92f0a2d9f2c79951323903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "430d54c1_da12f192",
+        "filename": "go/src/infra/tools/result_adapter/baserun.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-02-06T03:22:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55b16a91_5bccc88a",
       "range": {
         "startLine": 172,
         "startChar": 2,
