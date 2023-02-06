@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "626d32cb_e5c20d00",
+        "filename": "go/src/infra/build/siso/toolsupport/shutil/join.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-06T06:27:57Z",
+      "side": 1,
+      "message": "I feel it is fine to use strings.Join in caller?",
+      "revId": "9f75e3b0705943c7a859bf08d226e03b3fff317c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39b45acb_1ae7b032",
+        "filename": "go/src/infra/build/siso/toolsupport/shutil/join.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-06T06:27:57Z",
+      "side": 1,
+      "message": "What is this for?",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "9f75e3b0705943c7a859bf08d226e03b3fff317c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76f16107_06fbd18e",
+        "filename": "go/src/infra/build/siso/toolsupport/shutil/split.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-06T06:27:57Z",
+      "side": 1,
+      "message": "This check is better to move to position before the return?",
+      "revId": "9f75e3b0705943c7a859bf08d226e03b3fff317c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "967b0d7d_ee64e9a0",
+        "filename": "go/src/infra/build/siso/toolsupport/shutil/split.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-06T06:27:57Z",
+      "side": 1,
+      "message": "TODO?",
+      "range": {
+        "startLine": 71,
+        "startChar": 7,
+        "endLine": 71,
+        "endChar": 10
+      },
+      "revId": "9f75e3b0705943c7a859bf08d226e03b3fff317c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
