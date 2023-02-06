@@ -10,7 +10,7 @@ vars = {
   #
   # This package is an awful way to distribute software, so if you see an
   # opportunity to kill it, please do so.
-  "infra_env_python": "python",
+  "infra_env_python": "python3",
 }
 
 deps = {
@@ -154,7 +154,7 @@ hooks = [
   {
     "pattern": ".",
     "action": [
-      "python", "-u", "-m", "pip", "install", "--no-deps", "--require-hashes",
+      "python3", "-u", "-m", "pip", "install", "--no-deps", "--require-hashes",
       "-t", "./infra/appengine/monorail/lib",
       "-r", "./infra/appengine/monorail/requirements.py2.txt",
       "--upgrade",
