@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bf47426_3800958a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2023-02-06T23:30:06Z",
+      "side": 1,
+      "message": "These seems to be causing issues, e.g. https://logs.chromium.org/logs/infra/buildbucket/cr-buildbucket/8789868569825732657/+/u/run_golangci-lint/stderr\n\nIt doesn\u0027t look like the file paths are being constructed properly based on the dir where this is run from http://screen/7MtmWzpYNvCyfgx\n\nThis blocks changes in infra/infra. Could we revert or work on a forward fix soon?",
+      "revId": "caaac470014b287c431469ac7a9d7e588c3812ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
