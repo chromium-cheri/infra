@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3679fef7_fadf6ff5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-02-06T21:36:51Z",
+      "side": 1,
+      "message": "PTAL.\n\nNew bug description: https://bugs.chromium.org/p/chromium/issues/entry?blocking\u003d\u0026cc\u003d\u0026comment\u003d%0ANeed+to+create%2Fdelete+CrIA+%28chrome-infra-auth.appspot.com%29+groups%3F%0APlease+file+a+bug+at+go%2Fchopssec-crbug.+NOT+HERE.%0A%0A----------------------------------------%0AThis+is+http%3A%2F%2Fgo%2Fluci-bug-admin.%0A%0APlease+fill+out+the+relevant+section+and+%2A%2Adelete+the+others%2A%2A+and+also+adjust%0Athe+summary+to+match+your+request.%0A%0A%3D%3D%3D+Create+a+root+CIPD+prefix+%3D%3D%3D%0APrefix%3A%0AOwning+group%3A%0AWhat+will+be+there%3A%0A%0ANOTE%3A+editing+ACLs+of+existing+CIPD+prefix+is+responsibility+of+the+prefix%0AOWNER%2C+which+you+can+find+via+%60cipd+acl-list+%3Cprefix%3E%60+command%2C+e.g.%3A%0A++%24+cipd+acl-list+infra%2Ftools%2Fcpython%0A%0A%28DO+NOT+DELETE%29+Instruction+for+trooper%3A+To+create+a+new+root+prefix%2C+run+the%0Afollowing+%60cipd%60+command%3A%0A++%24+cipd+acl-edit+%3Cnew_prefix%3E%2F+-owner+group%3A%3Cowning_group%3E%0A%0AAfter+that%2C+verify+owner+is+set+correctly+by+manually+navigating+to+the+new%0Aprefix+%28i.e.+https%3A%2F%2Fchrome-infra-packages.appspot.com%2Fp%2F%3Cnew_prefix%3E%29%0A%0A%3D%3D%3D+Edit+permissions+to+view+LUCI+BigQuery+data+%3D%3D%3D%0A%0AData+type%3A+%3CSwarming+host%3E+%7C+Buildbucket+%7C+CQ%0A%0ALUCI+Project%3A%0A%28or+link+to+cr-buildbucket.cfg+file%29%0A%0ADataset%2F+Table+%2F+View%3A%0A%28for+Buildbucket+and+CQ%2C+default+is+to+get+access+to+a+view+scoped+for+one+or%0Aseveral+related+LUCI+projects%29%0A%0AMDB+or+google+groups+readers+to+add%2Fremove%3A%0A%0A%0A%2A%2ANOTE+to+whoever+handles+a+bug%3A+add+%22BigQuery+Data+Viewer%22+role+only.%0ATo+edit+permissions+for+Buildbucket+data%2C+follow+http%3A%2F%2Fshortn%2F_DaRGa84jDf.%0A%0A\u0026components\u003dInfra%3ELUCI%3EAdmin\u0026labels\u003dRestrict-View-Google%2CPri-1%2CType-Task\u0026summary\u003dRequesting+a+change\u0026template\u003dBuild+Infrastructure",
+      "revId": "b32058689ab58eae7fdcf2bcdf2deb06c261e9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
