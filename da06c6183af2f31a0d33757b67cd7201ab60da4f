@@ -22,6 +22,30 @@
       },
       "revId": "da06c6183af2f31a0d33757b67cd7201ab60da4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23e6528f_6223accc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2023-02-06T17:25:23Z",
+      "side": 1,
+      "message": "Yes. That\u0027s correct",
+      "parentUuid": "069b4f8f_7ae63296",
+      "range": {
+        "startLine": 9,
+        "startChar": 78,
+        "endLine": 9,
+        "endChar": 89
+      },
+      "revId": "da06c6183af2f31a0d33757b67cd7201ab60da4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
