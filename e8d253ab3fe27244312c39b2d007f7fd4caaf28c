@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d56d3d0b_db73f4cd",
+        "filename": "go/src/infra/build/siso/toolsupport/cmdutil/split_posix.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-06T07:27:17Z",
+      "side": 1,
+      "message": "Better to use _unix suffix now?\nhttps://go.dev/doc/go1.19#ports:~:text\u003dMarkdown%2C%20and%20text.-,New%20unix%20build%20constraint,-The%20build%20constraint",
+      "revId": "e8d253ab3fe27244312c39b2d007f7fd4caaf28c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a9dc8f5_26b7f3af",
         "filename": "go/src/infra/build/siso/toolsupport/cmdutil/split_posix.go",
         "patchSetId": 1
