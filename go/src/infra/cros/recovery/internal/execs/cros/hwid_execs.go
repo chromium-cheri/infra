@@ -52,26 +52,12 @@ func matchHWIDToInvExec(ctx context.Context, info *execs.ExecInfo) error {
 func updateHWIDFromInvExec(ctx context.Context, info *execs.ExecInfo) error {
 	run := info.DefaultRunner()
 	originalHwid := info.GetChromeos().GetHwid()
-	tempFileName := fmt.Sprintf("/tmp/bios_%s.bin", info.GetActiveResource())
-	log.Debugf(ctx, "Update HWID from host: Try to read AP to file: %q", tempFileName)
-	if out, err := run(ctx, time.Minute, "flashrom", "-p", "host", "-r", "-i", fmt.Sprintf("GBB:%s", tempFileName)); err != nil {
-		return errors.Annotate(err, "update HWID from host").Err()
-	} else {
-		log.Debugf(ctx, "Update HWID from host: read AP (output): %s", out)
-	}
-	// Update HWID to the file inside temp file.
-	log.Debugf(ctx, "Update HWID from host: update HWID %q in AP to file %q", originalHwid, tempFileName)
-	if out, err := run(ctx, time.Minute, "futility", "gbb", "--set", "--hwid", fmt.Sprintf("%q", originalHwid), tempFileName); err != nil {
+	// Update HWID to the AP firmware.
+	log.Debugf(ctx, "Update HWID from host: update HWID %q in AP firmware.", originalHwid)
+	if out, err := run(ctx, 3*time.Minute, "futility", "gbb", "--flash --set", "--hwid", fmt.Sprintf("%q", originalHwid)); err != nil {
 		return errors.Annotate(err, "update HWID from host").Err()
 	} else {
 		log.Debugf(ctx, "Update HWID from host: updated HWID in AP file (output): %s", out)
-	}
-	// Write updated AP file back to host.
-	log.Debugf(ctx, "Update HWID from host: flash AP file %q back", tempFileName)
-	if out, err := run(ctx, time.Minute, "flashrom", "-p", "host", "-w", "-i", fmt.Sprintf("GBB:%s", tempFileName)); err != nil {
-		return errors.Annotate(err, "update HWID from host").Err()
-	} else {
-		log.Debugf(ctx, "Update HWID from host: AP file flashed to the host (output): %s", out)
 	}
 	return nil
 }
