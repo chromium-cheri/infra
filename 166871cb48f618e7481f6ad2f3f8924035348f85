@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "243e61cd_1939a7d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-02-06T17:21:07Z",
+      "side": 1,
+      "message": "Thank you Qijiang! I have left a few quick comments. I also scheduled a meeting.",
+      "revId": "166871cb48f618e7481f6ad2f3f8924035348f85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "039eb533_3667740d",
+        "filename": "go/src/infra/libs/vmlab/api/instance.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-02-06T17:21:07Z",
+      "side": 1,
+      "message": "Let\u0027s meet and discuss the tradeoffs of where to place GceImage.",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 21
+      },
+      "revId": "166871cb48f618e7481f6ad2f3f8924035348f85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e72793a_1b2f9b21",
+        "filename": "go/src/infra/libs/vmlab/internal/instance/gcloud/gcloud.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-02-06T17:21:07Z",
+      "side": 1,
+      "message": "nit: add documentation of the interface and its purpose.",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 14
+      },
+      "revId": "166871cb48f618e7481f6ad2f3f8924035348f85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97fe7904_2fefbb36",
+        "filename": "go/src/infra/libs/vmlab/internal/instance/gcloud/gcloud.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-02-06T17:21:07Z",
+      "side": 1,
+      "message": "Maybe just check if `gcloudConfig` is nil to replace the switch case above?",
+      "range": {
+        "startLine": 80,
+        "startChar": 1,
+        "endLine": 80,
+        "endChar": 51
+      },
+      "revId": "166871cb48f618e7481f6ad2f3f8924035348f85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bab25ef_539ab233",
+        "filename": "go/src/infra/libs/vmlab/internal/instance/gcloud/gcloud.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-02-06T17:21:07Z",
+      "side": 1,
+      "message": "nit: add documentation of the instance naming conventions?",
+      "range": {
+        "startLine": 93,
+        "startChar": 9,
+        "endLine": 93,
+        "endChar": 75
+      },
+      "revId": "166871cb48f618e7481f6ad2f3f8924035348f85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cebca88_724b06fc",
+        "filename": "go/src/infra/libs/vmlab/internal/instance/gcloud/gcloud.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-02-06T17:21:07Z",
+      "side": 1,
+      "message": "It looks like this is not needed as it will be override by the global --project flag below.\n\nfrom: https://cloud.google.com/sdk/gcloud/reference/config/set\n```\nproject\nProject ID of the Cloud Platform project to operate on by default. This can be overridden by using the global --project flag.\n```",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 2
+      },
+      "revId": "166871cb48f618e7481f6ad2f3f8924035348f85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29f1e03f_d40fd9cc",
+        "filename": "go/src/infra/libs/vmlab/internal/instance/gcloud/gcloud.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-02-06T17:21:07Z",
+      "side": 1,
+      "message": "Shall we create a struct for json binding? Or is there any existing Gcloud SDK binding available to use?\n\nAlternatively, is it possible to use gcloud again to just retrieve the needed value via --format?\nhttps://cloud.google.com/sdk/gcloud/reference#--format",
+      "range": {
+        "startLine": 109,
+        "startChar": 18,
+        "endLine": 109,
+        "endChar": 34
+      },
+      "revId": "166871cb48f618e7481f6ad2f3f8924035348f85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4701e014_a38fe0e4",
+        "filename": "go/src/infra/libs/vmlab/internal/instance/gcloud/gcloud.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-02-06T17:21:07Z",
+      "side": 1,
+      "message": "We may need to think how to expose the internal IP when both the host (swarming bot) and DUT are on GCE.",
+      "range": {
+        "startLine": 114,
+        "startChar": 1,
+        "endLine": 114,
+        "endChar": 16
+      },
+      "revId": "166871cb48f618e7481f6ad2f3f8924035348f85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
