@@ -1,0 +1,10 @@
+package: chromiumos/infra/support/${platform}
+description: Support tools for chromiumos recipes.
+platforms:
+  - linux-amd64
+go_packages:
+  - infra/cros/support/...
+root: ../../go/bin
+data:
+  - file: support${exe_suffix}
+  - version_file: .versions/support${exe_suffix}.cipd_version
