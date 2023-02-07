@@ -1,7 +1,6 @@
 package testing
 
 import (
-	"context"
 	"infra/libs/cipkg"
 	"time"
 )
@@ -34,27 +33,26 @@ func (b *MockBuild) Reset() { b.Packages = b.Packages[:0] }
 // - Prune is a no-op.
 // - No locking provided. RLock and RUnlock don't actually lock anything.
 // - Available always returns an empty timestamp.
-type MockStorage struct {
+type MockPackageManager struct {
 	pkgs map[string]cipkg.Package
 }
 
-func NewMockStorage() cipkg.Storage {
-	return &MockStorage{
+func NewMockPackageManage() cipkg.PackageManager {
+	return &MockPackageManager{
 		pkgs: make(map[string]cipkg.Package),
 	}
 }
 
-func (s *MockStorage) Get(id string) cipkg.Package { return s.pkgs[id] }
-func (s *MockStorage) Add(drv cipkg.Derivation, metadata cipkg.PackageMetadata) cipkg.Package {
+func (pm *MockPackageManager) Get(id string) cipkg.Package { return pm.pkgs[id] }
+func (pm *MockPackageManager) Add(drv cipkg.Derivation, metadata cipkg.PackageMetadata) cipkg.Package {
 	pkg := &MockPackage{
 		derivation: drv,
 		metadata:   metadata,
 		available:  false,
 	}
-	s.pkgs[drv.ID()] = pkg
+	pm.pkgs[drv.ID()] = pkg
 	return pkg
 }
-func (s *MockStorage) Prune(ctx context.Context, ttl time.Duration, max int) {}
 
 type MockPackage struct {
 	derivation cipkg.Derivation
@@ -79,6 +77,11 @@ func (p *MockPackage) TryRemove() (ok bool, err error) {
 	p.available = false
 	return true, nil
 }
-func (p *MockPackage) Available() (ok bool, mtime time.Time) { return p.available, time.Time{} }
-func (p *MockPackage) RLock() error                          { return nil }
-func (p *MockPackage) RUnlock() error                        { return nil }
+func (p *MockPackage) Status() cipkg.PackageStatus {
+	return cipkg.PackageStatus{
+		Available: p.available,
+		LastUsed:  time.Time{},
+	}
+}
+func (p *MockPackage) IncRef() error { return nil }
+func (p *MockPackage) DecRef() error { return nil }
