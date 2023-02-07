@@ -22,6 +22,30 @@
       },
       "revId": "5d42de151860b0113577e87742cdd7205ba0c6ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4e6965c_167df233",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-07T07:58:22Z",
+      "side": 1,
+      "message": "ah, yeah.\nno need to use interface for this now.",
+      "parentUuid": "f31500bc_d6389a89",
+      "range": {
+        "startLine": 91,
+        "startChar": 10,
+        "endLine": 91,
+        "endChar": 19
+      },
+      "revId": "5d42de151860b0113577e87742cdd7205ba0c6ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

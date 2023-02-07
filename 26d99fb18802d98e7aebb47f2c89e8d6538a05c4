@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5061f72a_7b67feab",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-07T07:58:22Z",
+      "side": 1,
+      "message": "maybe, it may be better not be a method, but \n\nfunc ToBytes(ctx context.Context, data Data) ([]byte, error) \n?",
+      "revId": "26d99fb18802d98e7aebb47f2c89e8d6538a05c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

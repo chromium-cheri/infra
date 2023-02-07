@@ -22,6 +22,30 @@
       },
       "revId": "57e37942e20afee007df27d5c9331e888233a425",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb12786d_b1e6f29c",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-07T07:58:22Z",
+      "side": 1,
+      "message": "Source may require retry, so changed to LocalFileSource to eliminate retry here.",
+      "parentUuid": "86b535bf_afddd622",
+      "range": {
+        "startLine": 170,
+        "startChar": 40,
+        "endLine": 170,
+        "endChar": 59
+      },
+      "revId": "57e37942e20afee007df27d5c9331e888233a425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
