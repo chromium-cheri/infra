@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac52b05a_1f0af9be",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-07T01:50:19Z",
+      "side": 1,
+      "message": "I\u0027m fine to use it. The sdk\u0027s Digest is missing only `IsZero()`. \n@ukai@google.com thought?\n\nA concern in my mind is to have a dependency for this little struct.",
+      "parentUuid": "fac2c596_b3e56582",
+      "revId": "7781e8f05b5d2919e9273b12266aab04c23acc5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b9ffab7b_97f5275b",
         "filename": "go/src/infra/build/siso/reapi/digest/digest.go",
         "patchSetId": 3
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "ah, no. FromProto is different semantics.\n\ndigest.OfBytes if we need to expose this func?",
       "parentUuid": "b9ffab7b_97f5275b",
+      "revId": "7781e8f05b5d2919e9273b12266aab04c23acc5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c507bdfd_dc22ec16",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-07T01:50:19Z",
+      "side": 1,
+      "message": "It\u0027s only for Empty. So it can be private. \n\n\u003e FromProto, OfBytes\n\nBtw, don\u0027t initialize functions need to have \"New\" prefix? I couldn\u0027t find the naming convention in style guides, though.",
+      "parentUuid": "16851b4d_71bf0ce9",
       "revId": "7781e8f05b5d2919e9273b12266aab04c23acc5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
