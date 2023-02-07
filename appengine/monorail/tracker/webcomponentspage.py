@@ -16,7 +16,6 @@ import logging
 
 import settings
 from framework import exceptions
-from framework import flaskservlet
 from framework import servlet
 from framework import permissions
 
