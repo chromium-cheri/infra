@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "669ffecf_70b72087",
+        "filename": "build/packages/cros_support.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-07T17:17:45Z",
+      "side": 1,
+      "message": "I\u0027m not sure this would work. All other YAMLs build specific binaries one by one. You may need to enumerate them explicitly here.\n\n```\ngo_packages:\n  - infra/cros/support/bq-insert\n  - infra/cros/support/gerrit-fetch-changes\n  ...\n```",
+      "range": {
+        "startLine": 6,
+        "startChar": 4,
+        "endLine": 6,
+        "endChar": 26
+      },
+      "revId": "c247ca85fbc77bff28240e34861e6f11391f1683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "767573bc_6f4094c1",
+        "filename": "build/packages/cros_support.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-07T17:17:45Z",
+      "side": 1,
+      "message": "This will definitely not work. There\u0027s no single binary called `support`. Again an explicit enumeration will be needed.\n\n```\ndata:\n  - file: bq-insert\n  - file: gerrit-fetch-changes\n  ...\n  - version_file: CIPD_VERSION.json\n```\n\n(CIPD_VERSION.json is a convention for version file in packages that have multiple binaries. I also suspect none of your tools actually care, so version_file can probably be omitted as well).",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 30
+      },
+      "revId": "c247ca85fbc77bff28240e34861e6f11391f1683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
