@@ -74,6 +74,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0b267ba7_f9207a6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-02-07T16:34:37Z",
+      "side": 1,
+      "message": "There is really just the one change (see other thread), I don\u0027t think this is worth the effort",
+      "parentUuid": "0a190738_99b797f9",
+      "revId": "8298d8ecd2dbe0dff019522bdc303b55ac6197d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "97e787dd_84efcaec",
         "filename": "go/src/infra/cros/support/internal/gerrit/changes.go",
         "patchSetId": 1
@@ -126,6 +144,24 @@
       "side": 1,
       "message": "Why did we need to drop this?",
       "parentUuid": "29ac11c2_38698200",
+      "revId": "8298d8ecd2dbe0dff019522bdc303b55ac6197d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41b72097_05a37c15",
+        "filename": "go/src/infra/cros/support/internal/gerrit/files.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-02-07T16:34:37Z",
+      "side": 1,
+      "message": "The `Format` field was removed from the underlying proto. I think that the old code had just pinned an older version of this package.",
+      "parentUuid": "0782b614_b984193e",
       "revId": "8298d8ecd2dbe0dff019522bdc303b55ac6197d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
