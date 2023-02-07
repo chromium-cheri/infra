@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a77bcdf_38e6e843",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-02-07T20:49:06Z",
+      "side": 1,
+      "message": "Also adds quite a bit of debugging logs.",
+      "range": {
+        "startLine": 9,
+        "startChar": 47,
+        "endLine": 9,
+        "endChar": 48
+      },
+      "revId": "16d3d1cdb5ffa2c4a0d94b153b3e282ca76d320d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de19ef98_d4fd7923",
+        "filename": "appengine/findit/handlers/code_coverage/process_coverage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-02-07T20:49:06Z",
+      "side": 1,
+      "message": "nit: maybe add docstring if we\u0027re making changes here.",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 4
+      },
+      "revId": "16d3d1cdb5ffa2c4a0d94b153b3e282ca76d320d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65e011d7_4ccf210f",
+        "filename": "appengine/findit/handlers/code_coverage/process_coverage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-02-07T20:49:06Z",
+      "side": 1,
+      "message": "qq - what\u0027s the default log level?",
+      "range": {
+        "startLine": 558,
+        "startChar": 16,
+        "endLine": 558,
+        "endChar": 20
+      },
+      "revId": "16d3d1cdb5ffa2c4a0d94b153b3e282ca76d320d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af1645d1_a592de34",
+        "filename": "appengine/findit/handlers/code_coverage/process_coverage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-02-07T20:49:06Z",
+      "side": 1,
+      "message": "I\u0027m not sure of the frequency, but it looks like this is going to generate quite a bit of noise in logging. Do we maybe want to consider logging the negatives? ie/ logging.info(\u0027%s not a .java file, skipping\u0027, inc_metrics.path)",
+      "range": {
+        "startLine": 562,
+        "startChar": 10,
+        "endLine": 562,
+        "endChar": 73
+      },
+      "revId": "16d3d1cdb5ffa2c4a0d94b153b3e282ca76d320d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "947eafe0_a9bf037f",
+        "filename": "appengine/findit/handlers/code_coverage/process_coverage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-02-07T20:49:06Z",
+      "side": 1,
+      "message": "nit: This probably warrants a comment on why we\u0027re moving from unit to all coverage.",
+      "range": {
+        "startLine": 598,
+        "startChar": 6,
+        "endLine": 598,
+        "endChar": 10
+      },
+      "revId": "16d3d1cdb5ffa2c4a0d94b153b3e282ca76d320d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dca4190b_5805921b",
+        "filename": "appengine/findit/handlers/code_coverage/process_coverage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-02-07T20:49:06Z",
+      "side": 1,
+      "message": "Do we need to provide any instruction for when it\u0027s being rejected incorrectly? ie/ file a ticket @ x or reach out to y?",
+      "range": {
+        "startLine": 620,
+        "startChar": 33,
+        "endLine": 620,
+        "endChar": 44
+      },
+      "revId": "16d3d1cdb5ffa2c4a0d94b153b3e282ca76d320d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70488330_0f1f77c8",
+        "filename": "appengine/findit/handlers/code_coverage/process_coverage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-02-07T20:49:06Z",
+      "side": 1,
+      "message": "Is this displayed every time it\u0027s approved? Maybe just +1 is enough here, unless we need to explicitly state that it\u0027s coverage requirements that are being met?",
+      "range": {
+        "startLine": 631,
+        "startChar": 28,
+        "endLine": 631,
+        "endChar": 76
+      },
+      "revId": "16d3d1cdb5ffa2c4a0d94b153b3e282ca76d320d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69e343c0_e6f4aded",
+        "filename": "appengine/findit/handlers/code_coverage/test/process_coverage_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1014,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-02-07T20:49:06Z",
+      "side": 1,
+      "message": "I don\u0027t see any tests that cover the message on error. I think there\u0027d be value from having one that specifically asserts _DEFAULT_TRIGGER_INC_COV_THRESHOLD_FOR_BLOCKING so that when we change the value that tests are updated accordingly.",
+      "range": {
+        "startLine": 1014,
+        "startChar": 9,
+        "endLine": 1014,
+        "endChar": 63
+      },
+      "revId": "16d3d1cdb5ffa2c4a0d94b153b3e282ca76d320d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
