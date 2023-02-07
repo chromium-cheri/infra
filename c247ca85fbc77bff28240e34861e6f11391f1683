@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55baa717_9e6fbdc8",
+        "filename": "build/packages/cros_support.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-02-07T19:02:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "669ffecf_70b72087",
+      "range": {
+        "startLine": 6,
+        "startChar": 4,
+        "endLine": 6,
+        "endChar": 26
+      },
+      "revId": "c247ca85fbc77bff28240e34861e6f11391f1683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "767573bc_6f4094c1",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-07T17:17:45Z",
       "side": 1,
       "message": "This will definitely not work. There\u0027s no single binary called `support`. Again an explicit enumeration will be needed.\n\n```\ndata:\n  - file: bq-insert\n  - file: gerrit-fetch-changes\n  ...\n  - version_file: CIPD_VERSION.json\n```\n\n(CIPD_VERSION.json is a convention for version file in packages that have multiple binaries. I also suspect none of your tools actually care, so version_file can probably be omitted as well).",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 30
+      },
+      "revId": "c247ca85fbc77bff28240e34861e6f11391f1683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f1cbd08_80bfaf15",
+        "filename": "build/packages/cros_support.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-02-07T19:02:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "767573bc_6f4094c1",
       "range": {
         "startLine": 9,
         "startChar": 4,
