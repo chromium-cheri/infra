@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dcb0571_07a0b791",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/resources/serial_port_over_tcp.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-02-07T11:16:42Z",
+      "side": 1,
+      "message": "\u003e \"reponse\" is a possible misspelling of \"response\".\n\nPlease fix.",
+      "parentUuid": "c9133067_881ca9f5",
+      "range": {
+        "startLine": 139,
+        "startChar": 26,
+        "endLine": 139,
+        "endChar": 33
+      },
+      "revId": "237bf703d033a519537c2e9ae13d5578a34f9f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b685e48a_547a7219",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/resources/serial_port_over_tcp.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-02-07T11:16:42Z",
+      "side": 1,
+      "message": "\u003e \"recives\" is a possible misspelling of \"receives\".\n\nPlease fix.",
+      "parentUuid": "0d333b66_ca024df0",
+      "range": {
+        "startLine": 140,
+        "startChar": 30,
+        "endLine": 140,
+        "endChar": 37
+      },
+      "revId": "237bf703d033a519537c2e9ae13d5578a34f9f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
