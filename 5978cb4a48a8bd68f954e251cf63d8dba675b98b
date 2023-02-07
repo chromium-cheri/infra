@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6754baf9_8fb03b0a",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1377969
+      },
+      "writtenOn": "2023-02-07T00:29:54Z",
+      "side": 1,
+      "message": "This step checks that the dut hard drive is working... I\u0027ve no idea why that is under \"firmware\"",
+      "revId": "5978cb4a48a8bd68f954e251cf63d8dba675b98b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
