@@ -46,6 +46,30 @@
       },
       "revId": "ef94fb290858d4a2b656f109f431332f330176c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e725488_cb6c58bf",
+        "filename": "recipes/recipes/infra_repo_trybot.expected/lint_try_job.json",
+        "patchSetId": 6
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-07T02:51:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5366243c_30dfb4b6",
+      "range": {
+        "startLine": 440,
+        "startChar": 7,
+        "endLine": 440,
+        "endChar": 10
+      },
+      "revId": "ef94fb290858d4a2b656f109f431332f330176c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
