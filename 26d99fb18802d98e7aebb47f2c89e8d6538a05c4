@@ -16,6 +16,52 @@
       "message": "maybe, it may be better not be a method, but \n\nfunc ToBytes(ctx context.Context, data Data) ([]byte, error) \n?",
       "revId": "26d99fb18802d98e7aebb47f2c89e8d6538a05c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca840616_ea9dc8ec",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-07T08:06:36Z",
+      "side": 1,
+      "message": "const?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 3
+      },
+      "revId": "26d99fb18802d98e7aebb47f2c89e8d6538a05c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7bf28b9_735c2320",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-07T08:06:36Z",
+      "side": 1,
+      "message": "check error?",
+      "range": {
+        "startLine": 104,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 13
+      },
+      "revId": "26d99fb18802d98e7aebb47f2c89e8d6538a05c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
