@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a115bed4_5cb470a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-02-07T21:37:14Z",
+      "side": 1,
+      "message": "Here are some numbers already:\n\nA run on a fresh bot:\nhttps://ci.chromium.org/ui/p/infra/builders/cron/chromium-lkgr-finder/b8789786877708249841/overview\n(still running)\n\nAn run on a fresh bot before this patch:\nhttps://ci.chromium.org/ui/p/infra/builders/cron/chromium-lkgr-finder/b8789850728694631057/overview\n\nThe call to the lkgr-finder script is now 4 min instead of 89 min, which is more than x20 speed-up.\n\nUnfortunately the recipe has a second check-out for doing the ref push. That one is still as slow as before... I\u0027ll beat that on another day.",
+      "revId": "33fd4f1a5c38baeebd6ce8b4b8080b677e3007d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
