@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f31500bc_d6389a89",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-07T07:48:03Z",
+      "side": 1,
+      "message": "Can this be struct?",
+      "range": {
+        "startLine": 91,
+        "startChar": 10,
+        "endLine": 91,
+        "endChar": 19
+      },
+      "revId": "5d42de151860b0113577e87742cdd7205ba0c6ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
