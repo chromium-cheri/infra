@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6bfada0_291b3f34",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-02-07T14:29:04Z",
+      "side": 1,
+      "message": "If we only need the commit history, we might not even need the checkout of the head version, e.g. `git clone --filter\u003dtree:0 --no-checkout` takes 10s on my machine while it takes 1m to do the ToT checkout.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 61
+      },
+      "revId": "0be18485c99e06b6ce26aca80a7c5234cfce03e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43d4c9df_d3036edc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-02-07T14:29:04Z",
+      "side": 1,
+      "message": "typo: consume**r** of this script **is** the recipe.?",
+      "range": {
+        "startLine": 24,
+        "startChar": 42,
+        "endLine": 25,
+        "endChar": 14
+      },
+      "revId": "0be18485c99e06b6ce26aca80a7c5234cfce03e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "044d1608_cd047d29",
@@ -14,6 +60,46 @@
       "writtenOn": "2023-02-07T13:29:33Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "0be18485c99e06b6ce26aca80a7c5234cfce03e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93b9b695_1af53003",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-02-07T14:29:04Z",
+      "side": 1,
+      "message": "lgtm \u0026 thanks",
+      "revId": "0be18485c99e06b6ce26aca80a7c5234cfce03e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "445191ce_0aaf52af",
+        "filename": "infra/libs/git.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-02-07T14:29:04Z",
+      "side": 1,
+      "message": "Can we avoid the double negation? If we don\u0027t need ToT, we could name this `history_only`.",
+      "range": {
+        "startLine": 109,
+        "startChar": 30,
+        "endLine": 109,
+        "endChar": 68
+      },
       "revId": "0be18485c99e06b6ce26aca80a7c5234cfce03e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
