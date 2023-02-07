@@ -140,6 +140,24 @@
       "parentUuid": "c507bdfd_dc22ec16",
       "revId": "7781e8f05b5d2919e9273b12266aab04c23acc5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c278bff7_76991028",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-07T02:00:02Z",
+      "side": 1,
+      "message": "I forgot to mention that this will be used in `func Bytes(...) Data`, too.\n\n```\nfunc Bytes(name string, b []byte) Data {\n  return data{\n    digest: NewFromBlob(b), // or whatever better name.\n    source: ...\n  }\n}\n```",
+      "parentUuid": "46514db1_c6093041",
+      "revId": "7781e8f05b5d2919e9273b12266aab04c23acc5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
