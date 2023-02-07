@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc018c20_b30a01cd",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-07T08:19:03Z",
+      "side": 1,
+      "message": "This Bytes() method can be implemented by using Source\u0027s method.\nit\u0027s ok to be helper function for Data.",
+      "parentUuid": "c165d0c6_b2863071",
+      "revId": "26d99fb18802d98e7aebb47f2c89e8d6538a05c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca840616_ea9dc8ec",
         "filename": "go/src/infra/build/siso/reapi/digest/digest_test.go",
         "patchSetId": 9
@@ -61,6 +79,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e83c5f30_48065421",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-07T08:19:03Z",
+      "side": 1,
+      "message": "use %q?\ngo/go-style/decisions#use-percent-q",
+      "revId": "26d99fb18802d98e7aebb47f2c89e8d6538a05c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99213fe9_50f1b8ff",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-07T08:19:03Z",
+      "side": 1,
+      "message": "use cmp?\ngo/go-style/decisions#types-of-equality",
+      "revId": "26d99fb18802d98e7aebb47f2c89e8d6538a05c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e7bf28b9_735c2320",
         "filename": "go/src/infra/build/siso/reapi/digest/digest_test.go",
         "patchSetId": 9
@@ -78,6 +130,40 @@
         "endLine": 104,
         "endChar": 13
       },
+      "revId": "26d99fb18802d98e7aebb47f2c89e8d6538a05c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19c9de0f_bce55c0f",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-07T08:19:03Z",
+      "side": 1,
+      "message": "use cmp?\ngo/go-style/decisions#types-of-equality",
+      "revId": "26d99fb18802d98e7aebb47f2c89e8d6538a05c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "670974f3_d2253ec5",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-07T08:19:03Z",
+      "side": 1,
+      "message": "use %q ?\ngo/go-style/decisions#use-percent-q",
       "revId": "26d99fb18802d98e7aebb47f2c89e8d6538a05c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
