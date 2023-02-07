@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eb0163f_0a8639d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2023-02-07T18:39:29Z",
+      "side": 1,
+      "message": "Fixing formatting\nebuild test failed:\n```\nhardtmad ~/chrome_infra/infra/go/src/infra/cros/cmd/try [retry *] $ go run . retry --bbid 8789858089677013505 --dryrun\n2023/02/07 18:37:46.746787 ebuild tests failed. Can\u0027t retry.\nexit status 4\n```\n\nebuild test successful:\n```\nhardtmad ~/chrome_infra/infra/go/src/infra/cros/cmd/try [retry *] $ go run . retry --bbid 8789853032952903505 --dryrun\n2023/02/07 18:37:59.099691 would have run `bb chromeos/release/guybrush-release-stabilize-15335.B -t tryjob-launcher:hardtmad@google.com -p @/tmp/input_props4185608066`\n```\n\nebuild test not set:\n```\nhardtmad ~/chrome_infra/infra/go/src/infra/cros/cmd/try [retry *] $  go run . retry --bbid 8790401533402756721 --dryrun\n2023/02/07 18:38:12.299710 Build was succesful, nothing to retry.\n```",
+      "parentUuid": "3bf08345_82358815",
+      "revId": "1b23679f226ef3d6ba78ece6aceff97c9e432433",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "482fbd2c_e3562cb4",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-02-07T18:05:11Z",
       "side": 1,
       "message": "nit: You could inline this if you wanted:\n\n`if ebuildTestRetrySummary, ok :\u003d buildData.retrySummary[pb.RetryStep_EBUILD_TESTS]; ok {`",
+      "range": {
+        "startLine": 240,
+        "startChar": 1,
+        "endLine": 240,
+        "endChar": 80
+      },
+      "revId": "1b23679f226ef3d6ba78ece6aceff97c9e432433",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3757639c_9f445bc1",
+        "filename": "go/src/infra/cros/cmd/try/try/retry.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2023-02-07T18:39:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "482fbd2c_e3562cb4",
       "range": {
         "startLine": 240,
         "startChar": 1,
