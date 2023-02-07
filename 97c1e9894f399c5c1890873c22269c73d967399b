@@ -22,6 +22,30 @@
       },
       "revId": "97c1e9894f399c5c1890873c22269c73d967399b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccef8aff_24698655",
+        "filename": "go/src/infra/cros/recovery/internal/components/cache/cache_extractor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-07T02:28:01Z",
+      "side": 1,
+      "message": "yes, `legitimately missin` is right in that context. we collect big list of files and they expected to be in the flow, if not then we fail and it is not related to the cache servers",
+      "parentUuid": "2aa0d5c8_e48e9414",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 56
+      },
+      "revId": "97c1e9894f399c5c1890873c22269c73d967399b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
