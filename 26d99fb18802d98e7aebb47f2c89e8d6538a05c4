@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c165d0c6_b2863071",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-07T08:13:42Z",
+      "side": 1,
+      "message": "Can you elaborate the reason? \n\nA problem I see in this package is that it has many public structures/interfaces, `Data`, `Digest` and `Source` etc. `digest.ToBytes(...)` is not clear from which.",
+      "parentUuid": "5061f72a_7b67feab",
+      "revId": "26d99fb18802d98e7aebb47f2c89e8d6538a05c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca840616_ea9dc8ec",
         "filename": "go/src/infra/build/siso/reapi/digest/digest_test.go",
         "patchSetId": 9
