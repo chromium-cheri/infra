@@ -22,6 +22,30 @@
       },
       "revId": "ef94fb290858d4a2b656f109f431332f330176c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5366243c_30dfb4b6",
+        "filename": "recipes/recipes/infra_repo_trybot.expected/lint_try_job.json",
+        "patchSetId": 6
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-07T02:50:19Z",
+      "side": 1,
+      "message": "Yes, `go/src/infra/cmd/tools.go` test data in infra_repo_trybot.py is changed to this path.",
+      "parentUuid": "62455165_9a95a081",
+      "range": {
+        "startLine": 440,
+        "startChar": 7,
+        "endLine": 440,
+        "endChar": 10
+      },
+      "revId": "ef94fb290858d4a2b656f109f431332f330176c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
