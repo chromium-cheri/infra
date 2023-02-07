@@ -16,6 +16,23 @@
       "message": "add Garry to provide detail about the version of futitlify used in the labstations.",
       "revId": "3fd6c2d41173812429969aeaaeea53d871ca3748",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48822cbc_c509ef84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-07T00:19:20Z",
+      "side": 1,
+      "message": "LGTM wonder if we want to test it first before merge? to avoid issues in the lab. But it should expedite a task for us :)",
+      "revId": "3fd6c2d41173812429969aeaaeea53d871ca3748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
