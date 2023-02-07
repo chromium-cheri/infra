@@ -16,6 +16,29 @@
       "message": "Created (and canceled) test runs to ensure props set correctly - \n\n`go run . firmware --branch firmware-eve-9584.B` - https://ci.chromium.org/ui/p/chromeos/builders/staging/staging-firmware-eve-9584.B-branch/30/overview\n\n`go run . firmware --branch firmware-eve-9584.B --publish-artifacts` - https://ci.chromium.org/ui/p/chromeos/builders/staging/staging-firmware-eve-9584.B-branch/31/overview",
       "revId": "96603942441d4bbb4745517d3563198f0510941f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6697728c_5832637b",
+        "filename": "go/src/infra/cros/cmd/try/try/run_base.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-02-07T16:37:17Z",
+      "side": 1,
+      "message": "Could you expand this a bit? Is it uploading or publishing that we\u0027re skipping?",
+      "range": {
+        "startLine": 82,
+        "startChar": 58,
+        "endLine": 82,
+        "endChar": 74
+      },
+      "revId": "96603942441d4bbb4745517d3563198f0510941f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
