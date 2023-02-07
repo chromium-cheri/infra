@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5069bad_c0de6826",
+        "filename": "go/src/infra/cmd/drone-agent/flag_options.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2023-02-07T21:53:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39bc8754_519d96cd",
+      "revId": "b08f0803dc14d1bb81a7906b5b40022bd15cf917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "550b3f6e_84f0c617",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-02-02T02:55:00Z",
       "side": 1,
       "message": "Pass this in via a flag?",
+      "revId": "b08f0803dc14d1bb81a7906b5b40022bd15cf917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "498410b1_0d6212f2",
+        "filename": "go/src/infra/cmd/drone-agent/internal/tracing/tracing.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2023-02-07T21:53:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "550b3f6e_84f0c617",
       "revId": "b08f0803dc14d1bb81a7906b5b40022bd15cf917",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
