@@ -614,8 +614,10 @@ class ProcessCodeCoverageData(BaseHandler):
                 },
                 'message':
                     ('This change will be blocked from submission as there are '
-                     'files with incremental coverage(all tests) < %d%%.'
-                     'Please add tests for uncovered lines.' %
+                     'files with incremental coverage(all tests) < %d%%. '
+                     'Please add tests for uncovered lines, '
+                     'or add Low-Coverage-Reason:<reason> in '
+                     'the change description' %
                      _DEFAULT_TRIGGER_INC_COV_THRESHOLD_FOR_BLOCKING)
             }
             logging.info(('Adding CodeCoverage-1 label for '
