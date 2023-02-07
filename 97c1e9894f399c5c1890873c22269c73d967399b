@@ -70,6 +70,30 @@
       },
       "revId": "97c1e9894f399c5c1890873c22269c73d967399b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80ef7fcb_628587ec",
+        "filename": "go/src/infra/cros/recovery/internal/components/cache/cache_extractor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-07T02:41:54Z",
+      "side": 1,
+      "message": "I think, we wan to collect 500 errors for now. collecting others error can generate more flow and also we getting 4XX error from cache server side.",
+      "parentUuid": "02db9815_1d545934",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 56
+      },
+      "revId": "97c1e9894f399c5c1890873c22269c73d967399b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
