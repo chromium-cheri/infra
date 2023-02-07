@@ -16,6 +16,23 @@
       "message": "@nartemiev@google.com does this correctly work on all EC chips too?",
       "revId": "7323acc8f9d82c7039da837286232354c53c1381",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "895984d3_9cc68043",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware_updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1377969
+      },
+      "writtenOn": "2023-02-07T03:21:34Z",
+      "side": 1,
+      "message": "There is no servo equivalent of this line. we need one of them",
+      "revId": "7323acc8f9d82c7039da837286232354c53c1381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
