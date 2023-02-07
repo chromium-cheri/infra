@@ -158,6 +158,24 @@
       "parentUuid": "46514db1_c6093041",
       "revId": "7781e8f05b5d2919e9273b12266aab04c23acc5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "becd46ba_5f4c65e8",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-07T02:05:13Z",
+      "side": 1,
+      "message": "hmm.\nnot need to be exported?",
+      "parentUuid": "c278bff7_76991028",
+      "revId": "7781e8f05b5d2919e9273b12266aab04c23acc5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
