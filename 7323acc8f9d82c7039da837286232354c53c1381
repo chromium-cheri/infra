@@ -33,6 +33,42 @@
       "message": "There is no servo equivalent of this line. we need one of them",
       "revId": "7323acc8f9d82c7039da837286232354c53c1381",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00139486_3291df3f",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware_updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1408939
+      },
+      "writtenOn": "2023-02-07T21:44:07Z",
+      "side": 1,
+      "message": "Yes, the EC driver just ignores the range since ECs just have a single WP on/off bit.",
+      "parentUuid": "f15c856b_7d88c8a1",
+      "revId": "7323acc8f9d82c7039da837286232354c53c1381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "394e5858_4b970250",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware_updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1408939
+      },
+      "writtenOn": "2023-02-07T21:44:07Z",
+      "side": 1,
+      "message": "`--wp-range\u003d0,0` is supported via servo in flashrom, are you referring to a different servo tool?",
+      "parentUuid": "895984d3_9cc68043",
+      "revId": "7323acc8f9d82c7039da837286232354c53c1381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
