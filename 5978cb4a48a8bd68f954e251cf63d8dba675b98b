@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2a8c5976_7f925a1f",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-02-07T00:55:31Z",
+      "side": 1,
+      "message": "I don\u0027t think you want to make them as dependency in here. If we want to make sure HW WP is disabled for all lab DUTs, this can be added at either top level critical action or in another wrapper action.\n\nI\u0027d recommend file a bug to auto-repair component, so we can add and enforce them in both deployment and repair task.",
+      "range": {
+        "startLine": 447,
+        "startChar": 4,
+        "endLine": 449,
+        "endChar": 57
+      },
+      "revId": "5978cb4a48a8bd68f954e251cf63d8dba675b98b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6754baf9_8fb03b0a",
         "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
         "patchSetId": 1
@@ -14,6 +37,24 @@
       "writtenOn": "2023-02-07T00:29:54Z",
       "side": 1,
       "message": "This step checks that the dut hard drive is working... I\u0027ve no idea why that is under \"firmware\"",
+      "revId": "5978cb4a48a8bd68f954e251cf63d8dba675b98b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eef1626d_52aac721",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-02-07T00:55:31Z",
+      "side": 1,
+      "message": "This is basically says this is the dependency before we can perform a check against firmware, e.g. the system has to be writeable so that we can read and dump firmware.",
+      "parentUuid": "6754baf9_8fb03b0a",
       "revId": "5978cb4a48a8bd68f954e251cf63d8dba675b98b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
