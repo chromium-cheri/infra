@@ -98,26 +98,34 @@ class WindowsPSExecutorAPI(recipe_api.RecipeApi):
 
     return custs
 
-  def process_customizations(self, custs, ctx):
+  def process_customizations(self, custs, ctx, inputs=()):
     """ process_customizations pins all the volatile srcs and generates
     canonnical configs.
 
     Args:
       * custs: List of customizations from customization.py
       * ctx: dict containing the context for the customization
+      * inputs: List of inputs that are required
 
     Returns list of customizations in order that they were processed
     """
     with self.m.step.nest('Process the customizations'):
       resolved_cust = []
       while len(custs) != len(resolved_cust):
-        pinnable_cust = [
-            cust for cust in custs
-            if cust.pinnable(ctx) and cust not in resolved_cust
-        ]
+        pinnable_cust = []
+        for cust in custs:
+          if cust not in resolved_cust:
+            if cust.pinnable(ctx) and cust not in resolved_cust:
+              pinnable_cust.append(cust)
         if pinnable_cust:
           self.pin_customizations(pinnable_cust, ctx)
           self.gen_canonical_configs(pinnable_cust)
+          # If the cust is online, inject cache upload
+          # request for drives
+          for cust in pinnable_cust:
+            cust_type = cust.customization().WhichOneof('customization')
+            if cust_type == 'online_windows_customization':
+              cust.inject_cache_upload(inputs)
           ctx = self.update_context(pinnable_cust, ctx)
           resolved_cust.extend(pinnable_cust)
         else:
@@ -283,7 +291,7 @@ class WindowsPSExecutorAPI(recipe_api.RecipeApi):
       with self.m.step.nest('Download resources for {}'.format(cust.name())):
         cust.download_sources()
 
-  def execute_customizations(self, custs):
+  def execute_customizations(self, custs, **kwargs):
     """ Executes the windows image builder user config.
 
     Args:
@@ -291,7 +299,7 @@ class WindowsPSExecutorAPI(recipe_api.RecipeApi):
     """
     with self.m.step.nest('execute config {}'.format(custs[0].image().name)):
       for cust in custs:
-        cust.execute_customization()
+        cust.execute_customization(**kwargs)
 
   def get_executable_configs(self, custs):
     """ get_executable_configs returns a list of images that can be executed at
