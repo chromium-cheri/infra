@@ -21,8 +21,12 @@ import (
 	"time"
 
 	specs "github.com/opencontainers/runtime-spec/specs-go"
+
 	"go.chromium.org/luci/auth"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/prpc"
+	"go.opentelemetry.io/otel/sdk/trace"
+
 	"google.golang.org/grpc/metadata"
 
 	"infra/appengine/drone-queen/api"
@@ -31,6 +35,7 @@ import (
 	"infra/cmd/drone-agent/internal/draining"
 	"infra/cmd/drone-agent/internal/metrics"
 	"infra/cmd/drone-agent/internal/tokman"
+	"infra/cmd/drone-agent/internal/tracing"
 )
 
 const (
@@ -74,10 +79,33 @@ var (
 	botBlkIOWriteBPS = getIntEnv("DRONE_AGENT_BOT_BLKIO_WRITE_BPS", 0)
 )
 
-// versionFilePath is the path to a drone-agent version file.
-// This file should only contain the version i.e. 12345.
-var versionFilePath = flag.String("version-file", "", "Path for drone-agent version file."+
-	"  This is reported to drone queen for analytics.")
+// Flag options.
+var (
+	// versionFilePath is the path to a drone-agent version file.
+	// This file should only contain the version i.e. 12345.
+	versionFilePath = flag.String("version-file", "", "Path for drone-agent version file."+
+		" This is reported to drone queen for analytics.")
+	// traceOption denotes the backend used for OTel traces.
+	// Options are: "gcp", "console", and "none". Default value is "none".
+	traceOption string
+	// collectorAddress is the address to reach the collector. Format is host:port.
+	// collector flag is required when traceOption is set to gcp.
+	collectorAddress = flag.String("collector", "", "Address of collector, format is \"host:port\"."+
+		" This flag is required when the trace flag is set to \"gcp\".")
+)
+
+func init() {
+	flag.Func("trace", "Exporter for OTel traces. Valid options are \"gcp\", \"console\","+
+		" and \"none\". Default is \"none\".", func(s string) error {
+		switch s {
+		case "gcp", "console", "none":
+			traceOption = s
+			return nil
+		default:
+			return errors.Reason("invalid value %s. Allowed values are: %s", s, "console, gcp, none").Err()
+		}
+	})
+}
 
 func main() {
 	flag.Parse()
@@ -105,6 +133,17 @@ func innerMain() error {
 	defer wg.Wait()
 	defer cancel()
 	defer metrics.Shutdown(ctx)
+
+	if traceOption != "" && traceOption != "none" {
+		// Initialize tracing.
+		exp, err, close := initSpanExporter(ctx, traceOption, *collectorAddress)
+		if err != nil {
+			return err
+		}
+		defer close()
+		cleanup := tracing.InitTracer(ctx, exp, version)
+		defer cleanup(ctx)
+	}
 
 	authn := auth.NewAuthenticator(ctx, auth.SilentLogin, authOptions)
 
@@ -265,4 +304,31 @@ func newThrottleDevice(major, minor int64, rate uint64) *specs.LinuxThrottleDevi
 	dev.Major = major
 	dev.Minor = minor
 	return &dev
+}
+
+// initSpanExporter uses the traceOption flag to instantiate the relevant span exporter.
+func initSpanExporter(ctx context.Context, traceOption string, target string) (trace.SpanExporter, error, func() error) {
+	var exp trace.SpanExporter
+	var err error
+	var cleanup func() error
+	switch traceOption {
+	case "console":
+		log.Print("trace option: console")
+		f, err := os.Create("traces.txt")
+		if err != nil {
+			return nil, err, nil
+		}
+		cleanup = f.Close
+		exp, err = tracing.NewConsoleExporter(f)
+	case "gcp":
+		log.Print("trace option: gcp")
+		if target == "" {
+			return nil, errors.Reason("no collector address provided for gcp trace option").Err(), nil
+		}
+		exp, err = tracing.NewGCPExporter(ctx, target)
+	// Should never reach.
+	default:
+		log.Panicf("unexpected trace option: %v.", traceOption)
+	}
+	return exp, err, cleanup
 }
