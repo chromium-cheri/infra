@@ -150,6 +150,30 @@
       },
       "revId": "0be18485c99e06b6ce26aca80a7c5234cfce03e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38e536b6_3b71662f",
+        "filename": "infra/libs/git.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-02-07T19:21:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "445191ce_0aaf52af",
+      "range": {
+        "startLine": 109,
+        "startChar": 30,
+        "endLine": 109,
+        "endChar": 68
+      },
+      "revId": "0be18485c99e06b6ce26aca80a7c5234cfce03e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
