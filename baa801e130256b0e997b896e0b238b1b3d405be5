@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a18b4318_6c4e1036",
+        "filename": "recipes/README.recipes.md",
+        "patchSetId": 14
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-02-07T23:53:37Z",
+      "side": 1,
+      "message": "You have trailing whitespace.",
+      "range": {
+        "startLine": 657,
+        "startChar": 37,
+        "endLine": 657,
+        "endChar": 39
+      },
+      "revId": "baa801e130256b0e997b896e0b238b1b3d405be5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
