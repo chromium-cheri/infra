@@ -94,6 +94,30 @@
       },
       "revId": "97c1e9894f399c5c1890873c22269c73d967399b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66f9ff7b_5b7f5a86",
+        "filename": "go/src/infra/cros/recovery/internal/components/cache/cache_extractor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-02-07T05:36:40Z",
+      "side": 1,
+      "message": "Oh. I understand now. Got it.\n\nPlease change the explanation to `non-500 errors are recorded by caching service. We are only interested in 500 errors coming from the caching service at the moment.` or something similar.",
+      "parentUuid": "80ef7fcb_628587ec",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 56
+      },
+      "revId": "97c1e9894f399c5c1890873c22269c73d967399b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
