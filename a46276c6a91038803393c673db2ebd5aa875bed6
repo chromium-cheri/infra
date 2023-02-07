@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ca3bc9a_6bdd3346",
+        "filename": "infra/services/lkgr_finder/__main__.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-02-07T13:29:33Z",
+      "side": 0,
+      "message": "See the only call of this here:\nhttps://source.chromium.org/chromium/chromium/tools/build/+/main:recipes/recipes/lkgr_finder.py;l\u003d123?q\u003dlkgr_finder.py",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 72
+      },
+      "revId": "a46276c6a91038803393c673db2ebd5aa875bed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa25283a_68100be6",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-02-07T13:29:33Z",
+      "side": 0,
+      "message": "This previously didn\u0027t even use the -s option, showed the whole patch, just to cut off the patch data afterwards.",
+      "range": {
+        "startLine": 127,
+        "startChar": 53,
+        "endLine": 127,
+        "endChar": 71
+      },
+      "revId": "a46276c6a91038803393c673db2ebd5aa875bed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
