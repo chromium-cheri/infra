@@ -69,6 +69,24 @@
       "parentUuid": "895984d3_9cc68043",
       "revId": "7323acc8f9d82c7039da837286232354c53c1381",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b942c56_e2d7231d",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware_updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1377969
+      },
+      "writtenOn": "2023-02-07T23:58:55Z",
+      "side": 1,
+      "message": "No I mean we need to add an equivalent function like this but operating via servo, I\u0027ll leave it to Garry or someone else",
+      "parentUuid": "394e5858_4b970250",
+      "revId": "7323acc8f9d82c7039da837286232354c53c1381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
