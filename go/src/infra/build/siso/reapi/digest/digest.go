@@ -9,9 +9,11 @@
 package digest
 
 import (
+	"context"
 	"crypto/sha256"
 	"encoding/hex"
 	"fmt"
+	"io"
 
 	rpb "github.com/bazelbuild/remote-apis/build/bazel/remote/execution/v2"
 )
@@ -68,4 +70,48 @@ func (d Digest) String() string {
 		return ""
 	}
 	return fmt.Sprintf("%s/%d", d.Hash, d.SizeBytes)
+}
+
+// Source is the interface that opens a data source.
+// It can be remote or local source.
+// If this interface is implemented based on gRPC streaming for remote sources,
+// the caller may need to retry Open/Read/Close in addition.
+type Source interface {
+	Open(context.Context) (io.ReadCloser, error)
+	String() string
+}
+
+// Data is the interface that wraps Source with Digest.
+type Data interface {
+	Digest() Digest
+	Source
+}
+
+// data implements Data interface.
+type data struct {
+	digest Digest
+	source Source
+}
+
+// New creates data from source and digest.
+func New(src Source, d Digest) Data {
+	return data{
+		digest: d,
+		source: src,
+	}
+}
+
+// Digest returns digest of the data.
+func (d data) Digest() Digest {
+	return d.digest
+}
+
+// Open opens the data source.
+func (d data) Open(ctx context.Context) (io.ReadCloser, error) {
+	return d.source.Open(ctx)
+}
+
+// String return the digest + the source in string format.
+func (d data) String() string {
+	return fmt.Sprintf("%v %v", d.digest, d.source)
 }
