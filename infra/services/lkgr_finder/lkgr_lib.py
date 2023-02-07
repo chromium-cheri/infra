@@ -7,11 +7,14 @@
 # pylint: disable=line-too-long
 # pylint: disable=unused-argument
 
-import Queue
+from __future__ import print_function
+
+from queue import Queue
+
 import ast
 import collections
 import datetime
-import httplib2
+import http.client as httplib2
 import json
 import logging
 import os
@@ -535,9 +538,9 @@ def SendMail(recipients, subject, message, dry):  # pragma: no cover
   except Exception as e:
     # If smtp fails, just dump the output. If running under cron, that will
     # capture the output and send its own (ugly, but better than nothing) email.
-    print message
-    print ('\n--------- Exception in %s -----------\n' %
-           os.path.basename(__file__))
+    print(message)
+    print('\n--------- Exception in %s -----------\n' %
+          os.path.basename(__file__))
     raise e
 
 
