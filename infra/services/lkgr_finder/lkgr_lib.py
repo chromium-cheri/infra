@@ -79,7 +79,7 @@ class GitWrapper(object):
   _GIT_POS_RE = re.compile('(\S+)@{#(\d+)}')
 
   def __init__(self, url, path):  # pragma: no cover
-    self._git = git.NewGit(url, path)
+    self._git = git.NewGit(url, path, treeless=True)
     self._position_cache = {}
     LOGGER.debug('Local git repository located at %s', self._git.path)
 
@@ -124,7 +124,7 @@ class GitWrapper(object):
     return sorted(revisions, key=lambda x: self.keyfunc(keyfunc(x)))
 
   def get_lag(self, r):  # pragma: no cover
-    ts = self._git.show(r, '', '--format=format:%ct').split('\n', 1)[0].strip()
+    ts = self._git('log', '-1', '--format=format:%ct', r).split('\n', 1)[0].strip()
     dt = datetime.datetime.utcfromtimestamp(float(ts))
     return datetime.datetime.utcnow() - dt
 
