@@ -583,6 +583,7 @@ class ProcessCodeCoverageDataTest(WaterfallTestCase):
                                '/changes/138000/revisions/4/review'))
     data = json.loads(args[1])
     self.assertDictEqual({'Code-Coverage': -1}, data['labels'])
+    self.assertTrue('50%' in data['message'])
 
   @mock.patch.object(BaseHandler, 'IsRequestFromAppSelf', return_value=True)
   @mock.patch.object(code_coverage_util.FinditHttpClient, 'Post')

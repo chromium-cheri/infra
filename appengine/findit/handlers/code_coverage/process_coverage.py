@@ -85,6 +85,10 @@ def _IsBlockingChangesAllowed(project):
 
 
 def _IsAuthorInAllowlistForBlocking(author_email):
+  """Returns True if an author is in allowlist for blocking changes.
+
+  Returns False if the author doesn't belong to google.
+  """
   if not author_email.endswith("@google.com"):
     return False
   author = author_email[:author_email.find("@")]
@@ -555,30 +559,32 @@ class ProcessCodeCoverageData(BaseHandler):
         return entity
 
       def _ChangeShouldBeBlocked(entity, author_email):
-        logging.info("checking if %s is in allowlist", author_email)
         if not _IsAuthorInAllowlistForBlocking(author_email):
+          logging.info("%s is not in allowlist", author_email)
           return False
         for inc_metrics in entity.incremental_percentages:
-          logging.info("checking if %s is a java file", inc_metrics.path)
           if not inc_metrics.path.endswith(".java"):
+            logging.info("%s is not a java file", inc_metrics.path)
             continue
-          logging.info("checking if %s is in allowed dirs", inc_metrics.path)
           if not _IsFileInAllowlistForBlocking(inc_metrics.path):
+            logging.info("%s is not in allowed dirs", inc_metrics.path)
             continue
-          logging.info("checking for %s is a test/main file", inc_metrics.path)
           # Do not block because of test/main files
           if re.match(utils.TEST_FILE_REGEX, inc_metrics.path) or re.match(
               utils.MAIN_FILE_REGEX, inc_metrics.path):
+            logging.info("%s is a test/main file", inc_metrics.path)
             continue
-          logging.info("checking if %s has enough lines changed",
-                       inc_metrics.path)
           if not _HaveEnoughLinesChangedForBlocking(inc_metrics):
+            logging.info("%s doesn't have enough lines changed",
+                         inc_metrics.path)
             continue
-          logging.info("checking coverage for %s", inc_metrics.path)
           if _HasLowCoverageForBlocking(inc_metrics):
+            logging.info("%s has low incremental coverage", inc_metrics.path)
             for abs_metrics in entity.absolute_percentages:
               if (abs_metrics.path == inc_metrics.path and
                   not _CanBeExemptFromBlocking(abs_metrics)):
+                logging.info("%s has low absolute coverate too",
+                             inc_metrics.path)
                 return True
         return False
 
@@ -597,6 +603,7 @@ class ProcessCodeCoverageData(BaseHandler):
         entity = _GetEntityForUnit(entity)
       else:
         entity = _GetEntity(entity)
+        # We block some CLs based on overall coverage metrics.
         if _IsBlockingChangesAllowed(patch.project):
           change_details = code_coverage_util.FetchChangeDetails(
               patch.host, patch.project, patch.change, detailed_accounts=True)
@@ -617,7 +624,8 @@ class ProcessCodeCoverageData(BaseHandler):
                      'files with incremental coverage(all tests) < %d%%. '
                      'Please add tests for uncovered lines, '
                      'or add Low-Coverage-Reason:<reason> in '
-                     'the change description' %
+                     'the change description. If you think coverage is '
+                     'underreported, file a bug to Infra>Test>CodeCoverage' %
                      _DEFAULT_TRIGGER_INC_COV_THRESHOLD_FOR_BLOCKING)
             }
             logging.info(('Adding CodeCoverage-1 label for '
