@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75831555_d93a5ffa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-02-07T19:14:47Z",
+      "side": 1,
+      "message": "Patch 8 is another small fix. I uploaded the change about --no-checkout a bit too hastily. The option is available for clone, but not for fetch (which already is checkout-less). Patch 8 fixes that and also adds the filter to the secondary fetch command the script runs.\n\nThe NewGit method just swallows errors on fetch and logs them, therefore I didn\u0027t see this when running locally at first.\n\nThe speed-up now is amazing... but I\u0027m too lazy to calculate - also I couldn\u0027t run the old Chromium version on my laptop to benchmark it because it went out of disc space. I\u0027ll post the actual improvement here on the patch, once it ran on a fresh bot (if it works... fingers crossed).",
+      "revId": "14f5c424a86f487f9f2a50144d3bfd7525eac19a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
