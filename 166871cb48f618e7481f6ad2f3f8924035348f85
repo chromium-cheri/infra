@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6c91d17_765b8e4d",
+        "filename": "go/src/infra/libs/vmlab/api/instance.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-02-07T16:14:08Z",
+      "side": 1,
+      "message": "Discussed offline: \nThe main reason to have GceImage outside Config is that image frequently changes while the rest of config is more static.\nThe main reason to have GceImage inside Config is that GceImage is not needed when we support non-GCE configs (say local VM of QEMU).\n\nA proposed approach is to separate the lib and client layers.\n- lib layer provides generic interfaces to support different use cases/requirements.\n- client layer provides simplified interfaces to better support specific use cases: e.g. separate config and image\n\nAlso, followed up on https://crrev.com/c/4113911/9/go/src/infra/libs/vmlab/api/instance.proto#19:\nProviderId may still be needed (instead of relying on Config) as delete and cleanup APIs won\u0027t use Config.\n\nNext: Do a PoC or implement the CLI to compare different options.",
+      "parentUuid": "039eb533_3667740d",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 21
+      },
+      "revId": "166871cb48f618e7481f6ad2f3f8924035348f85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e72793a_1b2f9b21",
         "filename": "go/src/infra/libs/vmlab/internal/instance/gcloud/gcloud.go",
         "patchSetId": 1
@@ -289,6 +313,30 @@
       "writtenOn": "2023-02-06T17:21:07Z",
       "side": 1,
       "message": "We may need to think how to expose the internal IP when both the host (swarming bot) and DUT are on GCE.",
+      "range": {
+        "startLine": 114,
+        "startChar": 1,
+        "endLine": 114,
+        "endChar": 16
+      },
+      "revId": "166871cb48f618e7481f6ad2f3f8924035348f85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c7297da_3cf94229",
+        "filename": "go/src/infra/libs/vmlab/internal/instance/gcloud/gcloud.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-02-07T16:14:08Z",
+      "side": 1,
+      "message": "Discussed offline: there is a `public_ip` flag in the request. Use that to determine whether populate the public or internal IP.",
+      "parentUuid": "4701e014_a38fe0e4",
       "range": {
         "startLine": 114,
         "startChar": 1,
