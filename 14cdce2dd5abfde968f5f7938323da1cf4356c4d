@@ -16,6 +16,24 @@
       "message": "Why is this being removed?",
       "revId": "14cdce2dd5abfde968f5f7938323da1cf4356c4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a085bdfb_b18644cf",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/test_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-02-07T20:18:18Z",
+      "side": 0,
+      "message": "Zip file doesn\u0027t need mounting. Mount is only used for disk/cd images\n\nThis test helper was wrong, But so was my code. I fixed the code, and don\u0027t need this in helper anymore",
+      "parentUuid": "c9a2145a_7789c996",
+      "revId": "14cdce2dd5abfde968f5f7938323da1cf4356c4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

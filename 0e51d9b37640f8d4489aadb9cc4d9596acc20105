@@ -16,6 +16,24 @@
       "message": "This error message can be confusing. I would split this into a case when `contents` is empty and a case when `contents` has \u003e\u003d2 things ... or put the number of items in the failure message.",
       "revId": "0e51d9b37640f8d4489aadb9cc4d9596acc20105",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97fae244_12846d48",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/windows_iso_customization.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-02-07T20:18:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42742ae9_52645ac0",
+      "revId": "0e51d9b37640f8d4489aadb9cc4d9596acc20105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
