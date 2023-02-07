@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a10e4ca4_67a0f99e",
+        "filename": "go/src/infra/build/siso/toolsupport/shutil/join.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-07T02:28:50Z",
+      "side": 1,
+      "message": "if it supports appropriate quote, it would make it easier to debug, or rerun the same command.",
+      "parentUuid": "766202e7_f16c78e2",
+      "revId": "9f75e3b0705943c7a859bf08d226e03b3fff317c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "39b45acb_1ae7b032",
         "filename": "go/src/infra/build/siso/toolsupport/shutil/join.go",
         "patchSetId": 1
@@ -91,6 +109,30 @@
       "side": 1,
       "message": "@ukai@google.com If this is a TODO what should the comment be?",
       "parentUuid": "39b45acb_1ae7b032",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "9f75e3b0705943c7a859bf08d226e03b3fff317c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5749dc73_5fd9e547",
+        "filename": "go/src/infra/build/siso/toolsupport/shutil/join.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-07T02:28:50Z",
+      "side": 1,
+      "message": "use appropriate quote for arg.",
+      "parentUuid": "67e4ae0a_9bff20b2",
       "range": {
         "startLine": 7,
         "startChar": 1,
