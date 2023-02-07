@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94176d26_3ea4e592",
+        "filename": "build/build.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-07T05:54:13Z",
+      "side": 1,
+      "message": "I suspect GOOS and GOARCH might be unset when not cross-compiling (compare env in https://logs.chromium.org/logs/infra-internal/buildbucket/cr-buildbucket/8789844920988324689/+/u/cipd_-_build_packages/execution_details vs https://logs.chromium.org/logs/infra-internal/buildbucket/cr-buildbucket/8789844920988324689/+/u/l_GOOS:darwin_GOARCH:arm64_cipd_-_build_packages/execution_details). An alternative that should always work is checking `get_package_vars()[\u0027platform\u0027]` against `mac-amd64` and `mac-arm64`.\n\nThis scripts needs to be rewritten....",
+      "range": {
+        "startLine": 652,
+        "startChar": 21,
+        "endLine": 652,
+        "endChar": 25
+      },
+      "revId": "e72372719c2900a7d4ee9b99b952e5114bdb8525",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
