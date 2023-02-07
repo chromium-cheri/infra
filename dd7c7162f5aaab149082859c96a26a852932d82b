@@ -18,6 +18,40 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "018210f2_6552921c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/gofindit_result.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-02-07T01:56:01Z",
+      "side": 1,
+      "message": "Why changing everything to double quotes?  Usually single quotes is the standard?\n\ngo/js-style#features-strings-use-single-quotes",
+      "revId": "dd7c7162f5aaab149082859c96a26a852932d82b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8115651_93271e31",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/gofindit_result.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-02-07T01:56:01Z",
+      "side": 1,
+      "message": "FYI we can actually do this if you want (see https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/appengine/sheriff-o-matic/frontend/src/file_bug_dialog.tsx;l\u003d194)\n\nnot for this CL though",
+      "revId": "dd7c7162f5aaab149082859c96a26a852932d82b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b6a84d43_6d065aa9",
