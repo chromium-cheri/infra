@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c519f810_d9b79580",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-07T03:00:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb9b69a7_8038f7e5",
+      "revId": "7781e8f05b5d2919e9273b12266aab04c23acc5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fac2c596_b3e56582",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "prefer fewer dependencies, so code can be read in a repo, rather than in many repos.",
       "parentUuid": "ac52b05a_1f0af9be",
+      "revId": "7781e8f05b5d2919e9273b12266aab04c23acc5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1e44f4c_aaa2ac23",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-07T03:00:50Z",
+      "side": 1,
+      "message": "Can I close this comment?",
+      "parentUuid": "233b34cf_33855d14",
       "revId": "7781e8f05b5d2919e9273b12266aab04c23acc5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -192,6 +228,24 @@
       "side": 1,
       "message": "Yeah, it can be private.\n\nI think `fromBytes`, `ofBytes` align with other names.",
       "parentUuid": "becd46ba_5f4c65e8",
+      "revId": "7781e8f05b5d2919e9273b12266aab04c23acc5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ae7b4ee_ff06f6a1",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-07T03:00:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ca9f21b_2650f4dc",
       "revId": "7781e8f05b5d2919e9273b12266aab04c23acc5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
