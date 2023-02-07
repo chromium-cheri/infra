@@ -46,6 +46,30 @@
       },
       "revId": "97c1e9894f399c5c1890873c22269c73d967399b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02db9815_1d545934",
+        "filename": "go/src/infra/cros/recovery/internal/components/cache/cache_extractor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-02-07T02:30:15Z",
+      "side": 1,
+      "message": "Can you instead exclude only the statuses that we expect to see? Like 200, 404, maybe others?\n\nSome 400 errors like a 403 are potentially evidence of a misconfiguration of the caching server.",
+      "parentUuid": "ccef8aff_24698655",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 56
+      },
+      "revId": "97c1e9894f399c5c1890873c22269c73d967399b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
