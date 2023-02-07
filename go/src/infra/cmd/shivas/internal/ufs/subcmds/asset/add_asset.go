@@ -387,7 +387,7 @@ func (c *addAsset) addAssetToUFS(ctx context.Context, ic ufsAPI.FleetClient, req
 			req.Asset.Name = fmt.Sprintf("chrome-%s", uuid.New().String())
 		}
 	}
-	req.Asset.Realm = ufsUtil.ToChromiumRealm(req.Asset.Name, req.Asset.Realm)
+	req.Asset.Realm = ufsUtil.ToChromiumRealm(ufsUtil.RemovePrefix(req.Asset.Name), req.Asset.Realm)
 	ufsAsset, err := ic.CreateAsset(ctx, req)
 	if ufsAsset != nil {
 		// Remove the prefix from the asset returned by UFS

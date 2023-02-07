@@ -169,3 +169,11 @@ func IsBrowserLegacyAsset(name string) bool {
 	}
 	return false
 }
+
+// IsBrowserLegacyHost returns if a host is a legacy host created for migrated DUTs from browser lab.
+func IsBrowserLegacyHost(name string) bool {
+	if strings.HasPrefix(name, "chromium-") || strings.HasPrefix(name, "chrome-") {
+		return true
+	}
+	return false
+}
