@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f88153ea_2dd22154",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-07T08:46:50Z",
+      "side": 1,
+      "message": "Sorry, I couldn\u0027t catch your intention. \n\nI understand that methods are syntactic sugar. So both are ok. \nhttp://go/gotip/episodes/104\n\nI just think `d.Bytes(ctx)` is simpler than `digest.ToBytes(ctx, d)`, because it\u0027s shorter and clearer from which objects.\n\nI could rename the function to `DataToBytes`. But it would be longer.",
+      "parentUuid": "cc018c20_b30a01cd",
+      "revId": "26d99fb18802d98e7aebb47f2c89e8d6538a05c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca840616_ea9dc8ec",
         "filename": "go/src/infra/build/siso/reapi/digest/digest_test.go",
         "patchSetId": 9
