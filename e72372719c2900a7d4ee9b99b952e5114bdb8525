@@ -22,6 +22,30 @@
       },
       "revId": "e72372719c2900a7d4ee9b99b952e5114bdb8525",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a44969c_8b5f6db8",
+        "filename": "build/build.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-02-07T23:47:48Z",
+      "side": 1,
+      "message": "Good catch. Made this change and verified it works as expected on a Mac that\u0027s not cross-compiling.\n\nI also updated the existing GOARM logic to work the same way for consistency.",
+      "parentUuid": "94176d26_3ea4e592",
+      "range": {
+        "startLine": 652,
+        "startChar": 21,
+        "endLine": 652,
+        "endChar": 25
+      },
+      "revId": "e72372719c2900a7d4ee9b99b952e5114bdb8525",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
