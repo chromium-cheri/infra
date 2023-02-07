@@ -15,7 +15,10 @@ import (
 	"strings"
 
 	log "github.com/golang/glog"
+	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/common/system/signals"
+	"go.chromium.org/luci/hardcoded/chromeinfra"
+	"google.golang.org/grpc/credentials"
 )
 
 // Siso is an experimental build tool.
@@ -36,7 +39,20 @@ func main() {
 	ctx := context.Background()
 	var err error
 
-	err = sisoMain(ctx, flag.Args())
+	authOpts := chromeinfra.DefaultAuthOptions()
+	authOpts.TokenServerHost = ""
+	authOpts.Scopes = []string{auth.OAuthScopeEmail, "https://www.googleapis.com/auth/cloud-platform"}
+	a := auth.NewAuthenticator(ctx, auth.SilentLogin, authOpts)
+	if err := a.CheckLoginRequired(); err != nil {
+		log.Fatalf("please login with `luci-auth login`. %s", err)
+	}
+	// email, _ := a.GetEmail()
+	// fmt.Println(email)
+	// tok, _ := a.GetAccessToken(time.Minute)
+	// fmt.Println(tok.AccessToken)
+	cred, _ := a.PerRPCCredentials()
+
+	err = sisoMain(ctx, flag.Args(), cred)
 
 	if errors.Is(err, flag.ErrHelp) {
 		fmt.Fprintf(os.Stderr, "Error: %v\n", err)
@@ -48,7 +64,7 @@ func main() {
 	}
 }
 
-func sisoMain(ctx context.Context, args []string) error {
+func sisoMain(ctx context.Context, args []string, cred credentials.PerRPCCredentials) error {
 	ctx, cancel := context.WithCancel(ctx)
 	defer signals.HandleInterrupt(cancel)()
 
