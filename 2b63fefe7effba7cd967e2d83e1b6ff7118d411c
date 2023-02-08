@@ -33,6 +33,24 @@
       "message": "Can you elaborate a bit on why the simple string comparison we have currently doesn\u0027t work?",
       "revId": "2b63fefe7effba7cd967e2d83e1b6ff7118d411c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90fd1f5f_78ce2bc2",
+        "filename": "go/src/infra/libs/cipkg/builtins/cipd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-02-08T02:49:57Z",
+      "side": 1,
+      "message": "strconv.Itoa(c.MaxThreads) will convert 0 to \"0\". So we always set MaxThreads and ParallelDownloads to 0 instead of using default.",
+      "parentUuid": "b5268030_1c60f945",
+      "revId": "2b63fefe7effba7cd967e2d83e1b6ff7118d411c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
