@@ -10,6 +10,7 @@ import (
 	"strings"
 
 	"github.com/maruel/subcommands"
+	"go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/data/text"
 	"go.chromium.org/luci/common/errors"
@@ -24,6 +25,7 @@ func cmdTast() *subcommands.Command {
 			Runs the test command and waits for it to finish, then converts the tast
 			test results to ResultSink native format and uploads them to ResultDB via ResultSink.
 			A JSON line file e.g. tast/results/streamed_results.jsonl is expected for -result-file.
+			An optional -test-metadata file is expected for CFT runs.
 			The absolute path for tast result folder should be specified by -artifact-directory.
 		`),
 		CommandRun: func() subcommands.CommandRun {
@@ -57,6 +59,15 @@ func (r *tastRun) Run(a subcommands.Application, args []string, env subcommands.
 
 // generateTestResults converts test results from results file to sinkpb.TestResult.
 func (r *tastRun) generateTestResults(ctx context.Context, _ []byte) ([]*sinkpb.TestResult, error) {
+	var metadata map[string]*api.TestCaseMetadata
+	var err error
+	if r.testMetadataFile != "" {
+		metadata, err = parseMetadata(r.testMetadataFile)
+		if err != nil {
+			return nil, errors.Annotate(err, "parsing test metadata file").Err()
+		}
+	}
+
 	f, err := os.Open(r.resultFile)
 	if err != nil {
 		return nil, errors.Annotate(err, "open result file").Err()
@@ -69,6 +80,9 @@ func (r *tastRun) generateTestResults(ctx context.Context, _ []byte) ([]*sinkpb.
 	// Convert the results to ResultSink native format.
 	if err = tastFormat.ConvertFromJSON(f); err != nil {
 		return nil, errors.Annotate(err, "did not recognize as Tast").Err()
+	}
+	if metadata != nil {
+		tastFormat.WriteMetadata(metadata)
 	}
 	trs, err := tastFormat.ToProtos(ctx, processArtifacts)
 	if err != nil {

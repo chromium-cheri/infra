@@ -5,15 +5,19 @@
 package main
 
 import (
+	"encoding/json"
 	"os"
 	"path"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"text/template"
 	"time"
 
 	"github.com/golang/protobuf/ptypes"
 	"github.com/golang/protobuf/ptypes/duration"
+	"go.chromium.org/chromiumos/config/go/test/api"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/resultdb/pbutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 )
@@ -136,4 +140,78 @@ func ReadJSONFileToString(file string) string {
 	}
 
 	return string(data)
+}
+
+// parseMetadata reads the CFT test metadata file and parses into a map keyed by the test name.
+func parseMetadata(filePath string) (map[string]*api.TestCaseMetadata, error) {
+	f, err := os.Open(filePath)
+	if err != nil {
+		return nil, errors.Annotate(err, "open test metadata file").Err()
+	}
+	defer f.Close()
+
+	metadata := api.TestCaseMetadataList{}
+	if err := json.NewDecoder(f).Decode(&metadata); err != nil {
+		return nil, errors.Annotate(err, "parsing test metadata file contents").Err()
+	}
+
+	mp := make(map[string]*api.TestCaseMetadata, 0)
+	for _, v := range metadata.Values {
+		mp[v.TestCase.Name] = v
+	}
+	return mp, nil
+}
+
+// metadataToTags converts the following TestCaseMetadata to a list of key value
+// string pairs. Repeated fields are joined with a "," and boolean fields are
+// converted to "true" or "false" strings:
+//   - owners (repeated)
+//   - requirements (repeated)
+//   - bug_component
+//   - criteria
+//   - hw_agnostic (boolean)
+func metadataToTags(m api.TestCaseMetadata) []*pb.StringPair {
+	tags := make([]*pb.StringPair, 0)
+	info := m.TestCaseInfo
+	if info != nil {
+		if info.Owners != nil {
+			owners := make([]string, 0)
+			for _, o := range info.Owners {
+				owners = append(owners, o.Email)
+			}
+			tags = append(tags, &pb.StringPair{
+				Key:   "owners",
+				Value: strings.Join(owners, ","),
+			})
+		}
+		if info.Requirements != nil {
+			requirements := make([]string, 0)
+			for _, r := range info.Requirements {
+				requirements = append(requirements, r.Value)
+			}
+			tags = append(tags, &pb.StringPair{
+				Key:   "requirements",
+				Value: strings.Join(requirements, ","),
+			})
+		}
+		if info.BugComponent != nil {
+			tags = append(tags, &pb.StringPair{
+				Key:   "bug_component",
+				Value: info.BugComponent.Value,
+			})
+		}
+		if info.Criteria != nil {
+			tags = append(tags, &pb.StringPair{
+				Key:   "criteria",
+				Value: info.Criteria.Value,
+			})
+		}
+		if info.HwAgnostic != nil {
+			tags = append(tags, &pb.StringPair{
+				Key:   "hw_agnostic",
+				Value: strconv.FormatBool(info.HwAgnostic.Value),
+			})
+		}
+	}
+	return tags
 }
