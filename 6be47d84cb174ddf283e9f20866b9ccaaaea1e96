@@ -16,6 +16,24 @@
       "message": "avoid reading all contents in memory (for large file)",
       "revId": "6be47d84cb174ddf283e9f20866b9ccaaaea1e96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96f1325a_e06dc6db",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-08T04:51:28Z",
+      "side": 1,
+      "message": "it would also impact on performance?\n\nit reads data into memory, and scans data to calculate hash. data access twice?",
+      "parentUuid": "e83d2226_da3fd52c",
+      "revId": "6be47d84cb174ddf283e9f20866b9ccaaaea1e96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
