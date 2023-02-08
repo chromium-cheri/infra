@@ -146,6 +146,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "51160392_a4e776dc",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-08T03:58:26Z",
+      "side": 1,
+      "message": "1. digest is given by xattr, so we assume it is correct.\n2. digest is given by file state, and seems file has not changed, so assume digest is the same.",
+      "parentUuid": "2bf7cf9d_392d8396",
+      "range": {
+        "startLine": 85,
+        "startChar": 5,
+        "endLine": 85,
+        "endChar": 9
+      },
+      "revId": "9e014707dd1d3b9a65b9dd4e1972998a97283e1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "738ed03c_1fb1ac2c",
         "filename": "go/src/infra/build/siso/reapi/digest/digest.go",
         "patchSetId": 1
