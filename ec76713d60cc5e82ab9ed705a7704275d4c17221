@@ -164,6 +164,30 @@
       },
       "revId": "ec76713d60cc5e82ab9ed705a7704275d4c17221",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d3131b2_c05e6bde",
+        "filename": "go/src/infra/build/siso/toolsupport/shutil/split.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-08T05:11:43Z",
+      "side": 1,
+      "message": "If it\u0027s not easy to do that, I\u0027m fine to close this thread.",
+      "parentUuid": "34b25554_1ce463d1",
+      "range": {
+        "startLine": 79,
+        "startChar": 7,
+        "endLine": 79,
+        "endChar": 51
+      },
+      "revId": "ec76713d60cc5e82ab9ed705a7704275d4c17221",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
