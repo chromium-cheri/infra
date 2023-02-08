@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c94589f_18662d4c",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/common/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-02-08T01:45:45Z",
+      "side": 1,
+      "message": "Two better ways:\n1. Go version 1.18 or higher: https://pkg.go.dev/golang.org/x/exp/slices#Contains (my local is showing 1.2 but not sure what the builder uses)\n2. Use map instead of list. [this should work with all versions]",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 2
+      },
+      "revId": "7391d5f7907c4509225d3da18e1a4544ab3bc16c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
