@@ -16,6 +16,24 @@
       "message": "Can you explain what happens when there is no python_version? (in old vpython, I think it defaults to 2.7 or something)",
       "revId": "f394acd59220a10e094af7faab517627202e4b0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23d7618d_77f3560c",
+        "filename": "go/src/infra/tools/vpython_ng/testdata/default.vpython3",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-02-08T00:30:18Z",
+      "side": 1,
+      "message": "vpython with versions (vpython3.8 / vpython3.11) is designed not to rely on spec version and behave similar to python3.8/python3.11.\nAlthough we haven\u0027t decided whether this is how we want to use vpython, it\u0027s easier for testing specific version.",
+      "parentUuid": "e977e20f_b1bea842",
+      "revId": "f394acd59220a10e094af7faab517627202e4b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
