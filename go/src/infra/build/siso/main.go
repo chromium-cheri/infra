@@ -23,6 +23,8 @@ import (
 
 // Siso is an experimental build tool.
 
+const unusedVar = 1
+
 func main() {
 	flag.Usage = func() {
 		out := flag.CommandLine.Output()
