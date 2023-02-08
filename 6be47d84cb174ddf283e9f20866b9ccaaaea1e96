@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e83d2226_da3fd52c",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-08T04:49:09Z",
+      "side": 1,
+      "message": "avoid reading all contents in memory (for large file)",
+      "revId": "6be47d84cb174ddf283e9f20866b9ccaaaea1e96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
