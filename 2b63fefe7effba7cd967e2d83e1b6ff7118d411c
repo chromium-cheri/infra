@@ -105,6 +105,24 @@
       "parentUuid": "d6afb736_42ef8d1d",
       "revId": "2b63fefe7effba7cd967e2d83e1b6ff7118d411c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c69a92f2_3d787b3c",
+        "filename": "go/src/infra/libs/cipkg/builtins/cipd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-02-08T05:02:43Z",
+      "side": 1,
+      "message": "It\u0027s fine since cipd handle explicitly set to zero value as not set.\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cipd/client/cipd/client.go;l\u003d436\n\nUsing zero value as not set is kinda language convention :/",
+      "parentUuid": "3488b0a4_21da4ce8",
+      "revId": "2b63fefe7effba7cd967e2d83e1b6ff7118d411c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
