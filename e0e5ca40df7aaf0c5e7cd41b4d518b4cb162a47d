@@ -22,6 +22,30 @@
       },
       "revId": "e0e5ca40df7aaf0c5e7cd41b4d518b4cb162a47d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b414ea66_4dd64434",
+        "filename": "go/src/infra/build/siso/toolsupport/shutil/split.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-08T10:30:21Z",
+      "side": 1,
+      "message": "My bad, fixed",
+      "parentUuid": "5638da51_918d1fb1",
+      "range": {
+        "startLine": 84,
+        "startChar": 14,
+        "endLine": 84,
+        "endChar": 16
+      },
+      "revId": "e0e5ca40df7aaf0c5e7cd41b4d518b4cb162a47d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
