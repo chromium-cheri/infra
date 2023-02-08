@@ -1,5 +1,57 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a6aae65_1ea785cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-08T04:12:22Z",
+      "side": 1,
+      "message": "actually, it may not be shared for different scopes set?",
+      "revId": "034e8a839eb8ef485043cc4f2c568eb134d827fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c64ddce2_680e3bb3",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-08T04:12:22Z",
+      "side": 1,
+      "message": "how to use it for googleapi\u0027s client ?\nhttps://pkg.go.dev/google.golang.org/api/option",
+      "revId": "034e8a839eb8ef485043cc4f2c568eb134d827fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7081498_43be3d75",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-08T04:12:22Z",
+      "side": 1,
+      "message": "might want to pass cred in ctx?",
+      "revId": "034e8a839eb8ef485043cc4f2c568eb134d827fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
