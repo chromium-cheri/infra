@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2172239f_12e9ce2d",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-08T06:40:12Z",
+      "side": 1,
+      "message": "If we have this, I don\u0027t think we need to have buildinfo log for now.",
+      "revId": "c1b518866acd6e9c25c549e59b87605c3c39afbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65e13c2a_7cc41fb7",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-08T06:40:12Z",
+      "side": 1,
+      "message": "better to write this to stderr?",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 13
+      },
+      "revId": "c1b518866acd6e9c25c549e59b87605c3c39afbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
