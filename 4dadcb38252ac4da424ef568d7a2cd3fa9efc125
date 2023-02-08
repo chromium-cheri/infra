@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ca5ed4b_8080c8fe",
+        "filename": "go/src/infra/cmd/vmlab/cliapi/api.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-02-08T16:27:17Z",
+      "side": 1,
+      "message": "If we use JSON, a client would depend on both the CLI binary and this go package (in order to serialize JSON programmatically).\n\nIf we use plain CLI flags instead of JSON, the `cliapi` package is not needed.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "4dadcb38252ac4da424ef568d7a2cd3fa9efc125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80c2a181_f8f90d6b",
+        "filename": "go/src/infra/cmd/vmlab/internal/cmd/leasecmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-02-08T16:27:17Z",
+      "side": 1,
+      "message": "I feel json might be less convenient to use than CLI flags -- a user would need to serialize a JSON before using it.\n\nCould you take a look at go/crosfleet-cli#dut-lease and see if it makes sense to stay consistent to that tool?\nThis seems to be the implementation: https://crsrc.org/i/go/src/infra/cmd/crosfleet/internal/dut/lease.go",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 57
+      },
+      "revId": "4dadcb38252ac4da424ef568d7a2cd3fa9efc125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
