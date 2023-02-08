@@ -1,0 +1,11 @@
+package vmlab.cliapi;
+
+import "infra/libs/vmlab/api/image.proto";
+
+option go_package = "infra/cli/vmlab/cliapi";
+
+message LeaseCmdInput {
+  oneof image {
+    GceImage gce_iamge = 1;
+  }
+}
