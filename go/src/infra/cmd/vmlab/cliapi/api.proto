@@ -1,0 +1,19 @@
+// Copyright 2022 The Chromium OS Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+syntax = "proto3";
+
+package vmlab.cliapi;
+
+import "infra/libs/vmlab/api/image.proto";
+import "google/protobuf/duration.proto";
+
+option go_package = "infra/cmd/vmlab/cliapi";
+
+message LeaseCmdInput {
+  oneof image {
+    api.GceImage gce_iamge = 1;
+  }
+  google.protobuf.Duration expire_after = 2;
+  map<string, string> tags = 3;
+}
