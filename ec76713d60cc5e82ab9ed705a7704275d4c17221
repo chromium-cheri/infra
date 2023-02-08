@@ -140,6 +140,30 @@
       },
       "revId": "ec76713d60cc5e82ab9ed705a7704275d4c17221",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34b25554_1ce463d1",
+        "filename": "go/src/infra/build/siso/toolsupport/shutil/split.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-08T05:07:51Z",
+      "side": 1,
+      "message": "may use bytes.ContainsRune ?\n\nbut I think current code is good enough.",
+      "parentUuid": "b2093ce3_0b9c0a29",
+      "range": {
+        "startLine": 79,
+        "startChar": 7,
+        "endLine": 79,
+        "endChar": 51
+      },
+      "revId": "ec76713d60cc5e82ab9ed705a7704275d4c17221",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
