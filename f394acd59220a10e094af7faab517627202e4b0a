@@ -34,6 +34,24 @@
       "parentUuid": "e977e20f_b1bea842",
       "revId": "f394acd59220a10e094af7faab517627202e4b0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61636bf9_978b3478",
+        "filename": "go/src/infra/tools/vpython_ng/testdata/default.vpython3",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-02-08T00:31:51Z",
+      "side": 1,
+      "message": "Ah, right. SGTM",
+      "parentUuid": "23d7618d_77f3560c",
+      "revId": "f394acd59220a10e094af7faab517627202e4b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
