@@ -51,6 +51,24 @@
       "parentUuid": "e7e10881_fd292522",
       "revId": "837ad43fffbe07e60abcb897dd9a2d02e14c5b4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5011dda4_6d8842b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-02-08T16:51:37Z",
+      "side": 1,
+      "message": "Oops sorry, I\u0027ve missed this comment. I think you will need to expose the [experimental parameter](https://screenshot.googleplex.com/ByZ5fs7yaVkxgnz) in the [infra lib](https://chromium.googlesource.com/infra/infra/+/ada6aee36b5f8c532ec6d2646c690be793ebaa42/infra/config/lib/infra.star#61) and eventually in the `try_builder` function. Though it will be odd to have both experimental_percentage and experimental parameters in the `try_builder` function.",
+      "parentUuid": "ff087ba4_79056b81",
+      "revId": "837ad43fffbe07e60abcb897dd9a2d02e14c5b4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
