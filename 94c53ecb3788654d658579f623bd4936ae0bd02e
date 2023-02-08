@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4556b501_3139e55b",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-02-08T01:49:22Z",
+      "side": 1,
+      "message": "Add \"OTel\" (or trace) collector here (in comment, desc, varname)\n\notherwise \"collector\" is ambiguous from a glance",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 69
+      },
+      "revId": "94c53ecb3788654d658579f623bd4936ae0bd02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d18bab3_9039e897",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-02-08T01:49:22Z",
+      "side": 1,
+      "message": "nit: keep the order the same. consider alphabetical order to also make it easier to generally be consistent",
+      "range": {
+        "startLine": 105,
+        "startChar": 72,
+        "endLine": 105,
+        "endChar": 84
+      },
+      "revId": "94c53ecb3788654d658579f623bd4936ae0bd02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21806ae2_b23c6dfc",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-02-08T01:49:22Z",
+      "side": 1,
+      "message": "nit: you can pull this log up outside the switch",
+      "revId": "94c53ecb3788654d658579f623bd4936ae0bd02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f514e652_8ccb21f3",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-02-08T01:49:22Z",
+      "side": 1,
+      "message": "this should also be controlled by flag, maybe can reuse the same variable/flag\n\ne.g. rename to -trace-dest/target, either filename or address depending",
+      "range": {
+        "startLine": 317,
+        "startChar": 21,
+        "endLine": 317,
+        "endChar": 35
+      },
+      "revId": "94c53ecb3788654d658579f623bd4936ae0bd02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
