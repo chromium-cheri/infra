@@ -123,6 +123,24 @@
       "parentUuid": "3488b0a4_21da4ce8",
       "revId": "2b63fefe7effba7cd967e2d83e1b6ff7118d411c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "229af68d_86c68960",
+        "filename": "go/src/infra/libs/cipkg/builtins/cipd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-02-08T05:04:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c69a92f2_3d787b3c",
+      "revId": "2b63fefe7effba7cd967e2d83e1b6ff7118d411c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
