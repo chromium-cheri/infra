@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c47db0b_7e7ae039",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1101,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-02-08T18:26:58Z",
+      "side": 1,
+      "message": "Any reason for not using \"util.IsChromiumLegacyHost(machinelse.GetName()) \u0026\u0026 !util.IsInChromiumPool(pools)\"?",
+      "revId": "74ce377e332d934508522ca33e8e8e0863e8946c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a21a27d_ebfb526c",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1104,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-02-08T18:26:58Z",
+      "side": 1,
+      "message": "Same comment as above.",
+      "revId": "74ce377e332d934508522ca33e8e8e0863e8946c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1fc247e_c51bd7c7",
+        "filename": "go/src/infra/unifiedfleet/app/util/realm.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-02-08T18:26:58Z",
+      "side": 1,
+      "message": "can you please define a constant for this as well.",
+      "range": {
+        "startLine": 175,
+        "startChar": 29,
+        "endLine": 175,
+        "endChar": 36
+      },
+      "revId": "74ce377e332d934508522ca33e8e8e0863e8946c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cfa7d4d_80ba0dbc",
+        "filename": "go/src/infra/unifiedfleet/app/util/realm.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-02-08T18:26:58Z",
+      "side": 1,
+      "message": "I see the string \"chromium-\" used both here and in ToChromiumRealm. I think it makes sense to make this a constant.",
+      "revId": "74ce377e332d934508522ca33e8e8e0863e8946c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2176df4a_b8a24a2e",
+        "filename": "go/src/infra/unifiedfleet/app/util/realm.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-02-08T18:26:58Z",
+      "side": 1,
+      "message": "Nit: Can you please move the constants to the top the file for consistency.",
+      "revId": "74ce377e332d934508522ca33e8e8e0863e8946c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
