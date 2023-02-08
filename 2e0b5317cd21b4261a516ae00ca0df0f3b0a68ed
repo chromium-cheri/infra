@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5da112ff_f7654b18",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/online_windows_customization.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-02-08T23:44:37Z",
+      "side": 1,
+      "message": "Can you split the implementation of this function and factor out part of it to a helper function?",
+      "revId": "2e0b5317cd21b4261a516ae00ca0df0f3b0a68ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e5e4fe4_654836ce",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/online_windows_customization.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-02-08T23:44:37Z",
+      "side": 1,
+      "message": "What does the `oc` argument do?",
+      "range": {
+        "startLine": 509,
+        "startChar": 25,
+        "endLine": 509,
+        "endChar": 27
+      },
+      "revId": "2e0b5317cd21b4261a516ae00ca0df0f3b0a68ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
