@@ -540,10 +540,11 @@ def CHECK_GCS_UPLOAD(api, image, cust, source, destination, orig=''):
   """
   if not orig:
     orig = destination
-  args = ['.*'] * 11
-  args[7] = 'x-goog-meta-orig:{}'.format(orig)  # ensure the orig meta url
-  args[9] = source  # ensure the correct local src
-  args[10] = destination  # ensure upload to correct location
+  args = ['.*'] * 13
+  args[7] = 'x-goog-meta-build:https://cr-buildbucket.appspot.com/build/.*'
+  args[9] = 'x-goog-meta-orig:{}'.format(orig)  # ensure the orig meta url
+  args[11] = source  # ensure the correct local src
+  args[12] = destination  # ensure upload to correct location
   return api.post_process(
       StepCommandRE,
       NEST(
@@ -585,11 +586,11 @@ def CHECK_CIPD_UPLOAD(api, image, cust, dest):
       Post check the upload to GCS
   """
   # Wildcard args for everything + tags
-  args = ['.*'] * (16 + len(dest.tags) * 2)
+  args = ['.*'] * (18 + len(dest.tags) * 2)
   # ref arg check
   args[7] = dest.cipd_src.refs  # check for correct refs
   # tags added in reverse order
-  idx = 9 + len(dest.tags) * 2
+  idx = 11 + len(dest.tags) * 2
   for tag, value in dest.tags.items():
     args[idx] = '{}:{}'.format(tag, value)
     idx -= 2

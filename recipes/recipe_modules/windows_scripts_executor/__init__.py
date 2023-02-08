@@ -8,7 +8,7 @@ DEPS = [
     'recipe_engine/cipd', 'recipe_engine/step', 'recipe_engine/path',
     'recipe_engine/platform', 'recipe_engine/python', 'recipe_engine/json',
     'recipe_engine/file', 'recipe_engine/archive', 'recipe_engine/raw_io',
-    'powershell', 'qemu'
+    'powershell', 'qemu', 'recipe_engine/buildbucket'
 ]
 
 PYTHON_VERSION_COMPATIBILITY = 'PY3'

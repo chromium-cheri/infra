@@ -243,20 +243,21 @@ class OnlineWindowsCustomization(customization.Customization):
             ctx = self.update_drive_context(boot.name, drive, {})
             src = list(ctx.values())[0]
             cache_upload = True
+            cache_url = self._source.get_url(src)
+            # Add tags to whatever gets uploaded from here
+            tags = {'orig': cache_url, 'build': self.m.buildbucket.build_url()}
             # Include all the outputs requested
             for dest in drive.output_dests:
+              dest.tags['orig'] = tags['orig']
+              dest.tags['build'] = tags['build']
               outputs.append(dest)
               # If there is aleady a cache copy. Then avoid injecting another
               dest_url = self._source.get_url(dest)
-              cache_url = self._source.get_url(src)
               if dest_url == cache_url:  #pragma: no cover
                 cache_upload = False
             # Add a cache upload if required
             if cache_upload:
-              outputs.append(
-                  dest_pb.Dest(
-                      gcs_src=src.gcs_src,
-                      tags={'orig': self._source.get_url(src)}))
+              outputs.append(dest_pb.Dest(gcs_src=src.gcs_src, tags=tags))
     return outputs
 
   @property
