@@ -9,6 +9,7 @@ import (
 	"os"
 
 	"github.com/maruel/subcommands"
+	"go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/data/text"
 	"go.chromium.org/luci/common/errors"
@@ -23,6 +24,7 @@ func cmdSkylabTestRunner() *subcommands.Command {
 			Runs the test command and waits for it to finish, then converts the skylab_test_runner
 			results to ResultSink native format and uploads them to ResultDB via ResultSink.
 			A JSON line file is expected for -result-file.
+			An optional -test-metadata file is expected for CFT runs.
 		`),
 		CommandRun: func() subcommands.CommandRun {
 			r := &skylabTestRunnerRun{}
@@ -51,6 +53,15 @@ func (r *skylabTestRunnerRun) Run(a subcommands.Application, args []string, env 
 
 // generateTestResults converts test results from results file to sinkpb.TestResult.
 func (r *skylabTestRunnerRun) generateTestResults(ctx context.Context, _ []byte) ([]*sinkpb.TestResult, error) {
+	var metadata map[string]*api.TestCaseMetadata
+	var err error
+	if r.testMetadataFile != "" {
+		metadata, err = parseMetadata(r.testMetadataFile)
+		if err != nil {
+			return nil, errors.Annotate(err, "parsing test metadata file").Err()
+		}
+	}
+
 	f, err := os.Open(r.resultFile)
 	if err != nil {
 		return nil, errors.Annotate(err, "open result file").Err()
@@ -61,6 +72,9 @@ func (r *skylabTestRunnerRun) generateTestResults(ctx context.Context, _ []byte)
 	// Convert the results to ResultSink native format.
 	if err = skylabTestRunnerFormat.ConvertFromJSON(f); err != nil {
 		return nil, errors.Annotate(err, "did not recognize as skylab_test_runner Result").Err()
+	}
+	if metadata != nil {
+		skylabTestRunnerFormat.WriteMetadata(metadata)
 	}
 	trs, err := skylabTestRunnerFormat.ToProtos(ctx)
 	if err != nil {

@@ -11,6 +11,7 @@ import (
 	"strings"
 	"time"
 
+	"go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/luci/resultdb/pbutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 	sinkpb "go.chromium.org/luci/resultdb/sink/proto/v1"
@@ -38,14 +39,15 @@ type TastResults struct {
 //
 // Fields not used by Test Results are omitted.
 type TastCase struct {
-	Name        string           `json:"name"`
-	Contacts    []string         `json:"contacts"`
-	OutDir      string           `json:"outDir"`
-	SkipReason  string           `json:"skipReason"`
-	Errors      []TastError      `json:"errors"`
-	Start       time.Time        `json:"start"`
-	End         time.Time        `json:"end"`
-	SearchFlags []*pb.StringPair `json:"searchFlags,omitempty"`
+	Name        string                `json:"name"`
+	Contacts    []string              `json:"contacts"`
+	OutDir      string                `json:"outDir"`
+	SkipReason  string                `json:"skipReason"`
+	Errors      []TastError           `json:"errors"`
+	Start       time.Time             `json:"start"`
+	End         time.Time             `json:"end"`
+	SearchFlags []*pb.StringPair      `json:"searchFlags,omitempty"`
+	Metadata    *api.TestCaseMetadata `json:"metadata"`
 }
 
 type TastError struct {
@@ -70,6 +72,20 @@ func (r *TastResults) ConvertFromJSON(reader io.Reader) error {
 		r.Cases = append(r.Cases, t)
 	}
 	return nil
+}
+
+// WriteMetadata writes the metadata to the test cases.
+// Looks at the provided metadata map keyed on the test name.
+//
+// The metadata is written in the receiver in-place.
+// Overrides a test's previous metadata if a matching entry is found in the map.
+func (r *TastResults) WriteMetadata(metadata map[string]*api.TestCaseMetadata) {
+	for i := range r.Cases {
+		m, ok := metadata[r.Cases[i].Name]
+		if ok {
+			r.Cases[i].Metadata = m
+		}
+	}
 }
 
 // ToProtos converts test results in r to []*sinkpb.TestResult.
@@ -98,6 +114,11 @@ func (r *TastResults) ToProtos(ctx context.Context, processArtifacts func(string
 		contacts := strings.Join(c.Contacts[:], ",")
 		tr.Tags = append(tr.Tags, pbutil.StringPair("contacts", contacts))
 		tr.Tags = append(tr.Tags, c.SearchFlags...)
+
+		// If metadata file is present (it is a CFT run), write metadata tags.
+		if c.Metadata != nil {
+			tr.Tags = metadataToTags(*c.Metadata)
+		}
 
 		if status == pb.TestStatus_SKIP {
 			tr.SummaryHtml = "<text-artifact artifact-id=\"Skip Reason\" />"

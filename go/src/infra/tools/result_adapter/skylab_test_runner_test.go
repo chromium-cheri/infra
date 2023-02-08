@@ -11,6 +11,8 @@ import (
 	"strings"
 	"testing"
 
+	"go.chromium.org/chromiumos/config/go/test/api"
+	"go.chromium.org/luci/resultdb/pbutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 	sinkpb "go.chromium.org/luci/resultdb/sink/proto/v1"
 	"google.golang.org/protobuf/types/known/timestamppb"
@@ -58,8 +60,118 @@ func TestSkylabTestRunnerConversions(t *testing.T) {
 		},
 	}
 
+	tcMetadata := map[string]*api.TestCaseMetadata{
+		"test1": {
+			TestCase: &api.TestCase{
+				Name: "test1",
+			},
+			TestCaseInfo: &api.TestCaseInfo{
+				Owners: []*api.Contact{
+					{
+						Email: "owner1@test.com",
+					},
+				},
+				Requirements: []*api.Requirement{
+					{
+						Value: "requirement 1",
+					},
+				},
+				BugComponent: &api.BugComponent{
+					Value: "b/0",
+				},
+				Criteria: &api.Criteria{
+					Value: "criteria 1",
+				},
+				HwAgnostic: &api.HwAgnostic{
+					Value: true,
+				},
+			},
+		},
+		"test2": {
+			TestCase: &api.TestCase{
+				Name: "test2",
+			},
+			TestCaseInfo: &api.TestCaseInfo{
+				Owners: []*api.Contact{
+					{
+						Email: "owner1@test.com",
+					},
+					{
+						Email: "owner2@test.com",
+					},
+				},
+			},
+		},
+		"test3": {
+			TestCase: &api.TestCase{
+				Name: "test3",
+			},
+			TestCaseInfo: &api.TestCaseInfo{
+				Requirements: []*api.Requirement{
+					{
+						Value: "requirement a",
+					},
+					{
+						Value: "requirement b",
+					},
+				},
+			},
+		},
+		"test4": {
+			TestCase: &api.TestCase{
+				Name: "test1",
+			},
+			TestCaseInfo: &api.TestCaseInfo{
+				BugComponent: &api.BugComponent{
+					Value: "b/0",
+				},
+			},
+		},
+	}
+
+	tcWithMetadata := []TestRunnerTestCase{
+		{
+			Name:      "test1",
+			Verdict:   "VERDICT_PASS",
+			StartTime: parseTime("2021-07-26T18:53:33.983328614Z"),
+			EndTime:   parseTime("2021-07-26T18:53:37.983328614Z"),
+			Metadata:  tcMetadata["test1"],
+		},
+		{
+			Name:      "test2",
+			Verdict:   "VERDICT_NO_VERDICT",
+			StartTime: parseTime("2021-07-26T18:53:33.983328614Z"),
+			Metadata:  tcMetadata["test2"],
+		},
+		{
+			Name:                 "test3",
+			Verdict:              "VERDICT_FAIL",
+			HumanReadableSummary: "test failure",
+			Metadata:             tcMetadata["test3"],
+		},
+		{
+			Name:                 "test4",
+			Verdict:              "VERDICT_ERROR",
+			HumanReadableSummary: "test error",
+			StartTime:            parseTime("2021-07-26T18:53:33.983328614Z"),
+			EndTime:              parseTime("2021-07-26T18:53:37.983328614Z"),
+			Metadata:             tcMetadata["test4"],
+		},
+		{
+			Name:                 "test5",
+			Verdict:              "VERDICT_ABORT",
+			HumanReadableSummary: "test abort",
+			StartTime:            parseTime("2021-07-26T18:53:33.983328614Z"),
+			EndTime:              parseTime("2021-07-26T18:53:37.983328614Z"),
+		},
+	}
+
 	results := TestRunnerResult{Autotest: TestRunnerAutotest{
 		TestCases: tc,
+	}}
+
+	resultsWithMetadata := TestRunnerResult{Autotest: TestRunnerAutotest{
+		TestCases: tcWithMetadata,
 	}}
 
 	Convey(`From JSON works`, t, func() {
@@ -106,6 +218,16 @@ func TestSkylabTestRunnerConversions(t *testing.T) {
 		So(results.Autotest.TestCases, ShouldResemble, tc)
 	})
 
+	Convey(`WriteMetadata`, t, func() {
+		testCases := make([]TestRunnerTestCase, len(tc))
+		copy(testCases, tc)
+		results := TestRunnerResult{Autotest: TestRunnerAutotest{
+			TestCases: testCases,
+		}}
+		results.WriteMetadata(tcMetadata)
+		So(results.Autotest.TestCases, ShouldResemble, tcWithMetadata)
+	})
+
 	Convey(`ToProtos`, t, func() {
 		Convey("test passes", func() {
 
@@ -145,6 +267,76 @@ func TestSkylabTestRunnerConversions(t *testing.T) {
 					},
 					StartTime: timestamppb.New(parseTime("2021-07-26T18:53:33.983328614Z")),
 					Duration:  &duration.Duration{Seconds: 4},
+				},
+				{
+					TestId:      "test5",
+					Expected:    false,
+					Status:      pb.TestStatus_ABORT,
+					SummaryHtml: "<pre>test abort</pre>",
+					FailureReason: &pb.FailureReason{
+						PrimaryErrorMessage: "test abort",
+					},
+					StartTime: timestamppb.New(parseTime("2021-07-26T18:53:33.983328614Z")),
+					Duration:  &duration.Duration{Seconds: 4},
+				},
+			}
+			So(testResults, ShouldHaveLength, 5)
+			So(testResults, ShouldResemble, expected)
+		})
+
+		Convey("test passes with metadata", func() {
+			testResults, err := resultsWithMetadata.ToProtos(ctx)
+			So(err, ShouldBeNil)
+
+			expected := []*sinkpb.TestResult{
+				{
+					TestId:    "test1",
+					Expected:  true,
+					Status:    pb.TestStatus_PASS,
+					StartTime: timestamppb.New(parseTime("2021-07-26T18:53:33.983328614Z")),
+					Duration:  &duration.Duration{Seconds: 4},
+					Tags: []*pb.StringPair{
+						pbutil.StringPair("owners", "owner1@test.com"),
+						pbutil.StringPair("requirements", "requirement 1"),
+						pbutil.StringPair("bug_component", "b/0"),
+						pbutil.StringPair("criteria", "criteria 1"),
+						pbutil.StringPair("hw_agnostic", "true"),
+					},
+				},
+				{
+					TestId:    "test2",
+					Expected:  true,
+					Status:    pb.TestStatus_SKIP,
+					StartTime: timestamppb.New(parseTime("2021-07-26T18:53:33.983328614Z")),
+					Tags: []*pb.StringPair{
+						pbutil.StringPair("owners", "owner1@test.com,owner2@test.com"),
+					},
+				},
+				{
+					TestId:      "test3",
+					Expected:    false,
+					Status:      pb.TestStatus_FAIL,
+					SummaryHtml: "<pre>test failure</pre>",
+					FailureReason: &pb.FailureReason{
+						PrimaryErrorMessage: "test failure",
+					},
+					Tags: []*pb.StringPair{
+						pbutil.StringPair("requirements", "requirement a,requirement b"),
+					},
+				},
+				{
+					TestId:      "test4",
+					Expected:    false,
+					Status:      pb.TestStatus_CRASH,
+					SummaryHtml: "<pre>test error</pre>",
+					FailureReason: &pb.FailureReason{
+						PrimaryErrorMessage: "test error",
+					},
+					StartTime: timestamppb.New(parseTime("2021-07-26T18:53:33.983328614Z")),
+					Duration:  &duration.Duration{Seconds: 4},
+					Tags: []*pb.StringPair{
+						pbutil.StringPair("bug_component", "b/0"),
+					},
 				},
 				{
 					TestId:      "test5",
