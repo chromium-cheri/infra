@@ -47,7 +47,7 @@ deps = {
 
   "infra/go/src/go.chromium.org/chromiumos/infra/proto":
      "{chromium_git}/chromiumos/infra/proto@" +
-     "4db6b06224b5ef1674ecb2598c4fb28b7fad6093",
+     "ccb6645dd47a48cb05cb81128b22eab00158b15d",
 
   # Appengine third_party DEPS
   "infra/appengine/third_party/bootstrap":
