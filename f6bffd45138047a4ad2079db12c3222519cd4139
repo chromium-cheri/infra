@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cf563ec_c5112897",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-08T17:14:50Z",
+      "side": 1,
+      "message": "LGTM % comment\n\ni do not see usage of new actions? is it for local testing?",
+      "revId": "f6bffd45138047a4ad2079db12c3222519cd4139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71898eab_f457ada5",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-08T17:14:50Z",
+      "side": 1,
+      "message": "please pass it from exec as action timeout?",
+      "range": {
+        "startLine": 284,
+        "startChar": 23,
+        "endLine": 284,
+        "endChar": 36
+      },
+      "revId": "f6bffd45138047a4ad2079db12c3222519cd4139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d33d33f7_e325947b",
@@ -14,6 +54,30 @@
       "writtenOn": "2023-02-08T11:04:12Z",
       "side": 1,
       "message": "src/chromiumos/tast/common/flashrom/flashrom_library.go;l\u003d407 work for you?\n\nWe wish to have all the flashrom subprocess in the one place. I am just not sure if infra can pull in modules in tast/common but if you know somewhere we can move it that allows both to use it we could potentially do that too.",
+      "range": {
+        "startLine": 279,
+        "startChar": 0,
+        "endLine": 288,
+        "endChar": 1
+      },
+      "revId": "f6bffd45138047a4ad2079db12c3222519cd4139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32bc103f_e59b9e5c",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-08T17:14:50Z",
+      "side": 1,
+      "message": "i think infra doe snot import tast source and tast does not import infra code. maybe something in middle need to be shared as package which can be imported to both places?",
+      "parentUuid": "d33d33f7_e325947b",
       "range": {
         "startLine": 279,
         "startChar": 0,
