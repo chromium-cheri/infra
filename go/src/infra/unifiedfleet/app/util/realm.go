@@ -169,3 +169,40 @@ func IsBrowserLegacyAsset(name string) bool {
 	}
 	return false
 }
+
+// IsChromeLegacyHost returns if a host is a legacy browser host used internally
+func IsChromeLegacyHost(name string) bool {
+	if strings.HasPrefix(name, "chrome-") {
+		return true
+	}
+	return false
+}
+
+// IsChromeLegacyHost returns if a host is a legacy browser host used externally
+func IsChromiumLegacyHost(name string) bool {
+	if strings.HasPrefix(name, "chromium-") {
+		return true
+	}
+	return false
+}
+
+const ChromiumPool = "chromium"
+const ChromePool = "chrome"
+
+func IsInChromiumPool(pools []string) bool {
+	for _, p := range pools {
+		if p == ChromiumPool {
+			return true
+		}
+	}
+	return false
+}
+
+func IsInChromePool(pools []string) bool {
+	for _, p := range pools {
+		if p == ChromePool {
+			return true
+		}
+	}
+	return false
+}
