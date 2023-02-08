@@ -54,6 +54,19 @@ var (
 		// MB CLs change the way tests run or their configurations.
 		"//tools/mb/.+",
 	}
+
+	enabledBuilders = map[string]struct{}{
+		"linux-rel":                  {},
+		"mac-rel":                    {},
+		"win-rel":                    {},
+		"linux-wayland-rel":          {},
+		"linux_chromium_tsan_rel_ng": {},
+		"linux_chromium_asan_rel_ng": {},
+		"android-nougat-x86-rel":     {},
+		"android-12-x64-rel":         {},
+		"android-arm64-rel":          {},
+	}
+
 	requireAllTestsRegexp = regexp.MustCompile(fmt.Sprintf("^(%s)$", strings.Join(requireAllTests, "|")))
 
 	disableRTS = errors.BoolTag{Key: errors.NewTagKey("skip RTS")}
@@ -127,6 +140,14 @@ func (r *createModelRun) evalStrategy(er *git.EdgeReader) eval.Strategy {
 		for i, tv := range in.TestVariants {
 			if mustAlwaysRunTest(tv.FileName) {
 				out.TestVariantAffectedness[i] = rts.Affectedness{Distance: 0}
+			}
+			for _, v := range tv.Variant {
+				if strings.HasPrefix(v, "builder:") {
+					builder := v[len("builder:"):]
+					if _, present := enabledBuilders[builder]; !present {
+						out.TestVariantAffectedness[i] = rts.Affectedness{Distance: 0}
+					}
+				}
 			}
 		}
 		return nil
