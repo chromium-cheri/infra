@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bb23ece_9032834c",
+        "filename": "go/src/infra/experimental/buildwheel/BUILD",
+        "patchSetId": 20
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-02-08T04:38:28Z",
+      "side": 1,
+      "message": "We don\u0027t typically use bazel to build go code in the infra repo (there are no other BUILD files)\n\nI don\u0027t have a better alternative, you\u0027ll see most code just hand-generates the pb.go when the proto files change, and the go binaries are built with just \"go build\".",
+      "revId": "11a5983b45519daa7e20af3743cd34ae659fc08c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "467a8a56_fc7dfeec",
+        "filename": "go/src/infra/experimental/buildwheel/build_wheels_main.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-02-08T04:38:28Z",
+      "side": 1,
+      "message": "To reduce duplication here, I\u0027d do something like:\n\nexecutor func(*exec.Cmd) \u003d nil\nif input.ExperimentalDryrun {\n  executor \u003d CreateDryRunExecutor(true)\n}\nreturn RunDockerBuild(ctx, userArgs, state, executor)",
+      "revId": "11a5983b45519daa7e20af3743cd34ae659fc08c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ad1ada8_7de13ccf",
+        "filename": "go/src/infra/experimental/buildwheel/build_wheels_test.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-02-08T04:38:28Z",
+      "side": 1,
+      "message": "If we are using the dry run executor, do we actually gain anything by testing with different combinations of command-line flags?",
+      "revId": "11a5983b45519daa7e20af3743cd34ae659fc08c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d94d26ed_480de1ef",
+        "filename": "go/src/infra/experimental/buildwheel/inputprops.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-02-08T04:38:28Z",
+      "side": 1,
+      "message": "Add comments describing each field? They don\u0027t have to be super-detailed, you can just say which ones are passed through to dockerbuild, for example.",
+      "revId": "11a5983b45519daa7e20af3743cd34ae659fc08c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39bf6e53_64e04332",
+        "filename": "go/src/infra/experimental/buildwheel/inputprops.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-02-08T04:38:28Z",
+      "side": 1,
+      "message": "missing space after \u0027\u003d\u0027\n\nAlso proto style is usually like experimental_dryrun",
+      "range": {
+        "startLine": 15,
+        "startChar": 30,
+        "endLine": 15,
+        "endChar": 31
+      },
+      "revId": "11a5983b45519daa7e20af3743cd34ae659fc08c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
