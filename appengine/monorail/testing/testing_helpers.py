@@ -8,6 +8,7 @@ from __future__ import division
 from __future__ import absolute_import
 
 import email
+from six.moves import urllib
 
 from framework import emailfmt
 from framework import framework_bizobj
@@ -70,7 +71,7 @@ def MakeMonorailRequest(*args, **kwargs):
 
 
 def GetRequestObjects(
-    headers=None, path='/', params=None, payload=None, user_info=None,
+    headers=None, path='/', params=None, user_info=None,
     project=None, method='GET', perms=None, services=None, hotlist=None):
   """Make fake request and MonorailRequest objects for testing.
 
@@ -97,9 +98,7 @@ def GetRequestObjects(
 
   headers.setdefault('Host', DEFAULT_HOST)
   post_items=None
-  if method == 'POST' and payload:
-    post_items = payload
-  elif method == 'POST' and params:
+  if method == 'POST' and params:
     post_items = params
 
   if not services:
@@ -119,6 +118,26 @@ def GetRequestObjects(
       request, services, do_user_lookups=False)
   mr.auth.user_pb = user_pb2.MakeUser(0)
   return request, mr
+
+
+class RequestStub(object):
+  """Stub Flask Request object.
+
+  Implements all fields used in ParseFlaskRequest()."""
+
+  def __init__(self, path, headers=None, values=None):
+    self.scheme ='http'
+    self.host = 'localhost:80'
+    self.host_url = 'http://localhost:80/'
+    self.base_url = 'http://localhost:80' + path
+    self.url = 'http://localhost:80' + path
+
+    #self.headers = headers or {}
+    self.values = values or {}
+    self.values = {
+        key: urllib.parse.unquote_plus(value)
+        for key, value in self.values.items()
+    }
 
 
 class Blank(object):
