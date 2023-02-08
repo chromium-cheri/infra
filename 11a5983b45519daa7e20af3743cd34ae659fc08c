@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0421aefa_02c80f82",
+        "filename": "go/src/infra/experimental/buildwheel/BUILD",
+        "patchSetId": 20
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1563642
+      },
+      "writtenOn": "2023-02-08T20:48:51Z",
+      "side": 1,
+      "message": "I took a look through chromium source, but I wasn\u0027t able to find code that auto-detects a change in the `.proto`  file and generates an update. Was there a specific example you had in mind?\n\nFor now I\u0027ve removed the BUILD file and will just manually generate for updates - if that sounds ok?",
+      "parentUuid": "0bb23ece_9032834c",
+      "revId": "11a5983b45519daa7e20af3743cd34ae659fc08c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "467a8a56_fc7dfeec",
         "filename": "go/src/infra/experimental/buildwheel/build_wheels_main.go",
         "patchSetId": 20
@@ -31,6 +49,24 @@
       "writtenOn": "2023-02-08T04:38:28Z",
       "side": 1,
       "message": "To reduce duplication here, I\u0027d do something like:\n\nexecutor func(*exec.Cmd) \u003d nil\nif input.ExperimentalDryrun {\n  executor \u003d CreateDryRunExecutor(true)\n}\nreturn RunDockerBuild(ctx, userArgs, state, executor)",
+      "revId": "11a5983b45519daa7e20af3743cd34ae659fc08c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abe317fd_dff51f3a",
+        "filename": "go/src/infra/experimental/buildwheel/build_wheels_main.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1563642
+      },
+      "writtenOn": "2023-02-08T20:48:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "467a8a56_fc7dfeec",
       "revId": "11a5983b45519daa7e20af3743cd34ae659fc08c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a025020_01fe5fe8",
+        "filename": "go/src/infra/experimental/buildwheel/build_wheels_test.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1563642
+      },
+      "writtenOn": "2023-02-08T20:48:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ad1ada8_7de13ccf",
+      "revId": "11a5983b45519daa7e20af3743cd34ae659fc08c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d94d26ed_480de1ef",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f8173df_23a33473",
+        "filename": "go/src/infra/experimental/buildwheel/inputprops.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1563642
+      },
+      "writtenOn": "2023-02-08T20:48:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d94d26ed_480de1ef",
+      "revId": "11a5983b45519daa7e20af3743cd34ae659fc08c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39bf6e53_64e04332",
@@ -82,6 +154,30 @@
       "writtenOn": "2023-02-08T04:38:28Z",
       "side": 1,
       "message": "missing space after \u0027\u003d\u0027\n\nAlso proto style is usually like experimental_dryrun",
+      "range": {
+        "startLine": 15,
+        "startChar": 30,
+        "endLine": 15,
+        "endChar": 31
+      },
+      "revId": "11a5983b45519daa7e20af3743cd34ae659fc08c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b917513_aac402df",
+        "filename": "go/src/infra/experimental/buildwheel/inputprops.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1563642
+      },
+      "writtenOn": "2023-02-08T20:48:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39bf6e53_64e04332",
       "range": {
         "startLine": 15,
         "startChar": 30,
