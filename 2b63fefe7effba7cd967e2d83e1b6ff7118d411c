@@ -87,6 +87,24 @@
       "parentUuid": "d72a1812_13cf212b",
       "revId": "2b63fefe7effba7cd967e2d83e1b6ff7118d411c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3488b0a4_21da4ce8",
+        "filename": "go/src/infra/libs/cipkg/builtins/cipd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-02-08T03:13:49Z",
+      "side": 1,
+      "message": "Ah, ok. Well the same is true either way for integer values, I guess, it will filter any that we want to explicitly set to 0.\n\nI suppose a more correct solution would be to have some way to represent \"not set\" that is distinct from the type\u0027s zero value.",
+      "parentUuid": "d6afb736_42ef8d1d",
+      "revId": "2b63fefe7effba7cd967e2d83e1b6ff7118d411c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
