@@ -22,8 +22,6 @@ import werkzeug
 from google.appengine.api import oauth
 from google.appengine.api import users
 
-import webapp2
-
 from framework import exceptions
 from framework import monorailrequest
 from framework import permissions
@@ -170,78 +168,83 @@ class MonorailRequestUnitTest(unittest.TestCase):
 
   def testGetIntListParam_NoParam(self):
     mr = monorailrequest.MonorailRequest(self.services)
-    mr.ParseRequest(webapp2.Request.blank('servlet'), self.services)
+    mr.ParseFlaskRequest(testing_helpers.RequestStub('servlet'), self.services)
     self.assertEqual(mr.GetIntListParam('ids'), None)
     self.assertEqual(mr.GetIntListParam('ids', default_value=['test']),
                       ['test'])
 
   def testGetIntListParam_OneValue(self):
     mr = monorailrequest.MonorailRequest(self.services)
-    mr.ParseRequest(webapp2.Request.blank('servlet?ids=11'), self.services)
+    request = testing_helpers.RequestStub('servlet', values={'ids': '11'})
+    mr.ParseFlaskRequest(request, self.services)
     self.assertEqual(mr.GetIntListParam('ids'), [11])
     self.assertEqual(mr.GetIntListParam('ids', default_value=['test']),
                       [11])
 
   def testGetIntListParam_MultiValue(self):
     mr = monorailrequest.MonorailRequest(self.services)
-    mr.ParseRequest(
-        webapp2.Request.blank('servlet?ids=21,22,23'), self.services)
+    request = testing_helpers.RequestStub('servlet', values={'ids': '21,22,23'})
+    mr.ParseFlaskRequest(request, self.services)
     self.assertEqual(mr.GetIntListParam('ids'), [21, 22, 23])
     self.assertEqual(mr.GetIntListParam('ids', default_value=['test']),
                       [21, 22, 23])
 
   def testGetIntListParam_BogusValue(self):
     mr = monorailrequest.MonorailRequest(self.services)
+    request = testing_helpers.RequestStub(
+        'servlet', values={'ids': 'not_an_int'})
     with self.assertRaises(exceptions.InputException):
-      mr.ParseRequest(
-          webapp2.Request.blank('servlet?ids=not_an_int'), self.services)
+      mr.ParseFlaskRequest(request, self.services)
 
   def testGetIntListParam_Malformed(self):
     mr = monorailrequest.MonorailRequest(self.services)
+    request = testing_helpers.RequestStub('servlet', values={'ids': '31,32,,'})
     with self.assertRaises(exceptions.InputException):
-      mr.ParseRequest(
-          webapp2.Request.blank('servlet?ids=31,32,,'), self.services)
+      mr.ParseFlaskRequest(request, self.services)
 
   def testDefaultValuesNoUrl(self):
     """If request has no param, default param values should be used."""
     mr = monorailrequest.MonorailRequest(self.services)
-    mr.ParseRequest(webapp2.Request.blank('servlet'), self.services)
+    mr.ParseFlaskRequest(testing_helpers.RequestStub('servlet'), self.services)
     self.assertEqual(mr.GetParam('r', 3), 3)
     self.assertEqual(mr.GetIntParam('r', 3), 3)
     self.assertEqual(mr.GetPositiveIntParam('r', 3), 3)
     self.assertEqual(mr.GetIntListParam('r', [3, 4]), [3, 4])
 
   def _MRWithMockRequest(
-      self, path, headers=None, *mr_args, **mr_kwargs):
-    request = webapp2.Request.blank(path, headers=headers)
+      self, path, headers=None, values=None, *mr_args, **mr_kwargs):
+    request = testing_helpers.RequestStub(path, headers=headers, values=values)
     mr = monorailrequest.MonorailRequest(self.services, *mr_args, **mr_kwargs)
-    mr.ParseRequest(request, self.services)
+    mr.ParseFlaskRequest(request, self.services)
     return mr
 
   def testParseQueryParameters(self):
     mr = self._MRWithMockRequest(
-        '/p/proj/issues/list?q=foo+OR+bar&num=50')
+        '/p/proj/issues/list', values={'q': 'foo+OR+bar', 'num': '50'})
     self.assertEqual('foo OR bar', mr.query)
     self.assertEqual(50, mr.num)
 
   def testParseQueryParameters_ModeMissing(self):
     mr = self._MRWithMockRequest(
-        '/p/proj/issues/list?q=foo+OR+bar&num=50')
+        '/p/proj/issues/list', values={'q': 'foo+OR+bar', 'num': '50'})
     self.assertEqual('list', mr.mode)
 
   def testParseQueryParameters_ModeList(self):
     mr = self._MRWithMockRequest(
-        '/p/proj/issues/list?q=foo+OR+bar&num=50&mode=')
+        '/p/proj/issues/list',
+        values={'q': 'foo+OR+bar', 'num': '50', 'mode': ''})
     self.assertEqual('list', mr.mode)
 
   def testParseQueryParameters_ModeGrid(self):
     mr = self._MRWithMockRequest(
-        '/p/proj/issues/list?q=foo+OR+bar&num=50&mode=grid')
+        '/p/proj/issues/list',
+        values={'q': 'foo+OR+bar', 'num': '50', 'mode': 'grid'})
     self.assertEqual('grid', mr.mode)
 
   def testParseQueryParameters_ModeChart(self):
     mr = self._MRWithMockRequest(
-        '/p/proj/issues/list?q=foo+OR+bar&num=50&mode=chart')
+        '/p/proj/issues/list',
+        values={'q': 'foo+OR+bar', 'num': '50', 'mode': 'chart'})
     self.assertEqual('chart', mr.mode)
 
   def testParseRequest_Scheme(self):
@@ -249,13 +252,10 @@ class MonorailRequestUnitTest(unittest.TestCase):
     self.assertEqual('http', mr.request.scheme)
 
   def testParseRequest_HostportAndCurrentPageURL(self):
-    mr = self._MRWithMockRequest('/p/proj/', headers={
-        'Host': 'example.com',
-        'Cookie': 'asdf',
-        })
+    mr = self._MRWithMockRequest('/p/proj/')
     self.assertEqual('http', mr.request.scheme)
-    self.assertEqual('example.com', mr.request.host)
-    self.assertEqual('http://example.com/p/proj/', mr.current_page_url)
+    self.assertEqual('localhost:80', mr.request.host)
+    self.assertEqual('http://localhost:80/p/proj/', mr.current_page_url)
 
   def testParseRequest_ProjectFound(self):
     mr = self._MRWithMockRequest('/p/proj/')
@@ -584,10 +584,10 @@ class TestPermissionLookup(unittest.TestCase):
         email=lambda: email))
     self.mox.ReplayAll()
 
-    request = webapp2.Request.blank('/p/' + project_name)
+    request = testing_helpers.RequestStub('/p/' + project_name)
     mr = monorailrequest.MonorailRequest(self.services)
     with mr.profiler.Phase('parse user info'):
-      mr.ParseRequest(request, self.services)
+      mr.ParseFlaskRequest(request, self.services)
       print('mr.auth is %r' % mr.auth)
     return mr
 
