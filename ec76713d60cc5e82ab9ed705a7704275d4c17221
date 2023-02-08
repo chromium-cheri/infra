@@ -116,6 +116,30 @@
       },
       "revId": "ec76713d60cc5e82ab9ed705a7704275d4c17221",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2093ce3_0b9c0a29",
+        "filename": "go/src/infra/build/siso/toolsupport/shutil/split.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-08T05:02:25Z",
+      "side": 1,
+      "message": "It seems like readability may be a bit worse as we would need to expand this line into a for loop, unless we can import slices.Contains which may not be preferable as that is experimental (see https://stackoverflow.com/a/15323988):\n\n```go\nfor _, mc :\u003d range ShellMetachars {\n  if ch \u003d\u003d mc {\n    return nil, fmt.Errorf(\"...\")\n  }\n}\n```\n\nOr is there a better way of achieving this that I\u0027m not aware of?",
+      "parentUuid": "9183692e_1105fc43",
+      "range": {
+        "startLine": 79,
+        "startChar": 7,
+        "endLine": 79,
+        "endChar": 51
+      },
+      "revId": "ec76713d60cc5e82ab9ed705a7704275d4c17221",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
