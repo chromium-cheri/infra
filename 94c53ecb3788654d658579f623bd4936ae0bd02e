@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b600081_736ad643",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2023-02-08T17:11:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4556b501_3139e55b",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 69
+      },
+      "revId": "94c53ecb3788654d658579f623bd4936ae0bd02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d18bab3_9039e897",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-08T01:49:22Z",
       "side": 1,
       "message": "nit: keep the order the same. consider alphabetical order to also make it easier to generally be consistent",
+      "range": {
+        "startLine": 105,
+        "startChar": 72,
+        "endLine": 105,
+        "endChar": 84
+      },
+      "revId": "94c53ecb3788654d658579f623bd4936ae0bd02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "090276e3_96cca08d",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2023-02-08T17:11:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d18bab3_9039e897",
       "range": {
         "startLine": 105,
         "startChar": 72,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b23c62d_d1f3fd5a",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2023-02-08T17:11:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21806ae2_b23c6dfc",
+      "revId": "94c53ecb3788654d658579f623bd4936ae0bd02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f514e652_8ccb21f3",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-02-08T01:49:22Z",
       "side": 1,
       "message": "this should also be controlled by flag, maybe can reuse the same variable/flag\n\ne.g. rename to -trace-dest/target, either filename or address depending",
+      "range": {
+        "startLine": 317,
+        "startChar": 21,
+        "endLine": 317,
+        "endChar": 35
+      },
+      "revId": "94c53ecb3788654d658579f623bd4936ae0bd02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf9a25d9_fb935f86",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2023-02-08T17:11:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f514e652_8ccb21f3",
       "range": {
         "startLine": 317,
         "startChar": 21,
