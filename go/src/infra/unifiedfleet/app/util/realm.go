@@ -43,6 +43,8 @@ var SkipRealmsCheck = false
 
 // Browser-related consts
 const (
+	ChromiumPool       = "chromium"
+	ChromePool         = "chrome"
 	ChromiumNamePrefix = "chromium-"
 	ChromeNamePrefix   = "chrome-"
 )
@@ -189,6 +191,24 @@ func IsChromeLegacyHost(name string) bool {
 func IsChromiumLegacyHost(name string) bool {
 	if strings.HasPrefix(name, ChromiumNamePrefix) {
 		return true
+	}
+	return false
+}
+
+func IsInChromiumPool(pools []string) bool {
+	for _, p := range pools {
+		if p == ChromiumPool {
+			return true
+		}
+	}
+	return false
+}
+
+func IsInChromePool(pools []string) bool {
+	for _, p := range pools {
+		if p == ChromePool {
+			return true
+		}
 	}
 	return false
 }
