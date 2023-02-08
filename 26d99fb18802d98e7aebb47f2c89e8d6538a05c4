@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4008b23_4a095ce4",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-08T01:38:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca840616_ea9dc8ec",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 3
+      },
+      "revId": "26d99fb18802d98e7aebb47f2c89e8d6538a05c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e83c5f30_48065421",
@@ -112,6 +136,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b96c2b5f_b50ef9f4",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-08T01:38:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e83c5f30_48065421",
+      "revId": "26d99fb18802d98e7aebb47f2c89e8d6538a05c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99213fe9_50f1b8ff",
@@ -125,6 +167,24 @@
       "writtenOn": "2023-02-07T08:19:03Z",
       "side": 1,
       "message": "use cmp?\ngo/go-style/decisions#types-of-equality",
+      "revId": "26d99fb18802d98e7aebb47f2c89e8d6538a05c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d682b5c9_cfc6d032",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-08T01:38:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99213fe9_50f1b8ff",
       "revId": "26d99fb18802d98e7aebb47f2c89e8d6538a05c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -152,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8438ed3_db448e78",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-08T01:38:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7bf28b9_735c2320",
+      "range": {
+        "startLine": 104,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 13
+      },
+      "revId": "26d99fb18802d98e7aebb47f2c89e8d6538a05c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19c9de0f_bce55c0f",
@@ -169,6 +253,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f282fe8_f51a5609",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-08T01:38:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19c9de0f_bce55c0f",
+      "revId": "26d99fb18802d98e7aebb47f2c89e8d6538a05c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "670974f3_d2253ec5",
@@ -182,6 +284,24 @@
       "writtenOn": "2023-02-07T08:19:03Z",
       "side": 1,
       "message": "use %q ?\ngo/go-style/decisions#use-percent-q",
+      "revId": "26d99fb18802d98e7aebb47f2c89e8d6538a05c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "709bc161_4354d322",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-08T01:38:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "670974f3_d2253ec5",
       "revId": "26d99fb18802d98e7aebb47f2c89e8d6538a05c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
