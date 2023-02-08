@@ -33,6 +33,24 @@
       "message": "SGTM % recommend to add someone from hwtools team to make sure that 20s timeout is acceptable for calls beside download image to usb.",
       "revId": "a90786083f00cad9ba887bc42b216f0ca34e2b21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b954e035_67a6b7c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-08T17:21:57Z",
+      "side": 1,
+      "message": "I was chat with Keith and there is not clear answer in total. but usb controls needs 10+ seconds. so i set for now 20.",
+      "parentUuid": "af16c29e_ddac3f67",
+      "revId": "a90786083f00cad9ba887bc42b216f0ca34e2b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
