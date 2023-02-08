@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e2df254_cf405345",
+        "filename": "go/src/infra/build/siso/toolsupport/shutil/join.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-08T10:13:30Z",
+      "side": 1,
+      "message": "I added this clarification to the TODO below.",
+      "parentUuid": "a10e4ca4_67a0f99e",
+      "revId": "9f75e3b0705943c7a859bf08d226e03b3fff317c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39b45acb_1ae7b032",
@@ -143,6 +161,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c0aa2b4_8bca7c40",
+        "filename": "go/src/infra/build/siso/toolsupport/shutil/join.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-08T10:13:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5749dc73_5fd9e547",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "9f75e3b0705943c7a859bf08d226e03b3fff317c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76f16107_06fbd18e",
@@ -192,6 +234,24 @@
       "side": 1,
       "message": "I meant to move this check around L90.",
       "parentUuid": "fe58b954_6593d438",
+      "revId": "9f75e3b0705943c7a859bf08d226e03b3fff317c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75ae7262_da399c71",
+        "filename": "go/src/infra/build/siso/toolsupport/shutil/split.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-08T10:13:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17c11378_8dbacc4e",
       "revId": "9f75e3b0705943c7a859bf08d226e03b3fff317c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
