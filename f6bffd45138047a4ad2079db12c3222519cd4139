@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aec0a5bb_941e4e38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291807
+      },
+      "writtenOn": "2023-02-08T23:02:15Z",
+      "side": 1,
+      "message": "Isn\u0027t this needed by anyone flashing AP FW on the affected DUTs via Servo?\n\nIf so, I think this belongs at a lower layer, not in recovery automation code.  futility --servo should do the right thing automatically.",
+      "revId": "f6bffd45138047a4ad2079db12c3222519cd4139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71898eab_f457ada5",
         "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
         "patchSetId": 4
