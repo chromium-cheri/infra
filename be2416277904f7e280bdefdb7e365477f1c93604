@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd8afaac_97de734b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-02-08T21:29:44Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "be2416277904f7e280bdefdb7e365477f1c93604",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dba6c101_091593f9",
+        "filename": "go/src/infra/cmd/drone-agent/internal/tracing/tracing.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-02-08T21:29:44Z",
+      "side": 1,
+      "message": "recommend not keeping a global for the tracer, instead create the tracer in-line when used",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 10
+      },
+      "revId": "be2416277904f7e280bdefdb7e365477f1c93604",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "023c9ea7_cbdc5b6a",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-02-08T21:29:44Z",
+      "side": 1,
+      "message": "gRPC",
+      "range": {
+        "startLine": 92,
+        "startChar": 32,
+        "endLine": 92,
+        "endChar": 36
+      },
+      "revId": "be2416277904f7e280bdefdb7e365477f1c93604",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ab502c7_4ada4869",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-02-08T21:29:44Z",
+      "side": 1,
+      "message": "technically not gcp specific, e.g., could be OTel",
+      "range": {
+        "startLine": 101,
+        "startChar": 80,
+        "endLine": 101,
+        "endChar": 83
+      },
+      "revId": "be2416277904f7e280bdefdb7e365477f1c93604",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1cf2158_3cdc5957",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-02-08T21:29:44Z",
+      "side": 1,
+      "message": "suggest explicitly returning error (go convention)",
+      "revId": "be2416277904f7e280bdefdb7e365477f1c93604",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
