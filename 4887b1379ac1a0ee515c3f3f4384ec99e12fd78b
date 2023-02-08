@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fafa4ba7_00842be7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2023-02-08T18:57:04Z",
+      "side": 1,
+      "message": "Should this go with the rest of the CLs for the deployment or should this go separately?",
+      "revId": "4887b1379ac1a0ee515c3f3f4384ec99e12fd78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97ddacf4_d0bd2eca",
+        "filename": "appengine/monorail/framework/servlet.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2023-02-08T18:57:04Z",
+      "side": 1,
+      "message": "Is this a typo?",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 22
+      },
+      "revId": "4887b1379ac1a0ee515c3f3f4384ec99e12fd78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
