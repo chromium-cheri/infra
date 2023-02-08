@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d33d33f7_e325947b",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1314079
+      },
+      "writtenOn": "2023-02-08T11:04:12Z",
+      "side": 1,
+      "message": "src/chromiumos/tast/common/flashrom/flashrom_library.go;l\u003d407 work for you?\n\nWe wish to have all the flashrom subprocess in the one place. I am just not sure if infra can pull in modules in tast/common but if you know somewhere we can move it that allows both to use it we could potentially do that too.",
+      "range": {
+        "startLine": 279,
+        "startChar": 0,
+        "endLine": 288,
+        "endChar": 1
+      },
+      "revId": "f6bffd45138047a4ad2079db12c3222519cd4139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
