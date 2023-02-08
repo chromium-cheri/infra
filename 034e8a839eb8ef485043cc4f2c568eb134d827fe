@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5be8e1ad_e72a7480",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-08T05:07:59Z",
+      "side": 1,
+      "message": "Correct. `same with other infra tools with the same scopes` is more accurate.",
+      "parentUuid": "3a6aae65_1ea785cc",
+      "revId": "034e8a839eb8ef485043cc4f2c568eb134d827fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c64ddce2_680e3bb3",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-02-08T04:12:22Z",
       "side": 1,
       "message": "how to use it for googleapi\u0027s client ?\nhttps://pkg.go.dev/google.golang.org/api/option",
+      "revId": "034e8a839eb8ef485043cc4f2c568eb134d827fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7849e24a_b7559e3c",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-08T05:07:59Z",
+      "side": 1,
+      "message": "I thought siso\u0027s `ClientOptions` can be nil with ADC. \nAm I missing something?\nhttp://cs/chops_infra_internal/infra_internal/go/src/infra_internal/experimental/siso/auth/cred/cred.go;l\u003d72-74;rcl\u003d561de96267368286f333167ee912c3d1c0d47849\n\nNote that the luci/auth\u0027s Authenticator can provide tokenSource, too.\n\n```\ntok, err :\u003d a.TokenSource()\ncopt :\u003d option.WithTokenSource(tok)\n```",
+      "parentUuid": "c64ddce2_680e3bb3",
       "revId": "034e8a839eb8ef485043cc4f2c568eb134d827fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
