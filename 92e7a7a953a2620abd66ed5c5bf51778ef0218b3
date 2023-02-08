@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfb7b80c_30e757ca",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-08T04:01:03Z",
+      "side": 1,
+      "message": "I prefer bytes.Equal for []byte\n(or when type provides equality function/method) to cmp.",
+      "parentUuid": "2ef49e2d_bc4087b9",
+      "range": {
+        "startLine": 96,
+        "startChar": 5,
+        "endLine": 96,
+        "endChar": 8
+      },
+      "revId": "92e7a7a953a2620abd66ed5c5bf51778ef0218b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17b94bd4_3982edd5",
