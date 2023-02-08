@@ -22,6 +22,16 @@ import (
 	"go.chromium.org/luci/common/errors"
 )
 
+func IsCriticalPullCrash(code int) bool {
+	criticalCodes := []int{125} // Critical crash codes which should stop forward progress. Expand as needed.
+	for _, crashCode := range criticalCodes {
+		if crashCode == code {
+			return true
+		}
+	}
+	return false
+}
+
 // RunWithTimeout runs command with timeout limit.
 func RunWithTimeout(ctx context.Context, cmd *exec.Cmd, timeout time.Duration, block bool) (stdout string, stderr string, err error) {
 	log.Printf("Run cmd: %q", cmd)
