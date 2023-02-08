@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "84e05838_9df0be1f",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-08T05:18:19Z",
+      "side": 1,
+      "message": "\u003e yeah, when using ADC, no additional ClientOptions needed.\n\nOh, I see. \nThen, it needs to pass Authenticator. \nWill follow it up.",
+      "parentUuid": "6a4410e2_0d52ef55",
+      "revId": "034e8a839eb8ef485043cc4f2c568eb134d827fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7081498_43be3d75",
         "filename": "go/src/infra/build/siso/main.go",
         "patchSetId": 6
