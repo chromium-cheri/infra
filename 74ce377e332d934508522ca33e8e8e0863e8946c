@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b0a6321f_cfa5b706",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1101,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-02-08T21:09:24Z",
+      "side": 1,
+      "message": "want to check the XOR relationship (a host in pool:chromium but without chromium- prefix, or a host with chromium- prefix but not in pool:chromium)",
+      "parentUuid": "0c47db0b_7e7ae039",
+      "revId": "74ce377e332d934508522ca33e8e8e0863e8946c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a21a27d_ebfb526c",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2023-02-08T18:26:58Z",
       "side": 1,
       "message": "Same comment as above.",
+      "revId": "74ce377e332d934508522ca33e8e8e0863e8946c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adac10e8_677f1c40",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1104,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-02-08T21:09:24Z",
+      "side": 1,
+      "message": "^^",
+      "parentUuid": "5a21a27d_ebfb526c",
       "revId": "74ce377e332d934508522ca33e8e8e0863e8946c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b0b7882_6ca1b48d",
+        "filename": "go/src/infra/unifiedfleet/app/util/realm.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-02-08T21:09:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1fc247e_c51bd7c7",
+      "range": {
+        "startLine": 175,
+        "startChar": 29,
+        "endLine": 175,
+        "endChar": 36
+      },
+      "revId": "74ce377e332d934508522ca33e8e8e0863e8946c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1cfa7d4d_80ba0dbc",
@@ -75,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "079d9e6a_67a26f5e",
+        "filename": "go/src/infra/unifiedfleet/app/util/realm.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-02-08T21:09:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cfa7d4d_80ba0dbc",
+      "revId": "74ce377e332d934508522ca33e8e8e0863e8946c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2176df4a_b8a24a2e",
@@ -88,6 +166,24 @@
       "writtenOn": "2023-02-08T18:26:58Z",
       "side": 1,
       "message": "Nit: Can you please move the constants to the top the file for consistency.",
+      "revId": "74ce377e332d934508522ca33e8e8e0863e8946c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb2c4bb2_315323d7",
+        "filename": "go/src/infra/unifiedfleet/app/util/realm.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-02-08T21:09:24Z",
+      "side": 1,
+      "message": "done. Split it to another CL.",
+      "parentUuid": "2176df4a_b8a24a2e",
       "revId": "74ce377e332d934508522ca33e8e8e0863e8946c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
