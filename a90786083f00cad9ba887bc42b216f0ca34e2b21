@@ -16,6 +16,23 @@
       "message": "Garry Assign to you as you most experience with servod calls timeouts",
       "revId": "a90786083f00cad9ba887bc42b216f0ca34e2b21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af16c29e_ddac3f67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-02-08T06:30:33Z",
+      "side": 1,
+      "message": "SGTM % recommend to add someone from hwtools team to make sure that 20s timeout is acceptable for calls beside download image to usb.",
+      "revId": "a90786083f00cad9ba887bc42b216f0ca34e2b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
