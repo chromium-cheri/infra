@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "908a3916_50a8bd1d",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-08T02:00:30Z",
+      "side": 1,
+      "message": "Its value will be ignored anyway. As https://pkg.go.dev/go.chromium.org/luci/auth#Options says, it is `Used only when ActAsServiceAccount and ActViaLUCIRealm are set.`.\n\nLUCI Token Server will be hit only if you configure ActAsServiceAccount and ActViaLUCIRealm to impersonate a service account using LUCI realms ACLs for authorization. You aren\u0027t doing that, LUCI Token Server will not be used.",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 30
+      },
+      "revId": "4373a3d5ee94d2b290d4501046ce2f94f1639c59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5ca88d5_af0424e8",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-08T02:00:30Z",
+      "side": 1,
+      "message": "The common pattern used in other tools is to expose `auth-login` subcommand which performs the login flow with the correct set of scopes. For tools that use LUCI libraries it is a few lines of code to register existing subcommands: https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/cmd/cloudbuildhelper/main.go;l\u003d56?q\u003dcloudbuildhelper%2Fmain.go\u0026ss\u003dchromium\n\nYou can leave instructions to call `luci-auth login` or you can add your own siso subcommand (if it supports them) that does essentially this https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/auth/client/authcli/authcli.go;l\u003d347?q\u003dSubcommandLogin\u0026ss\u003dchromium (i.e. `auth.NewAuthenticator(ctx, auth.InteractiveLogin, opts).Login()`). It will launch the exact same login flow as `luci-auth login` does.",
+      "range": {
+        "startLine": 49,
+        "startChar": 14,
+        "endLine": 49,
+        "endChar": 80
+      },
+      "revId": "4373a3d5ee94d2b290d4501046ce2f94f1639c59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
