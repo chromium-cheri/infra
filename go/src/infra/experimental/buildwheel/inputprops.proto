@@ -1,0 +1,16 @@
+// inputpropos.proto
+// Proto message corresponding to input properties of the build_wheels recipe.
+
+syntax = "proto3";
+
+package main;
+
+option go_package = "infra/go/src/infra/experimental/buildwheel";
+
+message InputProps {
+    repeated string platforms = 1;
+    bool dryrun = 2;
+    bool rebuild = 3;
+    bool experimental = 4;
+    bool experimentalDryrun =5;
+}
