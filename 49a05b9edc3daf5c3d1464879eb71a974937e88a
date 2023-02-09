@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e50a6cfe_df0dee65",
+        "filename": "go/src/infra/tools/result_adapter/cmd_skylab_test_runner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-02-09T03:39:32Z",
+      "side": 1,
+      "message": "The skylab_test_runner.go and tast.go are the major adapters so most of the processing logic should be moved there, so that it\u0027s convenient to manage all the parsing and processing logics in one place. The cmd_xxx.go is mainly to manage the CLI execution.\n\nYou may pass the `r.testMetadataFile` to the adapter file via the ToProto method. Similar to the `ToProtos` method in tast.go.",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 2
+      },
+      "revId": "49a05b9edc3daf5c3d1464879eb71a974937e88a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8c3ae3e_1db43856",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-02-09T03:39:32Z",
+      "side": 1,
+      "message": "nit: add examples for these fields?",
+      "range": {
+        "startLine": 168,
+        "startChar": 7,
+        "endLine": 168,
+        "endChar": 24
+      },
+      "revId": "49a05b9edc3daf5c3d1464879eb71a974937e88a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fcccff2_65d2b94e",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-02-09T03:39:32Z",
+      "side": 1,
+      "message": "Pass a pointer instead of the struct?",
+      "range": {
+        "startLine": 173,
+        "startChar": 22,
+        "endLine": 173,
+        "endChar": 42
+      },
+      "revId": "49a05b9edc3daf5c3d1464879eb71a974937e88a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a319ad2_37bd0dd5",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-02-09T03:39:32Z",
+      "side": 1,
+      "message": "nit: prefer to check if info is nil or not and return early. Then we don\u0027t need to maintain the large block.",
+      "range": {
+        "startLine": 176,
+        "startChar": 1,
+        "endLine": 176,
+        "endChar": 17
+      },
+      "revId": "49a05b9edc3daf5c3d1464879eb71a974937e88a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c87daed_6f364c24",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-02-09T03:39:32Z",
+      "side": 1,
+      "message": "Is it possible to create a new helper method to reduce the duplicate code, e.g. appendTags/appendStrings?",
+      "range": {
+        "startLine": 178,
+        "startChar": 3,
+        "endLine": 185,
+        "endChar": 5
+      },
+      "revId": "49a05b9edc3daf5c3d1464879eb71a974937e88a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
