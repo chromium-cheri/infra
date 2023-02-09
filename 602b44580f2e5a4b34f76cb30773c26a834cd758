@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d01a2c2b_d5c4b5cb",
+        "filename": "go/src/infra/cros/recovery/internal/components/servo/servo_uart_logs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-02-09T19:39:07Z",
+      "side": 1,
+      "message": "\u003e \"standart\" is a possible misspelling of \"standard\".\n\nPlease fix.",
+      "parentUuid": "5de20fc6_c40b563f",
+      "range": {
+        "startLine": 128,
+        "startChar": 22,
+        "endLine": 128,
+        "endChar": 30
+      },
+      "revId": "602b44580f2e5a4b34f76cb30773c26a834cd758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b612ae3_905e0665",
         "filename": "go/src/infra/cros/recovery/internal/execs/servo/servod_uart_execs.go",
         "patchSetId": 1
@@ -60,6 +84,30 @@
       "writtenOn": "2023-02-09T19:26:59Z",
       "side": 1,
       "message": "nit: check copywright years in all of the files.",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "602b44580f2e5a4b34f76cb30773c26a834cd758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ece567a_4b733d58",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servod_uart_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-02-09T19:39:07Z",
+      "side": 1,
+      "message": "`// Copyright 2023 The Chromium OS Authors` -\u003e New format",
+      "parentUuid": "9b612ae3_905e0665",
       "range": {
         "startLine": 1,
         "startChar": 13,
