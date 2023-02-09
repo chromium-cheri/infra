@@ -130,7 +130,11 @@ CIPD_PACKAGE_BUILDERS = {
         # NOTE: Mac packages need to be codesigned and so can ONLY be packaged
         # on Mac.
         'native:legacy',  # ~150 sec
-        'darwin-arm64',  # ~60 sec
+    ],
+    'infra-packager-mac-arm64': [
+        # NOTE: Mac packages need to be codesigned and so can ONLY be packaged
+        # on Mac.
+        'native',  # ~150 sec
     ],
     'infra-packager-win-64': [
         'native',  # ~60 sec
@@ -146,7 +150,11 @@ CIPD_PACKAGE_BUILDERS = {
         # NOTE: Mac packages need to be codesigned and so can ONLY be packaged
         # on Mac.
         'native:legacy',  # ~40 sec
-        'darwin-arm64',  # ~30 sec
+    ],
+    'infra-internal-packager-mac-arm64': [
+        # NOTE: Mac packages need to be codesigned and so can ONLY be packaged
+        # on Mac.
+        'native',  # ~40 sec
     ],
     'infra-internal-packager-win-64': [
         'native',  # ~60 sec
