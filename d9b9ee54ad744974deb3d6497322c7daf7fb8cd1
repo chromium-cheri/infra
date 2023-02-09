@@ -81,6 +81,30 @@
       },
       "revId": "d9b9ee54ad744974deb3d6497322c7daf7fb8cd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a472fca9_c359f26c",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/asset/add_asset.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-02-09T21:35:53Z",
+      "side": 1,
+      "message": "Spoke too soon 😞",
+      "parentUuid": "d455fbea_7ada805a",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 51
+      },
+      "revId": "d9b9ee54ad744974deb3d6497322c7daf7fb8cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
