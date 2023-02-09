@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0341b201_33e4b091",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-09T02:51:52Z",
+      "side": 1,
+      "message": "Technically, the error comes from io.Copy().\n\nSo, it may also return error from the destination.\nhttps://cs.opensource.google/go/go/+/refs/tags/go1.19:src/io/io.go;l\u003d430-445;drc\u003d1a09d57de58a90987789ef637083aac21533eeb7\n\nBut, I also noticed that Hash `never returns an error`.\nhttps://pkg.go.dev/hash#Hash\n\nThere is an error for mismatch between # of reads and # of writes.\nBut in practice, should be fine to ignore this case?",
+      "parentUuid": "513ff505_f042ff93",
+      "revId": "cf319c2c9959ab20d6dff54e1c1817e8bfba77f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "282f5389_ea9749fa",
