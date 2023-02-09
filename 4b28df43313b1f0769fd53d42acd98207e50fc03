@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61128427_11d0a17b",
+        "filename": "build/packages/cros_support.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-02-09T19:35:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bcc0f52_cf58d33a",
+      "revId": "4b28df43313b1f0769fd53d42acd98207e50fc03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67a790e5_9179d1ad",
@@ -143,6 +161,30 @@
       "side": 1,
       "message": "Yes, still not meant for use outside of recipes.",
       "parentUuid": "67a790e5_9179d1ad",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 57
+      },
+      "revId": "4b28df43313b1f0769fd53d42acd98207e50fc03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82350fd7_8115fc13",
+        "filename": "go/src/infra/cros/support/README.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-02-09T19:35:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ab58e73_20ee099c",
       "range": {
         "startLine": 2,
         "startChar": 0,
