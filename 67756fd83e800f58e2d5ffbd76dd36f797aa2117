@@ -1,6 +1,30 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c22c4f1a_8f4197d9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-02-09T22:13:28Z",
+      "side": 1,
+      "message": "\u003e \"refrencing\" is a possible misspelling of \"referencing\".\n\nPlease fix.",
+      "parentUuid": "38596870_da1559ed",
+      "range": {
+        "startLine": 19,
+        "startChar": 6,
+        "endLine": 19,
+        "endChar": 16
+      },
+      "revId": "67756fd83e800f58e2d5ffbd76dd36f797aa2117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "612b688e_c9ec3729",
@@ -32,6 +56,54 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "612b688e_c9ec3729",
+      "revId": "67756fd83e800f58e2d5ffbd76dd36f797aa2117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50fdda25_06adcf5e",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/examples/process_customizations.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-02-09T22:13:28Z",
+      "side": 1,
+      "message": "\u003e \"refrence\" is a possible misspelling of \"reference\".\n\nPlease fix.",
+      "parentUuid": "fbb94a18_f22ad3fc",
+      "range": {
+        "startLine": 89,
+        "startChar": 49,
+        "endLine": 89,
+        "endChar": 57
+      },
+      "revId": "67756fd83e800f58e2d5ffbd76dd36f797aa2117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80b2fa22_15384407",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/online_windows_customization.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-02-09T22:13:28Z",
+      "side": 1,
+      "message": "\u003e \"aleady\" is a possible misspelling of \"already\".\n\nPlease fix.",
+      "parentUuid": "2da2aed2_8a7ba5a4",
+      "range": {
+        "startLine": 249,
+        "startChar": 28,
+        "endLine": 249,
+        "endChar": 34
+      },
       "revId": "67756fd83e800f58e2d5ffbd76dd36f797aa2117",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
