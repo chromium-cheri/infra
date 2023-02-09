@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "043e8982_1f36f214",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1563642
+      },
+      "writtenOn": "2023-02-09T02:44:46Z",
+      "side": 1,
+      "message": "Resolved with `go generate protoc` in `gen.go` as discussed :3",
+      "revId": "11a5983b45519daa7e20af3743cd34ae659fc08c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bb23ece_9032834c",
@@ -32,6 +49,24 @@
       "side": 1,
       "message": "I took a look through chromium source, but I wasn\u0027t able to find code that auto-detects a change in the `.proto`  file and generates an update. Was there a specific example you had in mind?\n\nFor now I\u0027ve removed the BUILD file and will just manually generate for updates - if that sounds ok?",
       "parentUuid": "0bb23ece_9032834c",
+      "revId": "11a5983b45519daa7e20af3743cd34ae659fc08c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f12d3b0e_841f90b4",
+        "filename": "go/src/infra/experimental/buildwheel/BUILD",
+        "patchSetId": 20
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1563642
+      },
+      "writtenOn": "2023-02-09T02:44:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0421aefa_02c80f82",
       "revId": "11a5983b45519daa7e20af3743cd34ae659fc08c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
