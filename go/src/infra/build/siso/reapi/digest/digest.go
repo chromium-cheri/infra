@@ -9,11 +9,16 @@
 package digest
 
 import (
+	"bytes"
+	"context"
 	"crypto/sha256"
 	"encoding/hex"
 	"fmt"
+	"io"
+	"os"
 
 	rpb "github.com/bazelbuild/remote-apis/build/bazel/remote/execution/v2"
+	"google.golang.org/protobuf/proto"
 )
 
 // Empty is a digest of empty content.
@@ -33,6 +38,19 @@ func ofBytes(b []byte) Digest {
 		Hash:      hex.EncodeToString(h.Sum(nil)),
 		SizeBytes: int64(len(b)),
 	}
+}
+
+// fromReader creates a Digest from io.Reader.
+func fromReader(r io.Reader) (Digest, error) {
+	h := sha256.New()
+	n, err := io.Copy(h, r)
+	if err != nil {
+		return Digest{}, err
+	}
+	return Digest{
+		Hash:      hex.EncodeToString(h.Sum(nil)),
+		SizeBytes: n,
+	}, nil
 }
 
 // FromProto converts from digest proto.
@@ -68,4 +86,148 @@ func (d Digest) String() string {
 		return ""
 	}
 	return fmt.Sprintf("%s/%d", d.Hash, d.SizeBytes)
+}
+
+// Source is the interface that opens a data source.
+// It can be remote or local source.
+// If this interface is implemented based on gRPC streaming for remote sources,
+// the caller may need to retry Open/Read/Close in addition.
+type Source interface {
+	// Open returns io.ReadCloser of the source.
+	Open(context.Context) (io.ReadCloser, error)
+
+	// String returns the name of the data source.
+	String() string
+}
+
+// Data is the interface that wraps Source with Digest.
+type Data interface {
+	// Digest returns the digest of the content.
+	Digest() Digest
+
+	Source
+}
+
+// data implements Data interface.
+type data struct {
+	digest Digest
+	source Source
+}
+
+// New creates data from source and digest.
+func New(src Source, d Digest) Data {
+	return data{
+		digest: d,
+		source: src,
+	}
+}
+
+func (d data) Digest() Digest {
+	return d.digest
+}
+
+// Open opens the data source.
+func (d data) Open(ctx context.Context) (io.ReadCloser, error) {
+	return d.source.Open(ctx)
+}
+
+// String return the digest and the source in string format.
+func (d data) String() string {
+	return fmt.Sprintf("%v %v", d.digest, d.source)
+}
+
+// DataToBytes returns byte values from a Data.
+// Note that it reads all content. It should not be used for large blob.
+func DataToBytes(ctx context.Context, d Data) ([]byte, error) {
+	f, err := d.Open(ctx)
+	if err != nil {
+		return nil, err
+	}
+	defer f.Close()
+	return io.ReadAll(f)
+}
+
+// FromProtoMessage creates Data from proto message.
+func FromProtoMessage(m proto.Message) (Data, error) {
+	b, err := proto.Marshal(m)
+	if err != nil {
+		return nil, err
+	}
+	return FromBytes(fmt.Sprintf("%T", m), b), nil
+}
+
+// FromBytes creates data from raw byte values.
+func FromBytes(name string, b []byte) Data {
+	return data{
+		digest: ofBytes(b),
+		source: byteSource{name: name, b: b},
+	}
+}
+
+// byteSource implements Source for in-memory source with raw byte values.
+type byteSource struct {
+	name string
+	b    []byte
+}
+
+func (b byteSource) Open(ctx context.Context) (io.ReadCloser, error) {
+	return io.NopCloser(bytes.NewReader(b.b)), nil
+}
+
+func (b byteSource) String() string {
+	return b.name
+}
+
+// FromLocalFile creates Data from local file source.
+func FromLocalFile(ctx context.Context, src LocalFileSource) (Data, error) {
+	f, err := src.Open(ctx)
+	if err != nil {
+		return nil, err
+	}
+	defer f.Close()
+	d, err := fromReader(f)
+	if err != nil {
+		return nil, err
+	}
+	return data{
+		digest: d,
+		source: src,
+	}, nil
+}
+
+// LocalFileSource is a source for local file.
+type LocalFileSource struct {
+	Fname string
+	// TODO(b/266518906): add IOMetrics.
+	// IOMetrics *iometrics.IOMetrics
+}
+
+type localFile struct {
+	*os.File
+	// TODO(b/266518906): add IOMetrics.
+	// m *iometrics.IOMetrics
+	n int
+}
+
+// Read reads the content of the local file.
+func (f *localFile) Read(buf []byte) (int, error) {
+	n, err := f.File.Read(buf)
+	f.n += n
+	return n, err
+}
+
+// Close closes the local file.
+func (f *localFile) Close() error {
+	return f.File.Close()
+}
+
+// Open opens local file.
+func (s LocalFileSource) Open(ctx context.Context) (io.ReadCloser, error) {
+	r, err := os.Open(s.Fname)
+	return &localFile{File: r}, err
+}
+
+// String returns the source name with "file://" prefix.
+func (s LocalFileSource) String() string {
+	return fmt.Sprintf("file://%s", s.Fname)
 }
