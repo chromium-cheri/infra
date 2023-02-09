@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "46528134_192c5516",
+        "filename": "go/src/infra/build/siso/toolsupport/makeutil/deps.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-09T08:34:12Z",
+      "side": 1,
+      "message": "Please add a license header.",
+      "revId": "2c088a889edbed14f8af808b0489d92be72d9605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8dcc6bf9_7763b222",
         "filename": "go/src/infra/build/siso/toolsupport/makeutil/deps.go",
         "patchSetId": 5
@@ -14,6 +31,24 @@
       "writtenOn": "2023-02-09T08:22:23Z",
       "side": 1,
       "message": "add test?",
+      "revId": "2c088a889edbed14f8af808b0489d92be72d9605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c54e312_d2a0b5e4",
+        "filename": "go/src/infra/build/siso/toolsupport/makeutil/deps.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-09T08:34:12Z",
+      "side": 1,
+      "message": "+1 at least for `ParseDeps`.",
+      "parentUuid": "8dcc6bf9_7763b222",
       "revId": "2c088a889edbed14f8af808b0489d92be72d9605",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -36,6 +71,75 @@
         "startChar": 13,
         "endLine": 31,
         "endChar": 18
+      },
+      "revId": "2c088a889edbed14f8af808b0489d92be72d9605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b5afe39_fbb41d4a",
+        "filename": "go/src/infra/build/siso/toolsupport/makeutil/deps.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-09T08:34:12Z",
+      "side": 1,
+      "message": "nit:\nI\u0027m curious if it\u0027s worth retrieving output.",
+      "range": {
+        "startLine": 34,
+        "startChar": 5,
+        "endLine": 34,
+        "endChar": 11
+      },
+      "revId": "2c088a889edbed14f8af808b0489d92be72d9605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0e8b6bd_1134959b",
+        "filename": "go/src/infra/build/siso/toolsupport/makeutil/deps.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-09T08:34:12Z",
+      "side": 1,
+      "message": "I prefer `in` or `inputs`.",
+      "range": {
+        "startLine": 47,
+        "startChar": 5,
+        "endLine": 47,
+        "endChar": 8
+      },
+      "revId": "2c088a889edbed14f8af808b0489d92be72d9605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e46f2b3_299a15da",
+        "filename": "go/src/infra/build/siso/toolsupport/makeutil/deps.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-09T08:34:12Z",
+      "side": 1,
+      "message": "`for len(s) \u003e 0` is bit simpler?",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 3
       },
       "revId": "2c088a889edbed14f8af808b0489d92be72d9605",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
