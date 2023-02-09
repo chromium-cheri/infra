@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0babcdcd_9a112e16",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1136059
+      },
+      "writtenOn": "2023-02-09T19:26:59Z",
+      "side": 1,
+      "message": "nit: replace \"capturing\" with \"capture\" everywhere.",
+      "range": {
+        "startLine": 172,
+        "startChar": 16,
+        "endLine": 172,
+        "endChar": 25
+      },
+      "revId": "602b44580f2e5a4b34f76cb30773c26a834cd758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c76bc80_7849439f",
+        "filename": "go/src/infra/cros/recovery/internal/components/servo/servo_uart_logs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1136059
+      },
+      "writtenOn": "2023-02-09T19:26:59Z",
+      "side": 1,
+      "message": "validConsoles",
+      "range": {
+        "startLine": 33,
+        "startChar": 5,
+        "endLine": 33,
+        "endChar": 20
+      },
+      "revId": "602b44580f2e5a4b34f76cb30773c26a834cd758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b612ae3_905e0665",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servod_uart_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1136059
+      },
+      "writtenOn": "2023-02-09T19:26:59Z",
+      "side": 1,
+      "message": "nit: check copywright years in all of the files.",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "602b44580f2e5a4b34f76cb30773c26a834cd758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
