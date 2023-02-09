@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc0ea66d_92578469",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-02-09T21:32:00Z",
+      "side": 1,
+      "message": "Ack. I\u0027d like to submit the first four CLs in the chain together (up to here: https://chromium-review.googlesource.com/c/infra/infra/+/4225051/6?usp\u003drelated-change), then test them as a unit. Once approved, I will merge all of them and then let you know",
+      "parentUuid": "1d81dfb5_ea2016a4",
+      "revId": "d9b9ee54ad744974deb3d6497322c7daf7fb8cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a9db8d7_516ac360",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-02-09T21:27:52Z",
       "side": 1,
       "message": "I think you\u0027ll need this for partner namespace too. Right?",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 51
+      },
+      "revId": "d9b9ee54ad744974deb3d6497322c7daf7fb8cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d455fbea_7ada805a",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/asset/add_asset.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-02-09T21:32:00Z",
+      "side": 1,
+      "message": "yea. this is addressed in the next CL in chain\n\nthis CL- adds the *ability* of shivas commands to specify which namespaces they will accept, and what the default should be. this should be a no-op in terms of actual shivas behavior \n\nnext 2 CLs- uses that ability in asset, dut commands to include partner and os namespaces. those CLs are where we remove this hardcoding",
+      "parentUuid": "5a9db8d7_516ac360",
       "range": {
         "startLine": 107,
         "startChar": 0,
