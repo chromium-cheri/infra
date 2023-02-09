@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4f9231e_4f31ec34",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-02-09T21:38:54Z",
+      "side": 1,
+      "message": "Make it easier to find the last execution of a particular action in a plan.\n\nRemove the forgiven tally; it is redundant since we already store whether actions are allow-fail or not.\n\nMake the execution time more detailed; store it as seconds.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 65
+      },
+      "revId": "eefad6d68d3a080bef25fa59b926571fe5264c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5132daa_9b5cfbee",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-02-09T21:38:54Z",
+      "side": 1,
+      "message": "This cast is not necessary.",
+      "range": {
+        "startLine": 94,
+        "startChar": 21,
+        "endLine": 94,
+        "endChar": 26
+      },
+      "revId": "eefad6d68d3a080bef25fa59b926571fe5264c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae6ff445_f477d321",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-02-09T21:38:54Z",
+      "side": 1,
+      "message": "Can we change this to `%q` while we\u0027re at it?",
+      "range": {
+        "startLine": 135,
+        "startChar": 66,
+        "endLine": 135,
+        "endChar": 68
+      },
+      "revId": "eefad6d68d3a080bef25fa59b926571fe5264c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "280878bc_1d828c02",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-02-09T21:38:54Z",
+      "side": 1,
+      "message": "Please add a doc comment for this test.",
+      "revId": "eefad6d68d3a080bef25fa59b926571fe5264c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87e86f37_bffb93c7",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-02-09T21:38:54Z",
+      "side": 1,
+      "message": "Please rename to TestCallMetricsWithNonexistentAction",
+      "range": {
+        "startLine": 765,
+        "startChar": 5,
+        "endLine": 765,
+        "endChar": 50
+      },
+      "revId": "eefad6d68d3a080bef25fa59b926571fe5264c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49793b71_8b4c8abc",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-02-09T21:38:54Z",
+      "side": 1,
+      "message": "This line is not necessary",
+      "range": {
+        "startLine": 768,
+        "startChar": 1,
+        "endLine": 768,
+        "endChar": 8
+      },
+      "revId": "eefad6d68d3a080bef25fa59b926571fe5264c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
