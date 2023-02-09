@@ -320,6 +320,9 @@ func crosClosePlan() *Plan {
 					"Stop the servod daemon.",
 					"Allowed to fail as can be run when servod is not running.",
 				},
+				Dependencies: []string{
+					"Save UART capturing",
+				},
 				ExecName:               "servo_host_servod_stop",
 				RunControl:             RunControl_ALWAYS_RUN,
 				AllowFailAfterRecovery: true,
@@ -337,6 +340,19 @@ func crosClosePlan() *Plan {
 					Seconds: 15,
 				},
 				RunControl: RunControl_ALWAYS_RUN,
+			},
+			"Save UART capturing": {
+				Dependencies: []string{
+					"Stop UART capturing",
+				},
+				ExecName:               "servod_save_uart_capturing",
+				AllowFailAfterRecovery: true,
+				MetricsConfig:          &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
+			},
+			"Stop UART capturing": {
+				ExecName:               "servod_stop_uart_capturing",
+				AllowFailAfterRecovery: true,
+				MetricsConfig:          &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 			},
 		},
 	}

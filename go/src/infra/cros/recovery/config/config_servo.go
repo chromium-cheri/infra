@@ -24,7 +24,9 @@ func servoRepairPlan() *Plan {
 			"Cache latest servod start time",
 			"Servo_v4(p1) main present",
 			"All servo's fw updated",
+			"Save UART capturing",
 			"Start servod daemon",
+			"Start UART capturing",
 			"Servod is responsive to dut-control",
 			"Read servo serial by servod harness",
 			"Verify servo connected to the DUT",
@@ -45,6 +47,24 @@ func servoRepairPlan() *Plan {
 			"Set state:WORKING",
 		},
 		Actions: map[string]*Action{
+			"Start UART capturing": {
+				ExecName:               "servod_start_uart_capturing",
+				AllowFailAfterRecovery: true,
+				MetricsConfig:          &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
+			},
+			"Save UART capturing": {
+				Dependencies: []string{
+					"Stop UART capturing",
+				},
+				ExecName:               "servod_save_uart_capturing",
+				AllowFailAfterRecovery: true,
+				MetricsConfig:          &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
+			},
+			"Stop UART capturing": {
+				ExecName:               "servod_stop_uart_capturing",
+				AllowFailAfterRecovery: true,
+				MetricsConfig:          &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
+			},
 			"Servo is know in the setup": {
 				Docs: []string{
 					"Verify if setup data has any data related to servo-host which mean servo is present in setup.",
@@ -147,6 +167,9 @@ func servoRepairPlan() *Plan {
 				Docs: []string{
 					"Stop the servod daemon.",
 					"Allowed to fail as can be run when servod is not running.",
+				},
+				Dependencies: []string{
+					"Save UART capturing",
 				},
 				ExecName:               "servo_host_servod_stop",
 				RunControl:             RunControl_ALWAYS_RUN,
