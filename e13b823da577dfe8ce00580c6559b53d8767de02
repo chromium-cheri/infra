@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c563ddd_5676c940",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/asset/add_asset_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-02-09T21:34:19Z",
+      "side": 1,
+      "message": "Looks good for now. Maybe we will add other tests later and it will no longer feel that way",
+      "parentUuid": "c6240fba_8db8d883",
+      "revId": "e13b823da577dfe8ce00580c6559b53d8767de02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "317b2406_5d764bd0",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-02-07T17:21:45Z",
       "side": 1,
       "message": "this behavior is slightly changed still (specifically, if i pass in an invalid namespace, shivas will now error instead of implicitly using the OS namespace), but i feel that is acceptable\n\nthis applies for every command but add asset",
+      "revId": "e13b823da577dfe8ce00580c6559b53d8767de02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e12ac96_7007c7f7",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/asset/delete_asset.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-02-09T21:34:19Z",
+      "side": 1,
+      "message": "Can\u0027t think of a better way 👍",
+      "parentUuid": "317b2406_5d764bd0",
       "revId": "e13b823da577dfe8ce00580c6559b53d8767de02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

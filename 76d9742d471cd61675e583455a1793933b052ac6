@@ -16,6 +16,24 @@
       "message": "removed since we set the namespace in generic rename command `innerRun` instead",
       "revId": "76d9742d471cd61675e583455a1793933b052ac6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c971c560_2d82bc56",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/asset/rename_asset.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-02-09T21:34:19Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "d756d4e0_c6a6f128",
+      "revId": "76d9742d471cd61675e583455a1793933b052ac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
