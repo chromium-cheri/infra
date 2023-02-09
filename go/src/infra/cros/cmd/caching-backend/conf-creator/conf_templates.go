@@ -41,7 +41,7 @@ worker_processes {{ if .WorkerCount }}{{ .WorkerCount }}{{ else }}auto{{ end }};
 worker_rlimit_nofile 65535;
 
 pid        /var/run/nginx.pid;
-error_log  /var/log/nginx/error.log error;
+error_log  /dev/stderr error;
 
 events {
   accept_mutex on;
@@ -79,8 +79,8 @@ http {
     add_header            'Cache-Control' 'public, max-age=3153600';
     add_header            '{{ if .UpstreamHost }}X-Cache-Primary{{ else }}X-Cache-Secondary{{ end }}' '$upstream_cache_status';
     index  index.html index.htm index.php;
-    access_log            /var/log/nginx/gs-cache.access.log main;
-    error_log             /var/log/nginx/gs-cache.error.log;
+    access_log            /dev/stdout main;
+    error_log             /dev/stderr;
 
 
     # CQ build cache configuration.
