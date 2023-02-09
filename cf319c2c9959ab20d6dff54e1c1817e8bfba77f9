@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bebf0a52_cefc331e",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-09T02:24:22Z",
+      "side": 1,
+      "message": "I considered that. But `fromReader` may return error.",
+      "parentUuid": "4ca3faa6_cfce7ea7",
+      "revId": "cf319c2c9959ab20d6dff54e1c1817e8bfba77f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "282f5389_ea9749fa",
         "filename": "go/src/infra/build/siso/reapi/digest/digest.go",
         "patchSetId": 18
@@ -48,6 +66,30 @@
       "writtenOn": "2023-02-09T01:51:47Z",
       "side": 1,
       "message": "returns?",
+      "range": {
+        "startLine": 128,
+        "startChar": 10,
+        "endLine": 128,
+        "endChar": 16
+      },
+      "revId": "cf319c2c9959ab20d6dff54e1c1817e8bfba77f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45bdc16e_4ea7ec70",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-09T02:24:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "282f5389_ea9749fa",
       "range": {
         "startLine": 128,
         "startChar": 10,
@@ -71,6 +113,24 @@
       "writtenOn": "2023-02-09T01:41:22Z",
       "side": 1,
       "message": "can drop Message suffix?\n\nprefer concise/succinct name",
+      "revId": "cf319c2c9959ab20d6dff54e1c1817e8bfba77f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c34fd7c1_612e7cf7",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-09T02:24:22Z",
+      "side": 1,
+      "message": "It will get conflicted with `FromProto(d *rpb.Digest)` at L57.",
+      "parentUuid": "fe701aa9_ff673a1d",
       "revId": "cf319c2c9959ab20d6dff54e1c1817e8bfba77f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
