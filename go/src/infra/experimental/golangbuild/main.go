@@ -83,6 +83,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"time"
 
@@ -159,12 +160,20 @@ func run(ctx context.Context, args []string, st *build.State, inputs *golangbuil
 		// TODO(mknyszek): Support cross-compile-only modes, perhaps by having CompileGOOS
 		// and CompileGOARCH repeated fields in the input proto to identify what to build.
 		// TODO(mknyszek): Support split make/run and sharding.
-		scriptExt := ".bash"
 		allScript := "all"
 		if inputs.RaceMode {
 			allScript = "race"
 		}
-		if err := runGoScript(ctx, workdir, allScript+scriptExt); err != nil {
+		var command string
+		switch runtime.GOOS {
+		case "windows":
+			command = fmt.Sprintf("%v.bat", allScript)
+		case "plan9":
+			command = fmt.Sprintf("./%v.rc", allScript)
+		default:
+			command = fmt.Sprintf("./%v.bash", allScript)
+		}
+		if err := runGoScript(ctx, workdir, command); err != nil {
 			return err
 		}
 	} else {
