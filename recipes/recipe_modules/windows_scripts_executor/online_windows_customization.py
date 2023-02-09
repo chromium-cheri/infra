@@ -321,9 +321,12 @@ class OnlineWindowsCustomization(customization.Customization):
       * cache: upload path to upload the said drive to in GCS cache
     """
     cache_url = self._source.get_url(cache)
-    tags = {'orig': cache_url}
+    tags = {'orig': cache_url, 'build': self.m.buildbucket.build_url()}
     # We only need one copy to upload the drive.
     for dest in drive.output_dests:
+      # Add tags to all dests. Overwrite same data if it exists
+      dest.tags['orig'] = tags['orig']
+      dest.tags['build'] = tags['build']
       if self._source.get_url(dest) == cache_url:
         # Looks like we already scheduled one. Return
         return  # pragma: nocover

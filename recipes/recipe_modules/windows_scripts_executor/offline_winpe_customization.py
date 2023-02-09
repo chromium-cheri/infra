@@ -113,12 +113,20 @@ class OfflineWinPECustomization(customization.Customization):
       output = src_pb.GCSSrc(
           bucket='chrome-gce-images',
           source='WIB-WIM/{}.zip'.format(self.get_key()))
-      return [
-          dest_pb.Dest(
-              gcs_src=output,
-              tags={'orig': self._source.get_url(src_pb.Src(gcs_src=output))},
-          )
-      ]
+      # Add tags to whatever we upload from here
+      tags = {
+          'orig': self._source.get_url(src_pb.Src(gcs_src=output)),
+          'build': self.m.buildbucket.build_url()
+      }
+      outputs = [dest_pb.Dest(
+          gcs_src=output,
+          tags=tags,
+      )]
+      for dest in self.customization().offline_winpe_customization.image_dests:
+        for tag, key in tags.items():
+          dest.tags[tag] = key
+        outputs.append(dest)
+      return outputs
     return None  # pragma: no cover
 
   @property

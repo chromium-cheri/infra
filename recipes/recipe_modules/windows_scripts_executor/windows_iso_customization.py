@@ -97,12 +97,21 @@ class WinISOCustomization(customization.Customization):
       output = src_pb.GCSSrc(
           bucket='chrome-gce-images',
           source='WIB-ISO/{}.iso'.format(self.get_key()))
-      return [
-          dest_pb.Dest(
-              gcs_src=output,
-              tags={'orig': self._source.get_url(src_pb.Src(gcs_src=output))},
-          )
-      ]
+      # Add tags to whatever gets uploaded from here
+      tags = {
+          'orig': self._source.get_url(src_pb.Src(gcs_src=output)),
+          'build': self.m.buildbucket.build_url()
+      }
+      ops = [dest_pb.Dest(
+          gcs_src=output,
+          tags=tags,
+      )]
+      uploads = self.customization().windows_iso_customization.uploads
+      for upload in uploads:
+        upload.tags['orig'] = tags['orig']
+        upload.tags['build'] = tags['build']
+        ops.append(upload)
+      return ops
     return None  # pragma: no cover
 
   @property
@@ -136,32 +145,29 @@ class WinISOCustomization(customization.Customization):
   def execute_customization(self):
     """ execute_customization generates the required iso image.
     """
-    output = self.customization().windows_iso_customization
-    with self.m.step.nest('Windows iso customization {}'.format(output.name)):
+    cust = self.customization().windows_iso_customization
+    with self.m.step.nest('Windows iso customization {}'.format(cust.name)):
       try:
         # Use staging to unpack the iso for modification
         iso_dir = self._workdir.join('staging')
         boot = None
         # Copy base image
-        if output.base_image:
-          self.copy_base_image(output.base_image, iso_dir)
+        if cust.base_image:
+          self.copy_base_image(cust.base_image, iso_dir)
         # Copy all the modifications
-        for cf in output.copy_files:
+        for cf in cust.copy_files:
           self.copy_files_to_image(cf, iso_dir)
-        if output.boot_image.WhichOneof('src'):
-          src = self._source.download(output.boot_image)
+        if cust.boot_image.WhichOneof('src'):
+          src = self._source.download(cust.boot_image)
           # Copy the boot_image to /boot dir
           self.m.file.copy('Add {}'.format(src), src, iso_dir.join('boot'))
           boot = iso_dir.join('boot', self.m.path.basename(src))
-        output_image = iso_dir.join(output.name + '.iso')
+        cust_image = iso_dir.join(cust.name + '.iso')
         # package everything into an iso
         self.generate_iso_image(
-            output.name, boot=boot, directory=iso_dir, output=output_image)
-        # Upload the image
-        self._source.upload_package(self.outputs[0], output_image)
-        for package in output.uploads:
-          package.tags['orig'] = self.outputs[0].tags['orig']
-          self._source.upload_package(package, output_image)
+            cust.name, boot=boot, directory=iso_dir, output=cust_image)
+        for package in self.outputs:
+          self._source.upload_package(package, cust_image)
       finally:
         # cleanup everything
         with self.m.step.nest('Cleanup customization') as n:
