@@ -77,6 +77,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32495c89_ef5fe970",
+        "filename": "go/src/infra/build/siso/toolsupport/cmdutil/split_windows.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-09T05:08:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e64155a_8f36de0c",
+      "range": {
+        "startLine": 37,
+        "startChar": 12,
+        "endLine": 37,
+        "endChar": 18
+      },
+      "revId": "717b4bad6611454981bcce53424d7a3049bfc18b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd3723b9_a91c75e1",
@@ -90,6 +114,30 @@
       "writtenOn": "2023-02-09T01:57:39Z",
       "side": 1,
       "message": "Better to have \u0027\\n\u0027 here?",
+      "range": {
+        "startLine": 49,
+        "startChar": 35,
+        "endLine": 49,
+        "endChar": 36
+      },
+      "revId": "717b4bad6611454981bcce53424d7a3049bfc18b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0b576a8_1fd7c2ad",
+        "filename": "go/src/infra/build/siso/toolsupport/cmdutil/split_windows_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-09T05:08:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd3723b9_a91c75e1",
       "range": {
         "startLine": 49,
         "startChar": 35,
