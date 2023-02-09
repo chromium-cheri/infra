@@ -12,11 +12,11 @@ from __future__ import division
 from __future__ import print_function
 from __future__ import absolute_import
 
-import sys
+import six
 
 from framework import exceptions
 
-MAX_RANKING = sys.maxint
+MAX_RANKING = six.MAXSIZE
 MIN_RANKING = 0
 
 def GetHotlistRerankChanges(hotlist_items, moved_issue_ids, target_position):
