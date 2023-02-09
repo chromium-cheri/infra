@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "513ff505_f042ff93",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-09T02:27:19Z",
+      "side": 1,
+      "message": "just ignore err is fine?\n\nd, _ :\u003d fromReader(bytes.NewReader(b)) // no error from bytes.Reader\nreturn d",
+      "parentUuid": "bebf0a52_cefc331e",
+      "revId": "cf319c2c9959ab20d6dff54e1c1817e8bfba77f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "282f5389_ea9749fa",
         "filename": "go/src/infra/build/siso/reapi/digest/digest.go",
         "patchSetId": 18
@@ -131,6 +149,24 @@
       "side": 1,
       "message": "It will get conflicted with `FromProto(d *rpb.Digest)` at L57.",
       "parentUuid": "fe701aa9_ff673a1d",
+      "revId": "cf319c2c9959ab20d6dff54e1c1817e8bfba77f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f6b7feb_7b6a2763",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-09T02:27:19Z",
+      "side": 1,
+      "message": "ah.",
+      "parentUuid": "c34fd7c1_612e7cf7",
       "revId": "cf319c2c9959ab20d6dff54e1c1817e8bfba77f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
