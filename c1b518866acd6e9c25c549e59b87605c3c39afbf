@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c956323e_12dd3c82",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-09T02:11:27Z",
+      "side": 1,
+      "message": "I agree. I removed the buildinfo code.",
+      "parentUuid": "2172239f_12e9ce2d",
+      "revId": "c1b518866acd6e9c25c549e59b87605c3c39afbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb8a3e9d_d885fe03",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19ffe997_3128e588",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-09T02:11:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb8a3e9d_d885fe03",
+      "revId": "c1b518866acd6e9c25c549e59b87605c3c39afbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65e13c2a_7cc41fb7",
@@ -48,6 +84,30 @@
       "writtenOn": "2023-02-08T06:40:12Z",
       "side": 1,
       "message": "better to write this to stderr?",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 13
+      },
+      "revId": "c1b518866acd6e9c25c549e59b87605c3c39afbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b63a5ece_a79b8960",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-09T02:11:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65e13c2a_7cc41fb7",
       "range": {
         "startLine": 35,
         "startChar": 6,
