@@ -16,6 +16,29 @@
       "message": "add test?",
       "revId": "2c088a889edbed14f8af808b0489d92be72d9605",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afb35662_3a12f54f",
+        "filename": "go/src/infra/build/siso/toolsupport/makeutil/deps.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-09T08:22:54Z",
+      "side": 1,
+      "message": "parses?",
+      "range": {
+        "startLine": 31,
+        "startChar": 13,
+        "endLine": 31,
+        "endChar": 18
+      },
+      "revId": "2c088a889edbed14f8af808b0489d92be72d9605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
