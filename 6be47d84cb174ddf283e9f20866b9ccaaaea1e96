@@ -34,6 +34,24 @@
       "parentUuid": "e83d2226_da3fd52c",
       "revId": "6be47d84cb174ddf283e9f20866b9ccaaaea1e96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87d353e9_a54dd0fa",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-09T01:36:13Z",
+      "side": 1,
+      "message": "Oh, I see. When the destination was a hash, it doesn\u0027t copy all bites.\nI fixed it.",
+      "parentUuid": "96f1325a_e06dc6db",
+      "revId": "6be47d84cb174ddf283e9f20866b9ccaaaea1e96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -168,6 +168,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e26c0138_6f1b4ceb",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-09T01:36:13Z",
+      "side": 1,
+      "message": "filed http://b/268407930 for this refactoring. Let\u0027s keep this interface as is.",
+      "parentUuid": "51160392_a4e776dc",
+      "range": {
+        "startLine": 85,
+        "startChar": 5,
+        "endLine": 85,
+        "endChar": 9
+      },
+      "revId": "9e014707dd1d3b9a65b9dd4e1972998a97283e1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "738ed03c_1fb1ac2c",
@@ -205,6 +229,30 @@
       "side": 1,
       "message": "ok.",
       "parentUuid": "738ed03c_1fb1ac2c",
+      "range": {
+        "startLine": 97,
+        "startChar": 5,
+        "endLine": 97,
+        "endChar": 8
+      },
+      "revId": "9e014707dd1d3b9a65b9dd4e1972998a97283e1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38937e9b_20f06f61",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-09T01:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1aec58b_1e4de216",
       "range": {
         "startLine": 97,
         "startChar": 5,
