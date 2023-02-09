@@ -13,6 +13,7 @@ import (
 	"strings"
 	"time"
 
+	"go.chromium.org/chromiumos/config/go/test/api"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 	sinkpb "go.chromium.org/luci/resultdb/sink/proto/v1"
 	"google.golang.org/protobuf/types/known/timestamppb"
@@ -36,11 +37,12 @@ type TestRunnerAutotest struct {
 }
 
 type TestRunnerTestCase struct {
-	Name                 string    `json:"name"`
-	Verdict              string    `json:"verdict"`
-	HumanReadableSummary string    `json:"human_readable_summary"`
-	StartTime            time.Time `json:"start_time"`
-	EndTime              time.Time `json:"end_time"`
+	Name                 string                `json:"name"`
+	Verdict              string                `json:"verdict"`
+	HumanReadableSummary string                `json:"human_readable_summary"`
+	StartTime            time.Time             `json:"start_time"`
+	EndTime              time.Time             `json:"end_time"`
+	Metadata             *api.TestCaseMetadata `json:"metadata"`
 }
 
 // ConvertFromJSON reads the provided reader into the receiver.
@@ -55,7 +57,17 @@ func (r *TestRunnerResult) ConvertFromJSON(reader io.Reader) error {
 }
 
 // ToProtos converts test results in r to []*sinkpb.TestResult.
-func (r *TestRunnerResult) ToProtos(ctx context.Context) ([]*sinkpb.TestResult, error) {
+func (r *TestRunnerResult) ToProtos(ctx context.Context, testMetadataFile string) ([]*sinkpb.TestResult, error) {
+	var metadata map[string]*api.TestCaseMetadata
+	var err error
+	if testMetadataFile != "" {
+		metadata, err = parseMetadata(testMetadataFile)
+		if err != nil {
+			return nil, err
+		}
+		r.writeMetadata(metadata)
+	}
+
 	var ret []*sinkpb.TestResult
 	for _, c := range r.Autotest.TestCases {
 		status := genTestCaseStatus(c)
@@ -79,6 +91,10 @@ func (r *TestRunnerResult) ToProtos(ctx context.Context) ([]*sinkpb.TestResult, 
 			if !c.EndTime.IsZero() {
 				tr.Duration = msToDuration(float64(c.EndTime.Sub(c.StartTime).Milliseconds()))
 			}
+		}
+
+		if c.Metadata != nil {
+			tr.Tags = metadataToTags(c.Metadata)
 		}
 
 		ret = append(ret, tr)
@@ -108,4 +124,18 @@ func isExpectedSkipStatus(c TestRunnerTestCase) bool {
 	status := genTestCaseStatus(c)
 	failureReason := c.HumanReadableSummary
 	return status == pb.TestStatus_SKIP && !strings.HasPrefix(strings.ToUpper(failureReason), UnexpectedSkipFailureReasonPrefix)
+}
+
+// writeMetadata writes the metadata to the test cases.
+// Looks at the provided metadata map keyed on the test name.
+//
+// The metadata is written in the receiver in-place.
+// Overrides a test's previous metadata if a matching entry is found in the map.
+func (r *TestRunnerResult) writeMetadata(metadata map[string]*api.TestCaseMetadata) {
+	for i := range r.Autotest.TestCases {
+		m, ok := metadata[r.Autotest.TestCases[i].Name]
+		if ok {
+			r.Autotest.TestCases[i].Metadata = m
+		}
+	}
 }

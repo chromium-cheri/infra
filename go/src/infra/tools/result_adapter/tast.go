@@ -11,6 +11,7 @@ import (
 	"strings"
 	"time"
 
+	"go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/luci/resultdb/pbutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 	sinkpb "go.chromium.org/luci/resultdb/sink/proto/v1"
@@ -38,14 +39,15 @@ type TastResults struct {
 //
 // Fields not used by Test Results are omitted.
 type TastCase struct {
-	Name        string           `json:"name"`
-	Contacts    []string         `json:"contacts"`
-	OutDir      string           `json:"outDir"`
-	SkipReason  string           `json:"skipReason"`
-	Errors      []TastError      `json:"errors"`
-	Start       time.Time        `json:"start"`
-	End         time.Time        `json:"end"`
-	SearchFlags []*pb.StringPair `json:"searchFlags,omitempty"`
+	Name        string                `json:"name"`
+	Contacts    []string              `json:"contacts"`
+	OutDir      string                `json:"outDir"`
+	SkipReason  string                `json:"skipReason"`
+	Errors      []TastError           `json:"errors"`
+	Start       time.Time             `json:"start"`
+	End         time.Time             `json:"end"`
+	SearchFlags []*pb.StringPair      `json:"searchFlags,omitempty"`
+	Metadata    *api.TestCaseMetadata `json:"metadata"`
 }
 
 type TastError struct {
@@ -73,7 +75,17 @@ func (r *TastResults) ConvertFromJSON(reader io.Reader) error {
 }
 
 // ToProtos converts test results in r to []*sinkpb.TestResult.
-func (r *TastResults) ToProtos(ctx context.Context, processArtifacts func(string) (map[string]string, error)) ([]*sinkpb.TestResult, error) {
+func (r *TastResults) ToProtos(ctx context.Context, testMetadataFile string, processArtifacts func(string) (map[string]string, error)) ([]*sinkpb.TestResult, error) {
+	var metadata map[string]*api.TestCaseMetadata
+	var err error
+	if testMetadataFile != "" {
+		metadata, err = parseMetadata(testMetadataFile)
+		if err != nil {
+			return nil, err
+		}
+		r.writeMetadata(metadata)
+	}
+
 	// Convert all tast cases to TestResult.
 	var ret []*sinkpb.TestResult
 	for _, c := range r.Cases {
@@ -98,6 +110,10 @@ func (r *TastResults) ToProtos(ctx context.Context, processArtifacts func(string
 		contacts := strings.Join(c.Contacts[:], ",")
 		tr.Tags = append(tr.Tags, pbutil.StringPair("contacts", contacts))
 		tr.Tags = append(tr.Tags, c.SearchFlags...)
+
+		if c.Metadata != nil {
+			tr.Tags = append(tr.Tags, metadataToTags(c.Metadata)...)
+		}
 
 		if status == pb.TestStatus_SKIP {
 			tr.SummaryHtml = "<text-artifact artifact-id=\"Skip Reason\" />"
@@ -164,4 +180,18 @@ func genCaseStatus(c TastCase) pb.TestStatus {
 		return pb.TestStatus_FAIL
 	}
 	return pb.TestStatus_PASS
+}
+
+// writeMetadata writes the metadata to the test cases.
+// Looks at the provided metadata map keyed on the test name.
+//
+// The metadata is written in the receiver in-place.
+// Overrides a test's previous metadata if a matching entry is found in the map.
+func (r *TastResults) writeMetadata(metadata map[string]*api.TestCaseMetadata) {
+	for i := range r.Cases {
+		m, ok := metadata[r.Cases[i].Name]
+		if ok {
+			r.Cases[i].Metadata = m
+		}
+	}
 }
