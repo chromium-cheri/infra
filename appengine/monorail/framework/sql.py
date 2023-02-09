@@ -13,6 +13,7 @@ import re
 import sys
 import time
 
+from six.moves import queue
 from six import string_types
 
 import settings
@@ -25,8 +26,6 @@ from framework import framework_helpers
 from framework import logger
 
 from infra_libs import ts_mon
-
-from Queue import Queue
 
 
 class ConnectionPool(object):
@@ -44,15 +43,15 @@ class ConnectionPool(object):
     key = instance + '/' + database
 
     if not key in self.queues:
-      queue = Queue(self.poolsize)
-      self.queues[key] = queue
+      q = queue.Queue(self.poolsize)
+      self.queues[key] = q
 
-    queue = self.queues[key]
+    q = self.queues[key]
 
-    if queue.empty():
+    if q.empty():
       cnxn = cnxn_ctor(instance, database)
     else:
-      cnxn = queue.get()
+      cnxn = q.get()
       # Make sure the connection is still good.
       cnxn.ping()
       cnxn.commit()
