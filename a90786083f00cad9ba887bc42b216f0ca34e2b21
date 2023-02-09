@@ -69,6 +69,24 @@
       "parentUuid": "b954e035_67a6b7c2",
       "revId": "a90786083f00cad9ba887bc42b216f0ca34e2b21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "580d6510_516f5ba2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-09T01:18:44Z",
+      "side": 1,
+      "message": "right, for now only download images this case and it already updated.",
+      "parentUuid": "8c8c9dad_d3ce5f11",
+      "revId": "a90786083f00cad9ba887bc42b216f0ca34e2b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
