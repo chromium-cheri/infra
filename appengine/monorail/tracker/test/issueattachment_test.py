@@ -76,6 +76,8 @@ class IssueattachmentTest(unittest.TestCase):
     _request, mr = testing_helpers.GetRequestObjects(
         project=self.project, path=path,
         perms=permissions.EMPTY_PERMISSIONSET)
+    mr.signed_aid = 'signed_' + str(aid)
+    mr.aid = aid
     with self.assertRaises(Exception) as cm:
       self.servlet.GatherPageData(mr)
     self.assertEqual(404, cm.exception.code)
@@ -89,6 +91,8 @@ class IssueattachmentTest(unittest.TestCase):
     _request, mr = testing_helpers.GetRequestObjects(
         project=self.project, path=path,
         perms=permissions.EMPTY_PERMISSIONSET)  # not even VIEW
+    mr.signed_aid = 'signed_' + str(aid)
+    mr.aid = aid
     self.assertRaises(
         permissions.PermissionException,
         self.servlet.GatherPageData, mr)
@@ -96,7 +100,8 @@ class IssueattachmentTest(unittest.TestCase):
     _request, mr = testing_helpers.GetRequestObjects(
         project=self.project, path=path,
         perms=permissions.READ_ONLY_PERMISSIONSET)  # includes VIEW
-
+    mr.signed_aid = 'signed_' + str(aid)
+    mr.aid = aid
     # issue is now deleted
     self.issue.deleted = True
     self.assertRaises(
@@ -127,6 +132,9 @@ class IssueattachmentTest(unittest.TestCase):
     _request, mr = testing_helpers.GetRequestObjects(
         project=self.project, path=path,
         perms=permissions.READ_ONLY_PERMISSIONSET)  # includes VIEW
+    mr.thumb = False
+    mr.signed_aid = 'signed_' + str(aid)
+    mr.aid = aid
     self.mox.ReplayAll()
     with self.assertRaises(exceptions.RedirectException) as e:
       self.servlet.GatherPageData(mr)
@@ -151,6 +159,9 @@ class IssueattachmentTest(unittest.TestCase):
     _request, mr = testing_helpers.GetRequestObjects(
         project=self.project, path=path,
         perms=permissions.READ_ONLY_PERMISSIONSET)  # includes VIEW
+    mr.thumb = False
+    mr.signed_aid = 'signed_' + str(aid)
+    mr.aid = aid     
     self.mox.ReplayAll()
     with self.assertRaises(exceptions.RedirectException) as e:
       self.servlet.GatherPageData(mr)
@@ -178,6 +189,9 @@ class IssueattachmentTest(unittest.TestCase):
         project=self.project,
         path=path,
         perms=permissions.READ_ONLY_PERMISSIONSET)  # includes VIEW
+    mr.thumb = False
+    mr.signed_aid = 'signed_' + str(aid)
+    mr.aid = aid
     self.mox.ReplayAll()
     with self.assertRaises(exceptions.RedirectException) as e:
       self.servlet.GatherPageData(mr)

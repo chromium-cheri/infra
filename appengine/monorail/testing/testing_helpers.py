@@ -17,6 +17,7 @@ from services import template_svc
 from testing import fake
 from tracker import tracker_constants
 import webapp2
+import flask
 
 DEFAULT_HOST = '127.0.0.1'
 
@@ -111,13 +112,22 @@ def GetRequestObjects(
     services.project.TestAddProject('proj')
     services.features.TestAddHotlist('hotlist')
 
-  request = webapp2.Request.blank(path, headers=headers, POST=post_items)
+  # request = webapp2.Request.blank(path, headers=headers, POST=post_items)
+  request = flask.Request({'PATH_INFO': path})
+  
   mr = fake.MonorailRequest(
       services, user_info=user_info, project=project, perms=perms,
       params=params, hotlist=hotlist)
-  mr.ParseRequest(
-      request, services, do_user_lookups=False)
+  mr.request = request
+  mr.request_path = "/"
+  mr.current_page_url = path
   mr.auth.user_pb = user_pb2.MakeUser(0)
+  mr.col_spec = ' ,'
+  mr.query = ''
+  mr.can = 1
+  mr.sort_spec = ' '
+  mr.thumb = False
+  mr.inline = False
   return request, mr
 
 
