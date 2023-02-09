@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "cf319c2c9959ab20d6dff54e1c1817e8bfba77f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ca3faa6_cfce7ea7",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-09T01:41:22Z",
+      "side": 1,
+      "message": "return fromReader(bytes.NewReader(b))\n?",
+      "revId": "cf319c2c9959ab20d6dff54e1c1817e8bfba77f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe701aa9_ff673a1d",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-09T01:41:22Z",
+      "side": 1,
+      "message": "can drop Message suffix?\n\nprefer concise/succinct name",
+      "revId": "cf319c2c9959ab20d6dff54e1c1817e8bfba77f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
