@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a763cad6_ca36247e",
+        "filename": "appengine/monorail/api/monorail_servicer.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2023-02-09T23:06:37Z",
+      "side": 1,
+      "message": "Maybe not relevant to this CL, but why do we use httplib in some files and httplib2 in others? Is it easier to convert everything to httplib2 or keep going with this split?",
+      "range": {
+        "startLine": 12,
+        "startChar": 22,
+        "endLine": 12,
+        "endChar": 33
+      },
+      "revId": "c945893f6baa653a42149d269b630d6dc33e879a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b5c80c3_9ee986bc",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 4283,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2023-02-09T23:06:37Z",
+      "side": 1,
+      "message": "https://six.readthedocs.io/#six.MAXSIZE says that this is not the same as `sys.maxint`. Should we use `sys.maxsize` instead per https://docs.python.org/3/whatsnew/3.0.html#integers?",
+      "range": {
+        "startLine": 4283,
+        "startChar": 18,
+        "endLine": 4283,
+        "endChar": 29
+      },
+      "revId": "c945893f6baa653a42149d269b630d6dc33e879a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
