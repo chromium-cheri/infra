@@ -107,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c17a4e81_175e66d0",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-09T02:12:39Z",
+      "side": 1,
+      "message": "follow up in https://crrev.com/c/4229920",
+      "parentUuid": "84e05838_9df0be1f",
+      "revId": "034e8a839eb8ef485043cc4f2c568eb134d827fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7081498_43be3d75",
@@ -120,6 +138,24 @@
       "writtenOn": "2023-02-08T04:12:22Z",
       "side": 1,
       "message": "might want to pass cred in ctx?",
+      "revId": "034e8a839eb8ef485043cc4f2c568eb134d827fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f6d1a27_08b00dd7",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-09T02:12:39Z",
+      "side": 1,
+      "message": "addressed in https://crrev.com/c/4229920",
+      "parentUuid": "d7081498_43be3d75",
       "revId": "034e8a839eb8ef485043cc4f2c568eb134d827fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
