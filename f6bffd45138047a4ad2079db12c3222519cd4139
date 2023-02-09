@@ -53,6 +53,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d42f7dbc_dfecbeeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-02-09T01:07:37Z",
+      "side": 1,
+      "message": "Yes, it is used to schedule ad-hoc tasks from mallet to recovery broken octopus. The long term fix will be aggregated into `futility`.",
+      "parentUuid": "9cf563ec_c5112897",
+      "revId": "f6bffd45138047a4ad2079db12c3222519cd4139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0432faf5_105a01c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-02-09T01:07:37Z",
+      "side": 1,
+      "message": "I think the request is in discussion in b/255617349#comment131 to #134. The change here is adding an ad-hoc action allow lab to batch schedule(manually) it to broken octopus DUTs, as it\u0027s the only known fix at this moment(see https://buganizer.corp.google.com/issues/255617349#comment128). This CL will not change any behavior of auto-scheduled repair tasks.",
+      "parentUuid": "0d755af8_bffcf95c",
+      "revId": "f6bffd45138047a4ad2079db12c3222519cd4139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71898eab_f457ada5",
@@ -66,6 +102,30 @@
       "writtenOn": "2023-02-08T17:14:50Z",
       "side": 1,
       "message": "please pass it from exec as action timeout?",
+      "range": {
+        "startLine": 284,
+        "startChar": 23,
+        "endLine": 284,
+        "endChar": 36
+      },
+      "revId": "f6bffd45138047a4ad2079db12c3222519cd4139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c4c4057_db894f45",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-02-09T01:07:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71898eab_f457ada5",
       "range": {
         "startLine": 284,
         "startChar": 23,
