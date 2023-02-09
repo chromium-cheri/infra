@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "869da62b_ddae33e7",
+        "filename": "go/src/infra/cmd/vmlab/cliapi/api.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1137124
+      },
+      "writtenOn": "2023-02-09T17:57:43Z",
+      "side": 1,
+      "message": "I don\u0027t have a strong preference for json vs cli flags.\nI was just seeing many infra tools (ctr, ctp related go code) using input/output json pattern. I thought it is common practice in CrOS test infra world.\n\nSince json itself is literally freeform, using input/output json doesn\u0027t mandate the caller to depends on our protos. (of course it would be better if they use since it can have semantics check if we HAVE TO made some changes to the proto).\n\nOne good point to having json is we can rely on the existing mechanism to encode something complex (say tags, a key value map, where key or value could have special characters that needs encode in CLI in theory)\n\nI agree that if we expand our caller from other infra tool (say test_runner) to human (say developers), it would be great to have a CLI interface to allow them to specify parameters without manually editing some json.\n\nI uploaded a CLI flags version for you to take a look, please let me know which you would prefer.",
+      "parentUuid": "9ca5ed4b_8080c8fe",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "4dadcb38252ac4da424ef568d7a2cd3fa9efc125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "80c2a181_f8f90d6b",
         "filename": "go/src/infra/cmd/vmlab/internal/cmd/leasecmd.go",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-08T16:27:17Z",
       "side": 1,
       "message": "I feel json might be less convenient to use than CLI flags -- a user would need to serialize a JSON before using it.\n\nCould you take a look at go/crosfleet-cli#dut-lease and see if it makes sense to stay consistent to that tool?\nThis seems to be the implementation: https://crsrc.org/i/go/src/infra/cmd/crosfleet/internal/dut/lease.go",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 57
+      },
+      "revId": "4dadcb38252ac4da424ef568d7a2cd3fa9efc125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ede824c_eb940b34",
+        "filename": "go/src/infra/cmd/vmlab/internal/cmd/leasecmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1137124
+      },
+      "writtenOn": "2023-02-09T17:57:43Z",
+      "side": 1,
+      "message": "Ack\nSee replies for above comments.",
+      "parentUuid": "80c2a181_f8f90d6b",
       "range": {
         "startLine": 36,
         "startChar": 1,
