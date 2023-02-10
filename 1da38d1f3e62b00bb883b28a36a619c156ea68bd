@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34bf6c5b_8f92f282",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-02-10T08:21:46Z",
+      "side": 1,
+      "message": "But see also subbugs of https://crbug.com/1413668 - infra/infra hooks are not all Py3, but also lkgr-finder service is still not migrated and called with Py2.",
+      "parentUuid": "5e8db255_40950e65",
+      "revId": "1da38d1f3e62b00bb883b28a36a619c156ea68bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ac20852_8e7593b7",
