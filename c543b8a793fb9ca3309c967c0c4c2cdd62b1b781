@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c190b802_bcd22138",
+        "filename": "go/src/infra/build/siso/o11y/clog/clog.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-10T04:05:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5badce1_bd785d4d",
+      "revId": "c543b8a793fb9ca3309c967c0c4c2cdd62b1b781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "187ba6fe_3113078b",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-02-10T03:54:53Z",
       "side": 1,
       "message": "need this?",
+      "revId": "c543b8a793fb9ca3309c967c0c4c2cdd62b1b781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d5d6c1f_564db8c3",
+        "filename": "go/src/infra/build/siso/o11y/clog/clog.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-10T04:05:58Z",
+      "side": 1,
+      "message": "I thought it sets the logger to the context. But `context.WithValue(...)` doesn\u0027t set a value to the parent context.",
+      "parentUuid": "187ba6fe_3113078b",
       "revId": "c543b8a793fb9ca3309c967c0c4c2cdd62b1b781",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
