@@ -34,6 +34,24 @@
       "parentUuid": "a80cc898_c2d3219c",
       "revId": "19fef2e01684d1d961321975bec51a1689a49f99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d15b91e_3d056f2c",
+        "filename": "go/src/infra/build/siso/toolsupport/makeutil/deps.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-10T05:46:26Z",
+      "side": 1,
+      "message": "I think it is not necessary to create s in line 49 as well.",
+      "parentUuid": "bb24ac83_ab9113b1",
+      "revId": "19fef2e01684d1d961321975bec51a1689a49f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
