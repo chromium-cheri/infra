@@ -51,7 +51,10 @@ func NewSpan(ctx context.Context, trace, spanID string, labels map[string]string
 func FromContext(ctx context.Context) *Logger {
 	logger, ok := ctx.Value(contextKey).(*Logger)
 	if !ok {
-		return nil
+		// Initialize a logger.
+		logger := New(ctx)
+		NewContext(ctx, logger)
+		return logger
 	}
 	return logger
 }
