@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d298ebad_7c083b40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-10T06:27:16Z",
+      "side": 1,
+      "message": "Is it ok re licensing?\n\nFor now to have initial test coverage let\u0027s use this?",
+      "parentUuid": "308c4d80_61d6532a",
+      "revId": "d38ba42829852e49c992d6fec049d4b3deb0dda8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b58261ba_7f82975c",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-02-10T06:18:06Z",
       "side": 1,
       "message": "might be better to have a test for just backslash (for windows path case) ?",
+      "revId": "d38ba42829852e49c992d6fec049d4b3deb0dda8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f55c67fe_8a01d4c1",
+        "filename": "go/src/infra/build/siso/toolsupport/makeutil/deps_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-10T06:27:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b58261ba_7f82975c",
       "revId": "d38ba42829852e49c992d6fec049d4b3deb0dda8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
