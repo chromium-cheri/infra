@@ -16,6 +16,24 @@
       "message": "Need to wait till https://chromium-review.googlesource.com/c/chromiumos/config/+/4201366 is merged",
       "revId": "cd8f8aff90eaf163b4c54531da16a38973823442",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f8428be_47155cb9",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/ufs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-02-10T16:56:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66d5d6bb_7dd3f586",
+      "revId": "cd8f8aff90eaf163b4c54531da16a38973823442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
