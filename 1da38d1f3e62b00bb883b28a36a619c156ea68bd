@@ -16,6 +16,23 @@
       "message": "PTAL. This is failing every build otherwise:\nhttps://ci.chromium.org/p/infra/builders/cron/chromium-lkgr-finder",
       "revId": "1da38d1f3e62b00bb883b28a36a619c156ea68bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ed372d0_b1a251f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-02-10T08:16:58Z",
+      "side": 1,
+      "message": "@webrtc, you might need something like this as well now for your lkgr finder instance.",
+      "revId": "1da38d1f3e62b00bb883b28a36a619c156ea68bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
