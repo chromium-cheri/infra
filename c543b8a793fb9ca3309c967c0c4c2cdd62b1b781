@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d5badce1_bd785d4d",
+        "filename": "go/src/infra/build/siso/o11y/clog/clog.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-10T03:56:24Z",
+      "side": 1,
+      "message": "fix comment?",
+      "revId": "c543b8a793fb9ca3309c967c0c4c2cdd62b1b781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "187ba6fe_3113078b",
         "filename": "go/src/infra/build/siso/o11y/clog/clog.go",
         "patchSetId": 3
