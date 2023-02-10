@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "308c4d80_61d6532a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-10T06:19:45Z",
+      "side": 1,
+      "message": "better to use test case in https://github.com/ninja-build/ninja/blob/master/src/depfile_parser_test.cc ?",
+      "revId": "d38ba42829852e49c992d6fec049d4b3deb0dda8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b58261ba_7f82975c",
