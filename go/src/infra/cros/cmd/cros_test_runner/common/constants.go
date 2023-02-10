@@ -23,4 +23,15 @@ const (
 	CftServiceMetadataFileName             = ".cftmeta"
 	CftServiceMetadataLineContentSeparator = "="
 	CftServiceMetadataServicePortKey       = "SERVICE_PORT"
+	DutConnectionPort                      = 22
+
+	// OS file constants
+	// OWNER: Execute, Read, Write
+	// GROUP: Execute, Read
+	// OTHER: Execute, Read
+	DirPermission = 0755
+	// OWNER: Read, Write
+	// GROUP: Read
+	// OTHER: Read
+	FilePermission = 0644
 )

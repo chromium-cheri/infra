@@ -43,6 +43,8 @@ var RdbPublishStart_CrosRdbPublishExecutor = &CommandExecutorPairedConfig{Comman
 var RdbPublishUpload_CrosRdbPublishExecutor = &CommandExecutorPairedConfig{CommandType: commands.RdbPublishUploadCmdType, ExecutorType: executors.CrosRdbPublishExecutorType}
 var TkoPublishStart_CrosTkoPublishExecutor = &CommandExecutorPairedConfig{CommandType: commands.TkoPublishStartCmdType, ExecutorType: executors.CrosTkoPublishExecutorType}
 var TkoPublishUpload_CrosTkoPublishExecutor = &CommandExecutorPairedConfig{CommandType: commands.TkoPublishUploadCmdType, ExecutorType: executors.CrosTkoPublishExecutorType}
+var SshStartTunnel_SshTunnelExecutor = &CommandExecutorPairedConfig{CommandType: commands.SshStartTunnelCmdType, ExecutorType: executors.SshTunnelExecutorType}
+var SshStopTunnels_SshTunnelExecutor = &CommandExecutorPairedConfig{CommandType: commands.SshStopTunnelsCmdType, ExecutorType: executors.SshTunnelExecutorType}
 
 // GenerateHwConfigs generates hw tests execution for lab environment.
 func GenerateHwConfigs(ctx context.Context) *Configs {
@@ -76,6 +78,25 @@ func GenerateHwConfigs(ctx context.Context) *Configs {
 		GcsPublishStart_CrosGcsPublishExecutor,
 		GcsPublishUpload_CrosGcsPublishExecutor,
 		CtrStop_CtrExecutor,
+	}
+
+	return &Configs{MainConfigs: mainConfigs, CleanupConfigs: cleanupConfigs}
+}
+
+func GenerateLocalConfigs(ctx context.Context) *Configs {
+	mainConfigs := []*CommandExecutorPairedConfig{
+		CtrStartAsync_CtrExecutor,
+		SshStartTunnel_SshTunnelExecutor,
+		CtrStop_CtrExecutor,
+		SshStopTunnels_SshTunnelExecutor,
+	}
+
+	// Clean up configs. They will be executed if any failures occurs
+	// in main configs. If any of the cleanup cmd is already executed,
+	// they will be skipped.
+	cleanupConfigs := []*CommandExecutorPairedConfig{
+		CtrStop_CtrExecutor,
+		SshStopTunnels_SshTunnelExecutor,
 	}
 
 	return &Configs{MainConfigs: mainConfigs, CleanupConfigs: cleanupConfigs}

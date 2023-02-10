@@ -19,4 +19,5 @@ const (
 	CrosGcsPublishExecutorType interfaces.ExecutorType = "CrosGcsPublishExecutor"
 	CrosTkoPublishExecutorType interfaces.ExecutorType = "CrosTkoPublishExecutor"
 	CrosRdbPublishExecutorType interfaces.ExecutorType = "CrosRdbPublishExecutor"
+	SshTunnelExecutorType      interfaces.ExecutorType = "SshTunnelExecutor"
 )

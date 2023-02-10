@@ -96,6 +96,9 @@ func (cfg *ExecutorConfig) GetExecutor(execType interfaces.ExecutorType) (interf
 		}
 		exec = executors.NewCrosPublishExecutor(container, execType)
 
+	case executors.SshTunnelExecutorType:
+		exec = executors.NewSshTunnelExecutor()
+
 	default:
 		return nil, fmt.Errorf("Executor type %s not supported in executor configs!", execType)
 	}

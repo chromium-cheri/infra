@@ -16,7 +16,8 @@ import (
 
 // Config types
 const (
-	HwTestExecutionConfigType interfaces.ConfigType = "HwTest"
+	HwTestExecutionConfigType    interfaces.ConfigType = "HwTest"
+	LocalTestExecutionConfigType interfaces.ConfigType = "LocalTest"
 
 	// For unit tests purposes only
 	UnSupportedTestExecutionConfigType interfaces.ConfigType = "UnsupportedTest"
@@ -59,6 +60,8 @@ func (tecfg *TestExecutionConfig) GenerateConfig(ctx context.Context) error {
 	switch configType := tecfg.GetConfigType(); configType {
 	case HwTestExecutionConfigType:
 		tecfg.configs = GenerateHwConfigs(ctx)
+	case LocalTestExecutionConfigType:
+		tecfg.configs = GenerateLocalConfigs(ctx)
 	default:
 		return fmt.Errorf("Config type %s is not supported!", configType)
 	}

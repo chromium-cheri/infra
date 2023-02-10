@@ -71,6 +71,10 @@ func (ctr *CrosToolRunner) StartCTRServer(ctx context.Context) error {
 	cmd := exec.CommandContext(ctx, "sudo", cmdArgs...)
 	err = common.RunCommandWithCustomWriter(ctx, cmd, "ctr-start", writer)
 	if err != nil {
+		if err.Error() == "signal: killed" {
+			err = nil
+			return nil
+		}
 		return fmt.Errorf("error during ctr-start command: %s", err.Error())
 	}
 

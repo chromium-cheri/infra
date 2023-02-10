@@ -10,6 +10,9 @@ import (
 
 // All supported command types.
 const (
+	// Server related commands
+	CommandsServerCmdType interfaces.CommandType = "CommandsServer"
+
 	// Build/env related commands
 	BuildInputValidationCmdType interfaces.CommandType = "BuildInputValidation"
 	ParseEnvInfoCmdType         interfaces.CommandType = "ParseEnvInfoCmd"
@@ -24,12 +27,24 @@ const (
 	CtrServiceStopCmdType       interfaces.CommandType = "CtrServiceStop"
 	GcloudAuthCmdType           interfaces.CommandType = "GcloudAuth"
 
+	// SSH service related commands
+	SshStartTunnelCmdType        interfaces.CommandType = "SshTunnelStart"
+	SshStartReverseTunnelCmdType interfaces.CommandType = "SshReverseTunnelStart"
+	SshStopTunnelsCmdType        interfaces.CommandType = "SshTunnelsStop"
+
+	// Cache server related commands
+	CacheServerStartCmdType interfaces.CommandType = "CacheServerStart"
+
 	// Dut service related commands
 	DutServiceStartCmdType interfaces.CommandType = "DutServiceStart"
 
 	// Provision service related commands
 	ProvisionServiceStartCmdType interfaces.CommandType = "ProvisionServiceStart"
 	ProvisonInstallCmdType       interfaces.CommandType = "ProvisonInstall"
+
+	// Test Finder service related commands
+	TestFinderServiceStartCmdType interfaces.CommandType = "TestFinderServiceStart"
+	TestFinderExecutionCmdType    interfaces.CommandType = "TestFinderExecution"
 
 	// Test service related commands
 	TestServiceStartCmdType interfaces.CommandType = "TestServiceStart"
