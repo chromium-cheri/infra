@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f71ece0_5c433a34",
+        "filename": "go/src/infra/cmd/shivas/site/site_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-02-10T19:44:49Z",
+      "side": 1,
+      "message": "Please include a line like the following to indicate that the lack of parallelization is intentional.\n\n```\n//t.Parallel() -- sets environment variables, cannot be parallelized.\n```",
+      "revId": "278d25b59b5d1b8380b711bf514d60b410767469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa68f308_fb9b48a9",
+        "filename": "go/src/infra/cmd/shivas/site/site_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-02-10T19:44:49Z",
+      "side": 1,
+      "message": "Same, please include a line describing why we aren\u0027t parallelizing here.",
+      "revId": "278d25b59b5d1b8380b711bf514d60b410767469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
