@@ -142,6 +142,24 @@
       "parentUuid": "cbe93235_6dd452bb",
       "revId": "19fef2e01684d1d961321975bec51a1689a49f99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d4df6a1_bbc00622",
+        "filename": "go/src/infra/build/siso/toolsupport/makeutil/deps.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-10T06:29:18Z",
+      "side": 1,
+      "message": "```\n\tfor s :\u003d b[i+1:]; len(s) \u003e 0; {\n\t\ttoken, s \u003d nextToken(s)\n```\nHow can we remove s? One option is changing nextToken to return (string, int) where int is the next index to continue from.",
+      "parentUuid": "e1f50e69_b7604247",
+      "revId": "19fef2e01684d1d961321975bec51a1689a49f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
