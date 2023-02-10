@@ -103,6 +103,30 @@
       },
       "revId": "5cfacb255fc2c5ad7f1811db1168e748b38962cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97459f31_90a4bef0",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-10T03:53:27Z",
+      "side": 1,
+      "message": "made https://crrev.com/c/4235612",
+      "parentUuid": "01a363af_bcb3c4cd",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "5cfacb255fc2c5ad7f1811db1168e748b38962cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
