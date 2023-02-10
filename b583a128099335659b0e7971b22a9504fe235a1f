@@ -1,0 +1,75 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf332aa7_bca023d8",
+        "filename": "go/src/infra/libs/vmlab/internal/instance/gcloud/gcloud.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-02-10T17:03:07Z",
+      "side": 1,
+      "message": "\u003e Error return value of `rand.Read` is not checked\n\nPlease fix.",
+      "parentUuid": "fa5c96e4_d091c00a",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 0
+      },
+      "revId": "b583a128099335659b0e7971b22a9504fe235a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ed1f950_f667c539",
+        "filename": "go/src/infra/libs/vmlab/internal/instance/gcloud/gcloud.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-02-10T17:03:07Z",
+      "side": 1,
+      "message": "nit: remove TODO since it is already done. Find a proper place to document the behavior of the public IP flag in the request.",
+      "range": {
+        "startLine": 98,
+        "startChar": 1,
+        "endLine": 98,
+        "endChar": 42
+      },
+      "revId": "b583a128099335659b0e7971b22a9504fe235a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cf547e6_3f0974d2",
+        "filename": "go/src/infra/libs/vmlab/internal/instance/gcloud/gcloud_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-02-10T17:03:07Z",
+      "side": 1,
+      "message": "\u003e S1011: should replace loop with `thisCommand \u003d append(thisCommand, args...)`\n\nPlease fix.",
+      "parentUuid": "f9797b22_414c0699",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "b583a128099335659b0e7971b22a9504fe235a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
