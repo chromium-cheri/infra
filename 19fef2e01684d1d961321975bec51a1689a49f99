@@ -124,6 +124,24 @@
       "parentUuid": "d1c52d78_04268b54",
       "revId": "19fef2e01684d1d961321975bec51a1689a49f99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1f50e69_b7604247",
+        "filename": "go/src/infra/build/siso/toolsupport/makeutil/deps.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-10T06:06:28Z",
+      "side": 1,
+      "message": "hmm, ok, but not sure it\u0027s simplified...",
+      "parentUuid": "cbe93235_6dd452bb",
+      "revId": "19fef2e01684d1d961321975bec51a1689a49f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
