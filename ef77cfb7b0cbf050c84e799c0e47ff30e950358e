@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "181992dc_31a86841",
+        "filename": "go/src/infra/tools/result_adapter/tast_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-02-10T01:51:54Z",
+      "side": 1,
+      "message": "\u003e Error return value of `r.ConvertFromJSON` is not checked\n\nPlease fix.",
+      "parentUuid": "4ae62613_62a23e67",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 0
+      },
+      "revId": "ef77cfb7b0cbf050c84e799c0e47ff30e950358e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dcef075_1074bbfe",
+        "filename": "go/src/infra/tools/result_adapter/tast_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-02-10T01:51:54Z",
+      "side": 1,
+      "message": "\u003e Error return value of `r.ConvertFromJSON` is not checked\n\nPlease fix.",
+      "parentUuid": "9862197c_adc9267f",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 0
+      },
+      "revId": "ef77cfb7b0cbf050c84e799c0e47ff30e950358e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
