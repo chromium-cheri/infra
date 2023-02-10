@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcccaec7_7d91247a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-02-10T08:35:14Z",
+      "side": 1,
+      "message": "OK, next time. I though the bug link is enough in this case. The whole repo is not Py3 ready.",
+      "parentUuid": "085786dd_089f04ef",
+      "revId": "1da38d1f3e62b00bb883b28a36a619c156ea68bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ac20852_8e7593b7",
@@ -119,6 +137,30 @@
       "writtenOn": "2023-02-10T08:18:26Z",
       "side": 1,
       "message": "I think it is better to make this 0.",
+      "range": {
+        "startLine": 25,
+        "startChar": 52,
+        "endLine": 25,
+        "endChar": 54
+      },
+      "revId": "1da38d1f3e62b00bb883b28a36a619c156ea68bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29ee4540_a5449aac",
+        "filename": "infra/config/subprojects/lkgr.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-02-10T08:35:14Z",
+      "side": 1,
+      "message": "I used 10 to keep this on the radar. I\u0027m worried that the day will come when the actual executables are removed and it comes as a surprise.\n\nThis builder used to fail anyways in 10% of the cases... so it\u0027s not a big problem.",
+      "parentUuid": "9ac20852_8e7593b7",
       "range": {
         "startLine": 25,
         "startChar": 52,
