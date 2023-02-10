@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15199313_00f7f143",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-10T07:25:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3650db3f_cde1de0b",
+      "range": {
+        "startLine": 310,
+        "startChar": 15,
+        "endLine": 310,
+        "endChar": 21
+      },
+      "revId": "541680e2a162ffebfc064aa7299978a2617f74d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f2009a5_285a3140",
@@ -54,6 +78,24 @@
       "writtenOn": "2023-02-10T05:13:30Z",
       "side": 1,
       "message": "Allocate capacity with len(m.m)?",
+      "revId": "541680e2a162ffebfc064aa7299978a2617f74d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3f52ef8_e4b84c0d",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-10T07:25:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f2009a5_285a3140",
       "revId": "541680e2a162ffebfc064aa7299978a2617f74d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
