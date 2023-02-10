@@ -70,6 +70,24 @@
       "parentUuid": "7d15b91e_3d056f2c",
       "revId": "19fef2e01684d1d961321975bec51a1689a49f99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5d9e80e_7c8cc7f0",
+        "filename": "go/src/infra/build/siso/toolsupport/makeutil/deps.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-10T05:51:02Z",
+      "side": 1,
+      "message": "Need s to keep track of where we are in the string?\n\nCould use index instead + switch nextToken to return index instead of next slice, but seems like premature optimization?",
+      "parentUuid": "7d15b91e_3d056f2c",
+      "revId": "19fef2e01684d1d961321975bec51a1689a49f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
