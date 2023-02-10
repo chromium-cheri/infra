@@ -22,6 +22,30 @@
       },
       "revId": "67a7befffecb86c08f68af95b588fa1f4220e81f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82ddf126_1a240142",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-10T07:34:14Z",
+      "side": 1,
+      "message": "Thanks. Good to know.",
+      "parentUuid": "347d882b_ac2499c3",
+      "range": {
+        "startLine": 312,
+        "startChar": 9,
+        "endLine": 312,
+        "endChar": 41
+      },
+      "revId": "67a7befffecb86c08f68af95b588fa1f4220e81f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
