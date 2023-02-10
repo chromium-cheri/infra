@@ -178,6 +178,24 @@
       "parentUuid": "6d4df6a1_bbc00622",
       "revId": "19fef2e01684d1d961321975bec51a1689a49f99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21817f30_811f4ca9",
+        "filename": "go/src/infra/build/siso/toolsupport/makeutil/deps.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-10T06:37:07Z",
+      "side": 1,
+      "message": "In that case leave as-is now?",
+      "parentUuid": "006c1ce9_32f7ff26",
+      "revId": "19fef2e01684d1d961321975bec51a1689a49f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
