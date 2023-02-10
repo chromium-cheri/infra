@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ad12117f_fdc2946d",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-10T04:13:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "364ae100_842d0e80",
+      "revId": "5cfacb255fc2c5ad7f1811db1168e748b38962cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f719a899_0fe2dc28",
         "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree.go",
         "patchSetId": 4
@@ -54,6 +72,24 @@
       "writtenOn": "2023-02-10T03:15:39Z",
       "side": 1,
       "message": "directories",
+      "revId": "5cfacb255fc2c5ad7f1811db1168e748b38962cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f39c0850_c5ad3bf0",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-10T04:13:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2d576f9_a060499e",
       "revId": "5cfacb255fc2c5ad7f1811db1168e748b38962cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -143,6 +179,30 @@
       "side": 1,
       "message": "lower level package should aim for simple usage in higher level, rather than simple implementation inside; simple implementation may just put complexity outside. higher level code should handle complexity of higher level.",
       "parentUuid": "01a363af_bcb3c4cd",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "5cfacb255fc2c5ad7f1811db1168e748b38962cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac5f21ca_0d4b7cfe",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-10T04:13:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e7daf99_2f1d1bff",
       "range": {
         "startLine": 26,
         "startChar": 1,
