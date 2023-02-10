@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0dbb483b_f521a2e1",
+        "filename": "go/src/infra/cmd/vmlab/cliapi/api.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-02-10T17:31:43Z",
+      "side": 1,
+      "message": "I like CLI flags better. And because initially we only have one use case, we can customize more to support that use case. Say:\n- don\u0027t provide a flag for generic tags at the beginning. If there is a common tag should be provided for our use case, provide a dedicated flag and converted into a tag under the scene.\n- when new use cases come up, then decide how to extend the CLI to support them.\n- basically CLI can have its own interface design, which doesn\u0027t need to match 1:1 to the library\u0027s interface.\n- our CLI may assume there is only one backend: GCE, so in essence this might be just a highly customized and simplified version of gcloud.\n\nThese are just some brainstorming ideas, you can do more analysis and decide whether or how much to adopt them. :)\n\nIf you plan to continue working on the CL, please fix the linters and add more instructions to the CLI prompts: say available config names (there can be a default config if no name is provided), time unit of expire-after, some usage examples etc.\n\nThanks!",
+      "parentUuid": "869da62b_ddae33e7",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "4dadcb38252ac4da424ef568d7a2cd3fa9efc125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "80c2a181_f8f90d6b",
         "filename": "go/src/infra/cmd/vmlab/internal/cmd/leasecmd.go",
         "patchSetId": 4
