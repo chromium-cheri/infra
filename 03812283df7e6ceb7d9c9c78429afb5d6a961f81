@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4902a0ae_dd5e8114",
+        "filename": "go/src/infra/build/siso/toolsupport/makeutil/deps_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-10T05:46:53Z",
+      "side": 1,
+      "message": "maybe, it\u0027s not correct as depfile?\nnot sure it\u0027s good to use baz and followings.",
+      "revId": "03812283df7e6ceb7d9c9c78429afb5d6a961f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cf55eeb_a59ad97d",
+        "filename": "go/src/infra/build/siso/toolsupport/makeutil/deps_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-10T05:46:53Z",
+      "side": 1,
+      "message": "not escape backslash?\nuse raw string literal?",
+      "revId": "03812283df7e6ceb7d9c9c78429afb5d6a961f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
