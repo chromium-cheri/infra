@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbf2cbe5_404ae511",
+        "filename": "go/src/infra/tools/result_adapter/tast_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-02-10T17:15:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "181992dc_31a86841",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 0
+      },
+      "revId": "ef77cfb7b0cbf050c84e799c0e47ff30e950358e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0dcef075_1074bbfe",
@@ -39,6 +63,30 @@
       "side": 1,
       "message": "\u003e Error return value of `r.ConvertFromJSON` is not checked\n\nPlease fix.",
       "parentUuid": "9862197c_adc9267f",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 0
+      },
+      "revId": "ef77cfb7b0cbf050c84e799c0e47ff30e950358e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ab8dc32_a64cc974",
+        "filename": "go/src/infra/tools/result_adapter/tast_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-02-10T17:15:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dcef075_1074bbfe",
       "range": {
         "startLine": 237,
         "startChar": 0,
