@@ -34,6 +34,24 @@
       "parentUuid": "78fb7b93_b3dc3c37",
       "revId": "4684103359cd8934eff0aff5d9bb117311a4affa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7471aa0_91ef179c",
+        "filename": "go/src/infra/build/siso/toolsupport/makeutil/deps_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-10T07:42:43Z",
+      "side": 1,
+      "message": "baz doesn\u0027t include space?",
+      "parentUuid": "4023934b_3bed2430",
+      "revId": "4684103359cd8934eff0aff5d9bb117311a4affa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
