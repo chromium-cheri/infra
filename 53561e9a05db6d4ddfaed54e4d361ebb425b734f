@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6163eff_b82a83cc",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-02-10T22:07:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de77fb09_9e920954",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 6
+      },
+      "revId": "53561e9a05db6d4ddfaed54e4d361ebb425b734f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71f94e8c_b945fcf0",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "061a60b2_72ef6654",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/examples/execute_online_customization.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-02-10T22:07:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71f94e8c_b945fcf0",
+      "revId": "53561e9a05db6d4ddfaed54e4d361ebb425b734f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae344baa_9ab59742",
@@ -71,6 +113,30 @@
       "writtenOn": "2023-02-10T21:56:06Z",
       "side": 1,
       "message": "typo",
+      "range": {
+        "startLine": 398,
+        "startChar": 36,
+        "endLine": 398,
+        "endChar": 40
+      },
+      "revId": "53561e9a05db6d4ddfaed54e4d361ebb425b734f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29d1ee86_202ca8bf",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/test_helper.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-02-10T22:07:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae344baa_9ab59742",
       "range": {
         "startLine": 398,
         "startChar": 36,
