@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd994c93_0a9c6368",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-02-11T07:07:54Z",
+      "side": 1,
+      "message": "\u003e CrosPublishTemplate_PUBLISH_CPCON not declared by package api\n\nThis change will have to be dependent on the proto changes. You can either use cq-depend like before or wait for the proto changes to merge and get rolled into this repo.",
+      "parentUuid": "45ec9188_45deeb51",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 0
+      },
+      "revId": "77d69c98870c72b56f42a507454c37c38270b9eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
