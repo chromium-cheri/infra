@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "228d3c1a_680557f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-02-11T03:20:00Z",
+      "side": 1,
+      "message": "Mostly minor comments",
+      "revId": "67e98c76974e25833fef81ba23be746f7df47fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbf2e71a_1f70678c",
+        "filename": "go/src/infra/tools/result_adapter/cmd_skylab_test_runner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-02-11T03:20:00Z",
+      "side": 1,
+      "message": "should this be -test-metadata-file?",
+      "revId": "67e98c76974e25833fef81ba23be746f7df47fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae7ef086_62b5e90d",
+        "filename": "go/src/infra/tools/result_adapter/cmd_tast.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-02-11T03:20:00Z",
+      "side": 1,
+      "message": "ditto?",
+      "revId": "67e98c76974e25833fef81ba23be746f7df47fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "047a37dd_c3d7d822",
+        "filename": "go/src/infra/tools/result_adapter/skylab_test_runner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-02-11T03:20:00Z",
+      "side": 1,
+      "message": "what\u0027s m here?",
+      "revId": "67e98c76974e25833fef81ba23be746f7df47fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "100ae4ea_df3f8365",
+        "filename": "go/src/infra/tools/result_adapter/skylab_test_runner_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-02-11T03:20:00Z",
+      "side": 1,
+      "message": "should this just pass nil instead?",
+      "revId": "67e98c76974e25833fef81ba23be746f7df47fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "355d624b_dbb036ca",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-02-11T03:20:00Z",
+      "side": 1,
+      "message": "is this needed?",
+      "revId": "67e98c76974e25833fef81ba23be746f7df47fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7d5f2bc_1e4292c0",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-02-11T03:20:00Z",
+      "side": 1,
+      "message": "ditto use something descriptive for m?",
+      "revId": "67e98c76974e25833fef81ba23be746f7df47fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0edc6532_6b3b9ae2",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-02-11T03:20:00Z",
+      "side": 1,
+      "message": "optional: Wonder if KeyVal makes more sense instead of Tags when referred to here. But can keep it tags as well.",
+      "revId": "67e98c76974e25833fef81ba23be746f7df47fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d8395fa_e1d12883",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-02-11T03:20:00Z",
+      "side": 1,
+      "message": "nit: m -\u003e meta or metadata?",
+      "revId": "67e98c76974e25833fef81ba23be746f7df47fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bb40e19_89271821",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-02-11T03:20:00Z",
+      "side": 1,
+      "message": "nit: insert extra line",
+      "revId": "67e98c76974e25833fef81ba23be746f7df47fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75114402_1e72cfce",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-02-11T03:20:00Z",
+      "side": 1,
+      "message": "nit: ditto insert extra line here and below",
+      "revId": "67e98c76974e25833fef81ba23be746f7df47fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edf46177_88c61ab4",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-02-11T03:20:00Z",
+      "side": 1,
+      "message": "I suppose there\u0027s no way to auto pickup the fields here, right?",
+      "revId": "67e98c76974e25833fef81ba23be746f7df47fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
