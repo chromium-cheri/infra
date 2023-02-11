@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d96e6e1_70da8bcf",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-02-11T07:20:10Z",
+      "side": 1,
+      "message": "\u003e S1039: unnecessary use of fmt.Sprintf\n\nPlease fix.",
+      "parentUuid": "79f724b3_9517be34",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 0
+      },
+      "revId": "4428fa3e79354edb26a5c34801e164fde2047b0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
