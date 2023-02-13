@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4358843_cc82bd1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-02-13T17:08:49Z",
+      "side": 1,
+      "message": "LGTM. I think all of [switch to git clone as done in this CL, bumping the 30 second timeout for +archive, if that\u0027s the limit we\u0027re hitting, reusing gitmirror for our experiment] are good paths and it makes sense to me to take whichever one we run into less resistance, since we may end up using something else when scaling beyond the experiment.",
+      "revId": "3a77052d69ec1e947c3f311452f343b1bb37f752",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49f404d1_dc8f5ee3",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-02-13T17:08:49Z",
+      "side": 1,
+      "message": "FWIW I think \u0027git clone --branch\u003d\u003cname-of-branch\u003e --depth\u003d1 \u003cremote-url\u003e\u0027 should just work. (Last time I looked at git\u0027s CLI for this, it was easy to find a way shallow clone the tip of a branch but hard to shallow clone an arbitrary commit.)",
+      "range": {
+        "startLine": 298,
+        "startChar": 20,
+        "endLine": 299,
+        "endChar": 22
+      },
+      "revId": "3a77052d69ec1e947c3f311452f343b1bb37f752",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
