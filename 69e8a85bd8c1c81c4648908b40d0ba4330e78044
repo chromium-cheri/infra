@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7ef3961_0c8130ef",
+        "filename": "go/src/infra/tools/vpython_ng/cmd/vpython3/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-02-13T00:46:58Z",
+      "side": 1,
+      "message": "I think I\u0027m confused here, is this meant to also work with 3.11?",
+      "revId": "69e8a85bd8c1c81c4648908b40d0ba4330e78044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
