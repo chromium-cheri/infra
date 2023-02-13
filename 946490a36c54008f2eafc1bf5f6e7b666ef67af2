@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "522b7b39_a6695bd7",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-02-13T21:30:12Z",
+      "side": 1,
+      "message": "this could probably use a helper, but I\u0027m not entirely sure what that looks like.\n\nfor reference, in Python this usually looks like:\n```\nwith api.step(\"step name\", status\u003dapi.step.INFRA_FAILURE):\n    // do step\n```\nor something along those lines.\n\nmirroring that, the helper could be something like\n\n```\nfunc step(f func(ctx context.Context, step *build.Step) error, opts ...stepOptions) (err error) {\n    // step, ctx :\u003d StartStep(...)\n    // defer func() { ... }\n    // return f(ctx, step)\n}\n```\nbut then that means every function that wraps a step is indented by one (which is again basically what Python recipes do).",
+      "range": {
+        "startLine": 222,
+        "startChar": 2,
+        "endLine": 223,
+        "endChar": 15
+      },
+      "revId": "946490a36c54008f2eafc1bf5f6e7b666ef67af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
