@@ -16,6 +16,24 @@
       "message": "Is it possible to add code using these types?",
       "revId": "540c4b49c52ce08caee68ae3b3360e42441e9987",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "775feb16_82c230f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-13T05:07:42Z",
+      "side": 1,
+      "message": "Done.\n\nUnsure if expanded test coverage is necessary eg\n\n```\nfunc TestLexer_buildLine(t *testing.T) {\n        l :\u003d lexer{buf: []byte(\"build foo.o: cxx foo.cc\")}\n        tok, err :\u003d l.Next()\n        _, ok :\u003d tok.(tokenBuild)\n        if err !\u003d nil || !ok {\n                t.Errorf(\"Next\u003d%T, %v; want %T, nil\", tok, err, tokenBuild{})\n        }\n        tok, err \u003d l.Next()\n        _, ok \u003d tok.(tokenIdent)\n        if err !\u003d nil || !ok {\n                t.Errorf(\"Next\u003d%T, %v; want %T, nil\", tok, err, tokenIdent{})\n        }\n        tok, err \u003d l.Next()\n        _, ok \u003d tok.(tokenColon)\n        if err !\u003d nil || !ok {\n                t.Errorf(\"Next\u003d%T, %v; want %T, nil\", tok, err, tokenColon{})\n        }\n        // ...\n```",
+      "parentUuid": "5a3d9a35_0b690720",
+      "revId": "540c4b49c52ce08caee68ae3b3360e42441e9987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
