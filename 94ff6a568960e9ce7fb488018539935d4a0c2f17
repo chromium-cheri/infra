@@ -49,6 +49,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3b524f7b_e07ad972",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-13T10:21:39Z",
+      "side": 1,
+      "message": "yeah",
+      "parentUuid": "427fa927_9967228e",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 31
+      },
+      "revId": "94ff6a568960e9ce7fb488018539935d4a0c2f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18c72dad_3c6496e3",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-13T10:21:39Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "1df147b7_a16a9823",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 31
+      },
+      "revId": "94ff6a568960e9ce7fb488018539935d4a0c2f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c99c192a_5c74a73c",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
         "patchSetId": 1
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1f12d00b_63eb208a",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-13T10:21:39Z",
+      "side": 1,
+      "message": "fixing comment is ok, but prefer NewDepsLog.",
+      "parentUuid": "c99c192a_5c74a73c",
+      "range": {
+        "startLine": 36,
+        "startChar": 14,
+        "endLine": 36,
+        "endChar": 34
+      },
+      "revId": "94ff6a568960e9ce7fb488018539935d4a0c2f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f04f010f_d81b39b1",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
         "patchSetId": 1
@@ -83,6 +155,30 @@
       "writtenOn": "2023-02-13T10:11:13Z",
       "side": 1,
       "message": "should we add a comment above here like `//  checksum (4 bytes)` which would make it easier to understand why there is a `- 4` here",
+      "range": {
+        "startLine": 138,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 22
+      },
+      "revId": "94ff6a568960e9ce7fb488018539935d4a0c2f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aee6f224_faa824bd",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-13T10:21:39Z",
+      "side": 1,
+      "message": "yeah",
+      "parentUuid": "f04f010f_d81b39b1",
       "range": {
         "startLine": 138,
         "startChar": 2,
@@ -141,6 +237,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "82344d3d_d5929d88",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-13T10:21:39Z",
+      "side": 1,
+      "message": "prefer concise\ngo/go-style/guide#concision",
+      "parentUuid": "f0f36d4a_b85fe4fe",
+      "range": {
+        "startLine": 224,
+        "startChar": 3,
+        "endLine": 224,
+        "endChar": 39
+      },
+      "revId": "94ff6a568960e9ce7fb488018539935d4a0c2f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3dcbba7d_a0790f0d",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
         "patchSetId": 1
@@ -164,6 +284,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ce6b8d01_86f937c0",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-13T10:21:39Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "3dcbba7d_a0790f0d",
+      "range": {
+        "startLine": 260,
+        "startChar": 0,
+        "endLine": 260,
+        "endChar": 42
+      },
+      "revId": "94ff6a568960e9ce7fb488018539935d4a0c2f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4dcfb98_c13d6297",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
         "patchSetId": 1
@@ -175,6 +319,30 @@
       "writtenOn": "2023-02-13T10:11:13Z",
       "side": 1,
       "message": "Need to handle error? https://cs.opensource.google/go/go/+/refs/tags/go1.20:src/encoding/binary/binary.go;l\u003d442;drc\u003d986b04c0f12efa1c57293f147a9e734ec71f0363\n\ne.g. `return fmt.Errorf(\"failed to write %d into buf\", size)`",
+      "range": {
+        "startLine": 377,
+        "startChar": 1,
+        "endLine": 377,
+        "endChar": 53
+      },
+      "revId": "94ff6a568960e9ce7fb488018539935d4a0c2f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26590925_1adcc1f3",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-13T10:21:39Z",
+      "side": 1,
+      "message": "it\u0027s error of writer\u0027s Write and bytes.Buffer won\u0027t return error\nhttps://pkg.go.dev/bytes#Buffer.Write",
+      "parentUuid": "f4dcfb98_c13d6297",
       "range": {
         "startLine": 377,
         "startChar": 1,
