@@ -16,6 +16,24 @@
       "message": "PTAL",
       "revId": "9c1c9ab07426cecc3abbcfa1f87dba86b059aedc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33693041_cabf66d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-02-13T04:37:06Z",
+      "side": 1,
+      "message": "Ok, we\u0027ll just want to keep this in mind if we want to make any updates to vpython affecting vpython-native.",
+      "parentUuid": "ea03d1c0_9fa4d81e",
+      "revId": "9c1c9ab07426cecc3abbcfa1f87dba86b059aedc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
