@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "427fa927_9967228e",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-13T10:11:13Z",
+      "side": 1,
+      "message": "It seems like this is a parallel in-memory representation of what is on disk, and there are methods such as `update()` for modifying the in-memory representation and methods such as `Record()` for modifying both.\n\nShould we add comments to make this more explicit?\n\ne.g.\n```// DepsLog is an in-memory representation of ninja\u0027s depslog.\n// It supports creating new depslog files and reading existing depslog files,\n// as well as adding new records to open depslog files.```",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 31
+      },
+      "revId": "94ff6a568960e9ce7fb488018539935d4a0c2f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1df147b7_a16a9823",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-13T10:11:13Z",
+      "side": 1,
+      "message": "Shall we include a comment re the depslog format eg https://github.com/ninja-build/ninja/blob/master/src/deps_log.h",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 31
+      },
+      "revId": "94ff6a568960e9ce7fb488018539935d4a0c2f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c99c192a_5c74a73c",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-13T10:11:13Z",
+      "side": 1,
+      "message": "\"reads or creates a new deps log\"?\n\nwould e.g. `LoadOrCreateDepsLog` be a better func name?",
+      "range": {
+        "startLine": 36,
+        "startChar": 14,
+        "endLine": 36,
+        "endChar": 34
+      },
+      "revId": "94ff6a568960e9ce7fb488018539935d4a0c2f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f04f010f_d81b39b1",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-13T10:11:13Z",
+      "side": 1,
+      "message": "should we add a comment above here like `//  checksum (4 bytes)` which would make it easier to understand why there is a `- 4` here",
+      "range": {
+        "startLine": 138,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 22
+      },
+      "revId": "94ff6a568960e9ce7fb488018539935d4a0c2f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9801c45f_f2e8d83b",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-13T10:11:13Z",
+      "side": 1,
+      "message": "If we document ninjalog format at top of file it feels like it\u0027d make sense for these lines to be at the top as well next to the documentation",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 1
+      },
+      "revId": "94ff6a568960e9ce7fb488018539935d4a0c2f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0f36d4a_b85fe4fe",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-13T10:11:13Z",
+      "side": 1,
+      "message": "This seems like a very generic name, is this ok?\n\nIs e.g. `GetInputsFor` a better name?",
+      "range": {
+        "startLine": 224,
+        "startChar": 3,
+        "endLine": 224,
+        "endChar": 39
+      },
+      "revId": "94ff6a568960e9ce7fb488018539935d4a0c2f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dcbba7d_a0790f0d",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-13T10:11:13Z",
+      "side": 1,
+      "message": "Would it be better to add another line of comment e.g. `// This will write to disk.`?",
+      "range": {
+        "startLine": 260,
+        "startChar": 0,
+        "endLine": 260,
+        "endChar": 42
+      },
+      "revId": "94ff6a568960e9ce7fb488018539935d4a0c2f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4dcfb98_c13d6297",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-13T10:11:13Z",
+      "side": 1,
+      "message": "Need to handle error? https://cs.opensource.google/go/go/+/refs/tags/go1.20:src/encoding/binary/binary.go;l\u003d442;drc\u003d986b04c0f12efa1c57293f147a9e734ec71f0363\n\ne.g. `return fmt.Errorf(\"failed to write %d into buf\", size)`",
+      "range": {
+        "startLine": 377,
+        "startChar": 1,
+        "endLine": 377,
+        "endChar": 53
+      },
+      "revId": "94ff6a568960e9ce7fb488018539935d4a0c2f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2195b9a_84905f64",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-13T10:11:13Z",
+      "side": 1,
+      "message": "Same here",
+      "range": {
+        "startLine": 381,
+        "startChar": 0,
+        "endLine": 381,
+        "endChar": 57
+      },
+      "revId": "94ff6a568960e9ce7fb488018539935d4a0c2f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f611bca2_a690ce31",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-13T10:11:13Z",
+      "side": 1,
+      "message": "Same here",
+      "range": {
+        "startLine": 398,
+        "startChar": 0,
+        "endLine": 398,
+        "endChar": 55
+      },
+      "revId": "94ff6a568960e9ce7fb488018539935d4a0c2f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
