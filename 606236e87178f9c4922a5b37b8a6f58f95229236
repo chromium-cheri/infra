@@ -67,6 +67,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d4aec36_d4bb892b",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-13T05:37:43Z",
+      "side": 1,
+      "message": "Is `cur[0]\u003d\u003d \u0027\u003d\u0027` slightly better?",
+      "range": {
+        "startLine": 225,
+        "startChar": 5,
+        "endLine": 225,
+        "endChar": 37
+      },
+      "revId": "606236e87178f9c4922a5b37b8a6f58f95229236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb203c5c_5c2b3d58",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
         "patchSetId": 2
@@ -83,6 +106,29 @@
         "startChar": 32,
         "endLine": 226,
         "endChar": 40
+      },
+      "revId": "606236e87178f9c4922a5b37b8a6f58f95229236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c442b283_3daace93",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-13T05:37:43Z",
+      "side": 1,
+      "message": "same, `cur[0] \u003d\u003d \u0027:\u0027`?",
+      "range": {
+        "startLine": 230,
+        "startChar": 5,
+        "endLine": 230,
+        "endChar": 38
       },
       "revId": "606236e87178f9c4922a5b37b8a6f58f95229236",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -136,6 +182,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7498e2ac_1db2ef0b",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-13T05:37:43Z",
+      "side": 1,
+      "message": "always 2?",
+      "range": {
+        "startLine": 237,
+        "startChar": 12,
+        "endLine": 237,
+        "endChar": 19
+      },
+      "revId": "606236e87178f9c4922a5b37b8a6f58f95229236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8c7b9fb_02700241",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-13T05:37:43Z",
+      "side": 1,
+      "message": "same, `cur[0] \u003d\u003d \u0027|\u0027`?",
+      "range": {
+        "startLine": 240,
+        "startChar": 5,
+        "endLine": 240,
+        "endChar": 37
+      },
+      "revId": "606236e87178f9c4922a5b37b8a6f58f95229236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8c2458c9_f10b32d3",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
         "patchSetId": 2
@@ -152,6 +244,29 @@
         "startChar": 34,
         "endLine": 241,
         "endChar": 41
+      },
+      "revId": "606236e87178f9c4922a5b37b8a6f58f95229236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f50f4a5_59d89a13",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-13T05:37:43Z",
+      "side": 1,
+      "message": "always, 1?",
+      "range": {
+        "startLine": 242,
+        "startChar": 12,
+        "endLine": 242,
+        "endChar": 20
       },
       "revId": "606236e87178f9c4922a5b37b8a6f58f95229236",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
