@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4af7f8d0_71cfc41f",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-13T05:52:34Z",
+      "side": 1,
+      "message": "e.g. \nbuf \u003d \"builda\", kw\u003d\"build\"\n\nbuilda is not keywboard, but var.",
+      "parentUuid": "7a4296d9_f9b5a4f9",
+      "range": {
+        "startLine": 141,
+        "startChar": 1,
+        "endLine": 144,
+        "endChar": 0
+      },
+      "revId": "606236e87178f9c4922a5b37b8a6f58f95229236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "accf58c3_a38548c4",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
         "patchSetId": 2
