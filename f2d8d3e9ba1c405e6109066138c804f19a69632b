@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "747f25cf_b2efa5be",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-13T09:10:59Z",
+      "side": 1,
+      "message": "Just curious why it needs to have `evalString` as another method.",
+      "range": {
+        "startLine": 277,
+        "startChar": 1,
+        "endLine": 277,
+        "endChar": 22
+      },
+      "revId": "f2d8d3e9ba1c405e6109066138c804f19a69632b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7f9a091_06966532",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-13T09:10:59Z",
+      "side": 1,
+      "message": "Why does it use a global variable?",
+      "range": {
+        "startLine": 339,
+        "startChar": 4,
+        "endLine": 339,
+        "endChar": 9
+      },
+      "revId": "f2d8d3e9ba1c405e6109066138c804f19a69632b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01a46a5d_66e3594f",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-13T09:10:59Z",
+      "side": 1,
+      "message": "Can you leave TODO for the cases that don\u0027t have tests?",
+      "range": {
+        "startLine": 366,
+        "startChar": 2,
+        "endLine": 366,
+        "endChar": 14
+      },
+      "revId": "f2d8d3e9ba1c405e6109066138c804f19a69632b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
