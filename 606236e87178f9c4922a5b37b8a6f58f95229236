@@ -233,6 +233,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "36ee034d_349fe5ff",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-13T06:00:40Z",
+      "side": 1,
+      "message": "it doesn\u0027t allocate, so it should be fast enough?\n(otherwise, go runtime implementation would use more efficient code, rather than easy code).",
+      "parentUuid": "3d8df4e9_7b47a67e",
+      "range": {
+        "startLine": 225,
+        "startChar": 5,
+        "endLine": 225,
+        "endChar": 37
+      },
+      "revId": "606236e87178f9c4922a5b37b8a6f58f95229236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb203c5c_5c2b3d58",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
         "patchSetId": 2
