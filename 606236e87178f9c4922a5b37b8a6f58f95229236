@@ -162,6 +162,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "004517d5_1c9e7bc6",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-13T06:00:51Z",
+      "side": 1,
+      "message": "\u003e Leaving TODO is fine to me.\n\nFor TODO, b/254182269 would be a related bug.",
+      "parentUuid": "c90c3656_b5b4a069",
+      "range": {
+        "startLine": 205,
+        "startChar": 28,
+        "endLine": 205,
+        "endChar": 43
+      },
+      "revId": "606236e87178f9c4922a5b37b8a6f58f95229236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d4aec36_d4bb892b",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
         "patchSetId": 2
