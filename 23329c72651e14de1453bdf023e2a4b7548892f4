@@ -52,6 +52,24 @@
       "parentUuid": "408a0923_d50d0270",
       "revId": "23329c72651e14de1453bdf023e2a4b7548892f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fabf93fb_0fe969ed",
+        "filename": "3pp/libzstd/install.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-02-13T04:44:21Z",
+      "side": 1,
+      "message": "Added a comment since this isn\u0027t at all obvious.",
+      "parentUuid": "a3921dc6_a05d4d0c",
+      "revId": "23329c72651e14de1453bdf023e2a4b7548892f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
