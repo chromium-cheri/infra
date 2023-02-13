@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f28b99a9_9c9a9f28",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-13T06:07:50Z",
+      "side": 1,
+      "message": "Shall we add a comment e.g. `// Not a keyword if followed by varnameChar`",
+      "parentUuid": "4af7f8d0_71cfc41f",
+      "range": {
+        "startLine": 141,
+        "startChar": 1,
+        "endLine": 144,
+        "endChar": 0
+      },
+      "revId": "606236e87178f9c4922a5b37b8a6f58f95229236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "accf58c3_a38548c4",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
         "patchSetId": 2
