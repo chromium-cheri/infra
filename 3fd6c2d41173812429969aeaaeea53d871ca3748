@@ -33,6 +33,29 @@
       "message": "LGTM wonder if we want to test it first before merge? to avoid issues in the lab. But it should expedite a task for us :)",
       "revId": "3fd6c2d41173812429969aeaaeea53d871ca3748",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "824574ef_81d676c6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/hwid_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-13T01:48:25Z",
+      "side": 1,
+      "message": "tried on random DUT and it did not worked. maybe i missing something?\n```\nlocalhost ~ # futility gbb --flash --set --hwid \"CHELL C25-B3G-K6A-A5V\"               \nAt least some flash regions are read protected. You have to use a flash\nlayout and include only accessible regions. For write operations, you\u0027ll\nadditionally need the --noverify-all switch. See manpage for more details.\nINFO: write_system_firmware: flashrom -w \u003cIMAGE\u003e -p host -i GBB\nAt least some flash regions are read protected. You have to use a flash\nlayout and include only accessible regions. For write operations, you\u0027ll\nadditionally need the --noverify-all switch. See manpage for more details.\nFailed to read fmap from buffer.\nWARNING: flashrom_write_image: could not read fmap from image, r\u003d1, falling back to read from rom\nread_flash: cannot read inside Management Engine region (0x001000..0x1fffff).\nread_flash: cannot read inside Management Engine region (0x001000..0x1fffff).\nread_flash: cannot read inside Management Engine region (0x001000..0x1fffff).\nread_flash: cannot read inside Management Engine region (0x001000..0x1fffff).\nread_flash: cannot read inside Management Engine region (0x001000..0x1fffff).\nread_flash: cannot read inside Management Engine region (0x001000..0x1fffff).\nread_flash: cannot read inside Management Engine region (0x001000..0x1fffff).\nread_flash: cannot read inside Management Engine region (0x001000..0x1fffff).\nread_flash: cannot read inside Management Engine region (0x001000..0x1fffff).\nread_flash: cannot read inside Management Engine region (0x001000..0x1fffff).\nread_flash: cannot read inside Management Engine region (0x001000..0x1fffff).\nread_flash: cannot read inside Management Engine region (0x001000..0x1fffff).\nread_flash: cannot read inside Management Engine region (0x001000..0x1fffff).\nread_flash: cannot read inside Management Engine region (0x001000..0x1fffff).\nread_flash: cannot read inside Management Engine region (0x001000..0x1fffff).\nread_flash: cannot read inside Management Engine region (0x001000..0x1fffff).\nread_flash: cannot read inside Management Engine region (0x001000..0x1fffff).\nread_flash: cannot read inside Management Engine region (0x001000..0x1fffff).\nread_flash: cannot read inside Management Engine region (0x001000..0x1fffff).\nread_flash: cannot read inside Management Engine region (0x001000..0x1fffff).\nread_flash: cannot read inside Management Engine region (0x001000..0x1fffff).\nread_flash: cannot read inside Management Engine region (0x001000..0x1fffff).\nread_flash: cannot read inside Management Engine region (0x001000..0x1fffff).\nread_flash: cannot read inside Management Engine region (0x001000..0x1fffff).\nread_flash: cannot read inside Management Engine region (0x001000..0x1fffff).\nread_flash: cannot read inside Management Engine region (0x001000..0x1fffff).\nread_flash: cannot read inside Management Engine region (0x001000..0x1fffff).\nread_flash: cannot read inside Management Engine region (0x001000..0x1fffff).\nread_flash: cannot read inside Management Engine region (0x001000..0x1fffff).\nread_flash: cannot read inside Management Engine region (0x001000..0x1fffff).\nread_flash: cannot read inside Management Engine region (0x001000..0x1fffff).\n```",
+      "range": {
+        "startLine": 57,
+        "startChar": 40,
+        "endLine": 57,
+        "endChar": 84
+      },
+      "revId": "3fd6c2d41173812429969aeaaeea53d871ca3748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
