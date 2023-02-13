@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "659fa3df_50c2ca46",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-13T10:34:04Z",
+      "side": 1,
+      "message": "Ok, seems like `shouldRecordInputs` might be better naming?",
+      "parentUuid": "13ac2130_1928ef58",
+      "range": {
+        "startLine": 277,
+        "startChar": 1,
+        "endLine": 277,
+        "endChar": 8
+      },
+      "revId": "880627a7d966783a5268405fe690c19194a31a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5b24cc1_e9922caf",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-13T10:16:18Z",
       "side": 1,
       "message": "`foundPathIdx`?",
+      "range": {
+        "startLine": 278,
+        "startChar": 4,
+        "endLine": 278,
+        "endChar": 9
+      },
+      "revId": "880627a7d966783a5268405fe690c19194a31a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96506605_4285b9a5",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-13T10:34:04Z",
+      "side": 1,
+      "message": "oops, not good suggestion\n`anyPathAddedOrExists`?\nIf variable naming concision is important then add comment? e.g.\n`// Update in-memory store, if new path added then record to disk`",
+      "parentUuid": "f5b24cc1_e9922caf",
       "range": {
         "startLine": 278,
         "startChar": 4,
