@@ -399,6 +399,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9853ab02_b4dcdac9",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-13T06:26:10Z",
+      "side": 1,
+      "message": "Ah, it seems the compiler is smart enough.  http://go.dev/cl/173323\n\nI still think `cur[0] \u003d\u003d \u0027\u003d\u0027` is simple. But it\u0027s a nit suggestion now.",
+      "parentUuid": "0092796c_44ce3adc",
+      "range": {
+        "startLine": 225,
+        "startChar": 5,
+        "endLine": 225,
+        "endChar": 37
+      },
+      "revId": "606236e87178f9c4922a5b37b8a6f58f95229236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb203c5c_5c2b3d58",
