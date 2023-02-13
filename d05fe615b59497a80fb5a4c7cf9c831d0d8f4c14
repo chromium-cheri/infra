@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61261c73_326ee337",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-02-13T21:22:25Z",
+      "side": 1,
+      "message": "I was on the fence between those two approaches. Changed. Maybe it\u0027ll become more clear what works better over time, so I\u0027m not too worried about what we pick now.",
+      "parentUuid": "42c6155d_98fbc4ad",
+      "revId": "d05fe615b59497a80fb5a4c7cf9c831d0d8f4c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ecf74cf_9b10a4e4",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-02-13T21:12:15Z",
       "side": 1,
       "message": "for the same reason as below, maybe just the full command because it\u0027s short? (i.e. \"go mod init test\"?)",
+      "range": {
+        "startLine": 402,
+        "startChar": 28,
+        "endLine": 402,
+        "endChar": 43
+      },
+      "revId": "d05fe615b59497a80fb5a4c7cf9c831d0d8f4c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f773050_31cb8f6b",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-02-13T21:22:25Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "6ecf74cf_9b10a4e4",
       "range": {
         "startLine": 402,
         "startChar": 28,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "961223d7_4ce53f07",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-02-13T21:22:25Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "f154f59d_1bf1aa5b",
+      "range": {
+        "startLine": 416,
+        "startChar": 28,
+        "endLine": 416,
+        "endChar": 43
+      },
+      "revId": "d05fe615b59497a80fb5a4c7cf9c831d0d8f4c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06ed7f2a_628164e9",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-02-13T21:12:15Z",
       "side": 1,
       "message": "maybe just \"go test (x/mod x/term)\"? I dunno.",
+      "range": {
+        "startLine": 421,
+        "startChar": 28,
+        "endLine": 421,
+        "endChar": 54
+      },
+      "revId": "d05fe615b59497a80fb5a4c7cf9c831d0d8f4c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae834ed3_f6daf35f",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-02-13T21:22:25Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "06ed7f2a_628164e9",
       "range": {
         "startLine": 421,
         "startChar": 28,
