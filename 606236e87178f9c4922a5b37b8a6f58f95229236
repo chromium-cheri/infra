@@ -138,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c90c3656_b5b4a069",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-13T05:56:48Z",
+      "side": 1,
+      "message": "It might be similar to `varnameChar`.\nLeaving TODO is fine to me.",
+      "parentUuid": "d45aa9d9_14452821",
+      "range": {
+        "startLine": 205,
+        "startChar": 28,
+        "endLine": 205,
+        "endChar": 43
+      },
+      "revId": "606236e87178f9c4922a5b37b8a6f58f95229236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d4aec36_d4bb892b",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
         "patchSetId": 2
@@ -185,6 +209,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3d8df4e9_7b47a67e",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-13T05:56:48Z",
+      "side": 1,
+      "message": "It\u0027s far. But it\u0027s guaranteed to be `len(cur) \u003e 0`, right?\n\nIt would avoid string conversions in `bytes.HasPrefix`.\nhttps://cs.opensource.google/go/go/+/refs/tags/go1.19:src/bytes/bytes.go;l\u003d20;drc\u003d5e4543c29ff930084f79cd982d6eee0f13f52565",
+      "parentUuid": "c565a905_8c4eb25a",
+      "range": {
+        "startLine": 225,
+        "startChar": 5,
+        "endLine": 225,
+        "endChar": 37
+      },
+      "revId": "606236e87178f9c4922a5b37b8a6f58f95229236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb203c5c_5c2b3d58",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
         "patchSetId": 2
@@ -220,6 +268,30 @@
       "side": 1,
       "message": "yeah, but len(\"\u003d\") is more readable?\n(and calculated at compile time, maybe?)",
       "parentUuid": "bb203c5c_5c2b3d58",
+      "range": {
+        "startLine": 226,
+        "startChar": 32,
+        "endLine": 226,
+        "endChar": 40
+      },
+      "revId": "606236e87178f9c4922a5b37b8a6f58f95229236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2af9808_a1806594",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-13T05:56:48Z",
+      "side": 1,
+      "message": "\u003e (and calculated at compile time, maybe?)\n\nI hope so. but not sure.",
+      "parentUuid": "a0b9ef53_99b52e07",
       "range": {
         "startLine": 226,
         "startChar": 32,
