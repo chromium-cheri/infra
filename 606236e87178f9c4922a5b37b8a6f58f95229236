@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbecac47_d5af0404",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-13T07:04:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4446ee66_af601629",
+      "revId": "606236e87178f9c4922a5b37b8a6f58f95229236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a4296d9_f9b5a4f9",
@@ -137,6 +155,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af9aa921_21349234",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-13T07:04:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cff5e2d5_7947c9e7",
+      "range": {
+        "startLine": 141,
+        "startChar": 1,
+        "endLine": 144,
+        "endChar": 0
+      },
+      "revId": "606236e87178f9c4922a5b37b8a6f58f95229236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "accf58c3_a38548c4",
@@ -151,6 +193,30 @@
       "side": 1,
       "message": "\u003e SA4006: this value of `s` is never used\n\nPlease fix.",
       "parentUuid": "e345349b_e4977b3b",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 0
+      },
+      "revId": "606236e87178f9c4922a5b37b8a6f58f95229236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aa248c5_f42da412",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-13T07:04:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "accf58c3_a38548c4",
       "range": {
         "startLine": 183,
         "startChar": 0,
@@ -246,6 +312,30 @@
       "side": 1,
       "message": "\u003e Leaving TODO is fine to me.\n\nFor TODO, b/254182269 would be a related bug.",
       "parentUuid": "c90c3656_b5b4a069",
+      "range": {
+        "startLine": 205,
+        "startChar": 28,
+        "endLine": 205,
+        "endChar": 43
+      },
+      "revId": "606236e87178f9c4922a5b37b8a6f58f95229236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c033b17e_718991fc",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-13T07:04:50Z",
+      "side": 1,
+      "message": "Added TODO",
+      "parentUuid": "004517d5_1c9e7bc6",
       "range": {
         "startLine": 205,
         "startChar": 28,
@@ -494,6 +584,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42c89af1_4cbd797c",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-13T07:04:50Z",
+      "side": 1,
+      "message": "Resolving",
+      "parentUuid": "b2af9808_a1806594",
+      "range": {
+        "startLine": 226,
+        "startChar": 32,
+        "endLine": 226,
+        "endChar": 40
+      },
+      "revId": "606236e87178f9c4922a5b37b8a6f58f95229236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c442b283_3daace93",
@@ -507,6 +621,30 @@
       "writtenOn": "2023-02-13T05:37:43Z",
       "side": 1,
       "message": "same, `cur[0] \u003d\u003d \u0027:\u0027`?",
+      "range": {
+        "startLine": 230,
+        "startChar": 5,
+        "endLine": 230,
+        "endChar": 38
+      },
+      "revId": "606236e87178f9c4922a5b37b8a6f58f95229236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e7ccf8d_0886304d",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-13T07:04:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c442b283_3daace93",
       "range": {
         "startLine": 230,
         "startChar": 5,
@@ -540,6 +678,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "520e4811_dfae2142",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-13T07:04:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "778c46a0_537549cd",
+      "range": {
+        "startLine": 231,
+        "startChar": 35,
+        "endLine": 231,
+        "endChar": 43
+      },
+      "revId": "606236e87178f9c4922a5b37b8a6f58f95229236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95971625_ff7d7fc7",
@@ -553,6 +715,30 @@
       "writtenOn": "2023-02-13T05:31:47Z",
       "side": 1,
       "message": "same, 2?",
+      "range": {
+        "startLine": 236,
+        "startChar": 35,
+        "endLine": 236,
+        "endChar": 44
+      },
+      "revId": "606236e87178f9c4922a5b37b8a6f58f95229236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f466e83_2b2ae63c",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-13T07:04:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "95971625_ff7d7fc7",
       "range": {
         "startLine": 236,
         "startChar": 35,
@@ -586,6 +772,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db4f683b_4f24e635",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-13T07:04:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7498e2ac_1db2ef0b",
+      "range": {
+        "startLine": 237,
+        "startChar": 12,
+        "endLine": 237,
+        "endChar": 19
+      },
+      "revId": "606236e87178f9c4922a5b37b8a6f58f95229236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8c7b9fb_02700241",
@@ -599,6 +809,30 @@
       "writtenOn": "2023-02-13T05:37:43Z",
       "side": 1,
       "message": "same, `cur[0] \u003d\u003d \u0027|\u0027`?",
+      "range": {
+        "startLine": 240,
+        "startChar": 5,
+        "endLine": 240,
+        "endChar": 37
+      },
+      "revId": "606236e87178f9c4922a5b37b8a6f58f95229236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f90a1a2a_6938e067",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-13T07:04:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b8c7b9fb_02700241",
       "range": {
         "startLine": 240,
         "startChar": 5,
@@ -632,6 +866,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f8d6327_3f482ee9",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-13T07:04:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8c2458c9_f10b32d3",
+      "range": {
+        "startLine": 241,
+        "startChar": 34,
+        "endLine": 241,
+        "endChar": 41
+      },
+      "revId": "606236e87178f9c4922a5b37b8a6f58f95229236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f50f4a5_59d89a13",
@@ -655,6 +913,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d7fee4c_b1d03e77",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-13T07:04:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6f50f4a5_59d89a13",
+      "range": {
+        "startLine": 242,
+        "startChar": 12,
+        "endLine": 242,
+        "endChar": 20
+      },
+      "revId": "606236e87178f9c4922a5b37b8a6f58f95229236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "388332a5_ea84873f",
@@ -668,6 +950,24 @@
       "writtenOn": "2023-02-13T05:48:00Z",
       "side": 1,
       "message": "Please add a `TODO(b/267409605)` to at least cover https://github.com/ninja-build/ninja/blob/master/src/lexer_test.cc.",
+      "revId": "606236e87178f9c4922a5b37b8a6f58f95229236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "003f5694_767b1833",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-13T07:04:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "388332a5_ea84873f",
       "revId": "606236e87178f9c4922a5b37b8a6f58f95229236",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
