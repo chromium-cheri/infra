@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7a4296d9_f9b5a4f9",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-13T05:48:00Z",
+      "side": 1,
+      "message": "Can you add a bit more explanation for this?",
+      "range": {
+        "startLine": 141,
+        "startChar": 1,
+        "endLine": 144,
+        "endChar": 0
+      },
+      "revId": "606236e87178f9c4922a5b37b8a6f58f95229236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "accf58c3_a38548c4",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
         "patchSetId": 2
@@ -268,6 +291,23 @@
         "endLine": 242,
         "endChar": 20
       },
+      "revId": "606236e87178f9c4922a5b37b8a6f58f95229236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "388332a5_ea84873f",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-13T05:48:00Z",
+      "side": 1,
+      "message": "Please add a `TODO(b/267409605)` to at least cover https://github.com/ninja-build/ninja/blob/master/src/lexer_test.cc.",
       "revId": "606236e87178f9c4922a5b37b8a6f58f95229236",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
