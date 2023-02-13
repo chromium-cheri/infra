@@ -232,6 +232,7 @@ SPECS.update({
         SourceOrPrebuilt(
             'Brotli',
             '1.0.9',
+            patch_version='chromium.1',
             packaged=(),
         ),
         SourceOrPrebuilt(
