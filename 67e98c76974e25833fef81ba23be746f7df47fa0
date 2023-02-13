@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "771dc4fe_1b157415",
+        "filename": "go/src/infra/tools/result_adapter/cmd_skylab_test_runner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-02-13T17:34:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbf2e71a_1f70678c",
+      "revId": "67e98c76974e25833fef81ba23be746f7df47fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae7ef086_62b5e90d",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a52eebd2_1dce82b6",
+        "filename": "go/src/infra/tools/result_adapter/cmd_tast.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-02-13T17:34:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae7ef086_62b5e90d",
+      "revId": "67e98c76974e25833fef81ba23be746f7df47fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "047a37dd_c3d7d822",
@@ -82,6 +118,24 @@
       "writtenOn": "2023-02-11T03:20:00Z",
       "side": 1,
       "message": "what\u0027s m here?",
+      "revId": "67e98c76974e25833fef81ba23be746f7df47fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c167d2f_3d51bd6b",
+        "filename": "go/src/infra/tools/result_adapter/skylab_test_runner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-02-13T17:34:05Z",
+      "side": 1,
+      "message": "renamed to testMetadata",
+      "parentUuid": "047a37dd_c3d7d822",
       "revId": "67e98c76974e25833fef81ba23be746f7df47fa0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -105,6 +159,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9141d958_9cedf6df",
+        "filename": "go/src/infra/tools/result_adapter/skylab_test_runner_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-02-13T17:34:05Z",
+      "side": 1,
+      "message": "I would need to change the argument\u0027s type to `*string`. The default value for this flag is set to `\"\"` [here](https://chromium-review.googlesource.com/c/infra/infra/+/4233870/7/go/src/infra/tools/result_adapter/baserun.go#55) so I think it\u0027s ok to keep as is",
+      "parentUuid": "100ae4ea_df3f8365",
+      "revId": "67e98c76974e25833fef81ba23be746f7df47fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "355d624b_dbb036ca",
         "filename": "go/src/infra/tools/result_adapter/tast.go",
         "patchSetId": 7
@@ -116,6 +188,24 @@
       "writtenOn": "2023-02-11T03:20:00Z",
       "side": 1,
       "message": "is this needed?",
+      "revId": "67e98c76974e25833fef81ba23be746f7df47fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29d72a84_3c0f0121",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-02-13T17:34:05Z",
+      "side": 1,
+      "message": "To be used in line 81 below. If I don\u0027t declare it here and instead do `metadata, err :\u003d parseMetadata(testMetadataFile)` the `metadata` var referenced inside the `if` would be a new one restricted to that scope and not the one I need to store the parsed metadata in",
+      "parentUuid": "355d624b_dbb036ca",
       "revId": "67e98c76974e25833fef81ba23be746f7df47fa0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -133,6 +223,24 @@
       "writtenOn": "2023-02-11T03:20:00Z",
       "side": 1,
       "message": "ditto use something descriptive for m?",
+      "revId": "67e98c76974e25833fef81ba23be746f7df47fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edc1f662_35288bb5",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-02-13T17:34:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7d5f2bc_1e4292c0",
       "revId": "67e98c76974e25833fef81ba23be746f7df47fa0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -171,6 +279,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "550bcb10_c6f8c172",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-02-13T17:34:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d8395fa_e1d12883",
+      "revId": "67e98c76974e25833fef81ba23be746f7df47fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c789ce66_deb947af",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-02-13T17:34:05Z",
+      "side": 1,
+      "message": "I prefer to keep Tags as KeyVal is not referenced in this func, the reader would need to jump to the StringPair or the AppendTags definition to find the KeyVal the func would refer to",
+      "parentUuid": "0edc6532_6b3b9ae2",
+      "revId": "67e98c76974e25833fef81ba23be746f7df47fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bb40e19_89271821",
@@ -184,6 +328,24 @@
       "writtenOn": "2023-02-11T03:20:00Z",
       "side": 1,
       "message": "nit: insert extra line",
+      "revId": "67e98c76974e25833fef81ba23be746f7df47fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a36662f_ee505a7b",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-02-13T17:34:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bb40e19_89271821",
       "revId": "67e98c76974e25833fef81ba23be746f7df47fa0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -205,6 +367,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "942902ea_6255280e",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-02-13T17:34:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75114402_1e72cfce",
+      "revId": "67e98c76974e25833fef81ba23be746f7df47fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edf46177_88c61ab4",
@@ -218,6 +398,24 @@
       "writtenOn": "2023-02-11T03:20:00Z",
       "side": 1,
       "message": "I suppose there\u0027s no way to auto pickup the fields here, right?",
+      "revId": "67e98c76974e25833fef81ba23be746f7df47fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36aa5061_f72ed488",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-02-13T17:34:05Z",
+      "side": 1,
+      "message": "I don\u0027t think so, as each of these fields is defined in its own type",
+      "parentUuid": "edf46177_88c61ab4",
       "revId": "67e98c76974e25833fef81ba23be746f7df47fa0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
