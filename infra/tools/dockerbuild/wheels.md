@@ -33,12 +33,12 @@ wheel: <
 
 ## **Brotli**
 
-### 1.0.9
+### 1.0.9.chromium.1
 
 ```protobuf
 wheel: <
   name: "infra/python/wheels/brotli/${vpython_platform}"
-  version: "version:1.0.9"
+  version: "version:1.0.9.chromium.1"
 >
 ```
 
