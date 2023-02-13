@@ -16,6 +16,24 @@
       "message": "I think I\u0027m confused here, is this meant to also work with 3.11?",
       "revId": "69e8a85bd8c1c81c4648908b40d0ba4330e78044",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a0752c0_5e8a8bde",
+        "filename": "go/src/infra/tools/vpython_ng/cmd/vpython3/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-02-13T01:14:24Z",
+      "side": 1,
+      "message": "Yes. 3.8 is the default if no version is specified (e.g. run vpython3 directly).\nGetPythonRuntime returns newer Virtualenv by default except for 3.8.",
+      "parentUuid": "e7ef3961_0c8130ef",
+      "revId": "69e8a85bd8c1c81c4648908b40d0ba4330e78044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
