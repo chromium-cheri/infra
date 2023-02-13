@@ -9,4 +9,8 @@ set -o pipefail
 
 PREFIX="$1"
 
+if [[ $_3PP_PLATFORM == linux-armv6l ]]; then
+  export LDLIBS=-lrt
+fi
+
 make -j $(nproc) install prefix="$PREFIX"
