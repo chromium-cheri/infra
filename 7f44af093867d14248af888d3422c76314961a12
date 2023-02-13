@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ea6743a_ffb84763",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-13T08:29:51Z",
+      "side": 1,
+      "message": "unnecessary.\nboth simple and ok are bool type, and prefer omit type to make line short.",
+      "parentUuid": "a588958b_9ef19bfd",
+      "range": {
+        "startLine": 298,
+        "startChar": 37,
+        "endLine": 298,
+        "endChar": 43
+      },
+      "revId": "7f44af093867d14248af888d3422c76314961a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "51397ef8_8a430d09",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-13T08:24:22Z",
       "side": 1,
       "message": "Create a copy of `varnameChar` without `.` or is this premature cleanup?",
+      "range": {
+        "startLine": 317,
+        "startChar": 0,
+        "endLine": 323,
+        "endChar": 3
+      },
+      "revId": "7f44af093867d14248af888d3422c76314961a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6948ace4_9c133cbb",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-13T08:29:51Z",
+      "side": 1,
+      "message": "ok to introduce simpleVarnameChar",
+      "parentUuid": "51397ef8_8a430d09",
       "range": {
         "startLine": 317,
         "startChar": 0,
