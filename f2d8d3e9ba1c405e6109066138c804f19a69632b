@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13ff64c0_7177fc24",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-13T09:58:59Z",
+      "side": 1,
+      "message": "if we need concurrency support in evalString, we might want to use sync.Pool for it.",
+      "parentUuid": "e8b07166_01d97b4f",
+      "range": {
+        "startLine": 339,
+        "startChar": 4,
+        "endLine": 339,
+        "endChar": 9
+      },
+      "revId": "f2d8d3e9ba1c405e6109066138c804f19a69632b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "01a46a5d_66e3594f",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
         "patchSetId": 5
