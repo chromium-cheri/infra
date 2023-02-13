@@ -63,6 +63,30 @@
       },
       "revId": "946490a36c54008f2eafc1bf5f6e7b666ef67af2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a852da81_c28a7e31",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-02-13T22:53:20Z",
+      "side": 1,
+      "message": "yeah. I think I might be thinking a little too far ahead.\n\nI suspect this kind of helper is going to be useful for testing, but we can cross that bridge if/when we get to it.",
+      "parentUuid": "0fce2bfd_b49b5f31",
+      "range": {
+        "startLine": 222,
+        "startChar": 2,
+        "endLine": 223,
+        "endChar": 15
+      },
+      "revId": "946490a36c54008f2eafc1bf5f6e7b666ef67af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
