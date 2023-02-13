@@ -16,6 +16,24 @@
       "message": "For some reason this new argument isn\u0027t being passed in e.g. https://ci.chromium.org/ui/p/infra/builders/cron/Build%20From%20Tarball/b8789293894860238801/overview\n\nCan anyone spot some obvious mistake in this patch?",
       "revId": "8743b2c6c9a2fd23b206469c74d4747308c4389f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b105a7dd_cdc90c03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1166470
+      },
+      "writtenOn": "2023-02-13T20:47:54Z",
+      "side": 1,
+      "message": "Hm.. it looks correct and the test you added is showing the new arg.  Maybe the recipe just hasn\u0027t rolled in yet (eg. https://chromium-review.googlesource.com/c/chromiumos/infra/recipes/+/4221943)?",
+      "parentUuid": "788cb68d_248c332e",
+      "revId": "8743b2c6c9a2fd23b206469c74d4747308c4389f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
