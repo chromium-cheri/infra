@@ -16,6 +16,24 @@
       "message": "LGTM\n\nnit: why do we need it?",
       "revId": "1b6c8c1cdff717ad20f9a15c538d0aafb16fbc29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "585542cb_33d98738",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-02-13T05:12:47Z",
+      "side": 1,
+      "message": "coming from a comment that you leave for a previous CL: https://chromium-review.googlesource.com/c/infra/infra/+/4003016",
+      "parentUuid": "398514e6_ae36067f",
+      "revId": "1b6c8c1cdff717ad20f9a15c538d0aafb16fbc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
