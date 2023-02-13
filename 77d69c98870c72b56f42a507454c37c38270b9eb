@@ -23,6 +23,30 @@
       },
       "revId": "77d69c98870c72b56f42a507454c37c38270b9eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3efbd1f_f3a8e847",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-02-13T21:08:04Z",
+      "side": 1,
+      "message": "Added a cq-depend on this change: https://chromium-review.googlesource.com/c/chromiumos/config/+/4246458",
+      "parentUuid": "cd994c93_0a9c6368",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 0
+      },
+      "revId": "77d69c98870c72b56f42a507454c37c38270b9eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
