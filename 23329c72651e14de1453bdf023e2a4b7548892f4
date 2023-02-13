@@ -16,6 +16,24 @@
       "message": "IIUC librt should always be linked on linux? My understanding is that it may be linked by default on linux-amd64 but we may not want to rely on that.",
       "revId": "23329c72651e14de1453bdf023e2a4b7548892f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "408a0923_d50d0270",
+        "filename": "3pp/libzstd/install.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-02-13T04:35:33Z",
+      "side": 1,
+      "message": "According to the manpage, clock_gettime moved to -lc in glibc 2.17. However, our linux-armv6 docker image is glibc 2.13 (quite old) which is why we\u0027re having this problem.\n\nIt seemed better to only add the extra runtime dependency where it\u0027s needed?\n\n(Of course, any kind of configure-based build system would detect this sort of thing)",
+      "parentUuid": "9f4e32ac_32e10c5b",
+      "revId": "23329c72651e14de1453bdf023e2a4b7548892f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
