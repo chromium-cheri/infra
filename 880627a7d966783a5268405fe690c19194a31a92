@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00224bdf_84521c72",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-14T07:25:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a07b0d56_6709051f",
+      "range": {
+        "startLine": 200,
+        "startChar": 22,
+        "endLine": 200,
+        "endChar": 23
+      },
+      "revId": "880627a7d966783a5268405fe690c19194a31a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13ac2130_1928ef58",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "https://github.com/golang/go/wiki/CodeReviewComments#variable-names",
       "parentUuid": "659fa3df_50c2ca46",
+      "range": {
+        "startLine": 277,
+        "startChar": 1,
+        "endLine": 277,
+        "endChar": 8
+      },
+      "revId": "880627a7d966783a5268405fe690c19194a31a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f24021c5_fe1e8ad6",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-14T07:25:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "661863c4_beeba7d5",
       "range": {
         "startLine": 277,
         "startChar": 1,
@@ -183,6 +231,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43b9c936_86eaddba",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-14T07:25:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cdf83b4a_ec8a6929",
+      "range": {
+        "startLine": 278,
+        "startChar": 4,
+        "endLine": 278,
+        "endChar": 9
+      },
+      "revId": "880627a7d966783a5268405fe690c19194a31a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab409e5a_c0f830bd",
@@ -196,6 +268,30 @@
       "writtenOn": "2023-02-13T10:16:18Z",
       "side": 1,
       "message": "Remove?",
+      "range": {
+        "startLine": 305,
+        "startChar": 0,
+        "endLine": 308,
+        "endChar": 7
+      },
+      "revId": "880627a7d966783a5268405fe690c19194a31a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37ca6e0b_3708fcc8",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-14T07:25:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab409e5a_c0f830bd",
       "range": {
         "startLine": 305,
         "startChar": 0,

@@ -95,6 +95,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b5d339d_70922244",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-14T07:25:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b524f7b_e07ad972",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 31
+      },
+      "revId": "94ff6a568960e9ce7fb488018539935d4a0c2f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd4711d0_e4332b12",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-14T07:25:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18c72dad_3c6496e3",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 31
+      },
+      "revId": "94ff6a568960e9ce7fb488018539935d4a0c2f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c99c192a_5c74a73c",
@@ -166,6 +214,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7924a43f_3199e6f5",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-14T07:25:37Z",
+      "side": 1,
+      "message": "Package name is ninjautil, so need to create a new package deps_log?\n\nFor now modified comment",
+      "parentUuid": "e7553e96_a210a571",
+      "range": {
+        "startLine": 36,
+        "startChar": 14,
+        "endLine": 36,
+        "endChar": 34
+      },
+      "revId": "94ff6a568960e9ce7fb488018539935d4a0c2f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f04f010f_d81b39b1",
@@ -213,6 +285,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a581c90_0820bc28",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-14T07:25:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aee6f224_faa824bd",
+      "range": {
+        "startLine": 138,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 22
+      },
+      "revId": "94ff6a568960e9ce7fb488018539935d4a0c2f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9801c45f_f2e8d83b",
@@ -226,6 +322,30 @@
       "writtenOn": "2023-02-13T10:11:13Z",
       "side": 1,
       "message": "If we document ninjalog format at top of file it feels like it\u0027d make sense for these lines to be at the top as well next to the documentation",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 1
+      },
+      "revId": "94ff6a568960e9ce7fb488018539935d4a0c2f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec2da75d_be9396bf",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-14T07:25:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9801c45f_f2e8d83b",
       "range": {
         "startLine": 198,
         "startChar": 0,
@@ -283,6 +403,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6d32d2f_a2d87254",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-14T07:25:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "82344d3d_d5929d88",
+      "range": {
+        "startLine": 224,
+        "startChar": 3,
+        "endLine": 224,
+        "endChar": 39
+      },
+      "revId": "94ff6a568960e9ce7fb488018539935d4a0c2f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3dcbba7d_a0790f0d",
@@ -320,6 +464,30 @@
       "side": 1,
       "message": "ok",
       "parentUuid": "3dcbba7d_a0790f0d",
+      "range": {
+        "startLine": 260,
+        "startChar": 0,
+        "endLine": 260,
+        "endChar": 42
+      },
+      "revId": "94ff6a568960e9ce7fb488018539935d4a0c2f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b761bae_6668ad95",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-14T07:25:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce6b8d01_86f937c0",
       "range": {
         "startLine": 260,
         "startChar": 0,
