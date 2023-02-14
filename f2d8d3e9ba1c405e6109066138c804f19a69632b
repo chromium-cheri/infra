@@ -114,6 +114,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a22d680d_25c607a4",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-14T01:19:15Z",
+      "side": 1,
+      "message": "it was not faster than current implementation.",
+      "parentUuid": "83f3939a_2f1e4750",
+      "revId": "f2d8d3e9ba1c405e6109066138c804f19a69632b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e7f9a091_06966532",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
         "patchSetId": 5
