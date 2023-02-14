@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33ef9612_c69b2a92",
+        "filename": "go/src/infra/cmd/vmlab/internal/cmd/leasecmd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-02-14T17:04:22Z",
+      "side": 1,
+      "message": "This should be swarming bot since we will have test runner v2 running on the \"Drone VM\" on GCE instead of skylab?\n\nAlso it would be good to let user know how this value will be used. Something like: the same name can be used for bulk clean up?",
+      "range": {
+        "startLine": 45,
+        "startChar": 32,
+        "endLine": 45,
+        "endChar": 38
+      },
+      "revId": "2a7a75b38dedf43dc1daee5447812e21d57319f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cd619f6_5332efe9",
+        "filename": "go/src/infra/cmd/vmlab/internal/cmd/leasecmd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-02-14T17:04:22Z",
+      "side": 1,
+      "message": "nit: provides an example in the prompt for these flags",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 69
+      },
+      "revId": "2a7a75b38dedf43dc1daee5447812e21d57319f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
