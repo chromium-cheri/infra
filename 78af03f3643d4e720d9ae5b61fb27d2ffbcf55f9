@@ -259,6 +259,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b1e237d_29c71755",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/traverse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-14T02:18:37Z",
+      "side": 1,
+      "message": "Can you elaborate your concern?\nIsn\u0027t it just returning an error here in `remoteexec` package?\n\nhttp://cs/chops_infra_internal/infra_internal/go/src/infra_internal/experimental/siso/execute/remoteexec/remoteexec.go;l\u003d166;rcl\u003d148aed0367b975f440a4d3c8badecf5c73f58244\n\nIf it\u0027s complicated, I will just leave a TODO.",
+      "parentUuid": "9a33ae41_655adf3c",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 14
+      },
+      "revId": "78af03f3643d4e720d9ae5b61fb27d2ffbcf55f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "894d1199_5a9931bc",
         "filename": "go/src/infra/build/siso/reapi/merkletree/traverse.go",
         "patchSetId": 3
