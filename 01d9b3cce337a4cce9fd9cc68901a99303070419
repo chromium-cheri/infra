@@ -39,6 +39,30 @@
       },
       "revId": "01d9b3cce337a4cce9fd9cc68901a99303070419",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7aa7d2c_a60d5168",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-14T20:12:38Z",
+      "side": 1,
+      "message": "right. updated.",
+      "parentUuid": "09240bcf_a9589412",
+      "range": {
+        "startLine": 130,
+        "startChar": 5,
+        "endLine": 130,
+        "endChar": 10
+      },
+      "revId": "01d9b3cce337a4cce9fd9cc68901a99303070419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
