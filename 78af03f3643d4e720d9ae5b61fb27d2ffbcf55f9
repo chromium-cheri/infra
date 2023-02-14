@@ -283,6 +283,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3b884095_1083bc1d",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/traverse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-14T02:27:01Z",
+      "side": 1,
+      "message": "I\u0027m not sure what is the best way to handle error here.\ndo you add Errorf as fetch error there?\nor return error in the for loop? no need to fix result.Out* ?\n\njust feel Errorf is simple enough.",
+      "parentUuid": "2b1e237d_29c71755",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 14
+      },
+      "revId": "78af03f3643d4e720d9ae5b61fb27d2ffbcf55f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "894d1199_5a9931bc",
         "filename": "go/src/infra/build/siso/reapi/merkletree/traverse.go",
         "patchSetId": 3
