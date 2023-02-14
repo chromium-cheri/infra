@@ -16,6 +16,24 @@
       "message": "Explain more about why this exists.",
       "revId": "8dcb2221097dde789edb6182e875f546ff085e82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87c6541b_96cea97d",
+        "filename": "go/src/infra/cros/karte/internal/identifiers/idserialize_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-02-14T01:14:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ae876be_5c2d5bd3",
+      "revId": "8dcb2221097dde789edb6182e875f546ff085e82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
