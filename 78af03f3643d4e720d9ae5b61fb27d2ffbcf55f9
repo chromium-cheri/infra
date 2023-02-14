@@ -16,6 +16,46 @@
       "message": "This CL is ready for review. PTAL.",
       "revId": "78af03f3643d4e720d9ae5b61fb27d2ffbcf55f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb7b5fbb_051ab9ec",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/traverse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-14T01:18:57Z",
+      "side": 1,
+      "message": "better to return error in this case?",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 14
+      },
+      "revId": "78af03f3643d4e720d9ae5b61fb27d2ffbcf55f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "894d1199_5a9931bc",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/traverse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-14T01:18:57Z",
+      "side": 1,
+      "message": "better to return error in this case?",
+      "revId": "78af03f3643d4e720d9ae5b61fb27d2ffbcf55f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
