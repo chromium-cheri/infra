@@ -7,11 +7,10 @@ package site
 
 import (
 	"fmt"
+	ufsUtil "infra/unifiedfleet/app/util"
 	"os"
 	"strings"
 	"testing"
-
-	ufsUtil "infra/unifiedfleet/app/util"
 
 	"go.chromium.org/luci/common/errors"
 )
@@ -198,5 +197,35 @@ func TestDefaultNamespaceFunctions(t *testing.T) {
 		if (oldErr != nil) != (newErr != nil) {
 			t.Errorf("diff in error with env: %s and flag: %s. old ns: %s, new ns: %s", tt.namespaceEnvVar, tt.namespaceFlag, oldErr, newErr)
 		}
+	}
+}
+
+func TestContains(t *testing.T) {
+	type args struct {
+		arr []string
+		str string
+	}
+	tests := []struct {
+		name string
+		args args
+		want bool
+	}{
+		{
+			name: "contains",
+			args: args{[]string{"a", "b"}, "b"},
+			want: true,
+		},
+		{
+			name: "doesn't contain",
+			args: args{[]string{"a", "b"}, "c"},
+			want: false,
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := Contains(tt.args.arr, tt.args.str); got != tt.want {
+				t.Errorf("Contains() = %v, want %v", got, tt.want)
+			}
+		})
 	}
 }
