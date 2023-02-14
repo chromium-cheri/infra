@@ -16,6 +16,24 @@
       "message": "follow https://google.github.io/styleguide/go/decisions#import-grouping",
       "revId": "418a7335589e0eee35c9a19ec28fbd6e0e25dd36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da7a5941_b101c49a",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-14T05:11:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc20b78a_161e578c",
+      "revId": "418a7335589e0eee35c9a19ec28fbd6e0e25dd36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
