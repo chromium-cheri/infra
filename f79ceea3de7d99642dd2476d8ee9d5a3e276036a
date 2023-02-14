@@ -22,6 +22,30 @@
       },
       "revId": "f79ceea3de7d99642dd2476d8ee9d5a3e276036a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee69c18c_b6117b3c",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-14T21:06:10Z",
+      "side": 1,
+      "message": "it is done as part of previous patches. I printing the error.",
+      "parentUuid": "5a67e861_0dd9ac0c",
+      "range": {
+        "startLine": 149,
+        "startChar": 3,
+        "endLine": 149,
+        "endChar": 17
+      },
+      "revId": "f79ceea3de7d99642dd2476d8ee9d5a3e276036a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
