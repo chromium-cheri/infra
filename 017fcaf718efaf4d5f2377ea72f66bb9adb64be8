@@ -22,6 +22,30 @@
       },
       "revId": "017fcaf718efaf4d5f2377ea72f66bb9adb64be8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "021819ac_a23610a6",
+        "filename": "go/src/infra/cmd/shivas/site/site.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-02-14T21:36:25Z",
+      "side": 1,
+      "message": "ack. i decided to put in one CL since the reason for exporting this function is that it is needed for other changes in this CL, so i thought it made sense to do as a single unit. in the future i will lean more to splitting these CLs.",
+      "parentUuid": "46059df7_fec09876",
+      "range": {
+        "startLine": 176,
+        "startChar": 5,
+        "endLine": 176,
+        "endChar": 13
+      },
+      "revId": "017fcaf718efaf4d5f2377ea72f66bb9adb64be8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
