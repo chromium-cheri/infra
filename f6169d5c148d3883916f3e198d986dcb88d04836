@@ -123,6 +123,24 @@
       "parentUuid": "56affd59_92aca064",
       "revId": "f6169d5c148d3883916f3e198d986dcb88d04836",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96415d3f_61180350",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/hwid_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1314079
+      },
+      "writtenOn": "2023-02-14T03:10:54Z",
+      "side": 1,
+      "message": "The version `c4102fe4` is behind `42b3ebdd` and thus slightly too old.",
+      "parentUuid": "d5ea50bd_604d13ef",
+      "revId": "f6169d5c148d3883916f3e198d986dcb88d04836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
