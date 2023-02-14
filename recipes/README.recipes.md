@@ -45,7 +45,6 @@
   * [gerrit_hello_world](#recipes-gerrit_hello_world) (Python3 ✅) &mdash; Pushes a trivial CL to Gerrit to verify git authentication works on LUCI.
   * [gerrit_plugins](#recipes-gerrit_plugins) (Python3 ✅)
   * [git_cache_updater](#recipes-git_cache_updater) (Python3 ✅) &mdash; Updates the Git Cache zip files.
-  * [gsutil_hello_world](#recipes-gsutil_hello_world) (Python3 ✅) &mdash; Pushes a trivial CL to Gerrit to verify git authentication works on LUCI.
   * [images_builder](#recipes-images_builder) (Python3 ✅)
   * [images_pins_roller](#recipes-images_pins_roller) (Python3 ✅)
   * [infra_checkout:examples/ci](#recipes-infra_checkout_examples_ci) (Python3 ✅)
@@ -1661,15 +1660,6 @@ PYTHON_VERSION_COMPATIBILITY: PY2+3
 Updates the Git Cache zip files.
 
 &mdash; **def [RunSteps](/recipes/recipes/git_cache_updater.py#163)(api, inputs):**
-### *recipes* / [gsutil\_hello\_world](/recipes/recipes/gsutil_hello_world.py)
-
-[DEPS](/recipes/recipes/gsutil_hello_world.py#9): [depot\_tools/depot\_tools][depot_tools/recipe_modules/depot_tools], [depot\_tools/gsutil][depot_tools/recipe_modules/gsutil], [recipe\_engine/file][recipe_engine/recipe_modules/file], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/platform][recipe_engine/recipe_modules/platform], [recipe\_engine/python][recipe_engine/recipe_modules/python], [recipe\_engine/time][recipe_engine/recipe_modules/time]
-
-PYTHON_VERSION_COMPATIBILITY: PY2+3
-
-Pushes a trivial CL to Gerrit to verify git authentication works on LUCI.
-
-&mdash; **def [RunSteps](/recipes/recipes/gsutil_hello_world.py#20)(api):**
 ### *recipes* / [images\_builder](/recipes/recipes/images_builder.py)
 
 [DEPS](/recipes/recipes/images_builder.py#14): [depot\_tools/gerrit][depot_tools/recipe_modules/gerrit], [cloudbuildhelper](#recipe_modules-cloudbuildhelper), [infra\_checkout](#recipe_modules-infra_checkout), [recipe\_engine/buildbucket][recipe_engine/recipe_modules/buildbucket], [recipe\_engine/futures][recipe_engine/recipe_modules/futures], [recipe\_engine/json][recipe_engine/recipe_modules/json], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/step][recipe_engine/recipe_modules/step], [recipe\_engine/time][recipe_engine/recipe_modules/time]
