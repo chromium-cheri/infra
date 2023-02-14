@@ -22,3 +22,10 @@ func PythonVENV(path, py string) string {
 	}
 	return filepath.Join(path, "bin", py)
 }
+
+func DefaultBundleDir(version string) string {
+	if runtime.GOOS == "darwin" {
+		return filepath.Join("..", "Resources", version)
+	}
+	return version
+}
