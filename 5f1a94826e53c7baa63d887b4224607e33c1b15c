@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19d2ff6e_9697f713",
+        "filename": "go/src/infra/build/siso/o11y/iometrics/iometrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-14T05:23:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33153fab_935ee8e0",
+      "range": {
+        "startLine": 84,
+        "startChar": 14,
+        "endLine": 84,
+        "endChar": 24
+      },
+      "revId": "5f1a94826e53c7baa63d887b4224607e33c1b15c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1e1921e_dfb8bd6e",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-14T05:05:31Z",
       "side": 1,
       "message": "\u0027I/O operation\u0027?",
+      "range": {
+        "startLine": 86,
+        "startChar": 14,
+        "endLine": 86,
+        "endChar": 23
+      },
+      "revId": "5f1a94826e53c7baa63d887b4224607e33c1b15c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eb7e0bf_bcfe735d",
+        "filename": "go/src/infra/build/siso/o11y/iometrics/iometrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-14T05:23:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1e1921e_dfb8bd6e",
       "range": {
         "startLine": 86,
         "startChar": 14,
