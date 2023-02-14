@@ -21,6 +21,7 @@ DEPS = [
     'depot_tools/gitiles',
     'recipe_engine/platform',
     'recipe_engine/properties',
+    'recipe_engine/path',
     'recipe_engine/raw_io',
     'recipe_engine/json',
     'windows_adk',
@@ -48,6 +49,12 @@ def RunSteps(api, image):
 
   custs = api.windows_scripts_executor.init_customizations(image)
 
+  # Mock that hl3 exists for tests. Should be safe as there is no such software
+  api.path.mock_add_paths(
+      '[CACHE]/Pkgs/CIPDPkgs/' +
+      'resolved-instance_id-of-stable----------/infra/software/hl3/' +
+      'windows-arm64', 'DIRECTORY')
+
   # Get all the inputs required. This will be used to determine if we have
   # to cache any images in online customization
   inputs = []
@@ -64,8 +71,10 @@ def RunSteps(api, image):
   failed_custs = []
   while len(built_custs) + len(failed_custs) != len(custs):
     to_build = []
+    # filter only failed custs
+    f_custs = [cust for cust, _ in failed_custs]
     for cust in custs:
-      if cust not in built_custs and cust not in failed_custs:
+      if cust not in built_custs and cust not in f_custs:
         if cust.executable():
           to_build.append(cust)
     if to_build:

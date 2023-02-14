@@ -35,6 +35,10 @@ def RunSteps(api, config):
   api.windows_scripts_executor.init()
   custs = api.windows_scripts_executor.init_customizations(config)
   custs = api.windows_scripts_executor.process_customizations(custs, {})
+  api.path.mock_add_paths(
+      '[CACHE]/Pkgs/CIPDPkgs/' +
+      'resolved-instance_id-of-stable----------/infra/software/hl3/' +
+      'windows-arm64', 'DIRECTORY')
   api.windows_scripts_executor.execute_customizations(custs)
 
 
