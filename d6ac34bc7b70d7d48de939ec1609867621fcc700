@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3eaf11e_3a486f23",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-14T07:36:56Z",
+      "side": 1,
+      "message": "import this in the most bottom block?",
+      "revId": "d6ac34bc7b70d7d48de939ec1609867621fcc700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f456de5a_04a0ddf4",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-14T07:36:56Z",
+      "side": 1,
+      "message": "\u003e \"cloes\" is a possible misspelling of \"close\".\n\nPlease fix.",
+      "parentUuid": "ec2231ca_f8cd17e0",
+      "range": {
+        "startLine": 199,
+        "startChar": 9,
+        "endLine": 199,
+        "endChar": 14
+      },
+      "revId": "d6ac34bc7b70d7d48de939ec1609867621fcc700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
