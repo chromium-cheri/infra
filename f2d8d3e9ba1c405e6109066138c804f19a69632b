@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ab58d91_cc636457",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/eval_env.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-14T06:04:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cab3f63_c849ba92",
+      "range": {
+        "startLine": 24,
+        "startChar": 17,
+        "endLine": 24,
+        "endChar": 18
+      },
+      "revId": "f2d8d3e9ba1c405e6109066138c804f19a69632b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "747f25cf_b2efa5be",
@@ -166,6 +190,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76e28c13_d1673329",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-14T06:04:02Z",
+      "side": 1,
+      "message": "Removed todo",
+      "parentUuid": "307f0f80_6dc1030f",
+      "revId": "f2d8d3e9ba1c405e6109066138c804f19a69632b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7f9a091_06966532",
@@ -298,6 +340,30 @@
       "writtenOn": "2023-02-13T09:10:59Z",
       "side": 1,
       "message": "Can you leave TODO for the cases that don\u0027t have tests?",
+      "range": {
+        "startLine": 366,
+        "startChar": 2,
+        "endLine": 366,
+        "endChar": 14
+      },
+      "revId": "f2d8d3e9ba1c405e6109066138c804f19a69632b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "627df553_8ac60572",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-14T06:04:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01a46a5d_66e3594f",
       "range": {
         "startLine": 366,
         "startChar": 2,

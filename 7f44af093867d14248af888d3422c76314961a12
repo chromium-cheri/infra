@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a91b6c45_7f92510f",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-14T06:04:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0ea6743a_ffb84763",
+      "range": {
+        "startLine": 298,
+        "startChar": 37,
+        "endLine": 298,
+        "endChar": 43
+      },
+      "revId": "7f44af093867d14248af888d3422c76314961a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51397ef8_8a430d09",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "ok to introduce simpleVarnameChar",
       "parentUuid": "51397ef8_8a430d09",
+      "range": {
+        "startLine": 317,
+        "startChar": 0,
+        "endLine": 323,
+        "endChar": 3
+      },
+      "revId": "7f44af093867d14248af888d3422c76314961a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "425c9803_f12f1167",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-14T06:04:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6948ace4_9c133cbb",
       "range": {
         "startLine": 317,
         "startChar": 0,
