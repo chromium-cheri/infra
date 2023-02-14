@@ -175,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8c0559b_0b490b2b",
+        "filename": "go/src/infra/tools/result_adapter/skylab_test_runner_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-02-14T01:50:44Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9141d958_9cedf6df",
+      "revId": "67e98c76974e25833fef81ba23be746f7df47fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "355d624b_dbb036ca",
