@@ -114,13 +114,45 @@ class QEMUAPI(recipe_api.RecipeApi):
         try:
           for src, dest in include.items():
             dest = mount_loc[0] + '/' + dest
-            src = src if self.m.path.isdir(src) else self.m.path.dirname(src)
-            dest = dest if self.m.path.isdir(dest) else self.m.path.dirname(
-                dest)
-            self.m.file.copytree(
-                name='Copy {}'.format(src), source=src, dest=dest)
+            self.copy(src, dest)
         finally:
           self.unmount_disk_image(loop_file)
+
+  def copy(self, src, dest):
+    """copy copies the src to dest
+
+    Copy handles the following logic
+    1.  src doesn't exist: Throw exception
+    2.  src is a dir and dest is a dir: run copytree from src to dest
+    3.  src is a dir and dest is a file: ensure dir(dest) exists and copy
+        file(dest) from src to dest
+    4.  src is a file and dest is a dir: ensure dest exists and copy src to it
+    5.  src is a file and dest is a file: ensure dir(dest) exists and copy src
+        to dest
+
+    Args:
+      * src: path for the file to be copied
+      * dest: path for the dest to copy src
+    """
+    if not self.m.path.exists(src):
+      raise QEMUError('Cannot find {}'.format(src))
+    if self.m.path.isdir(src):
+      if self.m.path.isdir(dest):
+        self.m.file.copytree(name='Copy {}'.format(src), source=src, dest=dest)
+      else:  #ensure that the directory exists and then attempt to copy the file
+        dest_dir = self.m.path.dirname(dest)
+        self.m.file.ensure_directory('Ensure {}'.format(dest_dir), dest_dir)
+        dest_filename = self.m.path.basename(dest)
+        src_path = src.join(dest_filename)
+        self.m.file.copy(
+            name='Copy {} to {}'.format(src_path, dest),
+            source=src_path,
+            dest=dest)
+    else:
+      dir_dest = dest if self.m.path.isdir(dest) else self.m.path.dirname(dest)
+      self.m.file.ensure_directory('Ensure {}'.format(dir_dest), dir_dest)
+      self.m.file.copy(
+          name='Copy {} to {}'.format(src, dest), source=src, dest=dest)
 
   def create_empty_disk(self, disk_name, fs_format, size):
     """ create_empty_disk creates an empty disk image and formats it

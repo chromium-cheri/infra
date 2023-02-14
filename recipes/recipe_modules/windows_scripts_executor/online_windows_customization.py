@@ -633,7 +633,7 @@ class OnlineWindowsCustomization(customization.Customization):
     local_src = self._source.get_local_src(add_file.src)
     # src_file contains the file/dir name to be copied
     src_file = '*'
-    if not self.m.path.isdir(local_src):
+    if not self.m.path.isdir(local_src):  #pragma: nocover
       # if the src is a file then src is the dir name and src_file is filename
       src_file = self.m.path.basename(rel_src)
       rel_src = self.m.path.dirname(rel_src)

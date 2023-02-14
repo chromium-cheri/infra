@@ -59,6 +59,8 @@
   * [luci_py](#recipes-luci_py) (Python3 ✅)
   * [powershell:examples/test](#recipes-powershell_examples_test)
   * [qemu:examples/basic](#recipes-qemu_examples_basic) (Python3 ✅)
+  * [qemu:examples/copy](#recipes-qemu_examples_copy) (Python3 ✅)
+  * [qemu:examples/copy_fail](#recipes-qemu_examples_copy_fail) (Python3 ✅)
   * [qemu:examples/create_disk](#recipes-qemu_examples_create_disk) (Python3 ✅)
   * [qemu:examples/mount_disk_image](#recipes-qemu_examples_mount_disk_image) (Python3 ✅)
   * [qemu:examples/powerdown_vm](#recipes-qemu_examples_powerdown_vm) (Python3 ✅)
@@ -630,6 +632,23 @@ API to manage qemu VMs
 cleanup_disks deletes all the disks in the disks dir. This is meant to
 be used for cleanup after using the VM
 
+&mdash; **def [copy](/recipes/recipe_modules/qemu/api.py#121)(self, src, dest):**
+
+copy copies the src to dest
+
+Copy handles the following logic
+1.  src doesn't exist: Throw exception
+2.  src is a dir and dest is a dir: run copytree from src to dest
+3.  src is a dir and dest is a file: ensure dir(dest) exists and copy
+    file(dest) from src to dest
+4.  src is a file and dest is a dir: ensure dest exists and copy src to it
+5.  src is a file and dest is a file: ensure dir(dest) exists and copy src
+    to dest
+
+Args:
+  * src: path for the file to be copied
+  * dest: path for the dest to copy src
+
 &mdash; **def [create\_disk](/recipes/recipe_modules/qemu/api.py#72)(self, disk_name, fs_format='fat', min_size=0, include=None):**
 
 create_disk creates a virtual disk with the given name, format and size.
@@ -645,7 +664,7 @@ Args:
               (bigger size used if required)
   * include: sequence of files and directories to copy to image
 
-&mdash; **def [create\_empty\_disk](/recipes/recipe_modules/qemu/api.py#125)(self, disk_name, fs_format, size):**
+&mdash; **def [create\_empty\_disk](/recipes/recipe_modules/qemu/api.py#157)(self, disk_name, fs_format, size):**
 
 create_empty_disk creates an empty disk image and formats it
 
@@ -667,7 +686,7 @@ Note:
 Args:
   * version: the cipd version tag for qemu
 
-&mdash; **def [mount\_disk\_image](/recipes/recipe_modules/qemu/api.py#174)(self, disk, partitions=[1]):**
+&mdash; **def [mount\_disk\_image](/recipes/recipe_modules/qemu/api.py#206)(self, disk, partitions=[1]):**
 
 mount_disk_image mounts the given image and returns the mount location
 and loop file used for mounting
@@ -681,7 +700,7 @@ Returns: loop file used for the disk and list of mount locations
 
 &emsp; **@property**<br>&mdash; **def [path](/recipes/recipe_modules/qemu/api.py#33)(self):**
 
-&mdash; **def [powerdown\_vm](/recipes/recipe_modules/qemu/api.py#320)(self, name):**
+&mdash; **def [powerdown\_vm](/recipes/recipe_modules/qemu/api.py#352)(self, name):**
 
 powerdown_vm sends a shutdown signal to the given VM. Similar to power
 button on a physical device
@@ -691,7 +710,7 @@ Args:
 
 Returns: True if powerdown signal was sent to VM. False otherwise
 
-&mdash; **def [quit\_vm](/recipes/recipe_modules/qemu/api.py#361)(self, name):**
+&mdash; **def [quit\_vm](/recipes/recipe_modules/qemu/api.py#393)(self, name):**
 
 quit_vm sends a quit signal to the qemu process. Use this if your VM
 doesn't respond to powerdown signal.
@@ -701,7 +720,7 @@ Args:
 
 Returns: True if quit signal was sent to VM. False otherwise
 
-&mdash; **def [start\_vm](/recipes/recipe_modules/qemu/api.py#248)(self, arch, qemu_vm, kvm=False):**
+&mdash; **def [start\_vm](/recipes/recipe_modules/qemu/api.py#280)(self, arch, qemu_vm, kvm=False):**
 
 start_vm starts a qemu vm
 
@@ -714,14 +733,14 @@ Args:
             the vm
  * kvm: If true then VM is run on hardware. It's emulated otherwise
 
-&mdash; **def [unmount\_disk\_image](/recipes/recipe_modules/qemu/api.py#225)(self, loop_file, partitions=[1]):**
+&mdash; **def [unmount\_disk\_image](/recipes/recipe_modules/qemu/api.py#257)(self, loop_file, partitions=[1]):**
 
 unmount_disk_image unmounts the disk mounted using the given loop_file
 
 Args:
   * loop_file: Loop device used to mount the image
 
-&mdash; **def [vm\_status](/recipes/recipe_modules/qemu/api.py#402)(self, name):**
+&mdash; **def [vm\_status](/recipes/recipe_modules/qemu/api.py#434)(self, name):**
 
 vm_status returns a dict describing the status of the vm. The return
 value is the QMP response to `query-status`
@@ -1782,6 +1801,20 @@ PYTHON_VERSION_COMPATIBILITY: PY2
 PYTHON_VERSION_COMPATIBILITY: PY3
 
 &mdash; **def [RunSteps](/recipes/recipe_modules/qemu/examples/basic.py#12)(api):**
+### *recipes* / [qemu:examples/copy](/recipes/recipe_modules/qemu/examples/copy.py)
+
+[DEPS](/recipes/recipe_modules/qemu/examples/copy.py#8): [qemu](#recipe_modules-qemu), [recipe\_engine/path][recipe_engine/recipe_modules/path]
+
+PYTHON_VERSION_COMPATIBILITY: PY3
+
+&mdash; **def [RunSteps](/recipes/recipe_modules/qemu/examples/copy.py#12)(api):**
+### *recipes* / [qemu:examples/copy\_fail](/recipes/recipe_modules/qemu/examples/copy_fail.py)
+
+[DEPS](/recipes/recipe_modules/qemu/examples/copy_fail.py#8): [qemu](#recipe_modules-qemu), [recipe\_engine/path][recipe_engine/recipe_modules/path]
+
+PYTHON_VERSION_COMPATIBILITY: PY3
+
+&mdash; **def [RunSteps](/recipes/recipe_modules/qemu/examples/copy_fail.py#12)(api):**
 ### *recipes* / [qemu:examples/create\_disk](/recipes/recipe_modules/qemu/examples/create_disk.py)
 
 [DEPS](/recipes/recipe_modules/qemu/examples/create_disk.py#10): [qemu](#recipe_modules-qemu), [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/raw\_io][recipe_engine/recipe_modules/raw_io]
@@ -1925,11 +1958,11 @@ name over the build link in schedule process.
 Returns string formatted with builder name and customization
 ### *recipes* / [windows\_image\_builder/online\_windows\_customization](/recipes/recipes/windows_image_builder/online_windows_customization.py)
 
-[DEPS](/recipes/recipes/windows_image_builder/online_windows_customization.py#20): [depot\_tools/gitiles][depot_tools/recipe_modules/gitiles], [windows\_adk](#recipe_modules-windows_adk), [windows\_scripts\_executor](#recipe_modules-windows_scripts_executor), [recipe\_engine/json][recipe_engine/recipe_modules/json], [recipe\_engine/platform][recipe_engine/recipe_modules/platform], [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/raw\_io][recipe_engine/recipe_modules/raw_io]
+[DEPS](/recipes/recipes/windows_image_builder/online_windows_customization.py#20): [depot\_tools/gitiles][depot_tools/recipe_modules/gitiles], [windows\_adk](#recipe_modules-windows_adk), [windows\_scripts\_executor](#recipe_modules-windows_scripts_executor), [recipe\_engine/json][recipe_engine/recipe_modules/json], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/platform][recipe_engine/recipe_modules/platform], [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/raw\_io][recipe_engine/recipe_modules/raw_io]
 
 PYTHON_VERSION_COMPATIBILITY: PY3
 
-&mdash; **def [RunSteps](/recipes/recipes/windows_image_builder/online_windows_customization.py#35)(api, image):**
+&mdash; **def [RunSteps](/recipes/recipes/windows_image_builder/online_windows_customization.py#36)(api, image):**
 
 This recipe executes offline_winpe_customization.
 ### *recipes* / [windows\_image\_builder/winpe\_customization](/recipes/recipes/windows_image_builder/winpe_customization.py)
