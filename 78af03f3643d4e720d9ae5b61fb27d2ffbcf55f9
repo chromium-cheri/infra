@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "45aad802_c3555241",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/traverse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-14T01:26:03Z",
+      "side": 1,
+      "message": "Then error level log is too much?",
+      "parentUuid": "e8b4869b_2fbcb3ae",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 14
+      },
+      "revId": "78af03f3643d4e720d9ae5b61fb27d2ffbcf55f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "894d1199_5a9931bc",
         "filename": "go/src/infra/build/siso/reapi/merkletree/traverse.go",
         "patchSetId": 3
@@ -96,6 +120,24 @@
       "side": 1,
       "message": "ditto",
       "parentUuid": "894d1199_5a9931bc",
+      "revId": "78af03f3643d4e720d9ae5b61fb27d2ffbcf55f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b1cc664_91b7496e",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/traverse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-14T01:26:03Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "7331d866_d65d91c9",
       "revId": "78af03f3643d4e720d9ae5b61fb27d2ffbcf55f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
