@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc20b78a_161e578c",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-14T05:10:26Z",
+      "side": 1,
+      "message": "follow https://google.github.io/styleguide/go/decisions#import-grouping",
+      "revId": "418a7335589e0eee35c9a19ec28fbd6e0e25dd36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
