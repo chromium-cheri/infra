@@ -22,6 +22,30 @@
       },
       "revId": "73b98ed69dab8459e50543a69858758a88387571",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d26753a_11cb0642",
+        "filename": "go/src/infra/build/siso/o11y/iometrics/iometrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-14T05:16:52Z",
+      "side": 1,
+      "message": "ops is other than read/write.\ni.e. stat, etc.",
+      "parentUuid": "553552b1_33594d42",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 71
+      },
+      "revId": "73b98ed69dab8459e50543a69858758a88387571",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
