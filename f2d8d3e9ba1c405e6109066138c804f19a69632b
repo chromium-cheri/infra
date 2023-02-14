@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8cab3f63_c849ba92",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/eval_env.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-14T01:14:24Z",
+      "side": 1,
+      "message": "an?",
+      "range": {
+        "startLine": 24,
+        "startChar": 17,
+        "endLine": 24,
+        "endChar": 18
+      },
+      "revId": "f2d8d3e9ba1c405e6109066138c804f19a69632b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "747f25cf_b2efa5be",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
         "patchSetId": 5
@@ -68,6 +91,23 @@
         "endLine": 277,
         "endChar": 22
       },
+      "revId": "f2d8d3e9ba1c405e6109066138c804f19a69632b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83f3939a_2f1e4750",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-14T01:14:24Z",
+      "side": 1,
+      "message": "Why not do this?",
       "revId": "f2d8d3e9ba1c405e6109066138c804f19a69632b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
