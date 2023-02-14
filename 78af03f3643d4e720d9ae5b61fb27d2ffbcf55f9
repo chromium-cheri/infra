@@ -137,6 +137,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15eb37a6_630909c4",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/traverse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-14T01:51:58Z",
+      "side": 1,
+      "message": "ok, but we\u0027ll probably miss them if warning (since we will not monitor warning logs unless something wrong happens in e2e build).",
+      "parentUuid": "26309c63_a98a20c5",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 14
+      },
+      "revId": "78af03f3643d4e720d9ae5b61fb27d2ffbcf55f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "894d1199_5a9931bc",
