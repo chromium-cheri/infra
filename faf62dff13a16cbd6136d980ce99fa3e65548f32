@@ -22,6 +22,30 @@
       },
       "revId": "faf62dff13a16cbd6136d980ce99fa3e65548f32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "195ac39d_f06a4319",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-14T08:58:05Z",
+      "side": 1,
+      "message": "ident?\n\nyeah, tokenIdent is used not only for variable, but also rule name etc.",
+      "parentUuid": "79284eba_905f1e14",
+      "range": {
+        "startLine": 298,
+        "startChar": 25,
+        "endLine": 298,
+        "endChar": 33
+      },
+      "revId": "faf62dff13a16cbd6136d980ce99fa3e65548f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
