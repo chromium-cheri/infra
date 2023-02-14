@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12159193_37cf4834",
+        "filename": "go/src/infra/cmd/vmlab/cliapi/api.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1137124
+      },
+      "writtenOn": "2023-02-14T16:25:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dbb483b_f521a2e1",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "4dadcb38252ac4da424ef568d7a2cd3fa9efc125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80c2a181_f8f90d6b",
