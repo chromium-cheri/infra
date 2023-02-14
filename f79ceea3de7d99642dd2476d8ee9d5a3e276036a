@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a67e861_0dd9ac0c",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-02-14T20:35:10Z",
+      "side": 1,
+      "message": "I just noticed that lint suggests that the return value be handled. \n\nDo you think it makes sense to collect the return value in a `_` for code hygiene, though we don\u0027t really care about the return value here?",
+      "range": {
+        "startLine": 149,
+        "startChar": 3,
+        "endLine": 149,
+        "endChar": 17
+      },
+      "revId": "f79ceea3de7d99642dd2476d8ee9d5a3e276036a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

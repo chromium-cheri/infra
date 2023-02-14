@@ -33,6 +33,23 @@
       "message": "LGTM",
       "revId": "8a315863afecded3ba5f538fb8b1870ec63d8769",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b4856af_b2b580f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-02-14T20:35:10Z",
+      "side": 1,
+      "message": "I just now noticed that lint has placed a comment on the CL. \n\nYou are welcome to agree or not about this, and also, please merge this CL at your convenience, since this CL is good as it is.",
+      "revId": "8a315863afecded3ba5f538fb8b1870ec63d8769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
