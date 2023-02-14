@@ -161,6 +161,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cdf83b4a_ec8a6929",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-14T00:34:20Z",
+      "side": 1,
+      "message": "long variable names are not always good for short scoped var.\ne.g.\nhttps://groups.google.com/a/google.com/g/go-style/c/nlFjlRTb3_Y/m/3GeK-imYAAAJ?utm_medium\u003demail\u0026utm_source\u003dfooter\n\nI\u0027m not sure the comment adds more information to the code...",
+      "parentUuid": "96506605_4285b9a5",
+      "range": {
+        "startLine": 278,
+        "startChar": 4,
+        "endLine": 278,
+        "endChar": 9
+      },
+      "revId": "880627a7d966783a5268405fe690c19194a31a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab409e5a_c0f830bd",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
         "patchSetId": 2
