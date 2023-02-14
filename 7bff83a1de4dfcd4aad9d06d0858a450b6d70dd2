@@ -118,6 +118,30 @@
       },
       "revId": "7bff83a1de4dfcd4aad9d06d0858a450b6d70dd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e858685d_57678927",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-14T07:57:18Z",
+      "side": 1,
+      "message": "lg",
+      "parentUuid": "c56cf2e0_a662f872",
+      "range": {
+        "startLine": 299,
+        "startChar": 0,
+        "endLine": 299,
+        "endChar": 41
+      },
+      "revId": "7bff83a1de4dfcd4aad9d06d0858a450b6d70dd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
