@@ -22,6 +22,30 @@
       },
       "revId": "90428597a220401c6a69dba262f5abf10dd51f35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efbc9bae_ca38525d",
+        "filename": "go/src/infra/build/siso/o11y/iometrics/iometrics.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-14T06:01:19Z",
+      "side": 1,
+      "message": "Stats, Mkdir, Readlink etc",
+      "parentUuid": "57568508_102c9c61",
+      "range": {
+        "startLine": 31,
+        "startChar": 25,
+        "endLine": 31,
+        "endChar": 53
+      },
+      "revId": "90428597a220401c6a69dba262f5abf10dd51f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
