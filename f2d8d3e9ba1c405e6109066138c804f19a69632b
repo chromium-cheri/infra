@@ -327,6 +327,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d73c1d2a_e8e0630f",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-14T06:39:35Z",
+      "side": 1,
+      "message": "Discussed offline, both approaches are ok so leaving resolved for now and will try create a followup CL",
+      "parentUuid": "e5ba220f_f1217fa6",
+      "range": {
+        "startLine": 339,
+        "startChar": 4,
+        "endLine": 339,
+        "endChar": 9
+      },
+      "revId": "f2d8d3e9ba1c405e6109066138c804f19a69632b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01a46a5d_66e3594f",
