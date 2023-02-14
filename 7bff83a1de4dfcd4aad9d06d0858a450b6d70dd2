@@ -70,6 +70,30 @@
       },
       "revId": "7bff83a1de4dfcd4aad9d06d0858a450b6d70dd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aa09b11_82826e0d",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-14T07:25:34Z",
+      "side": 1,
+      "message": "yeah, that\u0027s why current code is written like this.\n\nbut no need to use loop in Ident.",
+      "parentUuid": "95b1509e_e15e62cd",
+      "range": {
+        "startLine": 299,
+        "startChar": 0,
+        "endLine": 299,
+        "endChar": 41
+      },
+      "revId": "7bff83a1de4dfcd4aad9d06d0858a450b6d70dd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
