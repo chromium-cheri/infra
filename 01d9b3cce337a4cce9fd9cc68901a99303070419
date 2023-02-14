@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d8de433_2c206512",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-02-14T19:50:12Z",
+      "side": 1,
+      "message": "LGTM.\n\nThere is a very minor question about a comment, for my understanding. But, the CL is good for merging.",
+      "revId": "01d9b3cce337a4cce9fd9cc68901a99303070419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09240bcf_a9589412",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-02-14T19:50:12Z",
+      "side": 1,
+      "message": "I did not understand the meaning of chain in this context.",
+      "range": {
+        "startLine": 130,
+        "startChar": 5,
+        "endLine": 130,
+        "endChar": 10
+      },
+      "revId": "01d9b3cce337a4cce9fd9cc68901a99303070419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
