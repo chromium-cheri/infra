@@ -163,6 +163,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e6741b7d_d3a04bb3",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/traverse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-14T02:02:16Z",
+      "side": 1,
+      "message": "Shall we return an error, then?\nWe can revisit here if this happens due to outside of our system.\nIf it\u0027s our programming error,  we should fix it.",
+      "parentUuid": "15eb37a6_630909c4",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 14
+      },
+      "revId": "78af03f3643d4e720d9ae5b61fb27d2ffbcf55f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "894d1199_5a9931bc",
         "filename": "go/src/infra/build/siso/reapi/merkletree/traverse.go",
         "patchSetId": 3
@@ -228,6 +252,24 @@
       "side": 1,
       "message": "Changed it to Warning.",
       "parentUuid": "3b1cc664_91b7496e",
+      "revId": "78af03f3643d4e720d9ae5b61fb27d2ffbcf55f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6327a2bb_7da565cf",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/traverse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-14T02:02:16Z",
+      "side": 1,
+      "message": "This case, too?",
+      "parentUuid": "6447e80f_23f24f83",
       "revId": "78af03f3643d4e720d9ae5b61fb27d2ffbcf55f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
