@@ -34,6 +34,24 @@
       "parentUuid": "788cb68d_248c332e",
       "revId": "8743b2c6c9a2fd23b206469c74d4747308c4389f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ff9f2b5_e122a2eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2023-02-14T00:10:16Z",
+      "side": 1,
+      "message": "Sigh. Yeah, the recipe deployer is stuck atm due to py2 deprecation issues (https://ci.chromium.org/p/infra-internal/builders/prod/recipe-bundler)\n\nWill poke the owners of that builder to fix things. After which it should start rolling again.",
+      "parentUuid": "b105a7dd_cdc90c03",
+      "revId": "8743b2c6c9a2fd23b206469c74d4747308c4389f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
