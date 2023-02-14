@@ -305,6 +305,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5ad0d24_d1c8db5b",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/traverse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-14T03:19:46Z",
+      "side": 1,
+      "message": "\u003e or return error in the for loop? no need to fix result.Out* ?\n\nI was thinking just re-returning the error. But it doesn\u0027t sound that simple.\nIn fact, there is another Errorf for `FetchTree()`. \n\nI will keep Errorf here and leave a TODO.\nfiled http://b/269199873",
+      "parentUuid": "3b884095_1083bc1d",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 14
+      },
+      "revId": "78af03f3643d4e720d9ae5b61fb27d2ffbcf55f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "894d1199_5a9931bc",
@@ -390,6 +414,24 @@
       "side": 1,
       "message": "This case, too?",
       "parentUuid": "6447e80f_23f24f83",
+      "revId": "78af03f3643d4e720d9ae5b61fb27d2ffbcf55f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ede4c04_b684222d",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/traverse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-14T03:19:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6327a2bb_7da565cf",
       "revId": "78af03f3643d4e720d9ae5b61fb27d2ffbcf55f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
