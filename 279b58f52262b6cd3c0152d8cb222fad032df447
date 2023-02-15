@@ -16,6 +16,24 @@
       "message": "I pulled changes and revert usage of flashrom but keeping 3 attempts for now. https://crrev.com/c/4251599\n\nI think we need option to set longer timeout in futility to reduce this attempt to trust more the tools.\n\nI hope it will resolve question of this CL.",
       "revId": "279b58f52262b6cd3c0152d8cb222fad032df447",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33c9bbc5_282b726c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314079
+      },
+      "writtenOn": "2023-02-15T04:02:13Z",
+      "side": 1,
+      "message": "This code isn\u0027t fixing anything there is no evidence that this is doing anything but disrupting development and causing deeper issues.\n\nChasing lose servo cables or other ghosts is not a excuse to induce unreasonable burden on component development teams with code that doesn\u0027t actually do anything scientifically.",
+      "parentUuid": "01f99b53_64ab7117",
+      "revId": "279b58f52262b6cd3c0152d8cb222fad032df447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
