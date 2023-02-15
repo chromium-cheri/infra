@@ -22,6 +22,30 @@
       },
       "revId": "c886878559b062f24de4d8b351493af2f54ae9ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76b87339_a7d4d42b",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-15T17:31:04Z",
+      "side": 0,
+      "message": "Yes it safe. \"Audit wifi\" is allowed to fail which is expected. This way we will see it on first level and repair still can continue if it failed.",
+      "parentUuid": "fcefecb1_c96b0496",
+      "range": {
+        "startLine": 1035,
+        "startChar": 4,
+        "endLine": 1035,
+        "endChar": 17
+      },
+      "revId": "c886878559b062f24de4d8b351493af2f54ae9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
