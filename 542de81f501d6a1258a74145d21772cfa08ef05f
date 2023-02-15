@@ -34,6 +34,23 @@
       "parentUuid": "bbb70966_420a1af3",
       "revId": "542de81f501d6a1258a74145d21772cfa08ef05f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0092f728_461df223",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314079
+      },
+      "writtenOn": "2023-02-15T03:59:59Z",
+      "side": 1,
+      "message": "To make it super clear - No more external flashrom we wont support this.",
+      "revId": "542de81f501d6a1258a74145d21772cfa08ef05f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
