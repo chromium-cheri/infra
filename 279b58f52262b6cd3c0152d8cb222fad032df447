@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01f99b53_64ab7117",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-15T01:47:42Z",
+      "side": 1,
+      "message": "I pulled changes and revert usage of flashrom but keeping 3 attempts for now. https://crrev.com/c/4251599\n\nI think we need option to set longer timeout in futility to reduce this attempt to trust more the tools.\n\nI hope it will resolve question of this CL.",
+      "revId": "279b58f52262b6cd3c0152d8cb222fad032df447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
