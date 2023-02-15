@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b4d8ab5_9deec62a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-02-15T03:19:22Z",
+      "side": 1,
+      "message": "I split the go mod changes into its own CL. But everything else remains the same.",
+      "revId": "f618d4b2cb367b669777bb382e93fec16e8eb96b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
