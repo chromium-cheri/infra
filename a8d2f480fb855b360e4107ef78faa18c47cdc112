@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07ba7e4b_506b43e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-02-15T07:04:02Z",
+      "side": 1,
+      "message": "Added TestPythonFromPath for the fd leak on windows but still not able to reproduce it in try-job. I was able to reproduce the bug locally using this test.",
+      "revId": "a8d2f480fb855b360e4107ef78faa18c47cdc112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
