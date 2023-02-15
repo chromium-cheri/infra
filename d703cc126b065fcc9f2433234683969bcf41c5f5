@@ -16,6 +16,23 @@
       "message": "Please review and provide your feed back to merge change",
       "revId": "d703cc126b065fcc9f2433234683969bcf41c5f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ff61540_fe5f1273",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-02-15T23:51:17Z",
+      "side": 1,
+      "message": "As per offline sync, the use of `external_flashrom` is removed from auto-repair in this CL, but keep the capability to schedule it manually for debugging purpose in short term, and remove the code block entirely once we confirmed metrics going ok after one month.",
+      "revId": "d703cc126b065fcc9f2433234683969bcf41c5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
