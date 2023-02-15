@@ -22,6 +22,30 @@
       },
       "revId": "a5aed9ca81856de4ca9d59b01a579caa1893dbac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c63dcbd4_f56f55e2",
+        "filename": "go/src/infra/build/siso/reapi/digest/parse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-15T07:37:31Z",
+      "side": 1,
+      "message": "yes\n\nhash/size_bytes is compact representation. reclient also uses this.\nsometimes digest is included in json outputs.\nwe use textproto when it is included in proto message.",
+      "parentUuid": "a0ae9989_a8cf336d",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 43
+      },
+      "revId": "a5aed9ca81856de4ca9d59b01a579caa1893dbac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
