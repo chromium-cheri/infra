@@ -16,6 +16,24 @@
       "message": "I think the biggest point of CL:4216911 revert of CL:3906306 is that external flashrom support will go away.\n\nKeeping a manual option to use it in Recovery is ultimately up to you, but be aware that it will break at some point in the future.  It might be better to just delete the option from Recovery now, before someone thinks they can rely on it.\n\nI think this CL is strictly better than the current state of automatically retrying with external flashrom, but it\u0027s not clear to me that leaving in the external flashrom option is worthwhile.",
       "revId": "542de81f501d6a1258a74145d21772cfa08ef05f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11b0c7a5_fcb0b96d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-15T03:17:28Z",
+      "side": 1,
+      "message": "we manage usage of it only for testing purpose when not sure about futility. we do not plan it if we do not have strict reason for that. keeping inside will just let us try it if requires.\n\nplease feel free to file a bug to remove it from paris with your details, but for now stopping of usage of that is first step.",
+      "parentUuid": "bbb70966_420a1af3",
+      "revId": "542de81f501d6a1258a74145d21772cfa08ef05f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
