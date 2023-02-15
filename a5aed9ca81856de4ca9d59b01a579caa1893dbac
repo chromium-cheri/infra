@@ -118,6 +118,30 @@
       },
       "revId": "a5aed9ca81856de4ca9d59b01a579caa1893dbac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03ca1650_47752d81",
+        "filename": "go/src/infra/build/siso/reapi/digest/parse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-15T07:50:44Z",
+      "side": 1,
+      "message": "I think recall is not necessary to be part of siso for now? Or I even think it might be better to be part of remote-apis-sdks instead.\nAlso how do you get each representation passed to recall then?",
+      "parentUuid": "d4c8f3ee_f5e678f2",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 43
+      },
+      "revId": "a5aed9ca81856de4ca9d59b01a579caa1893dbac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
