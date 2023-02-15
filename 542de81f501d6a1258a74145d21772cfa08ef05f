@@ -51,6 +51,42 @@
       "message": "To make it super clear - No more external flashrom we wont support this.",
       "revId": "542de81f501d6a1258a74145d21772cfa08ef05f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60c02386_5bd0ace9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-15T23:46:30Z",
+      "side": 1,
+      "message": "resolving based on offline chat and filing b/269519986 for final removing the invocation of `external_flashrom`",
+      "parentUuid": "11b0c7a5_fcb0b96d",
+      "revId": "542de81f501d6a1258a74145d21772cfa08ef05f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e0c7cfc_eaf003ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-15T23:46:30Z",
+      "side": 1,
+      "message": "resolving based on offline conversation.",
+      "parentUuid": "0092f728_461df223",
+      "revId": "542de81f501d6a1258a74145d21772cfa08ef05f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
