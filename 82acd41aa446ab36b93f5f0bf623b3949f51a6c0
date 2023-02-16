@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8067112b_953c3acc",
+        "filename": "go/src/infra/build/siso/build/deps_log.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-16T07:29:05Z",
+      "side": 1,
+      "message": "This interface will be used other than `DepsLogs`.\nhttp://shortn/_8QPOyVjoTz\n\n@ukai@google.com\n\nCan you summarize why a dep log is accessed directly sometimes, while unified `DepsLogs` is used other places?",
+      "parentUuid": "b0a619f6_379ae12e",
+      "revId": "82acd41aa446ab36b93f5f0bf623b3949f51a6c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "39750396_9f9f016b",
         "filename": "go/src/infra/build/siso/build/deps_log.go",
         "patchSetId": 4
@@ -31,6 +49,24 @@
       "writtenOn": "2023-02-16T06:54:24Z",
       "side": 1,
       "message": "Why not use https://pkg.go.dev/golang.org/x/sync/errgroup ?",
+      "revId": "82acd41aa446ab36b93f5f0bf623b3949f51a6c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "390faa30_a093e3d3",
+        "filename": "go/src/infra/build/siso/build/deps_log.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-16T07:29:05Z",
+      "side": 1,
+      "message": "Great advice. done.",
+      "parentUuid": "39750396_9f9f016b",
       "revId": "82acd41aa446ab36b93f5f0bf623b3949f51a6c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -48,6 +84,30 @@
       "writtenOn": "2023-02-16T06:54:24Z",
       "side": 1,
       "message": "su?",
+      "range": {
+        "startLine": 57,
+        "startChar": 3,
+        "endLine": 57,
+        "endChar": 5
+      },
+      "revId": "82acd41aa446ab36b93f5f0bf623b3949f51a6c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c75689b_d462c013",
+        "filename": "go/src/infra/build/siso/build/deps_log.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-16T07:29:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "492c0a38_263ae0d4",
       "range": {
         "startLine": 57,
         "startChar": 3,
