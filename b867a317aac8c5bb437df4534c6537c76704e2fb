@@ -24,6 +24,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "832b5d73_9b65202c",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-16T07:50:51Z",
+      "side": 1,
+      "message": "nit: separate the assertions to make the error message simpler.\nI\u0027s also better to use `cmp.Diff` for the message, too?",
+      "range": {
+        "startLine": 39,
+        "startChar": 27,
+        "endLine": 40,
+        "endChar": 74
+      },
+      "revId": "b867a317aac8c5bb437df4534c6537c76704e2fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c31cdd84_2e04fd22",
@@ -59,6 +82,29 @@
         "startChar": 1,
         "endLine": 44,
         "endChar": 4
+      },
+      "revId": "b867a317aac8c5bb437df4534c6537c76704e2fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecfe4962_05e62ddb",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-16T07:50:51Z",
+      "side": 1,
+      "message": "Better to test `Get()` rather than checking the internal fields?",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 2
       },
       "revId": "b867a317aac8c5bb437df4534c6537c76704e2fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
