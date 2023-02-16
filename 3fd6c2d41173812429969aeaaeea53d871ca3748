@@ -128,6 +128,30 @@
       },
       "revId": "3fd6c2d41173812429969aeaaeea53d871ca3748",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "214ae5bf_28f6426e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/hwid_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1314079
+      },
+      "writtenOn": "2023-02-16T21:08:48Z",
+      "side": 1,
+      "message": "b/269199980 fixed.",
+      "parentUuid": "2dd10371_494d1b6f",
+      "range": {
+        "startLine": 57,
+        "startChar": 40,
+        "endLine": 57,
+        "endChar": 84
+      },
+      "revId": "3fd6c2d41173812429969aeaaeea53d871ca3748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
