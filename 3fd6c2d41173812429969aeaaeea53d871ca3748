@@ -152,6 +152,30 @@
       },
       "revId": "3fd6c2d41173812429969aeaaeea53d871ca3748",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f165b2f_d147ea4f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/hwid_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-16T21:25:33Z",
+      "side": 1,
+      "message": "let wait go/cros-labstation-next and then test on that before proceed with changes. PARIS is responsible for lab and if something is not working across all devices we cannot use it.",
+      "parentUuid": "214ae5bf_28f6426e",
+      "range": {
+        "startLine": 57,
+        "startChar": 40,
+        "endLine": 57,
+        "endChar": 84
+      },
+      "revId": "3fd6c2d41173812429969aeaaeea53d871ca3748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
