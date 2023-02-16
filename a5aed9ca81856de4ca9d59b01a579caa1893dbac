@@ -166,6 +166,30 @@
       },
       "revId": "a5aed9ca81856de4ca9d59b01a579caa1893dbac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91ef6c76_3c6a33d2",
+        "filename": "go/src/infra/build/siso/reapi/digest/parse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-16T04:58:45Z",
+      "side": 1,
+      "message": "`digest.Parse()` is used in 3 subcommands. recall, cache, fetch.\nI left a TODO because this is necessary for me to remove `digest` from the experimental repo in https://crrev.com/i/5471032.",
+      "parentUuid": "cab8e3be_a96792c8",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 43
+      },
+      "revId": "a5aed9ca81856de4ca9d59b01a579caa1893dbac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
