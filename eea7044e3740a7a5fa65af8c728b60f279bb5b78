@@ -93,6 +93,30 @@
       },
       "revId": "eea7044e3740a7a5fa65af8c728b60f279bb5b78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf8e85fa_24b1dc97",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-16T08:53:23Z",
+      "side": 1,
+      "message": "Sorry, the interface is slightly different...\n`ninjautil.DepsLog` doesn\u0027t take `cmdhash`. \n\nPlease remove the comment.",
+      "parentUuid": "80ccd542_260d2991",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 12
+      },
+      "revId": "eea7044e3740a7a5fa65af8c728b60f279bb5b78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
