@@ -5,16 +5,18 @@
 package cmd
 
 import (
+	"errors"
 	"flag"
 	"fmt"
 	"os"
 
 	"github.com/maruel/subcommands"
-
-	"infra/cmd/vmlab/internal/config"
+	"google.golang.org/protobuf/encoding/protojson"
 
 	"infra/libs/vmlab"
 	"infra/libs/vmlab/api"
+
+	"infra/cmd/vmlab/internal/config"
 )
 
 var LeaseCmd = &subcommands.Command{
@@ -56,6 +58,38 @@ type leaseRun struct {
 	gcloudBackendFlags
 }
 
+func generateCreateRequest(createConfig *config.BuiltinConfig, c *leaseRun, tags map[string]string) (*api.CreateVmInstanceRequest, error) {
+	switch provider := createConfig.ProviderId; provider {
+	case api.ProviderId_GCLOUD:
+		if c.gcloudBackendFlags.gceImageProject == "" {
+			return nil, errors.New("gce-image-project must be set.")
+		}
+		if c.gcloudBackendFlags.gceImageName == "" {
+			return nil, errors.New("gce-image-name must be set.")
+		}
+		return &api.CreateVmInstanceRequest{
+			Config: &api.Config{
+				Backend: &api.Config_GcloudBackend{
+					GcloudBackend: &api.Config_GCloudBackend{
+						Project:        createConfig.GcloudConfig.Project,
+						Zone:           createConfig.GcloudConfig.Zone,
+						MachineType:    createConfig.GcloudConfig.MachineType,
+						InstancePrefix: createConfig.GcloudConfig.InstancePrefix,
+						PublicIp:       createConfig.GcloudConfig.PublicIp,
+						Image: &api.GceImage{
+							Project: c.gcloudBackendFlags.gceImageProject,
+							Name:    c.gcloudBackendFlags.gceImageName,
+						},
+					},
+				},
+			},
+			Tags: tags,
+		}, nil
+	default:
+		return nil, errors.New("Cannot identify backend provider for given config.")
+	}
+}
+
 func (c *leaseRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	if c.leaseFlags.configName == "" {
 		fmt.Fprintln(os.Stderr, "Config name must be set.")
@@ -67,26 +101,27 @@ func (c *leaseRun) Run(a subcommands.Application, args []string, env subcommands
 		return 1
 	}
 	if createConfig.ProviderId == api.ProviderId_GCLOUD {
-		if c.gcloudBackendFlags.gceImageProject == "" {
-			fmt.Fprintln(os.Stderr, "gce-image-project must be set.")
-		}
-		if c.gcloudBackendFlags.gceImageName == "" {
-			fmt.Fprintln(os.Stderr, "gce-image-name must be set.")
-		}
 	}
 	tags := map[string]string{}
 	if c.swarmingBotName != "" {
 		tags["swarming-bot-name"] = c.swarmingBotName
 	}
+	request, err := generateCreateRequest(createConfig, c, tags)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Cannot generate request: %v", err)
+	}
 	ins, err := vmlab.NewInstanceApi(createConfig.ProviderId)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Cannot create instance: %v", err)
 	}
-	createdInstance, err := ins.Create(nil)
+	createdInstance, err := ins.Create(request)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Failed to create instance: %v", err)
 	}
-	fmt.Printf("%v", tags)
-	fmt.Printf("%v", createdInstance)
+	if instanceJson, err := protojson.Marshal(createdInstance); err != nil {
+		fmt.Fprintf(os.Stderr, "BUG! Instance created bug cannot convert output to josn: %v", err)
+	} else {
+		fmt.Println(string(instanceJson))
+	}
 	return 0
 }
