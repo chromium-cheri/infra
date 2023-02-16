@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "63d2a7ce_376a3e32",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-16T08:25:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9582b0c5_833fa08c",
+      "range": {
+        "startLine": 17,
+        "startChar": 45,
+        "endLine": 17,
+        "endChar": 51
+      },
+      "revId": "b867a317aac8c5bb437df4534c6537c76704e2fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "832b5d73_9b65202c",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log_test.go",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-16T07:50:51Z",
       "side": 1,
       "message": "nit: separate the assertions to make the error message simpler.\nI\u0027s also better to use `cmp.Diff` for the message, too?",
+      "range": {
+        "startLine": 39,
+        "startChar": 27,
+        "endLine": 40,
+        "endChar": 74
+      },
+      "revId": "b867a317aac8c5bb437df4534c6537c76704e2fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73d3c903_0d2b74a5",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-16T08:25:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "832b5d73_9b65202c",
       "range": {
         "startLine": 39,
         "startChar": 27,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e590c87_2a96cbc5",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-16T08:25:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c31cdd84_2e04fd22",
+      "revId": "b867a317aac8c5bb437df4534c6537c76704e2fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d33ed62a_5481e12c",
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5a6f16c_b1a22adb",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-16T08:25:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d33ed62a_5481e12c",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 4
+      },
+      "revId": "b867a317aac8c5bb437df4534c6537c76704e2fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ecfe4962_05e62ddb",
@@ -100,6 +190,30 @@
       "writtenOn": "2023-02-16T07:50:51Z",
       "side": 1,
       "message": "Better to test `Get()` rather than checking the internal fields?",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 2
+      },
+      "revId": "b867a317aac8c5bb437df4534c6537c76704e2fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a77ce8ed_1dd119a4",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-16T08:25:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecfe4962_05e62ddb",
       "range": {
         "startLine": 51,
         "startChar": 2,
