@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9cd987f_d98c856a",
+        "filename": "go/src/infra/cmd/vmlab/internal/cmd/leasecmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-02-16T18:44:29Z",
+      "side": 1,
+      "message": "See if we can use proto.Clone() to simplify this. http://yaqs/3345349889415446528",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 57
+      },
+      "revId": "dffe5ddbdfe289ea61b824c87a7b45bbe99d0840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0a3dab5_f5b6a1a5",
+        "filename": "go/src/infra/cmd/vmlab/internal/cmd/leasecmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-02-16T18:44:29Z",
+      "side": 1,
+      "message": "json.\n\nAlso do we expect all commands output JSON?",
+      "range": {
+        "startLine": 122,
+        "startChar": 77,
+        "endLine": 122,
+        "endChar": 81
+      },
+      "revId": "dffe5ddbdfe289ea61b824c87a7b45bbe99d0840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
