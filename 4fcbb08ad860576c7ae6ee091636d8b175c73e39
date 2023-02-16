@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dd07d14_f7d7fded",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-16T08:50:23Z",
+      "side": 1,
+      "message": "Can you have comments here?",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 22
+      },
+      "revId": "4fcbb08ad860576c7ae6ee091636d8b175c73e39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88956734_059e2ba7",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-16T08:50:23Z",
+      "side": 1,
+      "message": "Please consider extracting sub logics if that makes sense.\n\ne.g.\n- checkSignature \n- checkVersion\n- readRecordHeader\n- addDepsRecord\n- addPathRecord",
+      "range": {
+        "startLine": 66,
+        "startChar": 5,
+        "endLine": 66,
+        "endChar": 15
+      },
+      "revId": "4fcbb08ad860576c7ae6ee091636d8b175c73e39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9b95598_76eeb582",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-16T08:50:23Z",
+      "side": 1,
+      "message": "Does this pre-memory allocation improve performance?\nI\u0027m wondering if it\u0027s allocating redundant memory, which have a bad impact on perf.",
+      "range": {
+        "startLine": 101,
+        "startChar": 1,
+        "endLine": 101,
+        "endChar": 36
+      },
+      "revId": "4fcbb08ad860576c7ae6ee091636d8b175c73e39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f38e882d_3d996a14",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-16T08:50:23Z",
+      "side": 1,
+      "message": "There are many code `clog.Errof` -\u003e `break readLoop` rather than returning err. \nIs it ok to return an incomplete DepsLog?",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 8
+      },
+      "revId": "4fcbb08ad860576c7ae6ee091636d8b175c73e39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
