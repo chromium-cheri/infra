@@ -192,6 +192,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "100ca244_30334a13",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-17T07:59:17Z",
+      "side": 1,
+      "message": "Then, let\u0027s have a comment to indicate that this memory allocation may not be optimal.",
+      "parentUuid": "a3d976d8_41d37883",
+      "range": {
+        "startLine": 101,
+        "startChar": 1,
+        "endLine": 101,
+        "endChar": 36
+      },
+      "revId": "4fcbb08ad860576c7ae6ee091636d8b175c73e39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f38e882d_3d996a14",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
         "patchSetId": 8
@@ -251,6 +275,30 @@
       "side": 1,
       "message": "for incomplete DepsLog file, just discards the existing data, but creates new one.\n\ndefining errors out of existence (philosophy of software design)",
       "parentUuid": "8746187a_5e467637",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 8
+      },
+      "revId": "4fcbb08ad860576c7ae6ee091636d8b175c73e39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4898f02_6b169ffd",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-17T07:59:17Z",
+      "side": 1,
+      "message": "If I understand your reply, you are suggesting to return a new empty depsLog. \nIs my understanding correct?",
+      "parentUuid": "0c151b7b_144a6204",
       "range": {
         "startLine": 102,
         "startChar": 0,
