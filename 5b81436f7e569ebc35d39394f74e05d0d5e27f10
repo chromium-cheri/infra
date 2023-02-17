@@ -16,6 +16,46 @@
       "message": "Hi Otabek, adding additional execs to test other less intrusive recovery actions with custom tasks",
       "revId": "5b81436f7e569ebc35d39394f74e05d0d5e27f10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeb231cb_3ed03893",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/modem.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-17T17:17:32Z",
+      "side": 1,
+      "message": "i think it is better to keep this logic in exec where this functions will allowed you to just start/restart/WaitFor - ModemManager, so you can build any logic with them at any moment and provide timeout for each function separate,\n\nAlso manage timeouts in the exec allowed better understand time constrains of the action.",
+      "revId": "5b81436f7e569ebc35d39394f74e05d0d5e27f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f42a8efe_023b33f8",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/modem.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-17T17:17:32Z",
+      "side": 1,
+      "message": "q: why do we need wait for a job before try to start it? and what is different with restart?",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 2
+      },
+      "revId": "5b81436f7e569ebc35d39394f74e05d0d5e27f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
