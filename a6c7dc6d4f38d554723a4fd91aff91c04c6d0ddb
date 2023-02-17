@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b9b011b_a7f94c70",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-17T22:00:18Z",
+      "side": 1,
+      "message": "nit: based on list of actions, do you want to have one more for eating only in case you want to check if that is running or not?",
+      "revId": "a6c7dc6d4f38d554723a4fd91aff91c04c6d0ddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6afeb80c_eae9f09b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-17T22:00:18Z",
+      "side": 1,
+      "message": "just proposal based on naming: please disregards if not applicable\n\n1) as execs about model manager then you do not need explain it in the params.\n2) param need to explain expectations\n3) good if that explain timing but it is not critical\n\nwait_mm_running - \u003e wait_timeout \nwait_mm_start -\u003e start_timeout\nwait_mm_restart -\u003e restart_timeout",
+      "range": {
+        "startLine": 41,
+        "startChar": 37,
+        "endLine": 41,
+        "endChar": 52
+      },
+      "revId": "a6c7dc6d4f38d554723a4fd91aff91c04c6d0ddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "107388a7_aef5e1c5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-17T22:00:18Z",
+      "side": 1,
+      "message": "if possible, please extract timeouts at the beginning so naming will be different and clearly usage of them. I think it will improve readability.",
+      "revId": "a6c7dc6d4f38d554723a4fd91aff91c04c6d0ddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
