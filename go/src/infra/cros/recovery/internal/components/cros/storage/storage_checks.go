@@ -552,8 +552,7 @@ func CheckBadblocks(ctx context.Context, bbArgs *BadBlocksArgs) error {
 	if usbBootErr == nil && bbArgs.AuditMode == auditModeRW {
 		if out, err := runBadBlocksCheck(ctx, bbArgs.Run, bbArgs.TimeoutRW, mainStorage, bbArgs.AuditMode); err != nil {
 			if out != "" {
-				bbArgs.Storage.State = tlw.HardwareState_HARDWARE_NEED_REPLACEMENT
-				bbArgs.Dut.State = dutstate.NeedsReplacement
+				log.Debugf(ctx, "Check Bad Blocks: Bad blocks check command detected an error with storage device because its output is non-empty.")
 			}
 			return errors.Annotate(err, "audit storage badblocks").Err()
 		}
