@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "511c1b71_8955838a",
+        "filename": "go/src/infra/build/siso/build/deps_log_shared.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-17T09:40:54Z",
+      "side": 1,
+      "message": "`err` can have an error from `wr.Write()`. \nWhat\u0027s the recommended way to handle this case?\n`errors.Join`?",
+      "range": {
+        "startLine": 74,
+        "startChar": 3,
+        "endLine": 74,
+        "endChar": 10
+      },
+      "revId": "59a4f502b8c70a8867fe3c45ba0707d284ed98c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

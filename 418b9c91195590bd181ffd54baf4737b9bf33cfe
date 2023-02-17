@@ -49,6 +49,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd84d727_96467769",
+        "filename": "go/src/infra/build/siso/build/deps_log_shared.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-17T09:40:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa3b65c0_54e73ac9",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "revId": "418b9c91195590bd181ffd54baf4737b9bf33cfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "babfb021_9329fc49",
@@ -96,6 +120,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84ff3300_ba08f08a",
+        "filename": "go/src/infra/build/siso/build/deps_log_shared.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-17T09:40:54Z",
+      "side": 1,
+      "message": "removed it.",
+      "parentUuid": "82390b19_a63b0571",
+      "range": {
+        "startLine": 53,
+        "startChar": 82,
+        "endLine": 53,
+        "endChar": 93
+      },
+      "revId": "418b9c91195590bd181ffd54baf4737b9bf33cfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c547c96f_4cc45c78",
@@ -133,6 +181,30 @@
       "side": 1,
       "message": "it would need more round-trip, so may be longer latency?",
       "parentUuid": "c547c96f_4cc45c78",
+      "range": {
+        "startLine": 60,
+        "startChar": 1,
+        "endLine": 60,
+        "endChar": 4
+      },
+      "revId": "418b9c91195590bd181ffd54baf4737b9bf33cfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48eed860_5531e410",
+        "filename": "go/src/infra/build/siso/build/deps_log_shared.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-17T09:40:54Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s true. \nI left a comment.",
+      "parentUuid": "d5274092_ac40bb03",
       "range": {
         "startLine": 60,
         "startChar": 1,

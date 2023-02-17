@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14f34853_57f4fa5c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-17T09:40:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4308e606_a62cb546",
+      "revId": "e8ebd7b2b171d53bd31a0d29e34451344701d7b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "262ca49c_b332c39b",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-02-17T08:35:48Z",
       "side": 1,
       "message": "close wr before return?",
+      "revId": "e8ebd7b2b171d53bd31a0d29e34451344701d7b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b214a58_2ce3eacd",
+        "filename": "go/src/infra/build/siso/build/deps_log_shared.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-17T09:40:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "262ca49c_b332c39b",
       "revId": "e8ebd7b2b171d53bd31a0d29e34451344701d7b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
