@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d2054dc_3aab3377",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-17T07:51:07Z",
+      "side": 1,
+      "message": "ok to use loop.\n\nneed to count tailing 0 to slice up?",
+      "parentUuid": "210849ab_c02e36fa",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 3
+      },
+      "revId": "b751dbe0d3c850e1b89252c55b5ebab698c7e515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c2e21737_b0323f13",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
         "patchSetId": 9
@@ -150,6 +174,24 @@
       "side": 1,
       "message": "defer to @ukai@google.com",
       "parentUuid": "c2e21737_b0323f13",
+      "revId": "b751dbe0d3c850e1b89252c55b5ebab698c7e515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b693ac4_1e8601e5",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-17T07:51:07Z",
+      "side": 1,
+      "message": "it was 3 when it is implemented\n(probably timestamp granularity difference?)",
+      "parentUuid": "a15b45f3_88476942",
       "revId": "b751dbe0d3c850e1b89252c55b5ebab698c7e515",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -203,6 +245,24 @@
       "side": 1,
       "message": "I think it is better to do less work inside lock and this operation is not necessary to be guarded by the mutext.",
       "parentUuid": "0427123e_bb432b1e",
+      "revId": "b751dbe0d3c850e1b89252c55b5ebab698c7e515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbe3475f_e26055b5",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-17T07:51:07Z",
+      "side": 1,
+      "message": "yeah, ok to move out of mutex",
+      "parentUuid": "39338c95_814c1399",
       "revId": "b751dbe0d3c850e1b89252c55b5ebab698c7e515",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

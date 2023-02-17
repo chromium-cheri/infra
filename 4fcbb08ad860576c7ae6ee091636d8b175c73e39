@@ -168,6 +168,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3d976d8_41d37883",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-17T07:51:07Z",
+      "side": 1,
+      "message": "I think it\u0027s just reflect ninja\u0027s original implementation?",
+      "parentUuid": "5afd22c0_ce1d1961",
+      "range": {
+        "startLine": 101,
+        "startChar": 1,
+        "endLine": 101,
+        "endChar": 36
+      },
+      "revId": "4fcbb08ad860576c7ae6ee091636d8b175c73e39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f38e882d_3d996a14",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
         "patchSetId": 8
@@ -203,6 +227,30 @@
       "side": 1,
       "message": "seems strange, good catch.\n\ndefer question to @ukai@google.com",
       "parentUuid": "f38e882d_3d996a14",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 8
+      },
+      "revId": "4fcbb08ad860576c7ae6ee091636d8b175c73e39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c151b7b_144a6204",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-17T07:51:07Z",
+      "side": 1,
+      "message": "for incomplete DepsLog file, just discards the existing data, but creates new one.\n\ndefining errors out of existence (philosophy of software design)",
+      "parentUuid": "8746187a_5e467637",
       "range": {
         "startLine": 102,
         "startChar": 0,
