@@ -33,6 +33,29 @@
       "message": "Needs Signed-off-by line and original author attribution?",
       "revId": "5888855bfdd903f792abc5b8fdf6f6fbc4717c12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd2def83_3b4899e4",
+        "filename": "go/src/infra/build/siso/reapi/retry/retry.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-17T02:23:17Z",
+      "side": 1,
+      "message": "If this is a TODO needs to be marked as one?",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 71
+      },
+      "revId": "5888855bfdd903f792abc5b8fdf6f6fbc4717c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
