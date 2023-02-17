@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12c993a3_b96047e1",
+        "filename": "go/src/infra/cros/recovery/internal/rand/rand.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-02-17T22:34:53Z",
+      "side": 1,
+      "message": "please document this function.",
+      "revId": "51390f30b0de701e423c35c1d0ef931171bfa1aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48eb5a48_af7da18d",
+        "filename": "go/src/infra/cros/recovery/internal/rand/rand_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-02-17T22:34:53Z",
+      "side": 1,
+      "message": "Consider: length does not match.",
+      "revId": "51390f30b0de701e423c35c1d0ef931171bfa1aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
