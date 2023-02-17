@@ -16,6 +16,46 @@
       "message": "Otabek, now we are addressing all negative error codes. \n\nCan you please review this?",
       "revId": "74742408e437a081ea90f51e6d2dfb58695c0f07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dcb5040_a1d54d7d",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-17T22:49:19Z",
+      "side": 1,
+      "message": "i think we can use check if we have tag `SSHErrorInternal` which is simple and it\u0027ll reduce code.",
+      "range": {
+        "startLine": 556,
+        "startChar": 4,
+        "endLine": 556,
+        "endChar": 61
+      },
+      "revId": "74742408e437a081ea90f51e6d2dfb58695c0f07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcc03169_1038610a",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-17T22:49:19Z",
+      "side": 1,
+      "message": "same",
+      "revId": "74742408e437a081ea90f51e6d2dfb58695c0f07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
