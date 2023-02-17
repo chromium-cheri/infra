@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "192d8298_9842209a",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-17T08:48:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14265356_01d36dfb",
+      "range": {
+        "startLine": 80,
+        "startChar": 25,
+        "endLine": 80,
+        "endChar": 38
+      },
+      "revId": "b751dbe0d3c850e1b89252c55b5ebab698c7e515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3db253ad_18b45537",
@@ -143,6 +167,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6465705_2590582e",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-17T08:48:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d2054dc_3aab3377",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 3
+      },
+      "revId": "b751dbe0d3c850e1b89252c55b5ebab698c7e515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2e21737_b0323f13",
@@ -192,6 +240,24 @@
       "side": 1,
       "message": "it was 3 when it is implemented\n(probably timestamp granularity difference?)",
       "parentUuid": "a15b45f3_88476942",
+      "revId": "b751dbe0d3c850e1b89252c55b5ebab698c7e515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49db7f72_53ae9dc5",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-17T08:48:42Z",
+      "side": 1,
+      "message": "change to 4?",
+      "parentUuid": "2b693ac4_1e8601e5",
       "revId": "b751dbe0d3c850e1b89252c55b5ebab698c7e515",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -267,6 +333,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "954fefe3_7cd4886f",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-17T08:48:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbe3475f_e26055b5",
+      "revId": "b751dbe0d3c850e1b89252c55b5ebab698c7e515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ee63f91_a24fde29",
@@ -320,6 +404,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80c1d594_26f1c21f",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-17T08:48:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cad49e5a_5468bd4b",
+      "revId": "b751dbe0d3c850e1b89252c55b5ebab698c7e515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9612d6cc_9f13a0d1",
@@ -333,6 +435,30 @@
       "writtenOn": "2023-02-17T07:38:27Z",
       "side": 1,
       "message": "Name like `getPathIdx` is more appropriate for this?",
+      "range": {
+        "startLine": 336,
+        "startChar": 18,
+        "endLine": 336,
+        "endChar": 28
+      },
+      "revId": "b751dbe0d3c850e1b89252c55b5ebab698c7e515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "213a8c5d_dcc36521",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-17T08:48:42Z",
+      "side": 1,
+      "message": "`insertOrUpdatePathIdx`? this is a mutating function.",
+      "parentUuid": "9612d6cc_9f13a0d1",
       "range": {
         "startLine": 336,
         "startChar": 18,
