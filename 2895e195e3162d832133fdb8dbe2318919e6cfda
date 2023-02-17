@@ -22,6 +22,30 @@
       },
       "revId": "2895e195e3162d832133fdb8dbe2318919e6cfda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51d6bc47_14b0837a",
+        "filename": "go/src/infra/build/siso/ui/spinner.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-17T07:04:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21a26ee8_93292977",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 3
+      },
+      "revId": "2895e195e3162d832133fdb8dbe2318919e6cfda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
