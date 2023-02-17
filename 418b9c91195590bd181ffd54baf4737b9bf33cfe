@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "babfb021_9329fc49",
+        "filename": "go/src/infra/build/siso/build/deps_log_shared.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-17T08:29:00Z",
+      "side": 1,
+      "message": "@ukai@google.com\nThis is not used. Can I omit it?",
+      "range": {
+        "startLine": 53,
+        "startChar": 82,
+        "endLine": 53,
+        "endChar": 93
+      },
+      "revId": "418b9c91195590bd181ffd54baf4737b9bf33cfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c547c96f_4cc45c78",
+        "filename": "go/src/infra/build/siso/build/deps_log_shared.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-17T08:29:00Z",
+      "side": 1,
+      "message": "Should it read the content first, and upload only when there is diff?",
+      "range": {
+        "startLine": 60,
+        "startChar": 1,
+        "endLine": 60,
+        "endChar": 4
+      },
+      "revId": "418b9c91195590bd181ffd54baf4737b9bf33cfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
