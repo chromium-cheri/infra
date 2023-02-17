@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2f12cc3_35e69a68",
+        "filename": "go/src/infra/build/siso/build/deps_log.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-17T02:08:05Z",
+      "side": 1,
+      "message": "Can we potentially get rid of this interface?\nSo that we can remove this `ninjaDepsLog` implementation http://shortn/_J8cu5ge1OP?\n\nIf so, I will leave a TODO, or remove the interface in the original code, first.",
+      "parentUuid": "8067112b_953c3acc",
+      "revId": "82acd41aa446ab36b93f5f0bf623b3949f51a6c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "39750396_9f9f016b",
         "filename": "go/src/infra/build/siso/build/deps_log.go",
         "patchSetId": 4
