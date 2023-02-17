@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b2a0e7c_b9f1e0a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-02-17T20:22:16Z",
+      "side": 1,
+      "message": "LGTM, with a minor comment.",
+      "revId": "b3c85c114b3af36876c2bf8583d47fa9db536fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55af8f6f_165217af",
+        "filename": "recipes/recipes/windows_image_builder/offline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-02-17T20:22:16Z",
+      "side": 1,
+      "message": "This comment does not seem to match the intent. Should this be swapped with the comment on line 384?",
+      "revId": "b3c85c114b3af36876c2bf8583d47fa9db536fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6052cb13_0e89fe96",
+        "filename": "recipes/recipes/windows_image_builder/offline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-02-17T20:22:16Z",
+      "side": 1,
+      "message": "This comment does not seem to match the intent. Should this be swapped with the comment on line 381?",
+      "revId": "b3c85c114b3af36876c2bf8583d47fa9db536fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
