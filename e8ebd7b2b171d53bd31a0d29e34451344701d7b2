@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4308e606_a62cb546",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-17T08:35:48Z",
+      "side": 1,
+      "message": "add \u0027siso:\u0027 prefix?",
+      "revId": "e8ebd7b2b171d53bd31a0d29e34451344701d7b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "262ca49c_b332c39b",
+        "filename": "go/src/infra/build/siso/build/deps_log_shared.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-17T08:35:48Z",
+      "side": 1,
+      "message": "close wr before return?",
+      "revId": "e8ebd7b2b171d53bd31a0d29e34451344701d7b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
