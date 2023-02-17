@@ -21,6 +21,8 @@ import (
 func init() {
 	execs.Register("cros_audit_cellular", auditCellularExec)
 	execs.Register("cros_has_mmcli", hasModemManagerCLIExec)
+	execs.Register("cros_modem_manager_running", modemManagerRunningExec)
+	execs.Register("cros_restart_modemmanager", restartModemManagerExec)
 	execs.Register("has_cellular_info", hasModemManagerCLIExec)
 }
 
@@ -28,6 +30,43 @@ func init() {
 func hasModemManagerCLIExec(ctx context.Context, info *execs.ExecInfo) error {
 	if !cellular.HasModemManagerCLI(ctx, info.DefaultRunner()) {
 		return errors.Reason("has modem manager cli: mmcli is not found on device").Err()
+	}
+	return nil
+}
+
+// modemManagerRunningExec ensures modemmanager is running on the DUT and starts it if it's not already.
+func modemManagerRunningExec(ctx context.Context, info *execs.ExecInfo) error {
+	runner := info.DefaultRunner()
+	argsMap := info.GetActionArgs(ctx)
+	timeout := argsMap.AsDuration(ctx, "wait_mm_running", 10, time.Second)
+	if cellular.WaitForModemManager(ctx, runner, timeout) == nil {
+		return nil
+	}
+
+	timeout = argsMap.AsDuration(ctx, "wait_mm_start", 30, time.Second)
+	if err := cellular.StartModemManager(ctx, runner, timeout); err != nil {
+		return errors.Annotate(err, "start modemmanager").Err()
+	}
+
+	timeout = argsMap.AsDuration(ctx, "wait_mm_running", 10, time.Second)
+	if err := cellular.WaitForModemManager(ctx, runner, 30*time.Second); err != nil {
+		return errors.Annotate(err, "wait for modemmanager to start").Err()
+	}
+	return nil
+}
+
+// restartModemManagerExec restarts modemmanagr on the DUT.
+func restartModemManagerExec(ctx context.Context, info *execs.ExecInfo) error {
+	runner := info.DefaultRunner()
+	argsMap := info.GetActionArgs(ctx)
+	timeout := argsMap.AsDuration(ctx, "wait_mm_restart", 30, time.Second)
+	if err := cellular.RestartModemManager(ctx, runner, timeout); err != nil {
+		return errors.Annotate(err, "restart modemmanager").Err()
+	}
+
+	timeout = argsMap.AsDuration(ctx, "wait_mm_running", 10, time.Second)
+	if err := cellular.WaitForModemManager(ctx, runner, timeout); err != nil {
+		return errors.Annotate(err, "wait for modemmanager to start").Err()
 	}
 	return nil
 }
