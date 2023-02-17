@@ -41,6 +41,19 @@ func mustAlwaysRunTest(testFile string) bool {
 }
 
 var (
+	// RTS is enabled on specific builders, not across CQ
+	enabledBuilders = map[string]struct{}{
+		"linux-rel":                  {},
+		"mac-rel":                    {},
+		"win-rel":                    {},
+		"linux-wayland-rel":          {},
+		"linux_chromium_tsan_rel_ng": {},
+		"linux_chromium_asan_rel_ng": {},
+		"android-nougat-x86-rel":     {},
+		"android-12-x64-rel":         {},
+		"android-arm64-rel":          {},
+	}
+
 	// requireAllTests is a list of patterns of files that require running all
 	// tests.
 	requireAllTests = []string{
@@ -127,6 +140,15 @@ func (r *createModelRun) evalStrategy(er *git.EdgeReader) eval.Strategy {
 		for i, tv := range in.TestVariants {
 			if mustAlwaysRunTest(tv.FileName) {
 				out.TestVariantAffectedness[i] = rts.Affectedness{Distance: 0}
+			}
+			// Only consider tests where RTS is enabled
+			for _, v := range tv.Variant {
+				if strings.HasPrefix(v, "builder:") {
+					builder := v[len("builder:"):]
+					if _, present := enabledBuilders[builder]; !present {
+						out.TestVariantAffectedness[i] = rts.Affectedness{Distance: 0}
+					}
+				}
 			}
 		}
 		return nil

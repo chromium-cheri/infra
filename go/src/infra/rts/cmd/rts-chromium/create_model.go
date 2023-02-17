@@ -199,7 +199,7 @@ func (r *createModelRun) writeStrategyConfig(ctx context.Context, fileName strin
 	// obscuring the log
 	r.ev.LogAndClearFurthest(ctx)
 
-	eval.PrintResults(res, os.Stdout, 0.97)
+	eval.PrintResults(res, os.Stdout, 0.90)
 	cfgBytes, err := protojson.Marshal(&chromium.GitBasedStrategyConfig{
 		ChangeLogDistanceFactor:     float32(er.ChangeLogDistanceFactor),
 		FileStructureDistanceFactor: float32(er.FileStructureDistanceFactor),
