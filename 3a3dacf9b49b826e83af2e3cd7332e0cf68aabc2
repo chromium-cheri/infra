@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "69daf59e_afdba6ff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-02-17T20:13:33Z",
+      "side": 1,
+      "message": "zone. Updated the commit message to highlight that realm is determined by zone completely.",
+      "parentUuid": "2fe76999_2a3e075b",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "3a3dacf9b49b826e83af2e3cd7332e0cf68aabc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "eb5ef277_2dc89b52",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
