@@ -307,6 +307,30 @@
       },
       "revId": "4fcbb08ad860576c7ae6ee091636d8b175c73e39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41df1d7e_8e4580b7",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-17T08:02:49Z",
+      "side": 1,
+      "message": "yeah, return a new empty deps log (and truncate the file) if file is broken.",
+      "parentUuid": "b4898f02_6b169ffd",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 8
+      },
+      "revId": "4fcbb08ad860576c7ae6ee091636d8b175c73e39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
