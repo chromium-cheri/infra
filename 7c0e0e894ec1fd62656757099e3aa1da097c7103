@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af486639_82cec2a2",
+        "filename": "go/src/infra/build/siso/ui/ui.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-17T03:00:00Z",
+      "side": 1,
+      "message": "Needs comment? eg\n`// Truncate in middle if too long and not terminated with newline\n// or contains no newline if final message`",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 69
+      },
+      "revId": "7c0e0e894ec1fd62656757099e3aa1da097c7103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
