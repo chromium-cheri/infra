@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "04cd4ed7_90162ecb",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-17T02:54:31Z",
+      "side": 1,
+      "message": "I feel it\u0027s too much to file a bug to improve the readability of one file. \n(Maybe nobody will take it later...)\n\nSo if you don\u0027t think it\u0027s good idea to split the logics, feel free to close this comment.",
+      "parentUuid": "cafeba97_e4ea8018",
+      "range": {
+        "startLine": 66,
+        "startChar": 5,
+        "endLine": 66,
+        "endChar": 15
+      },
+      "revId": "4fcbb08ad860576c7ae6ee091636d8b175c73e39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d9b95598_76eeb582",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
         "patchSetId": 8
