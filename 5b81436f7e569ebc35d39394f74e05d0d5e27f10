@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5bfc74e_deea20c3",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/modem.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-02-17T19:56:23Z",
+      "side": 1,
+      "message": "OK, moved to exec. Added timeouts as config arguments as well.",
+      "parentUuid": "eeb231cb_3ed03893",
+      "revId": "5b81436f7e569ebc35d39394f74e05d0d5e27f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f42a8efe_023b33f8",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-02-17T17:17:32Z",
       "side": 1,
       "message": "q: why do we need wait for a job before try to start it? and what is different with restart?",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 2
+      },
+      "revId": "5b81436f7e569ebc35d39394f74e05d0d5e27f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3919dc7_c82547ec",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/modem.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-02-17T19:56:23Z",
+      "side": 1,
+      "message": "This is just checking if the job is already running before we try to start it so we don\u0027t get an error from the upstart cli for trying to start an already running job.\n\nFor context, StartModemManager would be a dependency and would run before the main exec while RestartModemManager is the recovery action.\n\nThey\u0027re different as `restart modemmanager` will return an error if the job is not running so we don\u0027t need to do an additional check to ensure that it\u0027s already running.\n\nchanged the name to `modemManagerRunningExec` to make the difference clearer.",
+      "parentUuid": "f42a8efe_023b33f8",
       "range": {
         "startLine": 47,
         "startChar": 2,
