@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21a26ee8_93292977",
+        "filename": "go/src/infra/build/siso/ui/spinner.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-17T06:52:50Z",
+      "side": 1,
+      "message": "can this be\n```\nconst chars \u003d `/-\\|`\n```\n?\n\nSorry, but I also feel it is better to move this inside Start function rather than global variable.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 3
+      },
+      "revId": "2895e195e3162d832133fdb8dbe2318919e6cfda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
