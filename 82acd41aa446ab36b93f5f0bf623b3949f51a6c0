@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c534ad38_fe1dacae",
+        "filename": "go/src/infra/build/siso/build/deps_log.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-17T07:40:36Z",
+      "side": 1,
+      "message": "Could you leave TODO to refactor this?",
+      "parentUuid": "51fc6172_c9f4e82d",
+      "revId": "82acd41aa446ab36b93f5f0bf623b3949f51a6c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "39750396_9f9f016b",
         "filename": "go/src/infra/build/siso/build/deps_log.go",
         "patchSetId": 4
