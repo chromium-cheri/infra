@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a790b329_387ea6a1",
+        "filename": "go/src/infra/build/siso/build/deps_log.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-17T04:28:23Z",
+      "side": 1,
+      "message": "I chatted with Ukai-san. \nThe interface is intentionally used to decouple `build` package from Ninja.\nIt seems only `build/ninjabuild` depends on Ninja implementation details.\n\n@tikuta@chromium.org\nAre you ok to close this thread?",
+      "parentUuid": "b8cc6be2_2e99397c",
+      "revId": "82acd41aa446ab36b93f5f0bf623b3949f51a6c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "39750396_9f9f016b",
         "filename": "go/src/infra/build/siso/build/deps_log.go",
         "patchSetId": 4
