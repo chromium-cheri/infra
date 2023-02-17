@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14265356_01d36dfb",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-17T07:38:27Z",
+      "side": 1,
+      "message": "I meant to move that variable to where around before L31.",
+      "parentUuid": "9bb7405b_1ae600e4",
+      "range": {
+        "startLine": 80,
+        "startChar": 25,
+        "endLine": 80,
+        "endChar": 38
+      },
+      "revId": "b751dbe0d3c850e1b89252c55b5ebab698c7e515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3db253ad_18b45537",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
         "patchSetId": 9
@@ -167,6 +191,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "39338c95_814c1399",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-17T07:38:27Z",
+      "side": 1,
+      "message": "I think it is better to do less work inside lock and this operation is not necessary to be guarded by the mutext.",
+      "parentUuid": "0427123e_bb432b1e",
+      "revId": "b751dbe0d3c850e1b89252c55b5ebab698c7e515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ee63f91_a24fde29",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
         "patchSetId": 9
@@ -196,6 +238,47 @@
       "side": 1,
       "message": "what about rename this to `willUpdateDeps` and change documentation of `Record` to\n```\n// Record records deps log for the output. This will write to disk.\n// Returns whether any deps were updated.\n```",
       "parentUuid": "6ee63f91_a24fde29",
+      "revId": "b751dbe0d3c850e1b89252c55b5ebab698c7e515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cad49e5a_5468bd4b",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-17T07:38:27Z",
+      "side": 1,
+      "message": "That sounds good to me.",
+      "parentUuid": "664e943c_7ab210bb",
+      "revId": "b751dbe0d3c850e1b89252c55b5ebab698c7e515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9612d6cc_9f13a0d1",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-17T07:38:27Z",
+      "side": 1,
+      "message": "Name like `getPathIdx` is more appropriate for this?",
+      "range": {
+        "startLine": 336,
+        "startChar": 18,
+        "endLine": 336,
+        "endChar": 28
+      },
       "revId": "b751dbe0d3c850e1b89252c55b5ebab698c7e515",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
