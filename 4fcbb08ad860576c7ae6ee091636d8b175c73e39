@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "71ee168f_794e084c",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-17T02:11:30Z",
+      "side": 1,
+      "message": "Is it suitable to write\n```\n// path records\n...\n// dep records\n...\n```\n? @ukai@google.com",
+      "parentUuid": "1dd07d14_f7d7fded",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 22
+      },
+      "revId": "4fcbb08ad860576c7ae6ee091636d8b175c73e39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "88956734_059e2ba7",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
         "patchSetId": 8
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-16T08:50:23Z",
       "side": 1,
       "message": "Please consider extracting sub logics if that makes sense.\n\ne.g.\n- checkSignature \n- checkVersion\n- readRecordHeader\n- addDepsRecord\n- addPathRecord",
+      "range": {
+        "startLine": 66,
+        "startChar": 5,
+        "endLine": 66,
+        "endChar": 15
+      },
+      "revId": "4fcbb08ad860576c7ae6ee091636d8b175c73e39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cafeba97_e4ea8018",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-17T02:11:30Z",
+      "side": 1,
+      "message": "file bug to do this cleanup?",
+      "parentUuid": "88956734_059e2ba7",
       "range": {
         "startLine": 66,
         "startChar": 5,
