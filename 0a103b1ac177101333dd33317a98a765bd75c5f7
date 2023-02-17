@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab62cd22_55f3f2d6",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-17T06:03:46Z",
+      "side": 1,
+      "message": "Could you check error like\n```\ndefer func(){\n  err :\u003d dl1.Close()\n  if err !\u003d nil {\n     ...\n  }\n}()\n```\n?",
+      "revId": "0a103b1ac177101333dd33317a98a765bd75c5f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7073a8ea_8ff6afb2",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-17T06:03:46Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "0a103b1ac177101333dd33317a98a765bd75c5f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
