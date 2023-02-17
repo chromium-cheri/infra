@@ -15,14 +15,14 @@ import (
 // TODO: Maybe change to GenerationContext since it's not used in build?
 type BuildContext struct {
 	Platforms Platforms
-	Storage   Storage
+	Packages  PackageManager
 	context.Context
 }
 
 func (ctx *BuildContext) WithPlatform(plats Platforms) *BuildContext {
 	return &BuildContext{
 		Platforms: plats,
-		Storage:   ctx.Storage,
+		Packages:  ctx.Packages,
 		Context:   ctx,
 	}
 }
@@ -43,9 +43,9 @@ type Platform interface {
 	String() string
 }
 
-// Storage represents the management interface for packages. Generator relies on
+// PackageManager represents the management interface for packages. Generator relies on
 // storage to provide a place to store and retrieve packages.
-type Storage interface {
+type PackageManager interface {
 	// Get(id) returns the handler for the package. It won't try to make package
 	// available in the storage and not promising the returned package is valid.
 	// Get a package added by Add(...) with valid derivation will always return a
@@ -56,10 +56,6 @@ type Storage interface {
 	// the derivation will be persisted when it's added depends on storage's
 	// implementation.
 	Add(drv Derivation, metadata PackageMetadata) Package
-
-	// Prune(ctx, ttl, max) removes at most ${max} packages from storage which
-	// haven't been used in the past ${ttl}.
-	Prune(ctx context.Context, ttl time.Duration, max int)
 }
 
 // PackageMetadata includes all the information for managing packages.
@@ -72,6 +68,11 @@ type PackageMetadata struct {
 
 	// Key for caching the package. It depends on storage to interpret the key.
 	CacheKey string
+}
+
+type PackageStatus struct {
+	Available bool
+	LastUsed  time.Time
 }
 
 // Package is the interface for a package in the storage. The content of a package
@@ -100,26 +101,29 @@ type Package interface {
 
 	// Build(buildFunc) makes packages available in the storage.
 	// It's responsible for:
-	// - Hold the exclusive lock of the package during the build.
-	// - Check remote cache server (if possible).
+	// - Ensure build only happens once unless the package is removed.
+	// - Check the remote cache server (if possible).
 	// - Set up the build environment (e.g. create output directory).
 	// - Mark package available if build function successfully returns.
 	// Calling build function is expected to trigger the actual build.
 	Build(func(Package) error) error
 
-	// TryRemove() removes the package if it's not locked.
+	// Status() returns the status for the package.
+	Status() PackageStatus
+
+	// TryRemove(), IncRef(), DecRef() are the interface for removable packages.
+	// If removing package is not supported by PackageManager, TryRemove() will
+	// always return false.
+	// IncRef() and DecRef() references/dereferences the package to prevent
+	// package from being removed, thus they can be no-op if the removal never
+	// happens.
+
+	// TryRemove() may remove the package if there is no reference to it.
 	TryRemove() (ok bool, err error)
 
-	// Available() checks whether the Package is available in the storage and
-	// return the last time it's used. It only checks the completion stamp in
-	// most cases.
-	Available() (ok bool, mtime time.Time)
-
-	// Lock the package to prevent it from being pruned while in use. RLock()
-	// updates the last access time of the package as well.
-	// RLock only succeeds if package is available.
-	// The package should not be modified after build, so write locking is not
-	// provided.
-	RLock() error
-	RUnlock() error
+	// Reference the package to prevent it from being removed while in use.
+	// IncRef() updates the last access time of the package as well.
+	// IncRef() only succeeds if the package is available.
+	IncRef() error
+	DecRef() error
 }
