@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77c0a4d7_8884ad9d",
+        "filename": "go/src/infra/build/siso/build/deps_log.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-17T05:25:09Z",
+      "side": 1,
+      "message": "I don\u0027t understand why this needs to be interface if only `build/ninjabuild` depends on Ninja implementation details? Could you elaborate?",
+      "parentUuid": "a790b329_387ea6a1",
+      "revId": "82acd41aa446ab36b93f5f0bf623b3949f51a6c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "39750396_9f9f016b",
         "filename": "go/src/infra/build/siso/build/deps_log.go",
         "patchSetId": 4
