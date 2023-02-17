@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a6eb2c1_a321f582",
+        "filename": "go/src/infra/cmd/vmlab/internal/cmd/leasecmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1137124
+      },
+      "writtenOn": "2023-02-17T15:39:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9cd987f_d98c856a",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 57
+      },
+      "revId": "dffe5ddbdfe289ea61b824c87a7b45bbe99d0840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0a3dab5_f5b6a1a5",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-16T18:44:29Z",
       "side": 1,
       "message": "json.\n\nAlso do we expect all commands output JSON?",
+      "range": {
+        "startLine": 122,
+        "startChar": 77,
+        "endLine": 122,
+        "endChar": 81
+      },
+      "revId": "dffe5ddbdfe289ea61b824c87a7b45bbe99d0840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "909cbe5e_67d7bf67",
+        "filename": "go/src/infra/cmd/vmlab/internal/cmd/leasecmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1137124
+      },
+      "writtenOn": "2023-02-17T15:39:39Z",
+      "side": 1,
+      "message": "Added an options.",
+      "parentUuid": "c0a3dab5_f5b6a1a5",
       "range": {
         "startLine": 122,
         "startChar": 77,
