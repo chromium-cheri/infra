@@ -26,7 +26,7 @@ type DepsLog interface {
 // DepsLogs combines local deps log and shared deps log.
 type DepsLogs struct {
 	Local  DepsLog
-	Shared DepsLog
+	Shared *SharedDepsLog
 }
 
 // Get returns a local deps log if available. Otherwise, gets a shared deps log.
