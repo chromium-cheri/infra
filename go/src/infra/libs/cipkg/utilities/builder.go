@@ -11,15 +11,15 @@ import (
 )
 
 type Builder struct {
-	pkgs    []cipkg.Package
-	added   map[string]struct{}
-	storage cipkg.Storage
+	pkgs     []cipkg.Package
+	added    map[string]struct{}
+	packages cipkg.PackageManager
 }
 
-func NewBuilder(storage cipkg.Storage) *Builder {
+func NewBuilder(pm cipkg.PackageManager) *Builder {
 	return &Builder{
-		added:   make(map[string]struct{}),
-		storage: storage,
+		added:    make(map[string]struct{}),
+		packages: pm,
 	}
 }
 
@@ -30,7 +30,7 @@ func (b *Builder) Add(pkg cipkg.Package) error {
 	}
 
 	for _, dep := range pkg.Derivation().Inputs {
-		dpkg := b.storage.Get(dep)
+		dpkg := b.packages.Get(dep)
 		if dpkg == nil {
 			return fmt.Errorf("package not found: %s", id)
 		}
@@ -47,10 +47,10 @@ func (b *Builder) Add(pkg cipkg.Package) error {
 func (b *Builder) BuildAll(builder func(cipkg.Package) error) error {
 	for _, pkg := range b.pkgs {
 		// if package has been built, we don't need to build it again - but we still
-		// need to RLock the package since its content may be used by others.
-		if ok, _ := pkg.Available(); ok {
-			if err := pkg.RLock(); err != nil {
-				return fmt.Errorf("failed to acquire read lock for package: %#v: %w", pkg.Derivation(), err)
+		// need to refer the package since its content may be used by others.
+		if st := pkg.Status(); st.Available {
+			if err := pkg.IncRef(); err != nil {
+				return fmt.Errorf("failed to reference the package: %#v: %w", pkg.Derivation(), err)
 			}
 			continue
 		}
@@ -58,19 +58,19 @@ func (b *Builder) BuildAll(builder func(cipkg.Package) error) error {
 		if err := pkg.Build(builder); err != nil {
 			return fmt.Errorf("failed to build package : %#v: %w", pkg.Derivation(), err)
 		}
-		if err := pkg.RLock(); err != nil {
-			return fmt.Errorf("failed to acquire read lock for package: %#v: %w", pkg.Derivation(), err)
+		if err := pkg.IncRef(); err != nil {
+			return fmt.Errorf("failed to reference the package: %#v: %w", pkg.Derivation(), err)
 		}
 	}
 
-	// Release all locks. Leave it to the user to decide those of which packages
-	// will be used at the runtime. There may be a chance that a package is
-	// removed during the short amount of time. But since RLock will update the
-	// last accessed timestamp and pruning is based on a reasonable TTL, this is
-	// highly unlikely. And even if it's happened, we can retry the process.
+	// Dereference all packages. Leave it to the user to decide those of which
+	// packages will be used at the runtime. There may be a chance that a package
+	// is removed during the short amount of time. But since IncRef will update
+	// the last accessed timestam, this is highly unlikely. And even if it's
+	// happened, we can retry the process.
 	for _, pkg := range b.pkgs {
-		if err := pkg.RUnlock(); err != nil {
-			return fmt.Errorf("failed to release read lock for package: %#v: %w", pkg.Derivation(), err)
+		if err := pkg.DecRef(); err != nil {
+			return fmt.Errorf("failed to dereference the package: %#v: %w", pkg.Derivation(), err)
 		}
 	}
 	return nil
