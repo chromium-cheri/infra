@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b8cc6be2_2e99397c",
+        "filename": "go/src/infra/build/siso/build/deps_log.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-17T02:39:14Z",
+      "side": 1,
+      "message": "I appreciate if you can try to remove interface from the original code as interface is not so good when we use statical analysis tool like gopls.",
+      "parentUuid": "e2f12cc3_35e69a68",
+      "revId": "82acd41aa446ab36b93f5f0bf623b3949f51a6c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "39750396_9f9f016b",
         "filename": "go/src/infra/build/siso/build/deps_log.go",
         "patchSetId": 4
