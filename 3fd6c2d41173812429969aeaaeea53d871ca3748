@@ -200,6 +200,30 @@
       },
       "revId": "3fd6c2d41173812429969aeaaeea53d871ca3748",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4ec975e_98b13b75",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/hwid_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-17T18:13:58Z",
+      "side": 1,
+      "message": "what the version when this functionality came, asking as we have some devices on r90 and robably good to think to update them? also how the logic will look if run it by servo?",
+      "parentUuid": "251710f9_b7b67039",
+      "range": {
+        "startLine": 57,
+        "startChar": 40,
+        "endLine": 57,
+        "endChar": 84
+      },
+      "revId": "3fd6c2d41173812429969aeaaeea53d871ca3748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
