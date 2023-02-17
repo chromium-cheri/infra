@@ -17,6 +17,7 @@ import (
 	"infra/cros/dutstate"
 	"infra/cros/recovery/internal/components"
 	"infra/cros/recovery/internal/components/cros"
+	"infra/cros/recovery/internal/execs"
 	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/logger/metrics"
 	"infra/cros/recovery/tlw"
@@ -552,6 +553,13 @@ func CheckBadblocks(ctx context.Context, bbArgs *BadBlocksArgs) error {
 	if usbBootErr == nil && bbArgs.AuditMode == auditModeRW {
 		if out, err := runBadBlocksCheck(ctx, bbArgs.Run, bbArgs.TimeoutRW, mainStorage, bbArgs.AuditMode); err != nil {
 			if out != "" {
+				errorCode, ok := errors.TagValueIn(execs.ErrCodeTag, err)
+				if ok { // error code exists in the error object
+					if errInt, ok2 := errorCode.(int32); ok2 && (errInt < int32(0)) {
+						log.Debugf(ctx, "Check Bad Blocks: RW bad blocks check command returned a negative error code %d, not setting needs replacement state for storage device.", errInt)
+						return errors.Annotate(err, "audit storage badblocks").Err()
+					}
+				}
 				bbArgs.Storage.State = tlw.HardwareState_HARDWARE_NEED_REPLACEMENT
 				bbArgs.Dut.State = dutstate.NeedsReplacement
 			}
@@ -566,6 +574,13 @@ func CheckBadblocks(ctx context.Context, bbArgs *BadBlocksArgs) error {
 	if bbArgs.AuditMode == auditModeRO {
 		if out, err := runBadBlocksCheck(ctx, bbArgs.Run, bbArgs.TimeoutRO, mainStorage, bbArgs.AuditMode); err != nil {
 			if out != "" {
+				errorCode, ok := errors.TagValueIn(execs.ErrCodeTag, err)
+				if ok { // error code exists in the error object
+					if errInt, ok2 := errorCode.(int32); ok2 && (errInt < int32(0)) {
+						log.Debugf(ctx, "Check Bad Blocks: RO bad blocks check command returned a negative error code %d, not setting needs replacement state for storage device.", errInt)
+						return errors.Annotate(err, "audit storage badblocks").Err()
+					}
+				}
 				bbArgs.Storage.State = tlw.HardwareState_HARDWARE_NEED_REPLACEMENT
 				bbArgs.Dut.State = dutstate.NeedsReplacement
 			}
