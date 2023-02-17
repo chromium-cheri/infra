@@ -7,6 +7,8 @@ package cellular
 import (
 	"context"
 	"encoding/json"
+	"fmt"
+	"strings"
 	"time"
 
 	"go.chromium.org/luci/common/errors"
@@ -16,9 +18,12 @@ import (
 )
 
 const (
-	mmcliCliPresent = "which mmcli"
-	detectCmd       = "mmcli -m a -J"
-	expectedCmd     = "cros_config /modem firmware-variant"
+	modemManagerJob        = "modemmanager"
+	startModemManagerCmd   = "start modemmanager"
+	restartModemManagerCmd = "restart modemmanager"
+	mmcliCliPresent        = "which mmcli"
+	detectCmd              = "mmcli -m a -J"
+	expectedCmd            = "cros_config /modem firmware-variant"
 )
 
 // IsExpected returns true if cellular modem is expected to exist on the DUT.
@@ -35,6 +40,47 @@ func HasModemManagerCLI(ctx context.Context, runner components.Runner) bool {
 		return false
 	}
 	return true
+}
+
+// StartModemManager starts modemmanager if it's not already running on the DUT.
+func StartModemManager(ctx context.Context, runner components.Runner) error {
+	if waitForJob(ctx, runner, 30*time.Second, modemManagerJob) == nil {
+		return nil
+	}
+
+	if _, err := runner(ctx, 30*time.Second, startModemManagerCmd); err != nil {
+		return errors.Annotate(err, "start modemmanager").Err()
+	}
+
+	if err := waitForJob(ctx, runner, 30*time.Second, modemManagerJob); err != nil {
+		return errors.Annotate(err, "wait for modemmanager to start").Err()
+	}
+	return nil
+}
+
+// RestartModemManager restarts modemmanager on the DUT.
+func RestartModemManager(ctx context.Context, runner components.Runner) error {
+	if _, err := runner(ctx, 30*time.Second, restartModemManagerCmd); err != nil {
+		return errors.Annotate(err, "restart modemmanager").Err()
+	}
+
+	if err := waitForJob(ctx, runner, 30*time.Second, modemManagerJob); err != nil {
+		return errors.Annotate(err, "wait for modemmanager to start").Err()
+	}
+	return nil
+}
+
+// waitForJob waits for an upstart job to be running.
+func waitForJob(ctx context.Context, runner components.Runner, timeout time.Duration, jobName string) error {
+	cmd := fmt.Sprintf("status %s", jobName)
+	return retry.WithTimeout(ctx, time.Second, timeout, func() error {
+		if output, err := runner(ctx, 5*time.Second, cmd); err != nil {
+			return errors.Annotate(err, "get job status").Err()
+		} else if !strings.Contains(output, "start/running") {
+			return errors.Reason("get job status: job %s not running", jobName).Err()
+		}
+		return nil
+	}, "wait for job: "+jobName)
 }
 
 // ModemInfo is a simplified version of the JSON output from ModemManager to get the modem connection state information.

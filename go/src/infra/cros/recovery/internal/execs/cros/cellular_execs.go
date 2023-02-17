@@ -21,6 +21,8 @@ import (
 func init() {
 	execs.Register("cros_audit_cellular", auditCellularExec)
 	execs.Register("cros_has_mmcli", hasModemManagerCLIExec)
+	execs.Register("cros_start_modemmanager", startModemManagerExec)
+	execs.Register("cros_restart_modemmanager", restartModemManagerExec)
 	execs.Register("has_cellular_info", hasModemManagerCLIExec)
 }
 
@@ -28,6 +30,22 @@ func init() {
 func hasModemManagerCLIExec(ctx context.Context, info *execs.ExecInfo) error {
 	if !cellular.HasModemManagerCLI(ctx, info.DefaultRunner()) {
 		return errors.Reason("has modem manager cli: mmcli is not found on device").Err()
+	}
+	return nil
+}
+
+// startModemManagerExec starts modemmanager on the DUT if it's not already running.
+func startModemManagerExec(ctx context.Context, info *execs.ExecInfo) error {
+	if err := cellular.StartModemManager(ctx, info.DefaultRunner()); err != nil {
+		return errors.Reason("start modem manager: failed to start modem manager job on device").Err()
+	}
+	return nil
+}
+
+// restartModemManagerExec restarts modemmanagr on the DUT.
+func restartModemManagerExec(ctx context.Context, info *execs.ExecInfo) error {
+	if err := cellular.RestartModemManager(ctx, info.DefaultRunner()); err != nil {
+		return errors.Reason("restart modem manager: failed to restart modem manager job on device").Err()
 	}
 	return nil
 }
