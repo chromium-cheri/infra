@@ -16,6 +16,114 @@
       "message": "+cc iannucci: updated part of the Storage interface based on our discussion.",
       "revId": "0719824505414cc2fcda1464ac6aaa69acb4231c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1b8e562_a73119ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-17T04:49:37Z",
+      "side": 1,
+      "message": "Refactor lgtm, though I don\u0027t currently have a deep understanding of this code.",
+      "revId": "0719824505414cc2fcda1464ac6aaa69acb4231c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19f0ef93_00a8aff4",
+        "filename": "go/src/infra/libs/cipkg/buildcontext.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-17T04:49:37Z",
+      "side": 1,
+      "message": "It\u0027s a shame that godoc doesn\u0027t work for the infra repo. Usually we only put chrom* specific code in the infra repo though, which means that go.chromium.org/luci works fine. I would consider moving any generic portions of the packaging code to the luci-go repo.",
+      "revId": "0719824505414cc2fcda1464ac6aaa69acb4231c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "776e765c_72cafd7b",
+        "filename": "go/src/infra/libs/cipkg/buildcontext.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-17T04:49:37Z",
+      "side": 1,
+      "message": "note; all publically exported functions SHOULD have a doc",
+      "revId": "0719824505414cc2fcda1464ac6aaa69acb4231c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e1843c4_dbc13c5d",
+        "filename": "go/src/infra/libs/cipkg/buildcontext.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-17T04:49:37Z",
+      "side": 1,
+      "message": "nit: all Go doc strings are of the form\n\n// Thing ....\ntype Thing ...",
+      "revId": "0719824505414cc2fcda1464ac6aaa69acb4231c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fc316d5_8df4cffa",
+        "filename": "go/src/infra/libs/cipkg/buildcontext.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-17T04:49:37Z",
+      "side": 1,
+      "message": "another possible interface would be\n\n```go\n// Protect runs `cb` while preventing this Package from being removed.\n// \n// If the package is available in the current PackageManager, it will not be\n// deleted as long as `cb` is still running.\nProtect(cb func() error) error\n```\n\nIf you really need to have a non-scoped API, consider:\n\n```go\n// Protect acquires a read lock on this Package.\n//\n// If this does not return an error, you MUST call the returned closer function\n// when you\u0027re done with this package.\nProtect() (closer func() error, err error)\n```\n\nWhat error can DecRef return?",
+      "range": {
+        "startLine": 126,
+        "startChar": 1,
+        "endLine": 126,
+        "endChar": 7
+      },
+      "revId": "0719824505414cc2fcda1464ac6aaa69acb4231c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7816eddb_f88bc92c",
+        "filename": "go/src/infra/libs/cipkg/utilities/builder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-17T04:49:37Z",
+      "side": 1,
+      "message": "for example; there is a bug here - if we return from this clause where b.pkgs has multiple entries, some of then will now be permanently locked, because there is no matching `defer pkg.DecRef()`.",
+      "revId": "0719824505414cc2fcda1464ac6aaa69acb4231c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
