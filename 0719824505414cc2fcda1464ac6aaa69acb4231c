@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "baa42da3_3035d3db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-02-17T06:14:58Z",
+      "side": 1,
+      "message": "Most tests are e2e tests using Buider, which only require name changes (see changes in go/src/infra/tools/pkgbuild/cmd/edge/main_test.go). Because libary interfaces are not stable, we haven\u0027t added many unit tests yet.",
+      "parentUuid": "14e1496a_1584f102",
+      "revId": "0719824505414cc2fcda1464ac6aaa69acb4231c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19f0ef93_00a8aff4",
@@ -65,6 +83,24 @@
       "writtenOn": "2023-02-17T04:49:37Z",
       "side": 1,
       "message": "It\u0027s a shame that godoc doesn\u0027t work for the infra repo. Usually we only put chrom* specific code in the infra repo though, which means that go.chromium.org/luci works fine. I would consider moving any generic portions of the packaging code to the luci-go repo.",
+      "revId": "0719824505414cc2fcda1464ac6aaa69acb4231c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4b3190c_5f9e6802",
+        "filename": "go/src/infra/libs/cipkg/buildcontext.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-02-17T06:14:58Z",
+      "side": 1,
+      "message": "Thanks. We plan to move the cipkg part to go.chromium.org/luci after it has a stable interface because at current stage many changes require updating both libary and cmd together. WDYT? Maybe we should move the code to go.chromium.org/luci earlier?",
+      "parentUuid": "19f0ef93_00a8aff4",
       "revId": "0719824505414cc2fcda1464ac6aaa69acb4231c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e56158c8_f03c488d",
+        "filename": "go/src/infra/libs/cipkg/buildcontext.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-02-17T06:14:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "776e765c_72cafd7b",
+      "revId": "0719824505414cc2fcda1464ac6aaa69acb4231c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e1843c4_dbc13c5d",
@@ -99,6 +153,24 @@
       "writtenOn": "2023-02-17T04:49:37Z",
       "side": 1,
       "message": "nit: all Go doc strings are of the form\n\n// Thing ....\ntype Thing ...",
+      "revId": "0719824505414cc2fcda1464ac6aaa69acb4231c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3202632_43779dc2",
+        "filename": "go/src/infra/libs/cipkg/buildcontext.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-02-17T06:14:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e1843c4_dbc13c5d",
       "revId": "0719824505414cc2fcda1464ac6aaa69acb4231c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -128,6 +200,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3cea96d2_df77ad84",
+        "filename": "go/src/infra/libs/cipkg/buildcontext.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-02-17T06:14:58Z",
+      "side": 1,
+      "message": "IncRef only increase the reference count to this package, which rarely to be useful if we\u0027re not able to reference all of its dependencies at same time (Inc/DecRefRecursive).\n\n\nWe can add a high-level abstraction for a set of packages similar to vpython\u0027s venv later. Then we will use `env.With(cb func() error) error`.\n\n\u003e What error can DecRef return\n\ne.g. calling DecRef without IncRef will lead to a negative reference count.\nGenerally it can be treated similar to Close() which usually errors are ignored when using with defer.",
+      "parentUuid": "1fc316d5_8df4cffa",
+      "range": {
+        "startLine": 126,
+        "startChar": 1,
+        "endLine": 126,
+        "endChar": 7
+      },
+      "revId": "0719824505414cc2fcda1464ac6aaa69acb4231c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7816eddb_f88bc92c",
         "filename": "go/src/infra/libs/cipkg/utilities/builder.go",
         "patchSetId": 4
@@ -139,6 +235,24 @@
       "writtenOn": "2023-02-17T04:49:37Z",
       "side": 1,
       "message": "for example; there is a bug here - if we return from this clause where b.pkgs has multiple entries, some of then will now be permanently locked, because there is no matching `defer pkg.DecRef()`.",
+      "revId": "0719824505414cc2fcda1464ac6aaa69acb4231c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1521649b_7fa938ef",
+        "filename": "go/src/infra/libs/cipkg/utilities/builder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-02-17T06:14:58Z",
+      "side": 1,
+      "message": "Good catch. I\u0027m not sure why I don\u0027t use defer in the first place...",
+      "parentUuid": "7816eddb_f88bc92c",
       "revId": "0719824505414cc2fcda1464ac6aaa69acb4231c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
