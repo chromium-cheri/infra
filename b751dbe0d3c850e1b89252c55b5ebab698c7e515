@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9bb7405b_1ae600e4",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-17T07:27:20Z",
+      "side": 1,
+      "message": "move `const fileSignature \u003d \"# ninjadeps\\n\"` above this line?",
+      "parentUuid": "0d3bc2c3_e85537f8",
+      "range": {
+        "startLine": 80,
+        "startChar": 25,
+        "endLine": 80,
+        "endChar": 38
+      },
+      "revId": "b751dbe0d3c850e1b89252c55b5ebab698c7e515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3db253ad_18b45537",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
         "patchSetId": 9
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-17T05:48:24Z",
       "side": 1,
       "message": "why not use loop?",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 3
+      },
+      "revId": "b751dbe0d3c850e1b89252c55b5ebab698c7e515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "210849ab_c02e36fa",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-17T07:27:20Z",
+      "side": 1,
+      "message": "alternative would be slice up to `bytes.Index(buf[pathSize-3:], 0)`?\n\nwdyt @ukai@google.com?",
+      "parentUuid": "3db253ad_18b45537",
       "range": {
         "startLine": 168,
         "startChar": 0,
@@ -66,6 +114,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a15b45f3_88476942",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-17T07:27:20Z",
+      "side": 1,
+      "message": "defer to @ukai@google.com",
+      "parentUuid": "c2e21737_b0323f13",
+      "revId": "b751dbe0d3c850e1b89252c55b5ebab698c7e515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c5ba08e2_3ed3004e",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
         "patchSetId": 9
@@ -83,6 +149,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0427123e_bb432b1e",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-17T07:27:20Z",
+      "side": 1,
+      "message": "I don\u0027t understand this issue well, can you elaborate?\n\nAlternatively defer to @ukai@google.com for answer",
+      "parentUuid": "c5ba08e2_3ed3004e",
+      "revId": "b751dbe0d3c850e1b89252c55b5ebab698c7e515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ee63f91_a24fde29",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
         "patchSetId": 9
@@ -94,6 +178,24 @@
       "writtenOn": "2023-02-17T05:48:24Z",
       "side": 1,
       "message": "Comment what does this variable mean?",
+      "revId": "b751dbe0d3c850e1b89252c55b5ebab698c7e515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "664e943c_7ab210bb",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-17T07:27:20Z",
+      "side": 1,
+      "message": "what about rename this to `willUpdateDeps` and change documentation of `Record` to\n```\n// Record records deps log for the output. This will write to disk.\n// Returns whether any deps were updated.\n```",
+      "parentUuid": "6ee63f91_a24fde29",
       "revId": "b751dbe0d3c850e1b89252c55b5ebab698c7e515",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
