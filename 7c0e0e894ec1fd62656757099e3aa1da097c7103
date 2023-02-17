@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "026f04bd_00042a39",
+        "filename": "go/src/infra/build/siso/ui/ui.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-17T06:03:12Z",
+      "side": 1,
+      "message": "Created https://crrev.com/c/4262293",
+      "parentUuid": "d5cc69a9_0bfc880d",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 42,
+        "endChar": 20
+      },
+      "revId": "7c0e0e894ec1fd62656757099e3aa1da097c7103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af486639_82cec2a2",
@@ -71,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9c7053f_b1170896",
+        "filename": "go/src/infra/build/siso/ui/ui.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-17T06:03:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6225cea_8911c249",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 69
+      },
+      "revId": "7c0e0e894ec1fd62656757099e3aa1da097c7103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f94164f_7510061e",
@@ -94,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33b30238_c13ef354",
+        "filename": "go/src/infra/build/siso/ui/ui_posix.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-17T06:03:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f94164f_7510061e",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 19
+      },
+      "revId": "7c0e0e894ec1fd62656757099e3aa1da097c7103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25c910cb_14509f79",
@@ -107,6 +179,24 @@
       "writtenOn": "2023-02-17T03:22:07Z",
       "side": 1,
       "message": "I think this is not necessary as this file has _windows.go suffix.",
+      "revId": "7c0e0e894ec1fd62656757099e3aa1da097c7103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3586841_bf85ef51",
+        "filename": "go/src/infra/build/siso/ui/ui_windows.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-17T06:03:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25c910cb_14509f79",
       "revId": "7c0e0e894ec1fd62656757099e3aa1da097c7103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
