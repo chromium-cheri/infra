@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff003aa9_5db6b0ef",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/asset/add_asset.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-02-17T20:14:58Z",
+      "side": 0,
+      "message": "Do we also want test cases for add_asset.go and add_dut.go",
+      "revId": "544c97075870d879ca5d80b77bd2cf54cd6567cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
