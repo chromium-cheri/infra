@@ -1,0 +1,78 @@
+// Copyright 2023 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+package build
+
+import (
+	"context"
+	"encoding/hex"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"path"
+	"path/filepath"
+	"time"
+
+	"cloud.google.com/go/storage"
+)
+
+// TODO(b/267576561): support Cloud Trace integration.
+
+// SharedDepsLog is a shared deps log on cloud storage bucket.
+type SharedDepsLog struct {
+	Bucket *storage.BucketHandle
+}
+
+type depsLogEntry struct {
+	Deps []string `json:"deps"`
+}
+
+// Get gets a deps log from Google Cloud Storage.
+func (d SharedDepsLog) Get(ctx context.Context, output string, cmdhash []byte) ([]string, time.Time, error) {
+	if d.Bucket == nil {
+		return nil, time.Time{}, errors.New("not found")
+	}
+	obj := d.Bucket.Object(path.Join(filepath.ToSlash(output), hex.EncodeToString(cmdhash)))
+	rd, err := obj.NewReader(ctx)
+	if err != nil {
+		return nil, time.Time{}, err
+	}
+	defer rd.Close()
+	buf, err := io.ReadAll(rd)
+	var ent depsLogEntry
+	err = json.Unmarshal(buf, &ent)
+	if err != nil {
+		return nil, time.Time{}, fmt.Errorf("unmarshal err %s: %w", obj.ObjectName(), err)
+	}
+	return ent.Deps, rd.Attrs.LastModified, nil
+}
+
+// Record records a deps log deps on Google Cloud Storage.
+func (d SharedDepsLog) Record(ctx context.Context, output string, cmdhash []byte, t time.Time, deps []string) (bool, error) {
+	if d.Bucket == nil {
+		return false, nil
+	}
+	ent := depsLogEntry{
+		Deps: deps,
+	}
+	obj := d.Bucket.Object(path.Join(filepath.ToSlash(output), hex.EncodeToString(cmdhash)))
+	buf, err := json.Marshal(ent)
+	if err != nil {
+		return false, fmt.Errorf("marshal %s: %w", obj.ObjectName(), err)
+	}
+	wr := obj.NewWriter(ctx)
+	for len(buf) > 0 {
+		n, err := wr.Write(buf)
+		if err != nil {
+			return false, fmt.Errorf("write %s: %w", obj.ObjectName(), err)
+		}
+		buf = buf[n:]
+	}
+	err = wr.Close()
+	if err != nil {
+		return false, fmt.Errorf("close %s: %w", obj.ObjectName(), err)
+	}
+	return true, nil
+}
