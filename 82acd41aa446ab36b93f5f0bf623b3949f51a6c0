@@ -144,6 +144,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df99a814_6d445c22",
+        "filename": "go/src/infra/build/siso/build/deps_log.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-17T07:50:52Z",
+      "side": 1,
+      "message": "Sure. Let me summarize our discussion https://chat.google.com/room/AAAAdCRMx0w/vI48zg4_Z9o\n\nThe interface aims to introduce a better version of DepsLog implementation, because Siso doesn\u0027t want/need to stick with the Ninja\u0027s deps log implementation. \n`ninjautil.DepsLog` was implemented just for the prototype.\n\nTo avoid `build` package depending on `ninjautil` package, we agree to move the ninja deps log implementation to `build` package. \n\nThis refactoring will be done once https://crrev.com/c/4244098 gets submitted.",
+      "parentUuid": "c534ad38_fe1dacae",
+      "revId": "82acd41aa446ab36b93f5f0bf623b3949f51a6c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39750396_9f9f016b",
