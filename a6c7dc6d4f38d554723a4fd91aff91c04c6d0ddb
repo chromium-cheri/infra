@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1a28454_7f892ef6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-02-17T23:57:04Z",
+      "side": 1,
+      "message": "Sounds good. Added `hasModemManagerJobExec` to check for the existence of the `modemmanager` job.",
+      "parentUuid": "5b9b011b_a7f94c70",
+      "revId": "a6c7dc6d4f38d554723a4fd91aff91c04c6d0ddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6afeb80c_eae9f09b",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
         "patchSetId": 4
@@ -54,6 +72,48 @@
       "writtenOn": "2023-02-17T22:00:18Z",
       "side": 1,
       "message": "if possible, please extract timeouts at the beginning so naming will be different and clearly usage of them. I think it will improve readability.",
+      "revId": "a6c7dc6d4f38d554723a4fd91aff91c04c6d0ddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ecab083_76246db1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-02-17T23:57:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "107388a7_aef5e1c5",
+      "revId": "a6c7dc6d4f38d554723a4fd91aff91c04c6d0ddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a8047f2_f8daf5a9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-02-17T23:57:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6afeb80c_eae9f09b",
+      "range": {
+        "startLine": 41,
+        "startChar": 37,
+        "endLine": 41,
+        "endChar": 52
+      },
       "revId": "a6c7dc6d4f38d554723a4fd91aff91c04c6d0ddb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
