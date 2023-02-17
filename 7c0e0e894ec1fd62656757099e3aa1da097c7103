@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d5cc69a9_0bfc880d",
+        "filename": "go/src/infra/build/siso/ui/ui.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-17T04:37:31Z",
+      "side": 1,
+      "message": "How about `strings.Join(msgs, \"\\t\"))`?",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 42,
+        "endChar": 20
+      },
+      "revId": "7c0e0e894ec1fd62656757099e3aa1da097c7103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af486639_82cec2a2",
         "filename": "go/src/infra/build/siso/ui/ui.go",
         "patchSetId": 2
@@ -19,6 +42,53 @@
         "startChar": 0,
         "endLine": 61,
         "endChar": 69
+      },
+      "revId": "7c0e0e894ec1fd62656757099e3aa1da097c7103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6225cea_8911c249",
+        "filename": "go/src/infra/build/siso/ui/ui.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-17T04:37:31Z",
+      "side": 1,
+      "message": "that would be helpful.",
+      "parentUuid": "af486639_82cec2a2",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 69
+      },
+      "revId": "7c0e0e894ec1fd62656757099e3aa1da097c7103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f94164f_7510061e",
+        "filename": "go/src/infra/build/siso/ui/ui_posix.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-17T04:37:31Z",
+      "side": 1,
+      "message": "`unix`? to be aligned with split_posix.go",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 19
       },
       "revId": "7c0e0e894ec1fd62656757099e3aa1da097c7103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
