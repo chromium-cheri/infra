@@ -36,6 +36,7 @@ type bqStabilityRow struct {
 	TestId      string    `bigquery:"test_id"`
 	VariantHash string    `bigquery:"variant_hash"`
 	Stability   stability `bigquery:"stability"`
+	Builder     string    `bigquery:"builder"`
 	TestSuite   string    `bigquery:"test_suite"`
 	Timestamp   time.Time `bigquery:"day"`
 }
@@ -298,45 +299,27 @@ func ReadCurrentStability(r io.Reader, callback func(*proto.TestStability) error
 func WriteCurrentStability(ctx context.Context, builder string, testSuite string, bqClient *bigquery.Client, w io.Writer) error {
 	// Grab all tests in the past 1 week.
 	q := bqClient.Query(`
-	WITH test_ids as (
+	WITH
+	extracted_variant AS (
 		SELECT
-			ds.test_id test_id,
-			ds.variant_hash variant_hash,
-			ANY_VALUE(ds.test_name) test_name,
-			ANY_VALUE(SUBSTR((SELECT v FROM ds.testVariant.variant v WHERE v LIKE 'builder:%'), 9)) as builder,
-			ANY_VALUE(SUBSTR((SELECT v FROM ds.testVariant.variant v WHERE v LIKE 'test_suite:%'), 12)) as test_suite,
-		FROM chrome-trooper-analytics.test_results.daily_summary ds
-		WHERE day BETWEEN
-		  TIMESTAMP_SUB(TIMESTAMP_TRUNC(CURRENT_TIMESTAMP(), DAY), INTERVAL 181 DAY) AND
-		  TIMESTAMP_SUB(TIMESTAMP_TRUNC(CURRENT_TIMESTAMP(), DAY), INTERVAL 1 DAY)
-		GROUP BY ds.test_id, variant_hash
-		HAVING
-			("" = @query_test_suite OR test_suite = @query_test_suite)
-			AND ("" = @query_builder OR builder = @query_builder)
+			test_id,
+			test_name,
+			IFNULL(SUBSTR((SELECT v FROM ds.variant.variant v WHERE v LIKE 'builder:%'), 9), "") as builder,
+			IFNULL(SUBSTR((SELECT v FROM ds.variant.variant v WHERE v LIKE 'test_suite:%'), 12), "") as test_suite,
+			variant_hash,
+			stability,
+			day,
+		FROM chrome-trooper-analytics.test_results.daily_summary_temp ds
+		WHERE day > DATE_SUB(CURRENT_DATE(), INTERVAL 30 DAY)
 	)
-
 	SELECT
-		tid.test_id TestId,
-		tid.test_name TestName,
-		IFNULL(tid.builder, "") as Builder,
-		IFNULL(tid.test_suite, "") as TestSuite,
-		(
-		SELECT AS STRUCT
-			IFNULL(SUM(ARRAY_LENGTH(dds.patchsets_with_failures)), 0) AS SixMonthFailCount,
-			IFNULL(SUM(dds.run_count), 0) AS SixMonthRunCount,
-			# Note the extra day is to account for lag between collecting the data and a new model being generated
-			IFNULL(SUM(IF(dds.day >= TIMESTAMP_SUB(TIMESTAMP_TRUNC(CURRENT_TIMESTAMP(), DAY), INTERVAL 31 DAY), ARRAY_LENGTH(dds.patchsets_with_failures), 0)), 0) AS OneMonthFailCount,
-			IFNULL(SUM(IF(dds.day >= TIMESTAMP_SUB(TIMESTAMP_TRUNC(CURRENT_TIMESTAMP(), DAY), INTERVAL 31 DAY), dds.run_count, 0)), 0) AS OneMonthRunCount,
-			IFNULL(SUM(IF(dds.day >= TIMESTAMP_SUB(TIMESTAMP_TRUNC(CURRENT_TIMESTAMP(), DAY), INTERVAL 8 DAY), ARRAY_LENGTH(dds.patchsets_with_failures), 0)), 0) AS OneWeekFailCount,
-			IFNULL(SUM(IF(dds.day >= TIMESTAMP_SUB(TIMESTAMP_TRUNC(CURRENT_TIMESTAMP(), DAY), INTERVAL 8 DAY), dds.run_count, 0)), 0) AS OneWeekRunCount,
-		FROM chrome-trooper-analytics.test_results.daily_summary dds
-		WHERE day BETWEEN
-			TIMESTAMP_SUB(TIMESTAMP_TRUNC(CURRENT_TIMESTAMP(), DAY), INTERVAL 181 DAY) AND
-			TIMESTAMP_SUB(TIMESTAMP_TRUNC(CURRENT_TIMESTAMP(), DAY), INTERVAL 1 DAY)
-			AND dds.test_id = tid.test_id
-			AND dds.variant_hash = tid.variant_hash
-		) as Stability,
-	FROM test_ids tid
+		test_id AS TestId,
+		ANY_VALUE(test_name) AS TestName,
+		ANY_VALUE(builder) AS Builder,
+		ANY_VALUE(test_suite) AS TestSuite,
+		ARRAY_AGG(stability ORDER BY day DESC)[OFFSET(0)] AS Stability,
+	FROM extracted_variant
+	GROUP BY test_id, variant_hash
 	`)
 	q.Parameters = []bigquery.QueryParameter{
 		{Name: "query_builder", Value: builder},
@@ -378,58 +361,19 @@ func writeStabilityFrom(ctx context.Context, w io.Writer, source func(dest inter
 }
 
 const evalStabilityQuery = `
--- Unique test ids that were run during the time period of interest, ignoring
--- the day on which it happened. We can't just look at the tests in the summary
--- on that day since if the test didn't run on a day, it wouldn't appear in the
--- daily summary and we would get gaps
-WITH test_ids as (
-	SELECT
-		ds.test_id test_id,
-		ds.variant_hash variant_hash,
-		ANY_VALUE(SUBSTR((SELECT v FROM ds.testVariant.variant v WHERE v LIKE 'builder:%'), 9)) as builder,
-		ANY_VALUE(SUBSTR((SELECT v FROM ds.testVariant.variant v WHERE v LIKE 'test_suite:%'), 12)) as test_suite,
-	FROM chrome-trooper-analytics.test_results.daily_summary ds
-	GROUP BY ds.test_id, variant_hash
-	HAVING
-		("" = @query_test_suite OR test_suite = @query_test_suite)
-		AND ("" = @query_builder OR builder = @query_builder)
-),
-
--- The unique days for the period of interest (from 6 months before the earliest
--- day to the day before the latest day)
-day_range as (
-	SELECT *
-	FROM
-		UNNEST(GENERATE_TIMESTAMP_ARRAY(TIMESTAMP_SUB(TIMESTAMP_TRUNC(@start_day, DAY), INTERVAL 181 DAY), @end_day, INTERVAL 1 DAY)) AS day
-)
-
--- Collect unique test variants and the stability info for that test over the
--- requested days
+-- Collect unique test variants and the stability info for that test over the requested days.
+-- For analyzing historical data, we have the benefit of knowing the test did run so we don't
+-- need to fill in gaps.
 SELECT
-	dt.day day,
-	tid.test_id test_id,
-	tid.variant_hash variant_hash,
-	IFNULL(tid.builder, "") as Builder,
-	IFNULL(tid.test_suite, "") as TestSuite,
-	(
-		# Aggregate the daily summary leading up to the day in the outer query (dt.day)
-		SELECT AS STRUCT
-			IFNULL(SUM(ARRAY_LENGTH(dds.patchsets_with_failures)), 0) AS six_month_fail_count,
-			IFNULL(SUM(dds.run_count), 0) AS six_month_run_count,
-			# Note the extra day is to account for lag between collecting the data and a new model being generated
-			IFNULL(SUM(IF(dds.day >= TIMESTAMP_SUB(TIMESTAMP_TRUNC(dt.day, DAY), INTERVAL 31 DAY), ARRAY_LENGTH(dds.patchsets_with_failures), 0)), 0) AS one_month_fail_count,
-			IFNULL(SUM(IF(dds.day >= TIMESTAMP_SUB(TIMESTAMP_TRUNC(dt.day, DAY), INTERVAL 31 DAY), dds.run_count, 0)), 0) AS one_month_run_count,
-			IFNULL(SUM(IF(dds.day >= TIMESTAMP_SUB(TIMESTAMP_TRUNC(dt.day, DAY), INTERVAL 8 DAY), ARRAY_LENGTH(dds.patchsets_with_failures), 0)), 0) AS one_week_fail_count,
-			IFNULL(SUM(IF(dds.day >= TIMESTAMP_SUB(TIMESTAMP_TRUNC(dt.day, DAY), INTERVAL 8 DAY), dds.run_count, 0)), 0) AS one_week_run_count,
-		FROM chrome-trooper-analytics.test_results.daily_summary dds
-		WHERE
-			day BETWEEN
-				TIMESTAMP_SUB(TIMESTAMP_TRUNC(dt.day, DAY), INTERVAL 181 DAY) AND
-				TIMESTAMP_SUB(TIMESTAMP_TRUNC(dt.day, DAY), INTERVAL 1 DAY)
-			AND dds.test_id = tid.test_id
-			AND dds.variant_hash = tid.variant_hash
-	) as stability,
-FROM test_ids tid, day_range dt
+	TIMESTAMP(ds.day) day,
+	ds.test_id test_id,
+	ds.variant_hash variant_hash,
+	SUBSTR((SELECT v FROM ds.variant.variant v WHERE v LIKE 'builder:%'), 9) as builder,
+	SUBSTR((SELECT v FROM ds.variant.variant v WHERE v LIKE 'test_suite:%'), 12) as test_suite,
+	stability,
+FROM chrome-trooper-analytics.test_results.daily_summary_temp ds
 WHERE
-	dt.day BETWEEN @start_day AND @end_day
+	ds.day BETWEEN DATE(@start_day) AND DATE(@end_day)
+	AND ("" = @query_test_suite OR SUBSTR((SELECT v FROM ds.variant.variant v WHERE v LIKE 'test_suite:%'), 12) = @query_test_suite)
+	AND ("" = @query_builder OR SUBSTR((SELECT v FROM ds.variant.variant v WHERE v LIKE 'builder:%'), 9) = @query_builder)
 `
