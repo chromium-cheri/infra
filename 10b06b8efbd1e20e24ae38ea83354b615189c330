@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69c720aa_875a8448",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/asset/add_asset.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-02-18T00:23:24Z",
+      "side": 1,
+      "message": "Nit: Extracting req.Asset.Location.Zone into a variable makes sense here.",
+      "range": {
+        "startLine": 391,
+        "startChar": 64,
+        "endLine": 391,
+        "endChar": 87
+      },
+      "revId": "10b06b8efbd1e20e24ae38ea83354b615189c330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3bacf28_1ff133b7",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/asset/add_asset.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-02-18T00:23:24Z",
+      "side": 1,
+      "message": "Why not set the realm based on the zone on server(UFS) side?",
+      "revId": "10b06b8efbd1e20e24ae38ea83354b615189c330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
