@@ -20,6 +20,125 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "11b7c028_9975ace5",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-20T04:51:44Z",
+      "side": 1,
+      "message": "identify the input?\ngo/go-style/decisions#identify-the-input",
+      "revId": "0a103b1ac177101333dd33317a98a765bd75c5f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f65c4ef_8a2b0ea6",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-20T04:51:44Z",
+      "side": 1,
+      "message": "identify the input?",
+      "revId": "0a103b1ac177101333dd33317a98a765bd75c5f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0464f33_014415b9",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-20T04:51:44Z",
+      "side": 1,
+      "message": "identify the input?",
+      "revId": "0a103b1ac177101333dd33317a98a765bd75c5f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e12c2efe_e5ccf2e8",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-20T04:51:44Z",
+      "side": 1,
+      "message": "identify the input?\n\ncmp.Diff(deps, want) is -got +want?",
+      "revId": "0a103b1ac177101333dd33317a98a765bd75c5f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef9d0849_691debe8",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-20T04:51:44Z",
+      "side": 1,
+      "message": "identify the input?",
+      "revId": "0a103b1ac177101333dd33317a98a765bd75c5f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80888c4c_a896165e",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-20T04:51:44Z",
+      "side": 1,
+      "message": "t.Logf to mark it\u0027s second deps log session?",
+      "revId": "0a103b1ac177101333dd33317a98a765bd75c5f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5b71ee2_b10d4a1b",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-20T04:51:44Z",
+      "side": 1,
+      "message": "is it ok to open fname before closing dl1 ?",
+      "revId": "0a103b1ac177101333dd33317a98a765bd75c5f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7073a8ea_8ff6afb2",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log_test.go",
         "patchSetId": 3
@@ -31,6 +150,108 @@
       "writtenOn": "2023-02-17T06:03:46Z",
       "side": 1,
       "message": "ditto",
+      "revId": "0a103b1ac177101333dd33317a98a765bd75c5f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e78592a_503f3ad6",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-20T04:51:44Z",
+      "side": 1,
+      "message": "identify the input?",
+      "revId": "0a103b1ac177101333dd33317a98a765bd75c5f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16b65e02_d831a9a7",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-20T04:51:44Z",
+      "side": 1,
+      "message": "identify the input?\n\n-got +want?",
+      "revId": "0a103b1ac177101333dd33317a98a765bd75c5f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dde69486_ffb206d1",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-20T04:51:44Z",
+      "side": 1,
+      "message": "identify the input?",
+      "revId": "0a103b1ac177101333dd33317a98a765bd75c5f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93b03ef8_2f65c032",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-20T04:51:44Z",
+      "side": 1,
+      "message": "identify the input?",
+      "revId": "0a103b1ac177101333dd33317a98a765bd75c5f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e65e5d0_ded228de",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-20T04:51:44Z",
+      "side": 1,
+      "message": "identify the input?\n\n-got +want?",
+      "revId": "0a103b1ac177101333dd33317a98a765bd75c5f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53e94c56_ca08de1a",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-20T04:51:44Z",
+      "side": 1,
+      "message": "identify the input?",
       "revId": "0a103b1ac177101333dd33317a98a765bd75c5f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
