@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14ce0b3b_51b29e20",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-20T03:30:50Z",
+      "side": 1,
+      "message": "Can you elaborate why this wants to manage the resizing rather than using `append()`?",
+      "range": {
+        "startLine": 213,
+        "startChar": 18,
+        "endLine": 213,
+        "endChar": 24
+      },
+      "revId": "f99cb22d8be62fdc1960854ee8c8f8209d22abdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caadbe2f_6b8b3cf8",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-20T03:30:50Z",
+      "side": 1,
+      "message": "Can this be done inside `updatePath()` as it seems duplicated with L297-L302?",
+      "range": {
+        "startLine": 286,
+        "startChar": 4,
+        "endLine": 292,
+        "endChar": 2
+      },
+      "revId": "f99cb22d8be62fdc1960854ee8c8f8209d22abdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d61189ee_e2cca8d7",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-20T03:30:50Z",
+      "side": 1,
+      "message": "Is this equivalent to `else`?",
+      "range": {
+        "startLine": 314,
+        "startChar": 3,
+        "endLine": 315,
+        "endChar": 21
+      },
+      "revId": "f99cb22d8be62fdc1960854ee8c8f8209d22abdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a6d3d2e_5942a913",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-20T03:30:50Z",
+      "side": 1,
+      "message": "I think it\u0027s better to leave a comment like `verify the stored record` or something.",
+      "range": {
+        "startLine": 311,
+        "startChar": 3,
+        "endLine": 321,
+        "endChar": 4
+      },
+      "revId": "f99cb22d8be62fdc1960854ee8c8f8209d22abdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
