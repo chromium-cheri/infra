@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6089cfc_5bcd1a2a",
+        "filename": "go/src/infra/build/siso/build/deps_log_shared.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-20T04:25:05Z",
+      "side": 0,
+      "message": "moved the logic to `deps_log.go`",
+      "revId": "7bdb591121ef990a1f22d5bd17bf47efb84146e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
