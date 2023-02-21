@@ -523,6 +523,30 @@
       },
       "revId": "4fcbb08ad860576c7ae6ee091636d8b175c73e39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56c70245_7c317f47",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-21T09:01:22Z",
+      "side": 1,
+      "message": "After offline discussion added comments to indicate that the depslog file needs recompacting when we truncate our depslog.\n\nNot having a comment makes the state of the broken depslog undefined",
+      "parentUuid": "925468c2_cb2e0651",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 8
+      },
+      "revId": "4fcbb08ad860576c7ae6ee091636d8b175c73e39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
