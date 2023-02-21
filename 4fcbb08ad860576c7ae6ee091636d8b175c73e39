@@ -499,6 +499,30 @@
       },
       "revId": "4fcbb08ad860576c7ae6ee091636d8b175c73e39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "925468c2_cb2e0651",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-21T08:27:24Z",
+      "side": 1,
+      "message": "There is a comment describing this on L107-L108, I added another comment on L69 to further emphasize",
+      "parentUuid": "889047f2_4d1263a4",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 8
+      },
+      "revId": "4fcbb08ad860576c7ae6ee091636d8b175c73e39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
