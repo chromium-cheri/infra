@@ -39,6 +39,30 @@
       },
       "revId": "74d0da91997a467f421f8732b921c92b047cd679",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34761f61_0098482b",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/modem.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-02-21T22:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "051bce05_3b877a4a",
+      "range": {
+        "startLine": 48,
+        "startChar": 26,
+        "endLine": 48,
+        "endChar": 37
+      },
+      "revId": "74d0da91997a467f421f8732b921c92b047cd679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
