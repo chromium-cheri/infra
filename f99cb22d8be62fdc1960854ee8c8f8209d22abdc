@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43e3c719_dc9cb74a",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-21T07:43:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7599343d_f3141824",
+      "range": {
+        "startLine": 213,
+        "startChar": 18,
+        "endLine": 213,
+        "endChar": 24
+      },
+      "revId": "f99cb22d8be62fdc1960854ee8c8f8209d22abdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "caadbe2f_6b8b3cf8",

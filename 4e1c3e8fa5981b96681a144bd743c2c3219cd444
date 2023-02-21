@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e6fa1c0b_dfb0c03f",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-21T07:43:26Z",
+      "side": 1,
+      "message": "use https://pkg.go.dev/bytes#TrimRight instead?",
+      "parentUuid": "7aa20c66_7afa4086",
+      "range": {
+        "startLine": 176,
+        "startChar": 10,
+        "endLine": 176,
+        "endChar": 18
+      },
+      "revId": "4e1c3e8fa5981b96681a144bd743c2c3219cd444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "df93d39f_9f1c78e0",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
         "patchSetId": 13
@@ -37,6 +61,24 @@
       "writtenOn": "2023-02-21T07:09:56Z",
       "side": 1,
       "message": "why not move this to one line above?",
+      "revId": "4e1c3e8fa5981b96681a144bd743c2c3219cd444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bdc44a2_d439f67b",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-21T07:43:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df93d39f_9f1c78e0",
       "revId": "4e1c3e8fa5981b96681a144bd743c2c3219cd444",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +96,30 @@
       "writtenOn": "2023-02-21T07:09:56Z",
       "side": 1,
       "message": "This has year 2038 problem?",
+      "range": {
+        "startLine": 327,
+        "startChar": 44,
+        "endLine": 327,
+        "endChar": 49
+      },
+      "revId": "4e1c3e8fa5981b96681a144bd743c2c3219cd444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0edcc2b8_68f27908",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-21T07:43:26Z",
+      "side": 1,
+      "message": "this sounds yagni?\n\nresolution is not undefined, we can update to depslog v4 later? https://github.com/ninja-build/ninja/commit/5fcdcf95cb62ab3d593c36ef90df27cef63874a1",
+      "parentUuid": "decc02fe_6f827c7b",
       "range": {
         "startLine": 327,
         "startChar": 44,
