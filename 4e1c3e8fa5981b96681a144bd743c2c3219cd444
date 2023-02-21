@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86004e13_fc536a1d",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-21T09:10:14Z",
+      "side": 1,
+      "message": "Just to give a context.\n\n@ukai@google.com told that he re-implemented Ninja\u0027s deps log logic for prototype. \nBut we don\u0027t need to stick with this logic. \nFor optimization, we may want to make a better implementation for local deps log handling. \n\nThat\u0027s said, it may not worth spending too much time on making the code perfect.",
+      "parentUuid": "a9d5058d_4e646eb4",
+      "range": {
+        "startLine": 176,
+        "startChar": 10,
+        "endLine": 176,
+        "endChar": 18
+      },
+      "revId": "4e1c3e8fa5981b96681a144bd743c2c3219cd444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df93d39f_9f1c78e0",
