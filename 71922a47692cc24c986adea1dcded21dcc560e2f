@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f34ae51d_b6731666",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-21T07:12:47Z",
+      "side": 1,
+      "message": "Looks much nicer. Thanks.",
+      "revId": "71922a47692cc24c986adea1dcded21dcc560e2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0b617bc_0d93d626",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-21T07:12:47Z",
+      "side": 1,
+      "message": "I think this also can be included in `readRecordHeader()`. Or you can group L212-L221 as `readRecordBody()`.",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 0
+      },
+      "revId": "71922a47692cc24c986adea1dcded21dcc560e2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5317aae8_48f70b0e",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-21T07:12:47Z",
+      "side": 1,
+      "message": "Shouldn\u0027t an error be returned at L223?\nYou may also want to leave an error log `if outID \u003d\u003d 0`.",
+      "range": {
+        "startLine": 228,
+        "startChar": 37,
+        "endLine": 228,
+        "endChar": 44
+      },
+      "revId": "71922a47692cc24c986adea1dcded21dcc560e2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
