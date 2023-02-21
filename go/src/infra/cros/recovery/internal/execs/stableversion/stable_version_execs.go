@@ -14,6 +14,20 @@ import (
 	"infra/cros/recovery/internal/log"
 )
 
+func hasStableVersionServiceAccesssExec(ctx context.Context, info *execs.ExecInfo) error {
+	if info.GetDut() == nil {
+		return errors.Reason("has stable version access: DUT is not found").Err()
+	}
+	if _, err := info.Versioner().Cros(ctx, info.GetDut().Name); err != nil {
+		log.Debugf(ctx, "Received error: %s", err)
+		// If we have specil error then we do not have access to the service.
+		if strings.Contains(err.Error(), "service is not specified") {
+			return errors.Annotate(err, "has stable version access").Err()
+		}
+	}
+	return nil
+}
+
 // hasCrosImageStableVersionActionExec verifies that DUT provides ChromeOS image name as part of stable version.
 // Example: board-release/R90-13816.47.0.
 func hasCrosImageStableVersionActionExec(ctx context.Context, info *execs.ExecInfo) error {
@@ -63,6 +77,7 @@ func hasFwImageStableVersionActionExec(ctx context.Context, info *execs.ExecInfo
 }
 
 func init() {
+	execs.Register("has_stable_version_service_access", hasStableVersionServiceAccesssExec)
 	execs.Register("has_stable_version_cros_image", hasCrosImageStableVersionActionExec)
 	execs.Register("has_stable_version_fw_version", hasFwVersionStableVersionActionExec)
 	execs.Register("has_stable_version_fw_image", hasFwImageStableVersionActionExec)
