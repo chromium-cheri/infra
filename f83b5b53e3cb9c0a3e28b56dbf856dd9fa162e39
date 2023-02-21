@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f19940d5_4f51fa23",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template_cache_server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-02-21T22:35:55Z",
+      "side": 1,
+      "message": "nit: 2023",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "f83b5b53e3cb9c0a3e28b56dbf856dd9fa162e39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3132053e_50efa676",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template_cache_server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-02-21T22:35:55Z",
+      "side": 1,
+      "message": "Pls make sure this is unique among other templates",
+      "range": {
+        "startLine": 17,
+        "startChar": 6,
+        "endLine": 17,
+        "endChar": 27
+      },
+      "revId": "f83b5b53e3cb9c0a3e28b56dbf856dd9fa162e39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
