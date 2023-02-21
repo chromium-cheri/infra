@@ -14,13 +14,29 @@ EXE_SUFFIX = '.exe' if sys.platform == 'win32' else ''
 
 
 def main():
+  with open(os.path.join(os.getcwd(), '.vpython'), 'w') as f:
+    f.write('python_version: "2.7"')
   res = subprocess.check_output([
-      os.path.join('vpython'+EXE_SUFFIX),
+      os.path.join(os.getcwd(), 'vpython'+EXE_SUFFIX),
       '-c',
-      'print(1)',
-  ])
-  return 0 if res.strip() == b'1' else 1
+      'import sys; print(sys.version_info.major)',
+  ]).strip().decode()
+  if res != '2':
+    print('sys.version_info.major: expected 2 actual', res)
+    return 1
 
+  with open(os.path.join(os.getcwd(), '.vpython3'), 'w') as f:
+    f.write('python_version: "3.8"')
+  res = subprocess.check_output([
+      os.path.join(os.getcwd(), 'vpython3'+EXE_SUFFIX),
+      '-c',
+      'import sys; print(sys.version_info.major)',
+  ]).strip().decode()
+  if res != '3':
+    print('sys.version_info.major: expected 3 actual', res)
+    return 1
+
+  return 0
 
 if __name__ == '__main__':
   sys.exit(main())
