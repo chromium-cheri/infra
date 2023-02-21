@@ -1,0 +1,172 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "524485ee_6248b99d",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/common/logging.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-02-21T03:24:37Z",
+      "side": 1,
+      "message": "\u003e SA1019: \"io/ioutil\" has been deprecated since Go 1.16: As of Go 1.16, the same functionality is now provided by package io or package os, and those implementations should be preferred in new code. See the specific function documentation for details. \n\nFixed.",
+      "parentUuid": "779b9c02_186bcc21",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "4fddf6af529530f90bfea388a61f7d45205f28a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f05e95b_199e96aa",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/common/step.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-02-21T03:24:37Z",
+      "side": 1,
+      "message": "\u003e ineffectual assignment to ctx\n\nFollowing luci lib recommendation.",
+      "parentUuid": "a4566d9a_cebbd139",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 0
+      },
+      "revId": "4fddf6af529530f90bfea388a61f7d45205f28a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e0dba15_1cdc41f1",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/process_results_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-02-21T03:24:37Z",
+      "side": 1,
+      "message": "\u003e Error return value of `common.CreateStepWithStatus` is not checked\n\nFixed.",
+      "parentUuid": "3b01f577_b3874e66",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 0
+      },
+      "revId": "4fddf6af529530f90bfea388a61f7d45205f28a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ba2aac5_c0df6a40",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/process_results_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-02-21T03:24:37Z",
+      "side": 1,
+      "message": "\u003e Error return value of `common.CreateStepWithStatus` is not checked\n\nFixed.",
+      "parentUuid": "102e15f1_0e66c9ea",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 0
+      },
+      "revId": "4fddf6af529530f90bfea388a61f7d45205f28a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "662af351_4111f0ca",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/process_results_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-02-21T03:24:37Z",
+      "side": 1,
+      "message": "\u003e ineffectual assignment to testVerdict\n\nFixed.",
+      "parentUuid": "4187b9b8_f2fe2aba",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 0
+      },
+      "revId": "4fddf6af529530f90bfea388a61f7d45205f28a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd5d5050_51173464",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/process_results_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-02-21T03:24:37Z",
+      "side": 1,
+      "message": "\u003e Error return value of `common.CreateStepWithStatus` is not checked\n\nFixed.",
+      "parentUuid": "9cfe234f_df134dd0",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 0
+      },
+      "revId": "4fddf6af529530f90bfea388a61f7d45205f28a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "927baf20_38630c0f",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/configs/test_execution_configs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-02-21T03:24:37Z",
+      "side": 1,
+      "message": "\u003e Error return value of `configsLog.Write` is not checked\n\nFixed.",
+      "parentUuid": "dd6b7774_32f608c0",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 0
+      },
+      "revId": "4fddf6af529530f90bfea388a61f7d45205f28a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
