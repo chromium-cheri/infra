@@ -547,6 +547,30 @@
       },
       "revId": "4fcbb08ad860576c7ae6ee091636d8b175c73e39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d3bfbfd_eed32136",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-21T09:02:59Z",
+      "side": 1,
+      "message": "We just chatted \n- It would be ok to return an imcomplete `depsLog` with the read records. \n- It would be better to have recompact/regenerate logic to refresh deps log when it\u0027s broken. \n\nOn the other hand, @ukai@google.com told me that we don\u0027t need to stick with the Ninja deps log. We can come up with a better version of locale deps log implementation. \n\nThat\u0027s said, it\u0027s ok not to be perfect at this moment.",
+      "parentUuid": "925468c2_cb2e0651",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 8
+      },
+      "revId": "4fcbb08ad860576c7ae6ee091636d8b175c73e39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
