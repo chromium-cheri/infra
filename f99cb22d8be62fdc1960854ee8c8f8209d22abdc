@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94ee8296_717c9018",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-21T04:54:06Z",
+      "side": 1,
+      "message": "Need to use a pointer to deduplicate `willUpdateDeps`?\n\nWould still need to have 3 lines `if err !\u003d nil {` `return false, ...` `}` for both here and L297-L302 to propagate error to the caller, so this isn\u0027t really reducing code significantly?",
+      "parentUuid": "caadbe2f_6b8b3cf8",
+      "range": {
+        "startLine": 286,
+        "startChar": 4,
+        "endLine": 292,
+        "endChar": 2
+      },
+      "revId": "f99cb22d8be62fdc1960854ee8c8f8209d22abdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d61189ee_e2cca8d7",
@@ -70,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "985bac90_cbd0d48e",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-21T04:54:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d61189ee_e2cca8d7",
+      "range": {
+        "startLine": 314,
+        "startChar": 3,
+        "endLine": 315,
+        "endChar": 21
+      },
+      "revId": "f99cb22d8be62fdc1960854ee8c8f8209d22abdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a6d3d2e_5942a913",
@@ -83,6 +131,30 @@
       "writtenOn": "2023-02-20T03:30:50Z",
       "side": 1,
       "message": "I think it\u0027s better to leave a comment like `verify the stored record` or something.",
+      "range": {
+        "startLine": 311,
+        "startChar": 3,
+        "endLine": 321,
+        "endChar": 4
+      },
+      "revId": "f99cb22d8be62fdc1960854ee8c8f8209d22abdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d474ff6_ca522254",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-21T04:54:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a6d3d2e_5942a913",
       "range": {
         "startLine": 311,
         "startChar": 3,

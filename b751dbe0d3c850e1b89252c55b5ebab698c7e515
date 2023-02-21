@@ -316,6 +316,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b540086_f993bca3",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-21T04:54:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06d0f35f_fa8b7b5a",
+      "revId": "b751dbe0d3c850e1b89252c55b5ebab698c7e515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5ba08e2_3ed3004e",
@@ -561,6 +579,30 @@
       "side": 1,
       "message": "I prefer just `getPathIdx` or `uniquePathIdx` to get unique path index for the path.\n\ninsertOrUpdate seems more on implementation.",
       "parentUuid": "cbed561c_96042d5e",
+      "range": {
+        "startLine": 336,
+        "startChar": 18,
+        "endLine": 336,
+        "endChar": 28
+      },
+      "revId": "b751dbe0d3c850e1b89252c55b5ebab698c7e515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf443c52_fda81096",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-21T04:54:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fba2eca3_4a4cd094",
       "range": {
         "startLine": 336,
         "startChar": 18,
