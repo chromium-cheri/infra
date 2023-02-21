@@ -72,7 +72,7 @@ func innerMain() error {
 // newGRPCServer creates a new gRPC server for labservice.
 func newGRPCServer(c *serverConfig) *grpc.Server {
 	ic := interceptor{}
-	gs := grpc.NewServer(ic.unaryOption())
+	gs := grpc.NewServer(ic.unaryOption(), grpc.StreamInterceptor(streamNamespaceInterceptor))
 	s := newServer(c)
 	labapi.RegisterInventoryServiceServer(gs, s)
 	lsapi.RegisterLabServiceServer(gs, s)
@@ -92,10 +92,29 @@ func (ic interceptor) unaryOption() grpc.ServerOption {
 	return grpc.ChainUnaryInterceptor(ic.unary)
 }
 
-// Return a context with the gRPC metadata needed to talk to UFS.
+// Return a context with the gRPC metadata needed to talk to UFS
 func withUFSContext(ctx context.Context) context.Context {
-	md := metadata.Pairs("namespace", "os")
+	md := metadata.Pairs("namespace", "os-partner")
 	return metadata.NewOutgoingContext(ctx, md)
+}
+
+// serverStream is a struct that allows us to overwrite the behavior of context
+// so that we can set it to a new value that we want
+type serverStream struct {
+	grpc.ServerStream
+	ctx context.Context
+}
+
+// Context is a getter exposing the context
+func (s *serverStream) Context() context.Context {
+	return s.ctx
+}
+
+// stream NamespaceInterceptor pulls out the namespace specified in the
+// incoming request (if it exists) and adds that to a UFS request
+func streamNamespaceInterceptor(srv interface{}, ss grpc.ServerStream, info *grpc.StreamServerInfo, handler grpc.StreamHandler) error {
+	ctx := withUFSContext(ss.Context())
+	return handler(srv, &serverStream{ss, ctx})
 }
 
 // strSlice implements flag.Value interface for specify multiple value.
