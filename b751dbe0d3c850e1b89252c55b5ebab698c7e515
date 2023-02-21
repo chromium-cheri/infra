@@ -425,6 +425,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bbe25e59_988265e5",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-21T07:09:56Z",
+      "side": 1,
+      "message": "Seems not changed.",
+      "parentUuid": "954fefe3_7cd4886f",
+      "revId": "b751dbe0d3c850e1b89252c55b5ebab698c7e515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ee63f91_a24fde29",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
         "patchSetId": 9

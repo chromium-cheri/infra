@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aa20c66_7afa4086",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-21T07:09:56Z",
+      "side": 1,
+      "message": "It is better to do boundary check for this?",
+      "range": {
+        "startLine": 176,
+        "startChar": 10,
+        "endLine": 176,
+        "endChar": 18
+      },
+      "revId": "4e1c3e8fa5981b96681a144bd743c2c3219cd444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df93d39f_9f1c78e0",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-21T07:09:56Z",
+      "side": 1,
+      "message": "why not move this to one line above?",
+      "revId": "4e1c3e8fa5981b96681a144bd743c2c3219cd444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "decc02fe_6f827c7b",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-21T07:09:56Z",
+      "side": 1,
+      "message": "This has year 2038 problem?",
+      "range": {
+        "startLine": 327,
+        "startChar": 44,
+        "endLine": 327,
+        "endChar": 49
+      },
+      "revId": "4e1c3e8fa5981b96681a144bd743c2c3219cd444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
