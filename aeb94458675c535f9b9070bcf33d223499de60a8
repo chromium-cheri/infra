@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e21fcad8_ea6cab51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-21T17:22:28Z",
+      "side": 1,
+      "message": "Not working on old OS versions\n\ntested on present coral-release/R90-13816.25.0 in the lab and futility does not know it.\n\n\nWonder if that is ok to update futility always from somewhere to use on the DUT?",
+      "revId": "aeb94458675c535f9b9070bcf33d223499de60a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
