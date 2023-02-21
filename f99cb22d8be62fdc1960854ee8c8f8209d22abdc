@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7599343d_f3141824",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-21T07:18:45Z",
+      "side": 1,
+      "message": "Thanks. Please leave the motivation as a comment here.",
+      "parentUuid": "eb8647f9_61d62e3b",
+      "range": {
+        "startLine": 213,
+        "startChar": 18,
+        "endLine": 213,
+        "endChar": 24
+      },
+      "revId": "f99cb22d8be62fdc1960854ee8c8f8209d22abdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "caadbe2f_6b8b3cf8",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
         "patchSetId": 11
@@ -109,6 +133,30 @@
       "side": 1,
       "message": "Need to use a pointer to deduplicate `willUpdateDeps`?\n\nWould still need to have 3 lines `if err !\u003d nil {` `return false, ...` `}` for both here and L297-L302 to propagate error to the caller, so this isn\u0027t really reducing code significantly?",
       "parentUuid": "caadbe2f_6b8b3cf8",
+      "range": {
+        "startLine": 286,
+        "startChar": 4,
+        "endLine": 292,
+        "endChar": 2
+      },
+      "revId": "f99cb22d8be62fdc1960854ee8c8f8209d22abdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5feaa184_ad392d87",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-21T07:18:45Z",
+      "side": 1,
+      "message": "I see. Ack.",
+      "parentUuid": "94ee8296_717c9018",
       "range": {
         "startLine": 286,
         "startChar": 4,

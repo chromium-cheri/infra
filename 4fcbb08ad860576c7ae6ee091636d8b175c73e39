@@ -427,6 +427,30 @@
       },
       "revId": "4fcbb08ad860576c7ae6ee091636d8b175c73e39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59b022de_e6007580",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-21T07:18:45Z",
+      "side": 1,
+      "message": "I think you need to `return \u0026DepsLog{fname: fname, pathIdx: make(map[string]int)}, nil` instead of break?",
+      "parentUuid": "64ff4cad_c94eab8a",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 8
+      },
+      "revId": "4fcbb08ad860576c7ae6ee091636d8b175c73e39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
