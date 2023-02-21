@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb8647f9_61d62e3b",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-21T06:39:19Z",
+      "side": 1,
+      "message": "we need to handle lots of filenames, and `append` would allocate ~1.5 times than what is actually needed.",
+      "parentUuid": "17ad4a4e_b46f5630",
+      "range": {
+        "startLine": 213,
+        "startChar": 18,
+        "endLine": 213,
+        "endChar": 24
+      },
+      "revId": "f99cb22d8be62fdc1960854ee8c8f8209d22abdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "caadbe2f_6b8b3cf8",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
         "patchSetId": 11
