@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15f19c11_432f4b9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1136059
+      },
+      "writtenOn": "2023-02-21T19:23:31Z",
+      "side": 1,
+      "message": "What is v3 programmer? Does that only apply to servo v3?",
+      "revId": "db61b34e1ef97688451cee2d513dda45fe716de9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "583844c0_3fd7f691",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/v3_programmer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1136059
+      },
+      "writtenOn": "2023-02-21T19:23:31Z",
+      "side": 1,
+      "message": "EC ITE chips will be it8xx . This should check if the chip string starts with \"it8\"",
+      "range": {
+        "startLine": 75,
+        "startChar": 11,
+        "endLine": 75,
+        "endChar": 26
+      },
+      "revId": "db61b34e1ef97688451cee2d513dda45fe716de9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
