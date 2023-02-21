@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "374215b9_b2685e3e",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-21T07:45:47Z",
+      "side": 1,
+      "message": "sorry, that wouldn\u0027t work as we need to limit to 3.\n\nuse bytes#LastIndex instead?",
+      "parentUuid": "e6fa1c0b_dfb0c03f",
+      "range": {
+        "startLine": 176,
+        "startChar": 10,
+        "endLine": 176,
+        "endChar": 18
+      },
+      "revId": "4e1c3e8fa5981b96681a144bd743c2c3219cd444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "df93d39f_9f1c78e0",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
         "patchSetId": 13
