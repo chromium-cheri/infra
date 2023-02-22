@@ -52,7 +52,6 @@ type MachineLSEEntity struct {
 	SwarmingServer        string   `gae:"swarming_server"`
 	Customer              string   `gae:"customer"`
 	SecurityLevel         string   `gae:"security_level"`
-	MibaRealm             string   `gae:"miba_realm"`
 	// ufspb.MachineLSE cannot be directly used as it contains pointer.
 	MachineLSE []byte `gae:",noindex"`
 }

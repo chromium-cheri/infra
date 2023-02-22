@@ -44,7 +44,6 @@ type VMEntity struct {
 	SwarmingServer string   `gae:"swarming_server"`
 	Customer       string   `gae:"customer"`
 	SecurityLevel  string   `gae:"security_level"`
-	MibaRealm      string   `gae:"miba_realm"`
 	// Follow others entities, store ufspb.VM bytes.
 	VM []byte `gae:",noindex"`
 }
