@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f2d8a5b_6ecb2a8c",
+        "filename": "go/src/infra/build/siso/build/deps_log.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-22T06:24:25Z",
+      "side": 1,
+      "message": "don\u0027t clobber Write error by Close error?\n\nuse Write error if it is not nil.",
+      "revId": "91e817ee700824ca0af7388e07f096800e85f713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
