@@ -16,6 +16,7 @@ import (
 	"infra/cros/cmd/labpack/internal/site"
 	steps "infra/cros/cmd/labpack/internal/steps"
 	"infra/cros/recovery"
+	"infra/cros/recovery/scopes"
 	"infra/cros/recovery/tlw"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
 )
@@ -41,6 +42,14 @@ func NewAccess(ctx context.Context, in *steps.LabpackInput) (tlw.Access, error) 
 			Options: site.DefaultPRPCOptions,
 		},
 	)
+	params := scopes.GetParamCopy(ctx)
+	if csac != nil {
+		params[scopes.ParamKeyStableVersionServicePath] = in.AdminService
+	}
+	if ic != nil {
+		params[scopes.ParamKeyInventoryServicePath] = in.InventoryService
+	}
+	ctx = scopes.WithParams(ctx, params)
 	// TODO(otabek@): Replace with access to F20 services.
 	access, err := recovery.NewLocalTLWAccess(ic, csac, []string{defaultPartnerKeyPathInDrone})
 	return access, errors.Annotate(err, "create tlw access").Err()
