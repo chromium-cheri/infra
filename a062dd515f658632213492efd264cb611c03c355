@@ -45,6 +45,40 @@
       },
       "revId": "a062dd515f658632213492efd264cb611c03c355",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33866b9e_0a486159",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-22T07:17:44Z",
+      "side": 1,
+      "message": "need to pass depsLogPaths? it just uses len(depsLogPaths) ?\n\nor\ntake depsLogPaths or *depsLog and updates depsLogPaths for new path record?",
+      "revId": "a062dd515f658632213492efd264cb611c03c355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0159fe53_1f8b89c8",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-22T07:17:44Z",
+      "side": 1,
+      "message": "better to set pathname into depsLogPaths here?",
+      "revId": "a062dd515f658632213492efd264cb611c03c355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
