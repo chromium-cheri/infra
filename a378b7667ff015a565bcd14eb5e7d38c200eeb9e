@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ea7e2a6_79b3bf94",
+        "filename": "go/src/infra/cros/recovery/config/cros_browser_deploy.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-22T19:34:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f6608420_c122bb29",
+      "range": {
+        "startLine": 59,
+        "startChar": 1,
+        "endLine": 64,
+        "endChar": 2
+      },
+      "revId": "a378b7667ff015a565bcd14eb5e7d38c200eeb9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2116891b_8a5f33c5",
@@ -135,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af456864_743d362e",
+        "filename": "go/src/infra/cros/recovery/config/cros_browser_repair.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-22T19:34:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cf987c9b_e0dea0b1",
+      "range": {
+        "startLine": 109,
+        "startChar": 1,
+        "endLine": 114,
+        "endChar": 2
+      },
+      "revId": "a378b7667ff015a565bcd14eb5e7d38c200eeb9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d4ae2ed_3ac31703",
@@ -196,6 +244,30 @@
       "side": 1,
       "message": "add a comment",
       "parentUuid": "ead44e8f_f612dfa2",
+      "range": {
+        "startLine": 73,
+        "startChar": 47,
+        "endLine": 73,
+        "endChar": 49
+      },
+      "revId": "a378b7667ff015a565bcd14eb5e7d38c200eeb9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8088bd7_bd098655",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/attributes_execs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-22T19:34:27Z",
+      "side": 1,
+      "message": "i see i was confused by http://cs/chromium_infra/go/src/infra/libs/skylab/inventory/inventory.go?l\u003d56 as did not know about the doc.",
+      "parentUuid": "b8c15dc9_b3bc830d",
       "range": {
         "startLine": 73,
         "startChar": 47,
