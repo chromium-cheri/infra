@@ -394,7 +394,7 @@ func updateBotConfigForBotIdPrefix(ctx context.Context, botIdPrefixes []string, 
 				logging.Debugf(ctx, "Failed to update ownership for bot id prefix %s - %v", prefix, err)
 				errs = append(errs, err)
 			} else {
-				logging.Debugf(ctx, "updated ownership for bot id prefix %s - %v", prefix, err)
+				logging.Debugf(ctx, "updated ownership for bot id prefix %s", prefix)
 			}
 		}
 	}
