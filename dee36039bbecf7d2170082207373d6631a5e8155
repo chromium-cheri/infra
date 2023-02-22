@@ -70,6 +70,24 @@
       "parentUuid": "a6429e8a_1651724d",
       "revId": "dee36039bbecf7d2170082207373d6631a5e8155",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5644a016_ae8d3a23",
+        "filename": "build/tests/vpython.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-02-22T03:46:34Z",
+      "side": 1,
+      "message": "removed parentheses",
+      "parentUuid": "559df0d9_a9139490",
+      "revId": "dee36039bbecf7d2170082207373d6631a5e8155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
