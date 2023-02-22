@@ -34,6 +34,24 @@
       "parentUuid": "3fd81cfa_187bc54a",
       "revId": "dee36039bbecf7d2170082207373d6631a5e8155",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6429e8a_1651724d",
+        "filename": "build/tests/vpython.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-02-22T02:42:36Z",
+      "side": 1,
+      "message": "It\u0027s not a function. It\u0027s actually interpreted as `print (\"something\")` in 2.7\nSee: https://peps.python.org/pep-3105/ in Backwards Compatibility section e.g. `print (1, 2)` is interpreted as `print tuple(1, 2)`.",
+      "parentUuid": "724ffdac_ae450d44",
+      "revId": "dee36039bbecf7d2170082207373d6631a5e8155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
