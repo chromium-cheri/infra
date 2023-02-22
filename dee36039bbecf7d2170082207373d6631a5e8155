@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fd81cfa_187bc54a",
+        "filename": "build/tests/vpython.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-02-22T01:01:11Z",
+      "side": 1,
+      "message": "If this is to execute with python 2.7, I don\u0027t think it will have the print() function by default? (without importing it from __future__)\n\nUnless I am misunderstanding something... I am wondering how this passes.",
+      "revId": "dee36039bbecf7d2170082207373d6631a5e8155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
