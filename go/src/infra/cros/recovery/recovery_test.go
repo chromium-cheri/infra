@@ -8,6 +8,7 @@ import (
 	"context"
 	"encoding/base64"
 	"errors"
+	"fmt"
 	"io"
 	"testing"
 
@@ -166,6 +167,18 @@ var dutPlansCases = []struct {
 		buildbucket.DeepRecovery,
 		[]string{"cros"},
 	},
+	{
+		"cros without servo recovery",
+		tlw.DUTSetupTypeCrosNoServo,
+		buildbucket.Recovery,
+		[]string{"cros"},
+	},
+	{
+		"cros without servo deploy",
+		tlw.DUTSetupTypeCrosNoServo,
+		buildbucket.Deploy,
+		[]string{"cros"},
+	},
 }
 
 // TestLoadConfiguration tests default configuration used for recovery flow is loading right and parsibale without any issue.
@@ -195,6 +208,7 @@ func TestLoadConfiguration(t *testing.T) {
 				}
 			} else {
 				if !cmp.Equal(got.GetPlanNames(), cs.expPlanNames) {
+					fmt.Println(err)
 					t.Errorf("%q ->want: %v\n got: %v", cs.name, cs.expPlanNames, got.GetPlanNames())
 				}
 			}

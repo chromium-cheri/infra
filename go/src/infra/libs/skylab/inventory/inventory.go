@@ -15,6 +15,12 @@ var suffixReplacements = map[string]string{
 	">":   "}",
 }
 
+// Browser-related consts
+const (
+	ChromiumNamePrefix = "chromium-"
+	ChromeNamePrefix   = "chrome-"
+)
+
 // rewriteMarshaledTextProtoForPython rewrites the serialized prototext similar
 // to how python proto library output format.
 //
@@ -44,4 +50,9 @@ func rewriteMarshaledTextProtoForPython(data []byte) []byte {
 		rls = append(rls, l)
 	}
 	return []byte(strings.Join(rls, "\n"))
+}
+
+// IsNoServoHost returns if a host is deployed intentionally without servo
+func IsNoServoHost(name string) bool {
+	return strings.HasPrefix(name, ChromeNamePrefix) || strings.HasPrefix(name, ChromiumNamePrefix)
 }
