@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93e645b0_cf0ec108",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-22T17:30:36Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "34db769cd5e309133b2b11bbb0a5f9bd3f36addd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84606ac9_969449fe",
+        "filename": "go/src/infra/libs/skylab/inventory/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-22T17:30:36Z",
+      "side": 1,
+      "message": "maybe specify that setups for browser testing in ChromeOS labs?",
+      "range": {
+        "startLine": 55,
+        "startChar": 47,
+        "endLine": 55,
+        "endChar": 74
+      },
+      "revId": "34db769cd5e309133b2b11bbb0a5f9bd3f36addd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
