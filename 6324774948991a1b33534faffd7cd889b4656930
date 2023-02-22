@@ -57,6 +57,30 @@
       },
       "revId": "6324774948991a1b33534faffd7cd889b4656930",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d1dbaf0_cbbbd27e",
+        "filename": "go/src/infra/libs/skylab/inventory/inventory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-02-22T00:41:27Z",
+      "side": 1,
+      "message": "We use name to check if the host intentionally doesn\u0027t have servo setup. Not only they don\u0027t setup with servo, but also they should be setup without servo, not like other ChromeOS devices. I can also re-name it to IsBrowserDUTs to be more specific, I thought \"noservohost\" makes it more general.",
+      "parentUuid": "ed533cb5_4e592dc8",
+      "range": {
+        "startLine": 56,
+        "startChar": 5,
+        "endLine": 56,
+        "endChar": 18
+      },
+      "revId": "6324774948991a1b33534faffd7cd889b4656930",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
