@@ -107,6 +107,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f60a749c_d032dc19",
+        "filename": "go/src/infra/build/siso/sync/semaphore/semaphore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-22T07:40:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ded30bdf_956f63b9",
+      "range": {
+        "startLine": 22,
+        "startChar": 11,
+        "endLine": 22,
+        "endChar": 14
+      },
+      "revId": "83a67852b01a0ac9668c1fd49c13c4533ad762a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb7c4850_763e1e13",
@@ -144,6 +168,30 @@
       "side": 1,
       "message": "it would make code much longer\nhttps://chrome-internal.googlesource.com/infra/infra_internal/+/refs/heads/main/go/src/infra_internal/experimental/siso/build/builder.go#390",
       "parentUuid": "bb7c4850_763e1e13",
+      "range": {
+        "startLine": 28,
+        "startChar": 44,
+        "endLine": 28,
+        "endChar": 69
+      },
+      "revId": "83a67852b01a0ac9668c1fd49c13c4533ad762a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "178e8a9b_dd84b061",
+        "filename": "go/src/infra/build/siso/sync/semaphore/semaphore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-22T07:40:08Z",
+      "side": 1,
+      "message": "It doesn\u0027t look bad.\nhttps://crrev.com/i/5505595\n\nLet me follow up in the next CL.",
+      "parentUuid": "f25e746a_d962c151",
       "range": {
         "startLine": 28,
         "startChar": 44,
@@ -238,6 +286,30 @@
       "side": 1,
       "message": "Hmm, I think nil semaphore should not exist in the code...  \nLet me see how Lookup() looks like with error.",
       "parentUuid": "bccaeead_7b5f5251",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 2
+      },
+      "revId": "83a67852b01a0ac9668c1fd49c13c4533ad762a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0631e851_33b71b91",
+        "filename": "go/src/infra/build/siso/sync/semaphore/semaphore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-22T07:40:08Z",
+      "side": 1,
+      "message": "I think the diff looks reasonable + nil semaphore can be detected.\nhttps://crrev.com/i/5505595\n\nLet me follow up in the next CL.",
+      "parentUuid": "308ebd46_99fa65c1",
       "range": {
         "startLine": 74,
         "startChar": 0,
