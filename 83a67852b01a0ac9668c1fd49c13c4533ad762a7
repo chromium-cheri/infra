@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c28aef3b_46889158",
+        "filename": "go/src/infra/build/siso/sync/semaphore/semaphore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-22T06:06:09Z",
+      "side": 1,
+      "message": "leave TODO to add test?",
+      "revId": "83a67852b01a0ac9668c1fd49c13c4533ad762a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67d34816_ea7129a7",
+        "filename": "go/src/infra/build/siso/sync/semaphore/semaphore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-22T06:06:09Z",
+      "side": 1,
+      "message": "It is fine to use empty struct for this now?",
+      "range": {
+        "startLine": 22,
+        "startChar": 11,
+        "endLine": 22,
+        "endChar": 14
+      },
+      "revId": "83a67852b01a0ac9668c1fd49c13c4533ad762a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb7c4850_763e1e13",
         "filename": "go/src/infra/build/siso/sync/semaphore/semaphore.go",
         "patchSetId": 2
