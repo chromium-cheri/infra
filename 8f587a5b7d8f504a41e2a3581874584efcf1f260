@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d56585d_45ebdb73",
+        "filename": "go/src/infra/cros/cmd/labpack/internal/tlw/clients.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-22T03:45:50Z",
+      "side": 1,
+      "message": "\u003e ineffectual assignment to ctx\n\nPlease fix.",
+      "parentUuid": "3d0d8f35_d128f828",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 0
+      },
+      "revId": "8f587a5b7d8f504a41e2a3581874584efcf1f260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
