@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "408b8553_9ed7cecd",
+        "filename": "go/src/infra/cros/recovery/scopes/keys.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-02-22T03:22:09Z",
+      "side": 1,
+      "message": "contextKeyType is a unique type for context keys.",
+      "revId": "feffcec803205a1483d55727b98302bc47356082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34c5f800_be5b925f",
+        "filename": "go/src/infra/cros/recovery/scopes/params.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-02-22T03:22:09Z",
+      "side": 1,
+      "message": "Please rename to `ParamsMap`.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 37
+      },
+      "revId": "feffcec803205a1483d55727b98302bc47356082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1be573e_f4d9cafc",
+        "filename": "go/src/infra/cros/recovery/scopes/params.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-02-22T03:22:09Z",
+      "side": 1,
+      "message": "\u003e \"presense\" is a possible misspelling of \"presence\".\n\nPlease fix.",
+      "parentUuid": "e913706a_200095ec",
+      "range": {
+        "startLine": 38,
+        "startChar": 58,
+        "endLine": 38,
+        "endChar": 66
+      },
+      "revId": "feffcec803205a1483d55727b98302bc47356082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b06bad9_b045ecbd",
+        "filename": "go/src/infra/cros/recovery/scopes/params_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-02-22T03:22:09Z",
+      "side": 1,
+      "message": "Please comment this test.",
+      "revId": "feffcec803205a1483d55727b98302bc47356082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
