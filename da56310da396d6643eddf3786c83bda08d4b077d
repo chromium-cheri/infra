@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1facce6_852aba92",
+        "filename": "go/src/infra/cros/cmd/labservice/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-02-22T20:35:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f79eb512_68f25c73",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 55
+      },
+      "revId": "da56310da396d6643eddf3786c83bda08d4b077d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d430102_20c83354",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-02-22T20:13:30Z",
       "side": 1,
       "message": "nits: \n\n// determineNamespaceFromContext decides the namespace in outgoing context for UFS requests...\n//\n// situations...",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 47
+      },
+      "revId": "da56310da396d6643eddf3786c83bda08d4b077d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f53c4cec_662e2e3a",
+        "filename": "go/src/infra/cros/cmd/labservice/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-02-22T20:35:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d430102_20c83354",
       "range": {
         "startLine": 114,
         "startChar": 0,
