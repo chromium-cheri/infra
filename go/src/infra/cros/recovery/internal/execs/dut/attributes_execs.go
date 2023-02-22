@@ -13,6 +13,7 @@ import (
 	"infra/cros/recovery/internal/execs"
 	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/tlw"
+	"infra/libs/skylab/inventory"
 )
 
 // notInPoolExec verifies that DUT is not used in special pools.
@@ -67,7 +68,17 @@ func getDUTPoolMap(ctx context.Context, d *tlw.Dut) map[string]bool {
 	return poolMap
 }
 
+// notBrowserLegacyDUTExec verifies that if the DUT is a legacy DUT in browser lab.
+func notBrowserLegacyDUTExec(ctx context.Context, info *execs.ExecInfo) error {
+	if !inventory.IsCrOSBrowserHost(info.GetDut().Id) {
+		log.Debugf(ctx, "check if not browser legacy DUT: %s is not legacy browser DUT.", info.GetDut().Id)
+		return nil
+	}
+	return errors.Reason("check if not browser legacy DUT: %s is a legacy browser DUT", info.GetDut().Id).Err()
+}
+
 func init() {
 	execs.Register("dut_not_in_pool", notInPoolExec)
 	execs.Register("dut_is_in_pool", isInPoolExec)
+	execs.Register("dut_is_not_browser_legacy_duts", notBrowserLegacyDUTExec)
 }
