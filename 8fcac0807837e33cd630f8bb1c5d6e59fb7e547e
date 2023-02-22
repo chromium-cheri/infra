@@ -50,6 +50,24 @@
       "message": "please add todo with b:270274087",
       "revId": "8fcac0807837e33cd630f8bb1c5d6e59fb7e547e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b7cccc6_2ec92d07",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-02-22T21:44:26Z",
+      "side": 1,
+      "message": "it\u0027s in line #134, I assume all of these special setups will be moved into UFS ideally.",
+      "parentUuid": "79a051f2_88ca85e7",
+      "revId": "8fcac0807837e33cd630f8bb1c5d6e59fb7e547e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
