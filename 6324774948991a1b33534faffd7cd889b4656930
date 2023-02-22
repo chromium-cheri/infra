@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "131db202_1ada76a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-22T00:43:15Z",
+      "side": 1,
+      "message": "creating new plan is not best solution as we also create extra maintenance if we do not simplify common usage of actions.",
+      "parentUuid": "489cbb40_47e933f5",
+      "revId": "6324774948991a1b33534faffd7cd889b4656930",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ed533cb5_4e592dc8",
         "filename": "go/src/infra/libs/skylab/inventory/inventory.go",
         "patchSetId": 4
