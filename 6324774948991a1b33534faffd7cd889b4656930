@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fab0ee79_b244b610",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-22T00:31:29Z",
+      "side": 1,
+      "message": "Setups without servo is supported by default in paris right now.\n\nthat seem slike we want o establish another logic for chromioum devices. If so, please create condition and just apply it where we need it.",
+      "revId": "6324774948991a1b33534faffd7cd889b4656930",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed533cb5_4e592dc8",
+        "filename": "go/src/infra/libs/skylab/inventory/inventory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-22T00:31:29Z",
+      "side": 1,
+      "message": "why we check the name of OS to tell if that is setup with /without servo?",
+      "range": {
+        "startLine": 56,
+        "startChar": 5,
+        "endLine": 56,
+        "endChar": 18
+      },
+      "revId": "6324774948991a1b33534faffd7cd889b4656930",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
