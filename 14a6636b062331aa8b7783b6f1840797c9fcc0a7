@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf3df952_905fb68c",
+        "filename": "go/src/infra/cmd/shivas/utils/context_helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-02-22T19:13:26Z",
+      "side": 1,
+      "message": "Return only if the namespace is not set?. How is line 31 true?",
+      "range": {
+        "startLine": 26,
+        "startChar": 3,
+        "endLine": 26,
+        "endChar": 14
+      },
+      "revId": "14a6636b062331aa8b7783b6f1840797c9fcc0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
