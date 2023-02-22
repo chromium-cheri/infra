@@ -71,6 +71,8 @@ const (
 	DUTSetupTypeJetstream DUTSetupType = "JETSTREAM"
 	// Special setup for ChromeOS devices.
 	DUTSetupTypeCros DUTSetupType = "CROS"
+	// Special setup for ChromeOS devices but no servo.
+	DUTSetupTypeCrosNoServo DUTSetupType = "CROS_NO_SERVO"
 	// Special setup for Android devices.
 	DUTSetupTypeAndroid DUTSetupType = "ANDROID"
 	// Special setup for IOS devices.
