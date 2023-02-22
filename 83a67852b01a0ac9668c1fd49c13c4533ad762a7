@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f25e746a_d962c151",
+        "filename": "go/src/infra/build/siso/sync/semaphore/semaphore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-22T06:31:35Z",
+      "side": 1,
+      "message": "it would make code much longer\nhttps://chrome-internal.googlesource.com/infra/infra_internal/+/refs/heads/main/go/src/infra_internal/experimental/siso/build/builder.go#390",
+      "parentUuid": "bb7c4850_763e1e13",
+      "range": {
+        "startLine": 28,
+        "startChar": 44,
+        "endLine": 28,
+        "endChar": 69
+      },
+      "revId": "83a67852b01a0ac9668c1fd49c13c4533ad762a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "34c03ed0_7e726042",
         "filename": "go/src/infra/build/siso/sync/semaphore/semaphore.go",
         "patchSetId": 2
@@ -100,6 +124,30 @@
       "writtenOn": "2023-02-22T06:04:04Z",
       "side": 1,
       "message": "@ukai@google.com\n\nWhy did you need nil check, while others don\u0027t check?\nReturning an error for nil at Lookup would prevent this case.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 2
+      },
+      "revId": "83a67852b01a0ac9668c1fd49c13c4533ad762a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bccaeead_7b5f5251",
+        "filename": "go/src/infra/build/siso/sync/semaphore/semaphore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-22T06:31:35Z",
+      "side": 1,
+      "message": "to make the followings code compact\n\nhttps://chrome-internal.googlesource.com/infra/infra_internal/+/refs/heads/main/go/src/infra_internal/experimental/siso/subcmd/ninja/ninja.go#634",
+      "parentUuid": "034dac1b_38b7b5d3",
       "range": {
         "startLine": 74,
         "startChar": 0,
