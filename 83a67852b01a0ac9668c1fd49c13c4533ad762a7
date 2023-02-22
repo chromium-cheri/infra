@@ -85,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ded30bdf_956f63b9",
+        "filename": "go/src/infra/build/siso/sync/semaphore/semaphore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-22T07:16:42Z",
+      "side": 1,
+      "message": "I see, could you leave TODO comment to log id in trace when it is available then?",
+      "parentUuid": "094c3712_0f55f21e",
+      "range": {
+        "startLine": 22,
+        "startChar": 11,
+        "endLine": 22,
+        "endChar": 14
+      },
+      "revId": "83a67852b01a0ac9668c1fd49c13c4533ad762a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb7c4850_763e1e13",
         "filename": "go/src/infra/build/siso/sync/semaphore/semaphore.go",
         "patchSetId": 2
