@@ -16,6 +16,40 @@
       "message": "Remove common function as it causes confusions. Embed the logic into repair.",
       "revId": "8fcac0807837e33cd630f8bb1c5d6e59fb7e547e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15fc3366_d29eaddd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-22T21:42:23Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "8fcac0807837e33cd630f8bb1c5d6e59fb7e547e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79a051f2_88ca85e7",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-22T21:42:23Z",
+      "side": 1,
+      "message": "please add todo with b:270274087",
+      "revId": "8fcac0807837e33cd630f8bb1c5d6e59fb7e547e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
