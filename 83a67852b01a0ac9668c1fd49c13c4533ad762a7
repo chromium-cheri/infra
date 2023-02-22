@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d94a4c6_6a61a538",
+        "filename": "go/src/infra/build/siso/sync/semaphore/semaphore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-22T07:15:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c28aef3b_46889158",
+      "revId": "83a67852b01a0ac9668c1fd49c13c4533ad762a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67d34816_ea7129a7",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-02-22T06:06:09Z",
       "side": 1,
       "message": "It is fine to use empty struct for this now?",
+      "range": {
+        "startLine": 22,
+        "startChar": 11,
+        "endLine": 22,
+        "endChar": 14
+      },
+      "revId": "83a67852b01a0ac9668c1fd49c13c4533ad762a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "094c3712_0f55f21e",
+        "filename": "go/src/infra/build/siso/sync/semaphore/semaphore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-22T07:15:07Z",
+      "side": 1,
+      "message": "Yes, but it will be used in this code.\nhttp://shortn/_Rc9VGstU7L",
+      "parentUuid": "67d34816_ea7129a7",
       "range": {
         "startLine": 22,
         "startChar": 11,
@@ -148,6 +190,30 @@
       "side": 1,
       "message": "to make the followings code compact\n\nhttps://chrome-internal.googlesource.com/infra/infra_internal/+/refs/heads/main/go/src/infra_internal/experimental/siso/subcmd/ninja/ninja.go#634",
       "parentUuid": "034dac1b_38b7b5d3",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 2
+      },
+      "revId": "83a67852b01a0ac9668c1fd49c13c4533ad762a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "308ebd46_99fa65c1",
+        "filename": "go/src/infra/build/siso/sync/semaphore/semaphore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-22T07:15:07Z",
+      "side": 1,
+      "message": "Hmm, I think nil semaphore should not exist in the code...  \nLet me see how Lookup() looks like with error.",
+      "parentUuid": "bccaeead_7b5f5251",
       "range": {
         "startLine": 74,
         "startChar": 0,
