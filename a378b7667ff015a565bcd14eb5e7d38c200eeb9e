@@ -89,6 +89,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf987c9b_e0dea0b1",
+        "filename": "go/src/infra/cros/recovery/config/cros_browser_repair.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-02-22T19:12:30Z",
+      "side": 1,
+      "message": "that\u0027s what I intend to do, the actions here are intended to replace the normal repair\u0027s actions as they\u0027re not exactly the same. I simplify some of them.",
+      "parentUuid": "42946b61_d5a97b2a",
+      "range": {
+        "startLine": 109,
+        "startChar": 1,
+        "endLine": 114,
+        "endChar": 2
+      },
+      "revId": "a378b7667ff015a565bcd14eb5e7d38c200eeb9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8d4ae2ed_3ac31703",
         "filename": "go/src/infra/cros/recovery/internal/execs/dut/attributes_execs.go",
         "patchSetId": 8
@@ -100,6 +124,30 @@
       "writtenOn": "2023-02-22T17:45:11Z",
       "side": 1,
       "message": "ID is accest-tag, I think we need use name in this case.\n\nmaybe use dut_regex_name_match with regex of what we want to have or info.GetDut().SetupType \u003d\u003d `target type` as it previous calculated.\n\nalso IsCrOSBrowserHost verify both type of devices when the exec just tells about legacy case. so i think option with regex is simpler in this case, if i am not mistaken.",
+      "range": {
+        "startLine": 73,
+        "startChar": 47,
+        "endLine": 73,
+        "endChar": 49
+      },
+      "revId": "a378b7667ff015a565bcd14eb5e7d38c200eeb9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ead44e8f_f612dfa2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/attributes_execs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-02-22T19:12:30Z",
+      "side": 1,
+      "message": "no I intend to use asset tag. Hostname cannot be used to distinguish the difference.\n\nFor legacy DUT, no asset tag from ChromeOS warehouse, so their asset tag starts with browser prefix.\nFor normal browser DUT, asset tag comes from ChromeOS warehouse.\nFor both of them, hostnames have browser prefix.",
+      "parentUuid": "8d4ae2ed_3ac31703",
       "range": {
         "startLine": 73,
         "startChar": 47,
