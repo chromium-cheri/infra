@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc37ad87_b6d4c41f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-02-22T21:31:42Z",
+      "side": 1,
+      "message": "Remove common function as it causes confusions. Embed the logic into repair.",
+      "revId": "8fcac0807837e33cd630f8bb1c5d6e59fb7e547e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
