@@ -16,6 +16,24 @@
       "message": "please document this function.",
       "revId": "69f594a9bf6e85e145d2be66a74019ff7f65bca9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e94f5f1a_14928fab",
+        "filename": "go/src/infra/cros/recovery/internal/execs/stableversion/stable_version_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-22T17:22:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43bc574b_27dad72f",
+      "revId": "69f594a9bf6e85e145d2be66a74019ff7f65bca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
