@@ -52,7 +52,10 @@ const (
 	ChromeNamePrefix   = "chrome-"
 )
 
-// IsNoServoHost returns if a host is deployed for browser testing in Skylab
-func IsCrOSBrowserHost(name string) bool {
+// HasCrOSBrowserPrefix returns if a hostname or an assetTag has browser prefix.
+//
+// Only DUTs used for browser testing in skylab will have their asset tag or hostname
+// contain browser prefix.
+func HasCrOSBrowserPrefix(name string) bool {
 	return strings.HasPrefix(name, ChromeNamePrefix) || strings.HasPrefix(name, ChromiumNamePrefix)
 }

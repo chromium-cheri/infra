@@ -139,7 +139,8 @@ func adaptUfsDutToTLWDut(data *ufspb.ChromeOSDeviceData) (*tlw.Dut, error) {
 	if machine.GetChromeosMachine().GetModel() == "betty" {
 		setup = tlw.DUTSetupTypeCrosVM
 	}
-	if inventory.IsCrOSBrowserHost(name) {
+	// Check hostname to see if it's DUTs for browser testing
+	if inventory.HasCrOSBrowserPrefix(name) {
 		setup = tlw.DUTSetupTypeCrosBrowser
 	}
 
