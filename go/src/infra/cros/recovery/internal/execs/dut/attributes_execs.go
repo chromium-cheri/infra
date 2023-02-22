@@ -13,6 +13,7 @@ import (
 	"infra/cros/recovery/internal/execs"
 	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/tlw"
+	"infra/libs/skylab/inventory"
 )
 
 // notInPoolExec verifies that DUT is not used in special pools.
@@ -67,7 +68,18 @@ func getDUTPoolMap(ctx context.Context, d *tlw.Dut) map[string]bool {
 	return poolMap
 }
 
+// roFirmwareLockExec verifies that if DUT has ro firmware locked.
+func roFirmwareLockExec(ctx context.Context, info *execs.ExecInfo) error {
+	assetTag := info.GetDut().Id
+	if inventory.IsNoServoHost(assetTag) {
+		log.Debugf(ctx, "check if ro firmware locked: %s is legacy browser DUT.", assetTag)
+		return nil
+	}
+	return errors.Reason("check if ro firmware locked: not locked").Err()
+}
+
 func init() {
 	execs.Register("dut_not_in_pool", notInPoolExec)
 	execs.Register("dut_is_in_pool", isInPoolExec)
+	execs.Register("dut_ro_firmware_locked", roFirmwareLockExec)
 }
