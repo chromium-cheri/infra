@@ -24,6 +24,7 @@ import (
 	"infra/cros/cmd/phosphorus/internal/botcache"
 	"infra/cros/cmd/phosphorus/internal/skylab_local_state/location"
 	"infra/cros/cmd/phosphorus/internal/skylab_local_state/ufs"
+	ufsutil "infra/unifiedfleet/app/util"
 )
 
 // Save subcommand: Update the bot state json file.
@@ -92,6 +93,7 @@ func (c *saveRun) innerRun(a subcommands.Application, env subcommands.Env) error
 	targets := append(request.PeerDuts, request.DutName)
 
 	ctx := cli.GetContext(a, c, env)
+	ctx = ufs.SetNamespaceWithDefault(ctx, request.Config.UfsNamespace, ufsutil.OSNamespace)
 
 	for _, hostname := range targets {
 		bcs := botcache.Store{
