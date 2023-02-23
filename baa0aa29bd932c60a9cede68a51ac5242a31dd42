@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd1f9840_fafd0702",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 2171,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-02-23T22:26:19Z",
+      "side": 1,
+      "message": "I *think* this is safe since `issue_id_delta_pairs` is supposed to have one entry for each issue to modify.",
+      "range": {
+        "startLine": 2171,
+        "startChar": 46,
+        "endLine": 2171,
+        "endChar": 50
+      },
+      "revId": "baa0aa29bd932c60a9cede68a51ac5242a31dd42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

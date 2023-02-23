@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28b702e9_35040dea",
+        "filename": "appengine/monorail/features/notify_reasons.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-02-23T22:26:19Z",
+      "side": 1,
+      "message": "This is safe, it just would be O(n^2) instead of O(n).",
+      "range": {
+        "startLine": 375,
+        "startChar": 57,
+        "endLine": 375,
+        "endChar": 77
+      },
+      "revId": "b2989ce23eb515323c018dcc976959b3e5be2d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3909b02c_4baa1df1",
+        "filename": "appengine/monorail/services/test/issue_svc_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1478,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-02-23T22:26:19Z",
+      "side": 1,
+      "message": "The key of this dict is supposed to be issue_id, not issue.",
+      "range": {
+        "startLine": 1478,
+        "startChar": 8,
+        "endLine": 1478,
+        "endChar": 31
+      },
+      "revId": "b2989ce23eb515323c018dcc976959b3e5be2d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f10bada_df668e4f",
+        "filename": "appengine/monorail/tracker/tracker_bizobj.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-02-23T22:26:19Z",
+      "side": 1,
+      "message": "This should be safe if the issue has no duplicate components and the component defs also have no duplicates. The result is sorted at the end of the function.",
+      "range": {
+        "startLine": 437,
+        "startChar": 11,
+        "endLine": 437,
+        "endChar": 13
+      },
+      "revId": "b2989ce23eb515323c018dcc976959b3e5be2d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
