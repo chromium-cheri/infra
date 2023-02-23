@@ -109,6 +109,7 @@ func (c *loadRun) innerRun(a subcommands.Application, args []string, env subcomm
 	}
 
 	ctx := cli.GetContext(a, c, env)
+	ctx = ufs.SetNamespaceWithDefault(ctx, request.Config.UfsNamespace, ufsutil.OSNamespace)
 
 	client, err := ufs.NewClient(ctx, request.Config.CrosUfsService, &c.authFlags)
 	if err != nil {
@@ -211,11 +212,10 @@ func getSchedulingUnitInfo(ctx context.Context, client ufsapi.FleetClient, hostn
 
 // getDeviceInfo fetches a device entry from UFS.
 func getDeviceInfo(ctx context.Context, client ufsapi.FleetClient, hostname string) (*ufsapi.GetDeviceDataResponse, error) {
-	osctx := ufs.SetupContext(ctx, ufsutil.OSNamespace)
 	req := &ufsapi.GetDeviceDataRequest{
 		Hostname: hostname,
 	}
-	resp, err := client.GetDeviceData(osctx, req)
+	resp, err := client.GetDeviceData(ctx, req)
 	if err != nil {
 		return nil, errors.Annotate(err, "get device info for %s", hostname).Err()
 	}

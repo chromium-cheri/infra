@@ -57,3 +57,14 @@ func SetupContext(ctx context.Context, namespace string) context.Context {
 	md := metadata.Pairs(ufsutil.Namespace, namespace)
 	return metadata.NewOutgoingContext(ctx, md)
 }
+
+// SetNamespaceWithDefault sets the context to have the appropriate namespace
+// for UFS calls.
+//
+// If ns is empty, the context will be set to the default value.
+func SetNamespaceWithDefault(ctx context.Context, ns string, defaultNS string) context.Context {
+	if ns == "" {
+		ns = defaultNS
+	}
+	return SetupContext(ctx, ns)
+}
