@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "483868e3_854718b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-23T21:59:17Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "2e068e6d44a0151b994e690d4e852f0972efd4e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2969143_9ddb4b04",
+        "filename": "go/src/infra/cros/dutstate/dutstate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-23T21:59:17Z",
+      "side": 1,
+      "message": "to keep context variable clean\n```\n// if we already found a namespace set in the context, so should just use that\nif _, ok :\u003d existingMetadata[util.Namespace]; ok {\n\treturn ctx\n}\n```",
+      "range": {
+        "startLine": 150,
+        "startChar": 2,
+        "endLine": 154,
+        "endChar": 3
+      },
+      "revId": "2e068e6d44a0151b994e690d4e852f0972efd4e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "218ff985_98f6d95b",
+        "filename": "go/src/infra/cros/dutstate/dutstate_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-23T21:59:17Z",
+      "side": 1,
+      "message": "please specify it inside the convey.",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 48
+      },
+      "revId": "2e068e6d44a0151b994e690d4e852f0972efd4e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62f9cb97_f5ad9791",
+        "filename": "go/src/infra/cros/dutstate/dutstate_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-23T21:59:17Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 8
+      },
+      "revId": "2e068e6d44a0151b994e690d4e852f0972efd4e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
