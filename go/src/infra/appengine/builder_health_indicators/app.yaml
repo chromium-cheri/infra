@@ -1,0 +1,6 @@
+runtime: go119
+
+handlers:
+- url: /prpc/.*
+  secure: always
+  script: auto
