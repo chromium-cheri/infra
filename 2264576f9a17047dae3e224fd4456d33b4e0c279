@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "607beb75_b6c93c42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-02-23T23:31:50Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "2264576f9a17047dae3e224fd4456d33b4e0c279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bf3c8b4_b90017d9",
+        "filename": "go/src/infra/libs/sshpool/sshpool.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-02-23T23:31:50Z",
+      "side": 1,
+      "message": "no need as your log shows the same thing.",
+      "range": {
+        "startLine": 55,
+        "startChar": 3,
+        "endLine": 55,
+        "endChar": 66
+      },
+      "revId": "2264576f9a17047dae3e224fd4456d33b4e0c279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bdda63e_79219487",
+        "filename": "go/src/infra/libs/sshpool/sshpool.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-02-23T23:31:50Z",
+      "side": 1,
+      "message": "miss a comma here",
+      "range": {
+        "startLine": 56,
+        "startChar": 39,
+        "endLine": 56,
+        "endChar": 40
+      },
+      "revId": "2264576f9a17047dae3e224fd4456d33b4e0c279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2116958d_bba41a09",
+        "filename": "go/src/infra/libs/sshpool/sshpool.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-02-23T23:31:50Z",
+      "side": 1,
+      "message": "continuely",
+      "range": {
+        "startLine": 67,
+        "startChar": 66,
+        "endLine": 67,
+        "endChar": 74
+      },
+      "revId": "2264576f9a17047dae3e224fd4456d33b4e0c279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
