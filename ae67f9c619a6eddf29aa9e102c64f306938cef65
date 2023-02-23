@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2e54adb_b3739f12",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/cmd/load.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-23T23:49:57Z",
+      "side": 1,
+      "message": "i think is better verify present of the namespace in the config and then always read it from config. It can simplify following functions and will make clear logic about default value in the beggining",
+      "range": {
+        "startLine": 112,
+        "startChar": 40,
+        "endLine": 112,
+        "endChar": 88
+      },
+      "revId": "ae67f9c619a6eddf29aa9e102c64f306938cef65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
