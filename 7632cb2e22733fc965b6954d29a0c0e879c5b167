@@ -94,6 +94,30 @@
       },
       "revId": "7632cb2e22733fc965b6954d29a0c0e879c5b167",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "148e0cd3_99529690",
+        "filename": "go/src/infra/tools/result_adapter/test_data/skylab_test_runner/test_metadata.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-02-23T23:36:30Z",
+      "side": 1,
+      "message": "Updated to include the \u0027tauto.\u0027 prefix. Since the metadata test is the only CFT specific one I think we should be fine rewriting the test names there. PTAL",
+      "parentUuid": "1a90840e_e737a99a",
+      "range": {
+        "startLine": 6,
+        "startChar": 29,
+        "endLine": 6,
+        "endChar": 36
+      },
+      "revId": "7632cb2e22733fc965b6954d29a0c0e879c5b167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
