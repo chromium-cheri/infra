@@ -22,6 +22,29 @@
       },
       "revId": "baa0aa29bd932c60a9cede68a51ac5242a31dd42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9dc9a24_ab8a83f0",
+        "filename": "appengine/monorail/tracker/tracker_bizobj.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2023-02-23T23:47:57Z",
+      "side": 1,
+      "message": "What if we added a check like:\n`result.append(cd) if cd not in result`?",
+      "range": {
+        "startLine": 444,
+        "startChar": 0,
+        "endLine": 444,
+        "endChar": 21
+      },
+      "revId": "baa0aa29bd932c60a9cede68a51ac5242a31dd42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
