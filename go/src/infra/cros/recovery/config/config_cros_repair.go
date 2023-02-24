@@ -1840,7 +1840,8 @@ func crosRepairActions() map[string]*Action {
 		},
 		"Trigger power_state:cr50_reset": {
 			Docs: []string{
-				"Repair a ChromeOS Device by resetting cr50 by servo.",
+				"Reset CR50 of DUT by servo.",
+				"Using power_state:cr50_reset command.",
 			},
 			Dependencies: []string{
 				"Setup has servo info",
@@ -1850,6 +1851,21 @@ func crosRepairActions() map[string]*Action {
 				"string_value:cr50_reset",
 			},
 			ExecName:               "servo_set",
+			AllowFailAfterRecovery: true,
+		},
+		"Trigger power_state:off": {
+			Docs: []string{
+				"Power off DUT by servo.",
+				"Using power_state:off command.",
+			},
+			Dependencies: []string{
+				"Setup has servo info",
+			},
+			ExecName: "servo_set",
+			ExecExtraArgs: []string{
+				"command:power_state",
+				"string_value:off",
+			},
 			AllowFailAfterRecovery: true,
 		},
 		"Sleep 1s": {
@@ -2370,16 +2386,20 @@ func crosRepairActions() map[string]*Action {
 				"then reboot and wait for the DUT to again become ",
 				"available. This action exists to wrap these component ",
 				"actions into a single repair action.",
+				"Turn off DUT first to avoid damaging the firmware as part of reboot.",
 			},
 			Conditions: []string{
 				"Setup has servo info",
 				"Verify servod is responsive",
 			},
 			Dependencies: []string{
+				// If device is in reboot look it can cause unsuccess of the FW flash.
+				"Trigger power_state:off",
 				"Flash EC (FW) by servo",
 				"Sleep 60 seconds",
 				"Flash AP (FW) with GBB 0x18 by servo",
 				// TODO(b:267549690) close the bug if we determine cold reset is not needed after flash AP.
+				// "Cold reset DUT by servo",
 				"Wait to be SSHable (normal boot)",
 			},
 			ExecName: "sample_pass",
