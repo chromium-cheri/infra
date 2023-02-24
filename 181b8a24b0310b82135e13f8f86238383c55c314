@@ -22,6 +22,30 @@
       },
       "revId": "181b8a24b0310b82135e13f8f86238383c55c314",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d0dbee6_ccbab92b",
+        "filename": "recipes/recipes/infra_repo_trybot.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-24T06:31:44Z",
+      "side": 1,
+      "message": "I think this will be shown like\n```\ngo tests\nSearch with \"--- FAIL:\" in stdout if this step has test failures.\n```",
+      "parentUuid": "aa400c8a_bf4f6f49",
+      "range": {
+        "startLine": 120,
+        "startChar": 11,
+        "endLine": 123,
+        "endChar": 0
+      },
+      "revId": "181b8a24b0310b82135e13f8f86238383c55c314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
