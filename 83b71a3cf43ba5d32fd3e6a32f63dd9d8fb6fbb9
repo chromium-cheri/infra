@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67c71043_71a10ead",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-02-24T22:48:58Z",
+      "side": 1,
+      "message": "These changes are just for fixing the tests. This value is pulled from `app/frontend/fake/ufs_security.cfg`",
+      "revId": "83b71a3cf43ba5d32fd3e6a32f63dd9d8fb6fbb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
