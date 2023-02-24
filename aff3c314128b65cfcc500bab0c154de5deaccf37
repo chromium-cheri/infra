@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "89fd5744_90b8dcf6",
+        "filename": "go/src/infra/experimental/golangbuild/golangbuildpb/params.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-02-24T20:26:55Z",
+      "side": 1,
+      "message": "I wanted to put the GoBranch field near Project, because they feel important and define what is being tested. RaceMode just controls whether -race flag is used and is minor by comparison (similarly for Env), so it didn\u0027t seem optimal to just put GoBranch last. So in short, I was hoping to optimize this for readability.\n\nAt first the race_mode/env IDs were edited to keep everything in order, but then I thought maybe preserving protobuf back/forward compatibility would be better, so this ID became out of order in this patch set.\n\nMaybe at this stage of the prototype it\u0027s better/fine to just break protobuf compat, i.e., Project\u003d1, GoBranch\u003d2, Race\u003d3, Env\u003d4?",
+      "parentUuid": "c6a655d4_f9b86520",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 23
+      },
+      "revId": "aff3c314128b65cfcc500bab0c154de5deaccf37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "35f9201f_e244a2a6",
         "filename": "go/src/infra/experimental/golangbuild/main.go",
         "patchSetId": 1
