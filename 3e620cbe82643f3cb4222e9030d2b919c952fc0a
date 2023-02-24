@@ -52,6 +52,24 @@
       "parentUuid": "a63cc568_41a52e21",
       "revId": "3e620cbe82643f3cb4222e9030d2b919c952fc0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4df895b_df22ccc3",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/eval_env.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-02-24T07:39:25Z",
+      "side": 1,
+      "message": "You are indeed right for some implementation details, such as the exact timing of when certain variables are evaluated. I also found it hard to understand from just reading the doc and found at least one issue report about that, too: https://github.com/ninja-build/ninja/issues/1032\n\nBut I think environment variables and their scope are pretty simple in Ninja and correctly documented. What do you think would be missing by linking to the docs here?\n\nIf we have to reimplement a surprising behavior or bug in Ninja in order to be fully compatible, then we should describe this behavior or bug, instead of linking to the source.",
+      "parentUuid": "909288aa_494df5b2",
+      "revId": "3e620cbe82643f3cb4222e9030d2b919c952fc0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
