@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41fe5585_70d7dba8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-02-24T20:06:33Z",
+      "side": 1,
+      "message": "LGTM overall. everything I mention below is refactoring suggestions or comment-related. not super critical.\n\nfeel free to just leave TODOs or something if you want to keep going, I don\u0027t want to block your progress on just these things.",
+      "revId": "aff3c314128b65cfcc500bab0c154de5deaccf37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6a655d4_f9b86520",
+        "filename": "go/src/infra/experimental/golangbuild/golangbuildpb/params.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-02-24T20:06:33Z",
+      "side": 1,
+      "message": "small nit: any reason not to just add this to the end and keep the ordinals in order?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 23
+      },
+      "revId": "aff3c314128b65cfcc500bab0c154de5deaccf37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35f9201f_e244a2a6",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-02-24T20:06:33Z",
+      "side": 1,
+      "message": "huh. I can see that this does in fact work, but it breaks a documented invariant of GitilesCommit, namely that Id is always commit hash.\n\nalso fetchRepoForCI isn\u0027t exactly the best way to do this anyway. we could shallow-clone inputs.GoBranch directly with one command. maybe it\u0027s better then to add a new fetchRepo function like fetchRepoOnBranchHEAD which just does a single `git clone -b inputs.GoBranch --depth 1 ...`?",
+      "range": {
+        "startLine": 181,
+        "startChar": 102,
+        "endLine": 181,
+        "endChar": 121
+      },
+      "revId": "aff3c314128b65cfcc500bab0c154de5deaccf37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29862690_dbdfabe2",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-02-24T20:06:33Z",
+      "side": 1,
+      "message": "I regret these names. if you feel inclined, I think it might make sense to rename them something like\n\nfetchRepoForTry    -\u003e fetchRepoAtChange\nfetchRepoForSubmit -\u003e fetchRepoWithCherryPick\nfetchRepoForCI     -\u003e fetchRepoAtCommit\n\nI think it makes sense to keep the logic of \"try, submit, CI\" as high up the stack as possible and to keep this lower down stuff modular.\n\non that note, if we do this, I think it might also make sense to rename \"isDryRun\" to just something like \"cherryPick\" with this function failing we\u0027re in the fetchRepoAtCommit case with cherryPick set to true (because it\u0027s not meaningful).",
+      "range": {
+        "startLine": 306,
+        "startChar": 18,
+        "endLine": 306,
+        "endChar": 27
+      },
+      "revId": "aff3c314128b65cfcc500bab0c154de5deaccf37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c33ca4e_a7cba7b5",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-02-24T20:06:33Z",
+      "side": 1,
+      "message": "we should probably just get rid of this TODO.\n\nmy original intent here was that if you were to pass a nil `*GitilesCommit` and an empty `[]*GerritChange`, it would just fetch from HEAD. of course, as this CL implies, this doesn\u0027t really work since you still need to specify a branch.",
+      "range": {
+        "startLine": 310,
+        "startChar": 0,
+        "endLine": 311,
+        "endChar": 70
+      },
+      "revId": "aff3c314128b65cfcc500bab0c154de5deaccf37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
