@@ -46,6 +46,30 @@
       },
       "revId": "181b8a24b0310b82135e13f8f86238383c55c314",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4cccd10_45f9aecb",
+        "filename": "recipes/recipes/infra_repo_trybot.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-24T06:48:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8d0dbee6_ccbab92b",
+      "range": {
+        "startLine": 120,
+        "startChar": 11,
+        "endLine": 123,
+        "endChar": 0
+      },
+      "revId": "181b8a24b0310b82135e13f8f86238383c55c314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
