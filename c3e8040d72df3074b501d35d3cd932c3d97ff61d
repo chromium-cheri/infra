@@ -22,6 +22,30 @@
       },
       "revId": "c3e8040d72df3074b501d35d3cd932c3d97ff61d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec8372a6_d9fca177",
+        "filename": "go/src/infra/tools/result_adapter/skylab_test_runner_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-02-24T00:24:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aab49f49_f029291f",
+      "range": {
+        "startLine": 166,
+        "startChar": 2,
+        "endLine": 166,
+        "endChar": 46
+      },
+      "revId": "c3e8040d72df3074b501d35d3cd932c3d97ff61d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
