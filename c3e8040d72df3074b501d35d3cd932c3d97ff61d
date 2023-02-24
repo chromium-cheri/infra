@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aab49f49_f029291f",
+        "filename": "go/src/infra/tools/result_adapter/skylab_test_runner_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-02-24T00:19:15Z",
+      "side": 1,
+      "message": "nit: expand the test name or add a comment to indicate only the CFT tests will have the metadata?",
+      "range": {
+        "startLine": 166,
+        "startChar": 2,
+        "endLine": 166,
+        "endChar": 46
+      },
+      "revId": "c3e8040d72df3074b501d35d3cd932c3d97ff61d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
