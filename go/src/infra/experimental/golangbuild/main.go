@@ -146,18 +146,19 @@ func run(ctx context.Context, args []string, st *build.State, inputs *golangbuil
 
 	inputPb := st.Build().GetInput()
 
-	// Fetch the main Go repository into goroot.
 	isDryRun := false
 	if mode, err := cv.RunMode(ctx); err == nil {
 		isDryRun = strings.HasSuffix(mode, "DRY_RUN")
 	} else if err != cv.ErrNotActive {
 		return err
 	}
-	if err := fetchRepo(ctx, httpClient, inputs.Project, goroot, inputPb.GetGitilesCommit(), inputPb.GetGerritChanges(), isDryRun); err != nil {
-		return err
-	}
 
 	if inputs.Project == "go" {
+		// Fetch the main Go repository into goroot.
+		if err := fetchRepo(ctx, httpClient, "go", goroot, inputPb.GetGitilesCommit(), inputPb.GetGerritChanges(), isDryRun); err != nil {
+			return err
+		}
+
 		// Build and test Go.
 		//
 		// TODO(mknyszek): Support cross-compile-only modes, perhaps by having CompileGOOS
@@ -176,9 +177,23 @@ func run(ctx context.Context, args []string, st *build.State, inputs *golangbuil
 			return err
 		}
 	} else {
-		// TODO(dmitshur): Build (only) the Go toolchain to use.
-		// TODO(dmitshur): Test this specific subrepo.
-		return fmt.Errorf("subrepository build/test is unimplemented")
+		// Fetch the main and target repositories.
+		if err := fetchRepo(ctx, httpClient, "go", goroot, &bbpb.GitilesCommit{Host: goHost, Project: "go", Id: inputs.GoBranch}, nil, isDryRun); err != nil {
+			return err
+		}
+		if err := fetchRepo(ctx, httpClient, inputs.Project, "targetrepo", inputPb.GetGitilesCommit(), inputPb.GetGerritChanges(), isDryRun); err != nil {
+			return err
+		}
+
+		// Build (only) Go.
+		if err := runGoScript(ctx, goroot, "make"+scriptExt()); err != nil {
+			return err
+		}
+
+		// Test this specific subrepo.
+		if err := runSingleSubrepoTests(ctx, goroot, "targetrepo", inputs.RaceMode); err != nil {
+			return err
+		}
 	}
 	return nil
 }
@@ -439,6 +454,33 @@ import (
 	}
 
 	return nil
+}
+
+// runSingleSubrepoTests runs tests for Go packages in the module at dir
+// using the Go toolchain at goroot.
+//
+// TODO(dmitshur): For final version, don't forget to also test packages in nested modules.
+// TODO(dmitshur): Improve coverage (at cost of setup complexity) by running tests outside their repositories. See go.dev/issue/34352.
+func runSingleSubrepoTests(ctx context.Context, goroot, dir string, race bool) error {
+	type ann struct {
+		Name  string // Name is the step name to be displayed.
+		Infra bool   // Infra is whether this step failing is an infrastructure failure.
+	}
+	runGo := func(a ann, args ...string) error {
+		var exeSuffix string
+		if runtime.GOOS == "windows" {
+			exeSuffix = ".exe"
+		}
+		cmd := exec.CommandContext(ctx, filepath.Join(goroot, "bin", "go"+exeSuffix), args...)
+		cmd.Dir = dir
+		return runCommandAsStep(ctx, a.Name, cmd, a.Infra)
+	}
+	args := []string{"test"}
+	if race {
+		args = append(args, "-race")
+	}
+	args = append(args, "./...")
+	return runGo(ann{Name: "go test [-race] ./..."}, args...)
 }
 
 // runCommandAsStep runs the provided command as a build step.
