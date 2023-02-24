@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b248970_536a59ac",
+        "filename": "go/src/infra/experimental/golangbuild/golangbuildpb/params.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-02-24T20:41:37Z",
+      "side": 1,
+      "message": "re: optimizing for readability, I\u0027m not sure whether it\u0027s clearer in the .proto to have the ordinals in order or to have like fields grouped together. AFAICT, other protos in LUCI I\u0027ve seen prefer the ordinal order. I think there\u0027s a small benefit to be able to see at-a-glance what the next ordinal is. also, FWIW, basically everywhere this is used we have the freedom to group like fields together, so I don\u0027t think just the readability in this file matters all that much.\n\nin the end though, I don\u0027t really care that much. I leave it up to you.\n\n(also, I\u0027m not sure it\u0027s worth breaking compatibility for this ordering but then again I\u0027m not really sure what the consequences are for breaking compatibility on these input property protos, given that they\u0027re already pretty dynamic.)",
+      "parentUuid": "89fd5744_90b8dcf6",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 23
+      },
+      "revId": "aff3c314128b65cfcc500bab0c154de5deaccf37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "35f9201f_e244a2a6",
         "filename": "go/src/infra/experimental/golangbuild/main.go",
         "patchSetId": 1
