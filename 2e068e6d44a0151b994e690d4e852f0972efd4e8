@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8db54c3f_bd2c9f55",
+        "filename": "go/src/infra/cros/dutstate/dutstate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-02-24T18:07:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2969143_9ddb4b04",
+      "range": {
+        "startLine": 150,
+        "startChar": 2,
+        "endLine": 154,
+        "endChar": 3
+      },
+      "revId": "2e068e6d44a0151b994e690d4e852f0972efd4e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "218ff985_98f6d95b",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bb96732_1c4b51ca",
+        "filename": "go/src/infra/cros/dutstate/dutstate_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-02-24T18:07:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "218ff985_98f6d95b",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 48
+      },
+      "revId": "2e068e6d44a0151b994e690d4e852f0972efd4e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62f9cb97_f5ad9791",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-02-23T21:59:17Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 8
+      },
+      "revId": "2e068e6d44a0151b994e690d4e852f0972efd4e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6df532d5_c98b776d",
+        "filename": "go/src/infra/cros/dutstate/dutstate_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-02-24T18:07:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62f9cb97_f5ad9791",
       "range": {
         "startLine": 116,
         "startChar": 2,
