@@ -71,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6179c6c1_1ef8f8a0",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/eval_env.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-24T07:45:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "350fe508_b8c1d036",
+      "range": {
+        "startLine": 122,
+        "startChar": 14,
+        "endLine": 122,
+        "endChar": 17
+      },
+      "revId": "6e2d126d10a67cb421a04bcd38a328df9245835a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c97680b4_9a7d0f4d",
@@ -88,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a4ce84f_2da619bb",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/eval_env.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-24T07:45:30Z",
+      "side": 1,
+      "message": "Merge this with https://chromium-review.googlesource.com/c/infra/infra/+/4289076/comment/d3ad021a_bac891de/ discussion.",
+      "parentUuid": "c97680b4_9a7d0f4d",
+      "revId": "6e2d126d10a67cb421a04bcd38a328df9245835a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a63213a3_3d141e2e",
@@ -101,6 +143,24 @@
       "writtenOn": "2023-02-24T07:23:17Z",
       "side": 1,
       "message": "We can just return `r, ok` here?",
+      "revId": "6e2d126d10a67cb421a04bcd38a328df9245835a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c28f3d06_9ef8cdea",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/eval_env.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-24T07:45:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a63213a3_3d141e2e",
       "revId": "6e2d126d10a67cb421a04bcd38a328df9245835a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

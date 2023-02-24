@@ -70,6 +70,24 @@
       "parentUuid": "909288aa_494df5b2",
       "revId": "3e620cbe82643f3cb4222e9030d2b919c952fc0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2370364e_4d8aa82e",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/eval_env.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-24T07:45:30Z",
+      "side": 1,
+      "message": "Let\u0027s move this discussion to https://crrev.com/c/4289078.",
+      "parentUuid": "e4df895b_df22ccc3",
+      "revId": "3e620cbe82643f3cb4222e9030d2b919c952fc0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
