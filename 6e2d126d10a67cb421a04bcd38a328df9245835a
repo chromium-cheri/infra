@@ -73,6 +73,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c97680b4_9a7d0f4d",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/eval_env.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-24T07:32:26Z",
+      "side": 1,
+      "message": "Please add a reference to the original implementation.\nhttps://github.com/ninja-build/ninja/blob/2d9083b2608bd60c31583193d321d13a81a75beb/src/eval_env.h#L81",
+      "revId": "6e2d126d10a67cb421a04bcd38a328df9245835a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a63213a3_3d141e2e",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/eval_env.go",
         "patchSetId": 1
