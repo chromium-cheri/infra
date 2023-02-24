@@ -16,6 +16,24 @@
       "message": "For this kind of Ninja related code, I think it\u0027s better to have references to the original implementations or documentations.\n\nIn this case, this?\nhttps://github.com/ninja-build/ninja/blob/master/src/eval_env.h\n\n`An interface for a scope for variable (e.g. \"$foo\") lookups.` \nThis looks bit better sentence than L13...",
       "revId": "3e620cbe82643f3cb4222e9030d2b919c952fc0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a63cc568_41a52e21",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/eval_env.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-02-24T07:26:15Z",
+      "side": 1,
+      "message": "I would not directly make references to Ninjas code, because that might appear like we just translated parts of the original code to Go for Siso. But the parts of Siso that concern compatibility with Ninja are a reimplementation by following the specification and behavior of Ninja.\n\nCan we reference the docs instead, like: https://ninja-build.org/manual.html#_variables ?",
+      "parentUuid": "d3ad021a_bac891de",
+      "revId": "3e620cbe82643f3cb4222e9030d2b919c952fc0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
