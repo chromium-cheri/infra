@@ -11,16 +11,16 @@ import (
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cros/recovery/internal/localtlw/localproxy"
+	"infra/cros/recovery/internal/localtlw/ssh"
 	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/tlw"
-	"infra/libs/sshpool"
 )
 
 // StopServodRequest holds data to stop servod container.
 type StopServodRequest struct {
 	Host    string
 	Options *tlw.ServodOptions
-	SSHPool *sshpool.Pool
+	SSHPool ssh.SSHProvider
 	// Containers info.
 	ContainerName    string
 	ContainerNetwork string

@@ -19,9 +19,9 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
+	"infra/cros/recovery/internal/localtlw/ssh"
 	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/tlw"
-	"infra/libs/sshpool"
 )
 
 // These constants avoid magic numbers in the code. E.g. if we ever
@@ -48,7 +48,7 @@ const (
 // local machine where the source directory will be copied. The
 // destination path is the directory within which the source directory
 // will be copied.
-func CopyDirectoryFrom(ctx context.Context, pool *sshpool.Pool, req *tlw.CopyRequest) error {
+func CopyDirectoryFrom(ctx context.Context, pool ssh.SSHProvider, req *tlw.CopyRequest) error {
 	if err := copyFromHelper(ctx, pool, req, true); err != nil {
 		return errors.Annotate(err, "copy directory from").Err()
 	}
@@ -61,7 +61,7 @@ func CopyDirectoryFrom(ctx context.Context, pool *sshpool.Pool, req *tlw.CopyReq
 // on the local machine where the source file will be copied. The
 // destination path is just the directory name, and does not include
 // the filename.
-func CopyFileFrom(ctx context.Context, pool *sshpool.Pool, req *tlw.CopyRequest) error {
+func CopyFileFrom(ctx context.Context, pool ssh.SSHProvider, req *tlw.CopyRequest) error {
 	if err := copyFromHelper(ctx, pool, req, false); err != nil {
 		return errors.Annotate(err, "copy file from").Err()
 	}
@@ -73,7 +73,7 @@ func CopyFileFrom(ctx context.Context, pool *sshpool.Pool, req *tlw.CopyRequest)
 // directory on the local machine, and the complete path of the
 // destination directory on the remote device where the source
 // directory will be copied.
-func CopyDirectoryTo(ctx context.Context, pool *sshpool.Pool, req *tlw.CopyRequest) error {
+func CopyDirectoryTo(ctx context.Context, pool ssh.SSHProvider, req *tlw.CopyRequest) error {
 	if err := validateInputParams(ctx, pool, req); err != nil {
 		return errors.Annotate(err, "copy directory to").Err()
 	}
@@ -90,7 +90,7 @@ func CopyDirectoryTo(ctx context.Context, pool *sshpool.Pool, req *tlw.CopyReque
 // device. req contains the complete path of the source file on the
 // local machine, and the complete path of the destination directory
 // on the remote device where the source file will be copied.
-func CopyFileTo(ctx context.Context, pool *sshpool.Pool, req *tlw.CopyRequest) error {
+func CopyFileTo(ctx context.Context, pool ssh.SSHProvider, req *tlw.CopyRequest) error {
 	if err := validateInputParams(ctx, pool, req); err != nil {
 		return errors.Annotate(err, "copy file to").Err()
 	}
@@ -108,7 +108,7 @@ func CopyFileTo(ctx context.Context, pool *sshpool.Pool, req *tlw.CopyRequest) e
 // the local machine that needs to be copied to destination on the
 // remote machine. This function can handle both, a single file, as
 // well as a single directory, as the source.
-func copyToHelper(ctx context.Context, pool *sshpool.Pool, req *tlw.CopyRequest) error {
+func copyToHelper(ctx context.Context, pool ssh.SSHProvider, req *tlw.CopyRequest) error {
 	// TODO(b/249617502): Add greater validation for the address here.
 	//
 	// Based on reading the code for net.JoinHostPort, net.JoinHostPort assumes that the
@@ -204,7 +204,7 @@ func copyToHelper(ctx context.Context, pool *sshpool.Pool, req *tlw.CopyRequest)
 // the remote machine that needs to be copied to destination on the
 // local machine. The function can handle both, a single file, as well
 // as a single directory, as the source.
-func copyFromHelper(ctx context.Context, pool *sshpool.Pool, req *tlw.CopyRequest, isDir bool) error {
+func copyFromHelper(ctx context.Context, pool ssh.SSHProvider, req *tlw.CopyRequest, isDir bool) error {
 	if err := validateInputParams(ctx, pool, req); err != nil {
 		return errors.Annotate(err, "copy from helper").Err()
 	}
@@ -296,7 +296,7 @@ func copyFromHelper(ctx context.Context, pool *sshpool.Pool, req *tlw.CopyReques
 	return nil
 }
 
-func validateInputParams(ctx context.Context, pool *sshpool.Pool, req *tlw.CopyRequest) error {
+func validateInputParams(ctx context.Context, pool ssh.SSHProvider, req *tlw.CopyRequest) error {
 	if pool == nil {
 		return errors.New("validate input params: ssh pool is not initialized")
 	} else if req.Resource == "" {

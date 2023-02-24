@@ -21,7 +21,6 @@ import (
 	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/internal/rpm"
 	"infra/cros/recovery/tlw"
-	"infra/libs/sshpool"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
 )
 
@@ -60,7 +59,7 @@ const (
 type tlwClient struct {
 	csaClient CSAClient
 	ufsClient UFSClient
-	sshPool   *sshpool.Pool
+	sshPool   ssh.SSHProvider
 	// Cache received devices from inventory
 	devices   map[string]*tlw.Dut
 	hostTypes map[string]hostType
@@ -75,7 +74,7 @@ func New(ufs UFSClient, csac CSAClient, sshKeyPaths []string) (tlw.Access, error
 	c := &tlwClient{
 		ufsClient:     ufs,
 		csaClient:     csac,
-		sshPool:       sshpool.New(ssh.SSHConfig(sshKeyPaths)),
+		sshPool:       ssh.NewProvider(ssh.SSHConfig(sshKeyPaths)),
 		devices:       make(map[string]*tlw.Dut),
 		hostTypes:     make(map[string]hostType),
 		hostToParents: make(map[string]string),
@@ -88,7 +87,7 @@ func New(ufs UFSClient, csac CSAClient, sshKeyPaths []string) (tlw.Access, error
 func (c *tlwClient) Close(ctx context.Context) error {
 	log.Debugf(ctx, "Starting closing client..")
 	if err := c.sshPool.Close(); err != nil {
-		return errors.Annotate(err, "tlw client").Err()
+		return errors.Annotate(err, "close tlw client").Err()
 	}
 	return nil
 }

@@ -16,17 +16,17 @@ import (
 	"infra/cros/recovery/dev"
 	"infra/cros/recovery/docker"
 	"infra/cros/recovery/internal/localtlw/localproxy"
+	"infra/cros/recovery/internal/localtlw/ssh"
 	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/logger/metrics"
 	"infra/cros/recovery/tlw"
-	"infra/libs/sshpool"
 )
 
 // StartServodRequest holds data to start servod container.
 type StartServodRequest struct {
 	Host    string
 	Options *tlw.ServodOptions
-	SSHPool *sshpool.Pool
+	SSHPool ssh.SSHProvider
 	// Containers info.
 	ContainerName    string
 	ContainerNetwork string

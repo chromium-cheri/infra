@@ -19,7 +19,6 @@ import (
 	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/logger/metrics"
 	"infra/cros/recovery/tlw"
-	"infra/libs/sshpool"
 )
 
 const (
@@ -38,7 +37,7 @@ const (
 )
 
 // getServodStatus return status of servod daemon on the servo-host.
-func getServodStatus(ctx context.Context, servodHost string, servoPort int32, pool *sshpool.Pool) (status, error) {
+func getServodStatus(ctx context.Context, servodHost string, servoPort int32, pool ssh.SSHProvider) (status, error) {
 	r := ssh.Run(ctx, pool, servodHost, fmt.Sprintf("status servod PORT=%d", servoPort))
 	if r.ExitCode == 0 {
 		if strings.Contains(strings.ToLower(r.Stdout), "start/running") {
@@ -54,7 +53,7 @@ func getServodStatus(ctx context.Context, servodHost string, servoPort int32, po
 }
 
 // startServod starts servod daemon on servo-host.
-func startServod(ctx context.Context, servodHost string, servoPort int32, params []string, pool *sshpool.Pool) error {
+func startServod(ctx context.Context, servodHost string, servoPort int32, params []string, pool ssh.SSHProvider) error {
 	log.Infof(ctx, "Start servod with %v", params)
 	cmd := strings.Join(append([]string{"start", "servod"}, params...), " ")
 	if r := ssh.Run(ctx, pool, servodHost, cmd); r.ExitCode != 0 {
@@ -73,7 +72,7 @@ func startServod(ctx context.Context, servodHost string, servoPort int32, params
 	return nil
 }
 
-func stopServod(ctx context.Context, servodHost string, servoPort int32, pool *sshpool.Pool) error {
+func stopServod(ctx context.Context, servodHost string, servoPort int32, pool ssh.SSHProvider) error {
 	r := ssh.Run(ctx, pool, servodHost, fmt.Sprintf("stop servod PORT=%d", servoPort))
 	if r.ExitCode != 0 {
 		log.Debugf(ctx, "stop servod: %s", r.Stderr)

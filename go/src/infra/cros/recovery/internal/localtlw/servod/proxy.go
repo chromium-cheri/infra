@@ -7,13 +7,12 @@ package servod
 import (
 	"context"
 	"fmt"
+	"infra/cros/recovery/internal/localtlw/ssh"
 	"io"
 	"net"
 	"sync"
 
 	"go.chromium.org/luci/common/errors"
-
-	"infra/libs/sshpool"
 )
 
 // proxy holds info to perform proxy confection to servod daemon.
@@ -36,7 +35,7 @@ const (
 // newProxy creates a new proxy with forward from remote to local host.
 // Function is using a goroutine to listen and handle each incoming connection.
 // Initialization of proxy is going asynchronous after return proxy instance.
-func newProxy(ctx context.Context, pool *sshpool.Pool, host string, remotePort int32, errFuncs ...func(error)) (*proxy, error) {
+func newProxy(ctx context.Context, pool ssh.SSHProvider, host string, remotePort int32, errFuncs ...func(error)) (*proxy, error) {
 	remoteAddr := fmt.Sprintf(remoteAddrFmt, remotePort)
 	connFunc := func() (net.Conn, error) {
 		conn, err := pool.GetContext(ctx, host)
@@ -45,7 +44,7 @@ func newProxy(ctx context.Context, pool *sshpool.Pool, host string, remotePort i
 		}
 		defer func() { pool.Put(host, conn) }()
 		// Establish connection with remote server.
-		return conn.Dial("tcp", remoteAddr)
+		return conn.Client().Dial("tcp", remoteAddr)
 	}
 	// Create listener for local port.
 	local, err := net.Listen("tcp", localAddr)

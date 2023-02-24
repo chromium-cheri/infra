@@ -16,17 +16,17 @@ import (
 
 	"infra/cros/recovery/docker"
 	"infra/cros/recovery/internal/localtlw/localproxy"
+	"infra/cros/recovery/internal/localtlw/ssh"
 	"infra/cros/recovery/internal/localtlw/xmlrpc"
 	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/tlw"
-	"infra/libs/sshpool"
 )
 
 // ServodCallRequest holds data to call servod daemon.
 type ServodCallRequest struct {
 	Host    string
 	Options *tlw.ServodOptions
-	SSHPool *sshpool.Pool
+	SSHPool ssh.SSHProvider
 	// Containers info.
 	ContainerName string
 	// Call info.
