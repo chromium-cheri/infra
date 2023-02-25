@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "facbcf4a_0fa5089c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-02-25T02:30:58Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "94880827afecdf1bcc86b6f5d1f43ce92d6b0b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "455c8ff6_4971bf11",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/devboard/update_devboard_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-02-25T02:30:58Z",
+      "side": 1,
+      "message": "no need to annotate, you already return a meaningful error msg in IsDevboard()",
+      "range": {
+        "startLine": 96,
+        "startChar": 9,
+        "endLine": 96,
+        "endChar": 67
+      },
+      "revId": "94880827afecdf1bcc86b6f5d1f43ce92d6b0b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
