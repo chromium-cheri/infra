@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a8a6f08_cfc4f62d",
+        "filename": "go/src/infra/libs/vmlab/api/instance.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1137124
+      },
+      "writtenOn": "2023-02-25T15:31:06Z",
+      "side": 1,
+      "message": "This would assert the assumption that VmInstance must be provided by GCE and breaks the promise the identifier is unique among all configs.\n\nMaybe we can encode the info into name so it is transparent to caller.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 18
+      },
+      "revId": "43188fdbb0127893edad5f9d57b1133068aa0afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
