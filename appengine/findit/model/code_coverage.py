@@ -84,6 +84,16 @@ class PresubmitCoverageData(ndb.Model):
   # files modified by this CL.
   data_unit = ndb.JsonProperty(indexed=False, compressed=True, required=False)
 
+  # A list of file level coverage data for all the source files modified by the
+  # this CL, based on coverage data collected from builders using RTS
+  data_rts = ndb.JsonProperty(indexed=False, compressed=True, required=False)
+
+  # A list of file level coverage data (unit tests only) for all the source
+  # files modified by this CL,  based on coverage data collected from
+  # builders using RTS
+  data_unit_rts = ndb.JsonProperty(
+      indexed=False, compressed=True, required=False)
+
   # Coverage percentages(overall) of all executable lines of the files.
   absolute_percentages = ndb.LocalStructuredProperty(
       CoveragePercentage, indexed=False, repeated=True)
@@ -102,6 +112,16 @@ class PresubmitCoverageData(ndb.Model):
   incremental_percentages_unit = ndb.LocalStructuredProperty(
       CoveragePercentage, indexed=False, repeated=True)
 
+  # Coverage percentages(overall) of all executable lines of the files,
+  # based on coverage data collected from builders using RTS
+  absolute_percentages_rts = ndb.LocalStructuredProperty(
+      CoveragePercentage, indexed=False, repeated=True)
+
+  # Coverage percentages(unit) of all executable lines of the files,
+  # based on coverage data collected from builders using RTS
+  absolute_percentages_unit_rts = ndb.LocalStructuredProperty(
+      CoveragePercentage, indexed=False, repeated=True)
+
   # If assigned, represents the patchset number from which this coverage data is
   # generated, and it specifically refers to the scenario where coverage data
   # are shared between equivalent patchsets, such as trivial-rebase.
@@ -112,12 +132,6 @@ class PresubmitCoverageData(ndb.Model):
 
   # Timestamp this coverage report was last updated.
   update_timestamp = ndb.DateTimeProperty(auto_now=True)
-
-  # number of times `data` field gets updated
-  times_updated = ndb.IntegerProperty(required=False, default=0)
-
-  # number of times `data_unit` field gets updated
-  times_updated_unit = ndb.IntegerProperty(required=False, default=0)
 
   @classmethod
   def _CreateKey(cls, server_host, change, patchset):
@@ -130,15 +144,22 @@ class PresubmitCoverageData(ndb.Model):
              patchset,
              data=None,
              data_unit=None,
+             data_rts=None,
+             data_unit_rts=None,
              project=None):
-    assert data or data_unit, "Atleast one of data/data_unit must be specified."
     key = cls._CreateKey(server_host, change, patchset)
     cl_patchset = CLPatchset(
         server_host=server_host,
         project=project,
         change=change,
         patchset=patchset)
-    return cls(key=key, cl_patchset=cl_patchset, data=data, data_unit=data_unit)
+    return cls(
+        key=key,
+        cl_patchset=cl_patchset,
+        data=data,
+        data_unit=data_unit,
+        data_rts=data_rts,
+        data_unit_rts=data_unit_rts)
 
   @classmethod
   def Get(cls, server_host, change, patchset):
