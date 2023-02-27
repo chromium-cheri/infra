@@ -173,6 +173,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c0f6d50_da94bd61",
+        "filename": "recipes/recipe_modules/infra_checkout/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-27T06:08:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13f6999c_3e4d4eaa",
+      "range": {
+        "startLine": 80,
+        "startChar": 35,
+        "endLine": 80,
+        "endChar": 48
+      },
+      "revId": "4f1606eba4db58bf9c567e323c6a7de308eb4476",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9cbf9676_62371eb6",
