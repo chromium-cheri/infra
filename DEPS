@@ -11,6 +11,7 @@ vars = {
   # This package is an awful way to distribute software, so if you see an
   # opportunity to kill it, please do so.
   "infra_env_python": "python",
+  "run_py2_deps": True,
 }
 
 deps = {
@@ -133,6 +134,7 @@ hooks = [
 
   {
     "pattern": ".",
+    "condition": "run_py2_deps",
     "action": [
       Var("infra_env_python"), "-u", "./infra/bootstrap/bootstrap.py",
       "--deps_file", "infra/bootstrap/deps.pyl", "infra/ENV"
@@ -153,6 +155,7 @@ hooks = [
   },
   {
     "pattern": ".",
+    "condition": "run_py2_deps",
     "action": [
       "python", "-u", "-m", "pip", "install", "--no-deps", "--require-hashes",
       "-t", "./infra/appengine/monorail/lib",
