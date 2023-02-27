@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "205e35be_2ff296d8",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-27T20:28:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5949a1b5_257b7612",
+      "range": {
+        "startLine": 128,
+        "startChar": 25,
+        "endLine": 128,
+        "endChar": 31
+      },
+      "revId": "3c902ba05c62330c531904b1b25eece5e0ded5a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b66e3472_94e471ca",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-27T19:54:56Z",
       "side": 1,
       "message": "Delete",
+      "range": {
+        "startLine": 131,
+        "startChar": 25,
+        "endLine": 131,
+        "endChar": 31
+      },
+      "revId": "3c902ba05c62330c531904b1b25eece5e0ded5a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28c2c04c_f07ac676",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-27T20:28:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b66e3472_94e471ca",
       "range": {
         "startLine": 131,
         "startChar": 25,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "613fbd2d_a4fc7ceb",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/servod_call.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-27T20:28:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0fdd837_15f8f575",
+      "range": {
+        "startLine": 92,
+        "startChar": 25,
+        "endLine": 92,
+        "endChar": 31
+      },
+      "revId": "3c902ba05c62330c531904b1b25eece5e0ded5a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86956dd3_0d5e921d",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-02-27T19:54:56Z",
       "side": 1,
       "message": "Delete",
+      "range": {
+        "startLine": 95,
+        "startChar": 25,
+        "endLine": 95,
+        "endChar": 31
+      },
+      "revId": "3c902ba05c62330c531904b1b25eece5e0ded5a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4d811ce_0bc92646",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/servod_call.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-27T20:28:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86956dd3_0d5e921d",
       "range": {
         "startLine": 95,
         "startChar": 25,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d9389d6_ab328e0b",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-27T20:28:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39f69a86_ca1a3af2",
+      "range": {
+        "startLine": 85,
+        "startChar": 25,
+        "endLine": 85,
+        "endChar": 31
+      },
+      "revId": "3c902ba05c62330c531904b1b25eece5e0ded5a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09c4b206_5b6bf39e",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-02-27T19:54:56Z",
       "side": 1,
       "message": "Delete",
+      "range": {
+        "startLine": 88,
+        "startChar": 25,
+        "endLine": 88,
+        "endChar": 31
+      },
+      "revId": "3c902ba05c62330c531904b1b25eece5e0ded5a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bc91a92_1f54b4fe",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-27T20:28:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09c4b206_5b6bf39e",
       "range": {
         "startLine": 88,
         "startChar": 25,
