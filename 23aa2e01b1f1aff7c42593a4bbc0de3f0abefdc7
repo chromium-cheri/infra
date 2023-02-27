@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cd81b57_d676de28",
+        "filename": "appengine/findit/model/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-02-27T21:00:42Z",
+      "side": 1,
+      "message": "Why does rts data need to be in its own set? Could we have a flag instead like is_rts and use data and retain usage of data_unit to distinguish the results?",
+      "range": {
+        "startLine": 89,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 10
+      },
+      "revId": "23aa2e01b1f1aff7c42593a4bbc0de3f0abefdc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
