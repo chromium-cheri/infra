@@ -22,6 +22,30 @@
       },
       "revId": "23aa2e01b1f1aff7c42593a4bbc0de3f0abefdc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09b71157_da93fd48",
+        "filename": "appengine/findit/model/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2023-02-27T23:57:12Z",
+      "side": 1,
+      "message": "Data for presubmit coverage is stored at per patchset level. This means there exists only one entity for a (cl_number, patchset) tuple. Keeping a separate entity for rts will break this invariant, and we don\u0027t want to do that because it will result in a significant churn in our apis, data export pipelines and dashboards",
+      "parentUuid": "2cd81b57_d676de28",
+      "range": {
+        "startLine": 89,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 10
+      },
+      "revId": "23aa2e01b1f1aff7c42593a4bbc0de3f0abefdc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
