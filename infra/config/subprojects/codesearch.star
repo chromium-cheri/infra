@@ -22,6 +22,23 @@ luci.bucket(
     ],
 )
 
+# Shadow bucket of `codesearch`, for led builds.
+luci.bucket(
+    name = "codesearch.shadow",
+    shadows = "codesearch",
+    constraints = luci.bucket_constraints(
+        pools = ["luci.infra.codesearch"],
+        service_accounts = ["infra-codesearch@chops-service-accounts.iam.gserviceaccount.com"],
+    ),
+    bindings = [
+        luci.binding(
+            roles = "role/buildbucket.creator",
+            groups = ["flex-try-led-users", "mdb/chrome-troopers", "google/luci-task-force@google.com"],
+        ),
+    ],
+    dynamic = True,
+)
+
 luci.realm(name = "pools/codesearch")
 
 led.users(
