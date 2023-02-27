@@ -567,6 +567,14 @@ def GenTests(api):
           retcode=1)
   )
 
+  yield (api.test('ci-infra-internal-bot_update-failure-recovery') +
+         api.properties(
+             mode=PROPERTIES.MODE_CI,
+             project=PROPERTIES.PROJECT_INFRA_INTERNAL,
+             infra='prod',
+             manifests=['infra_internal/build/images/daily'],
+         ) + api.step_data('bot_update', retcode=1))
+
   yield (
       api.test('bad-props') +
       api.properties(mode=0)
