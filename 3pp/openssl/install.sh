@@ -31,6 +31,17 @@ PREFIX="$1"
 ARGS="-DNO_GETENTROPY=1"
 
 case $_3PP_PLATFORM in
+  windows-*)
+    PTHREAD=""
+    PERL="perl.bat"
+    ;;
+  *)
+    PTHREAD="-lpthread"
+    PERL="perl"
+    ;;
+esac
+
+case $_3PP_PLATFORM in
   mac-amd64)
     TARGET=darwin64-x86_64-cc
     ;;
@@ -43,17 +54,34 @@ case $_3PP_PLATFORM in
   linux-*)
     TARGET="linux-${CROSS_TRIPLE%%-*}"
     ;;
+  windows-amd64)
+    TARGET="VC-WIN64A"
+    ;;
+  windows-386)
+    TARGET="VC-WIN32"
+    ;;
   *)
     echo IDKWTF
     exit 1
     ;;
 esac
 
-perl Configure -lpthread --prefix="$PREFIX" --cross-compile-prefix= \
+${PERL} Configure $PTHREAD --prefix="$PREFIX" --cross-compile-prefix= \
   no-shared $ARGS "$TARGET"
 
-make -j "$(nproc)"
-make install_sw
+case $_3PP_PLATFORM in
+  windows-*)
+    nmake
+    nmake test
+    nmake install_sw
+    ;;
+  *)
+    make -j "$(nproc)"
+    make test
+    make install_sw
+    ;;
+esac
+
 # pkg-config will have the original build prefix, which is not useful
 # for relocatable packages. Remove the configs completely.
 rm -rf $PREFIX/lib/pkgconfig
