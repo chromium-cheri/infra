@@ -16,6 +16,24 @@
       "message": "I am assuming you will send separate CLs to remove this flag from dev and prod configs?",
       "revId": "160ef86649b79a9f987c8e10e9437ce128d3c310",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "991e842e_77229851",
+        "filename": "go/src/infra/unifiedfleet/app/config/config.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-02-27T19:12:30Z",
+      "side": 0,
+      "message": "Yes, the CL for dev is here: crrev.com/i/5516453",
+      "parentUuid": "556fe5a0_4f7ff335",
+      "revId": "160ef86649b79a9f987c8e10e9437ce128d3c310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
