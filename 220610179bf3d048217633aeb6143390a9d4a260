@@ -33,6 +33,24 @@
       "message": "Infra imports typically are placed at the last.",
       "revId": "220610179bf3d048217633aeb6143390a9d4a260",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d12c09a_dad71214",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/proxy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-02-27T17:23:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60d0c98f_2fcb3c18",
+      "revId": "220610179bf3d048217633aeb6143390a9d4a260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
