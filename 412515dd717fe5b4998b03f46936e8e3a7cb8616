@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d62870de_6aac311b",
+        "filename": "build/packages/rts-suite-analysis.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-27T18:45:16Z",
+      "side": 1,
+      "message": "Consider naming it \"chromium/rts/\u003csomething\u003e\" (`chromium/rts/rts-suite-analysis/${platform}`?) since there\u0027s already prefix for rst: https://chrome-infra-packages.appspot.com/p/chromium/rts",
+      "range": {
+        "startLine": 1,
+        "startChar": 9,
+        "endLine": 1,
+        "endChar": 48
+      },
+      "revId": "412515dd717fe5b4998b03f46936e8e3a7cb8616",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
