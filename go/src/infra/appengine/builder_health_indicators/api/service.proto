@@ -1,0 +1,25 @@
+// Copyright 2019 The LUCI Authors. All rights reserved.
+// Use of this source code is governed under the Apache License, Version 2.0
+// that can be found in the LICENSE file.
+
+syntax = "proto3";
+
+package builder_health_indicators;
+
+option go_package = "infra/appengine/builder_health_indicators/api";
+
+service BuilderHealthIndicators {
+  // Generate health for all builders based on recent data
+  rpc GenerateHealth(GenerateHealthRequest) returns (GenerateHealthResponse);
+}
+
+message GenerateHealthRequest {
+  // The day to calculate health for. Defaults to today.
+  // Dates should be specified in YYYY-MM-DD format
+  optional string start_date = 1;
+}
+
+message GenerateHealthResponse {
+  // Errors that occurred in the processing of health data
+  repeated string errors = 1;
+}

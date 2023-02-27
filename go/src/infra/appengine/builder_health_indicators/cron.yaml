@@ -1,0 +1,4 @@
+cron:
+- description: Generate health indicators
+  url: /prpc/builder_health_indicators.BuilderHealthIndicators/GenerateHealth
+  schedule: every 24 hours

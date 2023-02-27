@@ -1,0 +1,9 @@
+runtime: go119
+
+handlers:
+- url: /builder_health_indicators.BuilderHealthIndicators/.*
+  script: auto
+  secure: always
+- url: /prpc/.*
+  secure: always
+  script: auto
