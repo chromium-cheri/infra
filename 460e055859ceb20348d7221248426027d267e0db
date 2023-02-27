@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d03f9390_9071486e",
+        "filename": "infra/config/main.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-27T23:59:50Z",
+      "side": 1,
+      "message": "IMO this is probably too wide? But a bug to tighten it (redirect to another pool) sounds good to me",
+      "parentUuid": "c2459662_dd8c46d4",
+      "range": {
+        "startLine": 128,
+        "startChar": 18,
+        "endLine": 128,
+        "endChar": 31
+      },
+      "revId": "460e055859ceb20348d7221248426027d267e0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "16c2d2c6_05a86acd",
         "filename": "infra/config/main.star",
         "patchSetId": 1
@@ -125,6 +149,30 @@
       "side": 1,
       "message": "flex-ci-led-users includes chrome troopers",
       "parentUuid": "33775d7b_c150fcf3",
+      "range": {
+        "startLine": 134,
+        "startChar": 22,
+        "endLine": 134,
+        "endChar": 26
+      },
+      "revId": "460e055859ceb20348d7221248426027d267e0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c1f0c90_c3aee8ed",
+        "filename": "infra/config/main.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-27T23:59:50Z",
+      "side": 1,
+      "message": "Right, I\u0027m saying it\u0027s possibly too broad currently",
+      "parentUuid": "21ace812_bdd81e3e",
       "range": {
         "startLine": 134,
         "startChar": 22,

@@ -16,6 +16,23 @@
       "message": "codesearch lgtm",
       "revId": "f292be516abe7f78cdfb6a7461acfe6c1c80e012",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42ea2984_396aa4ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-27T23:59:50Z",
+      "side": 1,
+      "message": "Don\u0027t block on me, this seems fine (to shift away from raw swarming pool access)",
+      "revId": "f292be516abe7f78cdfb6a7461acfe6c1c80e012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
