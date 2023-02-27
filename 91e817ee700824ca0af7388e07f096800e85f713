@@ -34,6 +34,24 @@
       "parentUuid": "9f2d8a5b_6ecb2a8c",
       "revId": "91e817ee700824ca0af7388e07f096800e85f713",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f22351a_18dbc671",
+        "filename": "go/src/infra/build/siso/build/deps_log.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-27T05:09:39Z",
+      "side": 1,
+      "message": "I think it\u0027s not good use of errors.Join.\nwhen it got Write error, Close error would not be meaningful enough.\nUsing errors.Join here would just make error handling difficult, I think.\n\nerrors.Join would be useful for scatter-gathering style of process, but would not be suitable for such serialized process like this.",
+      "parentUuid": "2f27c5d8_baa0ce41",
+      "revId": "91e817ee700824ca0af7388e07f096800e85f713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
