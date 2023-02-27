@@ -222,6 +222,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2afb0e7_88c17bd7",
+        "filename": "go/src/infra/libs/cipkg/buildcontext.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-02-27T04:47:57Z",
+      "side": 1,
+      "message": "Well, we probably shouldn\u0027t ignore errors returned by DecRef(). Handled it properly.",
+      "parentUuid": "3cea96d2_df77ad84",
+      "range": {
+        "startLine": 126,
+        "startChar": 1,
+        "endLine": 126,
+        "endChar": 7
+      },
+      "revId": "0719824505414cc2fcda1464ac6aaa69acb4231c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7816eddb_f88bc92c",
