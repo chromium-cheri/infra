@@ -16,6 +16,24 @@
       "message": "@ukai@google.com\n\nWhy do we need to have both cmdhash and action digest here?",
       "revId": "1c1160874f4ef6c8b4110f5ffda89a5566502197",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f702a98_9ace91bb",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-27T06:38:27Z",
+      "side": 1,
+      "message": "cmdhash is hash of command line only.\nit is used to check if output is clean or dirty and need to run the command again in incremental build.  If cmdhash differs, need to run the command to update the output. (it is similar with the hash stored in .ninja_log)\nhttps://chrome-internal.googlesource.com/infra/infra_internal/+/refs/heads/main/go/src/infra_internal/experimental/siso/build/builder.go#790\n\naction digest contains input root digest too that generated this file.\nit is used to check if output needs to update on the fs.\nhttps://chrome-internal.googlesource.com/infra/infra_internal/+/refs/heads/main/go/src/infra_internal/experimental/siso/build/cache.go#149\nIt is also useful to check/debug action (with `recall` subcommand).",
+      "parentUuid": "2061747a_dbd6e953",
+      "revId": "1c1160874f4ef6c8b4110f5ffda89a5566502197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
