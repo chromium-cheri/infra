@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9fdb61d_a26a3266",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-27T03:40:35Z",
+      "side": 1,
+      "message": "it requires MPA (needs approval of chrome-infra-ninjas?)",
+      "parentUuid": "ae7fe3a7_e78a178b",
+      "revId": "4f1606eba4db58bf9c567e323c6a7de308eb4476",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3c091cd_892b65b3",
