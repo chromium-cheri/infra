@@ -34,6 +34,24 @@
       "parentUuid": "80aa2f04_80e54fdb",
       "revId": "2edad5a37445b9929605f7417c74ecaee1d3a6d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6502ea5f_136b67a3",
+        "filename": "go/src/infra/vm_leaser/server/server.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-02-27T22:00:30Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "1fd04a1f_46620317",
+      "revId": "2edad5a37445b9929605f7417c74ecaee1d3a6d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
