@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2061747a_dbd6e953",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-27T06:20:13Z",
+      "side": 1,
+      "message": "@ukai@google.com\n\nWhy do we need to have both cmdhash and action digest here?",
+      "revId": "1c1160874f4ef6c8b4110f5ffda89a5566502197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
