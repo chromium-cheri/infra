@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "654c1cdf_6e629b81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366833
+      },
+      "writtenOn": "2023-02-27T04:18:25Z",
+      "side": 1,
+      "message": "Prakhar, could you call `update_depot_tools` and try again?\n\nOr, alternatively, could you call `yapf --version` and let me know what it outputs? Thanks!",
+      "revId": "518aedf915c9052af1cee955105f88ddb349ddaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
