@@ -151,6 +151,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13f6999c_3e4d4eaa",
+        "filename": "recipes/recipe_modules/infra_checkout/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-27T05:27:29Z",
+      "side": 1,
+      "message": "I see, could you make link to the bug to TODO comment to fix this in bot_update recipe_module and remove this error handling after that?\nI think that is better place to fix this kind of issue.",
+      "parentUuid": "b64a826d_8f58b53e",
+      "range": {
+        "startLine": 80,
+        "startChar": 35,
+        "endLine": 80,
+        "endChar": 48
+      },
+      "revId": "4f1606eba4db58bf9c567e323c6a7de308eb4476",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9cbf9676_62371eb6",
         "filename": "recipes/recipe_modules/infra_checkout/examples/ci.py",
         "patchSetId": 3
