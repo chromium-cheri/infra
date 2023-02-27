@@ -16,6 +16,98 @@
       "message": "+ sokcevic@, could you take a look at the codesearch part of change?",
       "revId": "460e055859ceb20348d7221248426027d267e0db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d706e4a9_3eeec7a7",
+        "filename": "infra/config/main.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-27T20:33:57Z",
+      "side": 1,
+      "message": "do we really want users to have access to this pool? Shouldn\u0027t it be a different one? Or is this just reflecting status quo and needs a bug to fix?",
+      "range": {
+        "startLine": 128,
+        "startChar": 18,
+        "endLine": 128,
+        "endChar": 31
+      },
+      "revId": "460e055859ceb20348d7221248426027d267e0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16c2d2c6_05a86acd",
+        "filename": "infra/config/main.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-27T20:33:57Z",
+      "side": 1,
+      "message": "same question",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 95
+      },
+      "revId": "460e055859ceb20348d7221248426027d267e0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33775d7b_c150fcf3",
+        "filename": "infra/config/main.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-27T20:33:57Z",
+      "side": 1,
+      "message": "maybe this should be chrome troopers at least?",
+      "range": {
+        "startLine": 134,
+        "startChar": 22,
+        "endLine": 134,
+        "endChar": 26
+      },
+      "revId": "460e055859ceb20348d7221248426027d267e0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbfc6438_d49382c8",
+        "filename": "infra/config/main.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-27T20:33:57Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 202,
+        "startChar": 18,
+        "endLine": 202,
+        "endChar": 22
+      },
+      "revId": "460e055859ceb20348d7221248426027d267e0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
