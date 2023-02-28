@@ -16,6 +16,24 @@
       "message": "to change return value in defer, need to use output parameter name\ne.g.\n\nfunc (d SharedDepsLog) Record(ctx context.Context, output string, cmdhash []byte, deps []string) (ok bool, err error) {\n\notherwise, this assignment does no effect.",
       "revId": "e5fc3a9758d0fd11a71733459b4aeadb16e0984d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ac4247b_bdf376cc",
+        "filename": "go/src/infra/build/siso/build/deps_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-28T07:42:09Z",
+      "side": 1,
+      "message": "https://go.dev/ref/spec#Defer_statements\n\nif the deferred function is a function literal and the surrounding function has named result parameters that are in scope within the literal, the deferred function may access and modify the result parameters before they are returned.",
+      "parentUuid": "b5d1086c_490d6b3a",
+      "revId": "e5fc3a9758d0fd11a71733459b4aeadb16e0984d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
