@@ -72,9 +72,7 @@ func (d SharedDepsLog) Record(ctx context.Context, output string, cmdhash []byte
 	defer func() {
 		if e := wr.Close(); e != nil {
 			ok = false
-			// TODO(b/269974751): use errors.Join(err, e) to not dismiss err from wr.Write().
-			// https://pkg.go.dev/errors@go1.20#Join
-			err = e
+			err = errors.Join(err, e)
 		}
 	}()
 	for len(buf) > 0 {
