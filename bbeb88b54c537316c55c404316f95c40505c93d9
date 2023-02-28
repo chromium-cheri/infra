@@ -18,6 +18,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16b20c17_f6eeb4c1",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-02-28T22:30:18Z",
+      "side": 1,
+      "message": "git docs¹ aren\u0027t very explicit about it, but this takes a branch name without the refs/heads/ prefix. Given we\u0027re calling the proto field \"GoBranch\", I\u0027ll drop the prefix. If we want to support specifying something other than branches later, we can replace the GoBranch field with something appropriate and well specified.\n\n¹ https://git-scm.com/docs/git-clone#Documentation/git-clone.txt---branchltnamegt",
+      "range": {
+        "startLine": 392,
+        "startChar": 78,
+        "endLine": 392,
+        "endChar": 84
+      },
+      "revId": "bbeb88b54c537316c55c404316f95c40505c93d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0e0e921_dec7145c",
@@ -31,6 +54,30 @@
       "writtenOn": "2023-02-28T22:10:31Z",
       "side": 1,
       "message": "nit: file?",
+      "range": {
+        "startLine": 397,
+        "startChar": 37,
+        "endLine": 397,
+        "endChar": 43
+      },
+      "revId": "bbeb88b54c537316c55c404316f95c40505c93d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9990eab2_ed5f41e4",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-02-28T22:30:18Z",
+      "side": 1,
+      "message": "Thanks, done.",
+      "parentUuid": "a0e0e921_dec7145c",
       "range": {
         "startLine": 397,
         "startChar": 37,
