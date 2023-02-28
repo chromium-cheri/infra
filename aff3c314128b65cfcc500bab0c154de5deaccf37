@@ -269,6 +269,24 @@
       "message": "I also spotted that we should only write the version file for project \u003d\u003d \"go\" case, not other repos. Done.",
       "revId": "aff3c314128b65cfcc500bab0c154de5deaccf37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "886fca88_c2fafe7b",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-02-28T22:10:31Z",
+      "side": 1,
+      "message": "good catch!",
+      "parentUuid": "2e1a90be_c36ad99c",
+      "revId": "aff3c314128b65cfcc500bab0c154de5deaccf37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
