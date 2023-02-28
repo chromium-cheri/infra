@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34be1ae8_9bbe5182",
+        "filename": "go/src/infra/cros/internal/buildbucket/poll_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2023-02-28T23:57:11Z",
+      "side": 1,
+      "message": "Does this fail if the number of calls is higher or lower than expected?",
+      "range": {
+        "startLine": 84,
+        "startChar": 9,
+        "endLine": 84,
+        "endChar": 17
+      },
+      "revId": "6aab657cb0f61ee52c44820fe5b135892fa75738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
