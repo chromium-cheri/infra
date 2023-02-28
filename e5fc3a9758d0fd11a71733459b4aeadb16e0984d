@@ -34,6 +34,24 @@
       "parentUuid": "b5d1086c_490d6b3a",
       "revId": "e5fc3a9758d0fd11a71733459b4aeadb16e0984d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3064031f_d0290f5b",
+        "filename": "go/src/infra/build/siso/build/deps_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-02-28T07:45:32Z",
+      "side": 1,
+      "message": "Oh, I didn\u0027t know that. I confirmed the behavior.\nThanks!",
+      "parentUuid": "b5d1086c_490d6b3a",
+      "revId": "e5fc3a9758d0fd11a71733459b4aeadb16e0984d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
