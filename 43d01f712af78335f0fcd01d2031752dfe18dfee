@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e27292d9_55b173cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-28T09:11:55Z",
+      "side": 1,
+      "message": "This is a very large CL to review.\n\nI understand our main priority is to understand the code to +1, with larger CLs this goal becomes quite hard particularly as it seems like this package consists of many components that need to work together.\n\nWhile I understand the overall purpose of the package, I\u0027m finding it difficult to build a mental model so far.\n\nMaybe trying to understand this CL by reading each component individually is not the right approach?",
+      "revId": "43d01f712af78335f0fcd01d2031752dfe18dfee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "20b1133d_c591e687",
         "filename": "go/src/infra/build/siso/hashfs/fs.go",
         "patchSetId": 5
