@@ -45,6 +45,30 @@
       },
       "revId": "b805008a922ff4fb7ee9cc2995cf8c3d7c390c7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d0c026d_a95c7ebc",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-28T23:43:10Z",
+      "side": 1,
+      "message": "op func may return error only (e.g. mkdir), so I  think it\u0027s not good use of generics here.\n\nwe might want to add a type that wraps i/o op with metrics\n(e.g.\n type monitored struct {\n    m *iometrics.IOMetrics\n }\n func (m *monitored) Lstat(fname string) (fs.FileInfo, error) {\n    fi, err :\u003d os.Lstat(fname)\n    m.m.OpDone(err)\n    return fi, err\n }\n ..\n)\nand prevent from using os\u0027s funcs, , but it would be just nice-to-do, so file a bug and leave it as is.",
+      "parentUuid": "4d1dd6c3_91bff899",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 15
+      },
+      "revId": "b805008a922ff4fb7ee9cc2995cf8c3d7c390c7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
