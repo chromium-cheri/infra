@@ -34,6 +34,24 @@
       "parentUuid": "55d89934_f0bf1e5c",
       "revId": "097496fa5e75303af761dc64f5528425e21cdfc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b48165e_3626b134",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2023-02-28T17:12:53Z",
+      "side": 1,
+      "message": "From chat, it sound like conductor is mostly focused on retrying builds, which isn\u0027t applicable in this context. I\u0027ll go ahead with this CL.",
+      "parentUuid": "3a5eb648_d274db4f",
+      "revId": "097496fa5e75303af761dc64f5528425e21cdfc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
