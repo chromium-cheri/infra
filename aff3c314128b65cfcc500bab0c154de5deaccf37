@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaf8182c_5d7edc82",
+        "filename": "go/src/infra/experimental/golangbuild/golangbuildpb/params.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-02-28T21:00:17Z",
+      "side": 1,
+      "message": "I\u0027ll use this as opportunity to learn if there are any unexpected effects if we want to reorder field IDs in our inputs struct, since learning now while this is all just a prototype should be less expensive. Done.",
+      "parentUuid": "5b248970_536a59ac",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 23
+      },
+      "revId": "aff3c314128b65cfcc500bab0c154de5deaccf37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35f9201f_e244a2a6",
@@ -102,6 +126,30 @@
       "writtenOn": "2023-02-24T20:06:33Z",
       "side": 1,
       "message": "huh. I can see that this does in fact work, but it breaks a documented invariant of GitilesCommit, namely that Id is always commit hash.\n\nalso fetchRepoForCI isn\u0027t exactly the best way to do this anyway. we could shallow-clone inputs.GoBranch directly with one command. maybe it\u0027s better then to add a new fetchRepo function like fetchRepoOnBranchHEAD which just does a single `git clone -b inputs.GoBranch --depth 1 ...`?",
+      "range": {
+        "startLine": 181,
+        "startChar": 102,
+        "endLine": 181,
+        "endChar": 121
+      },
+      "revId": "aff3c314128b65cfcc500bab0c154de5deaccf37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "536c1d3b_751a1519",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-02-28T21:00:17Z",
+      "side": 1,
+      "message": "Good suggestion, thanks. This use of fetchRepo (and abuse of Id field) was a bit rushed (this code moved around after I changed direction away from the \"download latest binaries\" experiment). It\u0027s much simpler with a simple dedicated fetchGoRepo helper now. Done.",
+      "parentUuid": "35f9201f_e244a2a6",
       "range": {
         "startLine": 181,
         "startChar": 102,
@@ -135,6 +183,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbd1b933_e8a9af75",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-02-28T21:00:17Z",
+      "side": 1,
+      "message": "Thanks, I\u0027ve applied these and some more improvements. Happy to adjust further.\n\nI tried using \"rebase\" as the term instead of \"cherry-pick\", I think it makes more sense since it ends up testing commit A but rebased on tip of branch. Cherry-picking is just an implementation detail of how it\u0027s done.\n\n(I think it was good to do something and leave improvements to later, since better naming becomes more apparent as we make progress.)",
+      "parentUuid": "29862690_dbdfabe2",
+      "range": {
+        "startLine": 306,
+        "startChar": 18,
+        "endLine": 306,
+        "endChar": 27
+      },
+      "revId": "aff3c314128b65cfcc500bab0c154de5deaccf37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c33ca4e_a7cba7b5",
@@ -154,6 +226,47 @@
         "endLine": 311,
         "endChar": 70
       },
+      "revId": "aff3c314128b65cfcc500bab0c154de5deaccf37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca83efef_89a46354",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-02-28T21:00:17Z",
+      "side": 1,
+      "message": "Yep. I was going to clean these up later, but it\u0027s not hard to take care of now. Done.",
+      "parentUuid": "9c33ca4e_a7cba7b5",
+      "range": {
+        "startLine": 310,
+        "startChar": 0,
+        "endLine": 311,
+        "endChar": 70
+      },
+      "revId": "aff3c314128b65cfcc500bab0c154de5deaccf37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e1a90be_c36ad99c",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-02-28T21:00:17Z",
+      "side": 1,
+      "message": "I also spotted that we should only write the version file for project \u003d\u003d \"go\" case, not other repos. Done.",
       "revId": "aff3c314128b65cfcc500bab0c154de5deaccf37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
