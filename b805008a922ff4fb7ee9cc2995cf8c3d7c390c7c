@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be19b520_164aba6e",
+        "filename": "go/src/infra/build/siso/hashfs/filesystem.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-28T08:28:14Z",
+      "side": 1,
+      "message": "Nit: s/provides/implements?",
+      "range": {
+        "startLine": 16,
+        "startChar": 14,
+        "endLine": 16,
+        "endChar": 22
+      },
+      "revId": "b805008a922ff4fb7ee9cc2995cf8c3d7c390c7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d1dd6c3_91bff899",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-28T08:28:14Z",
+      "side": 1,
+      "message": "I don\u0027t think this is necessarily better, but what do we think about using something like this instead? `func RecordOp[T any](f func() (T, error)) (T, error)` + `fi, err :\u003d m.RecordOp(func() ... { return os.Lstat(fname) })`\n\nLooks like syntax isn\u0027t very nice in golang but creating this pattern could make more explicit this is an op to be recorded?",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 15
+      },
+      "revId": "b805008a922ff4fb7ee9cc2995cf8c3d7c390c7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

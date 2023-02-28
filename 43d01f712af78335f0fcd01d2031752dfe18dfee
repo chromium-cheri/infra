@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63660114_82b033b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-28T08:28:14Z",
+      "side": 1,
+      "message": "Partial review, sending initial comments now",
+      "revId": "43d01f712af78335f0fcd01d2031752dfe18dfee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20b1133d_c591e687",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-28T08:28:14Z",
+      "side": 1,
+      "message": "Do we need doc to describe why we need `entry`?",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 19
+      },
+      "revId": "43d01f712af78335f0fcd01d2031752dfe18dfee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "513ac09e_48704108",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-28T08:28:14Z",
+      "side": 1,
+      "message": "What is this?\n\nThe directory that contains this entry?\n\n`directory is per-directory entry map to reduce mutex contention.` describes why it is necessary but not what it stores?\n\nWhat is the mutex contention being reduced? `mu`?",
+      "range": {
+        "startLine": 69,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 21
+      },
+      "revId": "43d01f712af78335f0fcd01d2031752dfe18dfee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03a1e9d3_39b37a09",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-28T08:28:14Z",
+      "side": 1,
+      "message": "Seems unclear to rely on empty mtime to indicate that updateDir needs to scan for files, as this is not obvious to an unfamiliar reader nor is this behavior documented in the struct?\n\nShould we document this behavior?\n\nWhy do we not use another field to keep track of this eg `namesready bool`?",
+      "range": {
+        "startLine": 125,
+        "startChar": 2,
+        "endLine": 125,
+        "endChar": 54
+      },
+      "revId": "43d01f712af78335f0fcd01d2031752dfe18dfee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "281bafdd_f8ea2001",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-28T08:28:14Z",
+      "side": 1,
+      "message": "Why this check? Possible for mtime to be set by something before e.init is called?\n\nThe only other `e.mtime \u003d` calls I could find are in updateDir and initDir?\n\nOr is it possible to init multiple times e.g. similar to updateDir returning up-to-date?",
+      "range": {
+        "startLine": 153,
+        "startChar": 4,
+        "endLine": 153,
+        "endChar": 19
+      },
+      "revId": "43d01f712af78335f0fcd01d2031752dfe18dfee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb65c02e_63577be6",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-28T08:28:14Z",
+      "side": 1,
+      "message": "Why is this called updateDir if it only mutates e.mtime?",
+      "range": {
+        "startLine": 194,
+        "startChar": 16,
+        "endLine": 194,
+        "endChar": 25
+      },
+      "revId": "43d01f712af78335f0fcd01d2031752dfe18dfee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
