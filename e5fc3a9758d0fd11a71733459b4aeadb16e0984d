@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5d1086c_490d6b3a",
+        "filename": "go/src/infra/build/siso/build/deps_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-02-28T07:38:26Z",
+      "side": 1,
+      "message": "to change return value in defer, need to use output parameter name\ne.g.\n\nfunc (d SharedDepsLog) Record(ctx context.Context, output string, cmdhash []byte, deps []string) (ok bool, err error) {\n\notherwise, this assignment does no effect.",
+      "revId": "e5fc3a9758d0fd11a71733459b4aeadb16e0984d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
