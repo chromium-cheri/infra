@@ -25,4 +25,14 @@ const (
 	CftServiceMetadataServicePortKey       = "SERVICE_PORT"
 	TestDidNotRunErr                       = "Test did not run"
 	CtrCancelingCmdErrString               = "canceling Cmd"
+	DutConnectionPort                      = 22
+	// OS file constants
+	// OWNER: Execute, Read, Write
+	// GROUP: Execute, Read
+	// OTHER: Execute, Read
+	DirPermission = 0755
+	// OWNER: Read, Write
+	// GROUP: Read
+	// OTHER: Read
+	FilePermission = 0644
 )

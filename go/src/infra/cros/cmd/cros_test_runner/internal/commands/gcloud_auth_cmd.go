@@ -29,6 +29,8 @@ func (cmd *GcloudAuthCmd) ExtractDependencies(ctx context.Context,
 	switch sk := ski.(type) {
 	case *data.HwTestStateKeeper:
 		err = cmd.extractDepsFromHwTestStateKeeper(ctx, sk)
+	case *data.LocalTestStateKeeper:
+		err = cmd.extractDepsFromLocalTestStateKeeper(ctx, sk)
 	default:
 		return fmt.Errorf("StateKeeper '%T' is not supported by cmd type %s.", sk, cmd.GetCommandType())
 	}
@@ -48,6 +50,15 @@ func (cmd *GcloudAuthCmd) extractDepsFromHwTestStateKeeper(
 		return fmt.Errorf("Cmd %q missing dependency: DockerKeyFileLocation", cmd.GetCommandType())
 	}
 	cmd.DockerKeyFileLocation = sk.DockerKeyFileLocation
+
+	return nil
+}
+
+func (cmd *GcloudAuthCmd) extractDepsFromLocalTestStateKeeper(
+	ctx context.Context,
+	sk *data.LocalTestStateKeeper) error {
+
+	cmd.DockerKeyFileLocation = ""
 
 	return nil
 }
