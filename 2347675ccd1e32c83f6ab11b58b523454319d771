@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a484de86_29fb6116",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/graph.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-01T07:01:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6bfe68b_f99344c6",
+      "revId": "2347675ccd1e32c83f6ab11b58b523454319d771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abf351ac_261cebea",
@@ -101,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "543e2103_6fcfac47",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/graph.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-01T07:01:47Z",
+      "side": 1,
+      "message": "Ack, I don\u0027t feel strongly about dedup in this case",
+      "parentUuid": "1560bbd5_af7699fa",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 2
+      },
+      "revId": "2347675ccd1e32c83f6ab11b58b523454319d771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3961f028_f0110e11",
@@ -114,6 +156,30 @@
       "writtenOn": "2023-03-01T06:18:24Z",
       "side": 1,
       "message": "returns?",
+      "range": {
+        "startLine": 152,
+        "startChar": 11,
+        "endLine": 152,
+        "endChar": 17
+      },
+      "revId": "2347675ccd1e32c83f6ab11b58b523454319d771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9473dc09_071fdfe8",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/graph.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-01T07:01:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3961f028_f0110e11",
       "range": {
         "startLine": 152,
         "startChar": 11,
