@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd98607b_c516b72d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-01T17:48:33Z",
+      "side": 1,
+      "message": "can I upload it go gerrit?\n\nYes I can. But `git cl upload` will have a presubmit warning:\n```\nRunning Python 3 presubmit upload checks ...\n** Presubmit Warnings: 1 **\nCheck govet (1 files)\nvpython3 /usr/local/google/home/mingkong/cr-infra-go-area/infra/go/env.py vpython3 /usr/local/google/home/mingkong/cr-infra-go-area/infra/go/check.py govet (0.77s) failed\n# infra/cros/cmd/cros-tool-runner/internal/testexec\nvet: ./testexec.go:180:53: t.GetResultDirPath().PathTypo undefined (type *_go.StoragePath has no field or method PathTypo)\n```\n\nwill cq pass?\nNo.\nPresubmit run will fail:\nhttps://cr-buildbucket.appspot.com/build/8787806061191678241\nOther go test will fail as well, but the reason is not obvious to the cause (the typo in our case):\ne.g. https://ci.chromium.org/ui/p/infra/builders/try/infra-try-win/b8787806061191678225/overview",
+      "revId": "b168ffc2a28c897c7f3119dd4ad96a1145473e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
