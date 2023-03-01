@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3767247_cb972cce",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-01T02:42:21Z",
+      "side": 1,
+      "message": "\u003e \"accidently\" is a possible misspelling of \"accidentally\".\n\nDone",
+      "parentUuid": "870c0e27_40f309f2",
+      "range": {
+        "startLine": 157,
+        "startChar": 36,
+        "endLine": 157,
+        "endChar": 46
+      },
+      "revId": "0eee3ca49d854e9cb9ee3f3f207eb542377debe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
