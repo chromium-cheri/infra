@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "314fb398_14d4e008",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-03-01T21:32:47Z",
+      "side": 0,
+      "message": "`err` is always `nil` here",
+      "range": {
+        "startLine": 397,
+        "startChar": 66,
+        "endLine": 397,
+        "endChar": 68
+      },
+      "revId": "02d7007ab2ee3b5b5ebf3bc161a774488347c6d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
