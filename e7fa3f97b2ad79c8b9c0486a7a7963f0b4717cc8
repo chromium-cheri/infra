@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87a1399c_ee31b00d",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-01T05:27:42Z",
+      "side": 1,
+      "message": "You can write this in L623?",
+      "range": {
+        "startLine": 617,
+        "startChar": 24,
+        "endLine": 621,
+        "endChar": 0
+      },
+      "revId": "e7fa3f97b2ad79c8b9c0486a7a7963f0b4717cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
