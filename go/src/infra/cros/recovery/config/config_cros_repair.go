@@ -1552,6 +1552,7 @@ func crosRepairActions() map[string]*Action {
 			Conditions: []string{
 				"Setup has servo info",
 				"Stable version image is missing from servo usbkey",
+				"Has a stable-version service",
 			},
 			Dependencies: []string{
 				"servo_servod_echo_host",
@@ -1577,6 +1578,7 @@ func crosRepairActions() map[string]*Action {
 			Conditions: []string{
 				"Setup has servo info",
 				"Stable version image is missing from servo usbkey",
+				"Has a stable-version service",
 			},
 			Dependencies: []string{
 				"servo_servod_echo_host",
@@ -2231,7 +2233,7 @@ func crosRepairActions() map[string]*Action {
 			Docs: []string{
 				"Verify that recovery version has OS image path.",
 			},
-			Dependencies: []string{
+			Conditions: []string{
 				"Has a stable-version service",
 			},
 			ExecName: "has_stable_version_cros_image",
