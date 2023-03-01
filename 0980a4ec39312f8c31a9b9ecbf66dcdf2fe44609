@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85e23d04_48a0dc99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2023-03-01T21:40:08Z",
+      "side": 1,
+      "message": "LED test for the channel refactoring I did:\n\nhttps://luci-milo.appspot.com/raw/build/logs.chromium.org/chromeos/led/juahurta_google.com/3115cb645ead0f625efe2f9c3e03d0d6d0f0f2bda1d62561372a860e0b69ceee/+/build.proto?server\u003dchromeos-swarming.appspot.com",
+      "revId": "0980a4ec39312f8c31a9b9ecbf66dcdf2fe44609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
