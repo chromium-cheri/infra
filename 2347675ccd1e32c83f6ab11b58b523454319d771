@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abf351ac_261cebea",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/graph.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-01T05:59:39Z",
+      "side": 1,
+      "message": "Should we deduplicate this with same logic in RawBinding below?\n\nShould there be comments that inputs/output slices in Edge struct \"must always\" or \"are assumed to\" have implicit/order only deps/outs at the end?",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 2
+      },
+      "revId": "2347675ccd1e32c83f6ab11b58b523454319d771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
