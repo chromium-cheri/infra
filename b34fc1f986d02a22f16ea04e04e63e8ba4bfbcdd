@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "61604702_ece42337",
+        "filename": "go/src/infra/build/siso/hashfs/filesystem.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-01T08:24:22Z",
+      "side": 1,
+      "message": "package comment should be in one *.go file in the package.",
+      "revId": "b34fc1f986d02a22f16ea04e04e63e8ba4bfbcdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb6a5d90_3600f1b9",
         "filename": "go/src/infra/build/siso/hashfs/filesystem.go",
         "patchSetId": 6
