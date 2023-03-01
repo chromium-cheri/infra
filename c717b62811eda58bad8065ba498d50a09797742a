@@ -16,6 +16,24 @@
       "message": "Wait for this CL to be merged first: https://crrev.com/i/5541851",
       "revId": "c717b62811eda58bad8065ba498d50a09797742a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19830cc0_93855f4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-03-01T21:58:43Z",
+      "side": 1,
+      "message": "Unresolve",
+      "parentUuid": "3391b2c6_35509193",
+      "revId": "c717b62811eda58bad8065ba498d50a09797742a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
