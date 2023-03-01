@@ -51,6 +51,24 @@
       "parentUuid": "c9d1416d_b393ec61",
       "revId": "2abeda982dd1903bf8797420557f6db4dbe59529",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc884709_982aa76f",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-01T02:49:18Z",
+      "side": 1,
+      "message": "I think we need to modify this function.\nhttps://source.chromium.org/chromium/chromium/tools/depot_tools/+/main:ninjalog_uploader.py;l\u003d75;drc\u003d07edc50f39f89fcadb05b279b3b094b63882722f",
+      "parentUuid": "09d169f2_c299b37b",
+      "revId": "2abeda982dd1903bf8797420557f6db4dbe59529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
