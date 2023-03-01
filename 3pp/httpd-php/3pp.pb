@@ -11,4 +11,17 @@ create {
   }
 }
 
+create {
+  platform_re: "win.*"
+  source {
+    script { name: "fetch_win.py" }
+    unpack_archive: false
+    patch_version: "chromium.4"
+  }
+  build {
+    tool: "tools/sed"
+    tool: "tools/cmake"
+  }
+}
+
 upload { pkg_prefix: "tools" }
