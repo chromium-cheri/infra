@@ -74,6 +74,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "12deb3ab_a4a8b972",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/graph.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-01T07:55:21Z",
+      "side": 1,
+      "message": "\u003e field `pool` is unused\n\nDoes `siso` respect the `pool` concept?",
+      "parentUuid": "9d8acfb3_b2769dc1",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 0
+      },
+      "revId": "2d92380f6b4ea39c8caa47c8933a1159d337d67d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd3e1ca3_023fa5ae",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/graph.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-01T07:55:21Z",
+      "side": 1,
+      "message": "It would be good to have a brief comment about what this struct is.",
+      "range": {
+        "startLine": 48,
+        "startChar": 5,
+        "endLine": 48,
+        "endChar": 12
+      },
+      "revId": "2d92380f6b4ea39c8caa47c8933a1159d337d67d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a728b608_cc8b47c8",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
         "patchSetId": 5
