@@ -69,6 +69,30 @@
       },
       "revId": "b805008a922ff4fb7ee9cc2995cf8c3d7c390c7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb636be4_031ad660",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-01T01:48:01Z",
+      "side": 1,
+      "message": "I think we should not take time on such nit/stylish changes.\n\nUse time to understand behaviors/mental models and think/implement meaningful test instead.",
+      "parentUuid": "1d0c026d_a95c7ebc",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 15
+      },
+      "revId": "b805008a922ff4fb7ee9cc2995cf8c3d7c390c7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
