@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8cb721de_fed87ab4",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/graph.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-01T06:18:24Z",
+      "side": 1,
+      "message": "Do we have reference about what does key\u0027s value mean?",
+      "revId": "2347675ccd1e32c83f6ab11b58b523454319d771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "abf351ac_261cebea",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/graph.go",
         "patchSetId": 2
@@ -19,6 +36,29 @@
         "startChar": 0,
         "endLine": 65,
         "endChar": 2
+      },
+      "revId": "2347675ccd1e32c83f6ab11b58b523454319d771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3961f028_f0110e11",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/graph.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-01T06:18:24Z",
+      "side": 1,
+      "message": "returns?",
+      "range": {
+        "startLine": 152,
+        "startChar": 11,
+        "endLine": 152,
+        "endChar": 17
       },
       "revId": "2347675ccd1e32c83f6ab11b58b523454319d771",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
