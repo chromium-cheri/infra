@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b5fdff5_298a253f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-03-01T18:57:55Z",
+      "side": 1,
+      "message": "LGTM + nits",
+      "revId": "5ebedbbad94e8dd7649089d13ea6806d6e840b7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36a24fe6_79da9e15",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 2073,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-03-01T18:57:55Z",
+      "side": 1,
+      "message": "We usually use append-list, delete-list method. Which means to add to the list you just do `pools-devboard`. Then then contents is appended. If the contents are empty then delete the entire list. This was bad even when we first implemented it.\n\nI\u0027m not sure what the better alternative is. The `pools-devboard-remove` method could work. I doubt some one would confuse this for a new field.\n\nCan you add a brief description after the flags? Something along the lines of `Appends the contents of pools from rpc to the devboard pools` and `Removes.... `",
+      "range": {
+        "startLine": 2073,
+        "startChar": 8,
+        "endLine": 2073,
+        "endChar": 29
+      },
+      "revId": "5ebedbbad94e8dd7649089d13ea6806d6e840b7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
