@@ -52,6 +52,24 @@
       "parentUuid": "83eed666_02566cc4",
       "revId": "c2b85498fcb69a6bd073d0e6275a7650343b7410",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b9e24ae_3df2d85b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-01T17:57:52Z",
+      "side": 1,
+      "message": "FYI got my answer from https://crrev.com/c/4300510 -- an intentional bad CL for experiment.\n\n`git cl upload` will have a warning but still upload.\nCQ run will fail with both presubmit failure and `go test` failures on all platforms - although the cause is not clear.\n\nMore info can be found in my comment in that CL.",
+      "parentUuid": "35ef8fa3_bcdc5963",
+      "revId": "c2b85498fcb69a6bd073d0e6275a7650343b7410",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
