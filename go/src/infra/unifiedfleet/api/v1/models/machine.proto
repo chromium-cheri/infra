@@ -172,13 +172,14 @@ enum AttachedDeviceType {
 
 // Devboard refers to development boards for component firmware testing.
 //
-// Next Tag: 2
+// Next Tag: 5
 message Devboard {
   oneof board {
     Andreiboard andreiboard = 1;
     Icetower icetower = 2;
     Dragonclaw dragonclaw = 3;
-  }
+  };
+  string model = 4;
 }
 
 // Andreiboard refers to andreiboard type development boards.
