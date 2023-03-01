@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ee44003a_97afb4a1",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/graph.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-01T07:31:25Z",
+      "side": 1,
+      "message": "Why does this only have at most one in-edge?",
+      "revId": "7b3398230264cf9a18639477c88560b93f80daaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d9d324a_54531ea5",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/graph.go",
         "patchSetId": 4
