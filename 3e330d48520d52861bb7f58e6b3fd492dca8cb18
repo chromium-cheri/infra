@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89e8d4d8_d882935b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 2034,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-03-01T17:27:53Z",
+      "side": 1,
+      "message": "So the idea behind the mask is that because we store the proto in datastore as a byte array, there is no way for us to just update one field. This gives us that option. However, you also want to have the option to overwrite the entire proto, if wanted. That should be done if there is no mask given.",
+      "range": {
+        "startLine": 2032,
+        "startChar": 4,
+        "endLine": 2034,
+        "endChar": 3
+      },
+      "revId": "3e330d48520d52861bb7f58e6b3fd492dca8cb18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
