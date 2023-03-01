@@ -89,12 +89,20 @@ func (r *TastResults) ToProtos(ctx context.Context, testMetadataFile string, pro
 	for _, c := range r.Cases {
 		testName := addTastPrefix(c.Name)
 		status := genCaseStatus(c)
+		location := metadata[c.Name].TestCaseInfo.Location
 		tr := &sinkpb.TestResult{
-			TestId:       testName,
-			Expected:     status == pb.TestStatus_SKIP || status == pb.TestStatus_PASS,
-			Status:       status,
-			Tags:         []*pb.StringPair{},
-			TestMetadata: &pb.TestMetadata{Name: testName},
+			TestId:   testName,
+			Expected: status == pb.TestStatus_SKIP || status == pb.TestStatus_PASS,
+			Status:   status,
+			Tags:     []*pb.StringPair{},
+			TestMetadata: &pb.TestMetadata{
+				Name: testName,
+				Location: &pb.TestLocation{
+					Repo:     location.Repo,
+					FileName: location.FileName,
+					Line:     location.Line,
+				},
+			},
 		}
 
 		if !c.Start.IsZero() {
