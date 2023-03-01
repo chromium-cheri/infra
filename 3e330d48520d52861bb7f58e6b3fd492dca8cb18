@@ -22,6 +22,30 @@
       },
       "revId": "3e330d48520d52861bb7f58e6b3fd492dca8cb18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f382985_145e909e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 2034,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-03-01T17:53:26Z",
+      "side": 1,
+      "message": "ack.  I will handle this case when shivas implement full proto replacement update.  Currently we are only doing partial update.",
+      "parentUuid": "89e8d4d8_d882935b",
+      "range": {
+        "startLine": 2032,
+        "startChar": 4,
+        "endLine": 2034,
+        "endChar": 3
+      },
+      "revId": "3e330d48520d52861bb7f58e6b3fd492dca8cb18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
