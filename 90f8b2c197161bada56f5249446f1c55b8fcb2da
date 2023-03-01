@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d36c03cd_c0c9a28c",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/graph.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-01T07:19:46Z",
+      "side": 1,
+      "message": "Added comment",
+      "parentUuid": "c3a53ad9_db2506ff",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 13
+      },
+      "revId": "90f8b2c197161bada56f5249446f1c55b8fcb2da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef0c3514_9b66a9a3",
@@ -83,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "625629be_61c3bae8",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/graph.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-01T07:19:46Z",
+      "side": 1,
+      "message": "Added comment",
+      "parentUuid": "d5224847_4d60aa2c",
+      "revId": "90f8b2c197161bada56f5249446f1c55b8fcb2da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f424730_aef21ca7",
@@ -96,6 +138,24 @@
       "writtenOn": "2023-03-01T07:08:30Z",
       "side": 1,
       "message": "We can panic in L72 and remove found?",
+      "revId": "90f8b2c197161bada56f5249446f1c55b8fcb2da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bbf8e91_0bacfa65",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/graph.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-01T07:19:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f424730_aef21ca7",
       "revId": "90f8b2c197161bada56f5249446f1c55b8fcb2da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
