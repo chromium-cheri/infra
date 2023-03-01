@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "357ecfe0_37970f95",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/graph.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-01T08:10:52Z",
+      "side": 1,
+      "message": "I prefer to remove this with TODO if this is not supported now.",
+      "revId": "96e74f820bc4f2067e72a1a5b25f8d09607d5c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
