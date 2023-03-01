@@ -1,0 +1,4 @@
+cron:
+- description: Generate health indicators
+  url: /internal/cron/builder-health-indicators/generate
+  schedule: every 24 hours
