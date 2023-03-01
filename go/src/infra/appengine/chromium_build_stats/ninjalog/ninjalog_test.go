@@ -123,7 +123,6 @@ var (
 		Argv:     []string{"../../../scripts/compile.py", "--target", "Release", "--clobber", "--compiler=goma", "--", "all"},
 		Cwd:      "/b/build/Linux_x64/build/src",
 		Compiler: "goma",
-		Cmdline:  []string{"python3", "/path/to/ninja.py", "-C", "/b/build/Linux_x64/build/src/out/Release", "all", "-j50"},
 		Exit:     0,
 		StepName: "compile",
 		Env: map[string]string{
@@ -137,6 +136,7 @@ var (
 		},
 		CompilerProxyInfo: "/tmp/compiler_proxy.build48-m1.chrome-bot.log.INFO.20140907-203827.14676",
 		Jobs:              50,
+		Targets:           []string{"all"},
 	}
 )
 
@@ -248,7 +248,7 @@ func TestParseWithMetadata(t *testing.T) {
 287	290	0	obj/third_party/angle/src/copy_scripts.actions_rules_copies.stamp	b211d373de72f455
 
 # end of ninja log
-{"build_id": 12345, "platform": "Linux", "argv": ["../../../scripts/compile.py", "--target", "Release", "--clobber", "--compiler=goma", "--", "all"], "cmdline": ["python3", "/path/to/ninja.py", "-C", "/b/build/Linux_x64/build/src/out/Release", "all", "-j50"], "exit": 0, "step_name": "compile", "env": {"LANG": "en_US.UTF-8", "SHELL": "/bin/bash", "HOME": "/home/chrome-bot", "PWD": "/b/build/Linux_x64/build", "LOGNAME": "chrome-bot", "USER": "chrome-bot", "PATH": "/home/chrome-bot/bin:/b/depot_tools:/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/bin" }, "compiler_proxy_info": "/tmp/compiler_proxy.build48-m1.chrome-bot.log.INFO.20140907-203827.14676", "cwd": "/b/build/Linux_x64/build/src", "compiler": "goma"}
+{"build_id": 12345, "platform": "Linux", "argv": ["../../../scripts/compile.py", "--target", "Release", "--clobber", "--compiler=goma", "--", "all"], "exit": 0, "step_name": "compile", "env": {"LANG": "en_US.UTF-8", "SHELL": "/bin/bash", "HOME": "/home/chrome-bot", "PWD": "/b/build/Linux_x64/build", "LOGNAME": "chrome-bot", "USER": "chrome-bot", "PATH": "/home/chrome-bot/bin:/b/depot_tools:/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/bin" }, "compiler_proxy_info": "/tmp/compiler_proxy.build48-m1.chrome-bot.log.INFO.20140907-203827.14676", "cwd": "/b/build/Linux_x64/build/src", "compiler": "goma", "jobs": 50, "targets": ["all"]}
 `))
 	if err != nil {
 		t.Errorf(`Parse()=_, %#v; want=_, <nil>`, err)
@@ -625,15 +625,7 @@ func TestGetTargets(t *testing.T) {
 			want: []string{"foo"},
 		},
 		{
-			m:    &Metadata{Cmdline: []string{"python3", "/path/to/ninja.py", "-C", "/path/to/out/Default", "foo", "/path/to/bar"}},
-			want: []string{"foo"},
-		},
-		{
 			m:    &Metadata{Targets: []string{"foo", "C:\\path\\to\\bar"}},
-			want: []string{"foo"},
-		},
-		{
-			m:    &Metadata{Cmdline: []string{"python3.exe", "C:\\path\\to\\ninja.py", "-C", "C:\\path\\to\\out\\Default", "foo", "C:\\path\\to\\bar"}},
 			want: []string{"foo"},
 		},
 	}
