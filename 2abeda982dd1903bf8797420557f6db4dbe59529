@@ -16,6 +16,23 @@
       "message": "Could you add test for this?",
       "revId": "2abeda982dd1903bf8797420557f6db4dbe59529",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9d1416d_b393ec61",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-01T02:38:32Z",
+      "side": 1,
+      "message": "I think we need to have similar change for uploader script too due to this?",
+      "revId": "2abeda982dd1903bf8797420557f6db4dbe59529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
