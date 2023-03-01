@@ -69,6 +69,24 @@
       "parentUuid": "09d169f2_c299b37b",
       "revId": "2abeda982dd1903bf8797420557f6db4dbe59529",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b31aa0a7_841c0941",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-01T03:09:44Z",
+      "side": 1,
+      "message": "Oh, when the uploader script already parses the issue, this server code doesn\u0027t run?\nI see... \n\nI feel it\u0027s not a good idea to duplicate logics on client and server.",
+      "parentUuid": "fc884709_982aa76f",
+      "revId": "2abeda982dd1903bf8797420557f6db4dbe59529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
