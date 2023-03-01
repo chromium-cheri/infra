@@ -9,6 +9,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"path/filepath"
 	"sort"
 	"strconv"
 	"strings"
@@ -145,12 +146,16 @@ func (m *Metadata) getTargets() []string {
 	// Parse ninja's commandline to extract build targets, if targets is not given.
 	var targets []string
 
-	// We assume info.Metadata.Cmdline[0] is ninja or ninja.exe
-	for i := 1; i < len(m.Cmdline); i++ {
+	// We assume the first two arguments are python and ninja.py
+	for i := 2; i < len(m.Cmdline); i++ {
 		arg := m.Cmdline[i]
 		switch arg {
 		case "-C", "-f", "-j", "-k", "-l", "-d", "-t", "-w":
 			i++
+			continue
+		}
+		// Avoid uploading absolute paths accidently. e.g. b/270907050
+		if filepath.IsAbs(arg) {
 			continue
 		}
 
