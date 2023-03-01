@@ -16,6 +16,24 @@
       "message": "i set Commit-Queue to 0 to be careful in case you want Gowri to review as well",
       "revId": "b1e9ac292c91a6ff573dfd7737b833a297ef2000",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ed3b38e_13311644",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-01T18:30:29Z",
+      "side": 1,
+      "message": "i think the change is safe as it i sa copy from",
+      "parentUuid": "b1597605_216a9926",
+      "revId": "b1e9ac292c91a6ff573dfd7737b833a297ef2000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
