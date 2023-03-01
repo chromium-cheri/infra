@@ -21,6 +21,7 @@ create {
   build {
     tool: "build_support/cmake_bootstrap"
     tool: "tools/ninja"
+    dep: "static_libs/openssl"
   }
 
   package {
