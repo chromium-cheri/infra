@@ -146,6 +146,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ca61826d_ea4d64f5",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/graph.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-01T08:09:23Z",
+      "side": 1,
+      "message": "I was about to add a comment https://crrev.com/c/4297467\nDo we want to keep the struct and field?",
+      "parentUuid": "ed410426_665f3014",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 0
+      },
+      "revId": "2d92380f6b4ea39c8caa47c8933a1159d337d67d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd3e1ca3_023fa5ae",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/graph.go",
         "patchSetId": 5
