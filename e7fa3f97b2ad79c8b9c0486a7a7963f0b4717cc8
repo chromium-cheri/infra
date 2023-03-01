@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c16be20_d9b787cc",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-01T05:36:12Z",
+      "side": 1,
+      "message": "Since the server runs on Linux, `filepath.IsAbs()` does\u0027t catch Windows paths.",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 25
+      },
+      "revId": "e7fa3f97b2ad79c8b9c0486a7a7963f0b4717cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "87a1399c_ee31b00d",
         "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
         "patchSetId": 6
@@ -14,6 +37,30 @@
       "writtenOn": "2023-03-01T05:27:42Z",
       "side": 1,
       "message": "You can write this in L623?",
+      "range": {
+        "startLine": 617,
+        "startChar": 24,
+        "endLine": 621,
+        "endChar": 0
+      },
+      "revId": "e7fa3f97b2ad79c8b9c0486a7a7963f0b4717cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48f25b33_beeb33f5",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-01T05:36:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87a1399c_ee31b00d",
       "range": {
         "startLine": 617,
         "startChar": 24,
