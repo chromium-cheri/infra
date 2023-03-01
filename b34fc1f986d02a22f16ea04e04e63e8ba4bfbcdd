@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb6a5d90_3600f1b9",
+        "filename": "go/src/infra/build/siso/hashfs/filesystem.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-01T08:21:19Z",
+      "side": 1,
+      "message": "I think it implements `fs.File` interface.\nhttps://pkg.go.dev/io/fs#File\n\nIt would also be useful to mention that this is an in-memory representation. \n(That\u0027s why there are no errors on the operations.)",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 41
+      },
+      "revId": "b34fc1f986d02a22f16ea04e04e63e8ba4bfbcdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e62eb37a_3d490dc4",
+        "filename": "go/src/infra/build/siso/hashfs/filesystem.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-01T08:21:19Z",
+      "side": 1,
+      "message": "Similar to File.\n\nDoes this implement `fs.ReadDirFile`?\nhttps://pkg.go.dev/io/fs#ReadDirFile",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 38
+      },
+      "revId": "b34fc1f986d02a22f16ea04e04e63e8ba4bfbcdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
