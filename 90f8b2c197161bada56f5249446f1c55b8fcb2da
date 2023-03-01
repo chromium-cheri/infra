@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c3a53ad9_db2506ff",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/graph.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-01T07:11:45Z",
+      "side": 1,
+      "message": "index of implicit deps starts in inputs\nhttps://ninja-build.org/manual.html#ref_dependencies",
+      "parentUuid": "9c1a378f_3cf60023",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 13
+      },
+      "revId": "90f8b2c197161bada56f5249446f1c55b8fcb2da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ef0c3514_9b66a9a3",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/graph.go",
         "patchSetId": 3
@@ -37,6 +61,24 @@
       "writtenOn": "2023-03-01T07:08:30Z",
       "side": 1,
       "message": "What is implicit outs?",
+      "revId": "90f8b2c197161bada56f5249446f1c55b8fcb2da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5224847_4d60aa2c",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/graph.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-01T07:11:45Z",
+      "side": 1,
+      "message": "index of implicit outs starts in outputs\nhttps://ninja-build.org/manual.html#ref_outputs",
+      "parentUuid": "ef0c3514_9b66a9a3",
       "revId": "90f8b2c197161bada56f5249446f1c55b8fcb2da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
