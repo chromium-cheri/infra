@@ -23,6 +23,8 @@ import (
 	ufsUtil "infra/unifiedfleet/app/util"
 )
 
+var defaultNamespace = ufsUtil.OSNamespace
+
 // createLogger creates a logger for recovery lib.
 func createLogger(ctx context.Context, logDir string, level logging.Level) (context.Context, logger.Logger, error) {
 	const callDepth = 2
@@ -50,6 +52,15 @@ func describeEnvironment(stderr io.Writer) error {
 	command.Stdout = stderr
 	err := command.Run()
 	return errors.Annotate(err, "describe environment").Err()
+}
+
+// setNamespaceFromInput sets the context used in UFS requests to be what is
+// in the input, defaulting to a specified value if the field is not set
+func setNamespaceFromInput(ctx context.Context, in *steps.LabpackInput) context.Context {
+	if in.InventoryNamespace == "" {
+		in.InventoryNamespace = defaultNamespace
+	}
+	return setupContextNamespace(ctx, in.InventoryNamespace)
 }
 
 // setupContextNamespace sets namespace to the context for UFS client.

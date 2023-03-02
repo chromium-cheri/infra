@@ -35,7 +35,6 @@ import (
 	"infra/cros/recovery/logger/metrics"
 	"infra/cros/recovery/upload"
 	"infra/libs/skylab/buildbucket"
-	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 // DescribeMyDirectoryAndEnvironment controls whether labpack should write information
@@ -277,7 +276,7 @@ func internalRun(ctx context.Context, in *steps.LabpackInput, state *build.State
 			err = errors.Reason("panic: %v", r).Err()
 		}
 	}()
-	ctx = setupContextNamespace(ctx, ufsUtil.OSNamespace)
+	ctx = setNamespaceFromInput(ctx, in)
 	ctx, access, err := tlw.NewAccess(ctx, in)
 	if err != nil {
 		return errors.Annotate(err, "internal run").Err()
