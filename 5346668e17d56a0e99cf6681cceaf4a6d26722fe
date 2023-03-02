@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "c70c2337_86c022e1",
         "filename": "/PATCHSET_LEVEL",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "We currently don\u0027t allow bulk changing description, I wonder if it should be a different RPC?\n\nThe same could be true for uploading attachments, but that is less confusing (to me at least).\n\nUpsides\n1. ModifyIssues is already complicated and it\u0027s probably going to be one of our most used API methods.\n\nDownsides\n1. Requires another RPC for full parity.\n\nWhat do you think?",
       "revId": "5346668e17d56a0e99cf6681cceaf4a6d26722fe",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "50d9df42_81e32faf",
         "filename": "/PATCHSET_LEVEL",
@@ -32,10 +33,10 @@
       "message": "I think i had similar debates w/ myself before doing this CL but landed on what I have with info I found.\n\n`ModifyIssues is already complicated and it\u0027s probably going to be one of our most used API methods.`\nDo you mean it may be complicated for people to understand? or make it more complicated to implement.\n\nThe argument I originally had for splitting things up into ModifyIssues and ChangeIssueDescription was I thought our backend couldn\u0027t handle a change that includes a description change and a change to other field values at the same time.\n\nSo having just ModifyIssues that can only change the description OR add a normal comment + other value changes would \nrequire explaining that if comment.state\u003ddescription everything except issuedelta.issue.name is ignored etc. And I wanted to avoid that.\n\nBut I looked into things yesterday and found we can actually handle description changes and other field changes just fine: https://monorail-dev.appspot.com/p/monorail/issues/detail?id\u003d576#c21\nThat comment was made with the endpoints API but the planned v3 ModifyIssues shares the code that makes that possible. So other than having to deal with description attachments, ModifyIssues would not extra work to process descriptions.\nAnd since description changes and other field changes can be made at the same time, we don\u0027t need extra documentation to explain special behavior. \n\nSo in the context of when someone who wants to change the description and update ccs for one issue why not let them do both with once call to ModifyIssues, since it\u0027s no extra work on our end.\n\nI do feel iffy about the fact that ModifyIssues would allow someone to update the description of many issues to the same thing. But I feel it would be pretty hard to do that accidentally if we made comment_type REQUIRED.",
       "parentUuid": "c70c2337_86c022e1",
       "revId": "5346668e17d56a0e99cf6681cceaf4a6d26722fe",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "a1ce8a2c_e8e44534",
         "filename": "/PATCHSET_LEVEL",
@@ -50,10 +51,10 @@
       "message": "(maybe we don\u0027t have to make comment_type REQUIRED. We could also just process any Comment.Type.UNSPECIFIED or Comment.Type.Comment as normal comments. i don\u0027t feel strongly about this part)",
       "parentUuid": "50d9df42_81e32faf",
       "revId": "5346668e17d56a0e99cf6681cceaf4a6d26722fe",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "4d2a2374_f46c333e",
         "filename": "/PATCHSET_LEVEL",
@@ -68,10 +69,10 @@
       "message": "My complication concern was around a user who thinks \"I just want to use the monorail API to update some issues\" e.g. sheriffbot\n\nBased on uses I\u0027m aware of, those changes are almost never changing the description.\n\nThat \"basic\" user now needs to understand more nuances\n1. the fact that attachments are associated with comments and not with the \"issue,\"\n2. that the description is actually a comment\n3. that you can choose to carry over some of the prior description\u0027s attachments into a new description\n\n---\nThat complexity was leaning me towards description handling happening in a separate method.\n\nI ran out of time to finish my thinking on this, but hopefully this clarifies what my concern was",
       "parentUuid": "a1ce8a2c_e8e44534",
       "revId": "5346668e17d56a0e99cf6681cceaf4a6d26722fe",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "534260a0_8c6648a6",
         "filename": "/PATCHSET_LEVEL",
@@ -85,10 +86,10 @@
       "side": 1,
       "message": "Because I don\u0027t think either of these are dogfood blocking (do we have any clients lined up who are planning to modify attachments?), I\u0027d recommend we hold off on this change and come back to it when we have less time pressure.",
       "revId": "5346668e17d56a0e99cf6681cceaf4a6d26722fe",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "a7557b3e_35065f99",
         "filename": "/PATCHSET_LEVEL",
@@ -102,10 +103,10 @@
       "side": 1,
       "message": "Belated review. One comment about attachment file names but otherwise LGTM",
       "revId": "5346668e17d56a0e99cf6681cceaf4a6d26722fe",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "f8a6dd65_8ab4aa06",
         "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
@@ -125,8 +126,139 @@
         "endChar": 15
       },
       "revId": "5346668e17d56a0e99cf6681cceaf4a6d26722fe",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
+  "submitRequirementResults": [
+    {
+      "submitRequirement": {
+        "name": "Code-Owners",
+        "description": {
+          "value": "User with the code owner override approved the change"
+        },
+        "applicabilityExpression": {
+          "value": {
+            "expressionString": "has:enabled_code-owners"
+          }
+        },
+        "submittabilityExpression": {
+          "expressionString": "has:approval_code-owners"
+        },
+        "overrideExpression": {
+          "value": {
+            "expressionString": "label:Owners-Override\u003d+1"
+          }
+        },
+        "allowOverrideInChildProjects": true
+      },
+      "applicabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"has:enabled_code-owners"},"status":"PASS","errorMessage":{"value":null},"passingAtoms":["has:enabled_code-owners"],"failingAtoms":[]}
+      },
+      "submittabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"has:approval_code-owners"},"status":"PASS","errorMessage":{"value":null},"passingAtoms":["has:approval_code-owners"],"failingAtoms":[]}
+      },
+      "overrideExpressionResult": {
+        "value": {"expression":{"expressionString":"label:Owners-Override=+1"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Owners-Override=+1"]}
+      },
+      "patchSetCommitId": "5346668e17d56a0e99cf6681cceaf4a6d26722fe",
+      "legacy": {
+        "value": false
+      },
+      "forced": {},
+      "hidden": {}
+    },
+    {
+      "submitRequirement": {
+        "name": "Code-Review",
+        "description": {
+          "value": "Submit requirement for the \u0027Code-Review\u0027 label"
+        },
+        "applicabilityExpression": {},
+        "submittabilityExpression": {
+          "expressionString": "label:Code-Review\u003dMAX,user\u003dnon_uploader -label:Code-Review\u003dMIN"
+        },
+        "overrideExpression": {
+          "value": {
+            "expressionString": "label:Bot-Commit\u003d+1 AND -label:Code-Review\u003dMIN"
+          }
+        },
+        "allowOverrideInChildProjects": true
+      },
+      "applicabilityExpressionResult": {},
+      "submittabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"label:Code-Review=MAX,user=non_uploader -label:Code-Review=MIN"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Code-Review=MAX,user=non_uploader","label:Code-Review=MIN"]}
+      },
+      "overrideExpressionResult": {
+        "value": {"expression":{"expressionString":"label:Bot-Commit=+1 AND -label:Code-Review=MIN"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Bot-Commit=+1","label:Code-Review=MIN"]}
+      },
+      "patchSetCommitId": "5346668e17d56a0e99cf6681cceaf4a6d26722fe",
+      "legacy": {
+        "value": false
+      },
+      "forced": {},
+      "hidden": {}
+    },
+    {
+      "submitRequirement": {
+        "name": "Review-Enforcement",
+        "description": {
+          "value": "Two Google employees must approve the change. Uploading the change or voting positively on Code-Review count as approval."
+        },
+        "applicabilityExpression": {
+          "value": {
+            "expressionString": "is:review-enforced_gerrit"
+          }
+        },
+        "submittabilityExpression": {
+          "expressionString": "is:review-enforcement-satisfied_gerrit"
+        },
+        "overrideExpression": {},
+        "allowOverrideInChildProjects": false
+      },
+      "applicabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"is:review-enforced_gerrit"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["is:review-enforced_gerrit"]}
+      },
+      "submittabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"is:review-enforcement-satisfied_gerrit"},"status":"NOT_EVALUATED","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":[]}
+      },
+      "overrideExpressionResult": {},
+      "patchSetCommitId": "5346668e17d56a0e99cf6681cceaf4a6d26722fe",
+      "legacy": {
+        "value": false
+      },
+      "forced": {},
+      "hidden": {}
+    },
+    {
+      "submitRequirement": {
+        "name": "Verified",
+        "description": {
+          "value": "Submit requirement for the \u0027Verified\u0027 label"
+        },
+        "applicabilityExpression": {
+          "value": {
+            "expressionString": "is:false"
+          }
+        },
+        "submittabilityExpression": {
+          "expressionString": "is:true"
+        },
+        "overrideExpression": {},
+        "allowOverrideInChildProjects": true
+      },
+      "applicabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"is:false"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["is:false"]}
+      },
+      "submittabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"is:true"},"status":"NOT_EVALUATED","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":[]}
+      },
+      "overrideExpressionResult": {},
+      "patchSetCommitId": "5346668e17d56a0e99cf6681cceaf4a6d26722fe",
+      "legacy": {
+        "value": false
+      },
+      "forced": {},
+      "hidden": {}
     }
   ]
 }
