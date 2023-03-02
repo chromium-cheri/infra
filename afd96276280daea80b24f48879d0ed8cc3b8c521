@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fa035e9_f92d3eb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-02T18:39:32Z",
+      "side": 1,
+      "message": "Thank you for change. can i ask to put change it upper level to show it clear as in close time we will change something more which will lead to update input with default values.",
+      "revId": "afd96276280daea80b24f48879d0ed8cc3b8c521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee82c4b7_37dd96e4",
+        "filename": "go/src/infra/cros/cmd/labpack/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-02T18:39:32Z",
+      "side": 1,
+      "message": "please move it to place we call to keep it visual about change",
+      "range": {
+        "startLine": 60,
+        "startChar": 1,
+        "endLine": 62,
+        "endChar": 2
+      },
+      "revId": "afd96276280daea80b24f48879d0ed8cc3b8c521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
