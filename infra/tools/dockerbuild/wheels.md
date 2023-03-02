@@ -6700,6 +6700,20 @@ wheel: <
 
 * *universal*
 
+## **requests-mock**
+
+### 1.10.0
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/requests-mock-py2_py3"
+  version: "version:1.10.0"
+>
+```
+
+
+* *universal*
+
 ## **requests-oauthlib**
 
 ### 1.2.0
