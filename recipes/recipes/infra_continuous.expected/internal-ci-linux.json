@@ -276,7 +276,10 @@
         "hostname": "rdbhost"
       }
     },
-    "name": "infra go tests"
+    "name": "infra go tests",
+    "~followup_annotations": [
+      "@@@STEP_TEXT@<br/>Search with \"--- FAIL:\" in stdout if this step has test failures.@@@"
+    ]
   },
   {
     "cmd": [
