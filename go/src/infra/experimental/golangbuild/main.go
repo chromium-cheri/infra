@@ -138,9 +138,12 @@ func run(ctx context.Context, args []string, st *build.State, inputs *golangbuil
 	env.Set("GOBIN", "")
 	env.Set("GOCACHE", gocacheDir)
 	env.Set("GO_BUILDER_NAME", st.Build().GetBuilder().GetBuilder()) // TODO(mknyszek): This is underspecified. We may need Project and Bucket.
+
+        fmt.PrintLn(env)
+
 	if runtime.GOOS == "windows" {
 		// TODO(heschi): select gcc32 for GOARCH=i386
-		env.Set("PATH", fmt.Sprintf("%v%v%v", env.Get("PATH"), os.PathListSeparator, filepath.Join(toolsRoot, "cc/windows/gcc64/bin")))
+		env.Set("PATH", fmt.Sprintf("%v%v%v", env.Get("PATH"), os.PathListSeparator, filepath.Join(toolsRoot, "gcc/windows/gcc64/bin")))
 	}
 	ctx = env.SetInCtx(ctx)
 
