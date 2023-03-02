@@ -16,6 +16,24 @@
       "message": "Why are we making this change?",
       "revId": "2583fab75f1cfae3df65ccb3a93098b9cef90963",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4f707dd_c4cb5c6b",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/fake/ufs_security.cfg",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-03-02T21:47:43Z",
+      "side": 1,
+      "message": "we were using an incorrect bash expansion syntax before. A range of values needs to use \u0027..\u0027 but we were using \u0027-\u0027",
+      "parentUuid": "a747f42e_6f873f88",
+      "revId": "2583fab75f1cfae3df65ccb3a93098b9cef90963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
