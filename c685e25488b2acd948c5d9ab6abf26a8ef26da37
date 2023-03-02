@@ -16,6 +16,24 @@
       "message": "ok, but we can find them in Failed Tests without searching stdout?\n\nhttps://screenshot.googleplex.com/B2LRmVnoWDscSuc",
       "revId": "c685e25488b2acd948c5d9ab6abf26a8ef26da37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aac00f5b_dd9a2b4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-02T05:31:46Z",
+      "side": 1,
+      "message": "Good point!",
+      "parentUuid": "feb47fa7_6e8f4f75",
+      "revId": "c685e25488b2acd948c5d9ab6abf26a8ef26da37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
