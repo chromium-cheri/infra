@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d588a9de_2a9d9da5",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1555,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-03-02T21:25:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a243a2ab_b16b506c",
+      "range": {
+        "startLine": 1553,
+        "startChar": 4,
+        "endLine": 1555,
+        "endChar": 35
+      },
+      "revId": "9b70f201fd36fa09800997fd838639e8356f2bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68957786_b3e9586d",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-02T18:36:17Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 1579,
+        "startChar": 4,
+        "endLine": 1581,
+        "endChar": 35
+      },
+      "revId": "9b70f201fd36fa09800997fd838639e8356f2bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1284a77_bd580ccb",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1581,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-03-02T21:25:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68957786_b3e9586d",
       "range": {
         "startLine": 1579,
         "startChar": 4,
@@ -78,6 +126,24 @@
       "side": 1,
       "message": "please remove dependency on \"DUT is on test channel OS\"\n\nplease do not change this action.",
       "parentUuid": "1fab6a06_0f8867c3",
+      "revId": "9b70f201fd36fa09800997fd838639e8356f2bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2f6e609_4e97567f",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2232,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-03-02T21:25:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1521475_1730b205",
       "revId": "9b70f201fd36fa09800997fd838639e8356f2bb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
