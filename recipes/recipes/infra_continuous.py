@@ -221,10 +221,13 @@ def build_main(api, checkout, buildername, project_name, repo_url, rev):
       with api.depot_tools.on_path():
         # Some go tests test interactions with depot_tools binaries, so put
         # depot_tools on the path.
-        api.step(
+        step = api.step(
             'infra go tests',
             api.resultdb.wrap(
                 ['vpython', '-u', api.path['checkout'].join('go', 'test.py')]))
+        step.presentation.step_text += (
+            '\n'
+            'Search with "--- FAIL:" in stdout if this step has test failures.')
 
     fails = []
     for plat in CIPD_PACKAGE_BUILDERS.get(buildername, []):
