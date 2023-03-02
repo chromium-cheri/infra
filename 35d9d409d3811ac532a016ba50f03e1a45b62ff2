@@ -94,6 +94,30 @@
       },
       "revId": "35d9d409d3811ac532a016ba50f03e1a45b62ff2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e1c0dc4_3e3785a1",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-02T04:14:33Z",
+      "side": 0,
+      "message": "I see, can we leave TODO to remove that then?",
+      "parentUuid": "15ae0ef9_4cd14441",
+      "range": {
+        "startLine": 325,
+        "startChar": 32,
+        "endLine": 325,
+        "endChar": 39
+      },
+      "revId": "35d9d409d3811ac532a016ba50f03e1a45b62ff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
