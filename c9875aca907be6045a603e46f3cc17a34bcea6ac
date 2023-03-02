@@ -16,6 +16,24 @@
       "message": "I think we can remove this function now?",
       "revId": "c9875aca907be6045a603e46f3cc17a34bcea6ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dba78b8f_48e6f86e",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-02T04:25:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bf6e7f3_e8834c9d",
+      "revId": "c9875aca907be6045a603e46f3cc17a34bcea6ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
