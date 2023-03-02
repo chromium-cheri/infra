@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a921363e_0d2d909a",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-02T06:57:10Z",
+      "side": 1,
+      "message": "Thanks! \nIn chromium\u0027s case, `default all`.",
+      "parentUuid": "4de09cc4_aee5f2c1",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 9
+      },
+      "revId": "02afe9f18a0e02d07da7b58198f80516cb3a765e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dff7463a_b2090dc7",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "https://github.com/golang/go/issues/3512\n\nwe can eliminate unnecessary string allocation if it exists in paths map.",
       "parentUuid": "dff7463a_b2090dc7",
+      "range": {
+        "startLine": 79,
+        "startChar": 18,
+        "endLine": 79,
+        "endChar": 30
+      },
+      "revId": "02afe9f18a0e02d07da7b58198f80516cb3a765e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2bfb6e7_325bf300",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-02T06:57:10Z",
+      "side": 1,
+      "message": "Oh, that\u0027s interesting.\nL85 doesn\u0027t need to use `string(path)` because it assigns a value instead of lookup?\n\n(Closing this comment as this is a question for my knowledge.)",
+      "parentUuid": "e243f9ef_2c4bb20d",
       "range": {
         "startLine": 79,
         "startChar": 18,
