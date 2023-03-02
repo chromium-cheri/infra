@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9302842_01e470cd",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-03-02T20:05:52Z",
+      "side": 0,
+      "message": "This part of the path is intended to match the Subdir directive on line 226. So I\u0027m pretty sure it\u0027s correct.",
+      "range": {
+        "startLine": 143,
+        "startChar": 105,
+        "endLine": 143,
+        "endChar": 116
+      },
+      "revId": "d54b653a132abac4cde6df02b00268fef273404a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
