@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97a80019_e6fbd8f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-02T21:31:12Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "1cae047137234ce1abf7f167dd26354c962b5da5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "674f2fa2_c02a656c",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-02T21:31:12Z",
+      "side": 1,
+      "message": "nit: that is also used for satlab users. may be just remove clarification?",
+      "range": {
+        "startLine": 280,
+        "startChar": 57,
+        "endLine": 280,
+        "endChar": 64
+      },
+      "revId": "1cae047137234ce1abf7f167dd26354c962b5da5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
