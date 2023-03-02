@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8de71a2_30540e0a",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-02T06:15:42Z",
+      "side": 1,
+      "message": "these pools are predefined, so need them to parse ninja build files.\n(e.g. `rule gn` uses `pool \u003d console`, so need to define them before reference)\n\nhttps://ninja-build.org/manual.html#ref_pool",
+      "parentUuid": "14339ebd_d06cb5e3",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 36
+      },
+      "revId": "bfa8f150d9ee7ed3b2cc8bff66a1d7b7fdf5843a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f51c90c4_3c448d27",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
         "patchSetId": 1
