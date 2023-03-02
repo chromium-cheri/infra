@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a243a2ab_b16b506c",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1555,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-02T18:36:17Z",
+      "side": 1,
+      "message": "please change the order us second is requires stable version info\n```\n\"Setup has servo info\",\n\"Has a stable-version service\",\n\"Stable version image is missing from servo usbkey\",\n```",
+      "range": {
+        "startLine": 1553,
+        "startChar": 4,
+        "endLine": 1555,
+        "endChar": 35
+      },
+      "revId": "9b70f201fd36fa09800997fd838639e8356f2bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68957786_b3e9586d",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1581,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-02T18:36:17Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 1579,
+        "startChar": 4,
+        "endLine": 1581,
+        "endChar": 35
+      },
+      "revId": "9b70f201fd36fa09800997fd838639e8356f2bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1fab6a06_0f8867c3",
         "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
         "patchSetId": 1
@@ -14,6 +60,24 @@
       "writtenOn": "2023-03-01T21:36:13Z",
       "side": 1,
       "message": "would appreciate a careful eye here. some change is needed because \n* `DUT is on test channel OS` depends on \n* `Recovery version has OS image path` depends on \n* `Has a stable-version service`\n\nI think it makes sense to just skip `Recovery version has OS image path` if we don\u0027t have a stable-version service, because otherwise the check doesn\u0027t make a ton of sense. In all places where this is used I ~think~ it makes sense to skip it, but cannot verify that",
+      "revId": "9b70f201fd36fa09800997fd838639e8356f2bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1521475_1730b205",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2232,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-02T18:36:17Z",
+      "side": 1,
+      "message": "please remove dependency on \"DUT is on test channel OS\"\n\nplease do not change this action.",
+      "parentUuid": "1fab6a06_0f8867c3",
       "revId": "9b70f201fd36fa09800997fd838639e8356f2bb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
