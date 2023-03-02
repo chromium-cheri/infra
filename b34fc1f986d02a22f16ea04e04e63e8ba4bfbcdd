@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be01f56b_fb5c6ffc",
+        "filename": "go/src/infra/build/siso/hashfs/filesystem.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-02T04:45:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61604702_ece42337",
+      "revId": "b34fc1f986d02a22f16ea04e04e63e8ba4bfbcdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb6a5d90_3600f1b9",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-03-01T08:21:19Z",
       "side": 1,
       "message": "I think it implements `fs.File` interface.\nhttps://pkg.go.dev/io/fs#File\n\nIt would also be useful to mention that this is an in-memory representation. \n(That\u0027s why there are no errors on the operations.)",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 41
+      },
+      "revId": "b34fc1f986d02a22f16ea04e04e63e8ba4bfbcdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "654cb2d0_99e96b38",
+        "filename": "go/src/infra/build/siso/hashfs/filesystem.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-02T04:45:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb6a5d90_3600f1b9",
       "range": {
         "startLine": 13,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "538be50f_fa60ddb8",
+        "filename": "go/src/infra/build/siso/hashfs/filesystem.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-02T04:45:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e62eb37a_3d490dc4",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 38
+      },
+      "revId": "b34fc1f986d02a22f16ea04e04e63e8ba4bfbcdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec812e17_9987ef8d",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-03-01T08:31:12Z",
       "side": 1,
       "message": "`n` doesn\u0027t seem used to limit the nubmer of dir entries to read?",
+      "range": {
+        "startLine": 60,
+        "startChar": 48,
+        "endLine": 60,
+        "endChar": 57
+      },
+      "revId": "b34fc1f986d02a22f16ea04e04e63e8ba4bfbcdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46b703a2_dc60030c",
+        "filename": "go/src/infra/build/siso/hashfs/filesystem.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-02T04:45:58Z",
+      "side": 1,
+      "message": "Let me leave TODO for this now.",
+      "parentUuid": "ec812e17_9987ef8d",
       "range": {
         "startLine": 60,
         "startChar": 48,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7591f39_084338aa",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-02T04:45:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3de12a51_330c264c",
+      "range": {
+        "startLine": 31,
+        "startChar": 3,
+        "endLine": 31,
+        "endChar": 11
+      },
+      "revId": "b34fc1f986d02a22f16ea04e04e63e8ba4bfbcdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a210a551_399d7a56",
@@ -123,6 +237,30 @@
       "writtenOn": "2023-03-01T08:31:12Z",
       "side": 1,
       "message": "I thinks this implements https://pkg.go.dev/io/fs#DirEntry",
+      "range": {
+        "startLine": 85,
+        "startChar": 3,
+        "endLine": 85,
+        "endChar": 11
+      },
+      "revId": "b34fc1f986d02a22f16ea04e04e63e8ba4bfbcdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a243e5cc_68d6c9b6",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-02T04:45:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a210a551_399d7a56",
       "range": {
         "startLine": 85,
         "startChar": 3,
