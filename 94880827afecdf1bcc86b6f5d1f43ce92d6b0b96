@@ -39,6 +39,30 @@
       },
       "revId": "94880827afecdf1bcc86b6f5d1f43ce92d6b0b96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0505867_b185258f",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/devboard/update_devboard_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-03-02T01:25:56Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "455c8ff6_4971bf11",
+      "range": {
+        "startLine": 96,
+        "startChar": 9,
+        "endLine": 96,
+        "endChar": 67
+      },
+      "revId": "94880827afecdf1bcc86b6f5d1f43ce92d6b0b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
