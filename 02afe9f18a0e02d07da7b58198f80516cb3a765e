@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32ab8805_677780ba",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-02T06:35:46Z",
+      "side": 1,
+      "message": "What are `default` Nodes?",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 9
+      },
+      "revId": "02afe9f18a0e02d07da7b58198f80516cb3a765e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dff7463a_b2090dc7",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-02T06:35:46Z",
+      "side": 1,
+      "message": "nit: you can store the result to reuse it at L83.",
+      "range": {
+        "startLine": 79,
+        "startChar": 18,
+        "endLine": 79,
+        "endChar": 30
+      },
+      "revId": "02afe9f18a0e02d07da7b58198f80516cb3a765e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c92e4bf_a806c496",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-02T06:35:46Z",
+      "side": 1,
+      "message": "`LookupBinding`? since `State` has pools, paths etc.",
+      "range": {
+        "startLine": 156,
+        "startChar": 16,
+        "endLine": 156,
+        "endChar": 22
+      },
+      "revId": "02afe9f18a0e02d07da7b58198f80516cb3a765e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
