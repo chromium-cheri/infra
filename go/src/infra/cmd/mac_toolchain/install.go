@@ -235,14 +235,21 @@ func installXcode(ctx context.Context, args InstallArgs) error {
 			return err
 		}
 	}
+	logging.Warningf(ctx, "going to try to accept license")
 	if needToAcceptLicense(ctx, args.xcodeAppPath, args.acceptedLicensesFile) {
+		logging.Warningf(ctx, "license checking finished, accepting license...")
 		if err := acceptLicense(ctx, args.xcodeAppPath); err != nil {
+			errors.Log(ctx, err)
+			logging.Warningf(ctx, "license accepted with error!")
 			return err
 		}
 	}
+	logging.Warningf(ctx, "going to try to finalize install xcode")
 	if err := finalizeInstall(ctx, args.xcodeAppPath, args.xcodeVersion, args.packageInstallerOnBots); err != nil {
+		errors.Log(ctx, err)
 		return err
 	}
+	logging.Warningf(ctx, "xcode install done! Going to check developer mode")
 	return checkDeveloperMode(ctx)
 }
 
