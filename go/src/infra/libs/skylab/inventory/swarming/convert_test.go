@@ -110,6 +110,7 @@ capabilities {
   fingerprint: true
   detachablebase: true
   carrier: 2
+  starfish_slot_mapping:"1_verizon,2_tmobile,4_att"
   bluetooth: true
   atrus: true
 }
@@ -260,6 +261,7 @@ capabilities {
   fingerprint: true
   detachablebase: true
   carrier: 2
+  starfish_slot_mapping:"1_verizon,2_tmobile,4_att"
   bluetooth: true
   atrus: true
 }
@@ -329,6 +331,7 @@ var fullDimensions = Dimensions{
 	"label-camerabox_facing":      {"CAMERABOX_FACING_BACK"},
 	"label-camerabox_light":       {"CAMERABOX_LIGHT_LED"},
 	"label-carrier":               {"CARRIER_TMOBILE"},
+	"label-starfish_slot_mapping": {"1_verizon,2_tmobile,4_att"},
 	"label-cellular_modem":        {"fake_cellular"},
 	"label-chameleon":             {"True"},
 	"label-chameleon_type": {
