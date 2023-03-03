@@ -236,6 +236,30 @@
       },
       "revId": "bfa8f150d9ee7ed3b2cc8bff66a1d7b7fdf5843a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f890554_a57f2150",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-03T06:27:04Z",
+      "side": 1,
+      "message": "node that is considered as final artifact\n(i.e. no other nodes won\u0027t use the node as input)",
+      "parentUuid": "a31bb2bb_f419a6cf",
+      "range": {
+        "startLine": 121,
+        "startChar": 33,
+        "endLine": 121,
+        "endChar": 63
+      },
+      "revId": "bfa8f150d9ee7ed3b2cc8bff66a1d7b7fdf5843a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
