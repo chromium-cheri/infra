@@ -131,6 +131,30 @@
       },
       "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16976fd9_061ac29a",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-03T05:26:36Z",
+      "side": 1,
+      "message": "It seems like I should reopen https://chromium-review.googlesource.com/c/infra/infra/+/4302251/comment/5c2d93be_1624bfc3/.",
+      "parentUuid": "9cc56729_95cd55d5",
+      "range": {
+        "startLine": 126,
+        "startChar": 34,
+        "endLine": 126,
+        "endChar": 63
+      },
+      "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
