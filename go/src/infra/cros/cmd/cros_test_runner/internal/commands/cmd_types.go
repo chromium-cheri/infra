@@ -71,6 +71,9 @@ const (
 	TkoPublishUploadCmdType interfaces.CommandType = "TkoPublishUpload"
 	TkoDirectUploadCmdType  interfaces.CommandType = "TkoDirectUpload"
 
+	CpconPublishStartCmdType  interfaces.CommandType = "CpconPublishStart"
+	CpconPublishUploadCmdType interfaces.CommandType = "CpconPublishUpload"
+
 	RdbPublishStartCmdType  interfaces.CommandType = "RdbPublishStart"
 	RdbPublishUploadCmdType interfaces.CommandType = "RdbPublishUpload"
 

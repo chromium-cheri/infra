@@ -303,6 +303,32 @@ func TestPublishServiceExecuteCommand(t *testing.T) {
 		So(err, ShouldNotBeNil)
 	})
 
+	Convey("Publish service cpcon start cmd execution error", t, func() {
+		ctx := context.Background()
+		ctrCipd := crostoolrunner.CtrCipdInfo{Version: "prod"}
+		ctr := &crostoolrunner.CrosToolRunner{CtrCipdInfo: ctrCipd}
+		cont := containers.NewCrosPublishTemplatedContainer(
+			containers.CrosGcsPublishTemplatedContainerType,
+			"container/image/path",
+			ctr)
+		exec := NewCrosPublishExecutor(cont, CrosCpconPublishExecutorType)
+		err := exec.ExecuteCommand(ctx, commands.NewCpconPublishServiceStartCmd(exec))
+		So(err, ShouldNotBeNil)
+	})
+
+	Convey("Publish service cpcon publish results cmd execution error", t, func() {
+		ctx := context.Background()
+		ctrCipd := crostoolrunner.CtrCipdInfo{Version: "prod"}
+		ctr := &crostoolrunner.CrosToolRunner{CtrCipdInfo: ctrCipd}
+		cont := containers.NewCrosPublishTemplatedContainer(
+			containers.CrosGcsPublishTemplatedContainerType,
+			"container/image/path",
+			ctr)
+		exec := NewCrosPublishExecutor(cont, CrosCpconPublishExecutorType)
+		err := exec.ExecuteCommand(ctx, commands.NewCpconPublishUploadCmd(exec))
+		So(err, ShouldNotBeNil)
+	})
+
 	Convey("Publish service rdb start cmd execution error", t, func() {
 		ctx := context.Background()
 		ctrCipd := crostoolrunner.CtrCipdInfo{Version: "prod"}

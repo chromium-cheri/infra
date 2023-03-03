@@ -15,6 +15,7 @@ const (
 	LroSleepTime                           = 5 * time.Second
 	GcsPublishTestArtifactsDir             = "/tmp/gcs-publish-test-artifacts/"
 	TKOPublishTestArtifactsDir             = "/tmp/tko-publish-test-artifacts/"
+	CpconPublishTestArtifactsDir           = "/tmp/cpcon-publish-test-artifacts/"
 	StainlessUrlPrefix                     = "https://stainless.corp.google.com/browse/"
 	TesthausUrlPrefix                      = "https://cros-test-analytics.appspot.com/p/chromeos/logs/browse/"
 	GcsUrlPrefix                           = "https://pantheon.corp.google.com/storage/browser/"

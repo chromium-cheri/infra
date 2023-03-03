@@ -45,7 +45,7 @@ func NewCrosPublishTemplatedContainer(
 	containerImage string,
 	ctr *crostoolrunner.CrosToolRunner) interfaces.ContainerInterface {
 
-	if contType != CrosGcsPublishTemplatedContainerType && contType != CrosTkoPublishTemplatedContainerType && contType != CrosRdbPublishTemplatedContainerType {
+	if contType != CrosGcsPublishTemplatedContainerType && contType != CrosTkoPublishTemplatedContainerType && contType != CrosCpconPublishTemplatedContainerType && contType != CrosRdbPublishTemplatedContainerType {
 		return nil
 	}
 	return NewContainer(contType, "cros-publish", containerImage, ctr, true)

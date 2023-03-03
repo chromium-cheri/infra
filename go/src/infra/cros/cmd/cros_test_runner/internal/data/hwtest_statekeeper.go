@@ -52,6 +52,7 @@ type HwTestStateKeeper struct {
 	GcsPublishSrcDir    string
 	CurrentInvocationId string
 	TkoPublishSrcDir    string
+	CpconPublishSrcDir  string
 	TestResultForRdb    *artifactpb.TestResult
 
 	// Build related
