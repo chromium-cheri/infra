@@ -100,6 +100,7 @@ func newHTTPClient(ctx context.Context, f *authcli.Flags) (*http.Client, error) 
 // success.
 // ScheduleCTPBuild does not wait for the scheduled build to start.
 func (c *Client) ScheduleCTPBuild(ctx context.Context, requests map[string]*test_platform.Request, tags []string) (int64, error) {
+	fmt.Printf("ScheduleCTPBuild (bb)\n")
 	rs, err := requestsToStructPB(requests)
 	if err != nil {
 		return -1, err
@@ -145,6 +146,9 @@ func (c *Client) scheduleBuildRaw(ctx context.Context, props *structpb.Struct, t
 		Dimensions: bbDims,
 		Priority:   priority,
 	}
+
+	fmt.Printf("%+v\n", bbReq)
+	return 0, nil
 
 	build, err := c.client.ScheduleBuild(ctx, bbReq)
 	if err != nil {
