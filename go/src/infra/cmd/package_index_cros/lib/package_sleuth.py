@@ -6,6 +6,7 @@ import json
 from typing import Dict, List, NamedTuple, Set
 
 from chromite.lib import portage_util
+from chromite.lib.parser import package_info
 
 import lib.package as pkg
 from .cros_sdk import CrosSdk
@@ -191,16 +192,4 @@ class PackageSleuth:
 
   @staticmethod
   def _TrimPackageVersion(package_name: str) -> str:
-    last_dash_pos = package_name.rfind('-')
-
-    if last_dash_pos == -1:
-      # No dashes. Assuming pure package name.
-      return package_name
-
-    if package_name[last_dash_pos + 1] != 'r':
-      # Only version after dash. Trimming it.
-      assert package_name[last_dash_pos + 1].isdigit()
-      return package_name[:last_dash_pos]
-
-    # Re-spin after dash. Trimming it as well.
-    return PackageSleuth._TrimPackageVersion(package_name[:last_dash_pos])
+    return package_info.parse(package_name).atom
