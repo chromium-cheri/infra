@@ -22,8 +22,9 @@ type TestsExecutionCmd struct {
 	CompanionDevices []*testapi.CrosTestRequest_Device
 
 	// Updates
-	TestResponses    *testapi.CrosTestResponse
-	TkoPublishSrcDir string
+	TestResponses      *testapi.CrosTestResponse
+	TkoPublishSrcDir   string
+	CpconPublishSrcDir string
 }
 
 // ExtractDependencies extracts all the command dependencies from state keeper.
@@ -105,7 +106,9 @@ func (cmd *TestsExecutionCmd) updateHwTestStateKeeper(
 	if cmd.TkoPublishSrcDir != "" {
 		sk.TkoPublishSrcDir = cmd.TkoPublishSrcDir
 	}
-
+	if cmd.CpconPublishSrcDir != "" {
+		sk.CpconPublishSrcDir = cmd.CpconPublishSrcDir
+	}
 	return nil
 }
 
