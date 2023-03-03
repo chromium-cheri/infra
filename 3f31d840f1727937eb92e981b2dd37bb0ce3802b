@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a211c435_bb380ccc",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-03T07:51:14Z",
+      "side": 1,
+      "message": "ninja file?\ncome from https://github.com/ninja-build/ninja/blob/master/src/manifest_parser.h",
+      "parentUuid": "4873c69f_df2bfa73",
+      "range": {
+        "startLine": 32,
+        "startChar": 12,
+        "endLine": 32,
+        "endChar": 20
+      },
+      "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06e5e56b_afb0a979",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
         "patchSetId": 5
@@ -72,6 +96,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77dc32dd_f480c161",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-03T07:51:14Z",
+      "side": 1,
+      "message": "some performance gain",
+      "parentUuid": "71944b7d_118863b4",
+      "range": {
+        "startLine": 52,
+        "startChar": 35,
+        "endLine": 52,
+        "endChar": 40
+      },
+      "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e3c2bbb2_d733f4e8",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
         "patchSetId": 5
@@ -83,6 +131,30 @@
       "writtenOn": "2023-03-03T05:25:38Z",
       "side": 1,
       "message": "Why do we use []byte instead of string for this?",
+      "range": {
+        "startLine": 78,
+        "startChar": 26,
+        "endLine": 78,
+        "endChar": 32
+      },
+      "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6964870_198f5a66",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-03T07:51:14Z",
+      "side": 1,
+      "message": "to reduce string allocation that had significant performance impact.",
+      "parentUuid": "e3c2bbb2_d733f4e8",
       "range": {
         "startLine": 78,
         "startChar": 26,
