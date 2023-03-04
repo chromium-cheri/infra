@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "579381f9_aa90df00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2023-03-04T01:32:04Z",
+      "side": 1,
+      "message": "nice",
+      "revId": "84f7f6aae22933972ab7f411cb2a3d6a7740ba86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f26130c_191ec6a8",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/commands/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2023-03-04T01:32:04Z",
+      "side": 1,
+      "message": "I am not the best @ regex\u0027s, but it looks like this should resolve down to just `cros-test`, etc, right?\n\nNot: `cros-test:tag-name`",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 9
+      },
+      "revId": "84f7f6aae22933972ab7f411cb2a3d6a7740ba86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
