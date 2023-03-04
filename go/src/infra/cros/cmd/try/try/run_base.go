@@ -85,7 +85,7 @@ func (t *tryRunBase) addPublishFlag() {
 // validate validates base args for the command.
 func (t *tryRunBase) validate() error {
 	if len(t.patches) > 0 {
-		patchSpec := regexp.MustCompile(`^crrev\.com\/[ci]\/\d{7,8}$`)
+		patchSpec := regexp.MustCompile(`^crrev\.com\/[ci]\/\d{6,8}$`)
 		for _, patch := range t.patches {
 			if !patchSpec.MatchString(patch) {
 				return fmt.Errorf(`invalid patch "%s". patches must be of the format crrev.com/[ci]/<number>.`, patch)

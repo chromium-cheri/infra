@@ -24,6 +24,8 @@ func newApplication() *cli.Application {
 			try.GetCmdRelease(),
 			try.GetCmdRetry(),
 			try.GetCmdFirmware(),
+			// TODO(b/250023328): Delete this command when CBB SDK builder is deleted.
+			try.GetCmdLegacyCBB(),
 		},
 	}
 }
