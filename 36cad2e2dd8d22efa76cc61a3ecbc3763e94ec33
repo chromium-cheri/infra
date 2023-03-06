@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f698e9b_51c3935b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-06T07:12:33Z",
+      "side": 1,
+      "message": "I replied a half of the comments. Changing the main reviewer to Philipp as he is familiar with this area.",
+      "revId": "36cad2e2dd8d22efa76cc61a3ecbc3763e94ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05e44fa3_db8c2a46",
@@ -142,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e962d7d_b7d35e6d",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-06T07:12:33Z",
+      "side": 1,
+      "message": "Added the examples.",
+      "parentUuid": "4dcc81a4_bb23ddd9",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 44
+      },
+      "revId": "36cad2e2dd8d22efa76cc61a3ecbc3763e94ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8253bdf4_4292c0ac",
@@ -155,6 +196,30 @@
       "writtenOn": "2023-03-06T06:02:34Z",
       "side": 1,
       "message": "What about: \"If set, Siso will write the contents of RSPFileContent to this file before executing the action.\"",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 50
+      },
+      "revId": "36cad2e2dd8d22efa76cc61a3ecbc3763e94ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "454e6485_69641391",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-06T07:12:33Z",
+      "side": 1,
+      "message": "elaborated the comment.",
+      "parentUuid": "8253bdf4_4292c0ac",
       "range": {
         "startLine": 44,
         "startChar": 0,
@@ -212,6 +277,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31679bbd_1205d5f1",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-06T07:12:33Z",
+      "side": 1,
+      "message": "I added a comment that the bindings are expanded.",
+      "parentUuid": "b331b862_f093506a",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 56
+      },
+      "revId": "36cad2e2dd8d22efa76cc61a3ecbc3763e94ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d89eff1_6de92f33",
@@ -249,6 +338,30 @@
       "side": 1,
       "message": "it is used to check command line changes since last executed.\n\nnot sure it\u0027s better to compute on demand or memoize computed result\nas it may be refered several times.",
       "parentUuid": "8d89eff1_6de92f33",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 42
+      },
+      "revId": "36cad2e2dd8d22efa76cc61a3ecbc3763e94ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a62790dd_3b9a6026",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-06T07:12:33Z",
+      "side": 1,
+      "message": "\u003e it is used to check command line changes since last executed.\n\nadded this comment.",
+      "parentUuid": "d67c92fd_c7913d11",
       "range": {
         "startLine": 50,
         "startChar": 0,
