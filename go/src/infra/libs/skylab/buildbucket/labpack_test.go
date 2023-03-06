@@ -9,8 +9,11 @@ import (
 	"sort"
 	"testing"
 
+	"github.com/google/go-cmp/cmp"
+	"github.com/google/go-cmp/cmp/cmpopts"
 	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
+	structbuilder "google.golang.org/protobuf/types/known/structpb"
 )
 
 // TestAsMap tests structbuilder-compatibility.
@@ -44,13 +47,17 @@ func TestAsMap(t *testing.T) {
 	}
 }
 
+// FakeClient responds with neutral values and stores any info needed for test.
 type FakeClient struct {
-	startID int64
+	startID                   int64
+	LastScheduleLabpackParams *ScheduleLabpackTaskParams
 }
 
+// ScheduleLabpackTask returns plain response values and stores the params used.
 func (c *FakeClient) ScheduleLabpackTask(ctx context.Context, params *ScheduleLabpackTaskParams) (string, int64, error) {
 	id := c.startID
 	c.startID++
+	c.LastScheduleLabpackParams = params
 	return "", id, nil
 }
 
@@ -76,4 +83,73 @@ func TestScheduleTask(t *testing.T) {
 			So(bbid, ShouldEqual, 0)
 		})
 	})
+}
+
+func (p *Params) generateProps() *structbuilder.Struct {
+	r, _ := structbuilder.NewStruct(p.AsMap())
+	return r
+}
+
+// TestScheduleLabpackTaskParams ensures that the ScheduleLabpackTask call is
+// correctly made with expected params
+func TestScheduleLabpackTaskParams(t *testing.T) {
+	tests := []struct {
+		name        string
+		inputParams *Params
+		wantCall    *ScheduleLabpackTaskParams
+	}{
+		{
+			name:        "no params",
+			inputParams: &Params{},
+			wantCall: &ScheduleLabpackTaskParams{
+				BuilderName:    "labpack_builder",
+				BuilderBucket:  "labpack_runner",
+				BuilderProject: "chromeos",
+				UnitPrefix:     "crossk-",
+			},
+		},
+		{
+			name: "bb params",
+			inputParams: &Params{
+				BuilderName:    "eli-builder",
+				BuilderBucket:  "eli-bucket",
+				BuilderProject: "eli-project",
+			},
+			wantCall: &ScheduleLabpackTaskParams{
+				BuilderName:    "eli-builder",
+				BuilderBucket:  "eli-bucket",
+				BuilderProject: "eli-project",
+				UnitPrefix:     "crossk-",
+			},
+		},
+		{
+			name: "prefix",
+			inputParams: &Params{
+				UnitPrefix: "eli-",
+			},
+			wantCall: &ScheduleLabpackTaskParams{
+				BuilderName:    "labpack_builder",
+				BuilderBucket:  "labpack_runner",
+				BuilderProject: "chromeos",
+				UnitPrefix:     "eli-",
+			},
+		},
+	}
+
+	for _, tt := range tests {
+		tt := tt
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			c := &FakeClient{}
+			tt.wantCall.Props = tt.inputParams.generateProps()
+
+			_, _, err := ScheduleTask(context.Background(), c, CIPDProd, tt.inputParams)
+			if err != nil {
+				t.Errorf("unexpected error in scheduling: %s", err)
+			}
+			if diff := cmp.Diff(*c.LastScheduleLabpackParams, *tt.wantCall, cmpopts.IgnoreUnexported(structbuilder.Struct{}, structbuilder.Value{})); diff != "" {
+				t.Errorf("unexpected diff in calls, got = %v, want = %v", c.LastScheduleLabpackParams, tt.wantCall)
+			}
+		})
+	}
 }

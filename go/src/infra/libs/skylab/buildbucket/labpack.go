@@ -26,6 +26,9 @@ type Params struct {
 	// UnitName is the DUT or similar that we are scheduling against.
 	// For example, a DUT hostname is a valid UnitName.
 	UnitName string
+	// UnitPrefix is the prefix of the swarming bot added to the DUT
+	// If not provided, should be assumed to be `crossk-`
+	UnitPrefix string
 	// TaskName is used to drive the recovery process, e.g. "labstation_deploy".
 	TaskName string
 	// Whether recovery actions are enabled or not.
@@ -112,6 +115,9 @@ func ScheduleTask(ctx context.Context, client Client, v CIPDVersion, params *Par
 	if params.BuilderBucket == "" {
 		params.BuilderBucket = "labpack_runner"
 	}
+	if params.UnitPrefix == "" {
+		params.UnitPrefix = "crossk-"
+	}
 
 	props, err := structbuilder.NewStruct(params.AsMap())
 	if err != nil {
@@ -122,6 +128,7 @@ func ScheduleTask(ctx context.Context, client Client, v CIPDVersion, params *Par
 		BuilderBucket:    params.BuilderBucket,
 		BuilderProject:   params.BuilderProject,
 		UnitName:         params.UnitName,
+		UnitPrefix:       params.UnitPrefix,
 		ExpectedDUTState: params.ExpectedState,
 		Props:            props,
 		ExtraTags:        params.ExtraTags,
