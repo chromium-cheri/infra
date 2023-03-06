@@ -16,6 +16,24 @@
       "message": "So we\u0027re provision stateful partition unconditionally, what\u0027s the estimate cost for each task?",
       "revId": "5388821e20e090c4219d29e0c24bb63c54161bfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d40439e0_cd8f3c50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2023-03-06T22:48:12Z",
+      "side": 1,
+      "message": "Exactly\n\nMeantime to stabilize further until migration over from CFT/TLS to on device solution.\n\nDepends on the device, but overhead of 1-3 minutes.",
+      "parentUuid": "c2ae5608_6cc595dc",
+      "revId": "5388821e20e090c4219d29e0c24bb63c54161bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
