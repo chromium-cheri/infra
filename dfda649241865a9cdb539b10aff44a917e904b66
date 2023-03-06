@@ -98,6 +98,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "260930a0_25d3348d",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-06T04:44:20Z",
+      "side": 1,
+      "message": "Ah, I see. That makes sense.",
+      "parentUuid": "1fcd6dcf_6e3a53e7",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 21
+      },
+      "revId": "dfda649241865a9cdb539b10aff44a917e904b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ba22c9e7_69899b41",
         "filename": "go/src/infra/build/siso/hashfs/fs.go",
         "patchSetId": 5
