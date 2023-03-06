@@ -11,6 +11,7 @@ import (
 
 	"infra/cmd/crosfleet/internal/buildbucket"
 	"infra/cmd/crosfleet/internal/common"
+	crosbb "infra/cros/lib/buildbucket"
 
 	"github.com/google/go-cmp/cmp"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
@@ -90,7 +91,8 @@ func TestBackfill_ByTags(t *testing.T) {
 			"build":       "asurada-release/R112-15357.0.0",
 			"label-board": "asurada",
 		},
-		allowDupes: false,
+		allowDupes:       false,
+		skipConfirmation: true,
 	}
 	ctx := context.Background()
 
@@ -251,14 +253,38 @@ func TestBackfill_ByTags_AllowDupes(t *testing.T) {
 			"build":       "asurada-release/R112-15357.0.0",
 			"label-board": "asurada",
 		},
-		allowDupes: true,
+		releaseRetryUrgent: true,
+		allowDupes:         true,
 	}
 	ctx := context.Background()
 
 	inputProps, err := structpb.NewStruct(map[string]interface{}{
-		"request": "foo",
+		"requests": map[string]interface{}{
+			"default": map[string]interface{}{
+				"params": map[string]interface{}{
+					"scheduling": map[string]interface{}{
+						"qsAccount": "release_direct_sched",
+					},
+					"softwareDependencies": []interface{}{
+						map[string]interface{}{
+							"chromeosBuildGcsBucket": "chromeos-image-archive",
+						},
+					},
+				},
+			},
+		},
 	})
 	if err != nil {
+		t.Error(err)
+	}
+
+	expectedProps, err := structpb.NewStruct(inputProps.AsMap())
+	if err != nil {
+		t.Error(err)
+	}
+	if err := crosbb.SetProperty(expectedProps,
+		"requests.default.params.scheduling.qsAccount",
+		"release_p0"); err != nil {
 		t.Error(err)
 	}
 
@@ -306,6 +332,7 @@ func TestBackfill_ByTags_AllowDupes(t *testing.T) {
 					"suite":          "bvt-installer",
 					"label-board":    "asurada",
 				},
+				Props: expectedProps.AsMap(),
 				Response: &buildbucketpb.Build{
 					Id: 1,
 				},
