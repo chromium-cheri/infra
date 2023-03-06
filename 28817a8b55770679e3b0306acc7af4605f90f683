@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ad3a1a4_05299cec",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/graph.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-06T11:42:18Z",
+      "side": 1,
+      "message": "I think this package needs an explanation about how Ninja\u0027s graph is designed (nodes \u003d files, edges \u003d actions) and why that design was chosen.\n\nI\u0027ll follow up in chat for a discussion about this so that I can understand it better :)",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 17
+      },
+      "revId": "28817a8b55770679e3b0306acc7af4605f90f683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
