@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba7ba42d_317132f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2023-03-06T17:00:13Z",
+      "side": 1,
+      "message": "Try job test with `o run . legacy-cbb --cbb-config\u003d\"chromiumos-sdk-tryjob\" -g \"crrev.com/c/1394249,crrev.com/c/513590\"\n`:\n\nhttp://go/bbid/8787600962218834417",
+      "revId": "913cac7956788bf8697d0715eba657aeda7582bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
