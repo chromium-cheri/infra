@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06ae4584_c2d3b71d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1573237
+      },
+      "writtenOn": "2023-03-06T20:10:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9fe7b10_3cee7d08",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "503a8dda6fa1034d1ad908bd7e9eccfa2240fd8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27905376_21062fc7",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b54ddea_8d7dd68c",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1573237
+      },
+      "writtenOn": "2023-03-06T20:10:38Z",
+      "side": 1,
+      "message": "Yeah, I want to see the difference to help me understand them. Also added the printing out below after the `PATH` change.",
+      "parentUuid": "27905376_21062fc7",
+      "revId": "503a8dda6fa1034d1ad908bd7e9eccfa2240fd8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "112e43c6_51dac284",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-03-06T18:56:25Z",
       "side": 1,
       "message": "You can use os.ReadDir for this.",
+      "range": {
+        "startLine": 149,
+        "startChar": 2,
+        "endLine": 156,
+        "endChar": 3
+      },
+      "revId": "503a8dda6fa1034d1ad908bd7e9eccfa2240fd8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3346899e_8d2349a1",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1573237
+      },
+      "writtenOn": "2023-03-06T20:10:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "112e43c6_51dac284",
       "range": {
         "startLine": 149,
         "startChar": 2,
