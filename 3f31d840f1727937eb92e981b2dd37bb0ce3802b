@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65c17a49_813b1826",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-06T02:02:43Z",
+      "side": 1,
+      "message": "I left comments for some documentations. But LGTM.",
+      "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4873c69f_df2bfa73",
@@ -243,6 +260,30 @@
       "side": 1,
       "message": "It seems like I should reopen https://chromium-review.googlesource.com/c/infra/infra/+/4302251/comment/5c2d93be_1624bfc3/.",
       "parentUuid": "9cc56729_95cd55d5",
+      "range": {
+        "startLine": 126,
+        "startChar": 34,
+        "endLine": 126,
+        "endChar": 63
+      },
+      "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "446dec16_8d390fd5",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-06T02:02:43Z",
+      "side": 1,
+      "message": "Note that `outs` are `Edge`s (\u003d actions). \nThis comment might be confusing. \n\nSo `nodes that don\u0027t have any following actions` is better?",
+      "parentUuid": "16976fd9_061ac29a",
       "range": {
         "startLine": 126,
         "startChar": 34,
