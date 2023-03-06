@@ -10,6 +10,7 @@ import (
 
 	"infra/cmd/crosfleet/internal/buildbucket"
 
+	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"google.golang.org/grpc"
 
 	models "infra/unifiedfleet/api/v1/models"
@@ -117,6 +118,288 @@ func TestSuiteModels(t *testing.T) {
 		},
 	}
 	err := r.innerRun(nil, []string{"bvt-installer"}, ctx, bb, ufs)
+	if err != nil {
+		t.Errorf("unexpected error: %v", err)
+	}
+}
+
+func TestSuiteDedupeNoModels_Run(t *testing.T) {
+	r := suiteRun{
+		testCommonFlags: testCommonFlags{
+			exitEarly: true,
+			repeats:   1,
+			priority:  DefaultSwarmingPriority,
+			release:   "R112-15357.0.0",
+			board:     "drallion",
+			pool:      "DUT_POOL_QUOTA",
+		},
+	}
+	ctx := context.Background()
+	suite := "bvt-installer"
+
+	ufs := &fakeUFSClient{}
+	bb := &buildbucket.FakeClient{
+		ExpectedGetIncompleteBuildsWithTags: []*buildbucket.ExpectedGetIncompleteBuildsWithTagsCall{
+			{
+				Tags: map[string]string{
+					"crosfleet-tool": "suite",
+					"user_agent":     "crosfleet",
+					"label-image":    "drallion-release/R112-15357.0.0",
+					"label-suite":    suite,
+				},
+				Response: []*buildbucketpb.Build{},
+			},
+		},
+		Client: buildbucket.FakeBuildClient{
+			ExpectedSchedule: []buildbucket.ScheduleParams{
+				{
+					BuilderName: "cros_test_platform",
+					Tags: map[string]string{
+						"crosfleet-tool": "suite",
+						"label-board":    "drallion",
+						"label-image":    "drallion-release/R112-15357.0.0",
+						"label-pool":     "DUT_POOL_QUOTA",
+						"user_agent":     "crosfleet",
+					},
+				},
+			},
+		},
+	}
+	err := r.innerRun(nil, []string{suite}, ctx, bb, ufs)
+	if err != nil {
+		t.Errorf("unexpected error: %v", err)
+	}
+}
+
+func TestSuiteDedupeNoModels_NoRun(t *testing.T) {
+	r := suiteRun{
+		testCommonFlags: testCommonFlags{
+			exitEarly: true,
+			repeats:   1,
+			priority:  DefaultSwarmingPriority,
+			release:   "R112-15357.0.0",
+			board:     "drallion",
+			pool:      "DUT_POOL_QUOTA",
+		},
+	}
+	ctx := context.Background()
+	suite := "bvt-installer"
+
+	ufs := &fakeUFSClient{}
+	bb := &buildbucket.FakeClient{
+		ExpectedGetIncompleteBuildsWithTags: []*buildbucket.ExpectedGetIncompleteBuildsWithTagsCall{
+			{
+				Tags: map[string]string{
+					"crosfleet-tool": "suite",
+					"user_agent":     "crosfleet",
+					"label-image":    "drallion-release/R112-15357.0.0",
+					"label-suite":    suite,
+				},
+				Response: []*buildbucketpb.Build{
+					{
+						Builder: &buildbucketpb.BuilderID{
+							Builder: "cros_test_platform",
+						},
+						Status: buildbucketpb.Status_SCHEDULED,
+						Tags: []*buildbucketpb.StringPair{
+							{
+								Key:   "label-image",
+								Value: "drallion-release/R112-15357.0.0",
+							},
+							{
+								Key:   "label-suite",
+								Value: suite,
+							},
+						},
+					},
+				},
+			},
+		},
+		Client: buildbucket.FakeBuildClient{},
+	}
+	err := r.innerRun(nil, []string{suite}, ctx, bb, ufs)
+	if err != nil {
+		t.Errorf("unexpected error: %v", err)
+	}
+}
+
+func TestSuiteDedupeModels_Run(t *testing.T) {
+	r := suiteRun{
+		testCommonFlags: testCommonFlags{
+			exitEarly: true,
+			repeats:   1,
+			priority:  DefaultSwarmingPriority,
+			release:   "R112-15357.0.0",
+			board:     "drallion",
+			models:    []string{"drallion", "drallion360"},
+			pool:      "DUT_POOL_QUOTA",
+		},
+	}
+	ctx := context.Background()
+	suite := "bvt-installer"
+
+	ufs := &fakeUFSClient{}
+	bb := &buildbucket.FakeClient{
+		ExpectedGetIncompleteBuildsWithTags: []*buildbucket.ExpectedGetIncompleteBuildsWithTagsCall{
+			{
+				Tags: map[string]string{
+					"crosfleet-tool": "suite",
+					"user_agent":     "crosfleet",
+					"label-image":    "drallion-release/R112-15357.0.0",
+					"label-suite":    suite,
+					"label-model":    "drallion",
+				},
+				Response: []*buildbucketpb.Build{
+					{
+						Builder: &buildbucketpb.BuilderID{
+							Builder: "cros_test_platform",
+						},
+						Status: buildbucketpb.Status_SCHEDULED,
+						Tags: []*buildbucketpb.StringPair{
+							{
+								Key:   "label-image",
+								Value: "drallion-release/R112-15357.0.0",
+							},
+							{
+								Key:   "label-suite",
+								Value: suite,
+							},
+							{
+								Key:   "label-model",
+								Value: "drallion",
+							},
+						},
+					},
+				},
+			},
+			{
+				Tags: map[string]string{
+					"crosfleet-tool": "suite",
+					"user_agent":     "crosfleet",
+					"label-image":    "drallion-release/R112-15357.0.0",
+					"label-suite":    suite,
+					"label-model":    "drallion360",
+				},
+				Response: []*buildbucketpb.Build{},
+			},
+		},
+		Client: buildbucket.FakeBuildClient{
+			ExpectedSchedule: []buildbucket.ScheduleParams{
+				{
+					BuilderName: "cros_test_platform",
+					Tags: map[string]string{
+						"crosfleet-tool": "suite",
+						"label-board":    "drallion",
+						"label-image":    "drallion-release/R112-15357.0.0",
+						// drallion had an existing run, only expect drallion360
+						"label-model": "drallion360",
+						"label-pool":  "DUT_POOL_QUOTA",
+						"user_agent":  "crosfleet",
+					},
+				},
+			},
+		},
+	}
+	err := r.innerRun(nil, []string{suite}, ctx, bb, ufs)
+	if err != nil {
+		t.Errorf("unexpected error: %v", err)
+	}
+}
+
+func TestSuiteDedupeModels_NoRun(t *testing.T) {
+	r := suiteRun{
+		testCommonFlags: testCommonFlags{
+			exitEarly: true,
+			repeats:   1,
+			priority:  DefaultSwarmingPriority,
+			release:   "R112-15357.0.0",
+			board:     "drallion",
+			models:    []string{"drallion", "drallion360"},
+			pool:      "DUT_POOL_QUOTA",
+		},
+	}
+	ctx := context.Background()
+	suite := "bvt-installer"
+
+	ufs := &fakeUFSClient{}
+	bb := &buildbucket.FakeClient{
+		ExpectedGetIncompleteBuildsWithTags: []*buildbucket.ExpectedGetIncompleteBuildsWithTagsCall{
+			{
+				Tags: map[string]string{
+					"crosfleet-tool": "suite",
+					"user_agent":     "crosfleet",
+					"label-image":    "drallion-release/R112-15357.0.0",
+					"label-suite":    suite,
+					"label-model":    "drallion",
+				},
+				Response: []*buildbucketpb.Build{
+					{
+						Builder: &buildbucketpb.BuilderID{
+							Builder: "cros_test_platform",
+						},
+						Status: buildbucketpb.Status_SCHEDULED,
+						Tags: []*buildbucketpb.StringPair{
+							{
+								Key:   "label-image",
+								Value: "drallion-release/R112-15357.0.0",
+							},
+							{
+								Key:   "label-suite",
+								Value: suite,
+							},
+							{
+								Key:   "label-model",
+								Value: "drallion",
+							},
+						},
+					},
+				},
+			},
+			{
+				Tags: map[string]string{
+					"crosfleet-tool": "suite",
+					"user_agent":     "crosfleet",
+					"label-image":    "drallion-release/R112-15357.0.0",
+					"label-suite":    suite,
+					"label-model":    "drallion360",
+				},
+				Response: []*buildbucketpb.Build{
+					{
+						Builder: &buildbucketpb.BuilderID{
+							Builder: "cros_test_platform",
+						},
+						Status: buildbucketpb.Status_SCHEDULED,
+						Tags: []*buildbucketpb.StringPair{
+							{
+								Key:   "label-image",
+								Value: "drallion-release/R112-15357.0.0",
+							},
+							{
+								Key:   "label-suite",
+								Value: suite,
+							},
+							{
+								Key:   "label-model",
+								Value: "drallion360",
+							},
+						},
+					},
+				},
+			},
+			{
+				Tags: map[string]string{
+					"crosfleet-tool": "suite",
+					"user_agent":     "crosfleet",
+					"label-image":    "drallion-release/R112-15357.0.0",
+					"label-suite":    suite,
+					"label-model":    "drallion360",
+				},
+				Response: []*buildbucketpb.Build{},
+			},
+		},
+		Client: buildbucket.FakeBuildClient{},
+	}
+	err := r.innerRun(nil, []string{suite}, ctx, bb, ufs)
 	if err != nil {
 		t.Errorf("unexpected error: %v", err)
 	}

@@ -68,6 +68,7 @@ type Client interface {
 	GetBuild(ctx context.Context, ID int64, fields ...string) (*buildbucketpb.Build, error)
 	GetLatestGreenBuild(ctx context.Context) (*buildbucketpb.Build, error)
 	AnyIncompleteBuildsWithTags(ctx context.Context, tags map[string]string) (bool, int64, error)
+	GetIncompleteBuildsWithTags(ctx context.Context, tags map[string]string) ([]*buildbucketpb.Build, error)
 	CancelBuildsByUser(ctx context.Context, printer common.CLIPrinter, earliestCreateTime *timestamppb.Timestamp, user string, ids []string, reason string) error
 	GetAllBuildsByUser(ctx context.Context, user string, searchBuildsRequest *buildbucketpb.SearchBuildsRequest) ([]*buildbucketpb.Build, error)
 	BuildURL(ID int64) string
@@ -291,6 +292,29 @@ func (c *prodClient) AnyIncompleteBuildsWithTags(ctx context.Context, tags map[s
 		return true, builds[0].Id, nil
 	}
 	return false, 0, nil
+}
+
+// GetIncompleteBuildsWithTags returns any scheduled or started builds matching
+// the given tags.
+func (c *prodClient) GetIncompleteBuildsWithTags(ctx context.Context, tags map[string]string) ([]*buildbucketpb.Build, error) {
+	// Search for started builds first.
+	builds, err := c.GetAllBuildsWithTags(ctx, tags, &buildbucketpb.SearchBuildsRequest{
+		Predicate: &buildbucketpb.BuildPredicate{
+			Status: buildbucketpb.Status_STARTED,
+		},
+	})
+	// If no started builds are found, search for scheduled ones.
+	if err == nil && len(builds) == 0 {
+		builds, err = c.GetAllBuildsWithTags(ctx, tags, &buildbucketpb.SearchBuildsRequest{
+			Predicate: &buildbucketpb.BuildPredicate{
+				Status: buildbucketpb.Status_SCHEDULED,
+			},
+		})
+	}
+	if err != nil {
+		return nil, err
+	}
+	return builds, nil
 }
 
 // CancelBuildsByUser cancels any pending or active build created after the
