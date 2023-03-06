@@ -20,6 +20,144 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5c3d15b6_16b08423",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-06T07:53:52Z",
+      "side": 1,
+      "message": "Suggested comment:\n\n// The default pool is used when no other pool is specified. It has no limit on the number of concurrent actions.",
+      "range": {
+        "startLine": 10,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 118
+      },
+      "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af23bbe4_56741680",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-06T07:53:52Z",
+      "side": 1,
+      "message": "Suggested comment:\n\n// The console pool allows tasks access to stdin/stdout/stderr and thus limits the number of concurrent actions to 1.",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 13,
+        "endChar": 60
+      },
+      "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b16a1e84_051b87dc",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-06T07:53:52Z",
+      "side": 1,
+      "message": "Suggested comment:\n\n// The phony rule is used to \"alias\" targets to another name. From an implementation perspective, it is a rule that just takes the specified targets as inputs, produces no outputs and doesn\u0027t run a command.",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 61
+      },
+      "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "652f7624_cf6d5b6a",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-06T07:53:52Z",
+      "side": 1,
+      "message": "Suggested comment:\n\n// A Pool limits the number of concurrently running actions.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 24
+      },
+      "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c89b86ac_6c7246be",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-06T07:53:52Z",
+      "side": 1,
+      "message": "// Name is the identifier used to refer to this pool from rules or build statements.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 13
+      },
+      "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "deffc0ba_7b7c4830",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-06T07:53:52Z",
+      "side": 1,
+      "message": "// Depth is the maximum number of actions allowed to run concurrently.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 10
+      },
+      "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4873c69f_df2bfa73",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
         "patchSetId": 5
@@ -67,6 +205,99 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0b0d7930_04811374",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-06T07:53:52Z",
+      "side": 1,
+      "message": "What about:\n\n// State contains all information in a scope about Ninja primitives that are relevant during execution time, such as pools, edges (\u003d actions) and variable bindings.",
+      "parentUuid": "a211c435_bb380ccc",
+      "range": {
+        "startLine": 32,
+        "startChar": 12,
+        "endLine": 32,
+        "endChar": 20
+      },
+      "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9115eb97_11946980",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-06T07:53:52Z",
+      "side": 1,
+      "message": "Can we add a comment for `paths`? I don\u0027t know what it is.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 26
+      },
+      "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35deaa92_7f15b590",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-06T07:53:52Z",
+      "side": 1,
+      "message": "Suggested comment:\n\n// Edges is a list of all actions defined in the Ninja file.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 17
+      },
+      "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48957a81_0e5d6a71",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-06T07:53:52Z",
+      "side": 1,
+      "message": "Suggested comment:\n\n// Bindings contains all rules and variables defined in this scope.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 21
+      },
+      "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06e5e56b_afb0a979",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
         "patchSetId": 5
@@ -78,6 +309,30 @@
       "writtenOn": "2023-03-03T05:25:38Z",
       "side": 1,
       "message": "Could you leave comment explaining about each fields?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 19
+      },
+      "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1b76cc0_4f302ee5",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-06T07:53:52Z",
+      "side": 1,
+      "message": "I suggested comments for all fields that I know what they are, but this one, I\u0027m not sure what it is used for or what it contains...\n\n@ukai@google.com can you help?",
+      "parentUuid": "06e5e56b_afb0a979",
       "range": {
         "startLine": 34,
         "startChar": 0,
@@ -154,6 +409,53 @@
         "startChar": 35,
         "endLine": 52,
         "endChar": 40
+      },
+      "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "319228fe_3d64140d",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-06T07:53:52Z",
+      "side": 1,
+      "message": "I\u0027d like to see a hyperfine benchmark for that. 😊\n\nIf it indeed helps, a comment like \"// While profiling Siso when building Chrome we found that specifying an initial size of 65536 avoids most reallocations and improves performance of incremental builds by X%.\"",
+      "parentUuid": "c1aa28ad_3a26b6d0",
+      "range": {
+        "startLine": 52,
+        "startChar": 35,
+        "endLine": 52,
+        "endChar": 40
+      },
+      "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b758cef9_f43819fb",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-06T07:53:52Z",
+      "side": 1,
+      "message": "What is a Node in terms high-level language? A target?",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 23
       },
       "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -331,6 +633,29 @@
         "startChar": 34,
         "endLine": 126,
         "endChar": 63
+      },
+      "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3e42c97_35a6b27f",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-06T07:53:52Z",
+      "side": 1,
+      "message": "Which filenames? All filenames that are mentioned anywhere in the manifest? Why do we need this?",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 47
       },
       "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd4a106b_15f161ec",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-06T07:53:52Z",
+      "side": 1,
+      "message": "Suggested comment:\n\n// Defaults is a list of default targets. These are the targets that Siso will build, if the user does not call the build command with a list of targets.",
+      "parentUuid": "08df4e89_5059a925",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 9
+      },
+      "revId": "02afe9f18a0e02d07da7b58198f80516cb3a765e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dff7463a_b2090dc7",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
         "patchSetId": 2
