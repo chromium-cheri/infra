@@ -246,6 +246,30 @@
       },
       "revId": "84f7f6aae22933972ab7f411cb2a3d6a7740ba86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "652f5b27_dd01539a",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/tsmon/tsmon.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2023-03-06T20:40:07Z",
+      "side": 1,
+      "message": "bah sorry for the bother on this one. your right, I traced the impl wrong",
+      "parentUuid": "6c1ce9c9_562b06b8",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 11
+      },
+      "revId": "84f7f6aae22933972ab7f411cb2a3d6a7740ba86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
