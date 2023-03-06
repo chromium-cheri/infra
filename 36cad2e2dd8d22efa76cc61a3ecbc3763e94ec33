@@ -801,6 +801,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "adc30628_33ed93d5",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-06T07:38:32Z",
+      "side": 1,
+      "message": "I updated the comments for inputs/tools inputs.",
+      "parentUuid": "1da5b75a_34d4ec93",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 47
+      },
+      "revId": "36cad2e2dd8d22efa76cc61a3ecbc3763e94ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e50b0d9f_e28fb071",
