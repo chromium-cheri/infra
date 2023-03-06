@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4aa69503_4b512dfc",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/commands/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-06T16:26:57Z",
+      "side": 1,
+      "message": "Correct, only service name without tags. You may verify in the unit tests.",
+      "parentUuid": "9f26130c_191ec6a8",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 9
+      },
+      "revId": "84f7f6aae22933972ab7f411cb2a3d6a7740ba86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a3e27354_b2eddc77",
         "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/commands/metrics.go",
         "patchSetId": 2
@@ -71,6 +95,30 @@
       "writtenOn": "2023-03-06T02:58:19Z",
       "side": 1,
       "message": "this can be taken out of switch statement",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 63
+      },
+      "revId": "84f7f6aae22933972ab7f411cb2a3d6a7740ba86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8d4cc52_b7a7ae52",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/commands/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-06T16:26:57Z",
+      "side": 1,
+      "message": "Not sure how to do that exactly. Can you provide an example?\nAlso please note that each command may have a different way to extract the container image uri.",
+      "parentUuid": "a3e27354_b2eddc77",
       "range": {
         "startLine": 30,
         "startChar": 2,
