@@ -120,6 +120,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d4843f6_062deae4",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-06T11:22:28Z",
+      "side": 1,
+      "message": "Done, edited for brevity",
+      "parentUuid": "bd4a106b_15f161ec",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 9
+      },
+      "revId": "02afe9f18a0e02d07da7b58198f80516cb3a765e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dff7463a_b2090dc7",

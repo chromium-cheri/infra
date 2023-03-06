@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27461490_cfd5bd19",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-06T11:22:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c3d15b6_16b08423",
+      "range": {
+        "startLine": 10,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 118
+      },
+      "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af23bbe4_56741680",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-03-06T07:53:52Z",
       "side": 1,
       "message": "Suggested comment:\n\n// The console pool allows tasks access to stdin/stdout/stderr and thus limits the number of concurrent actions to 1.",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 13,
+        "endChar": 60
+      },
+      "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b3f94b5_4bace7b3",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-06T11:22:28Z",
+      "side": 1,
+      "message": "Done, edited for brevity",
+      "parentUuid": "af23bbe4_56741680",
       "range": {
         "startLine": 13,
         "startChar": 1,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba4eb32c_c10b7493",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-06T11:22:28Z",
+      "side": 1,
+      "message": "Done, edited for brevity",
+      "parentUuid": "b16a1e84_051b87dc",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 61
+      },
+      "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "652f7624_cf6d5b6a",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-03-06T07:53:52Z",
       "side": 1,
       "message": "Suggested comment:\n\n// A Pool limits the number of concurrently running actions.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 24
+      },
+      "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c1d5466_15c55296",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-06T11:22:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "652f7624_cf6d5b6a",
       "range": {
         "startLine": 21,
         "startChar": 0,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28148c16_9c22dadb",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-06T11:22:28Z",
+      "side": 1,
+      "message": "Done, edited for brevity",
+      "parentUuid": "c89b86ac_6c7246be",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 13
+      },
+      "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "deffc0ba_7b7c4830",
@@ -146,6 +266,30 @@
       "writtenOn": "2023-03-06T07:53:52Z",
       "side": 1,
       "message": "// Depth is the maximum number of actions allowed to run concurrently.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 10
+      },
+      "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad24110e_125336ab",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-06T11:22:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "deffc0ba_7b7c4830",
       "range": {
         "startLine": 25,
         "startChar": 0,
@@ -227,6 +371,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc505e1f_d65d8508",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-06T11:22:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b0d7930_04811374",
+      "range": {
+        "startLine": 32,
+        "startChar": 12,
+        "endLine": 32,
+        "endChar": 20
+      },
+      "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9115eb97_11946980",
@@ -274,6 +442,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82a0020d_c59a4bfe",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-06T11:22:28Z",
+      "side": 1,
+      "message": "Added comment",
+      "parentUuid": "18542004_9e9803e6",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 26
+      },
+      "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35deaa92_7f15b590",
@@ -297,6 +489,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a9a553f_2234b90c",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-06T11:22:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35deaa92_7f15b590",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 17
+      },
+      "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48957a81_0e5d6a71",
@@ -310,6 +526,30 @@
       "writtenOn": "2023-03-06T07:53:52Z",
       "side": 1,
       "message": "Suggested comment:\n\n// Bindings contains all rules and variables defined in this scope.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 21
+      },
+      "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef671bd3_8f753cac",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-06T11:22:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48957a81_0e5d6a71",
       "range": {
         "startLine": 37,
         "startChar": 0,
@@ -381,6 +621,30 @@
       "side": 1,
       "message": "filenames parsed by the parser (e.g. build.ninja and its subninja etc)",
       "parentUuid": "b1b76cc0_4f302ee5",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 19
+      },
+      "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9504ce30_aeae35f5",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-06T11:22:28Z",
+      "side": 1,
+      "message": "Added comment",
+      "parentUuid": "ad0a5e1d_9f1dc491",
       "range": {
         "startLine": 34,
         "startChar": 0,
@@ -486,6 +750,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c3b1019_74732197",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-06T11:22:28Z",
+      "side": 1,
+      "message": "Will leave this TODO for now",
+      "parentUuid": "319228fe_3d64140d",
+      "range": {
+        "startLine": 52,
+        "startChar": 35,
+        "endLine": 52,
+        "endChar": 40
+      },
+      "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b758cef9_f43819fb",
@@ -499,6 +787,30 @@
       "writtenOn": "2023-03-06T07:53:52Z",
       "side": 1,
       "message": "What is a Node in terms high-level language? A target?",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 23
+      },
+      "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ebabb5d_c610492e",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-06T11:22:28Z",
+      "side": 1,
+      "message": "Node is defined in graph.go. Let\u0027s improve the commenting there",
+      "parentUuid": "b758cef9_f43819fb",
       "range": {
         "startLine": 77,
         "startChar": 0,
@@ -686,6 +998,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "985dab69_539c763e",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-06T11:22:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "446dec16_8d390fd5",
+      "range": {
+        "startLine": 126,
+        "startChar": 34,
+        "endLine": 126,
+        "endChar": 63
+      },
+      "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3e42c97_35a6b27f",
@@ -723,6 +1059,30 @@
       "side": 1,
       "message": "All filenames read by the parser.\nIt is used to create manifest archive.\nhttps://chrome-internal.googlesource.com/infra/infra_internal/+/refs/heads/main/go/src/infra_internal/experimental/siso/build/builder.go#1641\n\nso we can investigate build performance issues etc with the manifest files (which gives us full build graph/information)",
       "parentUuid": "d3e42c97_35a6b27f",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 47
+      },
+      "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01d0a7f0_ab388ef4",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-06T11:22:28Z",
+      "side": 1,
+      "message": "Added comment",
+      "parentUuid": "be9e7566_3eecdc3a",
       "range": {
         "startLine": 161,
         "startChar": 0,
