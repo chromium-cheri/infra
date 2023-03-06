@@ -851,6 +851,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "928f6eed_7d9b56c2",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-06T08:14:09Z",
+      "side": 1,
+      "message": "inputs specified the siso config rule?\nthese are expected to be toolchain input files, not by specified by build deps, nor in deps log.",
+      "parentUuid": "4657ef52_36c4f44c",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 47
+      },
+      "revId": "36cad2e2dd8d22efa76cc61a3ecbc3763e94ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e50b0d9f_e28fb071",
         "filename": "go/src/infra/build/siso/execute/cmd.go",
         "patchSetId": 9
