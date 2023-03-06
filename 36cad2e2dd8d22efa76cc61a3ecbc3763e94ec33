@@ -875,6 +875,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "59b47c97_c85dba7d",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-06T08:36:31Z",
+      "side": 1,
+      "message": "Then \u0027specified by the command\u0027 sounds confusing as I imagined files given via command line flags for actions. Better to elaborate more?",
+      "parentUuid": "928f6eed_7d9b56c2",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 47
+      },
+      "revId": "36cad2e2dd8d22efa76cc61a3ecbc3763e94ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e50b0d9f_e28fb071",
         "filename": "go/src/infra/build/siso/execute/cmd.go",
         "patchSetId": 9
