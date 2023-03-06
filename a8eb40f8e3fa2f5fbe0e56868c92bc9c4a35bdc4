@@ -40,6 +40,30 @@
       },
       "revId": "a8eb40f8e3fa2f5fbe0e56868c92bc9c4a35bdc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40c2a806_8c3d0f17",
+        "filename": "go/src/infra/cmd/skylab/internal/bb/bb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-03-06T18:05:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19333e1a_d065d9f4",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 0
+      },
+      "revId": "a8eb40f8e3fa2f5fbe0e56868c92bc9c4a35bdc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
