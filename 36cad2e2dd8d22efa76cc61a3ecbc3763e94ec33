@@ -779,6 +779,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "364187c8_247e3e03",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-06T07:36:12Z",
+      "side": 1,
+      "message": "Can we see example of this?",
+      "parentUuid": "1da5b75a_34d4ec93",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 47
+      },
+      "revId": "36cad2e2dd8d22efa76cc61a3ecbc3763e94ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e50b0d9f_e28fb071",
         "filename": "go/src/infra/build/siso/execute/cmd.go",
         "patchSetId": 9

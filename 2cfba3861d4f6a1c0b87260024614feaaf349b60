@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4905c78_8b15ddd8",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-06T07:36:12Z",
+      "side": 1,
+      "message": "This is specific to RBE rather than remote-apis?\n\nAlso better to leave referecen to http://b/149501385?",
+      "range": {
+        "startLine": 170,
+        "startChar": 13,
+        "endLine": 170,
+        "endChar": 24
+      },
+      "revId": "2cfba3861d4f6a1c0b87260024614feaaf349b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
