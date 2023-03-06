@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9fe7b10_3cee7d08",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-03-06T18:56:25Z",
+      "side": 1,
+      "message": "Convention seems to be to put [golangbuild] here.",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "503a8dda6fa1034d1ad908bd7e9eccfa2240fd8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27905376_21062fc7",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-03-06T18:56:25Z",
+      "side": 1,
+      "message": "Note that this is the process\u0027 environment -- child processes will be run with `env`, as I understand it. And I\u0027d think you\u0027d want to print it out after the PATH change below too.",
+      "revId": "503a8dda6fa1034d1ad908bd7e9eccfa2240fd8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "112e43c6_51dac284",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-03-06T18:56:25Z",
+      "side": 1,
+      "message": "You can use os.ReadDir for this.",
+      "range": {
+        "startLine": 149,
+        "startChar": 2,
+        "endLine": 156,
+        "endChar": 3
+      },
+      "revId": "503a8dda6fa1034d1ad908bd7e9eccfa2240fd8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
