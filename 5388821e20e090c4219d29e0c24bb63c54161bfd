@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2ae5608_6cc595dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-03-06T22:29:56Z",
+      "side": 1,
+      "message": "So we\u0027re provision stateful partition unconditionally, what\u0027s the estimate cost for each task?",
+      "revId": "5388821e20e090c4219d29e0c24bb63c54161bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
