@@ -33,6 +33,24 @@
       "message": "Why can\u0027t users use `cros tryjob`?",
       "revId": "913cac7956788bf8697d0715eba657aeda7582bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbc82e13_e0a4d539",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2023-03-06T17:03:31Z",
+      "side": 1,
+      "message": "Context in http://b/269671865#comment17 - I haven\u0027t been able to figure out how to get `cros tryjob` to support the new LUCI auth flow now that OOB has been deprecated.",
+      "parentUuid": "6406efaf_54cdfbed",
+      "revId": "913cac7956788bf8697d0715eba657aeda7582bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
