@@ -33,6 +33,69 @@
       "message": "Past CQ failures were because `go test` is done concurrently. This meant that my global channel `logChan` was being used by all tests since one instance of the execution package was being created. I couldn\u0027t find any way to specifically run the tests sequentially and hermetically so unfortunately the channel will need to be passed by argument. Functionality is the same just a tad less readable IMO.",
       "revId": "0980a4ec39312f8c31a9b9ecbf66dcdf2fe44609",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3ec68b7_6e4f850a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-03-06T03:40:51Z",
+      "side": 1,
+      "message": "Great job once again putting this whole thing together across recipes, golang and protos!",
+      "revId": "0980a4ec39312f8c31a9b9ecbf66dcdf2fe44609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ece440a6_8a11b20e",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/execution.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-03-06T03:40:51Z",
+      "side": 1,
+      "message": "nit: may be make it 1024 to be consistent with mb calculation? 😊",
+      "range": {
+        "startLine": 45,
+        "startChar": 14,
+        "endLine": 45,
+        "endChar": 18
+      },
+      "revId": "0980a4ec39312f8c31a9b9ecbf66dcdf2fe44609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71a8050b_94f6ccb7",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/execution.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-03-06T03:40:51Z",
+      "side": 1,
+      "message": "nit: delete extra line in between",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 17
+      },
+      "revId": "0980a4ec39312f8c31a9b9ecbf66dcdf2fe44609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
