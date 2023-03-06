@@ -46,7 +46,8 @@ func TestScheduleDeployTaskNamespace(t *testing.T) {
 			name: "no explicit namespace",
 			ctx:  context.Background(),
 			expectedCall: &buildbucket.ScheduleLabpackTaskParams{
-				UnitName: "test-unit",
+				UnitName:   "test-unit",
+				UnitPrefix: "crossk-",
 				Props: &structpb.Struct{
 					Fields: map[string]*structpb.Value{
 						"admin_service":       structpb.NewStringValue("skylab-staging-bot-fleet.appspot.com"),
@@ -71,7 +72,8 @@ func TestScheduleDeployTaskNamespace(t *testing.T) {
 			name: "explicit namespace",
 			ctx:  SetupContext(context.Background(), ufsUtil.OSPartnerNamespace),
 			expectedCall: &buildbucket.ScheduleLabpackTaskParams{
-				UnitName: "test-unit",
+				UnitName:   "test-unit",
+				UnitPrefix: "crossk-",
 				Props: &structpb.Struct{
 					Fields: map[string]*structpb.Value{
 						"admin_service":       structpb.NewStringValue(""),
