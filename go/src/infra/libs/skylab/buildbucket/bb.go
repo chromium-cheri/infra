@@ -25,7 +25,13 @@ const defaultTaskPriority = 4
 
 // ScheduleLabpackTaskParams includes the parameters necessary to schedule a labpack task.
 type ScheduleLabpackTaskParams struct {
-	UnitName         string
+	// UnitName is the name of the DUT inside UFS.
+	// ex. `chromeos1-row3-rack1-host6`
+	UnitName string
+	// UnitPrefix is the prefix appended to the name in the swarming box.
+	// This maps to a specific pool in swarming that the DUT is in
+	// ex. `crossk-`
+	UnitPrefix       string
 	ExpectedDUTState string
 	Props            *structbuilder.Struct
 	ExtraTags        []string
@@ -90,16 +96,7 @@ func (c *clientImpl) ScheduleLabpackTask(ctx context.Context, params *ScheduleLa
 	if params == nil {
 		return "", 0, errors.Reason("ScheduleLabpackTask: params cannot be nil").Err()
 	}
-	dims := make(map[string]string)
-	dims["id"] = "crossk-" + params.UnitName
-	if params.ExpectedDUTState != "" {
-		dims["dut_state"] = params.ExpectedDUTState
-	}
-	for key, value := range params.ExtraDims {
-		if _, ok := dims[key]; !ok {
-			dims[key] = value
-		}
-	}
+	dims := params.generateDims()
 
 	tags := []string{
 		fmt.Sprintf("dut-name:%s", params.UnitName),
@@ -138,6 +135,29 @@ func (c *clientImpl) ScheduleLabpackTask(ctx context.Context, params *ScheduleLa
 	}
 	url := fmt.Sprintf(BuildURLFmt, params.BuilderProject, params.BuilderBucket, params.BuilderName, build.Id)
 	return url, build.Id, nil
+}
+
+// generateDims creates appropriate dimensions used to select DUTs for the
+// labpack task.
+//
+// The swarming bot ID is always included, and optionally users can specify
+// an expected state as well as arbitrary dimensions
+func (params *ScheduleLabpackTaskParams) generateDims() map[string]string {
+	dims := make(map[string]string)
+	if params.UnitPrefix == "" {
+		params.UnitPrefix = "crossk-"
+	}
+	dims["id"] = params.UnitPrefix + params.UnitName
+	if params.ExpectedDUTState != "" {
+		dims["dut_state"] = params.ExpectedDUTState
+	}
+	for key, value := range params.ExtraDims {
+		if _, ok := dims[key]; !ok {
+			dims[key] = value
+		}
+	}
+
+	return dims
 }
 
 // BuildURLFmt is the format of a build URL.
