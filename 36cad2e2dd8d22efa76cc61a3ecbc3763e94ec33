@@ -827,6 +827,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4657ef52_36c4f44c",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-06T07:56:29Z",
+      "side": 1,
+      "message": "I\u0027m still not sure about ToolInputs. What do you mean by \u0027specified by the command\u0027?",
+      "parentUuid": "adc30628_33ed93d5",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 47
+      },
+      "revId": "36cad2e2dd8d22efa76cc61a3ecbc3763e94ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e50b0d9f_e28fb071",
         "filename": "go/src/infra/build/siso/execute/cmd.go",
         "patchSetId": 9
