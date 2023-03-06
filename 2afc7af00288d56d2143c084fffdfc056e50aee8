@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "089317f7_14653d3c",
+        "filename": "go/src/infra/build/siso/hashfs/filesystem.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-06T11:00:24Z",
+      "side": 1,
+      "message": "IMHO this method needs:\n- A comment explaining what \"n\" is used for and its valid range.\n- A comment before the \"if n \u003c\u003d 0\" condition to explain what this means and what this branch does.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 53
+      },
+      "revId": "2afc7af00288d56d2143c084fffdfc056e50aee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "648f6b0f_ad3f91cd",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-06T11:00:24Z",
+      "side": 1,
+      "message": "Why do we need to call `filepath.Base` on `fi.fname` instead of just returning `fi.fname` here?",
+      "revId": "2afc7af00288d56d2143c084fffdfc056e50aee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
