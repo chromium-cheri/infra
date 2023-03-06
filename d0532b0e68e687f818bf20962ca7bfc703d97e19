@@ -285,6 +285,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da10caa0_ddc8f638",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-06T05:40:32Z",
+      "side": 1,
+      "message": "remote-apis merges stderr into stdout. we won\u0027t get Stderr for remote action.\n\nso need to be careful how use stdout/stderr for now.\n(e.g. /showIncludes to stderr, but it would be on stdout from remote action)",
+      "parentUuid": "6675d958_74aed630",
+      "range": {
+        "startLine": 176,
+        "startChar": 3,
+        "endLine": 176,
+        "endChar": 6
+      },
+      "revId": "d0532b0e68e687f818bf20962ca7bfc703d97e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "64fe84f2_e1854421",
         "filename": "go/src/infra/build/siso/execute/cmd.go",
         "patchSetId": 8
@@ -320,6 +344,30 @@
       "side": 1,
       "message": "@ukai@google.com\n\nCan you elaborate this comment more?",
       "parentUuid": "64fe84f2_e1854421",
+      "range": {
+        "startLine": 223,
+        "startChar": 5,
+        "endLine": 223,
+        "endChar": 8
+      },
+      "revId": "d0532b0e68e687f818bf20962ca7bfc703d97e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "655d84e6_16b9cfac",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-06T05:40:32Z",
+      "side": 1,
+      "message": "it doesn\u0027t expand output directories here, but assumes expanded by\nhttps://github.com/ninja-build/ninja/blob/master/src/state.h\nand just needs to add directories themselves here.",
+      "parentUuid": "8357c6b3_a8b3a749",
       "range": {
         "startLine": 223,
         "startChar": 5,
