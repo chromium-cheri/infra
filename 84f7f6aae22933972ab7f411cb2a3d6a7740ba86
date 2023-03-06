@@ -222,6 +222,30 @@
       },
       "revId": "84f7f6aae22933972ab7f411cb2a3d6a7740ba86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c1ce9c9_562b06b8",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/tsmon/tsmon.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-06T20:32:03Z",
+      "side": 1,
+      "message": "This reuses v1 implemented, so drone name/image will be uploaded. For VM where those env variables are not available, both drone name and drone image will be populated as \"NOT_FOUND\" -- which may require a small tweak to the \"CFT Drone Metrics\" dashboard?",
+      "parentUuid": "9b6ef80a_db604814",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 11
+      },
+      "revId": "84f7f6aae22933972ab7f411cb2a3d6a7740ba86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
