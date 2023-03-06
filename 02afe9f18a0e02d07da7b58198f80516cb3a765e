@@ -193,6 +193,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e0511e25_eb543a2f",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-06T01:54:46Z",
+      "side": 1,
+      "message": "L83 doesn\u0027t run when the path is already registered. So it\u0027s not obvious which is faster.\n\nSince this code has been used in the benchmarking, I would leave this as is. \nFor further changes, it\u0027s better to be done with benchmarking with/without the changes.",
+      "parentUuid": "e0222450_e5f7b416",
+      "range": {
+        "startLine": 79,
+        "startChar": 18,
+        "endLine": 79,
+        "endChar": 30
+      },
+      "revId": "02afe9f18a0e02d07da7b58198f80516cb3a765e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8c92e4bf_a806c496",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
         "patchSetId": 2
