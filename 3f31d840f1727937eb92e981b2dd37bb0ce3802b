@@ -252,6 +252,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "18542004_9e9803e6",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-06T08:10:51Z",
+      "side": 1,
+      "message": "a map from target name (or pathname used in build\u0027s inputs/outputs?) to *Node.",
+      "parentUuid": "9115eb97_11946980",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 26
+      },
+      "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "35deaa92_7f15b590",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
         "patchSetId": 5
@@ -333,6 +357,30 @@
       "side": 1,
       "message": "I suggested comments for all fields that I know what they are, but this one, I\u0027m not sure what it is used for or what it contains...\n\n@ukai@google.com can you help?",
       "parentUuid": "06e5e56b_afb0a979",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 19
+      },
+      "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad0a5e1d_9f1dc491",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-06T08:10:51Z",
+      "side": 1,
+      "message": "filenames parsed by the parser (e.g. build.ninja and its subninja etc)",
+      "parentUuid": "b1b76cc0_4f302ee5",
       "range": {
         "startLine": 34,
         "startChar": 0,
@@ -651,6 +699,30 @@
       "writtenOn": "2023-03-06T07:53:52Z",
       "side": 1,
       "message": "Which filenames? All filenames that are mentioned anywhere in the manifest? Why do we need this?",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 47
+      },
+      "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be9e7566_3eecdc3a",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-06T08:10:51Z",
+      "side": 1,
+      "message": "All filenames read by the parser.\nIt is used to create manifest archive.\nhttps://chrome-internal.googlesource.com/infra/infra_internal/+/refs/heads/main/go/src/infra_internal/experimental/siso/build/builder.go#1641\n\nso we can investigate build performance issues etc with the manifest files (which gives us full build graph/information)",
+      "parentUuid": "d3e42c97_35a6b27f",
       "range": {
         "startLine": 161,
         "startChar": 0,
