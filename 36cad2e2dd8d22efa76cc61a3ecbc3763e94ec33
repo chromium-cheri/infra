@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1dc38698_92669acf",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-06T07:13:00Z",
+      "side": 1,
+      "message": "Suggested comment:\n\n// ID is used as a unique identifier for this action in logs and tracing.\n// It does not have be human-readable, so using a UUID is fine.",
+      "parentUuid": "2b8baacf_20fe03b3",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 33
+      },
+      "revId": "36cad2e2dd8d22efa76cc61a3ecbc3763e94ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b31423ce_96a7f7bb",
         "filename": "go/src/infra/build/siso/execute/cmd.go",
         "patchSetId": 9
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "This is description\nhttps://ninja-build.org/manual.html#ref_rule\n\ne.g.\nexpanded string of \"CXX ${out}\"",
       "parentUuid": "b31423ce_96a7f7bb",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 37
+      },
+      "revId": "36cad2e2dd8d22efa76cc61a3ecbc3763e94ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22621c0f_27faabd1",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-06T07:13:00Z",
+      "side": 1,
+      "message": "Suggested comment:\n\n// Desc is a short, human-readable identifier that is shown to the user when\n// referencing this action in the UI or a log file.\n// Example: \"CXX hello.o\"",
+      "parentUuid": "ba460398_58325b90",
       "range": {
         "startLine": 32,
         "startChar": 0,
@@ -172,6 +220,30 @@
       "writtenOn": "2023-03-06T07:12:33Z",
       "side": 1,
       "message": "Added the examples.",
+      "parentUuid": "4dcc81a4_bb23ddd9",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 44
+      },
+      "revId": "36cad2e2dd8d22efa76cc61a3ecbc3763e94ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49fa3bea_5eac017d",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-06T07:13:00Z",
+      "side": 1,
+      "message": "Suggested comment:\n\n// ActionName is the name of the rule that generated this action.\n// Example: \"cxx\" or \"link\"",
       "parentUuid": "4dcc81a4_bb23ddd9",
       "range": {
         "startLine": 35,
@@ -301,6 +373,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2ad6446_f69beb2b",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-06T07:13:00Z",
+      "side": 1,
+      "message": "I see. In Go\u0027s blog it says that \"It’s important to state right up front that a string holds arbitrary bytes. It is not required to hold Unicode text, UTF-8 text, or any other predefined format. As far as the content of a string is concerned, it is exactly equivalent to a slice of bytes.\" (https://go.dev/blog/strings)\n\nBecause we expect the RSPFileContent to usually contain text (because the most likely use case is probably to set it to `$in`) and also be immutable, maybe it\u0027s best to use a string here?\n\nI filed b/271791818 to track this.",
+      "parentUuid": "b331b862_f093506a",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 56
+      },
+      "revId": "36cad2e2dd8d22efa76cc61a3ecbc3763e94ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d89eff1_6de92f33",
@@ -372,6 +468,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "516360f0_3de04cf0",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-06T07:13:00Z",
+      "side": 1,
+      "message": "For now, in order to not block the migration, either is fine for me, in general I would like to first use generating methods and then store them if they show up in the profiler as a hotspot.\n\nI filed b/271791820 to track this.",
+      "parentUuid": "d67c92fd_c7913d11",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 42
+      },
+      "revId": "36cad2e2dd8d22efa76cc61a3ecbc3763e94ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e328604_7186a6ad",
@@ -419,6 +539,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83d14a22_30cd54ca",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-06T07:13:00Z",
+      "side": 1,
+      "message": "Thanks for the explanation.\n\nI can already see a use case here (sandboxing of local executions), but it also seems like it\u0027s unused at the moment? I wonder if we should simplify the data model about the exec root and working directory, but for now let\u0027s keep it as is.\n\nI filed b/271791611 to track this.",
+      "parentUuid": "8d676d6a_6358a655",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 50
+      },
+      "revId": "36cad2e2dd8d22efa76cc61a3ecbc3763e94ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed572f0b_cc88b29d",
@@ -456,6 +600,30 @@
       "side": 1,
       "message": "gn doesn\u0027t enforce any output directories, so user may use various output directory\ne.g. out/Release, out/Default, out/Debug, etc.\n\nexec root !\u003d working directory.\n\nexec root: directory at top of source. expects it\u0027s chromium/src directory\nworking directory: directory to chdir by ninja -C option.",
       "parentUuid": "ed572f0b_cc88b29d",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 25
+      },
+      "revId": "36cad2e2dd8d22efa76cc61a3ecbc3763e94ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "827f8655_cee4159b",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-06T07:13:00Z",
+      "side": 1,
+      "message": "Thanks! I see where my confusion comes from - in Bazel, the \"exec root\" is the location where the actions run (\u003d\u003d working directory), and the directory at the top of source is called \"workspace\".",
+      "parentUuid": "8d851715_5124abab",
       "range": {
         "startLine": 56,
         "startChar": 0,
@@ -573,6 +741,30 @@
       "side": 1,
       "message": "yeah, restat is confusing feature.\n\nSiso uses this just allows outputs used as inputs, for step such that\nit checks outputs already exists and no need to change, then don\u0027t write the output file.\n\nso, output of the action is used as input only, not as output.\n\nbut if output file doesn\u0027t exist or need to update, action write the output file.\nso output of the action is used as output.\n\nrestat allows both case.",
       "parentUuid": "dd86b37e_a84e4ba2",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 56
+      },
+      "revId": "36cad2e2dd8d22efa76cc61a3ecbc3763e94ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17a5ef66_f9eef723",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-06T07:13:00Z",
+      "side": 1,
+      "message": "Thank you for the explanation!",
+      "parentUuid": "92dee7d0_cf498f35",
       "range": {
         "startLine": 82,
         "startChar": 0,
