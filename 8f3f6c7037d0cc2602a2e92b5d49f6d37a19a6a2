@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9fd93c2_b4ffd61d",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/convert_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-03-06T23:17:36Z",
+      "side": 1,
+      "message": "This needs to be ordered alphabetically, otherwise it will fail unit test.",
+      "revId": "8f3f6c7037d0cc2602a2e92b5d49f6d37a19a6a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c56373a_ce2ecfca",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/convert_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-03-06T23:17:36Z",
+      "side": 1,
+      "message": "Same here, keep the order alphabetically.",
+      "revId": "8f3f6c7037d0cc2602a2e92b5d49f6d37a19a6a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65e77def_405b8178",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/convert_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-03-06T23:17:36Z",
+      "side": 1,
+      "message": "Same here, keep the order alphabetically.",
+      "revId": "8f3f6c7037d0cc2602a2e92b5d49f6d37a19a6a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "429fd5da_9b1e55f3",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1671,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-03-06T23:17:36Z",
+      "side": 1,
+      "message": "Looks like there is also unit test failure in this case.",
+      "revId": "8f3f6c7037d0cc2602a2e92b5d49f6d37a19a6a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
