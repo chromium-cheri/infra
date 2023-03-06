@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21fcc66b_d852103c",
+        "filename": "go/src/infra/build/siso/sync/semaphore/semaphore.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-06T11:53:52Z",
+      "side": 1,
+      "message": "I\u0027m curious, would this also have been a good case in Go to use `panic` instead of asking all callers to do error handling? It seems like something that we never expect to happen, something that we can\u0027t recover from, and certainly nothing that a user could cause?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 61
+      },
+      "revId": "db173799fde904ff401047707ea72ed2c73864bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
