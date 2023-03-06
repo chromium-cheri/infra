@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1fcd6dcf_6e3a53e7",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-06T03:16:34Z",
+      "side": 1,
+      "message": "lready needs to distinguish it needs to fetch contents or not.\n\nreadyq just need to know it\u0027s ready (closed) or not (blocked)\n?",
+      "parentUuid": "f7edbb21_b651e363",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 21
+      },
+      "revId": "dfda649241865a9cdb539b10aff44a917e904b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ba22c9e7_69899b41",
         "filename": "go/src/infra/build/siso/hashfs/fs.go",
         "patchSetId": 5
