@@ -69,6 +69,24 @@
       "message": "Bumping. Can we consider this?",
       "revId": "71d35597299948153894243d6464445da0d1acf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac8fcae3_68d78144",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-03-06T02:30:35Z",
+      "side": 1,
+      "message": "We are still in the situation where the amd64 macs in our builder pool (luci.infra-internal.prod) are on macos 11.7, and so can\u0027t run xcode 14.\n\n@iannucci@chromium.org @vadimsh@chromium.org any change here since our email thread a few months ago?  What would the main blockers be to updating some or all of these?",
+      "parentUuid": "646954f3_045f8d8d",
+      "revId": "71d35597299948153894243d6464445da0d1acf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
