@@ -7,6 +7,9 @@ package run
 import (
 	"context"
 	"fmt"
+	"os"
+	"strconv"
+	"strings"
 
 	"infra/cmd/crosfleet/internal/buildbucket"
 	"infra/cmd/crosfleet/internal/common"
@@ -39,6 +42,8 @@ Do not build automation around this subcommand.`,
 		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
 		c.printer.Register(&c.Flags)
+		c.Flags.BoolVar(&c.allowDupes, "allow-duplicates", false,
+			"If false (default), will not schedule builds for which an equivalent build is already pending/running.")
 		c.testCommonFlags.register(&c.Flags, suiteCmdName)
 		return c
 	},
@@ -47,9 +52,10 @@ Do not build automation around this subcommand.`,
 type suiteRun struct {
 	subcommands.CommandRunBase
 	testCommonFlags
-	authFlags authcli.Flags
-	envFlags  common.EnvFlags
-	printer   common.CLIPrinter
+	authFlags  authcli.Flags
+	envFlags   common.EnvFlags
+	printer    common.CLIPrinter
+	allowDupes bool
 }
 
 func (c *suiteRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -94,6 +100,17 @@ func (c *suiteRun) innerRun(a subcommands.Application, args []string, ctx contex
 		args = fleetValidationResults.validTests
 	}
 
+	if !c.allowDupes {
+		hasModels, filteredModels, err := c.dedupeRequests(ctx, ctpBBClient, args, c.models)
+		if err != nil {
+			return err
+		}
+		if !hasModels {
+			return nil
+		}
+		c.models = filteredModels
+	}
+
 	testLauncher := ctpRunLauncher{
 		mainArgsTag: testOrSuiteNamesTag(args),
 		printer:     c.printer,
@@ -113,4 +130,49 @@ func testPlanForSuites(suiteNames []string) *test_platform.Request_TestPlan {
 		testPlan.Suite = append(testPlan.Suite, suiteRequest)
 	}
 	return &testPlan
+}
+
+// dedupeRequests filters out the models for which an unfinished CTP request already exists,
+// returning:
+// * whether or not there are any runs to schedule
+// * the models to schedule for
+// * optional error
+func (c *suiteRun) dedupeRequests(ctx context.Context, bbClient buildbucket.Client, args []string, models []string) (bool, []string, error) {
+	mainArgsTag := testOrSuiteNamesTag(args)
+	searchTags := c.testCommonFlags.buildTagsForCTPBuilds(suiteCmdName, mainArgsTag)
+	searchTags["label-suite"] = mainArgsTag
+	searchTags["label-image"] = c.testCommonFlags.image
+
+	searchModels := models
+	if len(searchModels) == 0 {
+		searchModels = []string{""}
+	}
+	filteredModels := []string{}
+	for _, model := range searchModels {
+		if len(model) != 0 {
+			searchTags["label-model"] = model
+		}
+		incompleteBuilds, err := bbClient.GetIncompleteBuildsWithTags(ctx, searchTags)
+		if err != nil {
+			return false, nil, err
+		}
+		if len(incompleteBuilds) != 0 {
+			runningBuilds := make([]string, len(incompleteBuilds))
+			for i, build := range incompleteBuilds {
+				runningBuilds[i] = strconv.FormatInt(build.Id, 10)
+			}
+			modelText := ""
+			if model != "" {
+				modelText = fmt.Sprintf(" for model \"%s\"", model)
+			}
+			fmt.Fprintf(os.Stdout, "Found existing run(s) %s%s, won't run a new one.\n",
+				strings.Join(runningBuilds, ","), modelText)
+			continue
+		}
+		filteredModels = append(filteredModels, model)
+	}
+	if len(models) == 0 {
+		return len(filteredModels) != 0, []string{}, nil
+	}
+	return len(filteredModels) != 0, filteredModels, nil
 }
