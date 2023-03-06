@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05e44fa3_db8c2a46",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-06T06:02:34Z",
+      "side": 1,
+      "message": "Who is responsible for guaranteeing that it\u0027s unique, what happens if it\u0027s accidentally not unique?\n\nWhat is a recommended way to generate this ID?\n\nWhat is it used for? Does it have to be human-readable, or could it be a UUID or a monotonically incrementing number?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 33
+      },
+      "revId": "36cad2e2dd8d22efa76cc61a3ecbc3763e94ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b31423ce_96a7f7bb",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-06T06:02:34Z",
+      "side": 1,
+      "message": "If this is shown to the user, I\u0027d add \"is a *human-readable* description\". Under which circumstances is it shown? Can we give an example of a description?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 37
+      },
+      "revId": "36cad2e2dd8d22efa76cc61a3ecbc3763e94ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72fc0490_7f54b454",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-06T06:02:34Z",
+      "side": 1,
+      "message": "What is the action name used for? Is it like a mnemonic such as \"cc\" or \"link\"? Is it usually the name of the rule that generated this command, or something else? Example?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 44
+      },
+      "revId": "36cad2e2dd8d22efa76cc61a3ecbc3763e94ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8253bdf4_4292c0ac",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-06T06:02:34Z",
+      "side": 1,
+      "message": "What about: \"If set, Siso will write the contents of RSPFileContent to this file before executing the action.\"",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 50
+      },
+      "revId": "36cad2e2dd8d22efa76cc61a3ecbc3763e94ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffb9ffff_be345f90",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-06T06:02:34Z",
+      "side": 1,
+      "message": "Why is this not a string? Is it already expanded, or is it the template string read from the Ninja file that still contains $-references to bindings?",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 56
+      },
+      "revId": "36cad2e2dd8d22efa76cc61a3ecbc3763e94ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d89eff1_6de92f33",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-06T06:02:34Z",
+      "side": 1,
+      "message": "Why is the hash stored and not computed on demand? What is it used for?",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 42
+      },
+      "revId": "36cad2e2dd8d22efa76cc61a3ecbc3763e94ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e328604_7186a6ad",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-06T06:02:34Z",
+      "side": 1,
+      "message": "Why is ExecRoot a property of the Cmd struct, isn\u0027t it the same for all actions?",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 50
+      },
+      "revId": "36cad2e2dd8d22efa76cc61a3ecbc3763e94ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed572f0b_cc88b29d",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-06T06:02:34Z",
+      "side": 1,
+      "message": "IIRC Ninja files do not allow users to specify the working directory of actions - why do we have this field then?\n\nIsn\u0027t the working directory \u003d\u003d the exec root usually in Ninja?",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 25
+      },
+      "revId": "36cad2e2dd8d22efa76cc61a3ecbc3763e94ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "368d3a57_9bf6092c",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-06T06:02:34Z",
+      "side": 1,
+      "message": "What is the difference between \"inputs\" and \"tool inputs\"?",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 47
+      },
+      "revId": "36cad2e2dd8d22efa76cc61a3ecbc3763e94ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e50b0d9f_e28fb071",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-06T06:02:34Z",
+      "side": 1,
+      "message": "nit: remove line break?",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 25
+      },
+      "revId": "36cad2e2dd8d22efa76cc61a3ecbc3763e94ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd86b37e_a84e4ba2",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-06T06:02:34Z",
+      "side": 1,
+      "message": "What does \"output files may be used only for inputs\" mean, can output files be used for anything other than inputs?\n\nI don\u0027t understand this feature in Ninja to be honest. It seems like some form of graph pruning? From reading the docs, the behavior regarding mtime sounds more like:\n\n\"If the output file existed before running the command, and the mtime of the output file is still the same afterwards, then we assume that the output file did not change. That means we can potentially skip building actions that depend on this output file and assume they are still up to date.\"\n\nIt seems like this is not relevant to Siso, because Siso calculates the hashes of output files and thus can just always to graph pruning, no matter whether the mtime changed or not.",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 56
+      },
+      "revId": "36cad2e2dd8d22efa76cc61a3ecbc3763e94ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
