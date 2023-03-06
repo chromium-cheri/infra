@@ -206,6 +206,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87184a84_90b573b9",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-06T03:17:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c6964870_198f5a66",
+      "range": {
+        "startLine": 78,
+        "startChar": 26,
+        "endLine": 78,
+        "endChar": 32
+      },
+      "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61ce69ab_9c18f55c",
@@ -219,6 +243,24 @@
       "writtenOn": "2023-03-03T05:25:38Z",
       "side": 1,
       "message": "better to have this before L79 to avoid duplicated cast?",
+      "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6554fe1b_5a06d5c1",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-06T03:17:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "61ce69ab_9c18f55c",
       "revId": "3f31d840f1727937eb92e981b2dd37bb0ce3802b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
