@@ -378,6 +378,18 @@ var testSchedulingParamsData = []struct {
 			Priority: 100,
 		},
 	},
+	{ // --release-retry-urgent
+		testCommonFlags{
+			pool:               "MANAGED_POOL_SUITES",
+			releaseRetryUrgent: true,
+			qsAccount:          "sample-qs-account",
+			priority:           100,
+		},
+		&test_platform.Request_Params_Scheduling{
+			Pool:      &test_platform.Request_Params_Scheduling_ManagedPool_{ManagedPool: 3},
+			QsAccount: releaseP0QSaccount,
+		},
+	},
 }
 
 func TestSchedulingParams(t *testing.T) {
