@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9b2e1a0_c165a251",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-06T07:28:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1dc38698_92669acf",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 33
+      },
+      "revId": "36cad2e2dd8d22efa76cc61a3ecbc3763e94ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b31423ce_96a7f7bb",
@@ -150,6 +174,30 @@
       "side": 1,
       "message": "Suggested comment:\n\n// Desc is a short, human-readable identifier that is shown to the user when\n// referencing this action in the UI or a log file.\n// Example: \"CXX hello.o\"",
       "parentUuid": "ba460398_58325b90",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 37
+      },
+      "revId": "36cad2e2dd8d22efa76cc61a3ecbc3763e94ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42be37bb_6ee9c10d",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-06T07:28:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22621c0f_27faabd1",
       "range": {
         "startLine": 32,
         "startChar": 0,
@@ -245,6 +293,30 @@
       "side": 1,
       "message": "Suggested comment:\n\n// ActionName is the name of the rule that generated this action.\n// Example: \"cxx\" or \"link\"",
       "parentUuid": "4dcc81a4_bb23ddd9",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 44
+      },
+      "revId": "36cad2e2dd8d22efa76cc61a3ecbc3763e94ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9d94739_c6ce1013",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-06T07:28:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49fa3bea_5eac017d",
       "range": {
         "startLine": 35,
         "startChar": 0,
@@ -718,6 +790,30 @@
       "writtenOn": "2023-03-06T06:02:34Z",
       "side": 1,
       "message": "nit: remove line break?",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 25
+      },
+      "revId": "36cad2e2dd8d22efa76cc61a3ecbc3763e94ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94691f74_1b657e61",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-06T07:28:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e50b0d9f_e28fb071",
       "range": {
         "startLine": 69,
         "startChar": 0,
