@@ -51,6 +51,116 @@
       "parentUuid": "6406efaf_54cdfbed",
       "revId": "913cac7956788bf8697d0715eba657aeda7582bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "852e8df0_3594c7ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-03-06T17:09:42Z",
+      "side": 1,
+      "message": "Does this mean `cros tryjob` is broken for all historical (\u003c108) branches? We never planned on supporting \u003c108 with `cros try`, and if we have to support everything `cros tryjob` supports we\u0027ll have a bunch of work to do.",
+      "parentUuid": "cbc82e13_e0a4d539",
+      "revId": "913cac7956788bf8697d0715eba657aeda7582bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f61bca9_d81613b3",
+        "filename": "go/src/infra/cros/cmd/try/try/legacy_cbb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-03-06T17:09:42Z",
+      "side": 1,
+      "message": "Could you provide some more context on why this endpoint is needed (re our other comment thread)?",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 71
+      },
+      "revId": "913cac7956788bf8697d0715eba657aeda7582bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef719d88_d534ccb5",
+        "filename": "go/src/infra/cros/cmd/try/try/legacy_cbb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-03-06T17:09:42Z",
+      "side": 1,
+      "message": "Do we just want to support `chromeos/general/Try`? Or will users be able to launch legacy release try jobs?",
+      "range": {
+        "startLine": 31,
+        "startChar": 14,
+        "endLine": 31,
+        "endChar": 39
+      },
+      "revId": "913cac7956788bf8697d0715eba657aeda7582bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b005f0c6_f917789c",
+        "filename": "go/src/infra/cros/cmd/try/try/legacy_cbb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-03-06T17:09:42Z",
+      "side": 1,
+      "message": "other subcommands use underscores as delimiters, but fine with either here.",
+      "range": {
+        "startLine": 153,
+        "startChar": 19,
+        "endLine": 153,
+        "endChar": 31
+      },
+      "revId": "913cac7956788bf8697d0715eba657aeda7582bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9191326_42e6f68c",
+        "filename": "go/src/infra/cros/cmd/try/try/legacy_cbb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-03-06T17:09:42Z",
+      "side": 1,
+      "message": "Relevant to other thread up top, depending on how widely we\u0027re supporting legacy usage we may not want to hardcode `main`.",
+      "range": {
+        "startLine": 160,
+        "startChar": 53,
+        "endLine": 160,
+        "endChar": 57
+      },
+      "revId": "913cac7956788bf8697d0715eba657aeda7582bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
