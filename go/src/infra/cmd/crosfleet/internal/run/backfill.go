@@ -53,6 +53,7 @@ Mutually exclusive with -id.`)
 		c.Flags.BoolVar(&c.skipConfirmation, "skip-confirmation", false, "Skip confirmation when backfilling multiple runs.")
 		c.Flags.BoolVar(&c.allowDupes, "allow-duplicates", false, "For development purposes only: allow duplicate backfills for the given id/tag(s).")
 		c.Flags.BoolVar(&c.dryrun, "dryrun", false, "Run the command without actually scheduling any tests.")
+		c.Flags.BoolVar(&c.releaseRetryUrgent, "release-retry-urgent", false, `If set, will use the release_p0 quota scheduler account. Only for use by release team.`)
 		// -------------------------------------------------------------------------
 		// NOTE: This is not a public feature. Only un-comment this section for
 		// locally-built crosfleet executions by the Test Scheduling team.
@@ -64,14 +65,15 @@ Mutually exclusive with -id.`)
 
 type backfillRun struct {
 	subcommands.CommandRunBase
-	authFlags        authcli.Flags
-	envFlags         common.EnvFlags
-	buildID          int64
-	buildTags        map[string]string
-	skipConfirmation bool
-	allowDupes       bool
-	qsAccount        string
-	dryrun           bool
+	authFlags          authcli.Flags
+	envFlags           common.EnvFlags
+	buildID            int64
+	buildTags          map[string]string
+	skipConfirmation   bool
+	allowDupes         bool
+	qsAccount          string
+	dryrun             bool
+	releaseRetryUrgent bool
 }
 
 func (args *backfillRun) Run(a subcommands.Application, _ []string, env subcommands.Env) int {
@@ -125,6 +127,10 @@ func (args *backfillRun) innerRun(a subcommands.Application, env subcommands.Env
 		}
 		requests := original.Input.Properties.GetFields()["requests"]
 		properties := map[string]interface{}{"requests": requests}
+		if args.releaseRetryUrgent {
+			newRequests := changeQuotaAccount(requests.GetStructValue().GetFields(), releaseP0QSaccount)
+			properties["requests"] = newRequests
+		}
 		// -------------------------------------------------------------------------
 		// NOTE: This is not a public feature. Only un-comment this section for
 		// locally-built crosfleet executions by the Test Scheduling team.
