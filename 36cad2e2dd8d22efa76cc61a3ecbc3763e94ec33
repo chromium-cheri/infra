@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b8baacf_20fe03b3",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-06T06:15:38Z",
+      "side": 1,
+      "message": "just for tracing.\nuuid would be fine.",
+      "parentUuid": "05e44fa3_db8c2a46",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 33
+      },
+      "revId": "36cad2e2dd8d22efa76cc61a3ecbc3763e94ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b31423ce_96a7f7bb",
         "filename": "go/src/infra/build/siso/execute/cmd.go",
         "patchSetId": 9
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba460398_58325b90",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-06T06:15:38Z",
+      "side": 1,
+      "message": "This is description\nhttps://ninja-build.org/manual.html#ref_rule\n\ne.g.\nexpanded string of \"CXX ${out}\"",
+      "parentUuid": "b31423ce_96a7f7bb",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 37
+      },
+      "revId": "36cad2e2dd8d22efa76cc61a3ecbc3763e94ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "72fc0490_7f54b454",
         "filename": "go/src/infra/build/siso/execute/cmd.go",
         "patchSetId": 9
@@ -60,6 +108,30 @@
       "writtenOn": "2023-03-06T06:02:34Z",
       "side": 1,
       "message": "What is the action name used for? Is it like a mnemonic such as \"cc\" or \"link\"? Is it usually the name of the rule that generated this command, or something else? Example?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 44
+      },
+      "revId": "36cad2e2dd8d22efa76cc61a3ecbc3763e94ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dcc81a4_bb23ddd9",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-06T06:15:38Z",
+      "side": 1,
+      "message": "it\u0027s rule name of ninja.\ne.g.  cxx / cc / asm / solink",
+      "parentUuid": "72fc0490_7f54b454",
       "range": {
         "startLine": 35,
         "startChar": 0,
@@ -118,6 +190,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b331b862_f093506a",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-06T06:15:38Z",
+      "side": 1,
+      "message": "string feels utf-8 string, but it\u0027s byte content.\n\nit\u0027s expanded of rspfile_cotent",
+      "parentUuid": "ffb9ffff_be345f90",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 56
+      },
+      "revId": "36cad2e2dd8d22efa76cc61a3ecbc3763e94ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8d89eff1_6de92f33",
         "filename": "go/src/infra/build/siso/execute/cmd.go",
         "patchSetId": 9
@@ -129,6 +225,30 @@
       "writtenOn": "2023-03-06T06:02:34Z",
       "side": 1,
       "message": "Why is the hash stored and not computed on demand? What is it used for?",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 42
+      },
+      "revId": "36cad2e2dd8d22efa76cc61a3ecbc3763e94ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d67c92fd_c7913d11",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-06T06:15:38Z",
+      "side": 1,
+      "message": "it is used to check command line changes since last executed.\n\nnot sure it\u0027s better to compute on demand or memoize computed result\nas it may be refered several times.",
+      "parentUuid": "8d89eff1_6de92f33",
       "range": {
         "startLine": 50,
         "startChar": 0,
@@ -164,6 +284,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8d676d6a_6358a655",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-06T06:15:38Z",
+      "side": 1,
+      "message": "it\u0027s ok to the same as all actions, but may be ok to use difference per action?",
+      "parentUuid": "7e328604_7186a6ad",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 50
+      },
+      "revId": "36cad2e2dd8d22efa76cc61a3ecbc3763e94ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ed572f0b_cc88b29d",
         "filename": "go/src/infra/build/siso/execute/cmd.go",
         "patchSetId": 9
@@ -187,6 +331,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8d851715_5124abab",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-06T06:15:38Z",
+      "side": 1,
+      "message": "gn doesn\u0027t enforce any output directories, so user may use various output directory\ne.g. out/Release, out/Default, out/Debug, etc.\n\nexec root !\u003d working directory.\n\nexec root: directory at top of source. expects it\u0027s chromium/src directory\nworking directory: directory to chdir by ninja -C option.",
+      "parentUuid": "ed572f0b_cc88b29d",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 25
+      },
+      "revId": "36cad2e2dd8d22efa76cc61a3ecbc3763e94ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "368d3a57_9bf6092c",
         "filename": "go/src/infra/build/siso/execute/cmd.go",
         "patchSetId": 9
@@ -198,6 +366,30 @@
       "writtenOn": "2023-03-06T06:02:34Z",
       "side": 1,
       "message": "What is the difference between \"inputs\" and \"tool inputs\"?",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 47
+      },
+      "revId": "36cad2e2dd8d22efa76cc61a3ecbc3763e94ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1da5b75a_34d4ec93",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-06T06:15:38Z",
+      "side": 1,
+      "message": "inputs is actual inputs.\n\ntool inputs is inputs specified by the command, not overridden by deps.\n(or inputs would be deps + tool inputs)",
+      "parentUuid": "368d3a57_9bf6092c",
       "range": {
         "startLine": 64,
         "startChar": 0,
@@ -244,6 +436,30 @@
       "writtenOn": "2023-03-06T06:02:34Z",
       "side": 1,
       "message": "What does \"output files may be used only for inputs\" mean, can output files be used for anything other than inputs?\n\nI don\u0027t understand this feature in Ninja to be honest. It seems like some form of graph pruning? From reading the docs, the behavior regarding mtime sounds more like:\n\n\"If the output file existed before running the command, and the mtime of the output file is still the same afterwards, then we assume that the output file did not change. That means we can potentially skip building actions that depend on this output file and assume they are still up to date.\"\n\nIt seems like this is not relevant to Siso, because Siso calculates the hashes of output files and thus can just always to graph pruning, no matter whether the mtime changed or not.",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 56
+      },
+      "revId": "36cad2e2dd8d22efa76cc61a3ecbc3763e94ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92dee7d0_cf498f35",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-06T06:15:38Z",
+      "side": 1,
+      "message": "yeah, restat is confusing feature.\n\nSiso uses this just allows outputs used as inputs, for step such that\nit checks outputs already exists and no need to change, then don\u0027t write the output file.\n\nso, output of the action is used as input only, not as output.\n\nbut if output file doesn\u0027t exist or need to update, action write the output file.\nso output of the action is used as output.\n\nrestat allows both case.",
+      "parentUuid": "dd86b37e_a84e4ba2",
       "range": {
         "startLine": 82,
         "startChar": 0,
