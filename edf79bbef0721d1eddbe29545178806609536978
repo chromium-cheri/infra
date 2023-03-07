@@ -85,6 +85,47 @@
       "message": "At first blush this looks fine, but how certain are we that there aren\u0027t say, staging runs, tryjobs, other retries, etc that would pollute the response to the queries. This is the true test of this feature so it\u0027s important we get it right.",
       "revId": "edf79bbef0721d1eddbe29545178806609536978",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e4092e3_ab7f4cb4",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/suite.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-03-07T20:08:51Z",
+      "side": 1,
+      "message": "I agree--we need to pull the full input properties from the build we\u0027re about to launch, and do a proto diff against the full input properties of each matching build we find, to confirm one of them is an actual dupe.",
+      "parentUuid": "5021a7af_33c013cb",
+      "revId": "edf79bbef0721d1eddbe29545178806609536978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdf5378c_ccae36bf",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/suite.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-03-07T20:08:51Z",
+      "side": 1,
+      "message": "use c.printer for all printing to stdout/stderr, since it smartly switches between printing and not printing based on the -json flag.",
+      "range": {
+        "startLine": 168,
+        "startChar": 3,
+        "endLine": 168,
+        "endChar": 14
+      },
+      "revId": "edf79bbef0721d1eddbe29545178806609536978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
