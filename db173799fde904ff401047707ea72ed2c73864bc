@@ -22,6 +22,30 @@
       },
       "revId": "db173799fde904ff401047707ea72ed2c73864bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e90ae9bb_8f5bcf00",
+        "filename": "go/src/infra/build/siso/sync/semaphore/semaphore.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-07T01:09:03Z",
+      "side": 1,
+      "message": "In this specific case,\nit now doesn\u0027t matter whether it returns an error or not, because the caller just ignores the missing cases.\nhttp://cs/chromium_infra_internal/go/src/infra_internal/experimental/siso/subcmd/ninja/ninja.go;l\u003d635;rcl\u003d80e1ed66dc8d1baa3134ac3cad8663f1f934ad8b\n\nI was thinking to remove the global `semaphores`, which allows me to remove `Lookup()`. But I\u0027m not there, yet.",
+      "parentUuid": "21fcc66b_d852103c",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 61
+      },
+      "revId": "db173799fde904ff401047707ea72ed2c73864bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
