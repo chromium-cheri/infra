@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35982fe5_4cca6a76",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-07T04:06:29Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "5aef9fa6_a9c6c739",
+      "range": {
+        "startLine": 7,
+        "startChar": 48,
+        "endLine": 7,
+        "endChar": 55
+      },
+      "revId": "4f760725bd43a9bcd986176980b4ccf1ea895ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3326dfe_0404789f",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-03-07T02:11:39Z",
       "side": 1,
       "message": "Could you follow\ngredelston\nhttps://chromium.googlesource.com/chromium/src/+/main/docs/contributing.md#Uploading-a-change-for-review:~:text\u003dLong%20lines%20should%20be%20wrapped%20to%2072%20columns%20for%20easier%20log%20message%0Aviewing%20in%20terminals.\n?",
+      "revId": "4f760725bd43a9bcd986176980b4ccf1ea895ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f35f2096_748240d4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-07T04:06:29Z",
+      "side": 1,
+      "message": "Updated.\n\nI didn\u0027t know the style guideline. Gerrit already wraps long descriptions, though.",
+      "parentUuid": "d3326dfe_0404789f",
       "revId": "4f760725bd43a9bcd986176980b4ccf1ea895ad3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -101,6 +143,30 @@
       "writtenOn": "2023-03-07T02:11:39Z",
       "side": 1,
       "message": "This can be like `return LocalExec{}.Run(...)`?",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 23
+      },
+      "revId": "4f760725bd43a9bcd986176980b4ccf1ea895ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81aa5e8c_c28861e6",
+        "filename": "go/src/infra/build/siso/execute/localexec/localexec.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-07T04:06:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41214abf_83960491",
       "range": {
         "startLine": 35,
         "startChar": 1,
@@ -286,6 +352,24 @@
       "side": 1,
       "message": "unless forget, the file entry is recorded but the content may not exist in CAS (because siso doesn\u0027t upload this). next incremental build tries to fetch content from CAS using digest, but it fails because it doesn\u0027t exist in CAS.",
       "parentUuid": "b5e762f4_8438e715",
+      "revId": "4f760725bd43a9bcd986176980b4ccf1ea895ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a9bbb12_ffbeb9c0",
+        "filename": "go/src/infra/build/siso/execute/localexec/localexec.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-07T04:06:29Z",
+      "side": 1,
+      "message": "I rephrased the comment.",
+      "parentUuid": "291b43ff_2a637dc3",
       "revId": "4f760725bd43a9bcd986176980b4ccf1ea895ad3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
