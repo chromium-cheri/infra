@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83329d8a_611c1354",
+        "filename": "go/src/infra/cmd/crosfleet/internal/buildbucket/buildbucket.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2023-03-07T02:14:07Z",
+      "side": 1,
+      "message": "Why are we being so specific with these queries, isn\u0027t there some way to be more general? Maybe these should just be like, const structs with the query params and passed to some general `query_bb` function? Not blocking because it\u0027s apparently a pattern...",
+      "range": {
+        "startLine": 299,
+        "startChar": 21,
+        "endLine": 299,
+        "endChar": 48
+      },
+      "revId": "edf79bbef0721d1eddbe29545178806609536978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8140e661_821538d1",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/suite.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2023-03-07T02:14:07Z",
+      "side": 1,
+      "message": "Let\u0027s invert the logic in the comment: \"If provided will schedule blah...\"",
+      "range": {
+        "startLine": 45,
+        "startChar": 53,
+        "endLine": 45,
+        "endChar": 58
+      },
+      "revId": "edf79bbef0721d1eddbe29545178806609536978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1e39254_29657c97",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/suite.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2023-03-07T02:14:07Z",
+      "side": 1,
+      "message": "just say `or`",
+      "range": {
+        "startLine": 46,
+        "startChar": 97,
+        "endLine": 46,
+        "endChar": 98
+      },
+      "revId": "edf79bbef0721d1eddbe29545178806609536978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5021a7af_33c013cb",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/suite.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2023-03-07T02:14:07Z",
+      "side": 1,
+      "message": "At first blush this looks fine, but how certain are we that there aren\u0027t say, staging runs, tryjobs, other retries, etc that would pollute the response to the queries. This is the true test of this feature so it\u0027s important we get it right.",
+      "revId": "edf79bbef0721d1eddbe29545178806609536978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
