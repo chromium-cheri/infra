@@ -46,6 +46,30 @@
       },
       "revId": "db173799fde904ff401047707ea72ed2c73864bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72d1f4f1_14e17ab5",
+        "filename": "go/src/infra/build/siso/sync/semaphore/semaphore.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-07T01:17:26Z",
+      "side": 1,
+      "message": "go/go-style/decisions#dont-panic\n\nfor pure programming error (not involve any user inputs), then it might be better to use `log.Fatal` than `panic`.\n\nin this case, it might be good to return nil *Semaphore that are ok to use\n(by checking nil in method), so no require error handling in caller.\n\n`panic` will be useful for longjump (report error from long call chains and catch it by recover) in package, but should not leak panic on package boundary.",
+      "parentUuid": "e90ae9bb_8f5bcf00",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 61
+      },
+      "revId": "db173799fde904ff401047707ea72ed2c73864bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
