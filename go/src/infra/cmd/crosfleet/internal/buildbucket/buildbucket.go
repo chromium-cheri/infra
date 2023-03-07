@@ -67,7 +67,6 @@ type Client interface {
 	GetAllBuildsWithTags(ctx context.Context, tags map[string]string, searchBuildsRequest *buildbucketpb.SearchBuildsRequest) ([]*buildbucketpb.Build, error)
 	GetBuild(ctx context.Context, ID int64, fields ...string) (*buildbucketpb.Build, error)
 	GetLatestGreenBuild(ctx context.Context) (*buildbucketpb.Build, error)
-	AnyIncompleteBuildsWithTags(ctx context.Context, tags map[string]string) (bool, int64, error)
 	GetIncompleteBuildsWithTags(ctx context.Context, tags map[string]string) ([]*buildbucketpb.Build, error)
 	CancelBuildsByUser(ctx context.Context, printer common.CLIPrinter, earliestCreateTime *timestamppb.Timestamp, user string, ids []string, reason string) error
 	GetAllBuildsByUser(ctx context.Context, user string, searchBuildsRequest *buildbucketpb.SearchBuildsRequest) ([]*buildbucketpb.Build, error)
@@ -265,33 +264,6 @@ func (c *client) GetAllBuildsWithTags(ctx context.Context, tags map[string]strin
 	searchPredicate.Tags = bbTags(tags)
 
 	return c.getAllBuilds(ctx, searchBuildsRequest)
-}
-
-// AnyIncompleteBuildsWithTags returns a bool indicating whether there are any
-// scheduled or started builds matching the given tags. If any builds are found,
-// the first ID is returned.
-func (c *client) AnyIncompleteBuildsWithTags(ctx context.Context, tags map[string]string) (bool, int64, error) {
-	// Search for started builds first.
-	builds, err := c.GetAllBuildsWithTags(ctx, tags, &buildbucketpb.SearchBuildsRequest{
-		Predicate: &buildbucketpb.BuildPredicate{
-			Status: buildbucketpb.Status_STARTED,
-		},
-	})
-	// If no started builds are found, search for scheduled ones.
-	if err == nil && len(builds) == 0 {
-		builds, err = c.GetAllBuildsWithTags(ctx, tags, &buildbucketpb.SearchBuildsRequest{
-			Predicate: &buildbucketpb.BuildPredicate{
-				Status: buildbucketpb.Status_SCHEDULED,
-			},
-		})
-	}
-	if err != nil {
-		return false, 0, err
-	}
-	if len(builds) > 0 {
-		return true, builds[0].Id, nil
-	}
-	return false, 0, nil
 }
 
 // GetIncompleteBuildsWithTags returns any scheduled or started builds matching

@@ -8,13 +8,13 @@ import (
 	"context"
 	"fmt"
 	"reflect"
-	"strings"
 
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"google.golang.org/grpc"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"infra/cmd/crosfleet/internal/common"
+	crosbb "infra/cros/lib/buildbucket"
 )
 
 // ScheduleParams encapsulates a subset of ScheduleBuildRequest fields to
@@ -46,6 +46,7 @@ func (p *ScheduleParams) matches(in *buildbucketpb.ScheduleBuildRequest) bool {
 
 type FakeBuildClient struct {
 	ExpectedSchedule []ScheduleParams
+	ExpectedCancel   map[int64]bool
 }
 
 // Important that this is not a pointer receiver so that it can't be nil, see
@@ -88,8 +89,11 @@ func (f FakeBuildClient) SearchBuilds(ctx context.Context, in *buildbucketpb.Sea
 }
 
 func (f FakeBuildClient) CancelBuild(ctx context.Context, in *buildbucketpb.CancelBuildRequest, opts ...grpc.CallOption) (*buildbucketpb.Build, error) {
-	// Not yet implemented.
-	return nil, fmt.Errorf("CancelBuild not yet implemented")
+	if _, ok := f.ExpectedCancel[in.Id]; !ok {
+		return nil, fmt.Errorf("unexpected CancelBuild call for %d", in.Id)
+	}
+	f.ExpectedCancel[in.Id] = true
+	return nil, nil
 }
 
 type ExpectedGetWithTagsCall struct {
@@ -124,30 +128,12 @@ func (c *FakeClient) GetBuilderID() *buildbucketpb.BuilderID {
 	return nil
 }
 
-// hasProp checks if the given key value pair is in the dict.
-// prop may be a nested field (. delmited).
-func hasProp(props map[string]interface{}, prop string, value interface{}) bool {
-	toks := strings.Split(prop, ".")
-	for i, tok := range toks {
-		val, ok := props[tok]
-		if !ok {
-			return false
-		}
-		if i == len(toks)-1 {
-			return reflect.DeepEqual(value, val)
-		}
-		subprops, ok := val.(map[string]interface{})
-		if !ok {
-			return false
-		}
-		props = subprops
-	}
-	return false
-}
-
 func hasProps(expectedProps map[string]interface{}, props map[string]interface{}) bool {
+	if expectedProps == nil {
+		return true
+	}
 	for k, v := range expectedProps {
-		if !hasProp(props, k, v) {
+		if !crosbb.HasProp(props, k, v) {
 			return false
 		}
 	}
@@ -194,21 +180,6 @@ func (c *FakeClient) GetBuild(ctx context.Context, ID int64, fields ...string) (
 func (c *FakeClient) GetLatestGreenBuild(ctx context.Context) (*buildbucketpb.Build, error) {
 	// Not yet implemented.
 	return nil, fmt.Errorf("GetLatestGreenBuild not yet implemented")
-}
-
-func (c *FakeClient) AnyIncompleteBuildsWithTags(ctx context.Context, tags map[string]string) (bool, int64, error) {
-	if c.ExpectedAnyIncompleteBuildsWithTags == nil {
-		return false, 0, fmt.Errorf("Unexpected call to AnyIncompleteBuildsWithTags:\n%v\n", tags)
-	}
-
-	for i, expected := range c.ExpectedAnyIncompleteBuildsWithTags {
-		if reflect.DeepEqual(expected.Tags, tags) {
-			c.ExpectedAnyIncompleteBuildsWithTags = append(c.ExpectedAnyIncompleteBuildsWithTags[:i], c.ExpectedAnyIncompleteBuildsWithTags[i:]...)
-			return true, expected.Response[0].Id, nil
-		}
-	}
-
-	return false, 0, fmt.Errorf("Unexpected call to AnyIncompleteBuildsWithTags:\n%v\n", tags)
 }
 
 func (c *FakeClient) GetIncompleteBuildsWithTags(ctx context.Context, tags map[string]string) ([]*buildbucketpb.Build, error) {
