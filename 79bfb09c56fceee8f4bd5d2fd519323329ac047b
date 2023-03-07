@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2ba761c_4e9abc61",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-03-07T02:14:33Z",
+      "side": 1,
+      "message": "Oh I see why the unit test still failing, so this should be `starfishSlotMapping`.",
+      "range": {
+        "startLine": 513,
+        "startChar": 12,
+        "endLine": 513,
+        "endChar": 33
+      },
+      "revId": "79bfb09c56fceee8f4bd5d2fd519323329ac047b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b048011_d46f4dde",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1680,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-03-07T02:14:33Z",
+      "side": 1,
+      "message": "starfishSlotMapping",
+      "range": {
+        "startLine": 1680,
+        "startChar": 56,
+        "endLine": 1680,
+        "endChar": 77
+      },
+      "revId": "79bfb09c56fceee8f4bd5d2fd519323329ac047b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adf1ef10_88defd9e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1709,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-03-07T02:14:33Z",
+      "side": 1,
+      "message": "starfishSlotMapping",
+      "range": {
+        "startLine": 1709,
+        "startChar": 56,
+        "endLine": 1709,
+        "endChar": 77
+      },
+      "revId": "79bfb09c56fceee8f4bd5d2fd519323329ac047b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c45c9da_4fcea3b4",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1730,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-03-07T02:14:33Z",
+      "side": 1,
+      "message": "starfishSlotMapping",
+      "range": {
+        "startLine": 1730,
+        "startChar": 55,
+        "endLine": 1730,
+        "endChar": 76
+      },
+      "revId": "79bfb09c56fceee8f4bd5d2fd519323329ac047b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
