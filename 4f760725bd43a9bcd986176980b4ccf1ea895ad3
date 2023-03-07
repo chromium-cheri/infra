@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "008e554c_00795843",
+        "filename": "go/src/infra/build/siso/execute/localexec/localexec.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-07T02:24:23Z",
+      "side": 1,
+      "message": "mainly documentation purpose (available on godoc) ?",
+      "parentUuid": "40de2fa3_a22dc998",
+      "range": {
+        "startLine": 28,
+        "startChar": 6,
+        "endLine": 28,
+        "endChar": 16
+      },
+      "revId": "4f760725bd43a9bcd986176980b4ccf1ea895ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "41214abf_83960491",
         "filename": "go/src/infra/build/siso/execute/localexec/localexec.go",
         "patchSetId": 5
@@ -113,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "404b0404_c38eb7b3",
+        "filename": "go/src/infra/build/siso/execute/localexec/localexec.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-07T02:24:23Z",
+      "side": 1,
+      "message": "(it will be bytes.Buffer, so may not need to check error?)",
+      "parentUuid": "93f492b0_3ea33fa7",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 0
+      },
+      "revId": "4f760725bd43a9bcd986176980b4ccf1ea895ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc39485c_ef461b9c",
         "filename": "go/src/infra/build/siso/execute/localexec/localexec.go",
         "patchSetId": 5
@@ -125,6 +173,30 @@
       "side": 1,
       "message": "\u003e Error return value of `(io.Writer).Write` is not checked\n\nPlease fix.",
       "parentUuid": "88a3714b_08d0b795",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 0
+      },
+      "revId": "4f760725bd43a9bcd986176980b4ccf1ea895ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "524f46b7_96019116",
+        "filename": "go/src/infra/build/siso/execute/localexec/localexec.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-07T02:24:23Z",
+      "side": 1,
+      "message": "(it will be bytes.Buffer, so may not need to check error?)",
+      "parentUuid": "dc39485c_ef461b9c",
       "range": {
         "startLine": 46,
         "startChar": 0,
@@ -154,6 +226,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "291b43ff_2a637dc3",
+        "filename": "go/src/infra/build/siso/execute/localexec/localexec.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-07T02:24:23Z",
+      "side": 1,
+      "message": "unless forget, the file entry is recorded but the content may not exist in CAS (because siso doesn\u0027t upload this). next incremental build tries to fetch content from CAS using digest, but it fails because it doesn\u0027t exist in CAS.",
+      "parentUuid": "b5e762f4_8438e715",
+      "revId": "4f760725bd43a9bcd986176980b4ccf1ea895ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b92480e5_ed38fb57",
         "filename": "go/src/infra/build/siso/execute/localexec/localexec.go",
         "patchSetId": 5
@@ -165,6 +255,30 @@
       "writtenOn": "2023-03-07T02:11:39Z",
       "side": 1,
       "message": "Using grpc\u0027s status here seems strange?",
+      "range": {
+        "startLine": 66,
+        "startChar": 14,
+        "endLine": 66,
+        "endChar": 20
+      },
+      "revId": "4f760725bd43a9bcd986176980b4ccf1ea895ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdbf1f7d_7cadf2bb",
+        "filename": "go/src/infra/build/siso/execute/localexec/localexec.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-07T02:24:23Z",
+      "side": 1,
+      "message": "(it comes from grpc server?)",
+      "parentUuid": "b92480e5_ed38fb57",
       "range": {
         "startLine": 66,
         "startChar": 14,
