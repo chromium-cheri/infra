@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a430982_2fbd2ab3",
+        "filename": "appengine/monorail/api/v3/paginator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-03-07T22:58:26Z",
+      "side": 1,
+      "message": "`paginate.ValidateAndParsePageToken()` calls `base64.b64decode()` and `hmac.compare_digest()` on its `token` argument, both of which expect a `bytes` instead of a `str`.",
+      "range": {
+        "startLine": 76,
+        "startChar": 14,
+        "endLine": 76,
+        "endChar": 31
+      },
+      "revId": "58e099533e4a0ddc263d91263af5fea550e1cb04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7db6e43_9bad79b3",
+        "filename": "appengine/monorail/framework/grid_view_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-03-07T22:58:26Z",
+      "side": 1,
+      "message": "See comment in `sorting.py:432`. In this case, the list consists of `tuple[Union[int, str], str]`, so a naive splitting of `int`s from `str`s won\u0027t work. So convert all of the indices to zero-padded strings.",
+      "range": {
+        "startLine": 89,
+        "startChar": 11,
+        "endLine": 89,
+        "endChar": 17
+      },
+      "revId": "58e099533e4a0ddc263d91263af5fea550e1cb04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "861f67d1_a7c6a18f",
+        "filename": "appengine/monorail/framework/sorting.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-03-07T22:58:26Z",
+      "side": 1,
+      "message": "In Python 2, all `int`s compare less than all `str`s. In Python 3, comparing them is a `TypeError`. This sorting library relies on the Python 2 behavior in order to put well-known artifacts (sorted by index in the well-known artifact list) before unknown artifacts (sorted by name). So create a sorting variant that puts all the `int`s before all the `str`s.\n\nAn alternative might\u0027ve been to convert all the `int`s to zero-padded strings, which compare less than alphabetical strings, but that would involve a larger change than this.",
+      "range": {
+        "startLine": 432,
+        "startChar": 11,
+        "endLine": 432,
+        "endChar": 26
+      },
+      "revId": "58e099533e4a0ddc263d91263af5fea550e1cb04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5f51e34_f6c6f53b",
+        "filename": "appengine/monorail/framework/test/permissions_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-03-07T22:58:26Z",
+      "side": 1,
+      "message": "`repr(frozenset())` produces different results in Python 3 compared with Python 2.",
+      "range": {
+        "startLine": 163,
+        "startChar": 4,
+        "endLine": 163,
+        "endChar": 15
+      },
+      "revId": "58e099533e4a0ddc263d91263af5fea550e1cb04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e81059e1_5afb4eaf",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 901,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-03-07T22:58:26Z",
+      "side": 1,
+      "message": "`filter()` returns a `filter` iterable object in Python 3 instead of a list. Cast it to `list` in order to call `list.extend()` on line 923.",
+      "range": {
+        "startLine": 901,
+        "startChar": 26,
+        "endLine": 901,
+        "endChar": 30
+      },
+      "revId": "58e099533e4a0ddc263d91263af5fea550e1cb04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0010787d_0a453b82",
+        "filename": "appengine/monorail/services/test/features_svc_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1309,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-03-07T22:58:26Z",
+      "side": 1,
+      "message": "`dict.keys()` returns a `dict_keys()` iterable object in Python 3. Cast to a list to subscript it below on line 1316.",
+      "range": {
+        "startLine": 1309,
+        "startChar": 18,
+        "endLine": 1309,
+        "endChar": 22
+      },
+      "revId": "58e099533e4a0ddc263d91263af5fea550e1cb04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9317c29e_ab7ba0df",
+        "filename": "appengine/monorail/sitewide/test/projectsearch_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-03-07T22:58:26Z",
+      "side": 1,
+      "message": "The original test had a typo, there should be no parentheses here.",
+      "range": {
+        "startLine": 33,
+        "startChar": 31,
+        "endLine": 33,
+        "endChar": 38
+      },
+      "revId": "58e099533e4a0ddc263d91263af5fea550e1cb04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39ff0df9_8ebfd0f8",
+        "filename": "appengine/monorail/tracker/test/templatecreate_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-03-07T22:58:26Z",
+      "side": 1,
+      "message": "The project id 47925 is generated in `fake.Project()` by calling `hash(project_name)`. Python 3 uses a different `hash()` function from Python 2. So this test can\u0027t rely on the value of `hash()`.",
+      "range": {
+        "startLine": 374,
+        "startChar": 8,
+        "endLine": 374,
+        "endChar": 26
+      },
+      "revId": "58e099533e4a0ddc263d91263af5fea550e1cb04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efe446c1_11b95ab1",
+        "filename": "appengine/monorail/tracker/test/templatedetail_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-03-07T22:58:26Z",
+      "side": 1,
+      "message": "See the comment on `templatecreate_test.py:374`",
+      "range": {
+        "startLine": 441,
+        "startChar": 8,
+        "endLine": 441,
+        "endChar": 26
+      },
+      "revId": "58e099533e4a0ddc263d91263af5fea550e1cb04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3543eae_40f722e0",
+        "filename": "appengine/monorail/tracker/test/tracker_bizobj_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-03-07T22:58:26Z",
+      "side": 1,
+      "message": "This was a typo in the original test that\u0027s a `TypeError` in Python 3.",
+      "range": {
+        "startLine": 761,
+        "startChar": 20,
+        "endLine": 761,
+        "endChar": 23
+      },
+      "revId": "58e099533e4a0ddc263d91263af5fea550e1cb04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
