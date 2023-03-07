@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "e3c6ebecc738557f33fe255399561f84ff7b347f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18262fd1_102ad1cb",
+        "filename": "go/src/infra/build/siso/execute/localexec/localexec.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-07T04:23:33Z",
+      "side": 1,
+      "message": "I\u0027m still wondering why siso doesn\u0027t upload dep file to CAS for future builds?",
+      "range": {
+        "startLine": 55,
+        "startChar": 55,
+        "endLine": 56,
+        "endChar": 102
+      },
+      "revId": "e3c6ebecc738557f33fe255399561f84ff7b347f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
