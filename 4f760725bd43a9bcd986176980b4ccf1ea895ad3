@@ -1,0 +1,201 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5aef9fa6_a9c6c739",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-07T02:11:39Z",
+      "side": 1,
+      "message": "without what?",
+      "range": {
+        "startLine": 7,
+        "startChar": 48,
+        "endLine": 7,
+        "endChar": 55
+      },
+      "revId": "4f760725bd43a9bcd986176980b4ccf1ea895ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3326dfe_0404789f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-07T02:11:39Z",
+      "side": 1,
+      "message": "Could you follow\ngredelston\nhttps://chromium.googlesource.com/chromium/src/+/main/docs/contributing.md#Uploading-a-change-for-review:~:text\u003dLong%20lines%20should%20be%20wrapped%20to%2072%20columns%20for%20easier%20log%20message%0Aviewing%20in%20terminals.\n?",
+      "revId": "4f760725bd43a9bcd986176980b4ccf1ea895ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40de2fa3_a22dc998",
+        "filename": "go/src/infra/build/siso/execute/localexec/localexec.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-07T02:11:39Z",
+      "side": 1,
+      "message": "Does this need to be public?",
+      "range": {
+        "startLine": 28,
+        "startChar": 6,
+        "endLine": 28,
+        "endChar": 16
+      },
+      "revId": "4f760725bd43a9bcd986176980b4ccf1ea895ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41214abf_83960491",
+        "filename": "go/src/infra/build/siso/execute/localexec/localexec.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-07T02:11:39Z",
+      "side": 1,
+      "message": "This can be like `return LocalExec{}.Run(...)`?",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 23
+      },
+      "revId": "4f760725bd43a9bcd986176980b4ccf1ea895ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93f492b0_3ea33fa7",
+        "filename": "go/src/infra/build/siso/execute/localexec/localexec.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-07T02:11:39Z",
+      "side": 1,
+      "message": "\u003e Error return value of `(io.Writer).Write` is not checked\n\nPlease fix.",
+      "parentUuid": "bd246642_5caf27f8",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 0
+      },
+      "revId": "4f760725bd43a9bcd986176980b4ccf1ea895ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc39485c_ef461b9c",
+        "filename": "go/src/infra/build/siso/execute/localexec/localexec.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-07T02:11:39Z",
+      "side": 1,
+      "message": "\u003e Error return value of `(io.Writer).Write` is not checked\n\nPlease fix.",
+      "parentUuid": "88a3714b_08d0b795",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 0
+      },
+      "revId": "4f760725bd43a9bcd986176980b4ccf1ea895ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5e762f4_8438e715",
+        "filename": "go/src/infra/build/siso/execute/localexec/localexec.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-07T02:11:39Z",
+      "side": 1,
+      "message": "Could you elaborate this more?",
+      "revId": "4f760725bd43a9bcd986176980b4ccf1ea895ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b92480e5_ed38fb57",
+        "filename": "go/src/infra/build/siso/execute/localexec/localexec.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-07T02:11:39Z",
+      "side": 1,
+      "message": "Using grpc\u0027s status here seems strange?",
+      "range": {
+        "startLine": 66,
+        "startChar": 14,
+        "endLine": 66,
+        "endChar": 20
+      },
+      "revId": "4f760725bd43a9bcd986176980b4ccf1ea895ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6da3bd80_8ab244b8",
+        "filename": "go/src/infra/build/siso/execute/localexec/localexec.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-07T02:11:39Z",
+      "side": 1,
+      "message": "This will never be True?\nhttps://pkg.go.dev/errors#As",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 2
+      },
+      "revId": "4f760725bd43a9bcd986176980b4ccf1ea895ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
