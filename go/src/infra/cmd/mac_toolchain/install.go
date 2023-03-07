@@ -16,6 +16,29 @@ import (
 	"go.chromium.org/luci/common/system/filesystem"
 )
 
+func getCipdFileNames() []string {
+	return []string{".xcode_versions", ".cipd"}
+}
+
+func moveCipdFiles(sourcePath string, destPath string) error {
+	for _, f := range getCipdFileNames() {
+		destFilePath := filepath.Join(destPath, f)
+		// if file already exists in dest, then remove first
+		if _, err := os.Stat(destFilePath); err == nil {
+			err := os.RemoveAll(destFilePath)
+			if err != nil {
+				return errors.Annotate(err, "failed to remove existing cipd file %s", destFilePath).Err()
+			}
+		}
+		srcFilePath := filepath.Join(sourcePath, f)
+		err := os.Rename(srcFilePath, destFilePath)
+		if err != nil {
+			return errors.Annotate(err, "failed to move %s to %s", srcFilePath, destFilePath).Err()
+		}
+	}
+	return nil
+}
+
 // InstallPackagesArgs are the parameters for installPackages() to keep them manageable.
 type InstallPackagesArgs struct {
 	ref                string
@@ -223,7 +246,7 @@ func installXcode(ctx context.Context, args InstallArgs) error {
 	// Only install the default runtime when |withRuntime| arg is true and the
 	// Xcode package installed doesn't have runtime file (backwards
 	// compatibility for former Xcode packages).
-	if args.withRuntime && os.IsNotExist(statErr) {
+	if args.withRuntime || os.IsNotExist(statErr) {
 		runtimeInstallArgs := RuntimeInstallArgs{
 			runtimeVersion:     "",
 			xcodeVersion:       args.xcodeVersion,
@@ -235,14 +258,39 @@ func installXcode(ctx context.Context, args InstallArgs) error {
 			return err
 		}
 	}
-	if needToAcceptLicense(ctx, args.xcodeAppPath, args.acceptedLicensesFile) {
-		if err := acceptLicense(ctx, args.xcodeAppPath); err != nil {
+
+	// moves files to /tmp to avoid codesign failure
+	// TODO(crbug/1420480): temporarily testing this out on Xcode 14.3 beta 3,
+	// remove the conditional once this is proven working on the bot.
+	if args.xcodeVersion == "14e5207e" {
+		logging.Warningf(ctx, "Temporarily moving cipd files out of Xcode app...")
+		if err := moveCipdFiles(args.xcodeAppPath, "/tmp"); err != nil {
 			return err
 		}
 	}
+
+	if needToAcceptLicense(ctx, args.xcodeAppPath, args.acceptedLicensesFile) {
+		if err := acceptLicense(ctx, args.xcodeAppPath); err != nil {
+			errors.Log(ctx, err)
+			return err
+		}
+	}
+
 	if err := finalizeInstall(ctx, args.xcodeAppPath, args.xcodeVersion, args.packageInstallerOnBots); err != nil {
+		errors.Log(ctx, err)
 		return err
 	}
+
+	// moves files back to Xcode.app from /tmp after codesign check
+	// TODO(crbug/1420480): temporarily testing this out on Xcode 14.3 beta 3,
+	// remove the conditional once this is proven working on the bot.
+	if args.xcodeVersion == "14e5207e" {
+		logging.Warningf(ctx, "Moving cipd files back to Xcode app...")
+		if err := moveCipdFiles("/tmp", args.xcodeAppPath); err != nil {
+			return err
+		}
+	}
+
 	return checkDeveloperMode(ctx)
 }
 
