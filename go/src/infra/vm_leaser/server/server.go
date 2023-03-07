@@ -50,6 +50,10 @@ func (s *Server) LeaseVM(ctx context.Context, r *pb.LeaseVMRequest) (*pb.LeaseVM
 		return &pb.LeaseVMResponse{}, fmt.Errorf("client cancelled: abandoning")
 	}
 
+	if err := r.Validate(); err != nil {
+		return nil, err
+	}
+
 	// Appending "vm-" to satisfy GCE regex
 	leaseId := fmt.Sprintf("vm-%s", uuid.New().String())
 	err := createInstance(ctx, leaseId, r.GetHostReqs())
@@ -82,6 +86,10 @@ func (s *Server) ReleaseVM(ctx context.Context, r *pb.ReleaseVMRequest) (*pb.Rel
 	logging.Infof(ctx, "[server:ReleaseVM] Started")
 	if ctx.Err() == context.Canceled {
 		return &pb.ReleaseVMResponse{}, fmt.Errorf("client cancelled: abandoning")
+	}
+
+	if err := r.Validate(); err != nil {
+		return nil, err
 	}
 
 	err := deleteInstance(ctx, r)
