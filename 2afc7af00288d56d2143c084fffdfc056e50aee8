@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "82de7b21_948db8b2",
+        "filename": "go/src/infra/build/siso/hashfs/filesystem.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-07T05:05:06Z",
+      "side": 1,
+      "message": "It implements https://pkg.go.dev/io/fs#ReadDirFile",
+      "parentUuid": "089317f7_14653d3c",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 53
+      },
+      "revId": "2afc7af00288d56d2143c084fffdfc056e50aee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "648f6b0f_ad3f91cd",
         "filename": "go/src/infra/build/siso/hashfs/fs.go",
         "patchSetId": 11
@@ -37,6 +61,24 @@
       "writtenOn": "2023-03-06T11:00:24Z",
       "side": 1,
       "message": "Why do we need to call `filepath.Base` on `fi.fname` instead of just returning `fi.fname` here?",
+      "revId": "2afc7af00288d56d2143c084fffdfc056e50aee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "301607e8_b7a62dfa",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-07T05:05:06Z",
+      "side": 1,
+      "message": "fname is fullpath, and FileInfo.Name should return base name.\nhttps://pkg.go.dev/io/fs#FileInfo",
+      "parentUuid": "648f6b0f_ad3f91cd",
       "revId": "2afc7af00288d56d2143c084fffdfc056e50aee8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
