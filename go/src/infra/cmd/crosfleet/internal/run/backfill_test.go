@@ -190,7 +190,7 @@ func TestBackfill_ByTags(t *testing.T) {
 				},
 			},
 		},
-		ExpectedAnyIncompleteBuildsWithTags: []*buildbucket.ExpectedGetWithTagsCall{
+		ExpectedGetIncompleteBuildsWithTags: []*buildbucket.ExpectedGetWithTagsCall{
 			{
 				Tags: map[string]string{
 					"backfill":       "0",
@@ -342,6 +342,196 @@ func TestBackfill_ByTags_AllowDupes(t *testing.T) {
 	if err := r.innerRun(nil, nil, ctx, bb); err != nil {
 		t.Errorf("unexpected error: %v", err)
 	}
+}
+
+func TestBackfill_Preempt(t *testing.T) {
+	r := backfillRun{
+		buildTags: map[string]string{
+			"suite":       "bvt-installer",
+			"build":       "asurada-release/R112-15357.0.0",
+			"label-board": "asurada",
+		},
+		releaseRetryUrgent: true,
+		skipConfirmation:   true,
+	}
+	ctx := context.Background()
+
+	directSchedProps, err := structpb.NewStruct(map[string]interface{}{})
+	if err != nil {
+		t.Error(err)
+	}
+	if err := crosbb.SetProperty(directSchedProps,
+		"requests.default.params.scheduling.qsAccount",
+		"release_direct_sched"); err != nil {
+		t.Error(err)
+	}
+
+	p0Props, err := structpb.NewStruct(map[string]interface{}{})
+	if err != nil {
+		t.Error(err)
+	}
+	if err := crosbb.SetProperty(p0Props,
+		"requests.default.params.scheduling.qsAccount",
+		"release_p0"); err != nil {
+		t.Error(err)
+	}
+
+	bb := &buildbucket.FakeClient{
+		ExpectedGetAllBuildsWithTags: []*buildbucket.ExpectedGetWithTagsCall{
+			{
+				Tags: map[string]string{
+					"build":       "asurada-release/R112-15357.0.0",
+					"suite":       "bvt-installer",
+					"label-board": "asurada",
+				},
+				Response: []*buildbucketpb.Build{
+					{
+						Builder: &buildbucketpb.BuilderID{
+							Builder: "cros_test_platform",
+						},
+						Status: buildbucketpb.Status_FAILURE,
+						Tags: []*buildbucketpb.StringPair{
+							{
+								Key:   "build",
+								Value: "asurada-release/R112-15357.0.0",
+							},
+							{
+								Key:   "suite",
+								Value: "bvt-installer",
+							},
+							{
+								Key:   "label-board",
+								Value: "asurada",
+							},
+						},
+						Input: &buildbucketpb.Build_Input{
+							Properties: directSchedProps,
+						},
+					},
+				},
+			},
+		},
+		ExpectedGetIncompleteBuildsWithTags: []*buildbucket.ExpectedGetWithTagsCall{
+			{
+				Tags: map[string]string{
+					"backfill":       "0",
+					"crosfleet-tool": "backfill",
+					"build":          "asurada-release/R112-15357.0.0",
+					"suite":          "bvt-installer",
+					"label-board":    "asurada",
+				},
+				Response: []*buildbucketpb.Build{
+					{
+						Id: 1000,
+						Builder: &buildbucketpb.BuilderID{
+							Builder: "cros_test_platform",
+						},
+						Status: buildbucketpb.Status_SCHEDULED,
+						Tags: []*buildbucketpb.StringPair{
+							{
+								Key:   "build",
+								Value: "asurada-release/R112-15357.0.0",
+							},
+							{
+								Key:   "suite",
+								Value: "bvt-installer",
+							},
+							{
+								Key:   "label-board",
+								Value: "asurada",
+							},
+							{
+								Key:   "crosfleet-tool",
+								Value: "backfill",
+							},
+						},
+						Input: &buildbucketpb.Build_Input{
+							Properties: directSchedProps,
+						},
+					},
+					{
+						Id: 2000,
+						Builder: &buildbucketpb.BuilderID{
+							Builder: "cros_test_platform",
+						},
+						Status: buildbucketpb.Status_STARTED,
+						Tags: []*buildbucketpb.StringPair{
+							{
+								Key:   "build",
+								Value: "asurada-release/R112-15357.0.0",
+							},
+							{
+								Key:   "suite",
+								Value: "bvt-installer",
+							},
+							{
+								Key:   "label-board",
+								Value: "asurada",
+							},
+							{
+								Key:   "crosfleet-tool",
+								Value: "backfill",
+							},
+						},
+						Input: &buildbucketpb.Build_Input{
+							Properties: directSchedProps,
+						},
+					},
+					{
+						Id: 3000,
+						Builder: &buildbucketpb.BuilderID{
+							Builder: "cros_test_platform",
+						},
+						Status: buildbucketpb.Status_STARTED,
+						Tags: []*buildbucketpb.StringPair{
+							{
+								Key:   "build",
+								Value: "asurada-release/R112-15357.0.0",
+							},
+							{
+								Key:   "suite",
+								Value: "bvt-installer",
+							},
+							{
+								Key:   "label-board",
+								Value: "asurada",
+							},
+							{
+								Key:   "crosfleet-tool",
+								Value: "backfill",
+							},
+						},
+						Input: &buildbucketpb.Build_Input{
+							Properties: p0Props,
+						},
+					},
+				},
+			},
+		},
+		ExpectedScheduleBuild: []*buildbucket.ExpectedScheduleCall{
+			{
+				Tags: map[string]string{
+					"crosfleet-tool": "backfill",
+					"backfill":       "0",
+					"build":          "asurada-release/R112-15357.0.0",
+					"suite":          "bvt-installer",
+					"label-board":    "asurada",
+				},
+				Response: &buildbucketpb.Build{
+					Id: 1,
+				},
+			},
+		},
+		Client: buildbucket.FakeBuildClient{
+			ExpectedCancel: map[int64]bool{
+				1000: false,
+			},
+		},
+	}
+	if err := r.innerRun(nil, nil, ctx, bb); err != nil {
+		t.Errorf("unexpected error: %v", err)
+	}
+	t.Errorf("foo")
 }
 
 func TestBackfill_ByTags_DryRun(t *testing.T) {

@@ -9,6 +9,7 @@ import (
 	"flag"
 	"fmt"
 	"math"
+	"os"
 	"strings"
 	"sync"
 
@@ -19,6 +20,7 @@ import (
 	"infra/cmd/crosfleet/internal/site"
 	"infra/cmd/crosfleet/internal/ufs"
 	"infra/cmdsupport/cmdlib"
+	crosbb "infra/cros/lib/buildbucket"
 
 	ufsapi "infra/unifiedfleet/api/v1/rpc"
 
@@ -26,6 +28,7 @@ import (
 	"go.chromium.org/chromiumos/platform/dev-util/src/chromiumos/ctp/builder"
 	"go.chromium.org/luci/auth/client/authcli"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/common/errors"
 	luciflag "go.chromium.org/luci/common/flag"
 )
 
@@ -592,4 +595,37 @@ func checkAndPrintFleetValidationErrors(results fleetValidationResults, printer 
 		}
 	}
 	return nil
+}
+
+// filterBuilds filters the given builds for preemption,
+// (builds with the given QS account U started builds, pending builds without the given QS account).
+func filterBuilds(qsAccount string, builds []*buildbucketpb.Build) ([]*buildbucketpb.Build, []*buildbucketpb.Build) {
+	toKeep := []*buildbucketpb.Build{}
+	toCancel := []*buildbucketpb.Build{}
+	for _, build := range builds {
+		prop, ok := crosbb.GetProp(build.GetInput().GetProperties().AsMap(), "requests.default.params.scheduling.qsAccount")
+		if (ok && fmt.Sprintf("%v", prop) == qsAccount) || build.GetStatus() == buildbucketpb.Status_STARTED {
+			toKeep = append(toKeep, build)
+		} else {
+			toCancel = append(toCancel, build)
+		}
+	}
+	return toKeep, toCancel
+}
+
+// preemptBuilds will cancel any builds that are scheduled (but not started) that
+// do not match the given QS account.
+func preemptBuilds(ctx context.Context, ctpBBClient buildbucket.Client, toCancel []*buildbucketpb.Build, cancelMessage string) error {
+	errs := []error{}
+
+	for _, build := range toCancel {
+		fmt.Fprintf(os.Stdout, "Cancelling build %d\n", build.Id)
+		if _, err := ctpBBClient.GetBuildsClient().CancelBuild(ctx, &buildbucketpb.CancelBuildRequest{
+			Id:              build.Id,
+			SummaryMarkdown: cancelMessage,
+		}); err != nil {
+			errs = append(errs, err)
+		}
+	}
+	return errors.MultiError(errs)
 }
