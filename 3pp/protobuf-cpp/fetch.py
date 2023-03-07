@@ -68,11 +68,13 @@ def get_download_url(version):
   # protocol buffers version.
   # Starting with v21.11, only zip files are provided. Prefer .tar.gz to
   # keep a consistent source location for older releases.
+  # Starting with v23, there is only the 'protobuf' source archive, rather
+  # than 'protobuf-cpp'.
   if version >= '21.11':
     ext = '.zip'
   else:
     ext = '.tar.gz'
-  name_re = r'protobuf-cpp-([0-9]*\.)?%s' % version + ext
+  name_re = r'protobuf-(?:cpp-)?([0-9]*\.)?%s' % version + ext
 
   rsp = json.load(urllib.request.urlopen(TAGGED_RELEASE % version))
   actual_tag = rsp['tag_name'][1:]
