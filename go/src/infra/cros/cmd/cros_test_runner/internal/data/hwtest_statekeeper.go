@@ -14,6 +14,7 @@ import (
 
 	"infra/cros/cmd/cros_test_runner/internal/interfaces"
 	"infra/cros/cmd/cros_test_runner/internal/tools/crostoolrunner"
+	"infra/cros/dutstate"
 )
 
 // HwTestStateKeeper represents all the data hw test execution flow requires.
@@ -30,6 +31,7 @@ type HwTestStateKeeper struct {
 	HostName         string
 	DutTopology      *labapi.DutTopology
 	DutServerAddress *labapi.IpEndpoint
+	CurrentDutState  dutstate.State
 
 	// Provision related
 	InstallMetadata *anypb.Any
