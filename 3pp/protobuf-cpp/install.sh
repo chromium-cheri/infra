@@ -10,7 +10,6 @@ set -o pipefail
 PREFIX="$1"
 
 export CXXFLAGS+=" -fPIC -std=c++11"
-./autogen.sh
 
 ./configure --enable-static --disable-shared \
   --prefix="$PREFIX" \
