@@ -130,6 +130,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20e0f208_3cd96727",
+        "filename": "go/src/infra/build/siso/execute/localexec/localexec.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-07T04:12:59Z",
+      "side": 1,
+      "message": "It looks fine to me. Let me close this comment.",
+      "parentUuid": "008e554c_00795843",
+      "range": {
+        "startLine": 28,
+        "startChar": 6,
+        "endLine": 28,
+        "endChar": 16
+      },
+      "revId": "4f760725bd43a9bcd986176980b4ccf1ea895ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41214abf_83960491",
@@ -421,6 +445,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b2f0c22_3e1b1f25",
+        "filename": "go/src/infra/build/siso/execute/localexec/localexec.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-07T04:12:59Z",
+      "side": 1,
+      "message": "Changed it to `fmt.Errorf`.",
+      "parentUuid": "bdbf1f7d_7cadf2bb",
+      "range": {
+        "startLine": 66,
+        "startChar": 14,
+        "endLine": 66,
+        "endChar": 20
+      },
+      "revId": "4f760725bd43a9bcd986176980b4ccf1ea895ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6da3bd80_8ab244b8",
@@ -434,6 +482,30 @@
       "writtenOn": "2023-03-07T02:11:39Z",
       "side": 1,
       "message": "This will never be True?\nhttps://pkg.go.dev/errors#As",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 2
+      },
+      "revId": "4f760725bd43a9bcd986176980b4ccf1ea895ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f8e35a7_ba1e1317",
+        "filename": "go/src/infra/build/siso/execute/localexec/localexec.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-07T04:12:59Z",
+      "side": 1,
+      "message": "removed.",
+      "parentUuid": "6da3bd80_8ab244b8",
       "range": {
         "startLine": 108,
         "startChar": 0,
