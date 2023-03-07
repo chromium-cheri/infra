@@ -22,6 +22,30 @@
       },
       "revId": "28817a8b55770679e3b0306acc7af4605f90f683",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b3530f9_47c1208e",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/graph.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-07T01:23:43Z",
+      "side": 1,
+      "message": "It is only Evan Martin that can answer why that design was chosen?\nI feel files / actions seems to be more concrete names (not higher level) than abstract names.\nand it\u0027s natural to use node/edge where graph data structure is used.",
+      "parentUuid": "2ad3a1a4_05299cec",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 17
+      },
+      "revId": "28817a8b55770679e3b0306acc7af4605f90f683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
