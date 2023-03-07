@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c2af60f2_46786637",
+        "filename": "go/src/infra/cmd/crosfleet/internal/buildbucket/buildbucket.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-03-07T20:44:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd2bfbd2_a9cb14f3",
+      "range": {
+        "startLine": 76,
+        "startChar": 5,
+        "endLine": 76,
+        "endChar": 15
+      },
+      "revId": "530612cdb73d33f9448721ee6a591431c168d3f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6134fb34_1351bab4",
         "filename": "go/src/infra/cmd/crosfleet/internal/buildbucket/buildbucket_fake.go",
         "patchSetId": 7
@@ -54,6 +78,30 @@
       "writtenOn": "2023-03-07T02:01:29Z",
       "side": 1,
       "message": "Why not return a unique status for this and others? Could help debugging eventually and linux provides a whole 255 of them.",
+      "range": {
+        "startLine": 69,
+        "startChar": 9,
+        "endLine": 69,
+        "endChar": 10
+      },
+      "revId": "530612cdb73d33f9448721ee6a591431c168d3f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fee900d_6e76e8f1",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/suite.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-03-07T20:44:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a67e69ea_5f42f4e2",
       "range": {
         "startLine": 69,
         "startChar": 9,
