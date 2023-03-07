@@ -3,7 +3,6 @@
 # found in the LICENSE file.
 
 import os
-from typing import List
 
 from chromite.lib import constants
 from chromite.lib import git
@@ -14,7 +13,7 @@ from chromite.lib import repo_util
 class Setup:
   """
   POD to keep all data related to a setup:
-    * board
+    * board: board name
     * cros_dir: absolute path to chromeos checkout root dir
     * chroot_dir: absolute path to chroot dir
     * src_dir: absolute path to src
@@ -24,7 +23,7 @@ class Setup:
   def __init__(self,
                board: str,
                *,
-               skip_packages: List[str] = None,
+               skip_packages: list[str] = None,
                with_build: bool = False,
                with_tests: bool = False,
                chroot_dir: str = None):

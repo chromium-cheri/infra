@@ -2,16 +2,61 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import logging
 import os
 import re
-from typing import Callable, List, NamedTuple, Tuple
+from typing import Callable, NamedTuple
 
 from chromite.lib import path_util
 
-from .logger import g_logger
-from .package import PackagePathException
-from .package import Package
-from .setup import Setup
+from package_index_cros.lib import package as package_module
+from package_index_cros.lib import setup as setup_module
+
+
+class PathNotFixedException(package_module.PackagePathException):
+  """Indicates failure while trying to fix a path."""
+
+
+class FixedPath(NamedTuple):
+  """
+  Represents path outside of chroot and corresponding actual path (e.g. match
+  between temporary downloaded src and actual src files).
+  """
+  original: str
+  actual: str
+
+
+def _SanitizePath(path: str) -> str:
+  """
+  Sanitize |path| from extra characters.
+
+  Args:
+    path: some path.
+
+  Returns:
+    Sanitized path.
+  """
+  # Remove any trailing slashes
+  path = path.rstrip(os.path.sep)
+
+  return path
+
+
+def MovePath(path: str, from_dir: str, to_dir: str) -> str:
+  """
+  Replaces path's base dir |from_dir| with |to_dir|.
+
+  Args:
+    path: a path inside |from_dir|.
+    from_dir: |path|'s prefix.
+    to_dir: destination dir.
+
+  Raises:
+    * ValueError if |path| is not in |from_dir|.
+  """
+  if not path.startswith(from_dir):
+    raise ValueError(f"Path is not in dir: {path} vs {from_dir}")
+  return os.path.realpath(os.path.join(to_dir, os.path.relpath(path, from_dir)))
 
 
 class PathHandler:
@@ -20,39 +65,8 @@ class PathHandler:
   substituting temp path with actual one.
   """
 
-  class PathNotFixedException(PackagePathException):
-    """Indicates failure while trying to fix a path."""
-
-  class FixedPath(NamedTuple):
-    """
-    Represents path outside of chroot and corresponding actual path (e.g. match
-    between temporary downloaded src and actual src files).
-    """
-    original: str
-    actual: str
-
-  def __init__(self, setup: Setup):
+  def __init__(self, setup: setup_module.Setup):
     self.setup = setup
-
-  @staticmethod
-  def SanitizePath(path: str) -> str:
-    # Remove any trailing slashes
-    path = path.rstrip(os.path.sep)
-
-    return path
-
-  @staticmethod
-  def MovePath(path: str, from_dir: str, to_dir: str) -> str:
-    """
-    Replaces path's base dir |from_dir| with |to_dir|.
-
-    Raises:
-      * ValueError if |path| is not in |from_dir|.
-    """
-    if not path.startswith(from_dir):
-      raise ValueError(f"Path is not in dir: {path} vs {from_dir}")
-    return os.path.realpath(
-        os.path.join(to_dir, os.path.relpath(path, from_dir)))
 
   def FromChroot(self, chroot_path: str):
     # |path_util.ChrootPathResolver._ConvertPath| resolves symlinks outside
@@ -70,12 +84,12 @@ class PathHandler:
 
   def _GetPathOutsideOfChroot(self,
                               chroot_path: str,
-                              package: Package,
+                              package: package_module.Package,
                               *,
                               chroot_base_dir: str = None,
                               base_dir: str = None) -> str:
     """
-    Returns path outside of chroot for given |chroot_path| inside chroot.
+    Build path outside of chroot for given |chroot_path| inside chroot.
 
     If path is relative, returns absolute path with |chroot_base_dir| as base
     dir.
@@ -94,7 +108,7 @@ class PathHandler:
       Path outside of chroot if able to move.
       None, otherwise.
     """
-    chroot_path = PathHandler.SanitizePath(chroot_path)
+    chroot_path = _SanitizePath(chroot_path)
 
     assert chroot_base_dir or base_dir, \
       'Either chroot_base_dir or base_dir must be set'
@@ -117,7 +131,7 @@ class PathHandler:
 
     return self.FromChroot(chroot_path)
 
-  def _FixPath(self, path: str, package: Package, *,
+  def _FixPath(self, path: str, package: package_module.Package, *,
                conflicting_paths) -> FixedPath:
     """
     Maps given |path| outside of chroot to its actual path. E.g. maps temporary
@@ -132,9 +146,8 @@ class PathHandler:
       PathNotFixedException if actual path does not exist.
     """
     if not path or not os.path.exists(path):
-      raise PathHandler.PathNotFixedException(package,
-                                              'Given path does not exist', path,
-                                              path)
+      raise PathNotFixedException(package, 'Given path does not exist', path,
+                                  path)
 
     def Fix() -> str:
       if path in conflicting_paths:
@@ -150,32 +163,31 @@ class PathHandler:
         if not path.startswith(matching_dirs.temp):
           continue
         actual_path = os.path.realpath(
-            PathHandler.MovePath(path, matching_dirs.temp,
-                                 matching_dirs.actual))
+            MovePath(path, matching_dirs.temp, matching_dirs.actual))
         if os.path.exists(actual_path):
           return actual_path
 
-      raise PathHandler.PathNotFixedException(
-          package, 'Could not find path in any of source dirs', path)
+      raise PathNotFixedException(package,
+                                  'Could not find path in any of source dirs',
+                                  path)
 
     def Check(actual_path: str) -> None:
       if not os.path.exists(actual_path):
-        raise PathHandler.PathNotFixedException(package,
-                                                'Found path does not exist',
-                                                path, actual_path)
+        raise PathNotFixedException(package, 'Found path does not exist', path,
+                                    actual_path)
 
     actual_path = os.path.realpath(Fix())
     Check(actual_path)
-    return PathHandler.FixedPath(path, actual_path)
+    return FixedPath(path, actual_path)
 
   def _FixPathFromBasedir(self,
                           chroot_path: str,
-                          package: Package,
+                          package: package_module.Package,
                           *,
                           conflicting_paths={},
-                          ignorable_dir=None) -> 'PathHandler.FixedPath':
+                          ignorable_dir: str = None) -> FixedPath:
     """
-    Fixes basedir of given |chroot_path| and appends basename of |chroot_path|
+    Fix basedir of given |chroot_path| and append basename of |chroot_path|
     to the fixed dir.
 
     Will attempt to fix base dir until |ignorable_dir| has at least one dir
@@ -186,15 +198,26 @@ class PathHandler:
     3. chroot_path == '/a/b/c' which does not exist, but parent does - fix it.
     4. return '/fixed-a-b/' + 'c/d/e'
 
+    Args:
+      chroot_path: a path inside chroot.
+      package: a package owning |chroot_path|.
+      conflicting_paths: dict of paths outside of chroot that have conflicts
+        between packages.
+      ignorable_dir: dir outside of chroot up to which any path inside the dir
+        may not exist.
+
+    Returns:
+      Fixed chroot path.
+
     Raises:
       * PathNotFixedException if cannot resolve path most possible parent dir to
         actual path.
       * PathNotFixedException if actual path's most possible parent dir does not
         exist.
     """
-    chroot_path = PathHandler.SanitizePath(chroot_path)
+    chroot_path = _SanitizePath(chroot_path)
     if ignorable_dir:
-      ignorable_dir = PathHandler.SanitizePath(ignorable_dir)
+      ignorable_dir = _SanitizePath(ignorable_dir)
 
     # Ignorable dir is the upper most possible parent which may not exist. If it
     # is not given, chroot_path is ignorable dir and it's parent must exist.
@@ -216,8 +239,8 @@ class PathHandler:
             chroot_path_base_dir, package, conflicting_paths=conflicting_paths)
         path = os.path.join(path_basedir, chroot_path_basename)
         actual_path = os.path.join(actual_path_basedir, chroot_path_basename)
-        return PathHandler.FixedPath(path, actual_path)
-      except PathHandler.PathNotFixedException:
+        return FixedPath(path, actual_path)
+      except PathNotFixedException:
         # Failed not fix chroot_path's parent dir. Walk up and try to fix parent
         # dir.
         chroot_path = os.path.dirname(chroot_path)
@@ -225,13 +248,12 @@ class PathHandler:
             os.path.basename(chroot_path_base_dir), chroot_path_basename)
         chroot_path_base_dir = os.path.dirname(chroot_path_base_dir)
 
-    raise PathHandler.PathNotFixedException(package,
-                                            "Failed for fix from base dir",
-                                            chroot_path, chroot_path)
+    raise PathNotFixedException(package, "Failed for fix from base dir",
+                                chroot_path, chroot_path)
 
   def FixPath(self,
               chroot_path: str,
-              package: Package,
+              package: package_module.Package,
               *,
               conflicting_paths={}) -> FixedPath:
     """
@@ -264,16 +286,16 @@ class PathHandler:
   def FixPathWithIgnores(
       self,
       chroot_path: str,
-      package: Package,
+      package: package_module.Package,
       *,
       conflicting_paths={},
       ignore_highly_volatile: bool = False,
       ignore_generated: bool = False,
       ignore_stable: bool = False,
-      ignorable_dirs: List[str] = [],
-      ignorable_extensions: List[str] = []) -> 'PathHandler.FixedPath':
+      ignorable_dirs: list[str] = [],
+      ignorable_extensions: list[str] = []) -> 'PathHandler.FixedPath':
     """
-    Returns an actual path outside of chroot similar to |FixPath|.
+    Calculate actual path outside of chroot similar to |FixPath|.
 
     Does not fail if given or actual path does not exist according to given
     arguments.
@@ -283,21 +305,24 @@ class PathHandler:
     this attempt fails as well - report failure.
 
     Arguments:
-    * |chroot_path|: a path inside chroot to resolve.
-    * |package|: a package it path belongs to.
-    * |conflicting_paths|: dict of paths outside of chroot that have conflicts
-      between packages.
-    * |ignore_generated|: do not fail if |chroot_path| in |package.build_dir|,
-      return as is. Unlike |ignorable_dirs|, we ignore anything that happens
-      inside |package.build_dir|, not just path's parent dir.
-    * |ignore_stable|: do not fail if |chroot_path| belongs to a stably built
-      package.
-    * |ignore_highly_volatile|: do not fail if |package| is considered as
-      highly volatile (may contain patches which create/delete files).
-    * |ignorable_dirs|: do not fail if path is inside one of given dirs
-      outside of chroot (aka has a dir as prefix).
-    * |ignorable_extensions|: do not fail if path ends with one of given
-      extensions.
+      chroot_path: a path inside chroot to resolve.
+      package: a package it path belongs to.
+      conflicting_paths: dict of paths outside of chroot that have conflicts
+        between packages.
+      ignore_generated: do not fail if |chroot_path| in |package.build_dir|,
+        return as is. Unlike |ignorable_dirs|, we ignore anything that happens
+        inside |package.build_dir|, not just path's parent dir.
+      ignore_stable: do not fail if |chroot_path| belongs to a stably built
+        package.
+      ignore_highly_volatile: do not fail if |package| is considered as
+        highly volatile (may contain patches which create/delete files).
+      ignorable_dirs: do not fail if path is inside one of given dirs
+        outside of chroot (aka has a dir as prefix).
+      ignorable_extensions: do not fail if path ends with one of given
+        extensions.
+
+    Returns:
+      Fixed chroot path.
 
     Raises:
       * PathNotFixedException if cannot resolve |path| to actual path.
@@ -308,35 +333,35 @@ class PathHandler:
 
     try:
       return self._FixPath(path, package, conflicting_paths=conflicting_paths)
-    except PathHandler.PathNotFixedException as e:
+    except PathNotFixedException as e:
       # Failed to fix as is. Check if error can be ignored and try to fix from
       # parent dir. Note that |path| can be None.
 
       if ignore_generated and path and path.startswith(package.build_dir):
         # Path inside build dir and ignorable, return as is.
-        g_logger.debug('%s: Failed to fix generated path: %s',
-                       package.full_name, path)
-        return PathHandler.FixedPath(path, path)
+        logging.debug('%s: Failed to fix generated path: %s', package.full_name,
+                      path)
+        return FixedPath(path, path)
 
       def CanIgnoreFailure() -> bool:
         if ignore_highly_volatile and package.is_highly_volatile:
-          g_logger.debug(
+          logging.debug(
               '%s: Failed to fix path '
               'for highly volatile package: %s', package.full_name, chroot_path)
           return True
         if ignore_stable and not package.is_built_from_actual_sources:
-          g_logger.debug('%s: Failed to fix path for stable package: %s',
-                         package.full_name, chroot_path)
+          logging.debug('%s: Failed to fix path for stable package: %s',
+                        package.full_name, chroot_path)
           return True
         if ignorable_dirs:
-          g_logger.debug('%s: Failed to fix path in ignorable dir: %s',
-                         package.full_name, chroot_path)
+          logging.debug('%s: Failed to fix path in ignorable dir: %s',
+                        package.full_name, chroot_path)
           return True
         if ignorable_extensions and any(
             chroot_path.endswith(ignorable_ext)
             for ignorable_ext in ignorable_extensions):
-          g_logger.debug('%s: Failed to fix path with ignorable extension: %s',
-                         package.full_name, chroot_path)
+          logging.debug('%s: Failed to fix path with ignorable extension: %s',
+                        package.full_name, chroot_path)
           return True
 
       if not CanIgnoreFailure():
@@ -357,156 +382,164 @@ class PathHandler:
           conflicting_paths=conflicting_paths,
           ignorable_dir=ignorable_parent_dir)
 
-  g_common_name_regex = '(?:\w[\w\d\-_\.]*)'
-  # Matches:
-  # * $ENV_VAR
-  # * ${env_var}
-  g_common_env_var_name_regex = (
-      "(?:"
-      f"\${g_common_name_regex}|(?:{{{g_common_name_regex}}})"
-      ")")
-  # Matches:
-  # * some-name
-  # * some_other.name
-  # * name_number_3
-  # Name can only start with letter and include letters, numbers, '.'. '-', and
-  # '_'.
-  g_path_simple_name_regex = g_common_name_regex
-  # Matches:
-  # * {{place_holder}}
-  g_path_placeholder_name_regex = (
-      "(?:"
-      # {{ is encoded into a single {
-      f"{{{{{g_path_simple_name_regex}}}}}"
-      f"{g_path_simple_name_regex}?"
-      ")")
-  # Matches:
-  # * .
-  # * ..
-  g_path_special_name_regex = '(?:\.\.?)'
-  # Matches any path name above.
-  g_path_name_regex = ("(?:"
-                       f"{g_path_simple_name_regex}|"
-                       f"{g_path_special_name_regex}|"
-                       f"{g_path_placeholder_name_regex}|"
-                       f"{g_common_env_var_name_regex}"
+
+_RE_COMMON_NAME_REGEX = '(?:\w[\w\d\-_\.]*)'
+# Matches:
+# * $ENV_VAR
+# * ${env_var}
+_RE_COMMON_ENV_VAR_NAME_REGEX = (
+    "(?:"
+    f"\${_RE_COMMON_NAME_REGEX}|(?:{{{_RE_COMMON_NAME_REGEX}}})"
+    ")")
+# Matches:
+# * some-name
+# * some_other.name
+# * name_number_3
+# Name can only start with letter and include letters, numbers, '.'. '-', and
+# '_'.
+_RE_PATH_SIMPLE_NAME_REGEX = _RE_COMMON_NAME_REGEX
+# Matches:
+# * {{place_holder}}
+_RE_PATH_PLACEHOLDER_NAME_REGEX = (
+    "(?:"
+    # {{ is encoded into a single {
+    f"{{{{{_RE_PATH_SIMPLE_NAME_REGEX}}}}}"
+    f"{_RE_PATH_SIMPLE_NAME_REGEX}?"
+    ")")
+# Matches:
+# * .
+# * ..
+_RE_PATH_SPECIAL_NAME_REGEX = '(?:\.\.?)'
+# Matches any path name above.
+_RE_PATH_NAME_REGEX = ("(?:"
+                       f"{_RE_PATH_SIMPLE_NAME_REGEX}|"
+                       f"{_RE_PATH_SPECIAL_NAME_REGEX}|"
+                       f"{_RE_PATH_PLACEHOLDER_NAME_REGEX}|"
+                       f"{_RE_COMMON_ENV_VAR_NAME_REGEX}"
                        ")")
-  # Matches:
-  # * /
-  # * //
-  g_abs_path_prefix_regex = '(?:\/\/?)'
-  # Matches:
-  # * some/path/
-  # * /some/abs/path
-  # * //some/other/abs/path
-  # * ./some/rel/path
-  # * ../.././some/other/rel/path
-  # * short_path/
-  # Does not match:
-  # * some_path: needs at least one slash
-  g_path_regex = (
-      f"(?:"
-      # Abs path or nothing
-      f"{g_abs_path_prefix_regex}?"
-      # First name ending with /
-      f"{g_path_name_regex}\/"
-      # Any number of names possibly ending with /
-      f"(?:{g_path_name_regex}\/?)*"
-      ")")
+# Matches:
+# * /
+# * //
+_RE_ABS_PATH_PREFIX_REGEX = '(?:\/\/?)'
+# Matches:
+# * some/path/
+# * /some/abs/path
+# * //some/other/abs/path
+# * ./some/rel/path
+# * ../.././some/other/rel/path
+# * short_path/
+# Does not match:
+# * some_path: needs at least one slash
+_RE_PATH_REGEX = (
+    f"(?:"
+    # Abs path or nothing
+    f"{_RE_ABS_PATH_PREFIX_REGEX}?"
+    # First name ending with /
+    f"{_RE_PATH_NAME_REGEX}\/"
+    # Any number of names possibly ending with /
+    f"(?:{_RE_PATH_NAME_REGEX}\/?)*"
+    ")")
 
-  g_include_path_arg_prefix_regex = '(?:-I)'
-  g_colon_arg_prefix_regex = '(?::)'
-  # Matches:
-  # --i_am_argument=
-  # -another-argument=
-  g_explicit_arg_prefix_regex = f"(?:--?{g_common_name_regex}=)"
-  # Matches:
-  # * --argument=another-argument=
-  # * --argument=-L
-  g_explicit_repeating_arg_prefix_regex = (
-      f"(?:"
-      f"{g_explicit_arg_prefix_regex}"
-      f"(?:(?:{g_common_name_regex}=)|(?:-\w))"
-      ")")
-  # Matches:
-  #
-  g_explicit_proto_arg_prefix_regex = '(?:M[\w_]+\.proto=)'
+_RE_INCLUDE_PATH_ARG_PREFIX_REGEX = '(?:-I)'
+_RE_COLON_ARG_PREFIX_REGEX = '(?::)'
+# Matches:
+# --i_am_argument=
+# -another-argument=
+_RE_EXPLICIT_ARG_PREFIX_REGEX = f"(?:--?{_RE_COMMON_NAME_REGEX}=)"
+# Matches:
+# * --argument=another-argument=
+# * --argument=-L
+_RE_EXPLICIT_REPEATING_ARG_PREFIX_REGEX = (
+    f"(?:"
+    f"{_RE_EXPLICIT_ARG_PREFIX_REGEX}"
+    f"(?:(?:{_RE_COMMON_NAME_REGEX}=)|(?:-\w))"
+    ")")
+# Matches:
+#
+_RE_EXPLICIT_PROTO_ARG_PREFIX_REGEX = '(?:M[\w_]+\.proto=)'
 
-  # Matches any prefix above.
-  g_argument_prefix_regex = (f"(?:"
-                             f"{g_include_path_arg_prefix_regex}|"
-                             f"{g_colon_arg_prefix_regex}|"
-                             f"{g_explicit_arg_prefix_regex}|"
-                             f"{g_explicit_repeating_arg_prefix_regex}|"
-                             f"{g_explicit_proto_arg_prefix_regex}"
+# Matches any prefix above.
+_RE_ARGUMENT_PREFIX_REGEX = (f"(?:"
+                             f"{_RE_INCLUDE_PATH_ARG_PREFIX_REGEX}|"
+                             f"{_RE_COLON_ARG_PREFIX_REGEX}|"
+                             f"{_RE_EXPLICIT_ARG_PREFIX_REGEX}|"
+                             f"{_RE_EXPLICIT_REPEATING_ARG_PREFIX_REGEX}|"
+                             f"{_RE_EXPLICIT_PROTO_ARG_PREFIX_REGEX}"
                              ")")
 
-  # Matches:
-  # 1. "
-  # 2. \"
-  g_quote_with_escape = '(?:\\\\?")?'
+# Matches:
+# 1. "
+# 2. \"
+_RE_QUOTE_WITH_ESCAPE = '(?:\\\\?")?'
 
-  # Captures:
-  # 1. Group 1: arg prefix
-  # 2. Group 2: path
-  g_argument_regexes = (
-      "^"
-      f"({g_argument_prefix_regex}?)"
-      # Path may be inside quote marks.
-      f"(?:{g_quote_with_escape})({g_path_regex})(?:{g_quote_with_escape})"
-      "$")
+# Captures:
+# 1. Group 1: arg prefix
+# 2. Group 2: path
+_RE_ARGUMENT_REGEXES = (
+    "^"
+    f"({_RE_ARGUMENT_PREFIX_REGEX}?)"
+    # Path may be inside quote marks.
+    f"(?:{_RE_QUOTE_WITH_ESCAPE})({_RE_PATH_REGEX})(?:{_RE_QUOTE_WITH_ESCAPE})"
+    "$")
 
-  # Matches:
-  # //some_target
-  # //some_target:subtarget
-  g_gn_target_regex = ("^(?:"
-                       f"(?:\/\/{g_common_name_regex})"
-                       f"(?:\:{g_common_name_regex})?"
+# Matches:
+# //some_target
+# //some_target:subtarget
+_RE_GN_TARGET_REGEX = ("^(?:"
+                       f"(?:\/\/{_RE_COMMON_NAME_REGEX})"
+                       f"(?:\:{_RE_COMMON_NAME_REGEX})?"
                        ")$")
 
-  @staticmethod
-  def FixPathInArgument(
-      arg: str, fixer_callback: Callable[[str], str]) -> Tuple[str, str]:
-    """
-    Parses |arg| into prefix and path. Returns tuple of prefix and actual path
-    fixed with given |fixer_callback|.
 
-    If cannot parse |arg|, returns tuple of arg and empty string.
+def FixPathInArgument(arg: str,
+                      fixer_callback: Callable[[str], str]) -> tuple[str, str]:
+  """
+  Parse |arg| into prefix and path. Find a tuple of prefix and actual path
+  fixed with given |fixer_callback|.
 
-    See |PathHandler.g_path_regex| for acceptable paths.
-    See |g_argument_prefix_regex| for acceptable arguments.
+  If cannot parse |arg|, return tuple of arg and empty string.
 
-    |fixer_callback| shall have chroot path as an argument and return
-    corresponding actual path.
+  See |PathHandler._RE_PATH_REGEX| for acceptable paths.
+  See |_RE_ARGUMENT_PREFIX_REGEX| for acceptable arguments.
 
-    Raises:
-      * PathNotFixedException if cannot resolve |path| to actual path.
-      * PathNotFixedException if actual path does not exist.
-    """
-    # Do not sanitize the arg as it can have trailing separators required for
-    # regex match.
+  |fixer_callback| shall have chroot path as an argument and return
+  corresponding actual path.
 
-    # Include argument may not have a path with a separator in it which is
-    # required for regex. Handle it separately.
-    if arg[0:2] == '-I':
-      chroot_path = arg[2:]
-      return ('-I', fixer_callback(chroot_path))
+  Args:
+    arg: argument with or without path
+    fixer_callback: callback to be called on extracted path.
 
-    match = re.match(PathHandler.g_argument_regexes, arg)
-    if not match:
-      if not re.match(PathHandler.g_gn_target_regex, arg):
-        assert os.sep not in arg, f"Unknown arg with possible path: {arg}"
+  Returns:
+    Tuple of argument prefix and fixed path.
 
-      # Argument is a gn target. Nothing to fix.
+  Raises:
+    * PathNotFixedException if cannot resolve |path| to actual path.
+    * PathNotFixedException if actual path does not exist.
+  """
+  # Do not sanitize the arg as it can have trailing separators required for
+  # regex match.
 
-      return (arg, '')
+  # Include argument may not have a path with a separator in it which is
+  # required for regex. Handle it separately.
+  if arg[0:2] == '-I':
+    chroot_path = arg[2:]
+    return ('-I', fixer_callback(chroot_path))
 
-    assert os.sep in arg, f"Unknown arg: {arg}"
-    prefix = match.group(1)
-    chroot_path = match.group(2)
+  match = re.match(_RE_ARGUMENT_REGEXES, arg)
+  if not match:
+    if not re.match(_RE_GN_TARGET_REGEX, arg):
+      assert os.sep not in arg, f"Unknown arg with possible path: {arg}"
 
-    if chroot_path[0] == '$':
-      # Path starts with env. Do not fix.
-      return (arg, '')
+    # Argument is a gn target. Nothing to fix.
 
-    return (prefix, fixer_callback(chroot_path))
+    return (arg, '')
+
+  assert os.sep in arg, f"Unknown arg: {arg}"
+  prefix = match.group(1)
+  chroot_path = match.group(2)
+
+  if chroot_path[0] == '$':
+    # Path starts with env. Do not fix.
+    return (arg, '')
+
+  return (prefix, fixer_callback(chroot_path))

@@ -9,10 +9,6 @@ import os
 import sys
 import textwrap
 
-from lib.logger import g_logger
-from lib.logger import SetupLogger
-
-
 def _FindChromite(path):
   """Find the chromite dir in a repo, gclient, or submodule checkout."""
   path = os.path.abspath(path)
@@ -42,6 +38,20 @@ and retry.  If you need to setup a Chromium OS source tree, see
   https://chromium.googlesource.com/chromiumos/docs/+/HEAD/developer_guide.md
 """ % target)
   return 127
+
+
+def _SetupSysPath():
+  chromite_dir = _FindChromite(os.getcwd())
+  if not chromite_dir:
+    return _MissingErrorOut(sys.argv[0])
+
+  # Append chromite.
+  sys.path.append(os.path.dirname(chromite_dir))
+
+  # Append current package.
+  package_index_cros_dir = os.path.abspath(
+      os.path.dirname(os.path.dirname(__file__)))
+  sys.path.append(package_index_cros_dir)
 
 
 def _BuildParser():
@@ -196,6 +206,8 @@ def _BuildParser():
 
 
 def main():
+  _SetupSysPath()
+
   parser = _BuildParser()
   args = parser.parse_args()
   if args.compile_commands_file:
@@ -207,25 +219,21 @@ def main():
   if args.build_dir:
     args.build_dir = os.path.abspath(args.build_dir)
 
-  SetupLogger(logging.DEBUG if args.verbose else logging.WARNING)
+  from package_index_cros.lib import logger
 
-  chromite_dir = _FindChromite(os.getcwd())
-  if not chromite_dir:
-    return _MissingErrorOut(sys.argv[0])
-  g_logger.debug('Chromite dir: %s', chromite_dir)
-  sys.path.append(os.path.dirname(chromite_dir))
+  logger.SetupLogger(logging.DEBUG if args.verbose else logging.WARNING)
 
-  from lib.conductor import Conductor
-  from lib.setup import Setup
+  from package_index_cros.lib import conductor as conductor_module
+  from package_index_cros.lib import setup as setup_module
 
-  setup = Setup(
+  setup = setup_module.Setup(
       args.board,
       skip_packages=args.skip_packages.split(' '),
       with_build=args.with_build,
       with_tests=args.with_tests,
       chroot_dir=args.chroot_dir)
 
-  conductor = Conductor(setup=setup)
+  conductor = conductor_module.Conductor(setup=setup)
   conductor.Prepare(package_names=args.packages,
                     ignore_unsupported=args.ignore_unsupported)
   conductor.DoMagic(cdb_output_file=args.compile_commands_file,
