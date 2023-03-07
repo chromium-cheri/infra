@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "984bc397_c62df8f8",
+        "filename": "go/src/infra/build/siso/hashfs/filesystem.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-07T06:50:32Z",
+      "side": 1,
+      "message": "There is comment for that in Dir struct.",
+      "parentUuid": "82de7b21_948db8b2",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 53
+      },
+      "revId": "2afc7af00288d56d2143c084fffdfc056e50aee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "648f6b0f_ad3f91cd",
@@ -79,6 +103,24 @@
       "side": 1,
       "message": "fname is fullpath, and FileInfo.Name should return base name.\nhttps://pkg.go.dev/io/fs#FileInfo",
       "parentUuid": "648f6b0f_ad3f91cd",
+      "revId": "2afc7af00288d56d2143c084fffdfc056e50aee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d644be71_045bfcd7",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-07T06:50:32Z",
+      "side": 1,
+      "message": "Made https://crrev.com/c/4314602.",
+      "parentUuid": "301607e8_b7a62dfa",
       "revId": "2afc7af00288d56d2143c084fffdfc056e50aee8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
