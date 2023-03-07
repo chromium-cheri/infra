@@ -124,7 +124,7 @@ func NewClient(ctx context.Context, cfg *config.Config, rdbHost string) (Client,
 		swarmingClient: sc,
 		bbClient:       bbc,
 		recorderClient: rc,
-		builder: &buildbucketpb.BuilderID{
+		builder: &buildbucketpb.BuilderID{ // eli, load config here
 			Project: cfg.TestRunner.Buildbucket.Project,
 			Bucket:  cfg.TestRunner.Buildbucket.Bucket,
 			Builder: cfg.TestRunner.Buildbucket.Builder,
