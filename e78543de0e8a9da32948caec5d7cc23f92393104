@@ -1,0 +1,349 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "679caf27_4a43998a",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-07T08:59:03Z",
+      "side": 1,
+      "message": "Rewrote comment https://chromium-review.googlesource.com/c/infra/infra/+/4314606/2/go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go#22",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 43
+      },
+      "revId": "e78543de0e8a9da32948caec5d7cc23f92393104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6fd5ac4_fa5214f6",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-07T08:59:03Z",
+      "side": 1,
+      "message": "Added comments https://chromium-review.googlesource.com/c/infra/infra/+/4314606/2/go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go#24",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 13
+      },
+      "revId": "e78543de0e8a9da32948caec5d7cc23f92393104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "877fe75e_5042c4f2",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-07T08:59:03Z",
+      "side": 1,
+      "message": "Added explanation https://chromium-review.googlesource.com/c/infra/infra/+/4314606/2/go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go#110",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 44
+      },
+      "revId": "e78543de0e8a9da32948caec5d7cc23f92393104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a51556f8_e4e60fcd",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-07T08:59:03Z",
+      "side": 1,
+      "message": "Added explanation https://chromium-review.googlesource.com/c/infra/infra/+/4314606/2/go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go#156",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 44
+      },
+      "revId": "e78543de0e8a9da32948caec5d7cc23f92393104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ac5fb30_10e32ff7",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-07T08:59:03Z",
+      "side": 1,
+      "message": "Added comment https://chromium-review.googlesource.com/c/infra/infra/+/4314606/2/go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go#205",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 34
+      },
+      "revId": "e78543de0e8a9da32948caec5d7cc23f92393104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eca6de33_ca563d74",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-07T08:59:03Z",
+      "side": 1,
+      "message": "Added comment https://chromium-review.googlesource.com/c/infra/infra/+/4314606/2/go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go#211",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 33
+      },
+      "revId": "e78543de0e8a9da32948caec5d7cc23f92393104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf238f8c_c25e011f",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-07T08:59:03Z",
+      "side": 1,
+      "message": "Added comment https://chromium-review.googlesource.com/c/infra/infra/+/4314606/2/go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go#221",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 21
+      },
+      "revId": "e78543de0e8a9da32948caec5d7cc23f92393104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b9b9e03_3ccbd76d",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-07T08:59:03Z",
+      "side": 1,
+      "message": "Added comment https://chromium-review.googlesource.com/c/infra/infra/+/4314606/2/go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go#235",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 14
+      },
+      "revId": "e78543de0e8a9da32948caec5d7cc23f92393104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edd107fe_976b462a",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-07T08:59:03Z",
+      "side": 1,
+      "message": "Added comment https://chromium-review.googlesource.com/c/infra/infra/+/4314606/2/go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go#270",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 41
+      },
+      "revId": "e78543de0e8a9da32948caec5d7cc23f92393104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35cc68ce_74a07e7d",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-07T08:59:03Z",
+      "side": 1,
+      "message": "Added comment https://chromium-review.googlesource.com/c/infra/infra/+/4314606/2/go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go#286",
+      "range": {
+        "startLine": 244,
+        "startChar": 0,
+        "endLine": 244,
+        "endChar": 30
+      },
+      "revId": "e78543de0e8a9da32948caec5d7cc23f92393104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a6e9b91_05674480",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-07T08:59:03Z",
+      "side": 1,
+      "message": "Added explanation https://chromium-review.googlesource.com/c/infra/infra/+/4314606/2/go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go#319",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 44
+      },
+      "revId": "e78543de0e8a9da32948caec5d7cc23f92393104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34a85fff_7e111f59",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-07T08:59:03Z",
+      "side": 1,
+      "message": "Added explanation https://chromium-review.googlesource.com/c/infra/infra/+/4314606/2/go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go#361",
+      "range": {
+        "startLine": 305,
+        "startChar": 0,
+        "endLine": 305,
+        "endChar": 47
+      },
+      "revId": "e78543de0e8a9da32948caec5d7cc23f92393104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e10a418_9250f985",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-07T08:59:03Z",
+      "side": 1,
+      "message": "Why is this a loop?",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 2
+      },
+      "revId": "e78543de0e8a9da32948caec5d7cc23f92393104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b45e294_38999376",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-07T08:59:03Z",
+      "side": 1,
+      "message": "Added explanation https://chromium-review.googlesource.com/c/infra/infra/+/4314606/2/go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go#389",
+      "range": {
+        "startLine": 331,
+        "startChar": 0,
+        "endLine": 331,
+        "endChar": 65
+      },
+      "revId": "e78543de0e8a9da32948caec5d7cc23f92393104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "107b6fca_c37968be",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-07T08:59:03Z",
+      "side": 1,
+      "message": "Added explanation https://chromium-review.googlesource.com/c/infra/infra/+/4314606/2/go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go#406",
+      "range": {
+        "startLine": 347,
+        "startChar": 0,
+        "endLine": 347,
+        "endChar": 85
+      },
+      "revId": "e78543de0e8a9da32948caec5d7cc23f92393104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
