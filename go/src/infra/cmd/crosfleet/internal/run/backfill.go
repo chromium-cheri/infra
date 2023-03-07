@@ -113,14 +113,18 @@ func (args *backfillRun) innerRun(a subcommands.Application, env subcommands.Env
 	}
 
 	for _, original := range originalBuilds {
+		toCancel := []*buildbucketpb.Build{}
 		backfillTags := backfillTags(original)
 		if !args.allowDupes {
-			backfillAlreadyRunning, runningBackfillID, err := ctpBBClient.AnyIncompleteBuildsWithTags(ctx, backfillTags)
+			alreadyRunning, err := ctpBBClient.GetIncompleteBuildsWithTags(ctx, backfillTags)
 			if err != nil {
 				return err
 			}
-			if backfillAlreadyRunning {
-				runningBackfillURL := ctpBBClient.BuildURL(runningBackfillID)
+			if args.releaseRetryUrgent {
+				alreadyRunning, toCancel = filterBuilds(releaseP0QSaccount, alreadyRunning)
+			}
+			if len(alreadyRunning) > 0 {
+				runningBackfillURL := ctpBBClient.BuildURL(alreadyRunning[0].Id)
 				fmt.Fprintf(os.Stdout, "Backfill already running at %s\nfor original build %d\n", runningBackfillURL, original.Id)
 				continue
 			}
@@ -139,16 +143,32 @@ func (args *backfillRun) innerRun(a subcommands.Application, env subcommands.Env
 		//	properties["requests"] = newRequests
 		//}
 		// -------------------------------------------------------------------------
+		var newBackfillURL string
 		if args.dryrun {
 			fmt.Fprintf(os.Stdout, "(Dryrun) Would have scheduled backfill for original build %d\n", original.Id)
-			continue
+			newBackfillURL = "(dryrun)"
+		} else {
+			newBackfill, err := ctpBBClient.ScheduleBuild(ctx, properties, nil, backfillTags, 0)
+			if err != nil {
+				return err
+			}
+			newBackfillURL = ctpBBClient.BuildURL(newBackfill.Id)
+			fmt.Fprintf(os.Stdout, "Scheduled backfill at %s\nfor original build %d\n", newBackfillURL, original.Id)
 		}
-		newBackfill, err := ctpBBClient.ScheduleBuild(ctx, properties, nil, backfillTags, 0)
-		if err != nil {
-			return err
+
+		if len(toCancel) > 0 {
+			if args.dryrun {
+				fmt.Fprintf(os.Stdout, "(Dryrun) Would have preempted build(s) %s... for build with QS account %s.\n",
+					ctpBBClient.BuildURL(toCancel[0].Id), releaseP0QSaccount)
+			} else {
+				fmt.Fprintf(os.Stdout, "Preempting builds for build with QS account %s.\n", releaseP0QSaccount)
+				preemptMessage := fmt.Sprintf("Preempted by a crosfleet run with QS account %s: %s", releaseP0QSaccount, newBackfillURL)
+				err := preemptBuilds(ctx, ctpBBClient, toCancel, preemptMessage)
+				if err != nil {
+					return err
+				}
+			}
 		}
-		newBackfillURL := ctpBBClient.BuildURL(newBackfill.Id)
-		fmt.Fprintf(os.Stdout, "Scheduled backfill at %s\nfor original build %d\n", newBackfillURL, original.Id)
 	}
 	return nil
 }
