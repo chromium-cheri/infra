@@ -16,6 +16,23 @@
       "message": "I made https://crrev.com/c/4220935 with luci/auth library, instead.",
       "revId": "063fc6f51bc1cb41a1f5e58094c6055f8dd8eb27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2c11cbf_b40263f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-08T03:58:35Z",
+      "side": 1,
+      "message": "Should we abandon this CL now that we use luci/auth, or is it still relevant?",
+      "revId": "063fc6f51bc1cb41a1f5e58094c6055f8dd8eb27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
