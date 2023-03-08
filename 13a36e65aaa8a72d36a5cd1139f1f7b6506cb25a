@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "97da8482_0a03b28e",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/dutvm_release_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-08T23:55:13Z",
+      "side": 1,
+      "message": "Not really, but in the future if some other commands depend on DutTopology. Reset the state will keep the dependency validation accurate.",
+      "parentUuid": "2337a065_8f60ad3a",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 33
+      },
+      "revId": "13a36e65aaa8a72d36a5cd1139f1f7b6506cb25a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "847bf0e2_44798c2e",
