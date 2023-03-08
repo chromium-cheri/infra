@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9176266e_c9ca6a1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-03-08T00:55:30Z",
+      "side": 1,
+      "message": "Overall LGTM. Added minor comments, which shouldn\u0027t block approval of the CL.",
+      "revId": "7290315a74446286c996db05f926f8d0c06e585a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d6c9e9c_6427a97e",
+        "filename": "go/src/infra/vm_leaser/server/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-03-08T00:55:30Z",
+      "side": 1,
+      "message": "Isn\u0027t 10 minutes small for the default?",
+      "revId": "7290315a74446286c996db05f926f8d0c06e585a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9290f63_2de13f2f",
+        "filename": "go/src/infra/vm_leaser/server/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-03-08T00:55:30Z",
+      "side": 1,
+      "message": "Should the leaseId format be in const/config?",
+      "revId": "7290315a74446286c996db05f926f8d0c06e585a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
