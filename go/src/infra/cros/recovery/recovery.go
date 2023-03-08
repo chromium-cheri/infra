@@ -105,6 +105,10 @@ func Run(ctx context.Context, args *RunArgs) (rErr error) {
 
 // runResource run single resource.
 func runResource(ctx context.Context, resource string, runMetric *metrics.Action, args *RunArgs) (rErr error) {
+	if args.TaskName == buildbucket.DryRun {
+		log.Infof(ctx, "Resource %q skipped during dry run")
+		return nil
+	}
 	log.Infof(ctx, "Resource %q: started", resource)
 	if args.ShowSteps {
 		var step *build.Step
