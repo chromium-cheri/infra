@@ -686,6 +686,7 @@ SPECS.update({
                 'windows-x64-py3.8',
             ] + build_platform.ALL_PY311,
             pyversions=['py3'],
+            env_cb=lambda w: {'CFLAGS': '-Wno-error=array-bounds'},
         ),
         SourceOrPrebuilt(
             'pandas',
