@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "417d17c3_d5c2052e",
+        "filename": "go/src/infra/cmd/mac_toolchain/README.md",
+        "patchSetId": 12
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1540893
+      },
+      "writtenOn": "2023-03-08T15:11:37Z",
+      "side": 1,
+      "message": "was originally aim for a new line but found a better way to just use \u003cbr\u003e. Updated!",
+      "parentUuid": "cf7128ed_db30e2c1",
+      "range": {
+        "startLine": 82,
+        "startChar": 53,
+        "endLine": 82,
+        "endChar": 55
+      },
+      "revId": "3ecbefcc9e5400230efe99399c0692e03bcbe003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e93689b1_1f4dfeaf",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-03-08T11:32:07Z",
       "side": 1,
       "message": "This is the latest beta - might we use this on beta builders? If yes, would suggest use another recent beta version for experiments.",
+      "range": {
+        "startLine": 272,
+        "startChar": 26,
+        "endLine": 272,
+        "endChar": 34
+      },
+      "revId": "3ecbefcc9e5400230efe99399c0692e03bcbe003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa968fb8_0efe8f58",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1540893
+      },
+      "writtenOn": "2023-03-08T15:11:37Z",
+      "side": 1,
+      "message": "yes this will be used in the ios16-sdk-simulator builder. None of the builders have rolled to 14.3 yet",
+      "parentUuid": "e93689b1_1f4dfeaf",
       "range": {
         "startLine": 272,
         "startChar": 26,
