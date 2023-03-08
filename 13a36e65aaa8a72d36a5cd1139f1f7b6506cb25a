@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2337a065_8f60ad3a",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/dutvm_release_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-03-08T19:13:11Z",
+      "side": 1,
+      "message": "Is this required? Do we expect the same run to lease/release multiple times?",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 33
+      },
+      "revId": "13a36e65aaa8a72d36a5cd1139f1f7b6506cb25a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "847bf0e2_44798c2e",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/data/hwtest_statekeeper.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-03-08T19:13:11Z",
+      "side": 1,
+      "message": "Once vm and local execution path is finalized, I think creating a \u0027CommonStateKeeper\u0027 that is supported by all the common commands is the best way forward.\n\nLet\u0027s discuss more when we are close to be done with vm and local.",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 35
+      },
+      "revId": "13a36e65aaa8a72d36a5cd1139f1f7b6506cb25a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
