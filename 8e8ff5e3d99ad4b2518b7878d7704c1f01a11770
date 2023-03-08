@@ -37,6 +37,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a77a2ec4_e9bdb93a",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-08T09:53:04Z",
+      "side": 1,
+      "message": "list?",
+      "range": {
+        "startLine": 247,
+        "startChar": 17,
+        "endLine": 247,
+        "endChar": 21
+      },
+      "revId": "8e8ff5e3d99ad4b2518b7878d7704c1f01a11770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d080526_a7d511b2",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-08T09:53:04Z",
+      "side": 1,
+      "message": "nit: pre allocate size?",
+      "range": {
+        "startLine": 249,
+        "startChar": 14,
+        "endLine": 249,
+        "endChar": 20
+      },
+      "revId": "8e8ff5e3d99ad4b2518b7878d7704c1f01a11770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eef140ea_6d5d1506",
         "filename": "go/src/infra/build/siso/execute/cmd.go",
         "patchSetId": 7
