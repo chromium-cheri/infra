@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1c83ebe_c2c86e90",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-08T07:36:06Z",
+      "side": 1,
+      "message": "@ukai@google.com Why this number?\n\nEdit: Ah.. because upstream says so. 😊",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 31
+      },
+      "revId": "adca3f07a03e7313f3105959b1454ec0b7d4c509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
