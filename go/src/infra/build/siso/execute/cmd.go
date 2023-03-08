@@ -92,6 +92,9 @@ type Cmd struct {
 	// - no need to update mtime if content is not changed.
 	Restat bool
 
+	// SkipCacheLookup specifies it won't lookup cache in remote execution.
+	SkipCacheLookup bool
+
 	// TODO(jwata): implement digest calculation.
 	// TODO(jwata): support file trace with strace.
 
