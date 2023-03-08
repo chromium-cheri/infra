@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e12daec_00f563d4",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-08T03:26:46Z",
+      "side": 1,
+      "message": "Just a guess: To correctly track authorship of the original code and Richard\u0027s improved comments? (It\u0027s not required that we do this, but I also understand and don\u0027t object if someone wants to do it :))",
+      "parentUuid": "28b5ff7e_1fdffd7c",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 43
+      },
+      "revId": "e78543de0e8a9da32948caec5d7cc23f92393104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a6fd5ac4_fa5214f6",
@@ -100,6 +124,29 @@
         "startChar": 0,
         "endLine": 26,
         "endChar": 13
+      },
+      "revId": "e78543de0e8a9da32948caec5d7cc23f92393104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a273b860_6afe8c27",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-08T03:26:46Z",
+      "side": 1,
+      "message": "Non-blocking question about best practices to @ukai@google.com: Would it be a good idea to have global constants for these verbosity levels? 1 \u003d warning, 2 \u003d info, 3 \u003d debug, ...? Or do people just pick these at random?",
+      "range": {
+        "startLine": 54,
+        "startChar": 11,
+        "endLine": 54,
+        "endChar": 12
       },
       "revId": "e78543de0e8a9da32948caec5d7cc23f92393104",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
