@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22128949_76681c5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-03-08T20:10:53Z",
+      "side": 1,
+      "message": "failure is a bug in the presubmit which doesn\u0027t handle symlinks properly.  but i worked around that by updating the header in all files in a sep CL.",
+      "revId": "f9f05514856ea61154347f12233a226f9661f372",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
