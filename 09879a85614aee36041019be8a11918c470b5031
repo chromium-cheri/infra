@@ -16,6 +16,24 @@
       "message": "LGTM - the linter is failing in presubmit. Are there more refernces to \"cmd/crosfleet/internal/buildbucket\" (e.g. http://cs/chromium_infra/go/src/infra/cmd/crosfleet/internal/dut/abandon.go)? (Maybe you\u0027re addressing those in the stacked CLs).",
       "revId": "09879a85614aee36041019be8a11918c470b5031",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3bad14e_04b98dab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-03-08T23:45:38Z",
+      "side": 1,
+      "message": "Lost a race with another CL. fixed.",
+      "parentUuid": "2f094a0a_989eae88",
+      "revId": "09879a85614aee36041019be8a11918c470b5031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
