@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0abc265f_9c05de81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2023-03-08T18:11:00Z",
+      "side": 1,
+      "message": "Thanks!!!",
+      "parentUuid": "f3ec68b7_6e4f850a",
+      "revId": "0980a4ec39312f8c31a9b9ecbf66dcdf2fe44609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ece440a6_8a11b20e",
@@ -75,6 +93,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39f7d118_919bc1a5",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/execution.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2023-03-08T18:11:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ece440a6_8a11b20e",
+      "range": {
+        "startLine": 45,
+        "startChar": 14,
+        "endLine": 45,
+        "endChar": 18
+      },
+      "revId": "0980a4ec39312f8c31a9b9ecbf66dcdf2fe44609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71a8050b_94f6ccb7",
@@ -88,6 +130,30 @@
       "writtenOn": "2023-03-06T03:40:51Z",
       "side": 1,
       "message": "nit: delete extra line in between",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 17
+      },
+      "revId": "0980a4ec39312f8c31a9b9ecbf66dcdf2fe44609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a797eea8_86edfb25",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/execution.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2023-03-08T18:11:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71a8050b_94f6ccb7",
       "range": {
         "startLine": 198,
         "startChar": 0,
