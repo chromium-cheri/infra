@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72d391d4_24157dfd",
+        "filename": "go/src/infra/build/siso/ui/ui.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-08T07:51:20Z",
+      "side": 1,
+      "message": "I think this if-condition could benefit from some refactoring in the future.. ^^;",
+      "revId": "99c7b431fcdf1ff05e106b64b7031c4a054e2408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
