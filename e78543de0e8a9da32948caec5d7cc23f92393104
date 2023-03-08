@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e067c4f_b198acc3",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-08T01:50:08Z",
+      "side": 1,
+      "message": "Better to explain what this function does?",
+      "revId": "e78543de0e8a9da32948caec5d7cc23f92393104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "997366a8_3095b147",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-08T01:50:08Z",
+      "side": 1,
+      "message": "import this in the last block?",
+      "revId": "e78543de0e8a9da32948caec5d7cc23f92393104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "679caf27_4a43998a",
@@ -14,6 +48,30 @@
       "writtenOn": "2023-03-07T08:59:03Z",
       "side": 1,
       "message": "Rewrote comment https://chromium-review.googlesource.com/c/infra/infra/+/4314606/2/go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go#22",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 43
+      },
+      "revId": "e78543de0e8a9da32948caec5d7cc23f92393104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28b5ff7e_1fdffd7c",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-08T01:50:08Z",
+      "side": 1,
+      "message": "Why not do that in this CL?",
+      "parentUuid": "679caf27_4a43998a",
       "range": {
         "startLine": 22,
         "startChar": 0,
