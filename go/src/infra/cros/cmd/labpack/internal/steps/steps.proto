@@ -33,6 +33,8 @@ message LabpackInput {
   // bbid is the buildbucket id of the task that invoked us, primarily intended for the ile-de-france
   // use case.
   string bbid = 11;
+  // Caller identifies the entity that immediately called labpack.
+  string caller = 12;
 };
 
 // LabpackResponse represents result of execution the task on unit.
