@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9618da0f_d27a6c24",
+        "filename": "go/src/infra/cros/recovery/recovery_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-08T01:57:57Z",
+      "side": 1,
+      "message": "please received empty configuration without any plans as it will remove reason to treat the special task as something different",
+      "range": {
+        "startLine": 191,
+        "startChar": 2,
+        "endLine": 191,
+        "endChar": 5
+      },
+      "revId": "a67d0bc7f9b8ec88160583b188e41c1e10eb23dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
