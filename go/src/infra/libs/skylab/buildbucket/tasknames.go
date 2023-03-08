@@ -32,6 +32,8 @@ const (
 	// Task used to execute custom plans.
 	// Configuration has to be provided by the user.
 	Custom TaskName = "custom"
+	// DryRun is a task that indicates that no action should be taken.
+	DryRun TaskName = "dry_run"
 )
 
 // String returns the name of the task as an argument to the labpack command-line tool.

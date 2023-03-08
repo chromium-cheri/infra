@@ -184,6 +184,12 @@ var dutPlansCases = []struct {
 		buildbucket.Deploy,
 		[]string{"cros"},
 	},
+	{
+		"dry run",
+		tlw.DUTSetupTypeCrosBrowser,
+		buildbucket.DryRun,
+		nil,
+	},
 }
 
 // TestLoadConfiguration tests default configuration used for recovery flow is loading right and parsibale without any issue.
