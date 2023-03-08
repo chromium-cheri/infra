@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f474d98e_0c385eec",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-08T05:17:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b082884_302f6a9b",
+      "revId": "e78543de0e8a9da32948caec5d7cc23f92393104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "997366a8_3095b147",
@@ -49,6 +67,24 @@
       "writtenOn": "2023-03-08T01:50:08Z",
       "side": 1,
       "message": "import this in the last block?",
+      "revId": "e78543de0e8a9da32948caec5d7cc23f92393104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0417f695_04513b76",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-08T05:17:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "997366a8_3095b147",
       "revId": "e78543de0e8a9da32948caec5d7cc23f92393104",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +162,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4c365f39_2e1ba15c",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-08T05:17:57Z",
+      "side": 1,
+      "message": "This was an experiment in seeing if it makes sense in moving all comment additions to a separate CL. I think smaller comment changes can make sense to be in this CL, so I\u0027ve merged those in here.",
+      "parentUuid": "1e12daec_00f563d4",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 43
+      },
+      "revId": "e78543de0e8a9da32948caec5d7cc23f92393104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a6fd5ac4_fa5214f6",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go",
         "patchSetId": 6
@@ -184,6 +244,30 @@
       "side": 1,
       "message": "it\u0027s debug level for -v\u003d\u003cnum\u003e\nhttps://pkg.go.dev/github.com/golang/glog\nhttps://github.com/google/glog#verbose-logging\n\nlarger number for more finer/detailed logging.\n\nwarning/info seems confusing with log.Warning/Info ?",
       "parentUuid": "a273b860_6afe8c27",
+      "range": {
+        "startLine": 54,
+        "startChar": 11,
+        "endLine": 54,
+        "endChar": 12
+      },
+      "revId": "e78543de0e8a9da32948caec5d7cc23f92393104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad58059f_f531090d",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-08T05:17:57Z",
+      "side": 1,
+      "message": "Marking resolved",
+      "parentUuid": "a784a65d_0e616d79",
       "range": {
         "startLine": 54,
         "startChar": 11,
@@ -461,6 +545,30 @@
       "side": 1,
       "message": "default could have multiple targets\nhttps://ninja-build.org/manual.html#_default_target_statements",
       "parentUuid": "6e10a418_9250f985",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 2
+      },
+      "revId": "e78543de0e8a9da32948caec5d7cc23f92393104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07ec371d_4f5e9fe8",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-08T05:17:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ca80a473_a4a82e05",
       "range": {
         "startLine": 313,
         "startChar": 0,
