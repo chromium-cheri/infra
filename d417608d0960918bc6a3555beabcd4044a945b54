@@ -16,6 +16,46 @@
       "message": "failed run when trying to move to /tmp https://chromium-swarm.appspot.com/task?id\u003d60db90fd13cea710",
       "revId": "d417608d0960918bc6a3555beabcd4044a945b54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e9675b9_db618785",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2023-03-09T09:55:47Z",
+      "side": 1,
+      "message": "lgtm % nit",
+      "revId": "d417608d0960918bc6a3555beabcd4044a945b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21a29c0a_611f8596",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2023-03-09T09:55:47Z",
+      "side": 1,
+      "message": "nit: What about creating a new temp dir with specific name in the parent folder and then remove it? It might be better than directly using the parent dir w.r.t. potential conflicts.",
+      "range": {
+        "startLine": 275,
+        "startChar": 17,
+        "endLine": 275,
+        "endChar": 55
+      },
+      "revId": "d417608d0960918bc6a3555beabcd4044a945b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
