@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d2eede1_24212460",
+        "filename": "go/src/infra/vm_leaser/cmd/vm_leaser/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-03-09T21:47:14Z",
+      "side": 1,
+      "message": "You don\u0027t need these either.\n\n`gaeemulation` is primary for accessing Cloud Datastore though https://go.chromium.org/luci/gae (I don\u0027t think you use datastore?)\n`cfgmodule` is for reading config files from LUCI Config, which you also don\u0027t use.\n`cron` is a router for Cloud Scheduler (or Appengine Cron) requests, you don\u0027t use it either.\n\nJust pass `nil` instead of `modules` on line 42.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 2
+      },
+      "revId": "d826128c07a8ffec76a97a63edcd290891526a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "245940ca_a335a113",
+        "filename": "go/src/infra/vm_leaser/cmd/vm_leaser/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-03-09T21:47:14Z",
+      "side": 1,
+      "message": "You\u0027ll need configure the port number in Kubernetes pod configs to be the same as the serving port here. The most transparent way to do it is to specify both in the same Kubernetes YAML, so it is clear they match:\n\n```\nspec:\n  containers:\n  - args: [\"-prod\", \"-grpc-addr\", \"127.0.0.1:50051\", ...]\n    ports:\n    - containerPort: 50051\n    ...\n```\n\nOr is it what you meant by \"dynamically determine GRPCAddr\"?",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 2
+      },
+      "revId": "d826128c07a8ffec76a97a63edcd290891526a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
