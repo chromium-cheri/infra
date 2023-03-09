@@ -249,6 +249,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "82a9a38a_8029bf00",
+        "filename": "go/src/infra/build/siso/o11y/pprof/pprof.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-09T08:47:00Z",
+      "side": 1,
+      "message": "But `len(locs)` always equals to `len(backtrace)` in below code?",
+      "parentUuid": "4a67f61c_29538aef",
+      "revId": "12cf206b3f2c432b00982ce3ff47efdc18eb34dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "924d7982_ae9348dc",
         "filename": "go/src/infra/build/siso/o11y/pprof/proto/README.md",
         "patchSetId": 2
@@ -284,6 +302,30 @@
       "side": 1,
       "message": "only this preamble differs",
       "parentUuid": "924d7982_ae9348dc",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 27
+      },
+      "revId": "12cf206b3f2c432b00982ce3ff47efdc18eb34dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84f92afe_c282513b",
+        "filename": "go/src/infra/build/siso/o11y/pprof/proto/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-09T08:47:00Z",
+      "side": 1,
+      "message": "Then I prefer to just leave link to original README.md to reduce duplication.",
+      "parentUuid": "560cb611_77974be4",
       "range": {
         "startLine": 1,
         "startChar": 0,
