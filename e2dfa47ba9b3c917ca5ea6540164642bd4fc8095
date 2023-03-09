@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96f6507e_fee96961",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-09T18:52:02Z",
+      "side": 1,
+      "message": "deploy is managed based on the task.  do not think we need it here as it opening ability to schedule even repair.",
+      "range": {
+        "startLine": 122,
+        "startChar": 2,
+        "endLine": 122,
+        "endChar": 122
+      },
+      "revId": "e2dfa47ba9b3c917ca5ea6540164642bd4fc8095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc058875_66392014",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-09T18:52:02Z",
+      "side": 1,
+      "message": "wonder if instead of this set we create single struct for ScheduleDeployTask so it will be clear what we pass when we call it. instead create partially data.",
+      "range": {
+        "startLine": 263,
+        "startChar": 17,
+        "endLine": 263,
+        "endChar": 40
+      },
+      "revId": "e2dfa47ba9b3c917ca5ea6540164642bd4fc8095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab8c4c08_988d6b5a",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-09T18:52:02Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 153,
+        "startChar": 2,
+        "endLine": 153,
+        "endChar": 122
+      },
+      "revId": "e2dfa47ba9b3c917ca5ea6540164642bd4fc8095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6733293f_a9b8bd37",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/labstation/add_labstation.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-09T18:52:02Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 122
+      },
+      "revId": "e2dfa47ba9b3c917ca5ea6540164642bd4fc8095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
