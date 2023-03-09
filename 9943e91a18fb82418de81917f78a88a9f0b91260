@@ -16,6 +16,74 @@
       "message": "+Vadim, Takuto for go.mod/sum approval",
       "revId": "9943e91a18fb82418de81917f78a88a9f0b91260",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa17e0db_7c731380",
+        "filename": "go/src/infra/cmd/crosfleet/internal/buildbucket/buildbucket.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-09T02:05:48Z",
+      "side": 1,
+      "message": "follow https://github.com/golang/go/wiki/CodeReviewComments#declaring-empty-slices ?",
+      "revId": "9943e91a18fb82418de81917f78a88a9f0b91260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7712d119_d181610f",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/suite.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-09T02:05:48Z",
+      "side": 1,
+      "message": "follow https://github.com/golang/go/wiki/CodeReviewComments#declaring-empty-slices ?",
+      "revId": "9943e91a18fb82418de81917f78a88a9f0b91260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "945676d3_51731082",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/suite.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-09T02:05:48Z",
+      "side": 1,
+      "message": "follow https://github.com/golang/go/wiki/CodeReviewComments#declaring-empty-slices ?",
+      "revId": "9943e91a18fb82418de81917f78a88a9f0b91260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "252f2e1f_61108cd3",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/suite_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-09T02:05:48Z",
+      "side": 1,
+      "message": "Why not use https://pkg.go.dev/testing#T.Parallel for this and below tests?",
+      "revId": "9943e91a18fb82418de81917f78a88a9f0b91260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
