@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46740b1e_5d6a97ba",
+        "filename": "go/src/infra/build/siso/toolsupport/straceutil/strace.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-09T03:09:28Z",
+      "side": 1,
+      "message": "move this to bottom block?",
+      "revId": "b8bc9a81987540a822cee95c34ff667cdc127083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93c124f0_f4711938",
+        "filename": "go/src/infra/build/siso/toolsupport/straceutil/strace.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-09T03:09:28Z",
+      "side": 1,
+      "message": "what is id and fname?",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 3
+      },
+      "revId": "b8bc9a81987540a822cee95c34ff667cdc127083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c523258_aaf33412",
+        "filename": "go/src/infra/build/siso/toolsupport/straceutil/strace.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-09T03:09:28Z",
+      "side": 1,
+      "message": "check error?",
+      "revId": "b8bc9a81987540a822cee95c34ff667cdc127083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd119e6d_9ba22829",
+        "filename": "go/src/infra/build/siso/toolsupport/straceutil/strace_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-09T03:09:28Z",
+      "side": 1,
+      "message": "license header?",
+      "revId": "b8bc9a81987540a822cee95c34ff667cdc127083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
