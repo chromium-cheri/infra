@@ -133,6 +133,24 @@
       "message": "license header?",
       "revId": "b8bc9a81987540a822cee95c34ff667cdc127083",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c019513_b1708f69",
+        "filename": "go/src/infra/build/siso/toolsupport/straceutil/strace_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-09T03:50:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd119e6d_9ba22829",
+      "revId": "b8bc9a81987540a822cee95c34ff667cdc127083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
