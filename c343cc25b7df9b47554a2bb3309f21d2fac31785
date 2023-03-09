@@ -34,6 +34,24 @@
       "parentUuid": "6f76a0a4_a6818b3d",
       "revId": "c343cc25b7df9b47554a2bb3309f21d2fac31785",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39ea371c_e518a853",
+        "filename": "go/src/infra/build/siso/toolsupport/straceutil/strace.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-09T07:13:26Z",
+      "side": 1,
+      "message": "I think it is fine to make it hard failure if os.Remove returns error. I think that already became strange state in that case and we want to know what caused that?",
+      "parentUuid": "6249f8e4_2b5e0b21",
+      "revId": "c343cc25b7df9b47554a2bb3309f21d2fac31785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
