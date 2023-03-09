@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09be72af_036c4f74",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1540893
+      },
+      "writtenOn": "2023-03-09T13:46:32Z",
+      "side": 1,
+      "message": "I have to initialize this outside of the if statement, but after the if statement is removed, then it won\u0027t be needed",
+      "revId": "1f056eaf002e6f95bcd0776fbebf4da944a7223e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
