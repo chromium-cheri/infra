@@ -5,7 +5,7 @@
 import filecmp
 import json
 import os
-from typing import Dict, List
+from typing import Any, Callable, Dict, List
 
 from .cros_sdk import CrosSdk
 from .logger import g_logger
@@ -32,7 +32,7 @@ class GnTargets:
                result_build_dir: str = None,
                file_conflicts: Dict = {}):
     """
-    Cdb constructor.
+    Gn targets constructor.
 
     Arguments:
       * data: loaded of gn_targets.json for |package|.
@@ -82,7 +82,7 @@ class GnTargets:
 
   def _FixScriptField(self, script_file: str) -> str:
     """
-    Fix script file path. Ensure it exist and is the same as |scrip_file|.
+    Fix script file path. Ensure it exist and is the same as |script_file|.
 
     Raises:
       * TargetPathException if actual script file not found.
@@ -98,7 +98,7 @@ class GnTargets:
       if self.package.is_highly_volatile:
         g_logger.debug(
             '%s: Temp and actual scripts differ. Possibly patches: %s vs %s',
-            self.package.name, temp_script_file, actual_script_file)
+            self.package.full_name, temp_script_file, actual_script_file)
       else:
         raise GnTargets.TargetPathException(self.package,
                                             'Temp and actual scripts differ',
@@ -135,18 +135,34 @@ class GnTargets:
   def _FixArgList(self, args_list: List[str]) -> List[str]:
     """Fix paths in arguments. Ignores all misses."""
 
+    # Split each argument in the list by comma, then by colon, then by
+    # whitespace. Fix split argument separately, then join them back to get
+    # fixed actual arg.
+    def FixWithSeparator(arg: str, separator: str, fixer: Callable[[str], str]):
+      fixed_split_args = [
+          fixer(split_arg) for split_arg in arg.split(separator)
+      ]
+      return separator.join(fixed_split_args)
+
+    def FixWhiteSpaceSeparator(arg: str) -> str:
+      return FixWithSeparator(arg, ' ',
+                              lambda split_arg: self._FixArg(split_arg))
+
+    def FixWithColonSeparator(arg: str) -> str:
+      return FixWithSeparator(
+          arg, ':', lambda split_arg: FixWhiteSpaceSeparator(split_arg))
+
+    def FixWithCommaSeparator(arg: str) -> str:
+      return FixWithSeparator(
+          arg, ',', lambda split_arg: FixWithColonSeparator(split_arg))
+
     actual_arg_list = []
     for arg in args_list:
-      actual_arg = ','.join([
-          ':'.join([self.FixArg(subsubarg)
-                    for subsubarg in subarg.split(':')])
-          for subarg in arg.split(',')
-      ])
-      actual_arg_list.append(actual_arg)
+      actual_arg_list.append(FixWithCommaSeparator(arg))
 
     return actual_arg_list
 
-  def FixArg(self, arg: str) -> str:
+  def _FixArg(self, arg: str) -> str:
 
     def Fixer(chroot_path):
       return self._FixPath(chroot_path).actual
@@ -166,6 +182,7 @@ class GnTargets:
         conflicting_paths=self.file_conflicts,
         ignore_highly_volatile=True,
         ignore_generated=True,
+        ignore_stable=True,
         ignorable_dirs=self.setup.ignorable_dirs,
         ignorable_extensions=GnTargets.g_ignorable_extensions)
 
@@ -187,21 +204,39 @@ class GnTargetsMerger:
     self.data = {}
     self.fields_to_resolve = {
         'all_dependent_configs': GnTargetsMerger._MergeLists,
+        'args': GnTargetsMerger._IgnoreNewData,
         'defines': GnTargetsMerger._MergeLists,
         'deps': GnTargetsMerger._MergeLists,
+        'cflags': GnTargetsMerger._MergeLists,
         'cflags_c': GnTargetsMerger._MergeLists,
         'cflags_cc': GnTargetsMerger._MergeLists,
+        'configs': GnTargetsMerger._MergeLists,
         'include_dirs': GnTargetsMerger._MergeLists,
         'inputs': GnTargetsMerger._MergeLists,
+        # Metadata structure varies between targets but not much between
+        # packages with the same target. It should be safe to keep the first
+        # metadata and ignore the rest.
+        'metadata': GnTargetsMerger._IgnoreNewData,
+        'ldflags': GnTargetsMerger._MergeLists,
         'lib_dirs': GnTargetsMerger._MergeLists,
         'libs': GnTargetsMerger._MergeLists,
         'outputs': GnTargetsMerger._MergeLists,
+        'sources': GnTargetsMerger._MergeLists,
+        # Scripts from different packages differ only in path but use the same
+        # file. It should be safe to keep the first script and ignore the rest.
+        'script': GnTargetsMerger._IgnoreNewData,
         # Everything else shall be either unique or equal.
     }
 
   @staticmethod
-  def _MergeLists(first: List, second: List, field_name: str) -> List:
-    return first + [element for element in second if element not in first]
+  def _MergeLists(existing_list: List, new_list: List, field_name: str) -> List:
+    return existing_list + [
+        element for element in new_list if element not in existing_list
+    ]
+
+  @staticmethod
+  def _IgnoreNewData(existing_data: Any, new_data: Any, field_name: str) -> Any:
+    return existing_data
 
   def Append(self, new_targets: GnTargets) -> None:
     """Add targets from |new_targets| to existing ones."""
@@ -213,7 +248,7 @@ class GnTargetsMerger:
         continue
 
       g_logger.debug('%s: Merging existing target: %s',
-                     new_targets.package.name, target)
+                     new_targets.package.full_name, target)
 
       for field in new_targets.data[target]:
         if not field in self.data[target]:
@@ -229,11 +264,12 @@ class GnTargetsMerger:
           continue
 
         g_logger.debug('%s: %s: Merging existing field: %s',
-                       new_targets.package.name, target, field)
+                       new_targets.package.full_name, target, field)
 
         if not field in self.fields_to_resolve:
           raise GnTargetsMerger.GnTargetsMergeException(
-              f"{new_targets.package.name}: Unknown '{field}' in '{target}'")
+              f"{new_targets.package.full_name}: "
+              f"Unknown '{field}' in '{target}'")
 
         self.data[target][field] = self.fields_to_resolve[field](field_data,
                                                                  new_field_data,
@@ -284,7 +320,7 @@ class GnTargetsGenerator:
     targets_str = CrosSdk(self.setup).GenerateGnTargets(chroot_targets_root_dir,
                                                         chroot_build_dir)
     targets_str = targets_str[targets_str.find('{'):targets_str.rfind('}') + 1]
-    g_logger.debug('%s: Generated targets', package.name)
+    g_logger.debug('%s: Generated targets', package.full_name)
 
     targets_data = json.loads(targets_str)
     if not targets_data:
@@ -292,7 +328,7 @@ class GnTargetsGenerator:
 
     if not isinstance(targets_data, Dict):
       raise NotImplementedError(
-          f"gn targets are not dict for package: {package.name}")
+          f"gn targets are not dict for package: {package.full_name}")
 
     return GnTargets(targets_data,
                      package,
@@ -309,12 +345,13 @@ class GnTargetsGenerator:
       try:
         new_targets = self._GenerateTargetsForPackage(package).Fix()
         result_targets.Append(new_targets)
-        g_logger.debug('%s: targets merged', package.name)
+        g_logger.debug('%s: targets merged', package.full_name)
       except (GnTargets.TargetPathException,
               GnTargetsMerger.GnTargetsMergeException,
               PackagePathException) as e:
         if self.keep_going:
-          g_logger.error('%s: Failed to fix gn targets: %s', package.name, e)
+          g_logger.error('%s: Failed to fix gn targets: %s', package.full_name,
+                         e)
         else:
           raise e
 

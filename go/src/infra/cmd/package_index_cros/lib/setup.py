@@ -25,6 +25,7 @@ class Setup:
                board: str,
                *,
                skip_packages: List[str] = None,
+               with_build: bool = False,
                with_tests: bool = False,
                chroot_dir: str = None):
     self.board = board
@@ -37,9 +38,11 @@ class Setup:
     self.cros_dir = checkout_info.root
     if chroot_dir:
       self.chroot_dir = os.path.realpath(chroot_dir)
-      assert not self.chroot_dir.startswith(self.cros_dir), (
-          f"Custom chroot dir inside {self.cros_dir} is not supported, and "
-          f"chromite resolves it to {constants.DEFAULT_CHROOT_DIR}.")
+      assert (
+          not self.chroot_dir.startswith(self.cros_dir) or
+          self.chroot_dir == constants.DEFAULT_CHROOT_DIR), (
+              f"Custom chroot dir inside {self.cros_dir} is not supported, and "
+              f"chromite resolves it to {constants.DEFAULT_CHROOT_DIR}.")
     else:
       self.chroot_dir = path_util.FromChrootPath('/', self.cros_dir)
     self.board_dir = os.path.join(self.chroot_dir, 'build', self.board)
@@ -48,19 +51,22 @@ class Setup:
 
     # List of dirs that might not exist and can be ignored during path fix.
     self.ignorable_dirs = [
+        os.path.join(self.board_dir, 'usr', 'include', 'chromeos', 'libica'),
         os.path.join(self.board_dir, 'usr', 'include', 'chromeos', 'libsoda'),
+        os.path.join(self.board_dir, 'usr', 'include', 'u2f', 'client'),
         os.path.join(self.board_dir, 'usr', 'share', 'dbus-1'),
         os.path.join(self.board_dir, 'usr', 'share', 'proto'),
+        os.path.join(self.chroot_dir, 'build', 'share'),
         os.path.join(self.chroot_dir, 'usr', 'include', 'android'),
         os.path.join(self.chroot_dir, 'usr', 'include', 'cros-camera'),
         os.path.join(self.chroot_dir, 'usr', 'lib64', 'shill'),
         os.path.join(self.chroot_dir, 'usr', 'libexec', 'ipsec'),
         os.path.join(self.chroot_dir, 'usr', 'libexec', 'l2tpipsec_vpn'),
         os.path.join(self.chroot_dir, 'usr', 'share', 'cros-camera'),
-        os.path.join(self.chroot_dir, 'build', 'share'),
     ]
 
     self.skip_packages = skip_packages
+    self.with_build = with_build
     self.with_tests = with_tests
 
   @property

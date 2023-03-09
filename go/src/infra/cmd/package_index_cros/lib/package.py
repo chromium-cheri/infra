@@ -35,13 +35,14 @@ class PackagePathException(Exception):
                first_dir: str = None,
                second_dir: str = None):
     if not first_dir:
-      super(PackagePathException, self).__init__(f"{package.name}: {message}")
+      super(PackagePathException,
+            self).__init__(f"{package.full_name}: {message}")
     elif not second_dir:
       super(PackagePathException,
-            self).__init__(f"{package.name}: {message}: '{first_dir}'")
+            self).__init__(f"{package.full_name}: {message}: '{first_dir}'")
     else:
       super(PackagePathException, self).__init__(
-          f"{package.name}: {message}: {first_dir} vs {second_dir}")
+          f"{package.full_name}: {message}: {first_dir} vs {second_dir}")
 
 
 class PackageDependency(NamedTuple):
@@ -68,12 +69,8 @@ def IsPackageSupported(ebuild: portage_util.EBuild,
                        setup: Setup) -> PackageSupport:
   """
   Performs checks that the package can be processed:
-    * package has *-9999.ebuild file
-    * package has local sources:
-      * CROS_WORKON_LOCALNAME is set
-      * CROS_WORKON_REPO is not set
-      * EGIT_REPO_URI is not set
-    * package is built with gn (CROS_WORKON_SUBTREE contains '.gn')
+    * Package has local sources.
+    * Package is built with gn.
 
   Returns corresponding PackageSupport enum value.
   """
@@ -143,7 +140,11 @@ def IsPackageSupported(ebuild: portage_util.EBuild,
   if ebuild.package in constants.TEMPORARY_UNSUPPORTED_PACKAGES:
     return PackageSupport.TEMP_NO_SUPPORT
 
-  if (setup.with_tests and
+  if (setup.with_build and
+      ebuild.package in constants.TEMPORARY_UNSUPPORTED_PACKAGES_WITH_BUILD):
+    return PackageSupport.TEMP_NO_SUPPORT
+
+  if (setup.with_build and setup.with_tests and
       ebuild.package in constants.TEMPORARY_UNSUPPORTED_PACKAGES_WITH_TESTS):
     return PackageSupport.TEMP_NO_SUPPORT
 
@@ -158,8 +159,9 @@ class Package:
   Represents portage package. Gives an access to paths associated with the
   package. Fields:
     * setup.
-    * name: package's full name, e.g. chromeos-base/cryptohome.
-    * simple_name: last part of the name, e.g. cryptohome.
+    * full_name: package's full name, e.g. chromeos-base/cryptohome.
+    * package_info: various package info extracted from ebuild, like category
+      and version, see |PackageInfo|.
     * is_highly_volatile: bool indicating if package's sources are patched on
       build. If true, one should not expect exact match between temp and
       actual sources.
@@ -195,10 +197,24 @@ class Package:
     temp: str
     actual: str
 
+  class PackageInfo:
+
+    def __init__(self, ebuild: portage_util.EBuild):
+      self.ebuild_file = ebuild._unstable_ebuild_path
+      self.category = ebuild.category
+      self.name = ebuild.pkgname
+      self.version = ebuild.version_no_rev
+      # Extract revision from |version| formatted like
+      # "|version_no_rev|-|revision|"
+      self.revision = ebuild.version[len(ebuild.version_no_rev) + 1:]
+
   g_highly_volatile_packages = [
       # Libchrome has a number of patches applied on top of checkout.
       'chromeos-base/libchrome'
   ]
+
+  # Packages categories which sources are in src dir and not in src/third_party.
+  g_src_categories = ["chromeos-base", "brillo-base"]
 
   def __init__(self,
                setup: Setup,
@@ -210,23 +226,33 @@ class Package:
       raise Package.UnsupportedPackageException(ebuild.package, is_supported)
 
     self.setup = setup
-    self.name = ebuild.package
-    self.simple_name = ebuild.pkgname
-    self.ebuild_file = ebuild._unstable_ebuild_path
+    self.full_name = ebuild.package
+    self.package_info = Package.PackageInfo(ebuild)
 
     self.is_highly_volatile = os.path.isdir(
         os.path.join(
-            os.path.dirname(self.ebuild_file),
-            'files')) or self.name in Package.g_highly_volatile_packages
+            os.path.dirname(self.package_info.ebuild_file),
+            'files')) or self.full_name in Package.g_highly_volatile_packages
     self.dependencies = deps if deps else []
 
   def __eq__(self, other) -> bool:
     if isinstance(other, str):
-      return self.name == other
+      return self.full_name == other
     elif isinstance(other, Package):
-      return self.name == other.name
+      return self.full_name == other.full_name
 
     raise NotImplementedError('Can compare only with Package or string')
+
+  @property
+  def is_built_from_actual_sources(self) -> bool:
+    assert self.temp_dir
+    out_of_tree_build = (_CheckEbuildVar(self.package_info.ebuild_file,
+                                         'CROS_WORKON_OUTOFTREE_BUILD') or
+                         '0') == '1'
+    # Instead of calling 'cros-workon list', just check if workon version is
+    # present.
+    is_not_stable = '9999' in self.temp_dir
+    return out_of_tree_build and is_not_stable
 
   def Initialize(self) -> None:
     """
@@ -238,41 +264,15 @@ class Package:
     Raises:
       * DirsException if build, source or temp source dir(s) is not found.
     """
-    g_logger.debug('%s: Initializing', self.name)
+    g_logger.debug('%s: Initializing', self.full_name)
 
     self.temp_dir = self._GetTempDir()
-    g_logger.debug('%s: Temp dir: %s', self.name, self.temp_dir)
+    g_logger.debug('%s: Temp dir: %s', self.full_name, self.temp_dir)
 
     self.build_dir = self._GetBuildDir()
-    g_logger.debug('%s: Build dir: %s', self.name, self.build_dir)
+    g_logger.debug('%s: Build dir: %s', self.full_name, self.build_dir)
 
-    src_dirs, temp_src_dirs = self._GetSourceDirs()
-
-    if not src_dirs:
-      raise Package.DirsException(self, 'Cannot find any src dirs')
-
-    for src_dir in src_dirs:
-      if not os.path.isdir(src_dir):
-        raise Package.DirsException(self, 'Cannot find src dir', src_dir)
-
-    if not temp_src_dirs:
-      raise Package.DirsException(self, 'Cannot find any temps src dirs')
-
-    for temp_src_dir in temp_src_dirs:
-      if not os.path.isdir(temp_src_dir):
-        raise Package.DirsException(self, 'Cannot find temp src dir',
-                                    temp_src_dir)
-
-    if len(src_dirs) != len(temp_src_dirs):
-      raise Package.DirsException(self,
-                                  'Different number of src and temp src dirs')
-
-    self.src_dir_matches: List[Package.TempActualDichotomy] = []
-    for src_dir, temp_src_dir in zip(src_dirs, temp_src_dirs):
-      self.src_dir_matches.append(
-          Package.TempActualDichotomy(temp=temp_src_dir, actual=src_dir))
-      g_logger.debug('%s: Match between temp and actual: %s and %s', self.name,
-                     temp_src_dir, src_dir)
+    self.src_dir_matches = self._GetSourceDirsToTempSourceDirsMap()
 
     self.additional_include_paths = self.GetAdditionalIncludePaths()
     if self.additional_include_paths:
@@ -288,32 +288,44 @@ class Package:
     # Special case for chromeos-base/update_engine which pretends to be in
     # platform2 and uses platform2 as include path. While the actual include
     # path is {src_dir}/aosp/system with update_engine inside.
-    if self.name == 'chromeos-base/update_engine':
-      return [os.path.dirname(self.src_dir_matches[0].actual)]
+    if self.full_name == 'chromeos-base/update_engine':
+      return [os.path.join(self.setup.src_dir, 'aosp', 'system')]
 
     return None
 
-  def _IsOutOfTreeBuild(self) -> bool:
+  def _GetOrderedVersionSuffixes(self) -> List[str]:
     """
-    True if package has CROS_WORKON_OUTOFTREE_BUILD.
+    Returns a list of versions of the current package ordered from highest to
+    lowest.
+    """
 
-    If true, then package is built from local sources and has nothing in
-    temp source dir (which does not exist).
-    """
-    out_of_tree_build = _CheckEbuildVar(self.ebuild_file,
-                                        'CROS_WORKON_OUTOFTREE_BUILD')
-    return out_of_tree_build and out_of_tree_build == '1'
+    return [
+        '9999', f"{self.package_info.version}-{self.package_info.revision}",
+        self.package_info.version
+    ]
 
   def _GetTempDir(self) -> str:
-    """Returns path to base temp dir."""
+    """
+    Returns path to the base temp dir (${WORKDIR} in portage).
 
-    dir = os.path.join(self.setup.board_dir, 'tmp', 'portage',
-                       self.name + '-9999', 'work')
+    See WORKDIR entry on
+    https://devmanual.gentoo.org/ebuild-writing/variables/index.html.
 
-    if not os.path.isdir(dir):
-      raise Package.DirsException(self, 'Cannot find temp dir', dir)
+    Chooses the dir with the highest ebuild version.
+    """
 
-    return dir
+    base_dir = os.path.join(self.setup.board_dir, 'tmp', 'portage')
+
+    for version_suffix in self._GetOrderedVersionSuffixes():
+      temp_dir = os.path.join(base_dir, self.package_info.category,
+                              f"{self.package_info.name}-{version_suffix}",
+                              'work')
+
+      if os.path.isdir(temp_dir):
+        return temp_dir
+
+    raise Package.DirsException(self, 'Cannot find temp dir',
+                                os.path.join(base_dir))
 
   def _GetBuildDir(self) -> str:
     """
@@ -324,51 +336,149 @@ class Package:
       * DirsException if 'args.gn' file not found in supposed build dir.
     """
     build_dirs = [
-        os.path.join(self.setup.board_dir, 'var', 'cache', 'portage', self.name,
-                     'out', 'Default'),
+        os.path.join(self.setup.board_dir, 'var', 'cache', 'portage',
+                     self.package_info.category, self.package_info.name, 'out',
+                     'Default'),
         os.path.join(self.temp_dir, 'build', 'out', 'Default')
     ]
 
-    build_dir = None
     for dir in build_dirs:
+      if not os.path.isdir(dir):
+        continue
+
+      if not os.path.isfile(os.path.join(dir, 'args.gn')):
+        continue
+
+      return dir
+
+    raise Package.DirsException(self, 'Cannot find build dir')
+
+  def _GetTempSourceBaseDir(self) -> str:
+    """
+    Returns path to the base source dir inside temp dir (${S} in portage).
+
+    See S on https://devmanual.gentoo.org/ebuild-writing/variables/index.html.
+
+    The base source dir contains copied source files.
+    """
+
+    for version in self._GetOrderedVersionSuffixes():
+      dir = os.path.join(self.temp_dir, f"{self.package_info.name}-{version}")
+
       if os.path.isdir(dir):
-        build_dir = dir
-        break
+        return dir
 
-    if not build_dir:
-      raise Package.DirsException(self, 'Cannot find build dir')
+    return None
 
-    if not os.path.isfile(os.path.join(build_dir, 'args.gn')):
-      raise Package.DirsException(self, 'Build dir does not contain args.gn',
-                                  build_dir)
-
-    return build_dir
-
-  def _GetSourceDirs(self) -> Tuple[str, str]:
+  def _GetEbuildSourceDirs(self) -> List[str]:
     """
-    Returns list of matches between actual src dirs and temp src dirs. Matches
-    listed from deepest to the most common.
-    """
-    ebuild = portage_util.EBuild(self.ebuild_file)
-    ebuild_src_dirs = ebuild.GetSourceInfo(self.setup.src_dir,
-                                           self.setup.manifest).srcdirs
+    Returns actual source dirs.
 
-    if self._IsOutOfTreeBuild():
-      src_dirs = ebuild_src_dirs
-      temp_src_dirs = ebuild_src_dirs
+    Based on:
+    https://crsrc.org/o/src/third_party/chromiumos-overlay/eclass/cros-workon.eclass;drc=236057acc44bead024a78b50362ec2c82205c286;l=383
+    """
+
+    # Base dir is either src or src/third_party depending on package's category.
+    source_base_dir = self.setup.src_dir
+    if not self.package_info.category in Package.g_src_categories:
+      source_base_dir = os.path.join(source_base_dir, 'third_party')
+
+    # CROS_WORKON_SRCPATH and CROS_WORKON_LOCALNAME declare paths relative
+    # to base source dir.
+    source_dirs = _CheckEbuildVar(self.package_info.ebuild_file,
+                                  'CROS_WORKON_SRCPATH', '')
+    if not source_dirs:
+      source_dirs = _CheckEbuildVar(self.package_info.ebuild_file,
+                                    'CROS_WORKON_LOCALNAME', '')
+
+    if not source_dirs:
+      raise Package.DirsException(
+          self, "Cannot extract source dir(s) from ebuild file")
+
+    # |source_dirs| is a comma separated list of directories relative to the
+    # source base dir.
+    return [
+        os.path.join(source_base_dir, dir) for dir in source_dirs.split(',')
+    ]
+
+  def _GetEbuildDestDirs(self, temp_source_basedir: str) -> List[str]:
+    """
+    Returns dest source dirs.
+
+    Dest dirs contain temp copy of source dirs.
+
+    Based on _cros-workon_emit_src_to_buid_dest_map():
+    https://crsrc.org/o/src/third_party/chromiumos-overlay/eclass/cros-workon.eclass;drc=236057acc44bead024a78b50362ec2c82205c286;l=474
+    """
+
+    # CROS_WORKON_DESTDIR declares abs paths in |temp_source_basedir|.
+    dest_dirs = _CheckEbuildVar(self.package_info.ebuild_file,
+                                'CROS_WORKON_DESTDIR', temp_source_basedir)
+
+    if not dest_dirs:
+      # Defaults to ${S}:
+      # https://crsrc.org/o/src/third_party/chromiumos-overlay/eclass/cros-workon.eclass;drc=236057acc44bead024a78b50362ec2c82205c286;l=583
+      return [temp_source_basedir]
     else:
-      src_dirs = ebuild_src_dirs
+      # |dest_dirs| is a comma separated list of directories with absolute path.
+      return dest_dirs.split(',')
 
-      temp_src_basedir = os.path.join(self.temp_dir, self.simple_name + '-9999')
-      temp_src_dirs = []
+  def _GetSourceDirsToTempSourceDirsMap(self) -> List[TempActualDichotomy]:
+    """
+    Returns list of matches between actual src dirs and temp src dirs.
 
-      dest_dirs = _CheckEbuildVar(self.ebuild_file, 'CROS_WORKON_DESTDIR',
-                                  temp_src_basedir)
-      if dest_dirs:
-        dest_dirs = dest_dirs.split(',')
-        temp_src_dirs.extend(dest_dirs)
+    See cros-workon_src_unpack() on
+    https://crsrc.org/o/src/third_party/chromiumos-overlay/eclass/cros-workon.eclass;drc=236057acc44bead024a78b50362ec2c82205c286;l=564
 
-    src_dirs.sort(key=len, reverse=True)
-    temp_src_dirs.sort(key=len, reverse=True)
+    Raises:
+      * DirsException if cannot find temp source dir for not workon not
+        out-of-tree package.
+      * DirsException if cannot actual source dirs.
+      * DirsException if cannot find temp source dirs.
+      * DirsException if cannot map actual source dirs on temp source dirs.
+    """
+    temp_source_basedir = self._GetTempSourceBaseDir()
 
-    return src_dirs, temp_src_dirs
+    if not temp_source_basedir:
+      if not self.is_built_from_actual_sources:
+        raise Package.DirsException(
+            self,
+            "Only workon and out-of-tree packages may not have temp source copy"
+        )
+      # Out-of-tree packages are not copied but are built from the actual
+      # sources.
+      source_dirs = self._GetEbuildSourceDirs()
+      return [
+          Package.TempActualDichotomy(temp=source_dir, actual=source_dir)
+          for source_dir in source_dirs
+      ]
+
+    # cros-workon.eclass maps source dirs to dest dirs extracted from ebuild in
+    # order as they are declared.
+    source_dirs = self._GetEbuildSourceDirs()
+    dest_dirs = self._GetEbuildDestDirs(temp_source_basedir)
+
+    if len(source_dirs) != len(dest_dirs):
+      raise Package.DirsException(self,
+                                  'Different number of src and temp src dirs')
+
+    matches = [
+        Package.TempActualDichotomy(temp=dest, actual=source)
+        for source, dest in zip(source_dirs, dest_dirs)
+    ]
+
+    for match in matches:
+      if not os.path.isdir(match.actual):
+        raise Package.DirsException(self, 'Cannot find src dir', match.actual)
+
+      if not os.path.isdir(match.temp):
+        raise Package.DirsException(self, 'Cannot find temp src dir',
+                                    match.temp)
+      g_logger.debug('%s: Match between temp and actual: %s and %s',
+                     self.full_name, match.temp, match.actual)
+
+    # Sort by actual source dir length so the deepest and most accurate match
+    # appears first.
+    matches.sort(key=lambda match: len(match.actual), reverse=True)
+
+    return matches
