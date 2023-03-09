@@ -117,6 +117,10 @@ var AddDUTCmd = &subcommands.Command{
 
 		// Scheduling
 		c.Flags.BoolVar(&c.latestVersion, "latest", false, "Use latest version of CIPD when scheduling. By default use prod.")
+		c.Flags.StringVar(&c.deployBBProject, "deploy-project", "chromeos", "LUCI project to run deploy in. Defaults to `chromeos`")
+		c.Flags.StringVar(&c.deployBBBucket, "deploy-bucket", "labpack_runner", "LUCI bucket to run deploy in. Defaults to `labpack`")
+		c.Flags.StringVar(&c.deployBBBuilder, "deploy-builder", "deploy", "LUCI builder to run deploy in. Defaults to `deploy`")
+		c.Flags.StringVar(&c.botPrefix, "bot-prefix", "crossk-", "Prefix of swarming bot being deployed, used to schedule deploy task")
 		return c
 	},
 }
@@ -179,7 +183,11 @@ type addDUT struct {
 	bluetoothPeersCount uint
 
 	// Scheduling
-	latestVersion bool
+	latestVersion   bool
+	deployBBProject string
+	deployBBBucket  string
+	deployBBBuilder string
+	botPrefix       string
 }
 
 var mcsvFields = []string{
@@ -252,7 +260,6 @@ func (c *addDUT) innerRun(a subcommands.Application, args []string, env subcomma
 		return err
 	}
 	sessionTag := fmt.Sprintf("admin-session:%s", uuid.New().String())
-
 	// Created client to update UFS when required.
 	var ic ufsAPI.FleetClient
 	if !c.ignoreUFS {
@@ -275,7 +282,18 @@ func (c *addDUT) innerRun(a subcommands.Application, args []string, env subcomma
 				continue
 			}
 		}
-		utils.ScheduleDeployTask(ctx, bc, e, param.DUT.GetName(), sessionTag, c.latestVersion)
+		deployParams := utils.DeployTaskParams{
+			Client:     bc,
+			Env:        e,
+			Unit:       param.DUT.GetName(),
+			SessionTag: sessionTag,
+			BBProject:  c.deployBBProject,
+			BBBucket:   c.deployBBBucket,
+			BBBuilder:  c.deployBBBuilder,
+			BotPrefix:  c.botPrefix,
+		}
+
+		utils.ScheduleDeployTask(ctx, deployParams)
 	}
 	if len(dutParams) > 1 {
 		fmt.Fprintf(a.GetOut(), "\nBatch tasks URL: %s\n\n", utils.TasksBatchLink(e.SwarmingService, sessionTag))

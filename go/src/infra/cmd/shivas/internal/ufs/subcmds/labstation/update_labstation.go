@@ -76,6 +76,10 @@ var UpdateLabstationCmd = &subcommands.Command{
 
 		// Scheduling
 		c.Flags.BoolVar(&c.latestVersion, "latest", false, "Use latest version of CIPD when scheduling. By default use prod.")
+		c.Flags.StringVar(&c.deployBBProject, "deploy-project", "chromeos", "LUCI project to run deploy in. Defaults to `chromeos`")
+		c.Flags.StringVar(&c.deployBBBucket, "deploy-bucket", "labpack_runner", "LUCI bucket to run deploy in. Defaults to `labpack`")
+		c.Flags.StringVar(&c.deployBBBuilder, "deploy-builder", "deploy", "LUCI builder to run deploy in. Defaults to `deploy`")
+		c.Flags.StringVar(&c.botPrefix, "bot-prefix", "crossk-", "Prefix of swarming bot being deployed, used to schedule deploy task")
 		return c
 	},
 }
@@ -102,7 +106,11 @@ type updateLabstation struct {
 	deployTags  []string
 
 	// Scheduling
-	latestVersion bool
+	latestVersion   bool
+	deployBBProject string
+	deployBBBucket  string
+	deployBBBuilder string
+	botPrefix       string
 }
 
 func (c *updateLabstation) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -176,11 +184,23 @@ func (c *updateLabstation) innerRun(a subcommands.Application, args []string, en
 		if err != nil {
 			return err
 		}
+
 		sessionTag := fmt.Sprintf("admin-session:%s", uuid.New().String())
 		for _, req := range deployTasks {
 			// Check if deploy task is required or force deploy is set.
 			if c.forceDeploy || c.isDeployTaskRequired(req) {
-				err = utils.ScheduleDeployTask(ctx, bbClient, e, req.MachineLSE.GetHostname(), sessionTag, c.latestVersion)
+				deployParams := utils.DeployTaskParams{
+					Client:     bbClient,
+					Env:        e,
+					Unit:       req.MachineLSE.GetHostname(),
+					SessionTag: sessionTag,
+					BBProject:  c.deployBBProject,
+					BBBucket:   c.deployBBBucket,
+					BBBuilder:  c.deployBBBuilder,
+					BotPrefix:  c.botPrefix,
+				}
+
+				err = utils.ScheduleDeployTask(ctx, deployParams)
 				if err != nil {
 					c.verbosePrint("Unable to deploy task for %s: %s\n", req.MachineLSE.GetHostname(), err.Error())
 				}
