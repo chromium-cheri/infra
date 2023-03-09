@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0269684_871458d4",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps_customized.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-09T02:53:40Z",
+      "side": 1,
+      "message": "micro nit: missing space after ,",
+      "range": {
+        "startLine": 69,
+        "startChar": 56,
+        "endLine": 69,
+        "endChar": 57
+      },
+      "revId": "bf4b9a7d6d0e0d292293f3d46a53c019b4b44682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36b7585d_aef0f66e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps_customized.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-09T02:53:40Z",
+      "side": 1,
+      "message": "nit: Can you drop this last closing bracket onto a new line, so we can see it closes the `FROM (` above?",
+      "range": {
+        "startLine": 70,
+        "startChar": 111,
+        "endLine": 70,
+        "endChar": 112
+      },
+      "revId": "bf4b9a7d6d0e0d292293f3d46a53c019b4b44682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
