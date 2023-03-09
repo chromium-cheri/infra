@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25080436_d192e0a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-09T18:59:23Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "cb272004ecc2d0bea9d8bd80615924502a201c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a00c17d2_5b9fa4b4",
+        "filename": "go/src/infra/cmd/shivas/utils/deploy_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-09T18:59:23Z",
+      "side": 1,
+      "message": "please update to \n```\n// Copyright 2023 The Chromium OS Authors.\n// Use of this source code is governed by a BSD-style license that can be\n// found in the LICENSE file.\n```",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 29
+      },
+      "revId": "cb272004ecc2d0bea9d8bd80615924502a201c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
