@@ -22,6 +22,75 @@
       },
       "revId": "00dab9a5615afa132d0a7d59b9a2db7b915c0849",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15d1142f_2ecb85f6",
+        "filename": "go/src/infra/build/siso/o11y/trace/span.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-09T08:41:54Z",
+      "side": 1,
+      "message": "`a new context and a span`",
+      "range": {
+        "startLine": 59,
+        "startChar": 19,
+        "endLine": 59,
+        "endChar": 31
+      },
+      "revId": "00dab9a5615afa132d0a7d59b9a2db7b915c0849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "671b52f2_d1c83f45",
+        "filename": "go/src/infra/build/siso/o11y/trace/span.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-09T08:41:54Z",
+      "side": 1,
+      "message": "It can move directly to L134?",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 47
+      },
+      "revId": "00dab9a5615afa132d0a7d59b9a2db7b915c0849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbc800c4_3952f096",
+        "filename": "go/src/infra/build/siso/o11y/trace/span.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-09T08:41:54Z",
+      "side": 1,
+      "message": "better to move the methods under `type Context struct{}`?",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 0
+      },
+      "revId": "00dab9a5615afa132d0a7d59b9a2db7b915c0849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
