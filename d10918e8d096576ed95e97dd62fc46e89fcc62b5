@@ -16,6 +16,52 @@
       "message": "LGTM.\n\nPlease wait for Ming\u0027s review before submission.",
       "revId": "d10918e8d096576ed95e97dd62fc46e89fcc62b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c37ded84_a6b22ea2",
+        "filename": "go/src/infra/libs/vmlab/internal/image/cloudsdk/cloudsdk.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-09T16:17:31Z",
+      "side": 1,
+      "message": "Rather than throwing error here, we may want a more defensive approach against potential future build path changes.\n\nI am thinking:\n- do not throw error when no match to known patterns\n- give the image a random name and labels the image something like: buildType:unknown, buildPath:{originalBuildPath} (or any other info that may help troubleshooting)\n- if it is a invalid request, it will still fail when importing image\n- if it is a valid request (due to external changes that we haven\u0027t caught up), this won\u0027t cause outage on our end and the cron job can implement some warnings on those exceptional labels.\n\nIf this idea makes sense, please use a separate CL or create a tracking ticket and work on it later since it is not a trivial change.",
+      "range": {
+        "startLine": 199,
+        "startChar": 8,
+        "endLine": 199,
+        "endChar": 63
+      },
+      "revId": "d10918e8d096576ed95e97dd62fc46e89fcc62b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d00ef678_d243829d",
+        "filename": "go/src/infra/libs/vmlab/internal/image/cloudsdk/cloudsdk.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-09T16:17:31Z",
+      "side": 1,
+      "message": "curious: if buildNumber got truncated, does anything before it like patchNumber or snapshot still make the imageNumber unique?",
+      "range": {
+        "startLine": 206,
+        "startChar": 2,
+        "endLine": 206,
+        "endChar": 51
+      },
+      "revId": "d10918e8d096576ed95e97dd62fc46e89fcc62b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
