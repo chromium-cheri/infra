@@ -16,6 +16,24 @@
       "message": "Can you add a comment what this script should be used for?\n\nMaybe something like\n\n```\n#!/bin/sh\n#\n# This script `go install`s the necessary tools that we use to generate *.pb.go \n# files from *.proto files.\n#\n# It is automatically invoked by `go` as required during the build.\n```\n\nAlso maybe add `set -eu` so that it correctly fails if one of the commands fails?\n\nAs a nit, I\u0027d also propose to rename it to `install-protoc-gen-go.sh` to make it immediately clear what it does from the name.",
       "revId": "8984f75de21b66c26bcddc026cc9328d64c288bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a3dffc3_bcf0857e",
+        "filename": "go/src/infra/build/siso/scripts/gen_protoc-gen-go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-09T23:21:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "223be16b_959aff0f",
+      "revId": "8984f75de21b66c26bcddc026cc9328d64c288bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
