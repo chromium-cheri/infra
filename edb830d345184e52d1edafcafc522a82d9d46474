@@ -22,6 +22,30 @@
       },
       "revId": "edb830d345184e52d1edafcafc522a82d9d46474",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be7e7120_f9840e07",
+        "filename": "go/src/infra/cros/cmd/labpack/internal/steps/steps.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-09T23:23:06Z",
+      "side": 1,
+      "message": "offline. we stay on caller as another one sound not polite.\n\nplease describe usage of the field and what values can be there.",
+      "parentUuid": "d7054def_4883d2a8",
+      "range": {
+        "startLine": 37,
+        "startChar": 9,
+        "endLine": 37,
+        "endChar": 15
+      },
+      "revId": "edb830d345184e52d1edafcafc522a82d9d46474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
