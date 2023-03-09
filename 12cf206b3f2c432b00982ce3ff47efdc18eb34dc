@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed85ad5d_bfe642f9",
+        "filename": "go/src/infra/build/siso/o11y/pprof/pprof.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-09T08:07:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1131049_b3d6b95c",
+      "range": {
+        "startLine": 22,
+        "startChar": 11,
+        "endLine": 22,
+        "endChar": 12
+      },
+      "revId": "12cf206b3f2c432b00982ce3ff47efdc18eb34dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cfafea7_6570ccfc",
@@ -70,6 +94,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a39e25b4_86e7322f",
+        "filename": "go/src/infra/build/siso/o11y/pprof/pprof.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-09T08:07:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cfafea7_6570ccfc",
+      "range": {
+        "startLine": 62,
+        "startChar": 14,
+        "endLine": 62,
+        "endChar": 17
+      },
+      "revId": "12cf206b3f2c432b00982ce3ff47efdc18eb34dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "109b0350_177bca02",
+        "filename": "go/src/infra/build/siso/o11y/pprof/pprof.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-09T08:07:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5ef011e_cbffc6ae",
+      "range": {
+        "startLine": 62,
+        "startChar": 18,
+        "endLine": 62,
+        "endChar": 26
+      },
+      "revId": "12cf206b3f2c432b00982ce3ff47efdc18eb34dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f661116b_1cd2ecb6",
@@ -83,6 +155,24 @@
       "writtenOn": "2023-03-09T07:42:58Z",
       "side": 1,
       "message": "better to close gw in this case too?",
+      "revId": "12cf206b3f2c432b00982ce3ff47efdc18eb34dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2f8a1a1_393617c8",
+        "filename": "go/src/infra/build/siso/o11y/pprof/pprof.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-09T08:07:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f661116b_1cd2ecb6",
       "revId": "12cf206b3f2c432b00982ce3ff47efdc18eb34dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -104,6 +194,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ffd3781_23335ed0",
+        "filename": "go/src/infra/build/siso/o11y/pprof/pprof.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-09T08:07:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6810cfd0_85bddb12",
+      "revId": "12cf206b3f2c432b00982ce3ff47efdc18eb34dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7130de2b_d712a4d3",
@@ -121,6 +229,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a67f61c_29538aef",
+        "filename": "go/src/infra/build/siso/o11y/pprof/pprof.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-09T08:07:15Z",
+      "side": 1,
+      "message": "I usually prefer not preallocate when the actual size is known.\n(in this case, it may overallocate)",
+      "parentUuid": "7130de2b_d712a4d3",
+      "revId": "12cf206b3f2c432b00982ce3ff47efdc18eb34dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "924d7982_ae9348dc",
@@ -134,6 +260,30 @@
       "writtenOn": "2023-03-09T07:42:58Z",
       "side": 1,
       "message": "What is the difference between README.md in there and here?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 27
+      },
+      "revId": "12cf206b3f2c432b00982ce3ff47efdc18eb34dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "560cb611_77974be4",
+        "filename": "go/src/infra/build/siso/o11y/pprof/proto/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-09T08:07:15Z",
+      "side": 1,
+      "message": "only this preamble differs",
+      "parentUuid": "924d7982_ae9348dc",
       "range": {
         "startLine": 1,
         "startChar": 0,
@@ -167,6 +317,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5a1d796_c64a594c",
+        "filename": "go/src/infra/build/siso/o11y/pprof/proto/doc.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-09T08:07:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d62a3569_b0b4f54c",
+      "range": {
+        "startLine": 3,
+        "startChar": 58,
+        "endLine": 3,
+        "endChar": 62
+      },
+      "revId": "12cf206b3f2c432b00982ce3ff47efdc18eb34dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f3a904f_beb916d3",
@@ -190,6 +364,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39c77183_46710f2e",
+        "filename": "go/src/infra/build/siso/o11y/pprof/uploader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-09T08:07:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f3a904f_beb916d3",
+      "range": {
+        "startLine": 20,
+        "startChar": 11,
+        "endLine": 20,
+        "endChar": 13
+      },
+      "revId": "12cf206b3f2c432b00982ce3ff47efdc18eb34dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43432da2_e9264d28",
@@ -203,6 +401,30 @@
       "writtenOn": "2023-03-09T07:42:58Z",
       "side": 1,
       "message": "better to link to specific revision?",
+      "range": {
+        "startLine": 90,
+        "startChar": 52,
+        "endLine": 90,
+        "endChar": 58
+      },
+      "revId": "12cf206b3f2c432b00982ce3ff47efdc18eb34dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ee4703a_7ba40661",
+        "filename": "go/src/infra/build/siso/o11y/pprof/uploader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-09T08:07:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43432da2_e9264d28",
       "range": {
         "startLine": 90,
         "startChar": 52,
