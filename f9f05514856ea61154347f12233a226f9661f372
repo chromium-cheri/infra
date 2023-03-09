@@ -34,6 +34,24 @@
       "parentUuid": "22128949_76681c5f",
       "revId": "f9f05514856ea61154347f12233a226f9661f372",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "329f02a1_ef869f05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-03-09T03:52:16Z",
+      "side": 1,
+      "message": "the presubmit logic dereferences symlinks and processes all the various lint checks on it, so errors in the target become errors in the symlink.  it should be skipped.\n\nsymlinks are possible on Windows, albeit not easily by default, so people avoid it. i think the default for git on Windows is to check it out as a duplicate rather than try and create a symlink.\n\ni\u0027ll note depot_tools has symlinks in it and has for more than 3 years, so if it was a problem, i think we would have heard about it now ...",
+      "parentUuid": "8b6c310f_a330162d",
+      "revId": "f9f05514856ea61154347f12233a226f9661f372",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
