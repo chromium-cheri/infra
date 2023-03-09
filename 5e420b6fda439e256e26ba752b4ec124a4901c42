@@ -166,6 +166,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "172e9b87_4cc9caca",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/backfill.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-03-09T17:55:24Z",
+      "side": 1,
+      "message": "Yeah, let\u0027s delete that flag (or put a TODO to delete it), but use the `c.qsAccount` property so that we can extend the functionality later if we ever want to.",
+      "parentUuid": "2a63a66a_14f8e27a",
+      "range": {
+        "startLine": 130,
+        "startChar": 10,
+        "endLine": 130,
+        "endChar": 28
+      },
+      "revId": "5e420b6fda439e256e26ba752b4ec124a4901c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "121e06a3_ac2a92c0",
         "filename": "go/src/infra/cmd/crosfleet/internal/run/testcommon.go",
         "patchSetId": 4
