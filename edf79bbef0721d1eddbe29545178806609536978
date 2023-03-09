@@ -168,6 +168,30 @@
       },
       "revId": "edf79bbef0721d1eddbe29545178806609536978",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddfd273e_7ef35792",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/suite.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-03-09T00:10:43Z",
+      "side": 1,
+      "message": "All of the existing prints in backfill.go use `fmt.Fprintf(os.Stdout,...`, will look for some examples and make the switch -- probably will want to go back through at some point and switch everything over.",
+      "parentUuid": "a08ecb7e_d8114abd",
+      "range": {
+        "startLine": 168,
+        "startChar": 3,
+        "endLine": 168,
+        "endChar": 14
+      },
+      "revId": "edf79bbef0721d1eddbe29545178806609536978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
