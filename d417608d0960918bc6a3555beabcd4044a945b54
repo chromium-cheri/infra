@@ -80,6 +80,30 @@
       },
       "revId": "d417608d0960918bc6a3555beabcd4044a945b54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eb3b2ec_7be60f9b",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2023-03-09T13:59:41Z",
+      "side": 1,
+      "message": "SG, thanks!",
+      "parentUuid": "a21c22f5_62e03961",
+      "range": {
+        "startLine": 275,
+        "startChar": 17,
+        "endLine": 275,
+        "endChar": 55
+      },
+      "revId": "d417608d0960918bc6a3555beabcd4044a945b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
