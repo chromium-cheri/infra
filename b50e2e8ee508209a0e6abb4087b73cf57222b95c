@@ -16,6 +16,24 @@
       "message": "nit: I see the test above for this, but could it ever reach this area without going through the above and cause an empty error? maybe we should add the check for the 0th item not existing, here. Even if the order is right, someone else using this might cause issues. Might be good to test this too.",
       "revId": "b50e2e8ee508209a0e6abb4087b73cf57222b95c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2f29231_60e98b6b",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/cacheserver_start_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-09T23:52:50Z",
+      "side": 1,
+      "message": "Updated to use a for loop. No panicing if DutTopology is nil or Duts are empty.",
+      "parentUuid": "a0200dfd_e42347b0",
+      "revId": "b50e2e8ee508209a0e6abb4087b73cf57222b95c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
