@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "03306375_2c4be165",
+        "filename": "go/src/infra/vm_leaser/api/v1/validation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-03-09T01:11:05Z",
+      "side": 1,
+      "message": "I defined some defaults for now. Can easily change them. I put the default setting above the validation and will keep these validations in case we remove any field from default setting later and make them mandatory. The validations ensure the proto we send to GCP is valid.",
+      "parentUuid": "9996c581_b0e34d76",
+      "revId": "d9b64a5e44b94d0adb4c8cfe5157f2b5aa8d02c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7fd87a06_5c2132b8",
         "filename": "go/src/infra/vm_leaser/api/v1/validation.go",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2023-03-09T00:10:53Z",
       "side": 1,
       "message": "Similar to above",
+      "revId": "d9b64a5e44b94d0adb4c8cfe5157f2b5aa8d02c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08d4ff95_abdbd98b",
+        "filename": "go/src/infra/vm_leaser/api/v1/validation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-03-09T01:11:05Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7fd87a06_5c2132b8",
       "revId": "d9b64a5e44b94d0adb4c8cfe5157f2b5aa8d02c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d835ac3_331928d4",
+        "filename": "go/src/infra/vm_leaser/api/v1/validation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-03-09T01:11:05Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "76a205f1_13416237",
+      "revId": "d9b64a5e44b94d0adb4c8cfe5157f2b5aa8d02c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8a44d4c_5f66967c",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-03-09T00:10:53Z",
       "side": 1,
       "message": "Similar to above",
+      "revId": "d9b64a5e44b94d0adb4c8cfe5157f2b5aa8d02c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5438f26_4b4d4800",
+        "filename": "go/src/infra/vm_leaser/api/v1/validation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-03-09T01:11:05Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d8a44d4c_5f66967c",
       "revId": "d9b64a5e44b94d0adb4c8cfe5157f2b5aa8d02c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9f8c5d3_a11389b5",
+        "filename": "go/src/infra/vm_leaser/api/v1/validation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-03-09T01:11:05Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "75f73306_450f5926",
+      "revId": "d9b64a5e44b94d0adb4c8cfe5157f2b5aa8d02c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b66f876_12c4afeb",
@@ -99,6 +189,24 @@
       "writtenOn": "2023-03-09T00:10:53Z",
       "side": 1,
       "message": "Similar to above",
+      "revId": "d9b64a5e44b94d0adb4c8cfe5157f2b5aa8d02c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ed93049_d00f1134",
+        "filename": "go/src/infra/vm_leaser/api/v1/validation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-03-09T01:11:05Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0b66f876_12c4afeb",
       "revId": "d9b64a5e44b94d0adb4c8cfe5157f2b5aa8d02c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
