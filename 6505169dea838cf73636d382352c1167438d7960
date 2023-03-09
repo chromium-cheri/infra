@@ -16,6 +16,24 @@
       "message": "It turns out that running the 3pp tryjob didn\u0027t help much here, because it still used dockerbuild from the main branch.\n\nThere are indeed some 3pp packages that have issues with gcc 11, I\u0027m doing a local build now to find and fix them.",
       "revId": "6505169dea838cf73636d382352c1167438d7960",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9e3cd07_be6d77ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-03-09T05:22:31Z",
+      "side": 1,
+      "message": "After further investigation, this new upstream dockcross tag bumps the glibc version to 2.33 which is not guaranteed to be compatible with our Debian 10 ARM machines still in Swarming.\n\nWe are looking into some alternatives including building our own toolchain with crosstool-ng with our required gcc and glibc versions.",
+      "parentUuid": "e93b2230_fa54d819",
+      "revId": "6505169dea838cf73636d382352c1167438d7960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
