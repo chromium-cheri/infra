@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cc6c656_789c7bed",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/backfill.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-03-09T21:57:01Z",
+      "side": 1,
+      "message": "delete this pls 🙏🙏🙏🙏 or just edit the comment to say:\n```\n\t\t// NOTE: This is not a public feature, and is never planned to be.\n\t\t```",
+      "range": {
+        "startLine": 56,
+        "startChar": 148,
+        "endLine": 61,
+        "endChar": 78
+      },
+      "revId": "8158e0a87c11a4b95fca069e39b5a8a1bcc088b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45cec61a_161b0b4a",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/testcommon.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-03-09T21:57:01Z",
+      "side": 1,
+      "message": "I get that adding it here too makes this more consistent with the backfill command, but do we really need it if it\u0027s made redundant by the -qs-qccount flag for these commands? The trade-off is just that the code/CLI flags are more cluttered now.",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 141
+      },
+      "revId": "8158e0a87c11a4b95fca069e39b5a8a1bcc088b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
