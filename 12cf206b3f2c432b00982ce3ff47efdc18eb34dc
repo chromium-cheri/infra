@@ -1,0 +1,216 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1131049_b3d6b95c",
+        "filename": "go/src/infra/build/siso/o11y/pprof/pprof.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-09T07:42:58Z",
+      "side": 1,
+      "message": "is a?",
+      "range": {
+        "startLine": 22,
+        "startChar": 11,
+        "endLine": 22,
+        "endChar": 12
+      },
+      "revId": "12cf206b3f2c432b00982ce3ff47efdc18eb34dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cfafea7_6570ccfc",
+        "filename": "go/src/infra/build/siso/o11y/pprof/pprof.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-09T07:42:58Z",
+      "side": 1,
+      "message": "adds?",
+      "range": {
+        "startLine": 62,
+        "startChar": 14,
+        "endLine": 62,
+        "endChar": 17
+      },
+      "revId": "12cf206b3f2c432b00982ce3ff47efdc18eb34dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5ef011e_cbffc6ae",
+        "filename": "go/src/infra/build/siso/o11y/pprof/pprof.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-09T07:42:58Z",
+      "side": 1,
+      "message": "a comment?",
+      "range": {
+        "startLine": 62,
+        "startChar": 18,
+        "endLine": 62,
+        "endChar": 26
+      },
+      "revId": "12cf206b3f2c432b00982ce3ff47efdc18eb34dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f661116b_1cd2ecb6",
+        "filename": "go/src/infra/build/siso/o11y/pprof/pprof.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-09T07:42:58Z",
+      "side": 1,
+      "message": "better to close gw in this case too?",
+      "revId": "12cf206b3f2c432b00982ce3ff47efdc18eb34dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6810cfd0_85bddb12",
+        "filename": "go/src/infra/build/siso/o11y/pprof/pprof.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-09T07:42:58Z",
+      "side": 1,
+      "message": "preallocate?",
+      "revId": "12cf206b3f2c432b00982ce3ff47efdc18eb34dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7130de2b_d712a4d3",
+        "filename": "go/src/infra/build/siso/o11y/pprof/pprof.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-09T07:42:58Z",
+      "side": 1,
+      "message": "preallocate?",
+      "revId": "12cf206b3f2c432b00982ce3ff47efdc18eb34dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "924d7982_ae9348dc",
+        "filename": "go/src/infra/build/siso/o11y/pprof/proto/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-09T07:42:58Z",
+      "side": 1,
+      "message": "What is the difference between README.md in there and here?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 27
+      },
+      "revId": "12cf206b3f2c432b00982ce3ff47efdc18eb34dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d62a3569_b0b4f54c",
+        "filename": "go/src/infra/build/siso/o11y/pprof/proto/doc.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-09T07:42:58Z",
+      "side": 1,
+      "message": "better to clarify revision?",
+      "range": {
+        "startLine": 3,
+        "startChar": 58,
+        "endLine": 3,
+        "endChar": 62
+      },
+      "revId": "12cf206b3f2c432b00982ce3ff47efdc18eb34dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f3a904f_beb916d3",
+        "filename": "go/src/infra/build/siso/o11y/pprof/uploader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-09T07:42:58Z",
+      "side": 1,
+      "message": "is a?",
+      "range": {
+        "startLine": 20,
+        "startChar": 11,
+        "endLine": 20,
+        "endChar": 13
+      },
+      "revId": "12cf206b3f2c432b00982ce3ff47efdc18eb34dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43432da2_e9264d28",
+        "filename": "go/src/infra/build/siso/o11y/pprof/uploader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-09T07:42:58Z",
+      "side": 1,
+      "message": "better to link to specific revision?",
+      "range": {
+        "startLine": 90,
+        "startChar": 52,
+        "endLine": 90,
+        "endChar": 58
+      },
+      "revId": "12cf206b3f2c432b00982ce3ff47efdc18eb34dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
