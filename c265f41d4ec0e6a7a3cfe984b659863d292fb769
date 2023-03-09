@@ -16,6 +16,24 @@
       "message": "i blindly copied this from devil/ and just tweaked the package name",
       "revId": "c265f41d4ec0e6a7a3cfe984b659863d292fb769",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d90f722_d30e0b59",
+        "filename": "3pp/txtpbfmt/fetch.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-03-09T02:14:26Z",
+      "side": 1,
+      "message": "This is probably ok for now, as we\u0027ll target to make this a built-in feature of the new package build system.",
+      "parentUuid": "e9dfbfb4_92594f7f",
+      "revId": "c265f41d4ec0e6a7a3cfe984b659863d292fb769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
