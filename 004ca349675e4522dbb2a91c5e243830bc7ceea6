@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d634ee6_e614fd70",
+        "filename": "go/src/infra/vm_leaser/server/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-03-09T21:23:47Z",
+      "side": 1,
+      "message": "This is unnecessary and actually harmful (it replaces a structured logger with a non-structured one). server.Main(...) configures logging correctly already.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 60
+      },
+      "revId": "004ca349675e4522dbb2a91c5e243830bc7ceea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
