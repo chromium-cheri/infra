@@ -1,0 +1,320 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "754539b3_32a0909a",
+        "filename": "appengine/monorail/api/test/resource_name_converters_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-03-09T18:24:58Z",
+      "side": 0,
+      "message": "`fake.Hotlist()` uses `hash(hotlist_name)` to compute the `hotlist_id`. The hashing function changed in Python 3, and the test should never have relied on the exact value of the hash. Use `hotlist_id` instead.",
+      "range": {
+        "startLine": 195,
+        "startChar": 52,
+        "endLine": 195,
+        "endChar": 56
+      },
+      "revId": "9cb669d9105b0224941565dcb9cd2d55aa269a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e4248e2_58f5c60a",
+        "filename": "appengine/monorail/features/notify_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-03-09T18:24:58Z",
+      "side": 0,
+      "message": "In Python 3, `html.escape()` uses `\u0026#x27;` instead of `\u002639;` for a single quote. In Python 2, `cgi.escape()` doesn\u0027t escape single quotes at all. So replacing with `\u0026#x27;` is a no-op in Python 3.",
+      "range": {
+        "startLine": 341,
+        "startChar": 50,
+        "endLine": 341,
+        "endChar": 52
+      },
+      "revId": "9cb669d9105b0224941565dcb9cd2d55aa269a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30a92060_31ea688b",
+        "filename": "appengine/monorail/framework/paginate.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-03-09T18:24:58Z",
+      "side": 0,
+      "message": "In Python 3, `base64.b64decode()` throws a `binascii.Error` instead of a `TypeError`.",
+      "range": {
+        "startLine": 70,
+        "startChar": 31,
+        "endLine": 70,
+        "endChar": 40
+      },
+      "revId": "9cb669d9105b0224941565dcb9cd2d55aa269a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c9cadb8_e7079a2f",
+        "filename": "appengine/monorail/framework/test/gcs_helpers_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-03-09T18:24:58Z",
+      "side": 0,
+      "message": "In Python 3, the descendant autospecs inherit from the initial autospec. Use `MagicMock()` to prevent `mock` from checking the call signature.",
+      "range": {
+        "startLine": 29,
+        "startChar": 36,
+        "endLine": 29,
+        "endChar": 51
+      },
+      "revId": "9cb669d9105b0224941565dcb9cd2d55aa269a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba62c85d_c0c899e7",
+        "filename": "appengine/monorail/framework/xsrf.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-03-09T18:24:58Z",
+      "side": 0,
+      "message": "`Servlet` uses the XSRF token to render EZT templates. EZT templates and values must all be `str`. Thankfully, `base64.urlsafe_b64decode()`, which is the first step in validating/parsing the token, accepts `str` in addition to `byte`.",
+      "range": {
+        "startLine": 74,
+        "startChar": 9,
+        "endLine": 74,
+        "endChar": 14
+      },
+      "revId": "9cb669d9105b0224941565dcb9cd2d55aa269a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82dd9e05_ab90025b",
+        "filename": "appengine/monorail/services/client_config_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-03-09T18:24:58Z",
+      "side": 0,
+      "message": "In Python 3, `base64.b64decode()` throws a `binascii.Error` instead of a `TypeError`.",
+      "range": {
+        "startLine": 69,
+        "startChar": 9,
+        "endLine": 69,
+        "endChar": 18
+      },
+      "revId": "9cb669d9105b0224941565dcb9cd2d55aa269a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31092b01_baa1e78e",
+        "filename": "appengine/monorail/services/config_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-03-09T18:24:58Z",
+      "side": 0,
+      "message": "The rank is a positive integer or None. In Python 3, comparing `int` with `None` is a `TypeError`. So convert `None` to `0`.",
+      "range": {
+        "startLine": 507,
+        "startChar": 33,
+        "endLine": 507,
+        "endChar": 39
+      },
+      "revId": "9cb669d9105b0224941565dcb9cd2d55aa269a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02cf5c4b_0418d870",
+        "filename": "appengine/monorail/services/test/api_svc_v1_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-03-09T18:24:58Z",
+      "side": 0,
+      "message": "`issues_comments_insert()` calls `UnindexIssues()` in addition to `IndexIssues()`. The tests need to mock them out in order to prevent trying to access the search API stub.",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 74
+      },
+      "revId": "9cb669d9105b0224941565dcb9cd2d55aa269a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08b49b90_2dd0e983",
+        "filename": "appengine/monorail/services/test/client_config_svc_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-03-09T18:24:58Z",
+      "side": 0,
+      "message": "In Python 3, `base64.b64decode()` throws a `binascii.Error` instead of a `TypeError`.",
+      "range": {
+        "startLine": 35,
+        "startChar": 27,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "9cb669d9105b0224941565dcb9cd2d55aa269a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21f0749f_d7c876d6",
+        "filename": "appengine/monorail/services/test/client_config_svc_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-03-09T18:24:58Z",
+      "side": 0,
+      "message": "In Python 3, the file must be read in binary mode to get a `byte` object that is suitable for `base64.b64encode()`.",
+      "range": {
+        "startLine": 45,
+        "startChar": 32,
+        "endLine": 45,
+        "endChar": 48
+      },
+      "revId": "9cb669d9105b0224941565dcb9cd2d55aa269a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0571cde8_95c4c58a",
+        "filename": "appengine/monorail/services/test/spam_svc_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-03-09T18:24:58Z",
+      "side": 0,
+      "message": "`testFlagIssues_overThresh()` and `testFlagIssues_underThresh()` both use `spam_service.issue_actions`, which is a static variable, so it persists across test runs. It\u0027s a `ts_mon` metric, so just reset the metrics in `setUp()`.",
+      "revId": "9cb669d9105b0224941565dcb9cd2d55aa269a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "799bdbdd_916a9677",
+        "filename": "appengine/monorail/testing/test/fake_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-03-09T18:24:58Z",
+      "side": 0,
+      "message": "In Python 3, unbound methods are the same as functions, so `inspect.ismethod()` returns `False` where it previously returned `True`. Use `inspect.isfunction()` instead.",
+      "range": {
+        "startLine": 46,
+        "startChar": 15,
+        "endLine": 46,
+        "endChar": 31
+      },
+      "revId": "9cb669d9105b0224941565dcb9cd2d55aa269a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c487041_a97f44af",
+        "filename": "appengine/monorail/third_party/protorpc/protobuf.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-03-09T18:24:58Z",
+      "side": 0,
+      "message": "In Python 3, `array.array.fromstring()` is renamed to `array.array.frombytes()`.",
+      "range": {
+        "startLine": 295,
+        "startChar": 16,
+        "endLine": 295,
+        "endChar": 26
+      },
+      "revId": "9cb669d9105b0224941565dcb9cd2d55aa269a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8d95c79_8897fb13",
+        "filename": "appengine/monorail/tracker/tablecell.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-03-09T18:24:58Z",
+      "side": 0,
+      "message": "`ezt.boolean()` returns `\u0027yes\u0027` or `None` to indicate `True` and `False`. Comparing a `str` with `None` is a `TypeError` in Python 3. So cast it to a `bool`.",
+      "range": {
+        "startLine": 223,
+        "startChar": 31,
+        "endLine": 223,
+        "endChar": 39
+      },
+      "revId": "9cb669d9105b0224941565dcb9cd2d55aa269a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
