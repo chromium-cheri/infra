@@ -16,6 +16,24 @@
       "message": "failure is a bug in the presubmit which doesn\u0027t handle symlinks properly.  but i worked around that by updating the header in all files in a sep CL.",
       "revId": "f9f05514856ea61154347f12233a226f9661f372",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b6c310f_a330162d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-03-09T02:12:33Z",
+      "side": 1,
+      "message": "I\u0027m not sure I follow? The issue as I understand it is that symlinks don\u0027t work on Windows. It\u0027s _possible_ you can achieve the same effect by listing \"../go/fetch.py\" as the script name, though I haven\u0027t tested it.",
+      "parentUuid": "22128949_76681c5f",
+      "revId": "f9f05514856ea61154347f12233a226f9661f372",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
