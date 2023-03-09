@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a0f9721_b71db79f",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/suite.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-03-09T17:11:02Z",
+      "side": 1,
+      "message": "discussed offline with Jack--this will fail if we look at a CTP run with different key(s) for the request names. We need to take the full hash of requests and iterate through each request here.\n\nMakes sense to fix forward since this code isn\u0027t deployed to prod yet.",
+      "range": {
+        "startLine": 235,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 136
+      },
+      "revId": "a3260f0c96d8d502c42b2b1cc12b9c7ee0ec51d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
