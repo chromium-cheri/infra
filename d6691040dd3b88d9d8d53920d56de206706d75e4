@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0790921c_1e010d15",
+        "filename": "go/src/infra/cros/cmd/labpack/internal/steps/steps.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-09T02:15:23Z",
+      "side": 1,
+      "message": "please pass swarming and bbid together.",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 19
+      },
+      "revId": "d6691040dd3b88d9d8d53920d56de206706d75e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
