@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18515bce_6781ccfa",
+        "filename": "go/src/infra/libs/vmlab/internal/image/cloudsdk/cloudsdk_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1137124
+      },
+      "writtenOn": "2023-03-09T07:48:41Z",
+      "side": 1,
+      "message": "can we check the info to ensure board, buildtype, etc are correct.",
+      "range": {
+        "startLine": 219,
+        "startChar": 1,
+        "endLine": 219,
+        "endChar": 5
+      },
+      "revId": "dfb64a6082ab1b4adaa4ff153060e229fd812c1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
