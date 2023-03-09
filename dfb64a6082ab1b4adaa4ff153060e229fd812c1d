@@ -22,6 +22,30 @@
       },
       "revId": "dfb64a6082ab1b4adaa4ff153060e229fd812c1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "870485fc_88af095a",
+        "filename": "go/src/infra/libs/vmlab/internal/image/cloudsdk/cloudsdk_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1368301
+      },
+      "writtenOn": "2023-03-09T08:00:35Z",
+      "side": 1,
+      "message": "I think it\u0027s better checking with regex. Added additional checks there. I assume board names can only contain a-z and -. Please correct me if I am wrong.",
+      "parentUuid": "18515bce_6781ccfa",
+      "range": {
+        "startLine": 219,
+        "startChar": 1,
+        "endLine": 219,
+        "endChar": 5
+      },
+      "revId": "dfb64a6082ab1b4adaa4ff153060e229fd812c1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
