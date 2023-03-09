@@ -47,9 +47,13 @@ const (
 
 	TkoPublishStartCmdType  interfaces.CommandType = "TkoPublishStart"
 	TkoPublishUploadCmdType interfaces.CommandType = "TkoPublishUpload"
+	TkoDirectUploadCmdType  interfaces.CommandType = "TkoDirectUpload"
 
 	RdbPublishStartCmdType  interfaces.CommandType = "RdbPublishStart"
 	RdbPublishUploadCmdType interfaces.CommandType = "RdbPublishUpload"
+
+	// Ufs related commands
+	UpdateDutStateCmdType interfaces.CommandType = "UpdateDutState"
 
 	// For testing purposes only
 	UnSupportedCmdType interfaces.CommandType = "UnSupportedCmd"
