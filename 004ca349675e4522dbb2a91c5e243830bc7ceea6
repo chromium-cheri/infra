@@ -22,6 +22,30 @@
       },
       "revId": "004ca349675e4522dbb2a91c5e243830bc7ceea6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "011c95cb_7196f6ec",
+        "filename": "go/src/infra/vm_leaser/server/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-03-09T21:31:08Z",
+      "side": 1,
+      "message": "Acknowledged. I\u0027ll remove this.",
+      "parentUuid": "9d634ee6_e614fd70",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 60
+      },
+      "revId": "004ca349675e4522dbb2a91c5e243830bc7ceea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
