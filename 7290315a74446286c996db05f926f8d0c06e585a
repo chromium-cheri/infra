@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3e53eca_1af162cd",
+        "filename": "go/src/infra/vm_leaser/server/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-03-09T06:19:26Z",
+      "side": 1,
+      "message": "Ack. Changed to 60 for now.",
+      "parentUuid": "9d6c9e9c_6427a97e",
+      "revId": "7290315a74446286c996db05f926f8d0c06e585a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9290f63_2de13f2f",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-03-08T00:55:30Z",
       "side": 1,
       "message": "Should the leaseId format be in const/config?",
+      "revId": "7290315a74446286c996db05f926f8d0c06e585a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "727e96d3_a56b3341",
+        "filename": "go/src/infra/vm_leaser/server/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-03-09T06:19:26Z",
+      "side": 1,
+      "message": "Ack. I plan to do a bit of refactoring later into some util functions after deployment work.",
+      "parentUuid": "e9290f63_2de13f2f",
       "revId": "7290315a74446286c996db05f926f8d0c06e585a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
