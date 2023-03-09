@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da56a75e_940583a1",
+        "filename": "go/src/infra/build/siso/reapi/bytestreamio/bytestreamio.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-09T04:55:40Z",
+      "side": 1,
+      "message": "\"Exists checks for the existence of a resource by its resource name, and returns an error if it does not exist.\"",
+      "range": {
+        "startLine": 16,
+        "startChar": 80,
+        "endLine": 16,
+        "endChar": 81
+      },
+      "revId": "a3b8d245021224583ba15d62fe6ac8375cd74f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33e25984_fa028f1b",
+        "filename": "go/src/infra/build/siso/reapi/bytestreamio/bytestreamio.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-09T04:55:40Z",
+      "side": 1,
+      "message": "\"Open opens a reader on the bytestream for the resource name. ctx will be used until the reader is closed.\"",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 43
+      },
+      "revId": "a3b8d245021224583ba15d62fe6ac8375cd74f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4519d70_8a1b35c0",
+        "filename": "go/src/infra/build/siso/reapi/bytestreamio/bytestreamio.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-09T04:55:40Z",
+      "side": 1,
+      "message": "that implements `io.Reader`.",
+      "range": {
+        "startLine": 43,
+        "startChar": 35,
+        "endLine": 43,
+        "endChar": 36
+      },
+      "revId": "a3b8d245021224583ba15d62fe6ac8375cd74f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "939f6627_97b2dc57",
+        "filename": "go/src/infra/build/siso/reapi/bytestreamio/bytestreamio.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-09T04:55:40Z",
+      "side": 1,
+      "message": "This is the size of data already read from the byte stream. Is this correct?",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 5
+      },
+      "revId": "a3b8d245021224583ba15d62fe6ac8375cd74f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0dba6d3_c242d866",
+        "filename": "go/src/infra/build/siso/reapi/bytestreamio/bytestreamio.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-09T04:55:40Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this situation be avoided in `Open` function?",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 2
+      },
+      "revId": "a3b8d245021224583ba15d62fe6ac8375cd74f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5cd3336_aa8daeaa",
+        "filename": "go/src/infra/build/siso/reapi/bytestreamio/bytestreamio.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-09T04:55:40Z",
+      "side": 1,
+      "message": "that implements io.Writer.",
+      "range": {
+        "startLine": 92,
+        "startChar": 35,
+        "endLine": 92,
+        "endChar": 36
+      },
+      "revId": "a3b8d245021224583ba15d62fe6ac8375cd74f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0006a9ea_13753a61",
+        "filename": "go/src/infra/build/siso/reapi/bytestreamio/bytestreamio.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-09T04:55:40Z",
+      "side": 1,
+      "message": "becomes",
+      "range": {
+        "startLine": 100,
+        "startChar": 13,
+        "endLine": 100,
+        "endChar": 20
+      },
+      "revId": "a3b8d245021224583ba15d62fe6ac8375cd74f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ab0096a_4a09d9e7",
+        "filename": "go/src/infra/build/siso/reapi/bytestreamio/bytestreamio.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-09T04:55:40Z",
+      "side": 1,
+      "message": "the rest of",
+      "range": {
+        "startLine": 100,
+        "startChar": 52,
+        "endLine": 100,
+        "endChar": 56
+      },
+      "revId": "a3b8d245021224583ba15d62fe6ac8375cd74f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5aa02923_bca56205",
+        "filename": "go/src/infra/build/siso/reapi/bytestreamio/bytestreamio.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-09T04:55:40Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be checked in `Create()`?",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 2
+      },
+      "revId": "a3b8d245021224583ba15d62fe6ac8375cd74f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b08e1ab_1115687d",
+        "filename": "go/src/infra/build/siso/reapi/bytestreamio/bytestreamio.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-09T04:55:40Z",
+      "side": 1,
+      "message": "nit\nIs this 0, technically? https://pkg.go.dev/io#Writer",
+      "range": {
+        "startLine": 124,
+        "startChar": 9,
+        "endLine": 124,
+        "endChar": 17
+      },
+      "revId": "a3b8d245021224583ba15d62fe6ac8375cd74f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
