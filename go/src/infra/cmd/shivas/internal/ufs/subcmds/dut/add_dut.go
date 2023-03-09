@@ -288,7 +288,10 @@ func (c *addDUT) innerRun(a subcommands.Application, args []string, env subcomma
 				continue
 			}
 		}
-		utils.ScheduleDeployTask(ctx, bc, e, param.DUT.GetName(), sessionTag, c.latestVersion, deployParams)
+		err := utils.ScheduleDeployTask(ctx, bc, e, param.DUT.GetName(), sessionTag, c.latestVersion, deployParams)
+		if err != nil {
+			fmt.Printf("Failed to deploy DUT %s with error: %s", param.DUT.GetName(), err.Error())
+		}
 	}
 	if len(dutParams) > 1 {
 		fmt.Fprintf(a.GetOut(), "\nBatch tasks URL: %s\n\n", utils.TasksBatchLink(e.SwarmingService, sessionTag))
