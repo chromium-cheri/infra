@@ -17,8 +17,16 @@ import (
 	ufsUtil "infra/unifiedfleet/app/util"
 )
 
+// DeployTaskParams contain fields used when scheduling deploy task
+type DeployTaskParams struct {
+	BBBuilder string
+	BBBucket  string
+	BBProject string
+	BotPrefix string
+}
+
 // ScheduleDeployTask schedules a deploy task by Buildbucket for PARIS.
-func ScheduleDeployTask(ctx context.Context, bc buildbucket.Client, e site.Environment, unit, sessionTag string, useLatestVersion bool) error {
+func ScheduleDeployTask(ctx context.Context, bc buildbucket.Client, e site.Environment, unit, sessionTag string, useLatestVersion bool, params DeployTaskParams) error {
 	if unit == "" {
 		return errors.Reason("schedule deploy task: unit name is empty").Err()
 	}
@@ -33,8 +41,11 @@ func ScheduleDeployTask(ctx context.Context, bc buildbucket.Client, e site.Envir
 		adminServicePath = ""
 	}
 	p := &buildbucket.Params{
-		BuilderName:    "deploy",
+		BuilderName:    params.BBBuilder,
+		BuilderProject: params.BBProject,
+		BuilderBucket:  params.BBBucket,
 		UnitName:       unit,
+		UnitPrefix:     params.BotPrefix,
 		TaskName:       string(buildbucket.Deploy),
 		EnableRecovery: true,
 		AdminService:   adminServicePath,
