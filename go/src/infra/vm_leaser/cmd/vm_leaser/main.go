@@ -10,7 +10,6 @@ import (
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/openid"
-	"go.chromium.org/luci/server/cron"
 	"go.chromium.org/luci/server/gaeemulation"
 	"go.chromium.org/luci/server/module"
 	"google.golang.org/grpc"
@@ -30,7 +29,6 @@ func main() {
 	modules := []module.Module{
 		gaeemulation.NewModuleFromFlags(),
 		cfgmodule.NewModuleFromFlags(),
-		cron.NewModuleFromFlags(),
 	}
 
 	// TODO(justinsuen): Temporarily use localhost endpoint. Need to add endpoint
