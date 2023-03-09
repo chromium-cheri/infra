@@ -33,7 +33,9 @@ var ModelAnalysisCmd = &subcommands.Command{
 		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
 		c.Flags.StringVar(&c.model, "model", "", "a model to query")
-		c.Flags.StringVar(&c.date, "date", "", "a date to query, a valid format is `2023-01-20`")
+		c.Flags.StringVar(&c.board, "board", "", "a board to query")
+		c.Flags.StringVar(&c.dutState, "dut-state", "needs_manual_repair", "a dut state to query, can only be `needs_repair` or `needs_manual_repair`")
+		c.Flags.StringVar(&c.datetime, "datetime", "", "a datetime to query, a valid format is `2023-01-20 19:00:00`")
 		return c
 	},
 }
@@ -43,8 +45,10 @@ type modelAnalysisRun struct {
 	authFlags authcli.Flags
 	envFlags  site.EnvFlags
 
-	model string
-	date  string
+	model    string
+	board    string
+	dutState string
+	datetime string
 }
 
 func (c *modelAnalysisRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -58,8 +62,8 @@ func (c *modelAnalysisRun) Run(a subcommands.Application, args []string, env sub
 func (c *modelAnalysisRun) innerRun(a subcommands.Application, args []string, env subcommands.Env) (err error) {
 	ctx := cli.GetContext(a, c, env)
 
-	if c.model == "" || c.date == "" {
-		return fmt.Errorf("Must specify model & date or a spec file to analyze")
+	if (c.board == "" && c.model == "") || c.datetime == "" {
+		return fmt.Errorf("Must specify board or model, datetime to analyze")
 	}
 
 	if err := c.validateArgs(); err != nil {
@@ -71,14 +75,14 @@ func (c *modelAnalysisRun) innerRun(a subcommands.Application, args []string, en
 		return err
 	}
 
-	brokenDuts, err := queryBrokenDuts(ctx, client, c.model, c.date)
+	brokenDuts, err := queryBrokenDuts(ctx, client, c.model, c.board, c.dutState, c.datetime)
 	if err != nil {
 		return err
 	}
 
 	var rps []*needsRepairProfile
 	for _, botID := range brokenDuts.needsRepairBots {
-		if rp, err := queryNeedsRepairBot(ctx, client, botID, c.date); err != nil {
+		if rp, err := queryNeedsRepairBot(ctx, client, botID, c.datetime); err != nil {
 			return err
 		} else {
 			rps = append(rps, rp)
@@ -99,8 +103,11 @@ func (c *modelAnalysisRun) innerRun(a subcommands.Application, args []string, en
 }
 
 func (c *modelAnalysisRun) validateArgs() error {
-	if _, err := time.Parse("2006-01-02", c.date); err != nil {
+	if _, err := time.Parse("2006-01-02 15:04:05", c.datetime); err != nil {
 		return fmt.Errorf("date has to be in format `yyyy-mm-dd`")
+	}
+	if c.dutState != "needs_repair" && c.dutState != "needs_manual_repair" {
+		return fmt.Errorf("dut-state has to be `needs_repair` or `needs_manual_repair`")
 	}
 	return nil
 }
@@ -120,21 +127,43 @@ type dutStats struct {
 	needsManualRepairBots []string
 }
 
-func queryBrokenDuts(ctx context.Context, client *bigquery.Client, model string, date string) (*dutStats, error) {
-	q := client.Query(`select distinct e.bot_id, ANY_VALUE(e.state HAVING MAX e.timestamp) AS dut_state,` +
-		`ANY_VALUE(e.servo_state HAVING MAX e.timestamp) AS servo_state, ANY_VALUE(e.servo_usb_state HAVING MAX e.timestamp) AS servo_usb_state,` +
-		`ANY_VALUE(board) AS board, ANY_VALUE(model) AS model, TIMESTAMP(CAST(FORMAT_DATE('%Y-%m-%d', DATE(DATETIME(e.timestamp))) AS string)) AS date,` +
-		`FROM ` +
-		"`chrome-fleet-analytics.cros_fleet.bq_dut_info_archive` as e " +
-		`where DATE(e.timestamp, 'America/Los_Angeles') > DATE_ADD(CURRENT_DATE(), INTERVAL -180 day) ` +
-		`and (not REGEXP_CONTAINS(e.bot_id, "labstation")) ` +
-		`and (not REGEXP_CONTAINS(e.bot_id, "satlab")) ` +
-		`and DATE(timestamp)=` + fmt.Sprintf("%q", date) + ` ` +
-		`and model=` + fmt.Sprintf("%q", model) + ` ` +
-		`GROUP BY e.bot_id, date order by dut_state`)
+func queryBrokenDuts(ctx context.Context, client *bigquery.Client, model, board, dutState, datetime string) (*dutStats, error) {
+	t, err := stringToTime(datetime)
+	if err != nil {
+		return nil, err
+	}
+	date := t.Format("2006-01-02")
+	var q *bigquery.Query
+	if model != "" {
+		q = client.Query(`WITH src AS (SELECT e.bot_id, e.state, e.servo_state, e.servo_usb_state, e.board, e.model, e.timestamp as time,` +
+			`DATETIME(TIMESTAMP (cast(FORMAT_DATE("%Y-%m-%d ", DATE(e.timestamp)) as string) || ` +
+			`cast(TRUNC(cast((EXTRACT(HOUR FROM DATETIME(e.timestamp))) as int))  as STRING) || ":0:0"), 'America/Los_Angeles') as group_time ` +
+			"FROM `chrome-fleet-analytics.cros_fleet.bq_dut_info_archive` AS e " +
+			`WHERE (not REGEXP_CONTAINS(e.bot_id, "labstation")) and (not REGEXP_CONTAINS(e.bot_id, "satlab")) ` +
+			`and DATE(e.timestamp, 'America/Los_Angeles') = ` + fmt.Sprintf("%q ", date) +
+			`and e.model = ` + fmt.Sprintf("%q ", model) +
+			`and state = ` + fmt.Sprintf("%q ", dutState) + `), ` +
+			`last_records as (SELECT s.bot_id, max(s.time) as max_time FROM src as s GROUP BY s.bot_id, s.group_time) ` +
+			`SELECT di.bot_id, di.state, di.servo_state, di.servo_usb_state, di.board, di.model FROM src AS di ` +
+			`JOIN last_records AS lr ON lr.bot_id = di.bot_id AND lr.max_time = di.time ` +
+			`where group_time=` + fmt.Sprintf("%q ", datetime))
+	} else {
+		q = client.Query(`WITH src AS (SELECT e.bot_id, e.state, e.servo_state, e.servo_usb_state, e.board, e.model, e.timestamp as time,` +
+			`DATETIME(TIMESTAMP (cast(FORMAT_DATE("%Y-%m-%d ", DATE(e.timestamp)) as string) || ` +
+			`cast(TRUNC(cast((EXTRACT(HOUR FROM DATETIME(e.timestamp))) as int))  as STRING) || ":0:0"), 'America/Los_Angeles') as group_time ` +
+			"FROM `chrome-fleet-analytics.cros_fleet.bq_dut_info_archive` AS e " +
+			`WHERE (not REGEXP_CONTAINS(e.bot_id, "labstation")) and (not REGEXP_CONTAINS(e.bot_id, "satlab")) ` +
+			`and DATE(e.timestamp, 'America/Los_Angeles') = ` + fmt.Sprintf("%q ", date) +
+			`and e.board = ` + fmt.Sprintf("%q ", board) +
+			`and state = ` + fmt.Sprintf("%q ", dutState) + `), ` +
+			`last_records as (SELECT s.bot_id, max(s.time) as max_time FROM src as s GROUP BY s.bot_id, s.group_time) ` +
+			`SELECT di.bot_id, di.state, di.servo_state, di.servo_usb_state, di.board, di.model FROM src AS di ` +
+			`JOIN last_records AS lr ON lr.bot_id = di.bot_id AND lr.max_time = di.time ` +
+			`where group_time=` + fmt.Sprintf("%q ", datetime))
+	}
 	it, err := q.Read(ctx)
 	if err != nil {
-		fmt.Println(q)
+		fmt.Println(q.Q)
 		return nil, err
 	}
 	rp := &dutStats{}
@@ -237,8 +266,8 @@ func printNeedsRepairProfile(rps []*needsRepairProfile) {
 	fmt.Print("\n\n")
 }
 
-func queryNeedsRepairBot(ctx context.Context, client *bigquery.Client, botID string, date string) (*needsRepairProfile, error) {
-	t, err := time.ParseInLocation("2006-01-02", date, getTimeZone())
+func queryNeedsRepairBot(ctx context.Context, client *bigquery.Client, botID string, datetime string) (*needsRepairProfile, error) {
+	t, err := time.ParseInLocation("2006-01-02 15:04:05", datetime, getTimeZone())
 	if err != nil {
 		return nil, err
 	}
@@ -249,6 +278,7 @@ func queryNeedsRepairBot(ctx context.Context, client *bigquery.Client, botID str
 		` and last_dut_state="ready" and initial_dut_state="needs_repair" and end_time > ` + fmt.Sprintf("%q", searchTime) +
 		` and end_time <= ` + fmt.Sprintf("%q", t.Format("2006-01-02 15:04:05")) +
 		` order by end_time desc limit 3`)
+	fmt.Println(q.Q)
 	it, err := q.Read(ctx)
 	if err != nil {
 		fmt.Println(q)

@@ -27,6 +27,7 @@ var RepairProfileCmd = &subcommands.Command{
 		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
 		c.Flags.StringVar(&c.hostname, "hostname", "", "a hostname to query")
+		c.Flags.StringVar(&c.datetime, "datetime", "", "a datetime to query")
 		return c
 	},
 }
@@ -37,6 +38,7 @@ type repairProfileRun struct {
 	envFlags  site.EnvFlags
 
 	hostname string
+	datetime string
 }
 
 func (c *repairProfileRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -59,8 +61,16 @@ func (c *repairProfileRun) innerRun(a subcommands.Application, args []string, en
 		return err
 	}
 
-	if _, err := queryNeedsManualRepairBot(ctx, client, c.hostname); err != nil {
-		return err
+	if c.datetime != "" {
+		rp, err := queryNeedsRepairBot(ctx, client, c.hostname, c.datetime)
+		if err != nil {
+			return err
+		}
+		printNeedsRepairProfile([]*needsRepairProfile{rp})
+	} else {
+		if _, err := queryNeedsManualRepairBot(ctx, client, c.hostname); err != nil {
+			return err
+		}
 	}
 	return nil
 }
