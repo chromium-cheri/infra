@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfeb8d65_d06c9903",
+        "filename": "go/src/infra/build/siso/o11y/trace/span.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-09T08:34:10Z",
+      "side": 1,
+      "message": "They are called at only one place in `builder/builder.go` .\nMaybe you can merge them.\n\n```\nfunc NewContext(ctx context.Context, id string) context.Context {\n  ...\n  u, err :\u003d uuid.Parse(id)\n  if err !\u003d nil {\n     # better to return the original ctx here?\n  }\n  return context.WithValue(ctc, contextKey, \u0026Context{traceID: ([16]byte)(u)})\n}\n```",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 0
+      },
+      "revId": "00dab9a5615afa132d0a7d59b9a2db7b915c0849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
