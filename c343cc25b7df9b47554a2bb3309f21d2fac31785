@@ -16,6 +16,24 @@
       "message": "Why not return this err?",
       "revId": "c343cc25b7df9b47554a2bb3309f21d2fac31785",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6249f8e4_2b5e0b21",
+        "filename": "go/src/infra/build/siso/toolsupport/straceutil/strace.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-09T06:48:30Z",
+      "side": 1,
+      "message": "anything can caller do for the error?",
+      "parentUuid": "6f76a0a4_a6818b3d",
+      "revId": "c343cc25b7df9b47554a2bb3309f21d2fac31785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
