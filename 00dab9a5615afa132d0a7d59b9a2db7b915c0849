@@ -97,6 +97,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "606164bb_ecd16074",
+        "filename": "go/src/infra/build/siso/o11y/trace/span.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-09T08:48:43Z",
+      "side": 1,
+      "message": "`ctx` or `context`would be a better name?",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 8
+      },
+      "revId": "00dab9a5615afa132d0a7d59b9a2db7b915c0849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "671b52f2_d1c83f45",
         "filename": "go/src/infra/build/siso/o11y/trace/span.go",
         "patchSetId": 3
@@ -144,6 +167,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc7e2a9c_7eae8b76",
+        "filename": "go/src/infra/build/siso/o11y/trace/span.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-09T08:48:43Z",
+      "side": 1,
+      "message": "I\u0027m not sure if I understand. But isn\u0027t `t.spans[0]` is the top span?",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 0
+      },
+      "revId": "00dab9a5615afa132d0a7d59b9a2db7b915c0849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cbc800c4_3952f096",
         "filename": "go/src/infra/build/siso/o11y/trace/span.go",
         "patchSetId": 3
@@ -184,6 +230,52 @@
         "startChar": 0,
         "endLine": 153,
         "endChar": 0
+      },
+      "revId": "00dab9a5615afa132d0a7d59b9a2db7b915c0849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aaf42e4_946a8628",
+        "filename": "go/src/infra/build/siso/o11y/trace/span.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-09T08:48:43Z",
+      "side": 1,
+      "message": "What is this assignment for?",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 9
+      },
+      "revId": "00dab9a5615afa132d0a7d59b9a2db7b915c0849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f5a9e9d_3c53b25a",
+        "filename": "go/src/infra/build/siso/o11y/trace/span.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-09T08:48:43Z",
+      "side": 1,
+      "message": "maybe not necessary now?",
+      "range": {
+        "startLine": 220,
+        "startChar": 15,
+        "endLine": 220,
+        "endChar": 17
       },
       "revId": "00dab9a5615afa132d0a7d59b9a2db7b915c0849",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
