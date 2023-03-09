@@ -70,6 +70,30 @@
       },
       "revId": "dfb64a6082ab1b4adaa4ff153060e229fd812c1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d486fffc_2e08ef24",
+        "filename": "go/src/infra/libs/vmlab/internal/image/cloudsdk/cloudsdk_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1368301
+      },
+      "writtenOn": "2023-03-09T08:19:58Z",
+      "side": 1,
+      "message": "Sorry for misreading your comments. I changed back regex and added checks for individual fields in tests.",
+      "parentUuid": "b5481a20_19ea5661",
+      "range": {
+        "startLine": 219,
+        "startChar": 1,
+        "endLine": 219,
+        "endChar": 5
+      },
+      "revId": "dfb64a6082ab1b4adaa4ff153060e229fd812c1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
