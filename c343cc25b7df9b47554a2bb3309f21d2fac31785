@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f76a0a4_a6818b3d",
+        "filename": "go/src/infra/build/siso/toolsupport/straceutil/strace.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-09T06:39:37Z",
+      "side": 1,
+      "message": "Why not return this err?",
+      "revId": "c343cc25b7df9b47554a2bb3309f21d2fac31785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
