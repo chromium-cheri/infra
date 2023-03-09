@@ -109,15 +109,13 @@ func (ex *CrosProvisionExecutor) provisionInstallCommandExecution(
 		err = errors.Annotate(err, "Provision install cmd err: ").Err()
 	}
 
-	step.SetSummaryMarkdown(resp.GetStatus().String())
+	step.SetSummaryMarkdown(fmt.Sprintf("provision status: %s", resp.GetStatus().String()))
 	step.AddTagValue("provision_status", resp.GetStatus().String())
 	cmd.ProvisionResp = resp
 	common.WriteProtoToStepLog(ctx, step, resp, "provision response")
 
 	if resp.GetStatus() != api.InstallResponse_STATUS_SUCCESS {
-		// Fail the step in ui but do not fail the command
 		err = fmt.Errorf("Provision failure: %s", resp.GetStatus().String())
-		return nil
 	}
 
 	return err
