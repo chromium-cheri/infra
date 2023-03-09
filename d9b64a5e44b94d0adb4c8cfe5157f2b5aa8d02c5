@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9996c581_b0e34d76",
+        "filename": "go/src/infra/vm_leaser/api/v1/validation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-03-09T00:10:53Z",
+      "side": 1,
+      "message": "Do we need to make the region required? Can we use the default region that you defined?",
+      "revId": "d9b64a5e44b94d0adb4c8cfe5157f2b5aa8d02c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fd87a06_5c2132b8",
+        "filename": "go/src/infra/vm_leaser/api/v1/validation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-03-09T00:10:53Z",
+      "side": 1,
+      "message": "Similar to above",
+      "revId": "d9b64a5e44b94d0adb4c8cfe5157f2b5aa8d02c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76a205f1_13416237",
+        "filename": "go/src/infra/vm_leaser/api/v1/validation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-03-09T00:10:53Z",
+      "side": 1,
+      "message": "Similar to above",
+      "revId": "d9b64a5e44b94d0adb4c8cfe5157f2b5aa8d02c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8a44d4c_5f66967c",
+        "filename": "go/src/infra/vm_leaser/api/v1/validation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-03-09T00:10:53Z",
+      "side": 1,
+      "message": "Similar to above",
+      "revId": "d9b64a5e44b94d0adb4c8cfe5157f2b5aa8d02c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75f73306_450f5926",
+        "filename": "go/src/infra/vm_leaser/api/v1/validation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-03-09T00:10:53Z",
+      "side": 1,
+      "message": "Similar to above",
+      "revId": "d9b64a5e44b94d0adb4c8cfe5157f2b5aa8d02c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b66f876_12c4afeb",
+        "filename": "go/src/infra/vm_leaser/api/v1/validation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-03-09T00:10:53Z",
+      "side": 1,
+      "message": "Similar to above",
+      "revId": "d9b64a5e44b94d0adb4c8cfe5157f2b5aa8d02c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
