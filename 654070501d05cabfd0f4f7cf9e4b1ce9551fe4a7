@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5232aedf_363402dc",
+        "filename": "go/src/infra/build/siso/scripts/install-protoc-gen-go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-09T23:56:19Z",
+      "side": 1,
+      "message": "Thank you!\n\nFYI the reason why I prefer\n\n```\n#!/bin/sh\nset -eu\n```\n\nvs.\n\n`#!/bin/sh -eu`\n\nis that with the first, the the flags are always applied, but with the latter, the behavior is different depending on whether the script is invoked via `./script` or via `sh script`. The former runs with `-eu`, the latter without.\n\nI have found this to be confusing for users who have a habit of invoking scripts by passing their name to `bash`, or even cause bugs when programs spawn processes by going through the shell (e.g. Ninja afaik runs all programs via /bin/sh -c \"$cmd\", or Python users have a habit of using subprocess with shell\u003dTrue).\n\nIt likely doesn\u0027t matter in this particular case, so you don\u0027t have to change it. :) I just wanted to take the opportunity to give some thoughts on this.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 13
+      },
+      "revId": "654070501d05cabfd0f4f7cf9e4b1ce9551fe4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
