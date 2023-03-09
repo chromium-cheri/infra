@@ -17,40 +17,58 @@ import (
 	ufsUtil "infra/unifiedfleet/app/util"
 )
 
+// DeployTaskParams contain fields used when scheduling deploy task
+type DeployTaskParams struct {
+	Client buildbucket.Client
+	Env    site.Environment
+
+	Unit             string
+	SessionTag       string
+	UseLatestVersion bool
+
+	BBBuilder string
+	BBBucket  string
+	BBProject string
+	BotPrefix string
+}
+
 // ScheduleDeployTask schedules a deploy task by Buildbucket for PARIS.
-func ScheduleDeployTask(ctx context.Context, bc buildbucket.Client, e site.Environment, unit, sessionTag string, useLatestVersion bool) error {
-	if unit == "" {
+func ScheduleDeployTask(ctx context.Context, params DeployTaskParams) error {
+	if params.Unit == "" {
 		return errors.Reason("schedule deploy task: unit name is empty").Err()
 	}
 	v := buildbucket.CIPDProd
-	if useLatestVersion {
+	if params.UseLatestVersion {
 		v = buildbucket.CIPDLatest
 	}
-	adminServicePath := e.AdminService
+	adminServicePath := params.Env.AdminService
 	contextNamespace := ReadContextNamespace(ctx, ufsUtil.OSNamespace)
 	if contextNamespace == ufsUtil.OSPartnerNamespace {
 		// Partner do not have options with stable version.
 		adminServicePath = ""
 	}
 	p := &buildbucket.Params{
-		BuilderName:    "deploy",
-		UnitName:       unit,
+		BuilderName:    params.BBBuilder,
+		BuilderProject: params.BBProject,
+		BuilderBucket:  params.BBBucket,
+		UnitName:       params.Unit,
+		UnitPrefix:     params.BotPrefix,
 		TaskName:       string(buildbucket.Deploy),
 		EnableRecovery: true,
 		AdminService:   adminServicePath,
 		// NOTE: We use the UFS service, not the Inventory service here.
-		InventoryService:   e.UnifiedFleetService,
+		InventoryService:   params.Env.UnifiedFleetService,
 		InventoryNamespace: contextNamespace,
 		UpdateInventory:    true,
 		ExtraTags: []string{
-			sessionTag,
+			params.SessionTag,
 			"task:deploy",
 			"client:shivas",
 			fmt.Sprintf("inventory_namespace:%s", contextNamespace),
 			fmt.Sprintf("version:%s", v),
 		},
 	}
-	url, _, err := buildbucket.ScheduleTask(ctx, bc, v, p)
+	url, _, err := buildbucket.ScheduleTask(ctx, params.Client, v, p)
 	if err != nil {
 		return errors.Annotate(err, "schedule deploy task").Err()
 	}
