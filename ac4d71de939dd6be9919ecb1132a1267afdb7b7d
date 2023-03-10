@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0437932c_f2c393ae",
+        "filename": "go/src/infra/libs/vmlab/internal/image/cloudsdk/cloudsdk.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-03-10T17:02:10Z",
+      "side": 1,
+      "message": "You have a valid point about caching. I\u0027d expect that having this case should be rare so it should be reasonable to give up on caching for this scenario.\n\nAlso, what are we planning to do about these images that have \"unknown-\" prefix (e.g. monitoring/alerting on it)?",
+      "parentUuid": "0a03b0ef_a459d07b",
+      "range": {
+        "startLine": 209,
+        "startChar": 22,
+        "endLine": 209,
+        "endChar": 38
+      },
+      "revId": "ac4d71de939dd6be9919ecb1132a1267afdb7b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f95b26eb_13cacccd",
         "filename": "go/src/infra/libs/vmlab/internal/image/cloudsdk/cloudsdk.go",
         "patchSetId": 2
