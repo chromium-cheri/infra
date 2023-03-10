@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55a2314f_71d08a7b",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-10T08:47:53Z",
+      "side": 1,
+      "message": "Does this mean mtime?",
+      "range": {
+        "startLine": 290,
+        "startChar": 18,
+        "endLine": 290,
+        "endChar": 23
+      },
+      "revId": "f46fbe60c65f331d04b50370a3e01c01bd69d44e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c340a32d_1693e19f",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-10T08:47:53Z",
+      "side": 1,
+      "message": "@ukai@google.com Why we don\u0027t call this in some paths?",
+      "revId": "f46fbe60c65f331d04b50370a3e01c01bd69d44e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
