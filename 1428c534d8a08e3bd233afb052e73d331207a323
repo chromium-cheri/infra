@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f863b80b_2dcd5c44",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-10T09:04:57Z",
+      "side": 1,
+      "message": "Can you add a comment like, \"KV is a map to store arbitral metadata with a key-value pair.\" or something?",
+      "parentUuid": "6c063300_74539a1c",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 15,
+        "endChar": 3
+      },
+      "revId": "1428c534d8a08e3bd233afb052e73d331207a323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbf8f7dd_3a175d8c",
