@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7f3e288_e60fdb56",
+        "filename": "go/src/infra/build/siso/build/log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-10T07:54:40Z",
+      "side": 1,
+      "message": "Yes, I agree with that.",
+      "parentUuid": "9aa23d1c_284f30bd",
+      "range": {
+        "startLine": 14,
+        "startChar": 20,
+        "endLine": 14,
+        "endChar": 24
+      },
+      "revId": "9ab1c6a6b1f835c232dce983e6feea87c15d3503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0982c06_ea0fc6e6",
@@ -79,6 +103,24 @@
       "side": 1,
       "message": "unnecessary?\n\nHTTPRequest is set for a step, so it should have stepID.",
       "parentUuid": "f0982c06_ea0fc6e6",
+      "revId": "9ab1c6a6b1f835c232dce983e6feea87c15d3503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49fea7ac_0c60c3e6",
+        "filename": "go/src/infra/build/siso/build/log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-10T07:54:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a8076967_6c1f10eb",
       "revId": "9ab1c6a6b1f835c232dce983e6feea87c15d3503",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
