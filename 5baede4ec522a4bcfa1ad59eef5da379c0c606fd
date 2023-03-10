@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "17f3e7d0_95c47f25",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-10T09:17:07Z",
+      "side": 1,
+      "message": "for reclient-style cross compiling.",
+      "parentUuid": "b204d796_a2f666fd",
+      "revId": "5baede4ec522a4bcfa1ad59eef5da379c0c606fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c756263e_28cdf92f",
         "filename": "go/src/infra/build/siso/execute/cmd.go",
         "patchSetId": 4
@@ -48,6 +66,24 @@
       "writtenOn": "2023-03-10T09:05:48Z",
       "side": 1,
       "message": "When do we need this?",
+      "revId": "5baede4ec522a4bcfa1ad59eef5da379c0c606fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b17703e9_5aebf854",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-10T09:17:07Z",
+      "side": 1,
+      "message": "windows uses python3.exe in some path, but we\u0027ll use system python3 on linux worker.",
+      "parentUuid": "c756263e_28cdf92f",
       "revId": "5baede4ec522a4bcfa1ad59eef5da379c0c606fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -134,6 +170,30 @@
       "writtenOn": "2023-03-10T09:05:48Z",
       "side": 1,
       "message": "remoteExecutionPlatform is better naming here?",
+      "range": {
+        "startLine": 414,
+        "startChar": 14,
+        "endLine": 414,
+        "endChar": 24
+      },
+      "revId": "5baede4ec522a4bcfa1ad59eef5da379c0c606fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cee852b_c42a434d",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-10T09:17:07Z",
+      "side": 1,
+      "message": "it was `func platformProperty` ?",
+      "parentUuid": "b3df7d42_8a4c2ee1",
       "range": {
         "startLine": 414,
         "startChar": 14,
