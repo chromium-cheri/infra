@@ -51,6 +51,24 @@
       "parentUuid": "e1089065_182d3bd9",
       "revId": "6c94a4e2362ac78eaab6861571a5783c23bb5c86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f95fa32_2876c2cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-10T01:34:22Z",
+      "side": 1,
+      "message": "Oops, Chris, let me know how can I make this CL easier for you or myself to resolve conflicts. Like shall I prefix the command and container type etc with Vm or something?",
+      "parentUuid": "1958e588_b5087e0f",
+      "revId": "6c94a4e2362ac78eaab6861571a5783c23bb5c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
