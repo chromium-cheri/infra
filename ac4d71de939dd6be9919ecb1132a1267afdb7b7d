@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f4ecf14_ee7cc9cd",
+        "filename": "go/src/infra/libs/vmlab/internal/image/cloudsdk/cloudsdk.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-10T16:16:05Z",
+      "side": 1,
+      "message": "How will this field be used?\nThe source field above should already contain the build path.\nLine 238:\n```\nfunc getGcsImagePath(buildPath string) string {\n\treturn fmt.Sprintf(\"https://storage.googleapis.com/chromeos-image-archive/%s/chromiumos_test_image_gce.tar.gz\", buildPath)\n}\n```",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 22
+      },
+      "revId": "ac4d71de939dd6be9919ecb1132a1267afdb7b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a03b0ef_a459d07b",
+        "filename": "go/src/infra/libs/vmlab/internal/image/cloudsdk/cloudsdk.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-10T16:16:05Z",
+      "side": 1,
+      "message": "I have conflicting feeling on this:\nOn one hand, same unknown requests will have a different name each time. So we lose the caching aspect. And I don\u0027t know how it can be easily fixed. (hashing might be an option, but converting the digest to compatible name may introduce collision...)\n\nOn the other hand, because this is expensive, it will encourage us to fix/support the unknown requests sooner.\n\nNo action needed, just wanted to share and hear. Any thoughts?",
+      "range": {
+        "startLine": 209,
+        "startChar": 22,
+        "endLine": 209,
+        "endChar": 38
+      },
+      "revId": "ac4d71de939dd6be9919ecb1132a1267afdb7b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f95b26eb_13cacccd",
+        "filename": "go/src/infra/libs/vmlab/internal/image/cloudsdk/cloudsdk.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-10T16:16:05Z",
+      "side": 1,
+      "message": "As discussed offline, it\u0027s not very ideal as we cannot use image path as-is in image labels: https://cloud.google.com/compute/docs/labeling-resources#requirements\nand the cleanUpString() below introduces undesired complexity, and will still panic if say I maliciously pass in some special characters.\n\nPlease investigate if description or other free formed fields can be used for our debugging purpose. https://screenshot.googleplex.com/9sTbmXZnu7vrtEQ\n\nI feel this might be the drawback of not having a dedicated server as we don\u0027t have a centrally located logging to look at requests.",
+      "range": {
+        "startLine": 231,
+        "startChar": 2,
+        "endLine": 231,
+        "endChar": 55
+      },
+      "revId": "ac4d71de939dd6be9919ecb1132a1267afdb7b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
