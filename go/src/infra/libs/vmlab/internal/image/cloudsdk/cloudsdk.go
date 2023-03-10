@@ -8,6 +8,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"log"
 	"regexp"
 	"strings"
 	"time"
@@ -16,6 +17,7 @@ import (
 
 	compute "cloud.google.com/go/compute/apiv1"
 	"cloud.google.com/go/compute/apiv1/computepb"
+	"github.com/google/uuid"
 	"github.com/googleapis/gax-go/v2"
 )
 
@@ -56,14 +58,15 @@ type computeImagesClient interface {
 func (c *cloudsdkImageApi) GetImage(buildPath string, wait bool) (*api.GceImage, error) {
 	buildInfo, err := parseBuildPath(buildPath)
 	if err != nil {
-		return nil, fmt.Errorf("Unable to parse build path: %w", err)
+		log.Default().Printf("Unable to parse build path: %v", err)
 	}
-	imageName := getImageName(*buildInfo)
+	imageName := getImageName(buildInfo)
 
 	gceImage := &api.GceImage{
-		Project: project,
-		Name:    imageName,
-		Source:  getGcsImagePath(buildPath),
+		Project:   project,
+		Name:      imageName,
+		Source:    getGcsImagePath(buildPath),
+		BuildPath: buildPath,
 	}
 
 	var ctx = context.Background()
@@ -154,7 +157,7 @@ func (c *cloudsdkImageApi) importImage(client computeImagesClient, buildInfo *bu
 		ImageResource: &computepb.Image{
 			Licenses: []string{license},
 			Name:     &image.Name,
-			Labels:   getImageLabels(buildInfo),
+			Labels:   getImageLabels(buildInfo, image.BuildPath),
 			RawDisk: &computepb.RawDisk{
 				Source: &image.Source,
 			},
@@ -199,29 +202,33 @@ func parseBuildPath(buildPath string) (*buildInfo, error) {
 	return nil, errors.New("Build path did not match known regex")
 }
 
-// getImageName generates an unique image name from buildInfo.
-func getImageName(info buildInfo) string {
-	imageName := strings.Join([]string{
-		info.board, info.milestone, info.majorVersion, info.minorVersion,
-		info.patchNumber, info.snapshot, info.buildNumber, info.buildType}, "-")
-
-	// Shorten name
-	if len(imageName) > 63 {
-		imageName = imageName[:63]
+// getImageName generates an unique image name from buildInfo. If buildInfo is
+// nil, generate a random name in format "unknown-{uuid}".
+func getImageName(info *buildInfo) string {
+	if info == nil {
+		return "unknown-" + uuid.NewString()
 	}
-	imageName = strings.ToLower(imageName)
-	imageName = strings.ReplaceAll(imageName, ".", "-")
-	imageName = strings.ReplaceAll(imageName, "_", "-")
+
+	imageName := strings.Join([]string{
+		info.board, info.milestone, info.buildNumber, info.majorVersion,
+		info.minorVersion, info.patchNumber, info.snapshot, info.buildType}, "-")
+	imageName = cleanUpString(imageName, false)
+
 	return imageName
 }
 
-// getImageLabels creates a map of labels for GCE image.
-func getImageLabels(info *buildInfo) map[string]string {
+// getImageLabels creates a map of labels for GCE image. For known images there
+// are build-type, board, milestone. For unknown images build-type is set to
+// unknown and build-path is set to the original GCS path.
+func getImageLabels(info *buildInfo, buildPath string) map[string]string {
 	labels := make(map[string]string)
 	if info != nil {
 		labels["build-type"] = info.buildType
 		labels["board"] = info.board
 		labels["milestone"] = info.milestone
+	} else {
+		labels["build-type"] = "unknown"
+		labels["build-path"] = cleanUpString(buildPath, true)
 	}
 	return labels
 }
@@ -229,6 +236,28 @@ func getImageLabels(info *buildInfo) map[string]string {
 // getGcsImagePath returns the full path of the tarball on GCS.
 func getGcsImagePath(buildPath string) string {
 	return fmt.Sprintf("https://storage.googleapis.com/chromeos-image-archive/%s/chromiumos_test_image_gce.tar.gz", buildPath)
+}
+
+// cleanUpString makes a string compliant with GCE image name or label value
+// rules. When allowUndescore is set it's comliant with label value, otherwise
+// it's compliant with image name.
+func cleanUpString(str string, allowUndescore bool) string {
+	// Both image name and label value have 63 characters limit.
+	if len(str) > 63 {
+		str = str[:63]
+	}
+	// Both image name and label value require lowercase letters.
+	str = strings.ToLower(str)
+
+	// Replace all remaining unsupported characters.
+	if allowUndescore {
+		re := regexp.MustCompile(`[^a-z0-9_-]`)
+		str = re.ReplaceAllString(str, "_")
+	} else {
+		re := regexp.MustCompile(`[^a-z0-9-]`)
+		str = re.ReplaceAllString(str, "-")
+	}
+	return str
 }
 
 // poll provides a generic implementation of calling f at interval, exits on
