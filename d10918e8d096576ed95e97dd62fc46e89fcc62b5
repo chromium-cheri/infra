@@ -110,6 +110,30 @@
       },
       "revId": "d10918e8d096576ed95e97dd62fc46e89fcc62b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ec39caa_8462e2ed",
+        "filename": "go/src/infra/libs/vmlab/internal/image/cloudsdk/cloudsdk.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1137124
+      },
+      "writtenOn": "2023-03-10T04:47:30Z",
+      "side": 1,
+      "message": "I don\u0027t have any short-term concern at this moment. No immediate needs to address this concern from my perspective.\n\nI think this can be in a follow-up CL.\n\nBut if you would like to address Ming\u0027s concern in this CL. Moving buildid a little bit front is a good solution (while still keeping the developer-sensitive information [board/milestone/major] in the image name).",
+      "parentUuid": "e214df2c_c04b493b",
+      "range": {
+        "startLine": 206,
+        "startChar": 2,
+        "endLine": 206,
+        "endChar": 51
+      },
+      "revId": "d10918e8d096576ed95e97dd62fc46e89fcc62b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
