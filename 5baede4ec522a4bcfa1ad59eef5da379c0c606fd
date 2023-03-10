@@ -16,6 +16,149 @@
       "message": "Ping?",
       "revId": "5baede4ec522a4bcfa1ad59eef5da379c0c606fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b204d796_a2f666fd",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-10T09:05:48Z",
+      "side": 1,
+      "message": "When do we need this?",
+      "revId": "5baede4ec522a4bcfa1ad59eef5da379c0c606fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c756263e_28cdf92f",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-10T09:05:48Z",
+      "side": 1,
+      "message": "When do we need this?",
+      "revId": "5baede4ec522a4bcfa1ad59eef5da379c0c606fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b52e72b_3d10fcc5",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-10T09:05:48Z",
+      "side": 1,
+      "message": "Do we need this temporal variable here?",
+      "range": {
+        "startLine": 278,
+        "startChar": 1,
+        "endLine": 278,
+        "endChar": 13
+      },
+      "revId": "5baede4ec522a4bcfa1ad59eef5da379c0c606fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a38973c6_06534b2e",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-10T09:05:48Z",
+      "side": 1,
+      "message": "typo?",
+      "range": {
+        "startLine": 413,
+        "startChar": 34,
+        "endLine": 413,
+        "endChar": 42
+      },
+      "revId": "5baede4ec522a4bcfa1ad59eef5da379c0c606fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f80b77f_3be08071",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-10T09:05:48Z",
+      "side": 1,
+      "message": "properties?",
+      "range": {
+        "startLine": 413,
+        "startChar": 51,
+        "endLine": 413,
+        "endChar": 53
+      },
+      "revId": "5baede4ec522a4bcfa1ad59eef5da379c0c606fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3df7d42_8a4c2ee1",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-10T09:05:48Z",
+      "side": 1,
+      "message": "remoteExecutionPlatform is better naming here?",
+      "range": {
+        "startLine": 414,
+        "startChar": 14,
+        "endLine": 414,
+        "endChar": 24
+      },
+      "revId": "5baede4ec522a4bcfa1ad59eef5da379c0c606fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "555a4374_f700616b",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-10T09:05:48Z",
+      "side": 1,
+      "message": "preallocate?",
+      "revId": "5baede4ec522a4bcfa1ad59eef5da379c0c606fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
