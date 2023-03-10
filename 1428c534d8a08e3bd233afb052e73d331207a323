@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c063300_74539a1c",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-10T08:46:57Z",
+      "side": 1,
+      "message": "key-value",
+      "parentUuid": "53cf04bc_2a187bb8",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 15,
+        "endChar": 3
+      },
+      "revId": "1428c534d8a08e3bd233afb052e73d331207a323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbf8f7dd_3a175d8c",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-10T08:38:25Z",
       "side": 1,
       "message": "Why is this public?",
+      "range": {
+        "startLine": 30,
+        "startChar": 22,
+        "endLine": 30,
+        "endChar": 27
+      },
+      "revId": "1428c534d8a08e3bd233afb052e73d331207a323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "749e15c2_be79d3f8",
+        "filename": "go/src/infra/build/siso/build/pprof.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-10T08:46:57Z",
+      "side": 1,
+      "message": "implies it is something like external API of this type, not internal helper methods.",
+      "parentUuid": "cbf8f7dd_3a175d8c",
       "range": {
         "startLine": 30,
         "startChar": 22,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc071e52_ce2b8e4d",
+        "filename": "go/src/infra/build/siso/build/pprof.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-10T08:46:57Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "a6280ab3_5202801e",
+      "range": {
+        "startLine": 47,
+        "startChar": 22,
+        "endLine": 47,
+        "endChar": 25
+      },
+      "revId": "1428c534d8a08e3bd233afb052e73d331207a323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29803fa5_619a7631",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-03-10T08:38:25Z",
       "side": 1,
       "message": "Please define a constant.",
+      "range": {
+        "startLine": 55,
+        "startChar": 34,
+        "endLine": 55,
+        "endChar": 44
+      },
+      "revId": "1428c534d8a08e3bd233afb052e73d331207a323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97f234e4_36e4085e",
+        "filename": "go/src/infra/build/siso/build/pprof.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-10T08:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29803fa5_619a7631",
       "range": {
         "startLine": 55,
         "startChar": 34,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c414da6_e51354f7",
+        "filename": "go/src/infra/build/siso/build/pprof.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-10T08:46:57Z",
+      "side": 1,
+      "message": "I don\u0027t have any good idea...",
+      "parentUuid": "c7b64767_1497a760",
+      "range": {
+        "startLine": 59,
+        "startChar": 8,
+        "endLine": 59,
+        "endChar": 21
+      },
+      "revId": "1428c534d8a08e3bd233afb052e73d331207a323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "163c873e_1a219c54",
@@ -139,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c60ebd38_fc84aa71",
+        "filename": "go/src/infra/build/siso/build/pprof.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-10T08:46:57Z",
+      "side": 1,
+      "message": "yeah.",
+      "parentUuid": "163c873e_1a219c54",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 0
+      },
+      "revId": "1428c534d8a08e3bd233afb052e73d331207a323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f38aff95_6cbb4f6f",
@@ -152,6 +296,30 @@
       "writtenOn": "2023-03-10T08:38:25Z",
       "side": 1,
       "message": "Why is this public?",
+      "range": {
+        "startLine": 80,
+        "startChar": 22,
+        "endLine": 80,
+        "endChar": 33
+      },
+      "revId": "1428c534d8a08e3bd233afb052e73d331207a323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83da60ab_c9674920",
+        "filename": "go/src/infra/build/siso/build/pprof.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-10T08:46:57Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "f38aff95_6cbb4f6f",
       "range": {
         "startLine": 80,
         "startChar": 22,
