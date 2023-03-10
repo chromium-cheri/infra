@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "919af90e_21d65fbd",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-03-10T22:24:57Z",
+      "side": 1,
+      "message": "my understanding is the `TaskName` determines what actions labpack takes: https://chromium.googlesource.com/codesearch/infra/infra.git/+/HEAD/go/src/infra/cmd/shivas/utils/deploy.go#38\n\nso if i ran this task with `-deploy-builder repair`, it would still run the deploy actions, just in the wrong builder. is that correct? \n\nwondering if we can keep like this (or something similar). currently, all labpack tasks for partners run on a single builder named `labpack`, so we do need some way to schedule it on that builder. if you feel strongly against that, we can refactor our builders for partners to use `deploy`",
+      "parentUuid": "96f6507e_fee96961",
+      "range": {
+        "startLine": 122,
+        "startChar": 2,
+        "endLine": 122,
+        "endChar": 122
+      },
+      "revId": "e2dfa47ba9b3c917ca5ea6540164642bd4fc8095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc058875_66392014",
         "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-09T18:52:02Z",
       "side": 1,
       "message": "wonder if instead of this set we create single struct for ScheduleDeployTask so it will be clear what we pass when we call it. instead create partially data.",
+      "range": {
+        "startLine": 263,
+        "startChar": 17,
+        "endLine": 263,
+        "endChar": 40
+      },
+      "revId": "e2dfa47ba9b3c917ca5ea6540164642bd4fc8095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aede086_c6848251",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-03-10T22:24:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc058875_66392014",
       "range": {
         "startLine": 263,
         "startChar": 17,
