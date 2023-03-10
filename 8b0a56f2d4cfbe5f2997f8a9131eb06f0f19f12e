@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e157f0d1_0db69fcf",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-10T04:51:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3587d66_8d43b2d8",
+      "range": {
+        "startLine": 318,
+        "startChar": 23,
+        "endLine": 318,
+        "endChar": 35
+      },
+      "revId": "8b0a56f2d4cfbe5f2997f8a9131eb06f0f19f12e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "041192ca_32f78c2b",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-03-10T04:12:09Z",
       "side": 1,
       "message": "Can we write like\n```\nif f, ok :\u003d strings.CutPrefix(fname, prefix); ok {\n  return fielpath.Join(cdir, f)\n}\n```\n?",
+      "revId": "8b0a56f2d4cfbe5f2997f8a9131eb06f0f19f12e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87f58ca1_3d6bf801",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-10T04:51:31Z",
+      "side": 1,
+      "message": "Good suggestion. done.",
+      "parentUuid": "041192ca_32f78c2b",
       "revId": "8b0a56f2d4cfbe5f2997f8a9131eb06f0f19f12e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
