@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "faded906_65b17950",
+        "filename": "go/src/infra/libs/skylab/buildbucket/bb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-03-10T20:37:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53c81fd0_3cb32dc5",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 22
+      },
+      "revId": "6bde2e5fc11ae607a0c84b3d5ba2d7c2f1941ae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8ddb433_e5459a2f",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e62aa6c9_d9383f72",
+        "filename": "go/src/infra/libs/skylab/buildbucket/bb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-03-10T20:37:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8ddb433_e5459a2f",
+      "range": {
+        "startLine": 142,
+        "startChar": 1,
+        "endLine": 145,
+        "endChar": 2
+      },
+      "revId": "6bde2e5fc11ae607a0c84b3d5ba2d7c2f1941ae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00d5ef86_8cfc82af",
@@ -77,6 +125,24 @@
       "writtenOn": "2023-03-09T18:57:35Z",
       "side": 1,
       "message": "please update based on recommendations \n```\n// Copyright 2023 The Chromium OS Authors.\n// Use of this source code is governed by a BSD-style license that can be\n// found in the LICENSE file.\n```",
+      "revId": "6bde2e5fc11ae607a0c84b3d5ba2d7c2f1941ae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fba7ece4_01e4644f",
+        "filename": "go/src/infra/libs/skylab/buildbucket/bb_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-03-10T20:37:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00d5ef86_8cfc82af",
       "revId": "6bde2e5fc11ae607a0c84b3d5ba2d7c2f1941ae1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
