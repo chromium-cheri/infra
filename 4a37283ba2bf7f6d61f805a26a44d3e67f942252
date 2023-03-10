@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4fcb062_48616d6b",
+        "filename": "go/src/infra/build/siso/build/pprof.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-10T09:08:34Z",
+      "side": 1,
+      "message": "Do we need to make this public?",
+      "range": {
+        "startLine": 30,
+        "startChar": 22,
+        "endLine": 30,
+        "endChar": 27
+      },
+      "revId": "4a37283ba2bf7f6d61f805a26a44d3e67f942252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e6b9b70_fcfd4dd4",
+        "filename": "go/src/infra/build/siso/build/pprof.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-10T09:08:34Z",
+      "side": 1,
+      "message": "Do we need to make this public?",
+      "range": {
+        "startLine": 47,
+        "startChar": 22,
+        "endLine": 47,
+        "endChar": 25
+      },
+      "revId": "4a37283ba2bf7f6d61f805a26a44d3e67f942252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fff826f_1977cc12",
+        "filename": "go/src/infra/build/siso/build/pprof.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-10T09:08:34Z",
+      "side": 1,
+      "message": "Do we need to make this public?",
+      "range": {
+        "startLine": 80,
+        "startChar": 22,
+        "endLine": 80,
+        "endChar": 33
+      },
+      "revId": "4a37283ba2bf7f6d61f805a26a44d3e67f942252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
