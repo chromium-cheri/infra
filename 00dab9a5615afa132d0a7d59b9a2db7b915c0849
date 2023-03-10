@@ -142,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d64f611_8ede2fd4",
+        "filename": "go/src/infra/build/siso/o11y/trace/span.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-10T04:55:48Z",
+      "side": 1,
+      "message": "Let\u0027s avoid `ctx`, then.\n\nI think `context` is still better than `t`, which was not informative when I was reading the code.",
+      "parentUuid": "e0daa1d0_c2233251",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 8
+      },
+      "revId": "00dab9a5615afa132d0a7d59b9a2db7b915c0849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "671b52f2_d1c83f45",
@@ -367,6 +391,30 @@
       "side": 1,
       "message": "ah, we would want to keep exporter in infra_internal\nand use it with infra/build/siso/o11y/trace, so keep it\nand also keep others that is required for exporter.\n\nPTAL",
       "parentUuid": "7f5a9e9d_3c53b25a",
+      "range": {
+        "startLine": 220,
+        "startChar": 15,
+        "endLine": 220,
+        "endChar": 17
+      },
+      "revId": "00dab9a5615afa132d0a7d59b9a2db7b915c0849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "011efbe7_c96537cc",
+        "filename": "go/src/infra/build/siso/o11y/trace/span.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-10T04:55:48Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "5da244b5_d1e489c7",
       "range": {
         "startLine": 220,
         "startChar": 15,

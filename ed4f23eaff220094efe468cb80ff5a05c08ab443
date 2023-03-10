@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf585edc_0cd14961",
+        "filename": "go/src/infra/build/siso/o11y/trace/span.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-10T04:55:48Z",
+      "side": 1,
+      "message": "Personally, I prefer `timestamppb` to an alias.",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 5
+      },
+      "revId": "ed4f23eaff220094efe468cb80ff5a05c08ab443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
