@@ -69,6 +69,24 @@
       "parentUuid": "1958e588_b5087e0f",
       "revId": "6c94a4e2362ac78eaab6861571a5783c23bb5c86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ef21d11_16326037",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-10T17:00:22Z",
+      "side": 1,
+      "message": "Discussed offline. I will wait and merge conflicts after https://crrev.com/c/4241716 is submitted",
+      "parentUuid": "0f95fa32_2876c2cc",
+      "revId": "6c94a4e2362ac78eaab6861571a5783c23bb5c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
