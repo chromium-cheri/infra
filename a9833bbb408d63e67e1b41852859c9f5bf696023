@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "985ff6d7_0003ae62",
+        "filename": "go/src/infra/build/siso/toolsupport/gccutil/deps.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-10T05:36:48Z",
+      "side": 1,
+      "message": "yeah, it\u0027s for gcc-like compilers.",
+      "parentUuid": "bde69d46_05fcccb8",
+      "range": {
+        "startLine": 21,
+        "startChar": 36,
+        "endLine": 21,
+        "endChar": 39
+      },
+      "revId": "a9833bbb408d63e67e1b41852859c9f5bf696023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b74e1e66_b7e4072f",
@@ -88,6 +112,78 @@
         "startChar": 5,
         "endLine": 52,
         "endChar": 9
+      },
+      "revId": "a9833bbb408d63e67e1b41852859c9f5bf696023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1176cad_25b7f690",
+        "filename": "go/src/infra/build/siso/toolsupport/gccutil/deps.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-10T05:36:48Z",
+      "side": 1,
+      "message": "can we assume gcc is installed?",
+      "parentUuid": "f64d453b_3fe11b99",
+      "range": {
+        "startLine": 52,
+        "startChar": 5,
+        "endLine": 52,
+        "endChar": 9
+      },
+      "revId": "a9833bbb408d63e67e1b41852859c9f5bf696023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e60b75ad_9fa338b2",
+        "filename": "go/src/infra/build/siso/toolsupport/gccutil/deps.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-10T05:36:48Z",
+      "side": 1,
+      "message": "what do you mean?",
+      "parentUuid": "bde6f207_4cb61390",
+      "range": {
+        "startLine": 52,
+        "startChar": 36,
+        "endLine": 52,
+        "endChar": 44
+      },
+      "revId": "a9833bbb408d63e67e1b41852859c9f5bf696023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9a21db4_aad34a93",
+        "filename": "go/src/infra/build/siso/toolsupport/gccutil/deps.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-10T05:36:48Z",
+      "side": 1,
+      "message": "no.\n\nwe may need to handle special case in starlark.\nhttps://user.git.corp.google.com/ukai/gomax/+/refs/heads/main/build/samples/chromium/clang_linux.star#70",
+      "parentUuid": "b74e1e66_b7e4072f",
+      "range": {
+        "startLine": 52,
+        "startChar": 31,
+        "endLine": 52,
+        "endChar": 35
       },
       "revId": "a9833bbb408d63e67e1b41852859c9f5bf696023",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
