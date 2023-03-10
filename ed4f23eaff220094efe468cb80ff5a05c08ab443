@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd9c34a2_6d629581",
+        "filename": "go/src/infra/build/siso/o11y/trace/span.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-10T05:23:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54d703ce_3c9b92b5",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 8
+      },
+      "revId": "ed4f23eaff220094efe468cb80ff5a05c08ab443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7bd2d82_2ca378b2",
@@ -60,6 +84,30 @@
       "writtenOn": "2023-03-10T05:07:56Z",
       "side": 1,
       "message": "Why not readlock?",
+      "range": {
+        "startLine": 59,
+        "startChar": 6,
+        "endLine": 59,
+        "endChar": 10
+      },
+      "revId": "ed4f23eaff220094efe468cb80ff5a05c08ab443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1740faa0_81ff44e9",
+        "filename": "go/src/infra/build/siso/o11y/trace/span.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-10T05:23:13Z",
+      "side": 1,
+      "message": "rwmutex is expensive than mutex.\nhttps://groups.google.com/a/google.com/g/go-nuts/c/4LZ28xOiDzI/m/nzP6sqiNAgAJ",
+      "parentUuid": "c7bd2d82_2ca378b2",
       "range": {
         "startLine": 59,
         "startChar": 6,
@@ -87,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40c3d95e_eb31e730",
+        "filename": "go/src/infra/build/siso/o11y/trace/span.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-10T05:23:13Z",
+      "side": 1,
+      "message": "yeah",
+      "parentUuid": "b8edb6c0_38f18c88",
+      "revId": "ed4f23eaff220094efe468cb80ff5a05c08ab443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d85b9b8e_f4728b31",
@@ -110,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "957233cd_46c04b52",
+        "filename": "go/src/infra/build/siso/o11y/trace/span.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-10T05:23:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d85b9b8e_f4728b31",
+      "range": {
+        "startLine": 280,
+        "startChar": 17,
+        "endLine": 280,
+        "endChar": 28
+      },
+      "revId": "ed4f23eaff220094efe468cb80ff5a05c08ab443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af02e082_5ff05656",
@@ -123,6 +213,30 @@
       "writtenOn": "2023-03-10T05:07:56Z",
       "side": 1,
       "message": "any?",
+      "range": {
+        "startLine": 324,
+        "startChar": 19,
+        "endLine": 324,
+        "endChar": 30
+      },
+      "revId": "ed4f23eaff220094efe468cb80ff5a05c08ab443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d50861e4_54f1bbaf",
+        "filename": "go/src/infra/build/siso/o11y/trace/span.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-10T05:23:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af02e082_5ff05656",
       "range": {
         "startLine": 324,
         "startChar": 19,
