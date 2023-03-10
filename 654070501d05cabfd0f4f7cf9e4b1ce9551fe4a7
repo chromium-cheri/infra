@@ -22,6 +22,29 @@
       },
       "revId": "654070501d05cabfd0f4f7cf9e4b1ce9551fe4a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7b856b6_b42c6cd7",
+        "filename": "go/src/infra/build/siso/scripts/install-protoc-gen-go",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-10T02:48:10Z",
+      "side": 1,
+      "message": "intended?",
+      "range": {
+        "startLine": 9,
+        "startChar": 9,
+        "endLine": 9,
+        "endChar": 16
+      },
+      "revId": "654070501d05cabfd0f4f7cf9e4b1ce9551fe4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
