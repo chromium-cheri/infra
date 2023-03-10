@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8938ed1_4b2f37b3",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-03-10T22:25:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5b7f80f_ed00fb8e",
+      "range": {
+        "startLine": 291,
+        "startChar": 2,
+        "endLine": 292,
+        "endChar": 17
+      },
+      "revId": "9f63f2ee8f0adefe61f423cfb028557f7d5785e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29d6d743_5d1d1a14",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-03-09T18:38:55Z",
       "side": 1,
       "message": "please include that it is scheduling failed.",
+      "range": {
+        "startLine": 293,
+        "startChar": 25,
+        "endLine": 293,
+        "endChar": 31
+      },
+      "revId": "9f63f2ee8f0adefe61f423cfb028557f7d5785e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd814734_6e15dcae",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-03-10T22:25:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29d6d743_5d1d1a14",
       "range": {
         "startLine": 293,
         "startChar": 25,
