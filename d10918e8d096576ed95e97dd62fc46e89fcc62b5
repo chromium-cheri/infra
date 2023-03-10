@@ -199,6 +199,30 @@
       },
       "revId": "d10918e8d096576ed95e97dd62fc46e89fcc62b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fde4f962_944706ca",
+        "filename": "go/src/infra/libs/vmlab/internal/image/cloudsdk/cloudsdk.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-03-10T13:56:36Z",
+      "side": 1,
+      "message": "Is there a reason why we don\u0027t want to move the buildid to the front to eliminate the risk of losing uniqueness now rather than creating a P2 bug to fix it later? It seems that we\u0027re not building the image name in the same order as the release format anyway (e.g. buildtype is moved to the end for the image name).",
+      "parentUuid": "3690fc1f_0dc5700e",
+      "range": {
+        "startLine": 206,
+        "startChar": 2,
+        "endLine": 206,
+        "endChar": 51
+      },
+      "revId": "d10918e8d096576ed95e97dd62fc46e89fcc62b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
