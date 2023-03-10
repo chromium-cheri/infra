@@ -22,6 +22,115 @@
       },
       "revId": "ed4f23eaff220094efe468cb80ff5a05c08ab443",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54d703ce_3c9b92b5",
+        "filename": "go/src/infra/build/siso/o11y/trace/span.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-10T05:07:56Z",
+      "side": 1,
+      "message": "Better to add comment explaining what it is?",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 8
+      },
+      "revId": "ed4f23eaff220094efe468cb80ff5a05c08ab443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7bd2d82_2ca378b2",
+        "filename": "go/src/infra/build/siso/o11y/trace/span.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-10T05:07:56Z",
+      "side": 1,
+      "message": "Why not readlock?",
+      "range": {
+        "startLine": 59,
+        "startChar": 6,
+        "endLine": 59,
+        "endChar": 10
+      },
+      "revId": "ed4f23eaff220094efe468cb80ff5a05c08ab443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8edb6c0_38f18c88",
+        "filename": "go/src/infra/build/siso/o11y/trace/span.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-10T05:07:56Z",
+      "side": 1,
+      "message": "This can be out of lock scope?",
+      "revId": "ed4f23eaff220094efe468cb80ff5a05c08ab443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d85b9b8e_f4728b31",
+        "filename": "go/src/infra/build/siso/o11y/trace/span.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-10T05:07:56Z",
+      "side": 1,
+      "message": "any?",
+      "range": {
+        "startLine": 280,
+        "startChar": 17,
+        "endLine": 280,
+        "endChar": 28
+      },
+      "revId": "ed4f23eaff220094efe468cb80ff5a05c08ab443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af02e082_5ff05656",
+        "filename": "go/src/infra/build/siso/o11y/trace/span.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-10T05:07:56Z",
+      "side": 1,
+      "message": "any?",
+      "range": {
+        "startLine": 324,
+        "startChar": 19,
+        "endLine": 324,
+        "endChar": 30
+      },
+      "revId": "ed4f23eaff220094efe468cb80ff5a05c08ab443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
