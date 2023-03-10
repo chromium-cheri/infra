@@ -50,6 +50,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "99f2193a_7b3759e3",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-10T10:09:52Z",
+      "side": 1,
+      "message": "Remove commented code?",
+      "range": {
+        "startLine": 291,
+        "startChar": 0,
+        "endLine": 293,
+        "endChar": 20
+      },
+      "revId": "f46fbe60c65f331d04b50370a3e01c01bd69d44e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a8b4c89_3410ac03",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-10T10:09:52Z",
+      "side": 1,
+      "message": "When does size and modtime differ but hash match?",
+      "range": {
+        "startLine": 305,
+        "startChar": 0,
+        "endLine": 317,
+        "endChar": 3
+      },
+      "revId": "f46fbe60c65f331d04b50370a3e01c01bd69d44e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c340a32d_1693e19f",
         "filename": "go/src/infra/build/siso/hashfs/fs.go",
         "patchSetId": 5
