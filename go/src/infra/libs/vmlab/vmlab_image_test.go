@@ -7,9 +7,10 @@ package vmlab
 import (
 	"testing"
 
-	"github.com/google/go-cmp/cmp"
 	"infra/libs/vmlab/api"
 	"infra/libs/vmlab/internal/image/cloudsdk"
+
+	"github.com/google/go-cmp/cmp"
 )
 
 func TestNewImageApi_cloudsdk(t *testing.T) {

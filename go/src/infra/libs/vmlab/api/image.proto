@@ -27,4 +27,6 @@ message GceImage {
   }
   // GCS URL of source image to be imported.
   string source = 4;
+  // Original build path of source image.
+  string build_path = 5;
 }

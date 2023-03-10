@@ -7,6 +7,7 @@ package cloudsdk
 import (
 	"context"
 	"reflect"
+	"regexp"
 	"testing"
 	"time"
 
@@ -215,7 +216,7 @@ func TestParseBuildPathInvalid(t *testing.T) {
 }
 
 func TestParseBuildPathAndConvertNameCq(t *testing.T) {
-	buildPath := "betty-arc-r-cq/R108-15164.0.1-71927-8801111609984657185"
+	buildPath := "amd64-generic-cq/R108-15164.0.1-71927-8801111609984657185"
 	info, err := parseBuildPath(buildPath)
 	if err != nil {
 		t.Fatalf("parseBuildPath() error: %v", err)
@@ -223,7 +224,7 @@ func TestParseBuildPathAndConvertNameCq(t *testing.T) {
 
 	expectedInfo := buildInfo{
 		buildType:    "cq",
-		board:        "betty-arc-r",
+		board:        "amd64-generic",
 		milestone:    "108",
 		majorVersion: "15164",
 		minorVersion: "0",
@@ -235,8 +236,8 @@ func TestParseBuildPathAndConvertNameCq(t *testing.T) {
 		t.Errorf("Expected build info: %s, but is actual: %s", expectedInfo, info)
 	}
 
-	actualName := getImageName(*info)
-	expectedName := "betty-arc-r-108-15164-0-1-71927-8801111609984657185-cq"
+	actualName := getImageName(info)
+	expectedName := "amd64-generic-108-8801111609984657185-15164-0-1-71927-cq"
 	if expectedName != actualName {
 		t.Errorf("Expected image name: %s, but is actual: %s", expectedName, actualName)
 	}
@@ -263,8 +264,8 @@ func TestParseBuildPathAndConvertNamePostsubmit(t *testing.T) {
 		t.Errorf("Expected build info: %s, but is actual: %s", expectedInfo, info)
 	}
 
-	actualName := getImageName(*info)
-	expectedName := "betty-pi-arc-113-15376-0-0-79071-8787141177342104481-postsubmit"
+	actualName := getImageName(info)
+	expectedName := "betty-pi-arc-113-8787141177342104481-15376-0-0-79071-postsubmit"
 	if expectedName != actualName {
 		t.Errorf("Expected image name: %s, but is actual: %s", expectedName, actualName)
 	}
@@ -291,8 +292,8 @@ func TestParseBuildPathAndConvertNameRelease(t *testing.T) {
 		t.Errorf("Expected build info: %s, but is actual: %s", expectedInfo, info)
 	}
 
-	actualName := getImageName(*info)
-	expectedName := "betty-arc-r-108-15178-0-0---release"
+	actualName := getImageName(info)
+	expectedName := "betty-arc-r-108--15178-0-0--release"
 	if expectedName != actualName {
 		t.Errorf("Expected image name: %s, but is actual: %s", expectedName, actualName)
 	}
@@ -319,23 +320,62 @@ func TestParseBuildPathAndConvertNameLong(t *testing.T) {
 		t.Errorf("Expected build info: %s, but is actual: %s", expectedInfo, info)
 	}
 
-	actualName := getImageName(*info)
-	expectedName := "betty-arc-r-113-15376-99-99-79071-8787141177342104481-postsubmi"
+	actualName := getImageName(info)
+	expectedName := "betty-arc-r-113-8787141177342104481-15376-99-99-79071-postsubmi"
 	if expectedName != actualName {
 		t.Errorf("Expected image name: %s, but is actual: %s", expectedName, actualName)
 	}
 }
 
-func TestGetImageLabels(t *testing.T) {
+func TestParseBuildPathAndConvertNameInvalid(t *testing.T) {
+	buildPath := "invalid*build#{path}-for_test.gz"
+	info, err := parseBuildPath(buildPath)
+	if err == nil || info != nil {
+		t.Fatalf("parseBuildPath() should not succeed.")
+	}
+
+	actualName := getImageName(info)
+	if len(actualName) != 44 {
+		t.Errorf("Image name does not match expected length: %s", actualName)
+	}
+	re := regexp.MustCompile(`unknown-[a-z0-9-]+`)
+	if !re.MatchString(actualName) {
+		t.Errorf("Image name does not match expected pattern: %s", actualName)
+	}
+}
+
+func TestGetImageLabelsValid(t *testing.T) {
 	actual := getImageLabels(&buildInfo{
 		buildType: "cq",
 		board:     "betty-arc-r",
 		milestone: "100",
-	})
+	}, "build/path")
 	expected := map[string]string{
 		"build-type": "cq",
 		"board":      "betty-arc-r",
 		"milestone":  "100",
+	}
+	if !reflect.DeepEqual(actual, expected) {
+		t.Errorf("Expected labels: %v, but is actual: %v", expected, actual)
+	}
+}
+
+func TestGetImageLabelsInvalid(t *testing.T) {
+	actual := getImageLabels(nil, "invalid@build/(path)-for_test")
+	expected := map[string]string{
+		"build-type": "unknown",
+		"build-path": "invalid_build__path_-for_test",
+	}
+	if !reflect.DeepEqual(actual, expected) {
+		t.Errorf("Expected labels: %v, but is actual: %v", expected, actual)
+	}
+}
+
+func TestGetImageLabelsInvalidLong(t *testing.T) {
+	actual := getImageLabels(nil, "invalid@build/(path)-for_test.looooooooooooooooooooooooooooooong")
+	expected := map[string]string{
+		"build-type": "unknown",
+		"build-path": "invalid_build__path_-for_test_looooooooooooooooooooooooooooooon",
 	}
 	if !reflect.DeepEqual(actual, expected) {
 		t.Errorf("Expected labels: %v, but is actual: %v", expected, actual)
