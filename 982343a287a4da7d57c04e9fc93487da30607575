@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20e99900_9c6e1eea",
+        "filename": "go/src/infra/build/siso/toolsupport/msvcutil/deps.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-10T07:30:51Z",
+      "side": 1,
+      "message": "may localize?",
+      "range": {
+        "startLine": 23,
+        "startChar": 8,
+        "endLine": 23,
+        "endChar": 21
+      },
+      "revId": "982343a287a4da7d57c04e9fc93487da30607575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59ac8a1d_c4ac0a22",
+        "filename": "go/src/infra/build/siso/toolsupport/msvcutil/deps.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-10T07:30:51Z",
+      "side": 1,
+      "message": "This can be local const variable in ParseShowIncludes?",
+      "revId": "982343a287a4da7d57c04e9fc93487da30607575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
