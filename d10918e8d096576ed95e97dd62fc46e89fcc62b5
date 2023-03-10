@@ -62,6 +62,30 @@
       },
       "revId": "d10918e8d096576ed95e97dd62fc46e89fcc62b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "271cd5e4_4063cf22",
+        "filename": "go/src/infra/libs/vmlab/internal/image/cloudsdk/cloudsdk.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1137124
+      },
+      "writtenOn": "2023-03-10T04:13:31Z",
+      "side": 1,
+      "message": "No.\n\nBasically, we have\n\n\u003cBoard\u003e-\u003cBuildType\u003e/R\u003cmilestone\u003e-\u003cMajor\u003e.\u003cMinor\u003e.\u003cPatch\u003e for release.  Board/Type/Major/Minor/Patch already guarnatees the unique.\n\nAnd we have\n\n\u003cBoard\u003e-\u003cBuildType\u003e/R\u003cMilestone\u003e-\u003cMajor\u003e.\u003cMinor\u003e.\u003cPatch\u003e-\u003cSnapshot\u003e-\u003cBuildId\u003e for CQ and postsubmit.\n\nSnapshot increments every 30 minutes.\n\nSo for postsubmit, it can guarantee the uniqueness without BuildId.\n\nBut for CQ, it is the different story. All CQ builds for same boards at ToT kicked within the 30 minutes will have only BuildId being different. Truncating BuildId is literally a hash that may conflict.\n\n\nBased on the board name we have, for now we\u0027re safe that it won\u0027t truncate build number I think. but for long term, we should have some assurance that the truncation doesn\u0027t happen on buildid.",
+      "parentUuid": "d00ef678_d243829d",
+      "range": {
+        "startLine": 206,
+        "startChar": 2,
+        "endLine": 206,
+        "endChar": 51
+      },
+      "revId": "d10918e8d096576ed95e97dd62fc46e89fcc62b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
