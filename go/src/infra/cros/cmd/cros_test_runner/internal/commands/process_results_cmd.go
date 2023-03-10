@@ -96,7 +96,7 @@ func (cmd *ProcessResultsCmd) Execute(ctx context.Context) error {
 
 	// Parse provision info
 	if cmd.ProvisionResp != nil {
-		if cmd.ProvisionResp.GetStatus() == api.InstallResponse_STATUS_OK {
+		if cmd.ProvisionResp.GetStatus() == api.InstallResponse_STATUS_SUCCESS {
 			prejobVerdict = skylab_test_runner.Result_Prejob_Step_VERDICT_PASS
 		} else {
 			prejobVerdict = skylab_test_runner.Result_Prejob_Step_VERDICT_FAIL
