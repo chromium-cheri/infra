@@ -16,6 +16,24 @@
       "message": "No need to use mutext?",
       "revId": "808bcbf2283946afb2564144c97c23b7f26bf348",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b22f0c72_e78e370e",
+        "filename": "go/src/infra/build/siso/o11y/trace/span.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-10T06:48:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e42c703d_55df64c9",
+      "revId": "808bcbf2283946afb2564144c97c23b7f26bf348",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
