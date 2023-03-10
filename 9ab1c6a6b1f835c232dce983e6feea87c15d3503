@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "edfa6423_d0a8a66a",
+        "filename": "go/src/infra/build/siso/build/log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-10T07:59:36Z",
+      "side": 1,
+      "message": "followup https://crrev.com/c/4328555",
+      "parentUuid": "b7f3e288_e60fdb56",
+      "range": {
+        "startLine": 14,
+        "startChar": 20,
+        "endLine": 14,
+        "endChar": 24
+      },
+      "revId": "9ab1c6a6b1f835c232dce983e6feea87c15d3503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0982c06_ea0fc6e6",
