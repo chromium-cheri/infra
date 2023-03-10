@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aa23d1c_284f30bd",
+        "filename": "go/src/infra/build/siso/build/log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-10T07:44:52Z",
+      "side": 1,
+      "message": "hmm, but better to define in builder.go, not here?",
+      "parentUuid": "27916f2a_bf0fb6cf",
+      "range": {
+        "startLine": 14,
+        "startChar": 20,
+        "endLine": 14,
+        "endChar": 24
+      },
+      "revId": "9ab1c6a6b1f835c232dce983e6feea87c15d3503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0982c06_ea0fc6e6",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-03-10T07:39:05Z",
       "side": 1,
       "message": "nit:\nneed to handle if `stepID \u003d\u003d \"\"` case here, too?",
+      "revId": "9ab1c6a6b1f835c232dce983e6feea87c15d3503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8076967_6c1f10eb",
+        "filename": "go/src/infra/build/siso/build/log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-10T07:44:52Z",
+      "side": 1,
+      "message": "unnecessary?\n\nHTTPRequest is set for a step, so it should have stepID.",
+      "parentUuid": "f0982c06_ea0fc6e6",
       "revId": "9ab1c6a6b1f835c232dce983e6feea87c15d3503",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
