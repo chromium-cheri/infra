@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43365f69_a5cf8683",
+        "filename": "go/src/infra/build/siso/build/pprof.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-10T12:06:15Z",
+      "side": 1,
+      "message": "What is the use case for allowing the creation of `tp` with an empty fname? Could we just prohibit this and check for a valid filename in the constructor instead?",
+      "revId": "551027053b03fcaf05e649093b51dfad9c35a345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
