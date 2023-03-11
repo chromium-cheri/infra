@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f62c3f10_d381f061",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2488,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-03-11T01:56:24Z",
+      "side": 1,
+      "message": "You can put spaces around this. It\u0027ll be easier to read that way in my opinion.",
+      "range": {
+        "startLine": 2488,
+        "startChar": 60,
+        "endLine": 2488,
+        "endChar": 62
+      },
+      "revId": "946ee4d12d3cb8d78c89a622696d28c896c80c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
