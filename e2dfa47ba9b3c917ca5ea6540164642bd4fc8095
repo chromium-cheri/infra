@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54c97976_d5de5de2",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-11T00:53:07Z",
+      "side": 1,
+      "message": "we have a few correction here.\n1) prod or latest which can make the name like deploy or deploy-latest\n2) provide direct name will work only for prod and never for latest as latest is adjust the name. if we want to have names hen we need check that used uses prod version always. \n\nI do not have strong hold on this. just try to minimize change anything on the fly. if preference stay to use this flow then please add note like `!do not change!` and open a bug for partner to fix it or correct when MVP done (as i don\u0027t want to block and at the same what to be sure we come back to clean it out before make final product). one if possible solutions is block scheduling in shivas and schedule task by satlab-cli.",
+      "parentUuid": "919af90e_21d65fbd",
+      "range": {
+        "startLine": 122,
+        "startChar": 2,
+        "endLine": 122,
+        "endChar": 122
+      },
+      "revId": "e2dfa47ba9b3c917ca5ea6540164642bd4fc8095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc058875_66392014",
         "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
         "patchSetId": 3
