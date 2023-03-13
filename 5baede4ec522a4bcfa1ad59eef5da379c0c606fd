@@ -160,6 +160,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9994f727_1a0d1b80",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-13T04:07:41Z",
+      "side": 1,
+      "message": "Removed it.",
+      "parentUuid": "f51d874d_e92b01eb",
+      "revId": "5baede4ec522a4bcfa1ad59eef5da379c0c606fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b52e72b_3d10fcc5",

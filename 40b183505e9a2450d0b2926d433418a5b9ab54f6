@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "698c269a_797c8f5f",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-13T04:07:41Z",
+      "side": 1,
+      "message": "cc: @ukai@google.com to clarify.",
+      "parentUuid": "984b1e26_b7622447",
+      "range": {
+        "startLine": 464,
+        "startChar": 5,
+        "endLine": 464,
+        "endChar": 8
+      },
+      "revId": "40b183505e9a2450d0b2926d433418a5b9ab54f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "266418f8_c6979830",
         "filename": "go/src/infra/build/siso/execute/cmd.go",
         "patchSetId": 6
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-13T03:22:28Z",
       "side": 1,
       "message": "What does this mean?",
+      "range": {
+        "startLine": 465,
+        "startChar": 41,
+        "endLine": 465,
+        "endChar": 55
+      },
+      "revId": "40b183505e9a2450d0b2926d433418a5b9ab54f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc30ab3a_72624094",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-13T04:07:41Z",
+      "side": 1,
+      "message": "cc: @ukai@google.com to clarify.",
+      "parentUuid": "266418f8_c6979830",
       "range": {
         "startLine": 465,
         "startChar": 41,
