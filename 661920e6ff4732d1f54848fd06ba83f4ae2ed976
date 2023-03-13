@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e31e5339_1351ba80",
+        "filename": "go/src/infra/build/siso/build/stats.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-13T03:05:41Z",
+      "side": 1,
+      "message": "Curious why only `skipped` returns the value, only for consistency reasons. I don\u0027t see it as being an actual problem",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 30
+      },
+      "revId": "661920e6ff4732d1f54848fd06ba83f4ae2ed976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57fca29a_0cc44004",
+        "filename": "go/src/infra/build/siso/build/stats.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-13T03:05:41Z",
+      "side": 1,
+      "message": "Curious why the internal -\u003e public design.",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 1
+      },
+      "revId": "661920e6ff4732d1f54848fd06ba83f4ae2ed976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
