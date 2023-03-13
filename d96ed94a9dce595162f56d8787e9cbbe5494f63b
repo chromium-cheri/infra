@@ -46,6 +46,30 @@
       },
       "revId": "d96ed94a9dce595162f56d8787e9cbbe5494f63b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "870f8576_f1b4caaa",
+        "filename": "go/src/infra/build/siso/build/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-13T07:49:36Z",
+      "side": 1,
+      "message": "Yeah, I just tried Takuto\u0027s idea and unfortunately got this:\n\nInvalid operation: int64(secs*1e9) * time.Nanosecond (mismatched types int64 and Duration)",
+      "parentUuid": "a28f8114_1e514e80",
+      "range": {
+        "startLine": 31,
+        "startChar": 21,
+        "endLine": 31,
+        "endChar": 53
+      },
+      "revId": "d96ed94a9dce595162f56d8787e9cbbe5494f63b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
