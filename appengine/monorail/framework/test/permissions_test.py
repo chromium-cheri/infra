@@ -1197,6 +1197,41 @@ class RestrictionLabelsTest(unittest.TestCase):
         ['restrict-view-core', 'restrict-editissue-goldmembers'],
         permissions.GetRestrictions(art))
 
+  def testGetRestrictions_IgnoredLabelsSpecified(self):
+    """We can return restiction labels related to the given ignored labels."""
+    art = fake.MakeTestIssue(
+        789, 1, self.ORIG_SUMMARY, 'New', 0, labels=self.ORIG_LABELS)
+    self.assertEqual(
+        [],
+        permissions.GetRestrictions(art, ignored_labels=['restrict-view-core']))
+
+    art = fake.MakeTestIssue(
+        789,
+        1,
+        self.ORIG_SUMMARY,
+        'New',
+        0,
+        labels=[
+            'Restrict-View-Core', 'Hot', 'Restrict-EditIssue-Commit',
+            'Restrict-EditIssue-Core'
+        ])
+    self.assertEqual(
+        ['restrict-editissue-commit', 'restrict-editissue-core'],
+        permissions.GetRestrictions(art, ignored_labels=['restrict-view-core']))
+    self.assertEqual(
+        ['restrict-editissue-commit'],
+        permissions.GetRestrictions(
+            art,
+            ignored_labels=['restrict-view-core', 'restrict-editissue-core']))
+    self.assertEqual(
+        [],
+        permissions.GetRestrictions(
+            art,
+            ignored_labels=[
+                'restrict-view-core', 'restrict-editissue-core',
+                'restrict-editissue-commit'
+            ]))
+
 
 REPORTER_ID = 111
 OWNER_ID = 222

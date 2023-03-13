@@ -1273,7 +1273,20 @@ class WorkEnv(object):
     self._AssertPermInIssue(issue, permissions.DELETE_ISSUE)
     self._AssertPermInProject(permissions.EDIT_ISSUE, target_project)
 
-    if permissions.GetRestrictions(issue):
+    # Projects allowed to move issues between certain restricted labels.
+    allowed_project_names = ['chromium', 'webrtc']
+    allowed_labels = []
+
+    # Issues with allowed labels may move between allowed projects.
+    # Context: https://crbug.com/monorail/11894
+    if (target_project.project_name.lower()
+        in allowed_project_names) and (issue.project_name.lower()
+                                       in allowed_project_names):
+      allowed_labels = [
+          'restrict-view-securityteam', 'restrict-view-securitynotify'
+      ]
+
+    if permissions.GetRestrictions(issue, ignored_labels=allowed_labels):
       raise exceptions.InputException(
           'Issues with Restrict labels are not allowed to be moved')
 
