@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "975b1b27_1e793d97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-03-13T15:07:54Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "d070e20db937303b90a3cee5a3c8db754762ef94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faf0aa2e_ab2e7c0a",
+        "filename": "go/src/infra/libs/skylab/common/heuristics/heuristics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-03-13T15:07:54Z",
+      "side": 1,
+      "message": "I understand this was from the suspicious name func but just curious where was the suffix \u0027.cros\u0027 from?",
+      "range": {
+        "startLine": 65,
+        "startChar": 33,
+        "endLine": 65,
+        "endChar": 38
+      },
+      "revId": "d070e20db937303b90a3cee5a3c8db754762ef94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

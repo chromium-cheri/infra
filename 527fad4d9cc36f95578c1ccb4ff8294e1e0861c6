@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "854b27f7_e28e6e17",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/cmdlib/cmdlib.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-03-13T15:07:54Z",
+      "side": 0,
+      "message": "I like the function name \u0027suspicious\u0027 hostname.",
+      "range": {
+        "startLine": 69,
+        "startChar": 3,
+        "endLine": 69,
+        "endChar": 24
+      },
+      "revId": "527fad4d9cc36f95578c1ccb4ff8294e1e0861c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00e5c507_b3545c70",
+        "filename": "go/src/infra/libs/swarming/task_creator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-03-13T15:07:54Z",
+      "side": 0,
+      "message": "ReserveDUT, LegacyRepairTask, VerifyTask, LegacyAuditTask, repairVerifyTaskRequest are all replaced by PARIS right? otherwise we would need to update dutNameToBotID? Feel like task_create.go can be a separate CL if we are just removing the unused code.",
+      "revId": "527fad4d9cc36f95578c1ccb4ff8294e1e0861c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
