@@ -57,6 +57,24 @@
       "parentUuid": "59ac8a1d_c4ac0a22",
       "revId": "982343a287a4da7d57c04e9fc93487da30607575",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fd53599_f852ed12",
+        "filename": "go/src/infra/build/siso/toolsupport/msvcutil/deps.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-13T04:26:41Z",
+      "side": 1,
+      "message": "I think that is reasonable when this is used in muliple functions. But if this is used only from ParseShowIncludes, I feel having nallower scope for variable is more easy to read.",
+      "parentUuid": "c0ff3e3d_327d00fa",
+      "revId": "982343a287a4da7d57c04e9fc93487da30607575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
