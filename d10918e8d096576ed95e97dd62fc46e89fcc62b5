@@ -247,6 +247,30 @@
       },
       "revId": "d10918e8d096576ed95e97dd62fc46e89fcc62b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "994de8be_02312e95",
+        "filename": "go/src/infra/libs/vmlab/internal/image/cloudsdk/cloudsdk.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-03-13T17:12:24Z",
+      "side": 1,
+      "message": "Sure, wasn\u0027t very concerned about which CL fixes the issue so it should be fine handling it in another CL as long as we don\u0027t create long-term tech debt for easy to fix issues like this.",
+      "parentUuid": "9cb740c0_b88ed282",
+      "range": {
+        "startLine": 206,
+        "startChar": 2,
+        "endLine": 206,
+        "endChar": 51
+      },
+      "revId": "d10918e8d096576ed95e97dd62fc46e89fcc62b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
