@@ -71,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef1c8dbd_3cfdd622",
+        "filename": "go/src/infra/build/siso/build/stats.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-13T03:52:39Z",
+      "side": 1,
+      "message": "download/upload bytes are counted by iometrics.",
+      "parentUuid": "9a1854cd_2714590d",
+      "range": {
+        "startLine": 106,
+        "startChar": 1,
+        "endLine": 106,
+        "endChar": 6
+      },
+      "revId": "661920e6ff4732d1f54848fd06ba83f4ae2ed976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "57fca29a_0cc44004",
