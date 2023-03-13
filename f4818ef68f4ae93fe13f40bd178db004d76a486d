@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c520cf5f_4baf4796",
+        "filename": "go/src/infra/build/siso/build/experiments.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-13T06:02:26Z",
+      "side": 1,
+      "message": "what is hint?",
+      "range": {
+        "startLine": 17,
+        "startChar": 21,
+        "endLine": 17,
+        "endChar": 25
+      },
+      "revId": "f4818ef68f4ae93fe13f40bd178db004d76a486d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1cfb5a9_d10d2933",
+        "filename": "go/src/infra/build/siso/build/experiments.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-13T06:02:26Z",
+      "side": 1,
+      "message": "pre allocate?",
+      "revId": "f4818ef68f4ae93fe13f40bd178db004d76a486d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
