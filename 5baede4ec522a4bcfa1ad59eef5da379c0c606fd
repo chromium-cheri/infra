@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a83ae8f_e8565c7b",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-13T02:43:37Z",
+      "side": 1,
+      "message": "added a comment.",
+      "parentUuid": "17f3e7d0_95c47f25",
+      "revId": "5baede4ec522a4bcfa1ad59eef5da379c0c606fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c756263e_28cdf92f",
@@ -90,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4da30c8e_e5b2cb45",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-13T02:43:37Z",
+      "side": 1,
+      "message": "Does it come from `command_prefix` from the configs?",
+      "parentUuid": "b17703e9_5aebf854",
+      "revId": "5baede4ec522a4bcfa1ad59eef5da379c0c606fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6b52e72b_3d10fcc5",
         "filename": "go/src/infra/build/siso/execute/cmd.go",
         "patchSetId": 4
@@ -101,6 +137,30 @@
       "writtenOn": "2023-03-10T09:05:48Z",
       "side": 1,
       "message": "Do we need this temporal variable here?",
+      "range": {
+        "startLine": 278,
+        "startChar": 1,
+        "endLine": 278,
+        "endChar": 13
+      },
+      "revId": "5baede4ec522a4bcfa1ad59eef5da379c0c606fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0c8c340_5bb054b6",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-13T02:43:37Z",
+      "side": 1,
+      "message": "Removed it.",
+      "parentUuid": "6b52e72b_3d10fcc5",
       "range": {
         "startLine": 278,
         "startChar": 1,
@@ -147,6 +207,54 @@
       "writtenOn": "2023-03-10T09:05:48Z",
       "side": 1,
       "message": "properties?",
+      "range": {
+        "startLine": 413,
+        "startChar": 51,
+        "endLine": 413,
+        "endChar": 53
+      },
+      "revId": "5baede4ec522a4bcfa1ad59eef5da379c0c606fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57588fa0_615e10ff",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-13T02:43:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a38973c6_06534b2e",
+      "range": {
+        "startLine": 413,
+        "startChar": 34,
+        "endLine": 413,
+        "endChar": 42
+      },
+      "revId": "5baede4ec522a4bcfa1ad59eef5da379c0c606fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9653765_4059224f",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-13T02:43:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f80b77f_3be08071",
       "range": {
         "startLine": 413,
         "startChar": 51,
@@ -204,6 +312,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fb7d3d3_03fed467",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-13T02:43:37Z",
+      "side": 1,
+      "message": "\u003e remoteExecutionPlatform \n\nRenamed it.\n\n\u003e it was func platformProperty ?\n\nI changed the name because the both `c.Platform` and `rpb.Platform` are platform.",
+      "parentUuid": "3cee852b_c42a434d",
+      "range": {
+        "startLine": 414,
+        "startChar": 14,
+        "endLine": 414,
+        "endChar": 24
+      },
+      "revId": "5baede4ec522a4bcfa1ad59eef5da379c0c606fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "555a4374_f700616b",
@@ -217,6 +349,24 @@
       "writtenOn": "2023-03-10T09:05:48Z",
       "side": 1,
       "message": "preallocate?",
+      "revId": "5baede4ec522a4bcfa1ad59eef5da379c0c606fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dafbfda_180f16ab",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-13T02:43:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "555a4374_f700616b",
       "revId": "5baede4ec522a4bcfa1ad59eef5da379c0c606fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
