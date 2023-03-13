@@ -63,6 +63,23 @@
       },
       "revId": "f9a945c860d0625ddabfdd6eb881ecdf2c5d39b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a53736cd_0ab23439",
+        "filename": "go/src/infra/build/siso/build/symtab.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-13T04:52:01Z",
+      "side": 1,
+      "message": "Better to comment what is key/value of this map?",
+      "revId": "f9a945c860d0625ddabfdd6eb881ecdf2c5d39b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
