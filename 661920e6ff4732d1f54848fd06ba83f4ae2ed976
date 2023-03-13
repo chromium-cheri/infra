@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a1854cd_2714590d",
+        "filename": "go/src/infra/build/siso/build/stats.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-13T03:49:39Z",
+      "side": 1,
+      "message": "You\u0027re right, but I think we could still easily rename it at that point.\n\n@ukai@google.com Or is this struct saved to some persistent storage including field names?",
+      "parentUuid": "e632460c_b93a7d07",
+      "range": {
+        "startLine": 106,
+        "startChar": 1,
+        "endLine": 106,
+        "endChar": 6
+      },
+      "revId": "661920e6ff4732d1f54848fd06ba83f4ae2ed976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "57fca29a_0cc44004",
