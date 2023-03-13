@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "005112f9_4a3a789e",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-13T05:37:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e95dcfc_bf0879ce",
+      "range": {
+        "startLine": 21,
+        "startChar": 10,
+        "endLine": 21,
+        "endChar": 11
+      },
+      "revId": "551027053b03fcaf05e649093b51dfad9c35a345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43365f69_a5cf8683",
@@ -73,6 +97,24 @@
       "side": 1,
       "message": "If fname can be empty, better to leave comment about that at least?",
       "parentUuid": "059818af_376626ca",
+      "revId": "551027053b03fcaf05e649093b51dfad9c35a345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40933771_1cbb0a36",
+        "filename": "go/src/infra/build/siso/build/pprof.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-13T05:37:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5bafbc8_e9a4a193",
       "revId": "551027053b03fcaf05e649093b51dfad9c35a345",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
