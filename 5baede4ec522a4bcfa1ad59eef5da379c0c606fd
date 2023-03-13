@@ -126,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "49ca9dad_eb7e27cc",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-13T03:07:43Z",
+      "side": 1,
+      "message": "ah, it will be used for python cross steps, but not yet.",
+      "parentUuid": "4da30c8e_e5b2cb45",
+      "revId": "5baede4ec522a4bcfa1ad59eef5da379c0c606fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6b52e72b_3d10fcc5",
         "filename": "go/src/infra/build/siso/execute/cmd.go",
         "patchSetId": 4
