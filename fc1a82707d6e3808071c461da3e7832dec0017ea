@@ -1,0 +1,242 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3233bcee_4cef68f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-03-13T20:31:59Z",
+      "side": 1,
+      "message": "i dont think its fair to block on this since the whole codebase has some problems with testing, and we are taking on tech debt in other areas for sfp already, but i really strongly would encourage you to add tests. otherwise, tests wont be added, and releases to partners will be stressful every time we do it\n\ni think if you refactor, it will be easy enough to test. i would make bbClient and moblab api clients in `innerRun`. then, pass those as parameters to a `innerRunWithClients` method that does the actual logic of staging/kick off bb build. you can then test `innerRunWithClients` with fake clients very easily\n\nif that is too big a lift, i would suggest adding some token tests wherever you can. that way there is still something in place, which gets the ball rolling for future changes",
+      "revId": "fc1a82707d6e3808071c461da3e7832dec0017ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31b5e1d7_ce8b1740",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-03-13T20:31:59Z",
+      "side": 1,
+      "message": "nit, imports should be in three blocks\n\n```\nbuilt in\n\nthird party\n\nour code\n```",
+      "revId": "fc1a82707d6e3808071c461da3e7832dec0017ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffcf7354_179c7985",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-03-13T20:31:59Z",
+      "side": 1,
+      "message": "nit: `GCS_BUCKET_PATH` isnt true if its just the name of the bucket, we should either rename it `GCS_BUCKET_NAME` or store the `gs://` prefix",
+      "revId": "fc1a82707d6e3808071c461da3e7832dec0017ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0af1539_20cb8e09",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-03-13T20:31:59Z",
+      "side": 1,
+      "message": "check err vals of both of these functions",
+      "revId": "fc1a82707d6e3808071c461da3e7832dec0017ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bac6f06_572adf58",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-03-13T20:31:59Z",
+      "side": 1,
+      "message": "dont need this",
+      "revId": "fc1a82707d6e3808071c461da3e7832dec0017ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1ee1b50_9bb03c4e",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-03-13T20:31:59Z",
+      "side": 1,
+      "message": "should check err here",
+      "revId": "fc1a82707d6e3808071c461da3e7832dec0017ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae078da7_940204ef",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-03-13T20:31:59Z",
+      "side": 1,
+      "message": "nit: kill this",
+      "revId": "fc1a82707d6e3808071c461da3e7832dec0017ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbd408a0_66b98e69",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-03-13T20:31:59Z",
+      "side": 1,
+      "message": "id prefer returning an empty string here. annotate the err with any context you want to add\n\nedit: actually, you dont use these return values at all. can we get rid of the string return?",
+      "revId": "fc1a82707d6e3808071c461da3e7832dec0017ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cea4489_e879fc4e",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_flags.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-03-13T20:31:59Z",
+      "side": 1,
+      "message": "if i read correctly, this is not used yet. lets kill it and add that functionality in a separate CL",
+      "revId": "fc1a82707d6e3808071c461da3e7832dec0017ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b777cf0b_de939cce",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/pkg/google.golang.org/google/chromeos/moblab/build_client.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-03-13T20:31:59Z",
+      "side": 1,
+      "message": "how did you get this code here? im worried if its copy pasted, updating it will be a pain. i know we automatically copy protos a lot around infra/infra so im wondering if we can use some solution without a lot of trouble",
+      "revId": "fc1a82707d6e3808071c461da3e7832dec0017ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5a63273_c1d9ebdf",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/subcmds/run.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-03-13T20:31:59Z",
+      "side": 1,
+      "message": "nit, 2023 and i think this text has changed\n\n```\n// Copyright 2023 The Chromium Authors\n// Use of this source code is governed by a BSD-style license that can be\n// found in the LICENSE file.\n```",
+      "revId": "fc1a82707d6e3808071c461da3e7832dec0017ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a97ba3b1_0ccdf0fd",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/subcmds/run.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-03-13T20:31:59Z",
+      "side": 1,
+      "message": "same, copy poaste",
+      "revId": "fc1a82707d6e3808071c461da3e7832dec0017ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc5f0da2_a2992ec3",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/subcmds/run.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-03-13T20:31:59Z",
+      "side": 1,
+      "message": "nit, copy paste :p",
+      "revId": "fc1a82707d6e3808071c461da3e7832dec0017ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4373659b_22f87b49",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/subcmds/run.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-03-13T20:31:59Z",
+      "side": 1,
+      "message": "same. references delete",
+      "revId": "fc1a82707d6e3808071c461da3e7832dec0017ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
