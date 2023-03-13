@@ -16,6 +16,24 @@
       "message": "What is the use case for allowing the creation of `tp` with an empty fname? Could we just prohibit this and check for a valid filename in the constructor instead?",
       "revId": "551027053b03fcaf05e649093b51dfad9c35a345",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "059818af_376626ca",
+        "filename": "go/src/infra/build/siso/build/pprof.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-13T04:47:41Z",
+      "side": 1,
+      "message": "in this case, we need to check whether *tracePprof is available every point when we want to add trace?",
+      "parentUuid": "43365f69_a5cf8683",
+      "revId": "551027053b03fcaf05e649093b51dfad9c35a345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
