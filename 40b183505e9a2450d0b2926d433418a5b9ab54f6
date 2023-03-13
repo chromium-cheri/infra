@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ae3f8a5c_40f0044b",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-13T04:25:13Z",
+      "side": 1,
+      "message": "yeah. \nhttps://github.com/bazelbuild/remote-apis/blob/main/build/bazel/remote/execution/v2/remote_execution.proto#L592",
+      "parentUuid": "698c269a_797c8f5f",
+      "range": {
+        "startLine": 464,
+        "startChar": 5,
+        "endLine": 464,
+        "endChar": 8
+      },
+      "revId": "40b183505e9a2450d0b2926d433418a5b9ab54f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "266418f8_c6979830",
         "filename": "go/src/infra/build/siso/execute/cmd.go",
         "patchSetId": 6
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "cc: @ukai@google.com to clarify.",
       "parentUuid": "266418f8_c6979830",
+      "range": {
+        "startLine": 465,
+        "startChar": 41,
+        "endLine": 465,
+        "endChar": 55
+      },
+      "revId": "40b183505e9a2450d0b2926d433418a5b9ab54f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7be05108_5b025992",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-13T04:25:13Z",
+      "side": 1,
+      "message": "https://github.com/bazelbuild/remote-apis/blob/main/build/bazel/remote/execution/v2/remote_execution.proto#L661",
+      "parentUuid": "bc30ab3a_72624094",
       "range": {
         "startLine": 465,
         "startChar": 41,
