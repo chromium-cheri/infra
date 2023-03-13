@@ -70,6 +70,30 @@
       },
       "revId": "d96ed94a9dce595162f56d8787e9cbbe5494f63b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed6df109_9369cf63",
+        "filename": "go/src/infra/build/siso/build/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-13T07:50:29Z",
+      "side": 1,
+      "message": "Ah, I see. Then can we write `time.Duration(secs * 1e9) * time.Nanosecond` like\nhttps://pkg.go.dev/time#:~:text\u003dfmt.Print(time.Duration(seconds)*time.Second)%20//%20prints%2010s\n?",
+      "parentUuid": "a28f8114_1e514e80",
+      "range": {
+        "startLine": 31,
+        "startChar": 21,
+        "endLine": 31,
+        "endChar": 53
+      },
+      "revId": "d96ed94a9dce595162f56d8787e9cbbe5494f63b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
