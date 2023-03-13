@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bb297ce_3c31416c",
+        "filename": "go/src/infra/cmd/vmlab/internal/cmd/imagecmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-13T15:39:06Z",
+      "side": 1,
+      "message": "nit: provide an example here or in ShortDesc (line 21) to make the prompt new user friendly.",
+      "range": {
+        "startLine": 36,
+        "startChar": 46,
+        "endLine": 36,
+        "endChar": 70
+      },
+      "revId": "0126e0bae55da33c415645c5e0fcf02c4f09c27e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e14c7e8_7b2155b5",
+        "filename": "go/src/infra/cmd/vmlab/internal/cmd/imagecmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-13T15:39:06Z",
+      "side": 1,
+      "message": "nit: mention default value in prompt.",
+      "range": {
+        "startLine": 37,
+        "startChar": 36,
+        "endLine": 37,
+        "endChar": 70
+      },
+      "revId": "0126e0bae55da33c415645c5e0fcf02c4f09c27e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
