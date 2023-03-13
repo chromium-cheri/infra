@@ -119,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ffe8c2f_f8b9fd48",
+        "filename": "go/src/infra/libs/vmlab/internal/image/cloudsdk/cloudsdk.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-03-13T16:43:23Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "34a1c933_9cb85f7c",
+      "range": {
+        "startLine": 209,
+        "startChar": 22,
+        "endLine": 209,
+        "endChar": 38
+      },
+      "revId": "ac4d71de939dd6be9919ecb1132a1267afdb7b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f95b26eb_13cacccd",
