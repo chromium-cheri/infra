@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4592b4de_047e5ab6",
+        "filename": "go/src/infra/libs/vmlab/internal/image/cloudsdk/cloudsdk.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-13T17:01:33Z",
+      "side": 1,
+      "message": "nit: add a bit explanation on why md5 is used here.",
+      "range": {
+        "startLine": 207,
+        "startChar": 42,
+        "endLine": 207,
+        "endChar": 56
+      },
+      "revId": "7b219e4137fb3f3abffc0286bb9bca1c91b067cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b2245d4_3dc2e8ec",
+        "filename": "go/src/infra/libs/vmlab/internal/image/cloudsdk/cloudsdk.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-13T17:01:33Z",
+      "side": 1,
+      "message": "Thank you! I have learned new techniques! :)",
+      "range": {
+        "startLine": 225,
+        "startChar": 1,
+        "endLine": 227,
+        "endChar": 48
+      },
+      "revId": "7b219e4137fb3f3abffc0286bb9bca1c91b067cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

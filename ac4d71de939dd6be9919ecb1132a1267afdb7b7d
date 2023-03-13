@@ -143,6 +143,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c83ccf5_b5128cf5",
+        "filename": "go/src/infra/libs/vmlab/internal/image/cloudsdk/cloudsdk.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-13T17:01:33Z",
+      "side": 1,
+      "message": "Awesome, thanks Yi!\nTheoretically there could be hash collisions, but I think it is good enough for our use case.",
+      "parentUuid": "5ffe8c2f_f8b9fd48",
+      "range": {
+        "startLine": 209,
+        "startChar": 22,
+        "endLine": 209,
+        "endChar": 38
+      },
+      "revId": "ac4d71de939dd6be9919ecb1132a1267afdb7b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f95b26eb_13cacccd",
