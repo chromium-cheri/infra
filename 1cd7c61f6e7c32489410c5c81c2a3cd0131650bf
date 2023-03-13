@@ -62,6 +62,30 @@
       },
       "revId": "1cd7c61f6e7c32489410c5c81c2a3cd0131650bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7f739f1_c917af8e",
+        "filename": "go/src/infra/build/siso/build/symtab.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-13T07:29:43Z",
+      "side": 1,
+      "message": "string may be substring of large string.\nif it is used as intern value, the large string would be kept in memory\n?",
+      "parentUuid": "0795b39f_342e636a",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 17
+      },
+      "revId": "1cd7c61f6e7c32489410c5c81c2a3cd0131650bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
