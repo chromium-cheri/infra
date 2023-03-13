@@ -11,4 +11,18 @@ create {
   }
 }
 
+create {
+  platform_re: "win.*"
+  source {
+    script { name: "fetch_win.py" }
+    unpack_archive: false
+    patch_version: "chromium.5"
+  }
+  build {
+    tool: "tools/cmake"
+    dep: "static_libs/openssl"
+    install: "install_win.py"
+  }
+}
+
 upload { pkg_prefix: "tools" }
