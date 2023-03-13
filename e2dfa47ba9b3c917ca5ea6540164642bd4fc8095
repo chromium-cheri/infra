@@ -166,6 +166,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "915287bc_ace15dde",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-03-13T14:34:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab8c4c08_988d6b5a",
+      "range": {
+        "startLine": 153,
+        "startChar": 2,
+        "endLine": 153,
+        "endChar": 122
+      },
+      "revId": "e2dfa47ba9b3c917ca5ea6540164642bd4fc8095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6733293f_a9b8bd37",
@@ -179,6 +203,30 @@
       "writtenOn": "2023-03-09T18:52:02Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 122
+      },
+      "revId": "e2dfa47ba9b3c917ca5ea6540164642bd4fc8095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "092ea317_75f0179b",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/labstation/add_labstation.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-03-13T14:34:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6733293f_a9b8bd37",
       "range": {
         "startLine": 82,
         "startChar": 2,
