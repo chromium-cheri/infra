@@ -223,6 +223,30 @@
       },
       "revId": "d10918e8d096576ed95e97dd62fc46e89fcc62b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cb740c0_b88ed282",
+        "filename": "go/src/infra/libs/vmlab/internal/image/cloudsdk/cloudsdk.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1368301
+      },
+      "writtenOn": "2023-03-13T06:45:32Z",
+      "side": 1,
+      "message": "There are several non-critical issues from discussions in this CL. Since this is not in production yet, I think it\u0027s better starting a separate thread (CL) so that this one doesn\u0027t grow endlessly and we can make progress steadily. The priority on that bug really doesn\u0027t matter as we are starting another discussion immediately as you already see.",
+      "parentUuid": "fde4f962_944706ca",
+      "range": {
+        "startLine": 206,
+        "startChar": 2,
+        "endLine": 206,
+        "endChar": 51
+      },
+      "revId": "d10918e8d096576ed95e97dd62fc46e89fcc62b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
