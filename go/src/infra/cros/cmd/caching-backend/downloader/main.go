@@ -35,6 +35,7 @@ import (
 	"log"
 	"net/http"
 	"net/http/pprof"
+	"os"
 	"path/filepath"
 	"strconv"
 	"strings"
@@ -47,6 +48,14 @@ import (
 	"go.chromium.org/luci/common/tsmon/metric"
 	"go.chromium.org/luci/common/tsmon/target"
 	"go.chromium.org/luci/common/tsmon/types"
+	"go.opentelemetry.io/otel"
+	"go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc"
+	"go.opentelemetry.io/otel/exporters/stdout/stdouttrace"
+	"go.opentelemetry.io/otel/sdk/resource"
+	sdktrace "go.opentelemetry.io/otel/sdk/trace"
+	semconv "go.opentelemetry.io/otel/semconv/v1.4.0"
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/credentials/insecure"
 )
 
 var (
@@ -57,6 +66,7 @@ var (
 	clientRotationPeriod = flag.Duration("client-rotation-period", 24*time.Hour, "The time duration before rotating to new storage client.")
 	tsmonEndpoint        = flag.String("tsmon-endpoint", "", "URL (including file://, https://, // pubsub://project/topic) to post monitoring metrics to.")
 	tsmonCredentialPath  = flag.String("tsmon-credential", "", "The credentail file for tsmon client")
+	traceEndpoint        = flag.String("trace-endpoint", "", "URL (including file://, http)to post trace logs to.")
 )
 
 type archiveServer struct {
@@ -89,6 +99,15 @@ func innerMain() error {
 	}
 	defer metricsShutdown(ctx)
 
+	tp, err := newTracerProvider(ctx, *traceEndpoint)
+	if err != nil {
+		log.Printf("tracer provider error: %s", err)
+	} else {
+		defer tp.Shutdown(ctx)
+		log.Printf("Starting posting trace to %s", *traceEndpoint)
+		otel.SetTracerProvider(tp)
+	}
+
 	c := &archiveServer{
 		gsClient:       gsClient,
 		cacheServerURL: *cacheServerURL,
@@ -115,6 +134,73 @@ func innerMain() error {
 	}
 	<-idleConnsClosed
 	return err
+}
+
+func newConsoleExporter(pth string) (sdktrace.SpanExporter, error) {
+	w, err := os.Create(pth)
+	if err != nil {
+		return nil, err
+	}
+	exp, err := stdouttrace.New(
+		stdouttrace.WithWriter(w),
+		stdouttrace.WithPrettyPrint(),
+		stdouttrace.WithoutTimestamps(),
+	)
+	if err != nil {
+		w.Close()
+		return nil, err
+	}
+	return exp, nil
+}
+
+// newGRPCExporter returns a gRPC exporter.
+func newGRPCExporter(ctx context.Context, target string) (sdktrace.SpanExporter, error) {
+	conn, err := grpc.DialContext(ctx, target,
+		// Connection is not secured.
+		grpc.WithTransportCredentials(insecure.NewCredentials()),
+		grpc.WithBlock(),
+	)
+	if err != nil {
+		return nil, err
+	}
+	return otlptracegrpc.New(ctx, otlptracegrpc.WithGRPCConn(conn))
+}
+
+// newTraceProvider returns trace provider with given endpoint.
+// endpoint can be a file:// or http link.
+func newTracerProvider(ctx context.Context, endpoint string) (*sdktrace.TracerProvider, error) {
+	r := newResource(ctx)
+	var err error
+	var exp sdktrace.SpanExporter
+	if strings.HasPrefix(endpoint, "file://") {
+		exp, err = newConsoleExporter(endpoint[7:])
+	} else if strings.HasPrefix(endpoint, "http") {
+		exp, err = newGRPCExporter(ctx, endpoint)
+	} else {
+		err = fmt.Errorf("Unsupported endpoint format %s", endpoint)
+	}
+	if err != nil {
+		return nil, err
+	}
+	return sdktrace.NewTracerProvider(
+		sdktrace.WithBatcher(exp),
+		sdktrace.WithResource(r),
+		sdktrace.WithSampler(sdktrace.ParentBased(sdktrace.TraceIDRatioBased(0.5))),
+	), nil
+}
+
+// newResource creates a new cache-downloader otel resource.
+func newResource(ctx context.Context) *resource.Resource {
+	// This should never error.
+	// Even if it does, try to keep running normally.
+	r, _ := resource.New(
+		ctx,
+		resource.WithTelemetrySDK(),
+		resource.WithAttributes(
+			semconv.ServiceNameKey.String("cache-downloader"),
+		),
+	)
+	return r
 }
 
 // rotateClient updates client every rotationPeriod. It loads credPath file.
