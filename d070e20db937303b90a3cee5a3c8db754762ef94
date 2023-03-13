@@ -39,6 +39,30 @@
       },
       "revId": "d070e20db937303b90a3cee5a3c8db754762ef94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fd5fbe7_af1033fc",
+        "filename": "go/src/infra/libs/skylab/common/heuristics/heuristics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-03-13T17:24:22Z",
+      "side": 1,
+      "message": "I don\u0027t know actually but I guess it can come from end users... pass a hostname.cros as the actual host.",
+      "parentUuid": "faf0aa2e_ab2e7c0a",
+      "range": {
+        "startLine": 65,
+        "startChar": 33,
+        "endLine": 65,
+        "endChar": 38
+      },
+      "revId": "d070e20db937303b90a3cee5a3c8db754762ef94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
