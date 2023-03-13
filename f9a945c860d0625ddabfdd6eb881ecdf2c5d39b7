@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7fe132a7_ee2ab30a",
+        "filename": "go/src/infra/build/siso/build/path.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-13T08:35:23Z",
+      "side": 1,
+      "message": "Added a comment, @ukai@google.com lgtm?",
+      "parentUuid": "aa764adb_02d7ac0c",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 14
+      },
+      "revId": "f9a945c860d0625ddabfdd6eb881ecdf2c5d39b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8676fb60_c157e61f",
         "filename": "go/src/infra/build/siso/build/path.go",
         "patchSetId": 1
@@ -61,6 +85,24 @@
       "writtenOn": "2023-03-10T12:25:22Z",
       "side": 1,
       "message": "Where is this initialized? What is this used for?",
+      "revId": "f9a945c860d0625ddabfdd6eb881ecdf2c5d39b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f1b3738_beaa38c3",
+        "filename": "go/src/infra/build/siso/build/path.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-13T08:35:23Z",
+      "side": 1,
+      "message": "Added a comment, @ukai@google.com lgtm?",
+      "parentUuid": "8676fb60_c157e61f",
       "revId": "f9a945c860d0625ddabfdd6eb881ecdf2c5d39b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

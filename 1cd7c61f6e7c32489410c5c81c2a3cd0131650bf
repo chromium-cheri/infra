@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b161aba_b3d80e23",
+        "filename": "go/src/infra/build/siso/build/path.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-13T08:35:23Z",
+      "side": 1,
+      "message": "Change would require refactoring dependent code.\n\nFiled b/273185597 to track resolving this.",
+      "parentUuid": "b5be8f82_4ea82b51",
+      "range": {
+        "startLine": 49,
+        "startChar": 15,
+        "endLine": 49,
+        "endChar": 25
+      },
+      "revId": "1cd7c61f6e7c32489410c5c81c2a3cd0131650bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da61a226_7a5b9acb",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-03-13T06:59:27Z",
       "side": 1,
       "message": "I feel this is not appropriate function to have \u0027Must\u0027 prefix?\nhttp://go/gotip/episodes/109",
+      "revId": "1cd7c61f6e7c32489410c5c81c2a3cd0131650bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5dbec9b_93c7095a",
+        "filename": "go/src/infra/build/siso/build/path.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-13T08:35:23Z",
+      "side": 1,
+      "message": "Change would require refactoring dependent code.\n\nFiled b/273185597 to track resolving this.",
+      "parentUuid": "da61a226_7a5b9acb",
       "revId": "1cd7c61f6e7c32489410c5c81c2a3cd0131650bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -102,6 +144,30 @@
       "side": 1,
       "message": "Ah, I see. Can we leave such comment here?",
       "parentUuid": "b7f739f1_c917af8e",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 17
+      },
+      "revId": "1cd7c61f6e7c32489410c5c81c2a3cd0131650bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eec9dc1_37cc8cf5",
+        "filename": "go/src/infra/build/siso/build/symtab.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-13T08:35:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d82df60c_13c59d73",
       "range": {
         "startLine": 35,
         "startChar": 2,
