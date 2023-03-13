@@ -24,6 +24,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e632460c_b93a7d07",
+        "filename": "go/src/infra/build/siso/build/stats.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-13T03:07:15Z",
+      "side": 1,
+      "message": "nit:\nWill there be metrics other than counts? e.g. download/upload bytes\nIn that case `Total` will be ambiguous.",
+      "range": {
+        "startLine": 106,
+        "startChar": 1,
+        "endLine": 106,
+        "endChar": 6
+      },
+      "revId": "661920e6ff4732d1f54848fd06ba83f4ae2ed976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "57fca29a_0cc44004",
