@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0557964a_13ff7aa4",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-03-13T14:34:21Z",
+      "side": 1,
+      "message": "the interaction with `latest` makes sense. given the fact that \n* `shivas` use case in main lab will always use deploy/deploy-latest\n* we eventually want to move off of shivas in the satlab CLI\n\ni think removing this field and changing the partner builders is the right call. \n\nthanks for the discussion, it helped me see the right soln",
+      "parentUuid": "54c97976_d5de5de2",
+      "range": {
+        "startLine": 122,
+        "startChar": 2,
+        "endLine": 122,
+        "endChar": 122
+      },
+      "revId": "e2dfa47ba9b3c917ca5ea6540164642bd4fc8095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc058875_66392014",
