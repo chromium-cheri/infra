@@ -1026,13 +1026,31 @@ def HasRestrictions(issue, perm=''):
       any(IsRestrictLabel(lab, perm=perm) for lab in issue.derived_labels))
 
 
-def GetRestrictions(issue, perm=''):
-  """Return a list of restriction labels on the given issue."""
+def GetRestrictions(issue, perm='', ignored_labels=None):
+  """Return a list of restriction labels on the given issue.
+
+  Args:
+    issue: Issue PB for the issue being viewed.
+    perm: A permission that can be restricted (e.g. 'View' or 'Edit').
+        Defaults to '' to mean 'any'.
+    ignored_labels: Labels that should be ignored from restrictions.
+
+  Returns:
+    List of restricted label strings.
+  """
   if not issue:
     return []
 
-  return [lab.lower() for lab in tracker_bizobj.GetLabels(issue)
-          if IsRestrictLabel(lab, perm=perm)]
+  labels = tracker_bizobj.GetLabels(issue)
+  ignored_labels = ignored_labels or []
+  remaining_labels = [
+      lab for lab in labels if lab.lower() not in ignored_labels
+  ]
+  return [
+      lab.lower()
+      for lab in remaining_labels
+      if IsRestrictLabel(lab, perm=perm)
+  ]
 
 
 def CanViewIssue(
