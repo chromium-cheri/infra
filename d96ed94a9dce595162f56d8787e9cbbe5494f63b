@@ -22,6 +22,30 @@
       },
       "revId": "d96ed94a9dce595162f56d8787e9cbbe5494f63b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a28f8114_1e514e80",
+        "filename": "go/src/infra/build/siso/build/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-13T07:45:40Z",
+      "side": 1,
+      "message": "int64 * time.Duration is compile error.",
+      "parentUuid": "e11e82d7_7db08eb7",
+      "range": {
+        "startLine": 31,
+        "startChar": 21,
+        "endLine": 31,
+        "endChar": 53
+      },
+      "revId": "d96ed94a9dce595162f56d8787e9cbbe5494f63b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
