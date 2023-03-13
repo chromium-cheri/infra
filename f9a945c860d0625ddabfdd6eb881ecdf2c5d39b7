@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aa764adb_02d7ac0c",
+        "filename": "go/src/infra/build/siso/build/path.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-13T06:29:00Z",
+      "side": 1,
+      "message": "Seems to be an instance variable? http://go/sisocs/symtab @ukai@google.com",
+      "parentUuid": "0150d7e8_e635338c",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 14
+      },
+      "revId": "f9a945c860d0625ddabfdd6eb881ecdf2c5d39b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8676fb60_c157e61f",
         "filename": "go/src/infra/build/siso/build/path.go",
         "patchSetId": 1
@@ -65,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9149ecd0_ec95d15c",
+        "filename": "go/src/infra/build/siso/build/path.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-13T06:29:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c76108f_31b1853f",
+      "range": {
+        "startLine": 48,
+        "startChar": 27,
+        "endLine": 48,
+        "endChar": 34
+      },
+      "revId": "f9a945c860d0625ddabfdd6eb881ecdf2c5d39b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a53736cd_0ab23439",
@@ -78,6 +126,24 @@
       "writtenOn": "2023-03-13T04:52:01Z",
       "side": 1,
       "message": "Better to comment what is key/value of this map?",
+      "revId": "f9a945c860d0625ddabfdd6eb881ecdf2c5d39b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14917dab_de191305",
+        "filename": "go/src/infra/build/siso/build/symtab.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-13T06:29:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a53736cd_0ab23439",
       "revId": "f9a945c860d0625ddabfdd6eb881ecdf2c5d39b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
