@@ -124,6 +124,7 @@ func AssignNewDUTs(ctx context.Context, d entities.DroneID, li *api.ReportDroneR
 	if err != nil {
 		return nil, errors.Annotate(err, "assign new DUTs to %v", d).Err()
 	}
+	// DutCapacity can be 0 if the drone agent doesn't want more DUTs.
 	dutsNeeded := uint32ToInt(li.GetDutCapacity()) - len(currentDUTs)
 
 	newDUTs, err := getUnassignedDUTs(ctx, int32(dutsNeeded), hive)

@@ -77,7 +77,11 @@ func init() {
 
 		agentLoadTrackerLock.Lock()
 		for _, al := range agentLoadTracker {
-			freeCapacityByHive[al.hive] += al.totalCapacity - al.usedCapacity
+			// The total capacity reported by drone agent can be less than the
+			// DUTs it has when it doesn't want more DUTs, e.g., in draining.
+			if al.totalCapacity > al.usedCapacity {
+				freeCapacityByHive[al.hive] += al.totalCapacity - al.usedCapacity
+			}
 			usedCapacityByHive[al.hive] += al.usedCapacity
 			ac.increment(al.hive, al.version)
 		}

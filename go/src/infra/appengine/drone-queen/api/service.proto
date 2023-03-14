@@ -46,6 +46,7 @@ message ReportDroneRequest {
   message LoadIndicators {
     // dut_capacity is a simple load indicator that indicates how many
     // total DUTs the drone can support.
+    // It can be 0 or less than the current DUT count of the drone.
     uint32 dut_capacity = 1;
   }
   // hive value for the drone agent. This is used for DUT/drone affinity.
