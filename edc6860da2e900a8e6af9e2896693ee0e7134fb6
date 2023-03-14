@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "109c77a3_0becfdaa",
+        "filename": "go/src/infra/tools/result_adapter/skylab_test_runner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-03-14T22:52:54Z",
+      "side": 1,
+      "message": "I see. Let\u0027s keep it as is right now.",
+      "parentUuid": "fd8ce7a0_7b0f7b36",
+      "range": {
+        "startLine": 98,
+        "startChar": 3,
+        "endLine": 98,
+        "endChar": 31
+      },
+      "revId": "edc6860da2e900a8e6af9e2896693ee0e7134fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5c32bdd_020c63b6",
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "Updated all test data to `b:`\n\nI think `b/` is used for specific issues whereas `b:` is used for bug components. I didn\u0027t find any official documentation but it looks like no tests are defining its component that way, e.g. https://source.corp.google.com/search?q\u003d%22BugComponent:%20%5C%22b%2F%22\u0026ss\u003dpiper%2FGoogle%2Fchromeos_public:src%2Fplatform%2Ftast-tests%2Fsrc%2Fchromiumos%2Ftast%2F.",
       "parentUuid": "24db296d_2916619a",
+      "range": {
+        "startLine": 243,
+        "startChar": 9,
+        "endLine": 243,
+        "endChar": 16
+      },
+      "revId": "edc6860da2e900a8e6af9e2896693ee0e7134fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f86e0f0c_4f0f7d69",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-03-14T22:52:54Z",
+      "side": 1,
+      "message": "Thanks for the verification.",
+      "parentUuid": "75b5072b_bf542fda",
       "range": {
         "startLine": 243,
         "startChar": 9,
