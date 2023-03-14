@@ -146,10 +146,17 @@ func TestTastConversions(t *testing.T) {
 				Tags: []*pb.StringPair{
 					pbutil.StringPair("contacts", "user1@google.com,user2@google.com"),
 					pbutil.StringPair("owners", "owner1@test.com,owner2@test.com"),
-					pbutil.StringPair("bug_component", "b/0"),
+					pbutil.StringPair("bug_component", "b/1234"),
 				},
 				TestMetadata: &pb.TestMetadata{
 					Name: "tast.lacros.Basic",
+					BugComponent: &pb.BugComponent{
+						System: &pb.BugComponent_IssueTracker{
+							IssueTracker: &pb.IssueTrackerComponent{
+								ComponentId: 1234,
+							},
+						},
+					},
 				},
 				StartTime: timestamppb.New(parseTime("2021-07-26T18:53:33.983328614Z")),
 				Duration:  &duration.Duration{Seconds: 1},
