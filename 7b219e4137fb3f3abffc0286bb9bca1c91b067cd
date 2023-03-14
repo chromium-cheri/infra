@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "24cdfac3_3412049f",
+        "filename": "go/src/infra/libs/vmlab/internal/image/cloudsdk/cloudsdk.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1368301
+      },
+      "writtenOn": "2023-03-14T06:03:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4592b4de_047e5ab6",
+      "range": {
+        "startLine": 207,
+        "startChar": 42,
+        "endLine": 207,
+        "endChar": 56
+      },
+      "revId": "7b219e4137fb3f3abffc0286bb9bca1c91b067cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2b2245d4_3dc2e8ec",
         "filename": "go/src/infra/libs/vmlab/internal/image/cloudsdk/cloudsdk.go",
         "patchSetId": 3
