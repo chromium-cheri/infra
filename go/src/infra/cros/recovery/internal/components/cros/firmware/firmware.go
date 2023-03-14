@@ -1,4 +1,4 @@
-// Copyright 2022 The Chromium OS Authors. All rights reserved.
+// Copyright (c) 2021 The Chromium Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -222,6 +222,13 @@ type InstallFirmwareImageRequest struct {
 
 	// Timeout value for run firmware updater on the DUT, only has effect when flash on the DUT side.
 	UpdaterTimeout time.Duration
+
+	// The number of times that the download will be re-attempted
+	// after it has failed once, e.g. due to HTTP 500 errors.
+	DownloadImageReattemptCount int
+
+	// The timeout for image download re-attempts.
+	DownloadImageReattemptTimeout time.Duration
 }
 
 // targetHostRunner returns a runner should be used based on FlashThroughServo flag.
@@ -317,11 +324,21 @@ func InstallFirmwareImage(ctx context.Context, req *InstallFirmwareImageRequest,
 	tarballPath := filepath.Join(req.DownloadDir, downloadFilename)
 	if !req.UseCacheToExtractor {
 		// No need to download the file if we use cache extractor.
-		if httpResponseCode, err := cache.CurlFile(ctx, run, req.DownloadImagePath, tarballPath, req.DownloadImageTimeout); err != nil {
-			// TODO (http://b/267359775): If the HTTP Response Code is
-			// 500, retry the download.
-			log.Debugf("Install Firmware Image: HTTP Response Code is :%d", httpResponseCode)
-			return errors.Annotate(err, "install firmware image").Err()
+		// Timeout for the first download attempt.
+		downloadTimeout := req.DownloadImageTimeout
+		// We need to count the original download as well as any re-attempts.
+		remainingDownloadAttempts := req.DownloadImageReattemptCount + 1
+		for {
+			if httpResponseCode, err := cache.CurlFile(ctx, run, req.DownloadImagePath, tarballPath, downloadTimeout); err != nil {
+				log.Debugf("Install Firmware Image: HTTP Response Code is :%d", httpResponseCode)
+				remainingDownloadAttempts = -1
+				if httpResponseCode/100 == 5 && remainingDownloadAttempts > 0 {
+					// Timeout for download re-attempt.
+					downloadTimeout = req.DownloadImageReattemptTimeout
+					continue
+				}
+				return errors.Annotate(err, "install firmware image").Err()
+			}
 		}
 	}
 	log.Infof("Successful download tarbar %q from %q", tarballPath, req.DownloadImagePath)
