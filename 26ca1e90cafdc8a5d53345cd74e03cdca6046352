@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47f003eb_98030054",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-14T05:50:51Z",
+      "side": 1,
+      "message": "typo: ActionName",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 13
+      },
+      "revId": "26ca1e90cafdc8a5d53345cd74e03cdca6046352",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb5f5926_3a94ad61",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-14T05:50:51Z",
+      "side": 1,
+      "message": "typo: unescaped",
+      "revId": "26ca1e90cafdc8a5d53345cd74e03cdca6046352",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
