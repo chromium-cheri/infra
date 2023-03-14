@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05e40815_acd61312",
+        "filename": "go/src/infra/appengine/poros/frontend/src/features/asset_instance/AssetInstanceList.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1376756
+      },
+      "writtenOn": "2023-03-14T18:36:23Z",
+      "side": 1,
+      "message": "hmm. I do not see any usage in this cl?",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 16
+      },
+      "revId": "75bffad198febf1a8b720795155994f01103fab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
