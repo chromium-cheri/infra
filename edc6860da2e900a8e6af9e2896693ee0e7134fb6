@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60de4dff_1714a61b",
+        "filename": "go/src/infra/tools/result_adapter/skylab_test_runner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-03-14T03:42:26Z",
+      "side": 1,
+      "message": "Just for curiosity. Do we also plan to surface the bug info to Testhaus as well? If so, we will need to maintain two sources, `Tags` and `TestMetadata`, for metadata, or do we also dump the bug info to `Tags` and only maintain one source?",
+      "range": {
+        "startLine": 98,
+        "startChar": 3,
+        "endLine": 98,
+        "endChar": 31
+      },
+      "revId": "edc6860da2e900a8e6af9e2896693ee0e7134fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5c32bdd_020c63b6",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-03-14T03:42:26Z",
+      "side": 1,
+      "message": "nit: add an example here as well?",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 53
+      },
+      "revId": "edc6860da2e900a8e6af9e2896693ee0e7134fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24db296d_2916619a",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-03-14T03:42:26Z",
+      "side": 1,
+      "message": "Is it possible to be `b/`?",
+      "range": {
+        "startLine": 243,
+        "startChar": 9,
+        "endLine": 243,
+        "endChar": 16
+      },
+      "revId": "edc6860da2e900a8e6af9e2896693ee0e7134fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b59ec7a8_850d383a",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-03-14T03:42:26Z",
+      "side": 1,
+      "message": "Maybe `getBugComponentID`()?",
+      "range": {
+        "startLine": 244,
+        "startChar": 5,
+        "endLine": 244,
+        "endChar": 19
+      },
+      "revId": "edc6860da2e900a8e6af9e2896693ee0e7134fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
