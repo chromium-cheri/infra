@@ -39,6 +39,30 @@
       },
       "revId": "f435c6b088a7f8d4b650328de25e4b934209ebac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40b56ea5_ea34b7ee",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2023-03-14T16:56:12Z",
+      "side": 1,
+      "message": "Excellent point, confined logic to work_env",
+      "parentUuid": "3bad14c0_9573ee6b",
+      "range": {
+        "startLine": 1029,
+        "startChar": 36,
+        "endLine": 1029,
+        "endChar": 55
+      },
+      "revId": "f435c6b088a7f8d4b650328de25e4b934209ebac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
