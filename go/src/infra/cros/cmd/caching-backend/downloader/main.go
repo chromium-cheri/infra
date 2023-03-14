@@ -56,6 +56,8 @@ import (
 	semconv "go.opentelemetry.io/otel/semconv/v1.4.0"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
+
+	"infra/libs/otil"
 )
 
 var (
@@ -249,7 +251,11 @@ func (c *archiveServer) rotateClient(ctx context.Context, credPath string, rotat
 // It writes file content to body for GET method.
 func (c *archiveServer) downloadHandler(w http.ResponseWriter, r *http.Request) {
 	startTime := time.Now()
-	ctx, cancel := context.WithTimeout(r.Context(), 30*time.Minute)
+
+	ctx, span := otil.FuncSpan(r.Context())
+	defer span.End()
+
+	ctx, cancel := context.WithTimeout(ctx, 30*time.Minute)
 	defer cancel()
 
 	md := metricData{}
@@ -452,7 +458,10 @@ func (c *archiveServer) extractHandler(w http.ResponseWriter, r *http.Request) {
 	log.Printf("%s request started", id)
 	defer func() { log.Printf("%s request completed in %s", id, time.Since(startTime)) }()
 
-	ctx, cancel := context.WithTimeout(r.Context(), 30*time.Minute)
+	ctx, span := otil.FuncSpan(r.Context())
+	defer span.End()
+
+	ctx, cancel := context.WithTimeout(ctx, 30*time.Minute)
 	defer cancel()
 
 	md := metricData{}
@@ -599,7 +608,10 @@ func (c *archiveServer) decompressHandler(w http.ResponseWriter, r *http.Request
 	log.Printf("%s request started", id)
 	defer func() { log.Printf("%s request completed in %s", id, time.Since(startTime)) }()
 
-	ctx, cancel := context.WithTimeout(r.Context(), 30*time.Minute)
+	ctx, span := otil.FuncSpan(r.Context())
+	defer span.End()
+
+	ctx, cancel := context.WithTimeout(ctx, 30*time.Minute)
 	defer cancel()
 
 	md := metricData{}
