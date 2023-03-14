@@ -333,6 +333,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a76d5d1_5a51f48a",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/pkg/google.golang.org/google/chromeos/moblab/build_client.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-03-14T20:09:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "882e5781_fd9e9d40",
+      "revId": "fc1a82707d6e3808071c461da3e7832dec0017ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5a63273_c1d9ebdf",
