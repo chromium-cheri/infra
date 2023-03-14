@@ -72,8 +72,9 @@ func (r *TestRunnerResult) ToProtos(ctx context.Context, testMetadataFile string
 		tr := &sinkpb.TestResult{
 			TestId: c.Name,
 			// The status is expected if the test passed or was skipped expectedly.
-			Expected: status == pb.TestStatus_PASS || isExpectedSkipStatus(c),
-			Status:   status,
+			Expected:     status == pb.TestStatus_PASS || isExpectedSkipStatus(c),
+			Status:       status,
+			TestMetadata: &pb.TestMetadata{},
 		}
 		if c.HumanReadableSummary != "" {
 			// Limits the maximum size of the summary html message with an offset for the additional html tags.
@@ -94,6 +95,10 @@ func (r *TestRunnerResult) ToProtos(ctx context.Context, testMetadataFile string
 		testMetadata, ok := metadata[c.Name]
 		if ok {
 			tr.Tags = metadataToTags(testMetadata)
+			tr.TestMetadata.BugComponent, err = bugComponentMetadata(testMetadata)
+			if err != nil {
+				return nil, err
+			}
 		}
 
 		ret = append(ret, tr)
