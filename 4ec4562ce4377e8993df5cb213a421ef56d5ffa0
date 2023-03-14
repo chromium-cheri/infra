@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "21108ee0_e1740a8d",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-14T07:44:14Z",
+      "side": 1,
+      "message": "seems not?",
+      "parentUuid": "f9c70d9e_08ce0a58",
+      "revId": "4ec4562ce4377e8993df5cb213a421ef56d5ffa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "603e14ee_6562b950",
         "filename": "go/src/infra/build/siso/build/builder.go",
         "patchSetId": 2
@@ -137,6 +155,24 @@
       "side": 1,
       "message": "false when test without polluting exec cache?",
       "parentUuid": "603e14ee_6562b950",
+      "revId": "4ec4562ce4377e8993df5cb213a421ef56d5ffa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56a767df_b2d44d8c",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-14T07:44:14Z",
+      "side": 1,
+      "message": "I don\u0027t come up such use case. When do we want to do that?",
+      "parentUuid": "6d71a2eb_a025da48",
       "revId": "4ec4562ce4377e8993df5cb213a421ef56d5ffa0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -260,6 +296,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "edac2abf_ed248545",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-14T07:44:14Z",
+      "side": 1,
+      "message": "Could you leave such comment then?",
+      "parentUuid": "fd6eaebf_1bb4df6e",
+      "revId": "4ec4562ce4377e8993df5cb213a421ef56d5ffa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a191df0_cf06b441",
         "filename": "go/src/infra/build/siso/build/step.go",
         "patchSetId": 2
@@ -295,6 +349,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3e43d94d_b49406c2",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-14T07:44:14Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "b7239abf_c9b802e8",
+      "revId": "4ec4562ce4377e8993df5cb213a421ef56d5ffa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "334e8fbb_3d16efc1",
         "filename": "go/src/infra/build/siso/build/step.go",
         "patchSetId": 2
@@ -324,6 +396,24 @@
       "side": 1,
       "message": "ditto",
       "parentUuid": "334e8fbb_3d16efc1",
+      "revId": "4ec4562ce4377e8993df5cb213a421ef56d5ffa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ef2bd9b_12d934b7",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-14T07:44:14Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "6607d9e0_11e2419b",
       "revId": "4ec4562ce4377e8993df5cb213a421ef56d5ffa0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
