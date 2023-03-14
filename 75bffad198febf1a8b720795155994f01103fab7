@@ -22,6 +22,30 @@
       },
       "revId": "75bffad198febf1a8b720795155994f01103fab7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd7bc16a_be941212",
+        "filename": "go/src/infra/appengine/poros/frontend/src/features/asset_instance/AssetInstanceList.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2023-03-14T18:40:53Z",
+      "side": 1,
+      "message": "It\u0027s needed, the whole \"{ columnField: \u0027status\u0027, operatorValue: \u0027isAnyOf\u0027, value: [\u0027STATUS_PENDING\u0027, \u0027STATUS_RUNNING\u0027, \u0027STATUS_COMPLETED\u0027] }\" is a GridFilterItem.",
+      "parentUuid": "05e40815_acd61312",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 16
+      },
+      "revId": "75bffad198febf1a8b720795155994f01103fab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
