@@ -16,6 +16,24 @@
       "message": "PTAL.\n\nExample build with the exp: https://ci.chromium.org/ui/p/infra/builders/try/Build%20Recipes%20Tester/b8786720032362076577/overview",
       "revId": "904c6549b9507828f40288df368f2982ce6dce5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b72b193a_5ecf2f12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-03-14T16:44:15Z",
+      "side": 1,
+      "message": "This is great!",
+      "parentUuid": "998034ec_14470896",
+      "revId": "904c6549b9507828f40288df368f2982ce6dce5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
