@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23de80d0_eebfb26c",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-03-14T19:58:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31b5e1d7_ce8b1740",
+      "revId": "fc1a82707d6e3808071c461da3e7832dec0017ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffcf7354_179c7985",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-03-13T20:31:59Z",
       "side": 1,
       "message": "nit: `GCS_BUCKET_PATH` isnt true if its just the name of the bucket, we should either rename it `GCS_BUCKET_NAME` or store the `gs://` prefix",
+      "revId": "fc1a82707d6e3808071c461da3e7832dec0017ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0980ded5_ead0ad37",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-03-14T19:58:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffcf7354_179c7985",
       "revId": "fc1a82707d6e3808071c461da3e7832dec0017ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82b62ae1_bb819c45",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-03-14T19:58:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0af1539_20cb8e09",
+      "revId": "fc1a82707d6e3808071c461da3e7832dec0017ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bac6f06_572adf58",
@@ -82,6 +136,24 @@
       "writtenOn": "2023-03-13T20:31:59Z",
       "side": 1,
       "message": "dont need this",
+      "revId": "fc1a82707d6e3808071c461da3e7832dec0017ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c19ef593_fcf40583",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-03-14T19:58:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bac6f06_572adf58",
       "revId": "fc1a82707d6e3808071c461da3e7832dec0017ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe6828bd_414033ac",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-03-14T19:58:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1ee1b50_9bb03c4e",
+      "revId": "fc1a82707d6e3808071c461da3e7832dec0017ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae078da7_940204ef",
@@ -116,6 +206,24 @@
       "writtenOn": "2023-03-13T20:31:59Z",
       "side": 1,
       "message": "nit: kill this",
+      "revId": "fc1a82707d6e3808071c461da3e7832dec0017ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a83c20a_fd7c7c4f",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-03-14T19:58:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae078da7_940204ef",
       "revId": "fc1a82707d6e3808071c461da3e7832dec0017ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -137,6 +245,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2676a1d_fa611ab0",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-03-14T19:58:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbd408a0_66b98e69",
+      "revId": "fc1a82707d6e3808071c461da3e7832dec0017ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cea4489_e879fc4e",
@@ -150,6 +276,24 @@
       "writtenOn": "2023-03-13T20:31:59Z",
       "side": 1,
       "message": "if i read correctly, this is not used yet. lets kill it and add that functionality in a separate CL",
+      "revId": "fc1a82707d6e3808071c461da3e7832dec0017ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10f73b54_a4673cbb",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_flags.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-03-14T19:58:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cea4489_e879fc4e",
       "revId": "fc1a82707d6e3808071c461da3e7832dec0017ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -173,6 +317,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "882e5781_fd9e9d40",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/pkg/google.golang.org/google/chromeos/moblab/build_client.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-03-14T19:58:02Z",
+      "side": 1,
+      "message": "This was manually done for MVP, should replace with a docker solution\nb:273566073",
+      "parentUuid": "b777cf0b_de939cce",
+      "revId": "fc1a82707d6e3808071c461da3e7832dec0017ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5a63273_c1d9ebdf",
         "filename": "go/src/infra/cros/cmd/satlab/internal/subcmds/run.go",
         "patchSetId": 8
@@ -184,6 +346,24 @@
       "writtenOn": "2023-03-13T20:31:59Z",
       "side": 1,
       "message": "nit, 2023 and i think this text has changed\n\n```\n// Copyright 2023 The Chromium Authors\n// Use of this source code is governed by a BSD-style license that can be\n// found in the LICENSE file.\n```",
+      "revId": "fc1a82707d6e3808071c461da3e7832dec0017ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98796780_477c2d42",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/subcmds/run.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-03-14T19:58:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5a63273_c1d9ebdf",
       "revId": "fc1a82707d6e3808071c461da3e7832dec0017ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -205,6 +385,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e088f04_3d55c221",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/subcmds/run.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-03-14T19:58:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a97ba3b1_0ccdf0fd",
+      "revId": "fc1a82707d6e3808071c461da3e7832dec0017ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc5f0da2_a2992ec3",
@@ -222,6 +420,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0fe1d07_cba98230",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/subcmds/run.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-03-14T19:58:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc5f0da2_a2992ec3",
+      "revId": "fc1a82707d6e3808071c461da3e7832dec0017ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4373659b_22f87b49",
@@ -235,6 +451,24 @@
       "writtenOn": "2023-03-13T20:31:59Z",
       "side": 1,
       "message": "same. references delete",
+      "revId": "fc1a82707d6e3808071c461da3e7832dec0017ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30cc5448_075e6dcc",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/subcmds/run.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-03-14T19:58:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4373659b_22f87b49",
       "revId": "fc1a82707d6e3808071c461da3e7832dec0017ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
