@@ -16,6 +16,24 @@
       "message": "Do we still have this use case with goma?\nIf not, can we defer this when we need this?",
       "revId": "ec11b0dd1280c2909ea084500354c981a0731e3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc134b70_e2f47316",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-14T08:25:56Z",
+      "side": 1,
+      "message": "ah, gn/ninja no longer use -t msvc?\nthen we can drop this.",
+      "parentUuid": "a0da173c_11d24180",
+      "revId": "ec11b0dd1280c2909ea084500354c981a0731e3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
