@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7a8dc77_caec67b9",
+        "filename": "go/src/infra/build/siso/build/path.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-14T04:55:03Z",
+      "side": 1,
+      "message": "Thanks, also to Ukai-san for explaining it to me in person just now.\n\nMy confusion came from not noticing that we only have one `Path` instance in use - I thought this type is used to represent arbitrary file paths in Siso. In that case, we\u0027d of course have lots of `Path` instances and they wouldn\u0027t share a `symtab` for interning. If we only have one, this works just fine.",
+      "parentUuid": "caeae64b_730cb38f",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 14
+      },
+      "revId": "f9a945c860d0625ddabfdd6eb881ecdf2c5d39b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8676fb60_c157e61f",
