@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f334565_9ebedf15",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/configs/supported_test_execution_configs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-14T21:51:21Z",
+      "side": 1,
+      "message": "fqj@ VM tests don\u0027t use data uploaded to TKO right?",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 40
+      },
+      "revId": "afaed28f6c001507d1293efc40574a0ae852e9a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
