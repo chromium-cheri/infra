@@ -124,6 +124,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efeaf99a_a61dc21d",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-14T08:09:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21108ee0_e1740a8d",
+      "revId": "4ec4562ce4377e8993df5cb213a421ef56d5ffa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "603e14ee_6562b950",
@@ -173,6 +191,24 @@
       "side": 1,
       "message": "I don\u0027t come up such use case. When do we want to do that?",
       "parentUuid": "6d71a2eb_a025da48",
+      "revId": "4ec4562ce4377e8993df5cb213a421ef56d5ffa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "455481ec_52b29379",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-14T08:09:56Z",
+      "side": 1,
+      "message": "to set do_not_cache in request\nhttps://github.com/bazelbuild/remote-apis/blob/main/build/bazel/remote/execution/v2/remote_execution.proto#L500",
+      "parentUuid": "56a767df_b2d44d8c",
       "revId": "4ec4562ce4377e8993df5cb213a421ef56d5ffa0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -312,6 +348,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ac39ac9_593f576f",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-14T08:09:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edac2abf_ed248545",
+      "revId": "4ec4562ce4377e8993df5cb213a421ef56d5ffa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a191df0_cf06b441",
@@ -365,6 +419,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0cc5d16_461be48e",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-14T08:09:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e43d94d_b49406c2",
+      "revId": "4ec4562ce4377e8993df5cb213a421ef56d5ffa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "334e8fbb_3d16efc1",
@@ -414,6 +486,24 @@
       "side": 1,
       "message": "ditto",
       "parentUuid": "6607d9e0_11e2419b",
+      "revId": "4ec4562ce4377e8993df5cb213a421ef56d5ffa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d7194b1_901885c2",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-14T08:09:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ef2bd9b_12d934b7",
       "revId": "4ec4562ce4377e8993df5cb213a421ef56d5ffa0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
