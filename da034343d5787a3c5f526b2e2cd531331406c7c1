@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d89b6c9_914c0a09",
+        "filename": "3pp/ipxe-efi/3pp.pb",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-03-14T23:23:53Z",
+      "side": 1,
+      "message": "Typically we only add a patch_version once we actually have local changes.",
+      "range": {
+        "startLine": 8,
+        "startChar": 20,
+        "endLine": 8,
+        "endChar": 28
+      },
+      "revId": "da034343d5787a3c5f526b2e2cd531331406c7c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9084bf2_fa3aa4f2",
+        "filename": "3pp/ipxe-efi/3pp.pb",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-03-14T23:23:53Z",
+      "side": 1,
+      "message": "The prefix should just be \"tools\", the package name is appended to this automatically.",
+      "range": {
+        "startLine": 13,
+        "startChar": 28,
+        "endLine": 13,
+        "endChar": 32
+      },
+      "revId": "da034343d5787a3c5f526b2e2cd531331406c7c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f42a52de_7e52992d",
+        "filename": "3pp/ipxe-efi/install.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-03-14T23:23:53Z",
+      "side": 1,
+      "message": "For completeness, please include \"tools/sed\" as a tool: dependency in 3pp.pb.",
+      "revId": "da034343d5787a3c5f526b2e2cd531331406c7c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
