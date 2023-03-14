@@ -2,6 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+// localexec package implements local command execution.
+// TODO(b/270886586): Compare local execution with/without local execution server.
 package localexec
 
 import (
