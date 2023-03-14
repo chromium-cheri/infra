@@ -48,7 +48,7 @@ import (
 	"go.chromium.org/luci/common/tsmon/metric"
 	"go.chromium.org/luci/common/tsmon/target"
 	"go.chromium.org/luci/common/tsmon/types"
-	"go.opentelemetry.io/otel"
+	"go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp"
 	"go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc"
 	"go.opentelemetry.io/otel/exporters/stdout/stdouttrace"
 	"go.opentelemetry.io/otel/sdk/resource"
@@ -56,6 +56,8 @@ import (
 	semconv "go.opentelemetry.io/otel/semconv/v1.4.0"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
+
+	"infra/libs/otil"
 )
 
 var (
@@ -111,7 +113,6 @@ func innerMain() error {
 			}
 		}()
 		log.Printf("Starting posting trace to %s", *traceEndpoint)
-		otel.SetTracerProvider(tp)
 	}
 
 	c := &archiveServer{
@@ -130,8 +131,14 @@ func innerMain() error {
 	mux.HandleFunc("/debug/pprof/symbol/", pprof.Symbol)
 	mux.HandleFunc("/debug/pprof/trace/", pprof.Trace)
 
+	otelMux := otelhttp.NewHandler(
+		mux,
+		"downloader",
+		otelhttp.WithMessageEvents(otelhttp.ReadEvents, otelhttp.WriteEvents),
+		otelhttp.WithTracerProvider(tp),
+	)
 	idleConnsClosed := make(chan struct{})
-	svr := http.Server{Addr: *archiveServerAddress, Handler: mux}
+	svr := http.Server{Addr: *archiveServerAddress, Handler: otelMux}
 	ctx = cancelOnSignals(ctx, idleConnsClosed, &svr, *shutdownGracePeriod)
 	c.rotateClient(ctx, *credentialFile, *clientRotationPeriod, *shutdownGracePeriod)
 	log.Println("starting archive-server...")
@@ -259,7 +266,11 @@ func (c *archiveServer) rotateClient(ctx context.Context, credPath string, rotat
 // It writes file content to body for GET method.
 func (c *archiveServer) downloadHandler(w http.ResponseWriter, r *http.Request) {
 	startTime := time.Now()
-	ctx, cancel := context.WithTimeout(r.Context(), 30*time.Minute)
+
+	ctx, span := otil.FuncSpan(r.Context())
+	defer span.End()
+
+	ctx, cancel := context.WithTimeout(ctx, 30*time.Minute)
 	defer cancel()
 
 	md := metricData{}
@@ -462,7 +473,10 @@ func (c *archiveServer) extractHandler(w http.ResponseWriter, r *http.Request) {
 	log.Printf("%s request started", id)
 	defer func() { log.Printf("%s request completed in %s", id, time.Since(startTime)) }()
 
-	ctx, cancel := context.WithTimeout(r.Context(), 30*time.Minute)
+	ctx, span := otil.FuncSpan(r.Context())
+	defer span.End()
+
+	ctx, cancel := context.WithTimeout(ctx, 30*time.Minute)
 	defer cancel()
 
 	md := metricData{}
@@ -609,7 +623,10 @@ func (c *archiveServer) decompressHandler(w http.ResponseWriter, r *http.Request
 	log.Printf("%s request started", id)
 	defer func() { log.Printf("%s request completed in %s", id, time.Since(startTime)) }()
 
-	ctx, cancel := context.WithTimeout(r.Context(), 30*time.Minute)
+	ctx, span := otil.FuncSpan(r.Context())
+	defer span.End()
+
+	ctx, cancel := context.WithTimeout(ctx, 30*time.Minute)
 	defer cancel()
 
 	md := metricData{}
