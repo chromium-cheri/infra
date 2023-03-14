@@ -115,17 +115,19 @@ func TestSkylabTestRunnerConversions(t *testing.T) {
 
 			expected := []*sinkpb.TestResult{
 				{
-					TestId:    "test1",
-					Expected:  true,
-					Status:    pb.TestStatus_PASS,
-					StartTime: timestamppb.New(parseTime("2021-07-26T18:53:33.983328614Z")),
-					Duration:  &duration.Duration{Seconds: 4},
+					TestId:       "test1",
+					Expected:     true,
+					Status:       pb.TestStatus_PASS,
+					StartTime:    timestamppb.New(parseTime("2021-07-26T18:53:33.983328614Z")),
+					Duration:     &duration.Duration{Seconds: 4},
+					TestMetadata: &pb.TestMetadata{},
 				},
 				{
-					TestId:    "test2",
-					Expected:  true,
-					Status:    pb.TestStatus_SKIP,
-					StartTime: timestamppb.New(parseTime("2021-07-26T18:53:33.983328614Z")),
+					TestId:       "test2",
+					Expected:     true,
+					Status:       pb.TestStatus_SKIP,
+					StartTime:    timestamppb.New(parseTime("2021-07-26T18:53:33.983328614Z")),
+					TestMetadata: &pb.TestMetadata{},
 				},
 				{
 					TestId:      "test3",
@@ -135,6 +137,7 @@ func TestSkylabTestRunnerConversions(t *testing.T) {
 					FailureReason: &pb.FailureReason{
 						PrimaryErrorMessage: "test failure",
 					},
+					TestMetadata: &pb.TestMetadata{},
 				},
 				{
 					TestId:      "test4",
@@ -144,8 +147,9 @@ func TestSkylabTestRunnerConversions(t *testing.T) {
 					FailureReason: &pb.FailureReason{
 						PrimaryErrorMessage: "test error",
 					},
-					StartTime: timestamppb.New(parseTime("2021-07-26T18:53:33.983328614Z")),
-					Duration:  &duration.Duration{Seconds: 4},
+					StartTime:    timestamppb.New(parseTime("2021-07-26T18:53:33.983328614Z")),
+					Duration:     &duration.Duration{Seconds: 4},
+					TestMetadata: &pb.TestMetadata{},
 				},
 				{
 					TestId:      "test5",
@@ -155,8 +159,9 @@ func TestSkylabTestRunnerConversions(t *testing.T) {
 					FailureReason: &pb.FailureReason{
 						PrimaryErrorMessage: "test abort",
 					},
-					StartTime: timestamppb.New(parseTime("2021-07-26T18:53:33.983328614Z")),
-					Duration:  &duration.Duration{Seconds: 4},
+					StartTime:    timestamppb.New(parseTime("2021-07-26T18:53:33.983328614Z")),
+					Duration:     &duration.Duration{Seconds: 4},
+					TestMetadata: &pb.TestMetadata{},
 				},
 			}
 			So(testResults, ShouldHaveLength, 5)
@@ -192,6 +197,15 @@ func TestSkylabTestRunnerConversions(t *testing.T) {
 						pbutil.StringPair("criteria", "criteria 1"),
 						pbutil.StringPair("hw_agnostic", "true"),
 					},
+					TestMetadata: &pb.TestMetadata{
+						BugComponent: &pb.BugComponent{
+							System: &pb.BugComponent_IssueTracker{
+								IssueTracker: &pb.IssueTrackerComponent{
+									ComponentId: 0,
+								},
+							},
+						},
+					},
 				},
 				{
 					TestId:    "tauto.test2",
@@ -201,6 +215,7 @@ func TestSkylabTestRunnerConversions(t *testing.T) {
 					Tags: []*pb.StringPair{
 						pbutil.StringPair("owners", "owner1@test.com,owner2@test.com"),
 					},
+					TestMetadata: &pb.TestMetadata{},
 				},
 				{
 					TestId:      "tauto.test3",
@@ -213,6 +228,7 @@ func TestSkylabTestRunnerConversions(t *testing.T) {
 					Tags: []*pb.StringPair{
 						pbutil.StringPair("requirements", "requirement a,requirement b"),
 					},
+					TestMetadata: &pb.TestMetadata{},
 				},
 				{
 					TestId:      "tauto.test4",
@@ -227,6 +243,15 @@ func TestSkylabTestRunnerConversions(t *testing.T) {
 					Tags: []*pb.StringPair{
 						pbutil.StringPair("bug_component", "b/0"),
 					},
+					TestMetadata: &pb.TestMetadata{
+						BugComponent: &pb.BugComponent{
+							System: &pb.BugComponent_IssueTracker{
+								IssueTracker: &pb.IssueTrackerComponent{
+									ComponentId: 0,
+								},
+							},
+						},
+					},
 				},
 				{
 					TestId:      "tauto.test5",
@@ -236,8 +261,9 @@ func TestSkylabTestRunnerConversions(t *testing.T) {
 					FailureReason: &pb.FailureReason{
 						PrimaryErrorMessage: "test abort",
 					},
-					StartTime: timestamppb.New(parseTime("2021-07-26T18:53:33.983328614Z")),
-					Duration:  &duration.Duration{Seconds: 4},
+					StartTime:    timestamppb.New(parseTime("2021-07-26T18:53:33.983328614Z")),
+					Duration:     &duration.Duration{Seconds: 4},
+					TestMetadata: &pb.TestMetadata{},
 				},
 			}
 			So(testResults, ShouldHaveLength, 5)

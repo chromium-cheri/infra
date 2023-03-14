@@ -5,9 +5,11 @@
 package main
 
 import (
+	"fmt"
 	"os"
 	"path"
 	"path/filepath"
+	"regexp"
 	"strconv"
 	"strings"
 	"text/template"
@@ -42,6 +44,8 @@ const (
 	// ResultSink limits the summary html message to 4096 bytes in UTF-8.
 	maxSummaryHtmlBytes = 4096
 )
+
+var bugComponentIDPattern = regexp.MustCompile(`\d+`)
 
 // summaryTmpl is used to generate SummaryHTML in GTest and JTR-based test
 // results.
@@ -211,4 +215,42 @@ func metadataToTags(metadata *api.TestCaseMetadata) []*pb.StringPair {
 	}
 
 	return tags
+}
+
+// bugComponentMetadata parses the CFT TestCaseInfo.BugComponent metadata to a
+// ResultDB pb.BugComponent. If there's no bug component metadata to parse,
+// returns nil
+func bugComponentMetadata(metadata *api.TestCaseMetadata) (*pb.BugComponent, error) {
+	if metadata.TestCaseInfo != nil && metadata.TestCaseInfo.BugComponent != nil {
+		componentID, err := bugComponentID(metadata.TestCaseInfo.BugComponent.GetValue())
+		if err != nil {
+			return nil, err
+		}
+
+		return &pb.BugComponent{
+			System: &pb.BugComponent_IssueTracker{
+				IssueTracker: &pb.IssueTrackerComponent{
+					ComponentId: componentID,
+				},
+			},
+		}, nil
+	}
+
+	return nil, nil
+}
+
+// bugComponentID extracts the numeric ID from a bug component string.
+// E.g. "b:12345" -> 12345
+func bugComponentID(bugComponent string) (int64, error) {
+	match := bugComponentIDPattern.FindStringSubmatch(bugComponent)
+	if len(match) != 1 {
+		return 0, fmt.Errorf("could not extract bug component ID from: %s", bugComponent)
+	}
+
+	ID, err := strconv.ParseInt(match[0], 10, 64)
+	if err != nil {
+		return 0, err
+	}
+
+	return ID, nil
 }

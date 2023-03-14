@@ -112,6 +112,10 @@ func (r *TastResults) ToProtos(ctx context.Context, testMetadataFile string, pro
 		testMetadata, ok := metadata[testName]
 		if ok {
 			tr.Tags = append(tr.Tags, metadataToTags(testMetadata)...)
+			tr.TestMetadata.BugComponent, err = bugComponentMetadata(testMetadata)
+			if err != nil {
+				return nil, err
+			}
 		}
 
 		if status == pb.TestStatus_SKIP {

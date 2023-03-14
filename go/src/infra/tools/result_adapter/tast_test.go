@@ -150,6 +150,13 @@ func TestTastConversions(t *testing.T) {
 				},
 				TestMetadata: &pb.TestMetadata{
 					Name: "tast.lacros.Basic",
+					BugComponent: &pb.BugComponent{
+						System: &pb.BugComponent_IssueTracker{
+							IssueTracker: &pb.IssueTrackerComponent{
+								ComponentId: 0,
+							},
+						},
+					},
 				},
 				StartTime: timestamppb.New(parseTime("2021-07-26T18:53:33.983328614Z")),
 				Duration:  &duration.Duration{Seconds: 1},
