@@ -137,6 +137,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94416c28_af43da21",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-03-14T20:44:00Z",
+      "side": 1,
+      "message": "nvm, the bucket is too. sorry",
+      "parentUuid": "3e0d3e6f_1c9e0d03",
+      "revId": "74229bb38f397d5f3115b0b4fd27e7e535bebb50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25db4fc0_c1a3e175",
