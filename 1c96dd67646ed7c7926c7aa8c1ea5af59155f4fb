@@ -16,6 +16,29 @@
       "message": "@Chris, Since pvs is on a tight timeline, let\u0027s build on top of this cl as quickly as possible.\n\nI left todos where we have to add code to link to local test execution flow. Hope that helps.\n\nFeel free to change whatever code/structure you need to from this cl.",
       "revId": "1c96dd67646ed7c7926c7aa8c1ea5af59155f4fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfa81d7e_d2ed762e",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/cli/cli_command.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-03-14T07:31:27Z",
+      "side": 1,
+      "message": "No need to support this right now. We will need to finish the server flow first and test that e2e.",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 22
+      },
+      "revId": "1c96dd67646ed7c7926c7aa8c1ea5af59155f4fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
