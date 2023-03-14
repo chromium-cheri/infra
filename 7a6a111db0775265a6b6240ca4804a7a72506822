@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f06ce31b_9ff126cd",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-14T07:40:55Z",
+      "side": 1,
+      "message": "(Why specifically special-case python3?)",
+      "range": {
+        "startLine": 240,
+        "startChar": 1,
+        "endLine": 240,
+        "endChar": 42
+      },
+      "revId": "7a6a111db0775265a6b6240ca4804a7a72506822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a2f14c7_c114b947",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-03-14T07:40:55Z",
+      "side": 1,
+      "message": "Why is this commented? Remove if unneeded or add TODO?",
+      "range": {
+        "startLine": 284,
+        "startChar": 2,
+        "endLine": 284,
+        "endChar": 35
+      },
+      "revId": "7a6a111db0775265a6b6240ca4804a7a72506822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
