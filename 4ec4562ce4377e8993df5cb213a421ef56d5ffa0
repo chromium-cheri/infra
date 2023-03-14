@@ -287,6 +287,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "76f11057_b38f6bd2",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-14T08:35:22Z",
+      "side": 1,
+      "message": "\u003e It seems useful if we want to test uncached build performance without having to change the salt for each build\n\nThis can be done with reCacheEnableRead?\n\n\u003e which will result in RBE CAS being filled with lots of useless data\n\nI think inputs and outputs files are dominant part of size in RBE-CAS even if action cache is not stored there.\n\n\n\u003e we\u0027ll want to use this for read-only client.\n\nI don\u0027t think reCacheEnableWrite is proper way to support read-only client, it should be configured higher layer than action request with appropriate ACL?",
+      "parentUuid": "4ea023cc_5bdc409b",
+      "revId": "4ec4562ce4377e8993df5cb213a421ef56d5ffa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2bc271d5_8786bcde",
         "filename": "go/src/infra/build/siso/build/step.go",
         "patchSetId": 2
@@ -434,6 +452,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "edac2abf_ed248545",
+      "revId": "4ec4562ce4377e8993df5cb213a421ef56d5ffa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20c78e98_29127ddd",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-14T08:35:22Z",
+      "side": 1,
+      "message": "seems not?",
+      "parentUuid": "1ac39ac9_593f576f",
       "revId": "4ec4562ce4377e8993df5cb213a421ef56d5ffa0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

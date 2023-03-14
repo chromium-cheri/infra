@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e4cd25b_a7440a8e",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-14T08:35:22Z",
+      "side": 1,
+      "message": "we can drop this now?",
+      "revId": "b104a677903c248f4d17f1b8d28a40fc22d415e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5afb30f_62117a51",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-14T08:35:22Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "b104a677903c248f4d17f1b8d28a40fc22d415e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c85e4b7_8a314b62",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-14T08:35:22Z",
+      "side": 1,
+      "message": "I think it is fine to support this now?",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 312,
+        "endChar": 43
+      },
+      "revId": "b104a677903c248f4d17f1b8d28a40fc22d415e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
