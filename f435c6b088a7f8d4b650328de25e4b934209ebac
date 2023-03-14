@@ -16,6 +16,29 @@
       "message": "Nice!! Thank you for adding this, Andrew. This will be really helpful for the Chrome on Buganizer migration",
       "revId": "f435c6b088a7f8d4b650328de25e4b934209ebac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bad14c0_9573ee6b",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-03-14T01:37:17Z",
+      "side": 1,
+      "message": "Since the exception case is strictly limited to moving issues, the exception code should be contained there. Conceptually, I found it confusing that `permissions.GetRestrictions()` would have an option to filter its own output and not return all of the restriction labels.",
+      "range": {
+        "startLine": 1029,
+        "startChar": 36,
+        "endLine": 1029,
+        "endChar": 55
+      },
+      "revId": "f435c6b088a7f8d4b650328de25e4b934209ebac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
