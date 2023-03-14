@@ -303,6 +303,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04dc4682_303685c4",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-14T08:46:05Z",
+      "side": 1,
+      "message": "is is configured in builder (i.e. siso ninja flag), no higher layer than action request?\n\nI\u0027m not sure RBE has such ACL.\n(actions.create is needed to run the command?)\nhttps://developers.google.com/remote-build-execution/docs/access-control",
+      "parentUuid": "76f11057_b38f6bd2",
+      "revId": "4ec4562ce4377e8993df5cb213a421ef56d5ffa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2bc271d5_8786bcde",
@@ -470,6 +488,24 @@
       "side": 1,
       "message": "seems not?",
       "parentUuid": "1ac39ac9_593f576f",
+      "revId": "4ec4562ce4377e8993df5cb213a421ef56d5ffa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5885b878_a2fe9042",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-14T08:46:05Z",
+      "side": 1,
+      "message": "`enable UseSystemInput` is not sufficient?",
+      "parentUuid": "20c78e98_29127ddd",
       "revId": "4ec4562ce4377e8993df5cb213a421ef56d5ffa0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

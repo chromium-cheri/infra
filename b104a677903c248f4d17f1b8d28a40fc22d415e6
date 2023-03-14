@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "436a7cc7_3ecaf238",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-14T08:46:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e4cd25b_a7440a8e",
+      "revId": "b104a677903c248f4d17f1b8d28a40fc22d415e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5afb30f_62117a51",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4aac2c9_229446d9",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-14T08:46:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5afb30f_62117a51",
+      "revId": "b104a677903c248f4d17f1b8d28a40fc22d415e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c85e4b7_8a314b62",
@@ -48,6 +84,30 @@
       "writtenOn": "2023-03-14T08:35:22Z",
       "side": 1,
       "message": "I think it is fine to support this now?",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 312,
+        "endChar": 43
+      },
+      "revId": "b104a677903c248f4d17f1b8d28a40fc22d415e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70ce6edb_bc5afd2a",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-14T08:46:05Z",
+      "side": 1,
+      "message": "*execute.Cmd doesn\u0027t have SkipCacheLookup yet.",
+      "parentUuid": "5c85e4b7_8a314b62",
       "range": {
         "startLine": 311,
         "startChar": 0,
