@@ -105,6 +105,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "30553658_37671a78",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-03-14T20:41:47Z",
+      "side": 1,
+      "message": "i will be using these values shortly. can we put all the env vars in `site.go` for easy reuse?\n\n```\nvar (\n    LUCIProjectEnv \u003d \"LUCI_PROJECT\"\n    CTPBuilderBucketEnv \u003d \"CTP_BUILDER_BUCKET\"\n.\n.\n.\n)\n```",
+      "revId": "74229bb38f397d5f3115b0b4fd27e7e535bebb50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e0d3e6f_1c9e0d03",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-03-14T20:41:47Z",
+      "side": 1,
+      "message": "lets rename this env var to `BUILDER_BUCKET`, only the builder is CTP specific",
+      "revId": "74229bb38f397d5f3115b0b4fd27e7e535bebb50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "25db4fc0_c1a3e175",
         "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_flags.go",
         "patchSetId": 10
