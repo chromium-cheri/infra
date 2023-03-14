@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb292d6b_071b09cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-03-14T01:12:30Z",
+      "side": 1,
+      "message": "Otabek, this CL makes change to the logic for detecting wifi devices.\n\nContext for this CL: https://buganizer.corp.google.com/issues/236669252#comment3\n\nCan you please review this?",
+      "revId": "f46c2bfedda0a7b4b0f91963b70a2d712f449e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
