@@ -124,7 +124,13 @@ func AssignNewDUTs(ctx context.Context, d entities.DroneID, li *api.ReportDroneR
 	if err != nil {
 		return nil, errors.Annotate(err, "assign new DUTs to %v", d).Err()
 	}
-	dutsNeeded := uint32ToInt(li.GetDutCapacity()) - len(currentDUTs)
+	currentCapacity := uint32ToInt(li.GetDutCapacity())
+	if currentCapacity == 0 {
+		// Drone agent may set the DUT capacity to 0 when it doesn't like more
+		// DUTs, e.g. in draining.
+		currentCapacity = len(currentDUTs)
+	}
+	dutsNeeded := currentCapacity - len(currentDUTs)
 
 	newDUTs, err := getUnassignedDUTs(ctx, int32(dutsNeeded), hive)
 	if err != nil {
@@ -138,7 +144,7 @@ func AssignNewDUTs(ctx context.Context, d entities.DroneID, li *api.ReportDroneR
 	if err := datastore.Put(ctx, newDUTs); err != nil {
 		return nil, errors.Annotate(err, "assign new DUTs to %v", d).Err()
 	}
-	updateAgentLoad(d, agentLoad{hive: hive, version: version, totalCapacity: int(li.GetDutCapacity()), usedCapacity: len(currentDUTs)})
+	updateAgentLoad(d, agentLoad{hive: hive, version: version, totalCapacity: currentCapacity, usedCapacity: len(currentDUTs)})
 	return currentDUTs, nil
 }
 
