@@ -4,15 +4,43 @@
 
 package build
 
+import (
+	"bytes"
+	"context"
+	"infra/build/siso/hashfs"
+	"infra/build/siso/o11y/clog"
+	"os"
+	"path/filepath"
+	"sync"
+
+	log "github.com/golang/glog"
+)
+
 // logging labels's key.
 const (
 	logLabelKeyID        = "id"
 	logLabelKeyBacktrace = "backtrace"
 )
 
+var experiments Experiments
+
 // Builder is a builder.
 type Builder struct {
-	stepDefs      StepDefs
+	path   *Path
+	hashFS *hashfs.HashFS
+
+	argTab symtab
+
+	envmu    sync.Mutex
+	envfiles map[string][]string
+
+	stepDefs StepDefs
+
+	reCacheEnableRead  bool
+	reCacheEnableWrite bool
+
+	actionSalt []byte
+
 	sharedDepsLog SharedDepsLog
 }
 
@@ -23,4 +51,36 @@ type Metadata struct {
 	NumCPU int
 	GOOS   string
 	GOARCH string
+}
+
+func (b *Builder) envfile(ctx context.Context, fname string) []string {
+	b.envmu.Lock()
+	defer b.envmu.Unlock()
+	envs, ok := b.envfiles[fname]
+	if ok {
+		return envs
+	}
+	if log.V(1) {
+		clog.Infof(ctx, "load envfile:%s", fname)
+	}
+	// TODO(b/266518906): use b.hashFS.ReadFile
+	buf, err := os.ReadFile(filepath.Join(b.path.ExecRoot, fname))
+	if err != nil {
+		clog.Warningf(ctx, "failed to load envfile:%s: %v", fname, err)
+		return nil
+	}
+	for len(buf) > 0 {
+		i := bytes.IndexByte(buf, '\000')
+		if i < 0 {
+			envs = append(envs, string(buf))
+			break
+		}
+		e := string(buf[:i])
+		buf = buf[i+1:]
+		if e != "" {
+			envs = append(envs, e)
+		}
+	}
+	b.envfiles[fname] = envs
+	return envs
 }
