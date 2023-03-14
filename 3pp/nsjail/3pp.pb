@@ -17,7 +17,7 @@ create {
 
   build {
     tool: "tools/flex"
-    tool: "tools/protoc@21.12"
+    tool: "tools/protoc"
     dep: "tools/protobuf-cpp"
     dep: "tools/libnl"
   }
