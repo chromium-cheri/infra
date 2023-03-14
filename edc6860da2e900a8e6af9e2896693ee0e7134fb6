@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fd8ce7a0_7b0f7b36",
+        "filename": "go/src/infra/tools/result_adapter/skylab_test_runner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-03-14T17:05:56Z",
+      "side": 1,
+      "message": "I think surfacing the ResultDB bug component info to Testhaus doesn\u0027t add much more info than what we currently have. Surfacing the one from `Tags` should be enough (and the current plan) unless we deprecate the `bug_component` tag\n\nAbout dumping the bug info to `Tags`. We only need 1 tag for this (`bug_component`) as the field is just a string: https://source.corp.google.com/chromeos_public/src/config/proto/chromiumos/test/api/test_case_metadata.proto;l\u003d50?q\u003dBugComponent\u0026ss\u003dpiper%2FGoogle%2Fchromeos_public\nIf we want more info we would need to query the Buganizer API",
+      "parentUuid": "60de4dff_1714a61b",
+      "range": {
+        "startLine": 98,
+        "startChar": 3,
+        "endLine": 98,
+        "endChar": 31
+      },
+      "revId": "edc6860da2e900a8e6af9e2896693ee0e7134fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b5c32bdd_020c63b6",
         "filename": "go/src/infra/tools/result_adapter/util.go",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-14T03:42:26Z",
       "side": 1,
       "message": "nit: add an example here as well?",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 53
+      },
+      "revId": "edc6860da2e900a8e6af9e2896693ee0e7134fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1184344d_aabef005",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-03-14T17:05:56Z",
+      "side": 1,
+      "message": "Removed after simplifying the code",
+      "parentUuid": "b5c32bdd_020c63b6",
       "range": {
         "startLine": 48,
         "startChar": 0,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "75b5072b_bf542fda",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-03-14T17:05:56Z",
+      "side": 1,
+      "message": "Updated all test data to `b:`\n\nI think `b/` is used for specific issues whereas `b:` is used for bug components. I didn\u0027t find any official documentation but it looks like no tests are defining its component that way, e.g. https://source.corp.google.com/search?q\u003d%22BugComponent:%20%5C%22b%2F%22\u0026ss\u003dpiper%2FGoogle%2Fchromeos_public:src%2Fplatform%2Ftast-tests%2Fsrc%2Fchromiumos%2Ftast%2F.",
+      "parentUuid": "24db296d_2916619a",
+      "range": {
+        "startLine": 243,
+        "startChar": 9,
+        "endLine": 243,
+        "endChar": 16
+      },
+      "revId": "edc6860da2e900a8e6af9e2896693ee0e7134fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b59ec7a8_850d383a",
         "filename": "go/src/infra/tools/result_adapter/util.go",
         "patchSetId": 2
@@ -83,6 +155,30 @@
       "writtenOn": "2023-03-14T03:42:26Z",
       "side": 1,
       "message": "Maybe `getBugComponentID`()?",
+      "range": {
+        "startLine": 244,
+        "startChar": 5,
+        "endLine": 244,
+        "endChar": 19
+      },
+      "revId": "edc6860da2e900a8e6af9e2896693ee0e7134fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c067bec_b031f8e6",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-03-14T17:05:56Z",
+      "side": 1,
+      "message": "Removed this after simplifying the code. Per http://go/go-style/decisions#getters, \"get\" should be avoided",
+      "parentUuid": "b59ec7a8_850d383a",
       "range": {
         "startLine": 244,
         "startChar": 5,

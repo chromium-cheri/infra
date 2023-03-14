@@ -87,6 +87,24 @@
       "message": "This doesn\u0027t account for Monorail components. From my understanding after reading [1], the components can be in either Monorail or issuetracker. Keep in mind that some projects use both.\n\n[1] https://chromium.googlesource.com/chromiumos/platform/tast/+/HEAD/docs/writing_tests.md#test-registration",
       "revId": "4c6422c3226de44fb35f558ca7bdbe1a5d98f302",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "044c80ba_25b295ad",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-03-14T17:05:56Z",
+      "side": 1,
+      "message": "Thanks! Added support for Monorail. Do you know if it\u0027s safe to assume that the project is always \"chromium\"?",
+      "parentUuid": "fc0c0cd4_006403f9",
+      "revId": "4c6422c3226de44fb35f558ca7bdbe1a5d98f302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
