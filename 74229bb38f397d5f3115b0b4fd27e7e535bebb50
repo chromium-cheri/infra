@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "baaa46b0_62b6fd49",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-03-15T21:44:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9341e289_49a6e2c0",
+      "revId": "74229bb38f397d5f3115b0b4fd27e7e535bebb50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa5a5c55_b1a254a1",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-03-14T20:09:07Z",
       "side": 1,
       "message": "referencing delete dut",
+      "revId": "74229bb38f397d5f3115b0b4fd27e7e535bebb50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab2d7e1f_789aa315",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-03-15T21:44:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa5a5c55_b1a254a1",
       "revId": "74229bb38f397d5f3115b0b4fd27e7e535bebb50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c35725a1_16d6ced7",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-03-15T21:44:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "478a6cac_c3749cf7",
+      "revId": "74229bb38f397d5f3115b0b4fd27e7e535bebb50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fff70c1a_76369ca6",
@@ -82,6 +136,24 @@
       "writtenOn": "2023-03-14T20:09:07Z",
       "side": 1,
       "message": "for better UX, lets put `return errors.Annotate(err, \"\u003chuman readable reason\u003e\")`\n\nthat will help a user understand what is failing a bit better",
+      "revId": "74229bb38f397d5f3115b0b4fd27e7e535bebb50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86feb52c_6852e206",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-03-15T21:44:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fff70c1a_76369ca6",
       "revId": "74229bb38f397d5f3115b0b4fd27e7e535bebb50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acfc6128_ad7daea0",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-03-15T21:44:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5de16160_4e80c7a5",
+      "revId": "74229bb38f397d5f3115b0b4fd27e7e535bebb50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30553658_37671a78",
@@ -116,6 +206,24 @@
       "writtenOn": "2023-03-14T20:41:47Z",
       "side": 1,
       "message": "i will be using these values shortly. can we put all the env vars in `site.go` for easy reuse?\n\n```\nvar (\n    LUCIProjectEnv \u003d \"LUCI_PROJECT\"\n    CTPBuilderBucketEnv \u003d \"CTP_BUILDER_BUCKET\"\n.\n.\n.\n)\n```",
+      "revId": "74229bb38f397d5f3115b0b4fd27e7e535bebb50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edfd8b2a_6f39fa52",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-03-15T21:44:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30553658_37671a78",
       "revId": "74229bb38f397d5f3115b0b4fd27e7e535bebb50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -168,6 +276,24 @@
       "writtenOn": "2023-03-14T20:09:07Z",
       "side": 1,
       "message": "i think this license will get rejected",
+      "revId": "74229bb38f397d5f3115b0b4fd27e7e535bebb50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6621cc3b_579f0aa0",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_flags.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-03-15T21:44:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25db4fc0_c1a3e175",
       "revId": "74229bb38f397d5f3115b0b4fd27e7e535bebb50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

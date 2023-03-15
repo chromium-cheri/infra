@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5921428_e3b8ffb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-03-15T21:44:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3233bcee_4cef68f2",
+      "revId": "fc1a82707d6e3808071c461da3e7832dec0017ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31b5e1d7_ce8b1740",
@@ -344,6 +362,24 @@
         "id": 1545743
       },
       "writtenOn": "2023-03-14T20:09:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "882e5781_fd9e9d40",
+      "revId": "fc1a82707d6e3808071c461da3e7832dec0017ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c63526f0_257c21fd",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/pkg/google.golang.org/google/chromeos/moblab/build_client.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-03-15T21:44:55Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "882e5781_fd9e9d40",
