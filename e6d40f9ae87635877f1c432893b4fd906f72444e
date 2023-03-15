@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba37cfc1_518b97f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-15T08:00:16Z",
+      "side": 1,
+      "message": "Can you provide explanations on what the structs are? \nIf it\u0027s possible, please consider breaking down the CL to smaller ones for us to review easily.",
+      "revId": "e6d40f9ae87635877f1c432893b4fd906f72444e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9a06689_d16dffbe",
