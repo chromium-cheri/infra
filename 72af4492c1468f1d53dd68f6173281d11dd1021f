@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9232f125_7ec4ba8d",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-15T02:13:44Z",
+      "side": 1,
+      "message": "Currently, the authentication is checked at the beginning of `siso ninja` command.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/build/siso/subcmd/ninja/ninja.go;l\u003d35;drc\u003dd9c0d33c38dcc5876b5ee91cb2c1c9a07e5369ce\n\nIf it fails for auth during a build, the next build will ask the user to run `siso login`.\n\nIs this sufficient for your use case?",
+      "parentUuid": "325012de_b5cef517",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 0
+      },
+      "revId": "72af4492c1468f1d53dd68f6173281d11dd1021f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4aaaf715_83becab5",
         "filename": "go/src/infra/build/siso/reapi/reapi.go",
         "patchSetId": 3
