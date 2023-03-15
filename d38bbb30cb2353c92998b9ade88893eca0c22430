@@ -37,6 +37,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f1acb07_3f1f11d9",
+        "filename": "go/src/infra/vm_leaser/internal/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-03-15T20:11:13Z",
+      "side": 1,
+      "message": "We use the `status:RUNNING` filter so it\u0027s not possible for the same VM to already be in deleting state. That would immediately change the VM to `status:STOPPING`.",
+      "parentUuid": "ce3d80ab_081b5361",
+      "revId": "d38bbb30cb2353c92998b9ade88893eca0c22430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a739f382_87d9e549",
+        "filename": "go/src/infra/vm_leaser/internal/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-03-15T20:11:13Z",
+      "side": 1,
+      "message": "Acknowledged. I\u0027ll implement a configs file in another CL.",
+      "parentUuid": "862539f3_debf2021",
+      "revId": "d38bbb30cb2353c92998b9ade88893eca0c22430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2f810005_d4d7d24b",
         "filename": "go/src/infra/vm_leaser/internal/cron/cron.go",
         "patchSetId": 1
@@ -48,6 +84,24 @@
       "writtenOn": "2023-03-15T18:46:18Z",
       "side": 1,
       "message": "Would it be possible to categorize the error type for cases such as another delete operation is in-progress and handle differently?",
+      "revId": "d38bbb30cb2353c92998b9ade88893eca0c22430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99ad5f38_c2290969",
+        "filename": "go/src/infra/vm_leaser/internal/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-03-15T20:11:13Z",
+      "side": 1,
+      "message": "Because we use the `status:Running` filter, we won\u0027t run into another delete operation in progress. At the moment, I\u0027m not sure what the other errors would be. Would have to parse through the logs once this is rolled out.",
+      "parentUuid": "2f810005_d4d7d24b",
       "revId": "d38bbb30cb2353c92998b9ade88893eca0c22430",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
