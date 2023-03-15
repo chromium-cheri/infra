@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85a478d4_c78a2348",
+        "filename": "appengine/findit/makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2023-03-15T10:18:43Z",
+      "side": 0,
+      "message": "isn\u0027t this still relevant?",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 82
+      },
+      "revId": "0c05a717880fe9d03c30155672909ae4a77cbf31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "762ab4cd_ba86814f",
+        "filename": "appengine/findit/makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2023-03-15T10:18:43Z",
+      "side": 0,
+      "message": "ditto: I think migrating Code Coverage modules traffics is still needed?",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 56
+      },
+      "revId": "0c05a717880fe9d03c30155672909ae4a77cbf31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
