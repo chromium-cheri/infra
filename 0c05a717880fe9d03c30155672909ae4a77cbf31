@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03427bf8_02fce7e3",
+        "filename": "appengine/findit/makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2023-03-15T22:04:27Z",
+      "side": 0,
+      "message": "No, see my comment below",
+      "parentUuid": "85a478d4_c78a2348",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 82
+      },
+      "revId": "0c05a717880fe9d03c30155672909ae4a77cbf31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "762ab4cd_ba86814f",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-15T10:18:43Z",
       "side": 0,
       "message": "ditto: I think migrating Code Coverage modules traffics is still needed?",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 56
+      },
+      "revId": "0c05a717880fe9d03c30155672909ae4a77cbf31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8b9091c_e42eaa8a",
+        "filename": "appengine/findit/makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2023-03-15T22:04:27Z",
+      "side": 0,
+      "message": "deploy-coverage-* has -x flag, which simultaneously promotes it to live",
+      "parentUuid": "762ab4cd_ba86814f",
       "range": {
         "startLine": 127,
         "startChar": 0,
