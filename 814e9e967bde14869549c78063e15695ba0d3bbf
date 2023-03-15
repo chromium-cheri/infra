@@ -16,6 +16,69 @@
       "message": "Otabek, now, are using the same timeout for initial as well as later download attempts. Also, we wait for some time before re-attempting the download. \n\nCan you please review this?",
       "revId": "814e9e967bde14869549c78063e15695ba0d3bbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c729de2_efaf1b26",
+        "filename": "go/src/infra/cros/recovery/internal/components/cache/cache_extractor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-15T16:28:06Z",
+      "side": 1,
+      "message": "not sure why we +1 always. do you mean set 1 if no values provided?\n```\nremainingDownloadAttempts :\u003d req.DownloadImageReattemptCount\nif remainingDownloadAttempts \u003d\u003d 0 {\n  remainingDownloadAttempts \u003d 1\n}\n```",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 65
+      },
+      "revId": "814e9e967bde14869549c78063e15695ba0d3bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53cc883d_c0a1279e",
+        "filename": "go/src/infra/cros/recovery/internal/components/cache/cache_extractor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-15T16:28:06Z",
+      "side": 1,
+      "message": "i think you mean to decrease.\n```\nremainingDownloadAttempts \u003d remainingDownloadAttempts -1\n```\n\nplease log received error.",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 34
+      },
+      "revId": "814e9e967bde14869549c78063e15695ba0d3bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f70688b_e3eb6edf",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-15T16:28:06Z",
+      "side": 1,
+      "message": "same",
+      "revId": "814e9e967bde14869549c78063e15695ba0d3bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
