@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7518f4ff_14393b03",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-15T03:45:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8b1095b_4b41957b",
+      "range": {
+        "startLine": 80,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 7
+      },
+      "revId": "72af4492c1468f1d53dd68f6173281d11dd1021f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50f7dce1_4f2cb525",
@@ -181,6 +205,30 @@
       "side": 1,
       "message": "It doesn\u0027t check an access to RBE. \nThat may be a different issue from token expiration?",
       "parentUuid": "c57cc054_ec4b67ff",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 0
+      },
+      "revId": "72af4492c1468f1d53dd68f6173281d11dd1021f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc0c4ef8_45594a98",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-15T03:45:53Z",
+      "side": 1,
+      "message": "I left TODO.",
+      "parentUuid": "97aa3500_0e33e5a0",
       "range": {
         "startLine": 80,
         "startChar": 0,
