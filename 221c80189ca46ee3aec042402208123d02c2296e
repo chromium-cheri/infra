@@ -33,6 +33,24 @@
       "message": "Minor: Do we want to move the hard-coded 1 to a config or variable?",
       "revId": "221c80189ca46ee3aec042402208123d02c2296e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf5a1e1d_399bb018",
+        "filename": "go/src/infra/vm_leaser/internal/cron/cron.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-03-15T20:11:36Z",
+      "side": 1,
+      "message": "Acknowledged. I\u0027ll implement a configs file in another CL.",
+      "parentUuid": "e6dae921_2b7e57e2",
+      "revId": "221c80189ca46ee3aec042402208123d02c2296e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
