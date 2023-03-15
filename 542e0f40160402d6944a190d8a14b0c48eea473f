@@ -34,6 +34,24 @@
       "parentUuid": "688c26c9_50a3ef4d",
       "revId": "542e0f40160402d6944a190d8a14b0c48eea473f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "696c8a14_7d58aad9",
+        "filename": "go/src/infra/appengine/drone-queen/internal/queries/queries.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-03-15T22:32:53Z",
+      "side": 1,
+      "message": "1. How is it not accurate?  The capacity of a draining drone *is* 0.  It is basically in capacity debt which should be covered by other non-draining drone.\n2. Reporting 0 in ReportDrone isn\u0027t undocumented.  It works exactly as documented: the drone cannot support more than 0 DUTs, so the queen should add/remove DUTs to make sure the drone is at capacity.\n3. Not sure what you mean by \"too deep\".  The \u003c0 is just an optimization.  AFAIK the code works exactly the same without it, we query datastore for limit 0 entries which returns an empty array (but the datastore query is expensive).\n\nWhen we drain drones, the total capacity of the fleet *is* reduced, unless we start new drones to increase it.  This is not a metric issue.  Maybe I\u0027m not understanding what the root issue is.",
+      "parentUuid": "fffa7676_46d2d241",
+      "revId": "542e0f40160402d6944a190d8a14b0c48eea473f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
