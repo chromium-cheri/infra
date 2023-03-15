@@ -142,6 +142,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e885b28_de7bcd4e",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-03-15T20:27:03Z",
+      "side": 1,
+      "message": "Renamed to IssueTracker and expanded on the description for clarification",
+      "parentUuid": "3fafefe3_a9570e49",
+      "revId": "5f768ab88d6461faff9adc889ef454f185a7c795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55a862f6_57f068f3",
