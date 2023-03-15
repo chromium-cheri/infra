@@ -321,6 +321,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b42c17e_2864fe39",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-15T01:58:55Z",
+      "side": 1,
+      "message": "remotebuildexecution.actions.get is sufficient for read only client?",
+      "parentUuid": "04dc4682_303685c4",
+      "revId": "4ec4562ce4377e8993df5cb213a421ef56d5ffa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2bc271d5_8786bcde",
@@ -506,6 +524,24 @@
       "side": 1,
       "message": "`enable UseSystemInput` is not sufficient?",
       "parentUuid": "20c78e98_29127ddd",
+      "revId": "4ec4562ce4377e8993df5cb213a421ef56d5ffa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3872e4b5_ef02bb3f",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-15T01:58:55Z",
+      "side": 1,
+      "message": "It is still not clear why we cannot enable `UseSystemInput` now?",
+      "parentUuid": "5885b878_a2fe9042",
       "revId": "4ec4562ce4377e8993df5cb213a421ef56d5ffa0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
