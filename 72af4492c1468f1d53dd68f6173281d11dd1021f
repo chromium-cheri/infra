@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "325012de_b5cef517",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-15T02:01:18Z",
+      "side": 1,
+      "message": "yeah.\nnot sure if accesss token have enough lifetime when we starts the build.",
+      "parentUuid": "0564affc_5e92869d",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 0
+      },
+      "revId": "72af4492c1468f1d53dd68f6173281d11dd1021f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4aaaf715_83becab5",
         "filename": "go/src/infra/build/siso/reapi/reapi.go",
         "patchSetId": 3
@@ -201,6 +225,24 @@
       "writtenOn": "2023-03-14T08:51:00Z",
       "side": 1,
       "message": "why not return error?",
+      "revId": "72af4492c1468f1d53dd68f6173281d11dd1021f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcf5aebf_f9bcfc66",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-15T02:01:18Z",
+      "side": 1,
+      "message": "what do you want to do close error?",
+      "parentUuid": "17a304c8_495e70dd",
       "revId": "72af4492c1468f1d53dd68f6173281d11dd1021f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
