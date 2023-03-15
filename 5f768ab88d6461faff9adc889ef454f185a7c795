@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "be3b26a0_266c8b09",
+        "filename": "go/src/infra/tools/result_adapter/skylab_test_runner.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-03-15T17:27:28Z",
+      "side": 1,
+      "message": "I think it doesn\u0027t. Although this is not expected to fail, it shouldn\u0027t be a fatal error anyway. Logging the error instead",
+      "parentUuid": "1a6612aa_a5a7ac21",
+      "revId": "5f768ab88d6461faff9adc889ef454f185a7c795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "852567f5_15b1dd0b",
         "filename": "go/src/infra/tools/result_adapter/tast.go",
         "patchSetId": 5
@@ -31,6 +49,24 @@
       "writtenOn": "2023-03-15T01:16:27Z",
       "side": 1,
       "message": "ditto?",
+      "revId": "5f768ab88d6461faff9adc889ef454f185a7c795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ddbc18d_43a1db94",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-03-15T17:27:28Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "852567f5_15b1dd0b",
       "revId": "5f768ab88d6461faff9adc889ef454f185a7c795",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d8d3c29_a9ffb45a",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-03-15T17:27:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11324788_96afaef2",
+      "revId": "5f768ab88d6461faff9adc889ef454f185a7c795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55a862f6_57f068f3",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-03-15T01:16:27Z",
       "side": 1,
       "message": "parseBugComponentMetadata?",
+      "revId": "5f768ab88d6461faff9adc889ef454f185a7c795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c135bdc8_a6bd1416",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-03-15T17:27:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55a862f6_57f068f3",
       "revId": "5f768ab88d6461faff9adc889ef454f185a7c795",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ff1cc6f_25b4b432",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-03-15T17:27:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fef323b1_c8ac95af",
+      "revId": "5f768ab88d6461faff9adc889ef454f185a7c795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "585e22ec_11d513c6",
@@ -99,6 +189,24 @@
       "writtenOn": "2023-03-15T01:16:27Z",
       "side": 1,
       "message": "is this confirmed from the metadata value?",
+      "revId": "5f768ab88d6461faff9adc889ef454f185a7c795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a1aa975_e627b326",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-03-15T17:27:28Z",
+      "side": 1,
+      "message": "Not sure what you mean. This is parsed from the metadata value (line 230), we expect the value to conform with either a Buganizer or a Monorail component format. If it doesn\u0027t we just ignore it",
+      "parentUuid": "585e22ec_11d513c6",
       "revId": "5f768ab88d6461faff9adc889ef454f185a7c795",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
