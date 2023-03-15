@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96cf8c6a_b756959f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-03-15T20:13:16Z",
+      "side": 1,
+      "message": "Hi Robbie, PTAL at the go.mod file changes. Thanks.",
+      "revId": "d38bbb30cb2353c92998b9ade88893eca0c22430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "862539f3_debf2021",
