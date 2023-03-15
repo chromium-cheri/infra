@@ -245,6 +245,24 @@
       "parentUuid": "17a304c8_495e70dd",
       "revId": "72af4492c1468f1d53dd68f6173281d11dd1021f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5e4af96_6f9a8b78",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-15T02:13:07Z",
+      "side": 1,
+      "message": "Better to check if this returns error?",
+      "parentUuid": "fcf5aebf_f9bcfc66",
+      "revId": "72af4492c1468f1d53dd68f6173281d11dd1021f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
