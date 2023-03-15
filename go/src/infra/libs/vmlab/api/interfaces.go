@@ -21,4 +21,6 @@ type ImageApi interface {
 	// false, the current status of the image is returned immediately.
 	// go/cros-image-importer
 	GetImage(builderPath string, wait bool) (*GceImage, error)
+	ListImages() ([]GceImage, error)
+	DeleteImage(imageName string, wait bool) error
 }
