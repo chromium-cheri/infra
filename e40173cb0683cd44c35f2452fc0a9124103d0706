@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "723f526d_235c8248",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/cpcon_publish_upload_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-03-15T23:03:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "345fcd1c_e5688354",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 66
+      },
+      "revId": "e40173cb0683cd44c35f2452fc0a9124103d0706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b60498c_09bfa724",
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b2cddd2_3ef22327",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/tests_execution_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-03-15T23:03:05Z",
+      "side": 1,
+      "message": "Not sure, was following TKOPublish\u0027s convention",
+      "parentUuid": "3b60498c_09bfa724",
+      "range": {
+        "startLine": 110,
+        "startChar": 30,
+        "endLine": 110,
+        "endChar": 48
+      },
+      "revId": "e40173cb0683cd44c35f2452fc0a9124103d0706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab283895_3cdfa6ba",
         "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/configs/supported_test_execution_configs.go",
         "patchSetId": 1
@@ -77,6 +125,30 @@
       "writtenOn": "2023-03-06T03:54:58Z",
       "side": 1,
       "message": "Add cpcon-publish commands here using this field (http://cs/chromeos_public/infra/proto/src/test_platform/common/cft_steps_config.proto?l\u003d56). It\u0027s an include flag since this is not part of mainlab test execution flow. You can use this flag in led testing to test out your changes.",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 4
+      },
+      "revId": "e40173cb0683cd44c35f2452fc0a9124103d0706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3225d3d_40899c31",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/configs/supported_test_execution_configs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-03-15T23:03:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab283895_3cdfa6ba",
       "range": {
         "startLine": 115,
         "startChar": 2,
