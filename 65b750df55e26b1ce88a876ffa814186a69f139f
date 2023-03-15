@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f54c014b_21aa4658",
+        "filename": "go/src/infra/build/siso/reapi/cas.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-15T09:06:13Z",
+      "side": 1,
+      "message": "I added getCompressor method.",
+      "parentUuid": "f75763f3_97dd98eb",
+      "range": {
+        "startLine": 64,
+        "startChar": 42,
+        "endLine": 64,
+        "endChar": 62
+      },
+      "revId": "65b750df55e26b1ce88a876ffa814186a69f139f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06dcb32c_3146259d",
@@ -103,6 +127,24 @@
       "side": 1,
       "message": "+1 seems like a good refactoring, but in general would also be something we can do later and not need to block this CL on",
       "parentUuid": "06dcb32c_3146259d",
+      "revId": "65b750df55e26b1ce88a876ffa814186a69f139f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8df40216_f7e1aea5",
+        "filename": "go/src/infra/build/siso/reapi/cas.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-15T09:06:13Z",
+      "side": 1,
+      "message": "I applied a similar change.",
+      "parentUuid": "b2172cea_e2922734",
       "revId": "65b750df55e26b1ce88a876ffa814186a69f139f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
