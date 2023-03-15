@@ -39,6 +39,30 @@
       },
       "revId": "47c35b31ebab23272027d0b0fc2621e570c18d44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "924bef64_f5168d74",
+        "filename": "appengine/findit/handlers/code_coverage/process_coverage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2023-03-15T18:35:41Z",
+      "side": 1,
+      "message": "We are still on py2 :(",
+      "parentUuid": "a541c6d7_69eed16f",
+      "range": {
+        "startLine": 676,
+        "startChar": 6,
+        "endLine": 676,
+        "endChar": 30
+      },
+      "revId": "47c35b31ebab23272027d0b0fc2621e570c18d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
