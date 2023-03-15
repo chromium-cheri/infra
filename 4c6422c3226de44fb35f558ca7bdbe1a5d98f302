@@ -123,6 +123,24 @@
       "parentUuid": "044c80ba_25b295ad",
       "revId": "4c6422c3226de44fb35f558ca7bdbe1a5d98f302",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50e2b08a_e258133f",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-03-15T00:54:34Z",
+      "side": 1,
+      "message": "Great. Thanks for confirming",
+      "parentUuid": "e312f334_7301cff9",
+      "revId": "4c6422c3226de44fb35f558ca7bdbe1a5d98f302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
