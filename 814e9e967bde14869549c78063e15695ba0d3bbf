@@ -186,6 +186,24 @@
       "parentUuid": "7f70688b_e3eb6edf",
       "revId": "814e9e967bde14869549c78063e15695ba0d3bbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d6ac141_da3df42e",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-03-15T18:08:09Z",
+      "side": 1,
+      "message": "Sorry, wrong answer above. \n\nHere also, the remainingDownloadAttempts is supposed to be at least 1, for the original download attempt, followed by any re-attempts.",
+      "parentUuid": "376ed866_87fb09ea",
+      "revId": "814e9e967bde14869549c78063e15695ba0d3bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
