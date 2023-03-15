@@ -684,26 +684,34 @@ func TestInstallXcode(t *testing.T) {
 		})
 	})
 
-	Convey("moveCipdFiles works", t, func() {
-		Convey("move files to tmp and move back", func() {
+	Convey("removeCipdFiles works", t, func() {
+		Convey("remove cipd files whether it exists or not", func() {
 			srcPath := "testdata/"
-			tmpCipdPath, err := os.MkdirTemp(filepath.Join(srcPath, ".."), "tmp")
+			tmpCipdPath, err := os.MkdirTemp(srcPath, "tmp")
 			So(err, ShouldBeNil)
 			defer os.RemoveAll(tmpCipdPath)
 
-			err = moveCipdFiles(srcPath, tmpCipdPath)
+			// folder is empty but it should still succeed
+			err = removeCipdFiles(tmpCipdPath)
 			So(err, ShouldBeNil)
 
-			// moving again should return error because they don't exist anymore
-			err = moveCipdFiles(srcPath, tmpCipdPath)
-			So(err, ShouldNotBeNil)
-
-			err = moveCipdFiles(tmpCipdPath, srcPath)
+			// create cipd files so they can be removed
+			dotCipdPath := filepath.Join(tmpCipdPath, ".cipd")
+			dotXcodeVersionPath := filepath.Join(tmpCipdPath, ".xcode_versions")
+			err = os.MkdirAll(dotCipdPath, 0700)
+			So(err, ShouldBeNil)
+			err = os.MkdirAll(dotXcodeVersionPath, 0700)
 			So(err, ShouldBeNil)
 
-			// moving again should return error because they don't exist anymore
-			err = moveCipdFiles(tmpCipdPath, srcPath)
+			err = removeCipdFiles(tmpCipdPath)
+			So(err, ShouldBeNil)
+
+			// files should not exist after removing
+			_, err = os.Stat(dotCipdPath)
 			So(err, ShouldNotBeNil)
+			_, err = os.Stat(dotXcodeVersionPath)
+			So(err, ShouldNotBeNil)
+
 		})
 	})
 
