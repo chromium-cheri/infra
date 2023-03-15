@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "862539f3_debf2021",
+        "filename": "go/src/infra/vm_leaser/internal/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-03-15T18:46:18Z",
+      "side": 1,
+      "message": "Moving hard-coded numbers out of the methods would make it easier to maintain.",
+      "revId": "d38bbb30cb2353c92998b9ade88893eca0c22430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce3d80ab_081b5361",
+        "filename": "go/src/infra/vm_leaser/internal/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-03-15T18:46:18Z",
+      "side": 1,
+      "message": "What happens if we try to delete an instance multiple times (in case GCP takes longer than 5 minutes)? If there is an exception, should we swallow it assuming that there is another delete in-progress?",
+      "revId": "d38bbb30cb2353c92998b9ade88893eca0c22430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f810005_d4d7d24b",
+        "filename": "go/src/infra/vm_leaser/internal/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-03-15T18:46:18Z",
+      "side": 1,
+      "message": "Would it be possible to categorize the error type for cases such as another delete operation is in-progress and handle differently?",
+      "revId": "d38bbb30cb2353c92998b9ade88893eca0c22430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f358d101_8b9108d1",
+        "filename": "go/src/infra/vm_leaser/internal/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-03-15T18:46:18Z",
+      "side": 1,
+      "message": "Looks like we\u0027re also logging this same message in releaseExpiredVMs above? We may want to consolidate or use different message to make it easier for troubleshooting purposes.",
+      "revId": "d38bbb30cb2353c92998b9ade88893eca0c22430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
