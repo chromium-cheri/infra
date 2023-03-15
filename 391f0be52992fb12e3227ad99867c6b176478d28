@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5968d5fc_93746916",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368301
+      },
+      "writtenOn": "2023-03-15T09:22:31Z",
+      "side": 1,
+      "message": "Hi reviewers,\n\nI didn\u0027t see an easy way to implement unit tests for listImages() function as it\u0027s not possible mocking the iterator. Please share any thoughts if you have done something similar before. Thanks!",
+      "revId": "391f0be52992fb12e3227ad99867c6b176478d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
