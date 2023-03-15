@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fdf94a7_611876c5",
+        "filename": "go/src/infra/build/siso/build/trace.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-15T08:40:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9a06689_d16dffbe",
+      "revId": "e6d40f9ae87635877f1c432893b4fd906f72444e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e9cf618_4fe87eec",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-03-15T07:59:06Z",
       "side": 1,
       "message": "Why do we need to have this as a field?",
+      "revId": "e6d40f9ae87635877f1c432893b4fd906f72444e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c56d692f_47c340c8",
+        "filename": "go/src/infra/build/siso/build/trace.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-15T08:40:11Z",
+      "side": 1,
+      "message": "hmm, we can use fname + \".tmp\" where tmpname is needed.",
+      "parentUuid": "4e9cf618_4fe87eec",
       "revId": "e6d40f9ae87635877f1c432893b4fd906f72444e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -99,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "051bd724_3ab9a273",
+        "filename": "go/src/infra/build/siso/build/trace.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-15T08:40:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80557386_ec011b15",
+      "range": {
+        "startLine": 184,
+        "startChar": 5,
+        "endLine": 184,
+        "endChar": 21
+      },
+      "revId": "e6d40f9ae87635877f1c432893b4fd906f72444e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e866dd55_9760aa6c",
@@ -122,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3592ebe_782259e8",
+        "filename": "go/src/infra/build/siso/build/trace.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-15T08:40:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e866dd55_9760aa6c",
+      "range": {
+        "startLine": 192,
+        "startChar": 17,
+        "endLine": 192,
+        "endChar": 28
+      },
+      "revId": "e6d40f9ae87635877f1c432893b4fd906f72444e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28180789_d0ca71ab",
@@ -135,6 +219,30 @@
       "writtenOn": "2023-03-15T07:59:06Z",
       "side": 1,
       "message": "any?",
+      "range": {
+        "startLine": 37,
+        "startChar": 21,
+        "endLine": 37,
+        "endChar": 32
+      },
+      "revId": "e6d40f9ae87635877f1c432893b4fd906f72444e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ce824f0_e4ecdfc8",
+        "filename": "go/src/infra/build/siso/build/trace_usage_unix.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-15T08:40:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28180789_d0ca71ab",
       "range": {
         "startLine": 37,
         "startChar": 21,
