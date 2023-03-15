@@ -16,6 +16,24 @@
       "message": "@ukai@google.com, why do we need to search dir by removing parent dir repeatedly?",
       "revId": "f496cf1efbeffb68a58048ae7bf7349cfdc63851",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97aade22_495c00b4",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-15T23:30:52Z",
+      "side": 1,
+      "message": "to traverse from root directory\n\nto lookup /b/s/w/ir/cache/builder/src\n root \u003d /, lookup b, rest s/w/ir/cache/builder/src\n  -\u003e    /b, lookup s, rest w/ir/cache/builder/src\n  ..",
+      "parentUuid": "dca81a94_d65f3f96",
+      "revId": "f496cf1efbeffb68a58048ae7bf7349cfdc63851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
