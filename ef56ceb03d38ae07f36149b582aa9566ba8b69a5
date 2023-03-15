@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9787417a_87522817",
+        "filename": "go/src/infra/build/siso/build/trace.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-15T08:51:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f1b27bd_4fcfaa85",
+      "range": {
+        "startLine": 208,
+        "startChar": 46,
+        "endLine": 208,
+        "endChar": 51
+      },
+      "revId": "ef56ceb03d38ae07f36149b582aa9566ba8b69a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55d312cf_8f51e687",
@@ -66,6 +90,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c12e6cf2_2ee22713",
+        "filename": "go/src/infra/build/siso/build/trace.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-15T08:51:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55d312cf_8f51e687",
+      "range": {
+        "startLine": 212,
+        "startChar": 14,
+        "endLine": 212,
+        "endChar": 20
+      },
+      "revId": "ef56ceb03d38ae07f36149b582aa9566ba8b69a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ef44a91_519685be",
@@ -79,6 +127,30 @@
       "writtenOn": "2023-03-15T08:48:30Z",
       "side": 1,
       "message": "s/THe/The/",
+      "range": {
+        "startLine": 220,
+        "startChar": 4,
+        "endLine": 220,
+        "endChar": 7
+      },
+      "revId": "ef56ceb03d38ae07f36149b582aa9566ba8b69a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aba3daf9_fd1732fc",
+        "filename": "go/src/infra/build/siso/build/trace.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-15T08:51:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ef44a91_519685be",
       "range": {
         "startLine": 220,
         "startChar": 4,
