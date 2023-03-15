@@ -22,6 +22,30 @@
       },
       "revId": "54ef666c13edcfc3318826469236103fe1a13abc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45b3ab4a_9dc191ac",
+        "filename": "go/src/infra/appengine/drone-queen/appengine/devcfg/services/dev/config-template.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-03-15T01:25:36Z",
+      "side": 1,
+      "message": "The presubmit allows it for existing files.  I\u0027m not fixing every file up to the most up to date standards, I\u0027m just updating it for what presubmit requires.",
+      "parentUuid": "fdb38a97_88893b5f",
+      "range": {
+        "startLine": 1,
+        "startChar": 37,
+        "endLine": 1,
+        "endChar": 59
+      },
+      "revId": "54ef666c13edcfc3318826469236103fe1a13abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
