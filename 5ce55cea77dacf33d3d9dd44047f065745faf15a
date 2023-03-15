@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8d69080_ab1df225",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-03-15T22:35:54Z",
+      "side": 1,
+      "message": "(the bug isn\u0027t updated with new context/discussion, so I might be forgetting about it)\n\nWhen is model going to be different from the oneof types above?  Should it be a field on Andreiboard instead?",
+      "revId": "5ce55cea77dacf33d3d9dd44047f065745faf15a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
