@@ -29,6 +29,9 @@ luci_gae_vars:
     MIN_IDLE_INSTANCES: "25"
     MAX_PENDING_LATENCY: "0.2s"
 
+env_variables:
+  MEMCACHE_USE_CROSS_COMPATIBLE_PROTOCOL: "2"
+
 handlers:
 - url: /_ah/warmup
   script: main.app
