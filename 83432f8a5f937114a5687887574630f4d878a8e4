@@ -1,0 +1,76 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d341b7a_3a2c5167",
+        "filename": "go/src/infra/build/siso/reapi/cas.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-15T09:17:56Z",
+      "side": 1,
+      "message": "\u003e \"becasue\" is a possible misspelling of \"because\".\n\nDone",
+      "parentUuid": "883f26b0_2ef6abdd",
+      "range": {
+        "startLine": 195,
+        "startChar": 41,
+        "endLine": 195,
+        "endChar": 48
+      },
+      "revId": "83432f8a5f937114a5687887574630f4d878a8e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dae636a3_f6adc4dc",
+        "filename": "go/src/infra/build/siso/reapi/cas.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-15T09:17:56Z",
+      "side": 1,
+      "message": "\u003e \"Stram\" is a possible misspelling of \"Steam\", \"Stream\", or \"Tram\".\n\nDone",
+      "parentUuid": "22892f7c_e1638aa5",
+      "range": {
+        "startLine": 208,
+        "startChar": 32,
+        "endLine": 208,
+        "endChar": 37
+      },
+      "revId": "83432f8a5f937114a5687887574630f4d878a8e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b325b9bf_7a0b5ca5",
+        "filename": "go/src/infra/build/siso/reapi/cas.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-15T09:17:56Z",
+      "side": 1,
+      "message": "\u003e S1011: should replace loop with `missing.Blobs \u003d append(missing.Blobs, missingBlobs...)`\n\nDone",
+      "parentUuid": "a3989529_de6a3dad",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 0
+      },
+      "revId": "83432f8a5f937114a5687887574630f4d878a8e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
