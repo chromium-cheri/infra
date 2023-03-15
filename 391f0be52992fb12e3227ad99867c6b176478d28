@@ -16,6 +16,115 @@
       "message": "Hi reviewers,\n\nI didn\u0027t see an easy way to implement unit tests for listImages() function as it\u0027s not possible mocking the iterator. Please share any thoughts if you have done something similar before. Thanks!",
       "revId": "391f0be52992fb12e3227ad99867c6b176478d28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9df9f635_00052c06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-15T11:53:20Z",
+      "side": 1,
+      "message": "I have some non-trivial feedback, will schedule a meeting to discuss along with some other topics.",
+      "revId": "391f0be52992fb12e3227ad99867c6b176478d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "842096b2_fa7d2327",
+        "filename": "go/src/infra/libs/vmlab/api/image.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-15T11:53:20Z",
+      "side": 1,
+      "message": "Need more analysis on the new statuses to check how will they affect the GetImage() logic.\nSee line 140: the old logic is that everything other than READY or PENDING is NOT_FOUND (line 23), and thus keep retrying import until the status changes (or timeout).\n\nI feel DELETING may break that logic if the image being deleted is returned.\n\nI don\u0027t know what is status FAILED. Never successfully imported?",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 17
+      },
+      "revId": "391f0be52992fb12e3227ad99867c6b176478d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "960f1009_182deffb",
+        "filename": "go/src/infra/libs/vmlab/api/image.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-15T11:53:20Z",
+      "side": 1,
+      "message": "nit: this is a breaking change, but I guess it is fine here since nothing deployed yet.",
+      "range": {
+        "startLine": 30,
+        "startChar": 16,
+        "endLine": 30,
+        "endChar": 17
+      },
+      "revId": "391f0be52992fb12e3227ad99867c6b176478d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb9bd50b_af786cd4",
+        "filename": "go/src/infra/libs/vmlab/api/interfaces.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-15T11:53:20Z",
+      "side": 1,
+      "message": "Do we want to list ALL images or provide filters to limit results?\nAlso for new APIs, shall we start making it more extensible? For example, make the project configurable...",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 33
+      },
+      "revId": "391f0be52992fb12e3227ad99867c6b176478d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6955d0ce_f930ba97",
+        "filename": "go/src/infra/libs/vmlab/api/interfaces.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-15T11:53:20Z",
+      "side": 1,
+      "message": "Is this fully qualified URI of the image or something else?",
+      "range": {
+        "startLine": 29,
+        "startChar": 13,
+        "endLine": 29,
+        "endChar": 22
+      },
+      "revId": "391f0be52992fb12e3227ad99867c6b176478d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
