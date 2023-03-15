@@ -70,6 +70,24 @@
       "parentUuid": "15c3bcf8_31685ae4",
       "revId": "07de5187b0a97c2e6a90290d6f3b9e26fc97c7d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7ab5fa0_e5c1b8f7",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-15T06:41:20Z",
+      "side": 1,
+      "message": "I confirmed that the action result of remote action is cached by default.\nhttps://github.com/bazelbuild/remote-apis/blob/64cc5e9e422c93e1d7f0545a146fd84fcc0e8b47/build/bazel/remote/execution/v2/remote_execution.proto#L460-L470\n\nThis was an experimental code to cache the results of local commands (especially actions on Mac that require Mac native libs/binaries).\n\nWe will drop this feature for now.\n\nThank you Takuto for catching this!",
+      "parentUuid": "15c3bcf8_31685ae4",
+      "revId": "07de5187b0a97c2e6a90290d6f3b9e26fc97c7d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
