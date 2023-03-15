@@ -16,6 +16,24 @@
       "message": "IIUC we forced -pthread on all Linux platform not only cross-compiling?",
       "revId": "bce1582fcef29cec2722e983d63c2cb9e8c342df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46dcd4a7_c6a3c591",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-03-15T23:33:06Z",
+      "side": 1,
+      "message": "Whoops, fixed. We can still let it auto-detect when compiling for linux-amd64.",
+      "parentUuid": "b71a6948_5a21de72",
+      "revId": "bce1582fcef29cec2722e983d63c2cb9e8c342df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
