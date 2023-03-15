@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18c2a855_2f6a0c4a",
+        "filename": "3pp/ipxe-efi/3pp.pb",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1408727
+      },
+      "writtenOn": "2023-03-15T02:09:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d89b6c9_914c0a09",
+      "range": {
+        "startLine": 8,
+        "startChar": 20,
+        "endLine": 8,
+        "endChar": 28
+      },
+      "revId": "da034343d5787a3c5f526b2e2cd531331406c7c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9084bf2_fa3aa4f2",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01a574f5_cb0b2cfb",
+        "filename": "3pp/ipxe-efi/3pp.pb",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1408727
+      },
+      "writtenOn": "2023-03-15T02:09:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9084bf2_fa3aa4f2",
+      "range": {
+        "startLine": 13,
+        "startChar": 28,
+        "endLine": 13,
+        "endChar": 32
+      },
+      "revId": "da034343d5787a3c5f526b2e2cd531331406c7c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f42a52de_7e52992d",
@@ -60,6 +108,24 @@
       "writtenOn": "2023-03-14T23:23:53Z",
       "side": 1,
       "message": "For completeness, please include \"tools/sed\" as a tool: dependency in 3pp.pb.",
+      "revId": "da034343d5787a3c5f526b2e2cd531331406c7c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1816127_8371c004",
+        "filename": "3pp/ipxe-efi/install.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1408727
+      },
+      "writtenOn": "2023-03-15T02:09:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f42a52de_7e52992d",
       "revId": "da034343d5787a3c5f526b2e2cd531331406c7c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
