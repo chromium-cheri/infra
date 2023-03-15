@@ -169,6 +169,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "97aa3500_0e33e5a0",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-15T03:32:41Z",
+      "side": 1,
+      "message": "It doesn\u0027t check an access to RBE. \nThat may be a different issue from token expiration?",
+      "parentUuid": "c57cc054_ec4b67ff",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 0
+      },
+      "revId": "72af4492c1468f1d53dd68f6173281d11dd1021f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4aaaf715_83becab5",
         "filename": "go/src/infra/build/siso/reapi/reapi.go",
         "patchSetId": 3
@@ -180,6 +204,30 @@
       "writtenOn": "2023-03-14T08:51:00Z",
       "side": 1,
       "message": "better to link to pinned revision?",
+      "range": {
+        "startLine": 108,
+        "startChar": 38,
+        "endLine": 108,
+        "endChar": 44
+      },
+      "revId": "72af4492c1468f1d53dd68f6173281d11dd1021f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3354247_0297af27",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-15T03:32:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4aaaf715_83becab5",
       "range": {
         "startLine": 108,
         "startChar": 38,
@@ -203,6 +251,30 @@
       "writtenOn": "2023-03-14T08:51:00Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 109,
+        "startChar": 42,
+        "endLine": 109,
+        "endChar": 48
+      },
+      "revId": "72af4492c1468f1d53dd68f6173281d11dd1021f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cdefdb1_e531a7cd",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-15T03:32:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da978963_08c851cb",
       "range": {
         "startLine": 109,
         "startChar": 42,
@@ -250,6 +322,30 @@
       "side": 1,
       "message": "Oh yeah, good catch.. I would have expected `0` to mean \"always compress\", not \"never compress\"!",
       "parentUuid": "a41e5ccd_0ae2a661",
+      "range": {
+        "startLine": 157,
+        "startChar": 7,
+        "endLine": 157,
+        "endChar": 21
+      },
+      "revId": "72af4492c1468f1d53dd68f6173281d11dd1021f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97c72e1a_df6ba578",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-15T03:32:41Z",
+      "side": 1,
+      "message": "I think it depends on which mode we want to set as default. \"always compress\" or \"never compress\".  \n\nSince the compression feature was added later, no compression is default for now.",
+      "parentUuid": "19d3c10c_8468b353",
       "range": {
         "startLine": 157,
         "startChar": 7,
