@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "455506af_ca48fb4f",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1289,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-03-15T22:21:21Z",
+      "side": 1,
+      "message": "Alternatively:\n`restrictions \u003d set(restrictions) - set(allowed_labels)`",
+      "range": {
+        "startLine": 1286,
+        "startChar": 0,
+        "endLine": 1289,
+        "endChar": 0
+      },
+      "revId": "0453c942d3c18d78baf8219c35e661e8ab8234f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
