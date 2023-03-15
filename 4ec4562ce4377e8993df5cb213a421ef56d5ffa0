@@ -564,6 +564,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06a93938_d1be00a3",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-15T02:12:12Z",
+      "side": 1,
+      "message": "Ah I see.",
+      "parentUuid": "95eb9fc0_30f68a3e",
+      "revId": "4ec4562ce4377e8993df5cb213a421ef56d5ffa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a191df0_cf06b441",
