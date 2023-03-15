@@ -83,15 +83,13 @@ func PrintToLog(cmd string, stdout string, stderr string) {
 func SetUpLog() error {
 	basedir := "/var/tmp/"
 	out := os.Getenv("LOGDOG_STREAM_PREFIX")
-	if out == "" {
-		out = "NOT_FOUND"
-	}
+
 	bbid := ""
-	bbidArr := strings.Split(out, "/")
-	if len(bbidArr) == 0 {
-		// If we don't have it, random it.
+	if out == "" {
+		// Not found? Use random time.
 		bbid = fmt.Sprint(rand.New(rand.NewSource(time.Now().UnixNano())).Int())
 	} else {
+		bbidArr := strings.Split(out, "/")
 		bbid = bbidArr[len(bbidArr)-1]
 	}
 
