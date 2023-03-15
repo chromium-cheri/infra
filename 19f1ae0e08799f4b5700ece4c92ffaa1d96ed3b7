@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "06543163_7017eb46",
+        "filename": "go/src/infra/build/siso/reapi/cas.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-15T22:41:34Z",
+      "side": 1,
+      "message": "The RPC call is actually called \"BatchUpdateBlobs\": https://github.com/bazelbuild/remote-apis/blob/8f539af4b407a4f649707f9632fc2b715c9aa065/build/bazel/remote/execution/v2/remote_execution.proto#L346-L372",
+      "range": {
+        "startLine": 209,
+        "startChar": 28,
+        "endLine": 209,
+        "endChar": 44
+      },
+      "revId": "19f1ae0e08799f4b5700ece4c92ffaa1d96ed3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e332aace_305dc144",
         "filename": "go/src/infra/build/siso/reapi/cas.go",
         "patchSetId": 6
