@@ -16,6 +16,24 @@
       "message": "I don\u0027t think it is good to have updating action results functionality in siso.\nThis increases security risk of uploading malicious result with unclear benefit.",
       "revId": "07de5187b0a97c2e6a90290d6f3b9e26fc97c7d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26b43d54_a593096a",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-15T06:16:01Z",
+      "side": 1,
+      "message": "I think the code is called from here after run command. http://shortn/_8fJjef7H2q\n\n@ukai@google.com\n\n- Does the action result need to be set from client?\n- Is this code called after both local and remote actions?",
+      "parentUuid": "0ec5b229_065c859b",
+      "revId": "07de5187b0a97c2e6a90290d6f3b9e26fc97c7d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
