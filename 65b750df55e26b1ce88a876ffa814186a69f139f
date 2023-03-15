@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de61190c_cda3d021",
+        "filename": "go/src/infra/build/siso/reapi/cas.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-15T08:28:30Z",
+      "side": 1,
+      "message": "Filed a bug: b/273677562 thus resolving\n\nIt seems weird to construct a decompressor based on the supported compressors and also based on the size of the blob - shouldn\u0027t this logic be more like \"well, if the blob is compressed for some reason, then we need to decompress it with whatever algorithm was used to compress it\"? And not necessarily the first one in SupportedCompressors?",
+      "parentUuid": "5b0b5ef9_65ef9526",
+      "range": {
+        "startLine": 64,
+        "startChar": 42,
+        "endLine": 64,
+        "endChar": 62
+      },
+      "revId": "65b750df55e26b1ce88a876ffa814186a69f139f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06dcb32c_3146259d",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-03-15T08:12:49Z",
       "side": 1,
       "message": "Can we write like\n```\nswtich sp :\u003d c.capabilites.CacheCapabilities.SupportedCompressors[0]; sp {\n...\n  return nil, fmt.Errorf(..., sp)\n}\n```\n?",
+      "revId": "65b750df55e26b1ce88a876ffa814186a69f139f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2172cea_e2922734",
+        "filename": "go/src/infra/build/siso/reapi/cas.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-15T08:28:30Z",
+      "side": 1,
+      "message": "+1 seems like a good refactoring, but in general would also be something we can do later and not need to block this CL on",
+      "parentUuid": "06dcb32c_3146259d",
       "revId": "65b750df55e26b1ce88a876ffa814186a69f139f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
