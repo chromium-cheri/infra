@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d06e67d9_7583bfec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-03-15T08:57:10Z",
+      "side": 1,
+      "message": "Otabek, now, are using the same timeout for initial as well as later download attempts. Also, we wait for some time before re-attempting the download. \n\nCan you please review this?",
+      "revId": "814e9e967bde14869549c78063e15695ba0d3bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
