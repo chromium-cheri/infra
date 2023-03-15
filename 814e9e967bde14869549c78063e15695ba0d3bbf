@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6733d3f9_22f5e413",
+        "filename": "go/src/infra/cros/recovery/internal/components/cache/cache_extractor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-03-15T18:05:49Z",
+      "side": 1,
+      "message": "The goal is to attempt to download at least once (the original attempt), and follow it with any re-attempts. Hence, the remainingDownloadAttempts starts with at least 1.",
+      "parentUuid": "5c729de2_efaf1b26",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 65
+      },
+      "revId": "814e9e967bde14869549c78063e15695ba0d3bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "53cc883d_c0a1279e",
         "filename": "go/src/infra/cros/recovery/internal/components/cache/cache_extractor.go",
         "patchSetId": 3
@@ -71,6 +95,30 @@
       "writtenOn": "2023-03-15T16:28:06Z",
       "side": 1,
       "message": "i think you mean to decrease.\n```\nremainingDownloadAttempts \u003d remainingDownloadAttempts -1\n```\n\nplease log received error.",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 34
+      },
+      "revId": "814e9e967bde14869549c78063e15695ba0d3bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a41bfce0_dc3af5d5",
+        "filename": "go/src/infra/cros/recovery/internal/components/cache/cache_extractor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-03-15T18:05:49Z",
+      "side": 1,
+      "message": "Yes, this is supposed to be a decrement by 1: `-\u003d`. Thanks for pointing this out, and I have made this change. \n\nAlso, have logged the received error.",
+      "parentUuid": "53cc883d_c0a1279e",
       "range": {
         "startLine": 48,
         "startChar": 4,
