@@ -16,6 +16,24 @@
       "message": "You\u0027re creating a dangerous misnamed variable, where you\u0027re forcing currentCapacity to some number even if the drone reports 0.  That could lead to future bugs if someone assumes that it is the number of DUTs drones are asking for, because that\u0027s what it is, most of the time.\n\nYou should restrict the special case check in a way where it is explicitly only being used for capacity metrics.\n\nFor example, add a helper specifically for the metric, like getDroneTotalCapacityForMetric().\n\nBut IIRC the metric is fine; the alert is wrong, and we\u0027re changing the metric (to be wrong) to fix the alert.  Perhaps the alert should take the value of usedCapacity when totalCapacity is smaller.\n\nAlternatively, we could add a new metric stream/field like effectiveCapacity \u003d max(capacity, currentDUTs).\n\nNote that this also handles cases where we might add partial draining in the future.  e.g., capacity\u003d10, assigned\u003d10.  drone scales down to capacity\u003d5, but assigned still 10.\n\nI\u0027m not saying we ever want to add partial draining, but this is an example of writing code/API that is more robust in general.",
       "revId": "542e0f40160402d6944a190d8a14b0c48eea473f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fffa7676_46d2d241",
+        "filename": "go/src/infra/appengine/drone-queen/internal/queries/queries.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-03-15T21:06:18Z",
+      "side": 1,
+      "message": "1. The metric is not accurate when drone agents are draining (it reports some DUTs but the capacity is 0, so the free capacity we calculated is a negative number).\n2. Reporting 0 as the capacity is an undocumented (at least not clearly documented) in ReportDrone rpc, and I think that\u0027s a case easy to be neglected. That\u0027s why we have this bug.\n3. I saw there\u0027s a check of whether `dutsNeeded` is \u003c0 in `getUnassignedDUTs`, I think it\u0027s too deep and the code reader/maintainer may not pay attention to the case of 0. That\u0027s why I\u0027d like to make changes here to highlight it.",
+      "parentUuid": "688c26c9_50a3ef4d",
+      "revId": "542e0f40160402d6944a190d8a14b0c48eea473f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
