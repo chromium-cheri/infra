@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54dabb99_edc8fec1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2023-03-15T17:58:49Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "47c35b31ebab23272027d0b0fc2621e570c18d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a541c6d7_69eed16f",
+        "filename": "appengine/findit/handlers/code_coverage/process_coverage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2023-03-15T17:58:49Z",
+      "side": 1,
+      "message": "nit: seems you can directly `return entity` in py3 (might be easier to understand for readers)\n\nhttps://googleapis.dev/python/python-ndb/latest/tasklets.html#module-google.cloud.ndb.tasklets",
+      "range": {
+        "startLine": 676,
+        "startChar": 6,
+        "endLine": 676,
+        "endChar": 30
+      },
+      "revId": "47c35b31ebab23272027d0b0fc2621e570c18d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
