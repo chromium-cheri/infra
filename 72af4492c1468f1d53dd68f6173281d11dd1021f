@@ -356,6 +356,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4509305d_cf9874d0",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-15T03:40:55Z",
+      "side": 1,
+      "message": "I added a comment.",
+      "parentUuid": "97c72e1a_df6ba578",
+      "range": {
+        "startLine": 157,
+        "startChar": 7,
+        "endLine": 157,
+        "endChar": 21
+      },
+      "revId": "72af4492c1468f1d53dd68f6173281d11dd1021f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17a304c8_495e70dd",
@@ -405,6 +429,24 @@
       "side": 1,
       "message": "Better to check if this returns error?",
       "parentUuid": "fcf5aebf_f9bcfc66",
+      "revId": "72af4492c1468f1d53dd68f6173281d11dd1021f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9486fd1_3ca49e67",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-15T03:40:55Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "b5e4af96_6f9a8b78",
       "revId": "72af4492c1468f1d53dd68f6173281d11dd1021f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
