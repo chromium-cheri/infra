@@ -22,6 +22,30 @@
       },
       "revId": "956850170f48fea01992dfc49e9ee39b59c45a4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6225b02a_b72cf97e",
+        "filename": "go/src/infra/build/siso/reapi/cas.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-15T08:10:03Z",
+      "side": 1,
+      "message": "name is useful when investigating what digest it tries to get.\n\nwhen using digest.Data, we already know the content of the digest.",
+      "parentUuid": "429b94a4_de0a0d05",
+      "range": {
+        "startLine": 80,
+        "startChar": 42,
+        "endLine": 80,
+        "endChar": 70
+      },
+      "revId": "956850170f48fea01992dfc49e9ee39b59c45a4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
