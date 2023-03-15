@@ -1,0 +1,25 @@
+{
+ "hostName": "localhost",
+ "dockerKeyFileLocation": "/usr/local/google/home/azrahman/chromiumos/infra/infra/go/src/infra/cros/cmd/cros_test_runner/keyfile.json",
+ "dutTopology": {
+  "duts": [
+   {
+    "id": {
+     "value": "localhost"
+    },
+    "chromeos": {
+     "ssh": {
+      "address": "localhost",
+      "port": 2222
+     }
+    },
+    "cacheServer": {
+     "address": {
+      "address": "localhost",
+      "port": 7450
+     }
+    }
+   }
+  ]
+ }
+}
