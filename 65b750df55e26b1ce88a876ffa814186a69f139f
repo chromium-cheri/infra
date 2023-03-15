@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f75763f3_97dd98eb",
+        "filename": "go/src/infra/build/siso/reapi/cas.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-15T08:49:05Z",
+      "side": 1,
+      "message": "this is because it uses this compressor in resource name above.\n\nhttps://github.com/bazelbuild/remote-apis/blob/main/build/bazel/remote/execution/v2/remote_execution.proto#L292",
+      "parentUuid": "de61190c_cda3d021",
+      "range": {
+        "startLine": 64,
+        "startChar": 42,
+        "endLine": 64,
+        "endChar": 62
+      },
+      "revId": "65b750df55e26b1ce88a876ffa814186a69f139f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06dcb32c_3146259d",
