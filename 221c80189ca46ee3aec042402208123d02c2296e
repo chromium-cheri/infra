@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "695048dd_8a21aa6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-03-15T18:33:48Z",
+      "side": 1,
+      "message": "Left one minor comment (shouldn\u0027t be a blocker to merge but something consider for production phase).",
+      "revId": "221c80189ca46ee3aec042402208123d02c2296e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6dae921_2b7e57e2",
+        "filename": "go/src/infra/vm_leaser/internal/cron/cron.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-03-15T18:33:48Z",
+      "side": 1,
+      "message": "Minor: Do we want to move the hard-coded 1 to a config or variable?",
+      "revId": "221c80189ca46ee3aec042402208123d02c2296e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
