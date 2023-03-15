@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a6612aa_a5a7ac21",
+        "filename": "go/src/infra/tools/result_adapter/skylab_test_runner.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-03-15T01:16:27Z",
+      "side": 1,
+      "message": "does this warrant returning nil for the entire result?",
+      "revId": "5f768ab88d6461faff9adc889ef454f185a7c795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "852567f5_15b1dd0b",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-03-15T01:16:27Z",
+      "side": 1,
+      "message": "ditto?",
+      "revId": "5f768ab88d6461faff9adc889ef454f185a7c795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11324788_96afaef2",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-03-15T01:16:27Z",
+      "side": 1,
+      "message": "nit: buganizer? IssueTracker could refer to either.",
+      "revId": "5f768ab88d6461faff9adc889ef454f185a7c795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55a862f6_57f068f3",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-03-15T01:16:27Z",
+      "side": 1,
+      "message": "parseBugComponentMetadata?",
+      "revId": "5f768ab88d6461faff9adc889ef454f185a7c795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fef323b1_c8ac95af",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-03-15T01:16:27Z",
+      "side": 1,
+      "message": "Make it case insensitive?",
+      "revId": "5f768ab88d6461faff9adc889ef454f185a7c795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "585e22ec_11d513c6",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-03-15T01:16:27Z",
+      "side": 1,
+      "message": "is this confirmed from the metadata value?",
+      "revId": "5f768ab88d6461faff9adc889ef454f185a7c795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
