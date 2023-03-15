@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a598bac9_01c7c4f7",
+        "filename": "go/src/infra/cros/recovery/internal/components/cache/cache_extractor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-03-15T20:12:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6733d3f9_22f5e413",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 65
+      },
+      "revId": "814e9e967bde14869549c78063e15695ba0d3bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53cc883d_c0a1279e",
@@ -202,6 +226,24 @@
       "side": 1,
       "message": "Sorry, wrong answer above. \n\nHere also, the remainingDownloadAttempts is supposed to be at least 1, for the original download attempt, followed by any re-attempts.",
       "parentUuid": "376ed866_87fb09ea",
+      "revId": "814e9e967bde14869549c78063e15695ba0d3bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "942a8173_50b4a461",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-03-15T20:12:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d6ac141_da3df42e",
       "revId": "814e9e967bde14869549c78063e15695ba0d3bbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
