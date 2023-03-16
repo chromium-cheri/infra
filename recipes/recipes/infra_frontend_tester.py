@@ -22,6 +22,7 @@ def RunSteps(api):
   cl = api.buildbucket.build.input.gerrit_changes[0]
   project_name = cl.project
   assert project_name in ('infra/infra', 'infra/infra_internal',
+                          'infra/infra_superproject',
                           'infra/luci/luci-go'), ('unknown project: "%s"' %
                                                   project_name)
   patch_root = project_name.split('/')[-1]
@@ -43,6 +44,9 @@ def RunSteps(api):
     RunInfraFrontendTests(api, env)
   elif patch_root == 'infra_internal':
     RunInfraInternalFrontendTests(api, env)
+  elif patch_root == 'infra_superproject':
+    RunInfraFrontendTests(api, env)
+    RunInfraInternalFrontendTests(api, env)
   else:
     RunLuciGoTests(api, env)
 
@@ -56,12 +60,14 @@ def RunInfraInternalFrontendTests(api, env):
   # RunFrontendTests(api, env, cwd, 'myapp')
   # `myapp` is the name that will show up in the step.
 
-  testhaus = api.path['checkout'].join('go', 'src', 'infra_internal',
-                                       'appengine', 'testhaus')
+  testhaus = api.path['start_dir'].join('infra_internal', 'go', 'src',
+                                        'infra_internal', 'appengine',
+                                        'testhaus')
   RunFrontendTests(api, env, testhaus.join('frontend', 'ui'), 'testhaus')
 
-  cwd = api.path['checkout'].join('go', 'src', 'infra_internal', 'appengine',
-                                  'spike', 'appengine', 'frontend', 'ui')
+  cwd = api.path['start_dir'].join('infra_internal', 'go', 'src',
+                                   'infra_internal', 'appengine', 'spike',
+                                   'appengine', 'frontend', 'ui')
   RunFrontendTests(api, env, cwd, 'spike')
 
 
@@ -69,11 +75,11 @@ def RunInfraFrontendTests(api, env):
   """This function runs the UI tests in `infra` project.
   """
 
-  cwd = api.path['checkout'].join('appengine', 'monorail')
+  cwd = api.path['start_dir'].join('infra', 'appengine', 'monorail')
   RunFrontendTests(api, env, cwd, 'monorail')
 
-  cwd = api.path['checkout'].join('go', 'src', 'infra', 'appengine',
-                                  'dashboard', 'frontend')
+  cwd = api.path['start_dir'].join('infra', 'go', 'src', 'infra', 'appengine',
+                                   'dashboard', 'frontend')
   RunFrontendTests(api, env, cwd, 'chopsdash')
 
 
