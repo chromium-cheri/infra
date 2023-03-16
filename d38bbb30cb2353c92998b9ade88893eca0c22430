@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf5b9800_d00f040f",
+        "filename": "go/src/infra/vm_leaser/internal/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-03-16T19:46:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4f1acb07_3f1f11d9",
+      "revId": "d38bbb30cb2353c92998b9ade88893eca0c22430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f810005_d4d7d24b",
@@ -119,6 +137,24 @@
       "side": 1,
       "message": "Because we use the `status:Running` filter, we won\u0027t run into another delete operation in progress. At the moment, I\u0027m not sure what the other errors would be. Would have to parse through the logs once this is rolled out.",
       "parentUuid": "2f810005_d4d7d24b",
+      "revId": "d38bbb30cb2353c92998b9ade88893eca0c22430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38fa4b79_493236e1",
+        "filename": "go/src/infra/vm_leaser/internal/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-03-16T19:46:20Z",
+      "side": 1,
+      "message": "We\u0027ll have a better understanding about different kinds of error scenarios when we run load testing.",
+      "parentUuid": "99ad5f38_c2290969",
       "revId": "d38bbb30cb2353c92998b9ade88893eca0c22430",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
