@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "80ee0d3e_402ebb91",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/common/file.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-03-16T16:13:02Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 345,
+        "startChar": 34,
+        "endLine": 345,
+        "endChar": 45
+      },
+      "revId": "afaed28f6c001507d1293efc40574a0ae852e9a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f334565_9ebedf15",
         "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/configs/supported_test_execution_configs.go",
         "patchSetId": 2
