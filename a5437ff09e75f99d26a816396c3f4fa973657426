@@ -1,0 +1,137 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f78453b_7b73f958",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-03-16T21:04:04Z",
+      "side": 1,
+      "message": "lgtm % comments",
+      "revId": "a5437ff09e75f99d26a816396c3f4fa973657426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e2bffc0_824f92ca",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-03-16T21:04:04Z",
+      "side": 1,
+      "message": "\u003e S1021: should merge variable declaration with assignment on next line\n\nPlease fix.",
+      "parentUuid": "b401f873_36a0ae47",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 0
+      },
+      "revId": "a5437ff09e75f99d26a816396c3f4fa973657426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "171277b4_757f3696",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-03-16T21:04:04Z",
+      "side": 1,
+      "message": "these need to reference the varaible you set in `site.go`",
+      "revId": "a5437ff09e75f99d26a816396c3f4fa973657426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "227830d1_e398bbfe",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-03-16T21:04:04Z",
+      "side": 1,
+      "message": "\u003e Error return value of `c.innerRunWithClients` is not checked\n\nPlease fix.",
+      "parentUuid": "4df2ad2f_e1c33b38",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 0
+      },
+      "revId": "a5437ff09e75f99d26a816396c3f4fa973657426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18fd5329_1ea81472",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-03-16T21:04:04Z",
+      "side": 1,
+      "message": "should this return an err?",
+      "revId": "a5437ff09e75f99d26a816396c3f4fa973657426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "783b515d_880a619f",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-03-16T21:04:04Z",
+      "side": 1,
+      "message": "i dont think you need this type; `builder.CTPBuilder` should fit this interface implicitly",
+      "revId": "a5437ff09e75f99d26a816396c3f4fa973657426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a333cde_a1158c49",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-03-16T21:04:04Z",
+      "side": 1,
+      "message": "same",
+      "revId": "a5437ff09e75f99d26a816396c3f4fa973657426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
