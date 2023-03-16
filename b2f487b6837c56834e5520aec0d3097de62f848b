@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c74a44ca_af23d53e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2023-03-16T15:33:57Z",
+      "side": 1,
+      "message": "Your example sounds applaudable. In case of 2 14a309 uploaded, the CIPD `ref` of 14a309 will resolve to the later uploaded package. Then this `CFBundleVersion` is needed when matching for the real CIPD package.",
+      "parentUuid": "e249c3ad_ca51fceb",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 19
+      },
+      "revId": "b2f487b6837c56834e5520aec0d3097de62f848b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9cdd978d_c645f724",
@@ -102,6 +126,23 @@
       "side": 1,
       "message": "Agreed. The current style might create mismatch between the arg value and where it\u0027s actually running. (If you wish to use an argument for flexibility, I would suggest rename the argument to what you want it to do, but not an objective condition about where it\u0027s running.)",
       "parentUuid": "f60dcef8_0b4f255e",
+      "revId": "b2f487b6837c56834e5520aec0d3097de62f848b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e4240ef_3486fc34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2023-03-16T15:33:57Z",
+      "side": 1,
+      "message": "There might be potential places where this is not concrete. For e.g., we\u0027ve been modifying `ProductBuildVersion` in plist to name our customized Xcode, and this solution will not be able to distinguish between these packages (However, we can ensure in policy that `CFBundleVersion` is also modified, or this seems simply not applicable since we can\u0027t modify the plist value since Mac OS 13).\n\nSo I think it\u0027s worth reconsidering using CIPD\u0027s internal checking logic for long term, rather than implementing our own, even though it requires much more complexity (i.e. moving Xcode.app into a deeper folder). Given that I\u0027m not an active owner here, I\u0027ll leave this as an optional suggestion, so that you can explore the trade offs and make decisions.\n\nConditionally LGTM if you can confirm the above customized Xcode is not an issue here.",
       "revId": "b2f487b6837c56834e5520aec0d3097de62f848b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
