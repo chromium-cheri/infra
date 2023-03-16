@@ -188,6 +188,30 @@
       },
       "revId": "19f1ae0e08799f4b5700ece4c92ffaa1d96ed3b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66efd1e2_50899faf",
+        "filename": "go/src/infra/build/siso/reapi/cas.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-16T03:33:39Z",
+      "side": 1,
+      "message": "fyi: https://goma-internal-review.git.corp.google.com/c/goma/+/27464",
+      "parentUuid": "b7f4bf1a_636ce690",
+      "range": {
+        "startLine": 237,
+        "startChar": 1,
+        "endLine": 242,
+        "endChar": 2
+      },
+      "revId": "19f1ae0e08799f4b5700ece4c92ffaa1d96ed3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
