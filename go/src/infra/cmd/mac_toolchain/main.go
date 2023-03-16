@@ -86,6 +86,7 @@ type installRun struct {
 	kind               KindType
 	serviceAccountJSON string
 	withRuntime        bool
+	onMacos13OrLater   bool
 }
 
 type uploadRun struct {
@@ -163,6 +164,7 @@ func (c *installRun) Run(a subcommands.Application, args []string, env subcomman
 		serviceAccountJSON:     c.serviceAccountJSON,
 		packageInstallerOnBots: PackageInstallerOnBots,
 		withRuntime:            c.withRuntime && c.kind == iosKind,
+		onMacos13OrLater:       c.onMacos13OrLater,
 	}
 	if err := installXcode(ctx, installArgs); err != nil {
 		errors.Log(ctx, err)
@@ -313,6 +315,7 @@ func installFlagVars(c *installRun) {
 	c.Flags.StringVar(&c.serviceAccountJSON, "service-account-json", "", "Service account to use for authentication.")
 	c.Flags.Var(&c.kind, "kind", "Installation kind: "+KindTypeEnum.Choices()+". (default: \""+string(DefaultKind)+"\")")
 	c.Flags.BoolVar(&c.withRuntime, "with-runtime", true, "Whether to install the default iOS runtime to Xcode. Only works in ios kind.")
+	c.Flags.BoolVar(&c.onMacos13OrLater, "on-macos13-or-later", false, "Whether the installation happens on MacOS 13 or later. Cipd files will be removed if Xcode is being installed on 13 or later")
 	c.kind = DefaultKind
 }
 
