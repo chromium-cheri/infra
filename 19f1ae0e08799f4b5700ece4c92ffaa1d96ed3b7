@@ -77,6 +77,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62376946_35fc6949",
+        "filename": "go/src/infra/build/siso/reapi/cas.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-16T08:22:37Z",
+      "side": 1,
+      "message": "I also left a note on http://b/273884978 that Bazel doesn\u0027t use BatchUpdateBlobs.",
+      "parentUuid": "a4de9426_7d03ba61",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 100
+      },
+      "revId": "19f1ae0e08799f4b5700ece4c92ffaa1d96ed3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06543163_7017eb46",
@@ -90,6 +114,30 @@
       "writtenOn": "2023-03-15T22:41:34Z",
       "side": 1,
       "message": "The RPC call is actually called \"BatchUpdateBlobs\": https://github.com/bazelbuild/remote-apis/blob/8f539af4b407a4f649707f9632fc2b715c9aa065/build/bazel/remote/execution/v2/remote_execution.proto#L346-L372",
+      "range": {
+        "startLine": 209,
+        "startChar": 28,
+        "endLine": 209,
+        "endChar": 44
+      },
+      "revId": "19f1ae0e08799f4b5700ece4c92ffaa1d96ed3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df3e7d30_f6f10021",
+        "filename": "go/src/infra/build/siso/reapi/cas.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-16T08:22:37Z",
+      "side": 1,
+      "message": "Good catch!",
+      "parentUuid": "06543163_7017eb46",
       "range": {
         "startLine": 209,
         "startChar": 28,
@@ -315,6 +363,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "015cc821_d2a96fac",
+        "filename": "go/src/infra/build/siso/reapi/cas.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-16T08:22:37Z",
+      "side": 1,
+      "message": "After the long discussion, we concluded to leave this code as is.\nI filed http://b/273884978 to revisit when we find a performance issue around this.",
+      "parentUuid": "62af6afc_d692068c",
+      "range": {
+        "startLine": 237,
+        "startChar": 1,
+        "endLine": 242,
+        "endChar": 2
+      },
+      "revId": "19f1ae0e08799f4b5700ece4c92ffaa1d96ed3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8945223b_5cf674d4",
@@ -328,6 +400,30 @@
       "writtenOn": "2023-03-16T03:55:02Z",
       "side": 1,
       "message": "any?",
+      "range": {
+        "startLine": 415,
+        "startChar": 61,
+        "endLine": 415,
+        "endChar": 72
+      },
+      "revId": "19f1ae0e08799f4b5700ece4c92ffaa1d96ed3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94b6b137_a60ccd7b",
+        "filename": "go/src/infra/build/siso/reapi/cas.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-16T08:22:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8945223b_5cf674d4",
       "range": {
         "startLine": 415,
         "startChar": 61,
