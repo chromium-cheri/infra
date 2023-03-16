@@ -468,6 +468,199 @@ func TestInstallXcode(t *testing.T) {
 		})
 	})
 
+	Convey("installXcode on MacOS 13+", t, func() {
+		var s MockSession
+		ctx := useMockCmd(context.Background(), &s)
+		installArgs := InstallArgs{
+			xcodeVersion:           "testVersion",
+			xcodeAppPath:           "testdata/Xcode-new.app",
+			acceptedLicensesFile:   "testdata/acceptedLicenses.plist",
+			cipdPackagePrefix:      "test/prefix",
+			kind:                   macKind,
+			serviceAccountJSON:     "",
+			packageInstallerOnBots: "testdata/dummy_installer",
+			withRuntime:            false,
+			onMacos13OrLater:       true,
+		}
+
+		Convey("current Xcode CFBundle version matches what's on cipd", func() {
+			s.ReturnOutput = []string{
+				"cf_bundle_version:12345",
+				"", // No original Xcode when running xcode-select -p
+				"xcode-select -s prints nothing",
+				"license accpet",
+				"testdata/Xcode-new.app",
+				"xcode-select -s prints nothing",
+				"xcodebuild -runFirstLaunch",
+				"xcrun simctl list prints a list of all simulators installed",
+				"xcode-select -s prints nothing",
+				"Developer mode is currently enabled.\n",
+			}
+			err := installXcode(ctx, installArgs)
+			So(err, ShouldBeNil)
+			So(s.Calls, ShouldHaveLength, 10)
+
+			So(s.Calls[0].Executable, ShouldEqual, "cipd")
+			So(s.Calls[0].Args, ShouldResemble, []string{
+				"describe", "test/prefix/mac", "-version", "testVersion",
+			})
+			So(s.Calls[1].Executable, ShouldEqual, "/usr/bin/xcode-select")
+			So(s.Calls[1].Args, ShouldResemble, []string{"-p"})
+			So(s.Calls[2].Executable, ShouldEqual, "sudo")
+			So(s.Calls[2].Args, ShouldResemble, []string{"/usr/bin/xcode-select", "-s", "testdata/Xcode-new.app"})
+			So(s.Calls[3].Executable, ShouldEqual, "sudo")
+			So(s.Calls[3].Args, ShouldResemble, []string{"/usr/bin/xcodebuild", "-license", "accept"})
+			So(s.Calls[4].Executable, ShouldEqual, "/usr/bin/xcode-select")
+			So(s.Calls[4].Args, ShouldResemble, []string{"-p"})
+			So(s.Calls[5].Executable, ShouldEqual, "sudo")
+			So(s.Calls[5].Args, ShouldResemble, []string{"/usr/bin/xcode-select", "-s", "testdata/Xcode-new.app"})
+			So(s.Calls[6].Executable, ShouldEqual, "sudo")
+			So(s.Calls[6].Args, ShouldResemble, []string{"/usr/bin/xcodebuild", "-runFirstLaunch"})
+			So(s.Calls[7].Executable, ShouldEqual, "xcrun")
+			So(s.Calls[7].Args, ShouldResemble, []string{"simctl", "list"})
+			So(s.Calls[8].Executable, ShouldEqual, "sudo")
+			So(s.Calls[8].Args, ShouldResemble, []string{"/usr/bin/xcode-select", "-s", "testdata/Xcode-new.app"})
+			So(s.Calls[9].Executable, ShouldEqual, "/usr/sbin/DevToolsSecurity")
+			So(s.Calls[9].Args, ShouldResemble, []string{"-status"})
+		})
+
+		Convey("current Xcode CFBundle version mismatch what's on cipd", func() {
+			s.ReturnOutput = []string{
+				// cipd describe returns nothing to ensure backward compatibility when CFBundleVersions tags
+				// don't exist on older packages
+				"",
+				"cipd dry run",
+				"cipd ensures",
+				"chomod prints nothing",
+				"", // No original Xcode when running xcode-select -p
+				"xcode-select -s prints nothing",
+				"license accpet",
+				"testdata/Xcode-new.app",
+				"xcode-select -s prints nothing",
+				"xcodebuild -runFirstLaunch",
+				"xcrun simctl list prints a list of all simulators installed",
+				"xcode-select -s prints nothing",
+				"Developer mode is currently enabled.\n",
+			}
+			err := installXcode(ctx, installArgs)
+			So(err, ShouldBeNil)
+			So(s.Calls, ShouldHaveLength, 13)
+
+			So(s.Calls[0].Executable, ShouldEqual, "cipd")
+			So(s.Calls[0].Args, ShouldResemble, []string{
+				"describe", "test/prefix/mac", "-version", "testVersion",
+			})
+			So(s.Calls[1].Executable, ShouldEqual, "cipd")
+			So(s.Calls[1].Args, ShouldResemble, []string{
+				"puppet-check-updates", "-ensure-file", "-", "-root", "testdata/Xcode-new.app",
+			})
+			So(s.Calls[2].Executable, ShouldEqual, "cipd")
+			So(s.Calls[2].Args, ShouldResemble, []string{
+				"ensure", "-ensure-file", "-", "-root", "testdata/Xcode-new.app",
+			})
+			So(s.Calls[3].Executable, ShouldEqual, "chmod")
+			So(s.Calls[3].Args, ShouldResemble, []string{
+				"-R", "u+w", "testdata/Xcode-new.app",
+			})
+			So(s.Calls[4].Executable, ShouldEqual, "/usr/bin/xcode-select")
+			So(s.Calls[4].Args, ShouldResemble, []string{"-p"})
+			So(s.Calls[5].Executable, ShouldEqual, "sudo")
+			So(s.Calls[5].Args, ShouldResemble, []string{"/usr/bin/xcode-select", "-s", "testdata/Xcode-new.app"})
+			So(s.Calls[6].Executable, ShouldEqual, "sudo")
+			So(s.Calls[6].Args, ShouldResemble, []string{"/usr/bin/xcodebuild", "-license", "accept"})
+			So(s.Calls[7].Executable, ShouldEqual, "/usr/bin/xcode-select")
+			So(s.Calls[7].Args, ShouldResemble, []string{"-p"})
+			So(s.Calls[8].Executable, ShouldEqual, "sudo")
+			So(s.Calls[8].Args, ShouldResemble, []string{"/usr/bin/xcode-select", "-s", "testdata/Xcode-new.app"})
+			So(s.Calls[9].Executable, ShouldEqual, "sudo")
+			So(s.Calls[9].Args, ShouldResemble, []string{"/usr/bin/xcodebuild", "-runFirstLaunch"})
+			So(s.Calls[10].Executable, ShouldEqual, "xcrun")
+			So(s.Calls[10].Args, ShouldResemble, []string{"simctl", "list"})
+			So(s.Calls[11].Executable, ShouldEqual, "sudo")
+			So(s.Calls[11].Args, ShouldResemble, []string{"/usr/bin/xcode-select", "-s", "testdata/Xcode-new.app"})
+			So(s.Calls[12].Executable, ShouldEqual, "/usr/sbin/DevToolsSecurity")
+			So(s.Calls[12].Args, ShouldResemble, []string{"-status"})
+		})
+	})
+
+	Convey("describeRef works", t, func() {
+		var s MockSession
+		ctx := useMockCmd(context.Background(), &s)
+		Convey("ref exists", func() {
+			s.ReturnOutput = []string{
+				"Package:       test/prefix/mac",
+			}
+			output, err := describeRef(ctx, "test/prefix/mac", "testXcodeVersion")
+			So(err, ShouldBeNil)
+			So(output, ShouldNotEqual, "")
+			So(s.Calls, ShouldHaveLength, 1)
+			So(s.Calls[0].Args, ShouldResemble, []string{
+				"describe", "test/prefix/mac", "-version", "testXcodeVersion",
+			})
+		})
+		Convey("ref doesn't exist", func() {
+			s.ReturnError = []error{errors.Reason("no such ref").Err()}
+			output, err := describeRef(ctx, "test/prefix/mac", "testNonExistRef")
+			So(s.Calls, ShouldHaveLength, 1)
+			So(s.Calls[0].Args, ShouldResemble, []string{
+				"describe", "test/prefix/mac", "-version", "testNonExistRef",
+			})
+			So(output, ShouldEqual, "")
+			So(err.Error(), ShouldContainSubstring, "Error when describing package path test/prefix/mac with ref testNonExistRef.")
+		})
+	})
+
+	Convey("shouldReInstallXcode works", t, func() {
+		var s MockSession
+		ctx := useMockCmd(context.Background(), &s)
+		Convey("Xcode doesn't exists so it needs to be re-intalled", func() {
+			result, err := shouldReInstallXcode(ctx, "test/prefix/mac", "testdata/nonexistent.app", "testXcodeVersion")
+			So(err, ShouldNotBeNil)
+			So(result, ShouldEqual, true)
+		})
+
+		Convey("Xcode exists but CFBundleVersion tag on cipd not found so it needs to be re-intalled", func() {
+			s.ReturnOutput = []string{
+				"Package:       test/prefix/mac",
+			}
+			result, err := shouldReInstallXcode(ctx, "test/prefix", "testdata/Xcode-new.app", "testXcodeVersion")
+			So(s.Calls, ShouldHaveLength, 1)
+			So(s.Calls[0].Args, ShouldResemble, []string{
+				"describe", "test/prefix/mac", "-version", "testXcodeVersion",
+			})
+			So(result, ShouldEqual, true)
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, "Unable to parse CFBundleVersion from cipd")
+		})
+
+		Convey("Xcode exists but CFBundleVersion is different on cipd so it needs to be re-intalled", func() {
+			s.ReturnOutput = []string{
+				"cf_bundle_version:12346",
+			}
+			result, err := shouldReInstallXcode(ctx, "test/prefix", "testdata/Xcode-new.app", "testXcodeVersion")
+			So(s.Calls, ShouldHaveLength, 1)
+			So(s.Calls[0].Args, ShouldResemble, []string{
+				"describe", "test/prefix/mac", "-version", "testXcodeVersion",
+			})
+			So(result, ShouldEqual, true)
+			So(err, ShouldBeNil)
+		})
+
+		Convey("Xcode exists and CFBundleVersion is the same on cipd so it doesn't need to be re-intalled", func() {
+			s.ReturnOutput = []string{
+				"cf_bundle_version:12345",
+			}
+			result, err := shouldReInstallXcode(ctx, "test/prefix", "testdata/Xcode-new.app", "testXcodeVersion")
+			So(s.Calls, ShouldHaveLength, 1)
+			So(s.Calls[0].Args, ShouldResemble, []string{
+				"describe", "test/prefix/mac", "-version", "testXcodeVersion",
+			})
+			So(result, ShouldEqual, false)
+			So(err, ShouldBeNil)
+		})
+
+	})
+
 	Convey("resolveRef works", t, func() {
 		var s MockSession
 		ctx := useMockCmd(context.Background(), &s)
@@ -684,26 +877,34 @@ func TestInstallXcode(t *testing.T) {
 		})
 	})
 
-	Convey("moveCipdFiles works", t, func() {
-		Convey("move files to tmp and move back", func() {
+	Convey("removeCipdFiles works", t, func() {
+		Convey("remove cipd files whether it exists or not", func() {
 			srcPath := "testdata/"
-			tmpCipdPath, err := os.MkdirTemp(filepath.Join(srcPath, ".."), "tmp")
+			tmpCipdPath, err := os.MkdirTemp(srcPath, "tmp")
 			So(err, ShouldBeNil)
 			defer os.RemoveAll(tmpCipdPath)
 
-			err = moveCipdFiles(srcPath, tmpCipdPath)
+			// folder is empty but it should still succeed
+			err = removeCipdFiles(tmpCipdPath)
 			So(err, ShouldBeNil)
 
-			// moving again should return error because they don't exist anymore
-			err = moveCipdFiles(srcPath, tmpCipdPath)
-			So(err, ShouldNotBeNil)
-
-			err = moveCipdFiles(tmpCipdPath, srcPath)
+			// create cipd files so they can be removed
+			dotCipdPath := filepath.Join(tmpCipdPath, ".cipd")
+			dotXcodeVersionPath := filepath.Join(tmpCipdPath, ".xcode_versions")
+			err = os.MkdirAll(dotCipdPath, 0700)
+			So(err, ShouldBeNil)
+			err = os.MkdirAll(dotXcodeVersionPath, 0700)
 			So(err, ShouldBeNil)
 
-			// moving again should return error because they don't exist anymore
-			err = moveCipdFiles(tmpCipdPath, srcPath)
+			err = removeCipdFiles(tmpCipdPath)
+			So(err, ShouldBeNil)
+
+			// files should not exist after removing
+			_, err = os.Stat(dotCipdPath)
 			So(err, ShouldNotBeNil)
+			_, err = os.Stat(dotXcodeVersionPath)
+			So(err, ShouldNotBeNil)
+
 		})
 	})
 
