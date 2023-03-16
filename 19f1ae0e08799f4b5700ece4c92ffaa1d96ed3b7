@@ -293,6 +293,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "62af6afc_d692068c",
+        "filename": "go/src/infra/build/siso/reapi/cas.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-16T06:45:50Z",
+      "side": 1,
+      "message": "I just learned from Ukai-san that `slice \u003d slice[:foobar]` in Go does not return a copy of the slice truncated to the given interval, but just a view of the original slice, whose length is updated to the given amount. Thus, this is a very cheap operation without copying.\n\nI asked why it\u0027s OK to later \"truncate\" that slice again to a possibly larger interval (if the next iteration uses a larger `blobs[i].SizeBytes`), because I expected this to fail - intuitively you can\u0027t \"truncate\" a short array to a longer one, right? But because this is just a view of the original, long slice and the capacity of that slice does not change, it is possible to later \"truncate\" this view again to a longer length than before, as long as it is within the original capacity. That\u0027s why this trick works and is quite fast. Interesting.",
+      "parentUuid": "204317a3_e2b2c9a6",
+      "range": {
+        "startLine": 237,
+        "startChar": 1,
+        "endLine": 242,
+        "endChar": 2
+      },
+      "revId": "19f1ae0e08799f4b5700ece4c92ffaa1d96ed3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8945223b_5cf674d4",
         "filename": "go/src/infra/build/siso/reapi/cas.go",
         "patchSetId": 6
