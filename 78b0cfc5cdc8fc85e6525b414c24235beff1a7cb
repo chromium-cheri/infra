@@ -3,6 +3,46 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cda06673_90e020be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-16T23:51:43Z",
+      "side": 1,
+      "message": "LG, just a question for dependency",
+      "revId": "78b0cfc5cdc8fc85e6525b414c24235beff1a7cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41c087bb_59d2585f",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-16T23:51:43Z",
+      "side": 1,
+      "message": "q: why do we need servo for this action?",
+      "range": {
+        "startLine": 454,
+        "startChar": 4,
+        "endLine": 454,
+        "endChar": 29
+      },
+      "revId": "78b0cfc5cdc8fc85e6525b414c24235beff1a7cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a096c1a5_f09cb4f6",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cbi.go",
         "patchSetId": 1
@@ -14,6 +54,52 @@
       "writtenOn": "2023-03-16T23:11:49Z",
       "side": 1,
       "message": "This is used by Backup CBI still. This will be replaced in the following CL once we\u0027ve verified that Check CBI is working as expected on our lab devices.",
+      "revId": "78b0cfc5cdc8fc85e6525b414c24235beff1a7cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21de72b5_afbb4eaf",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cbi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-16T23:51:43Z",
+      "side": 1,
+      "message": "all exec function has prefix Exec. in this case seems like `cbiContentsAreValidExec`",
+      "range": {
+        "startLine": 140,
+        "startChar": 5,
+        "endLine": 140,
+        "endChar": 24
+      },
+      "revId": "78b0cfc5cdc8fc85e6525b414c24235beff1a7cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf36b459_4ed3d8ae",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cbi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-16T23:51:43Z",
+      "side": 1,
+      "message": "please do not include the content to the error as it will make error too big. please log it if requires and keep error shorter.",
+      "range": {
+        "startLine": 148,
+        "startChar": 2,
+        "endLine": 148,
+        "endChar": 140
+      },
       "revId": "78b0cfc5cdc8fc85e6525b414c24235beff1a7cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
