@@ -451,13 +451,11 @@ func crosRepairActions() map[string]*Action {
 				"Checks the CBI contents for corruption. go/cbi-auto-recovery-dd",
 			},
 			Conditions: []string{
+				"servo_state_is_working",
 				"CBI is present",
 				"UFS contains CBI contents",
 			},
-			Dependencies: []string{
-				"CBI contents contain valid magic",
-			},
-			ExecName:               "cros_cbi_contents_match",
+			ExecName:               "cros_cbi_contents_are_valid",
 			AllowFailAfterRecovery: true,
 		},
 		"Recover CBI With Contents From Inventory": {
