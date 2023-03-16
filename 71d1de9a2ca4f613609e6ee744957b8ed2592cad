@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fe20c6d_c209ce08",
+        "filename": "go/src/infra/cmd/vmlab/internal/cmd/releasecmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-16T13:55:59Z",
+      "side": 1,
+      "message": "nit: I found the naming of the variable if a bit confusing: createConfig here and releaseConfig below.",
+      "range": {
+        "startLine": 46,
+        "startChar": 30,
+        "endLine": 46,
+        "endChar": 42
+      },
+      "revId": "71d1de9a2ca4f613609e6ee744957b8ed2592cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf297854_7dac5cb3",
+        "filename": "go/src/infra/cmd/vmlab/internal/cmd/releasecmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-16T13:55:59Z",
+      "side": 1,
+      "message": "Stdout?",
+      "range": {
+        "startLine": 89,
+        "startChar": 14,
+        "endLine": 89,
+        "endChar": 23
+      },
+      "revId": "71d1de9a2ca4f613609e6ee744957b8ed2592cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
