@@ -143,6 +143,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "496cee16_8049f8cf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1540893
+      },
+      "writtenOn": "2023-03-16T19:26:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cdd978d_c645f724",
+      "range": {
+        "startLine": 11,
+        "startChar": 116,
+        "endLine": 11,
+        "endChar": 122
+      },
+      "revId": "b2f487b6837c56834e5520aec0d3097de62f848b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f60dcef8_0b4f255e",
@@ -227,6 +251,24 @@
       "side": 1,
       "message": "I see. I might missed the fact that ref is compared first.\n\nIMO, there might not be customized Xcode anymore because you can\u0027t modify the package (including both the `ProductBuildVersion` field and the actual customization). So likely you don\u0027t need to make it possible to customize ref for that purpose.",
       "parentUuid": "cf09a2a8_f5439a78",
+      "revId": "b2f487b6837c56834e5520aec0d3097de62f848b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4da11845_48165cb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540893
+      },
+      "writtenOn": "2023-03-16T19:26:11Z",
+      "side": 1,
+      "message": "SG I removed the flag and just checked the OS on the spot instead. I didn\u0027t want to add any flag for specific purpose because I\u0027m afraid MacOS13 might have more restrictions that I didn\u0027t discover yet and I don\u0027t want to add more flags every time that happens. ptal!",
+      "parentUuid": "3e1f4c5a_53a1ac5e",
       "revId": "b2f487b6837c56834e5520aec0d3097de62f848b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
