@@ -34,6 +34,24 @@
       "parentUuid": "473838ea_f3af50ee",
       "revId": "2398ab3aa3b03ee9a1059e5745582f60ce94ec0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ddc0e24_a93c0da9",
+        "filename": "go/src/infra/build/siso/build/buildconfig/repo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-16T06:59:04Z",
+      "side": 1,
+      "message": "so, it might not exist and ignore if it doesn\u0027t exist.",
+      "parentUuid": "58365ad8_df8b1710",
+      "revId": "2398ab3aa3b03ee9a1059e5745582f60ce94ec0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
