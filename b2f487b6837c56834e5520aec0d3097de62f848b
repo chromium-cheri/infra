@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e249c3ad_ca51fceb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1540893
+      },
+      "writtenOn": "2023-03-16T14:42:14Z",
+      "side": 1,
+      "message": "I\u0027m not to sure if ProductBuildVersion like 14a309 always uniquely identify a Xcode package. For example, for Xcode14.0, we have 14a309 for both RC and Release. I thought we would still re-upload + re-download Xcode in this case but looks like we don\u0027t? CFBundleVersion is like a machine readable format of a version with the granularity at the build level so should always be unique https://developer.apple.com/documentation/bundleresources/information_property_list/cfbundleversion.\n\nhowever, I think if we have always been using ProductBuildVersion then I will keep it as it is!",
+      "parentUuid": "d7c3b3bb_bb841f51",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 19
+      },
+      "revId": "b2f487b6837c56834e5520aec0d3097de62f848b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9cdd978d_c645f724",
         "filename": "/COMMIT_MSG",
         "patchSetId": 5
