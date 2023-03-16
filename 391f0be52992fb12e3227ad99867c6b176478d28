@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0756aed_ef2179da",
+        "filename": "go/src/infra/libs/vmlab/api/image.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1368301
+      },
+      "writtenOn": "2023-03-16T05:36:02Z",
+      "side": 1,
+      "message": "I think if we see DELETING we can just poll until the image disappears. Changed handle() function.\n\nBut as for FAILED I can\u0027t find any document about it except the GCP API. Don\u0027t know what it means TBH.",
+      "parentUuid": "842096b2_fa7d2327",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 17
+      },
+      "revId": "391f0be52992fb12e3227ad99867c6b176478d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "960f1009_182deffb",
@@ -106,6 +130,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "01bb0c66_f47d5938",
+        "filename": "go/src/infra/libs/vmlab/api/interfaces.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1368301
+      },
+      "writtenOn": "2023-03-16T05:36:02Z",
+      "side": 1,
+      "message": "\u003e Do we want to list ALL images or provide filters to limit results?\n\nI think for the clean up code it makes sense returning all images so that all of them can be inspected. I added filter to this API anyway so that other use cases can have it.\n\n\u003e Also for new APIs, shall we start making it more extensible?\n\nIn our last meeting I thought the conclusion was that hard-coding project name was fine as images can be used across projects. Did I understand this incorrectly?",
+      "parentUuid": "eb9bd50b_af786cd4",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 33
+      },
+      "revId": "391f0be52992fb12e3227ad99867c6b176478d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6955d0ce_f930ba97",
         "filename": "go/src/infra/libs/vmlab/api/interfaces.go",
         "patchSetId": 2
@@ -117,6 +165,30 @@
       "writtenOn": "2023-03-15T11:53:20Z",
       "side": 1,
       "message": "Is this fully qualified URI of the image or something else?",
+      "range": {
+        "startLine": 29,
+        "startChar": 13,
+        "endLine": 29,
+        "endChar": 22
+      },
+      "revId": "391f0be52992fb12e3227ad99867c6b176478d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "878780cf_27e4b2ed",
+        "filename": "go/src/infra/libs/vmlab/api/interfaces.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1368301
+      },
+      "writtenOn": "2023-03-16T05:36:02Z",
+      "side": 1,
+      "message": "It should be the image name only (63 chars limit one).",
+      "parentUuid": "6955d0ce_f930ba97",
       "range": {
         "startLine": 29,
         "startChar": 13,
