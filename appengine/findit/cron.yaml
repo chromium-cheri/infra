@@ -30,3 +30,10 @@ cron:
   timezone: America/Los_Angeles
   retry_parameters:
     job_retry_limit: 0
+
+- description: Export chromium.org to google.com mapping.
+  url: /coverage/cron/export-cr2goog
+  schedule: every sunday 00:00
+  timezone: America/Los_Angeles
+  retry_parameters:
+    job_retry_limit: 0

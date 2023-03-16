@@ -7,8 +7,6 @@ from datetime import datetime
 from datetime import timedelta
 from libs import time_util
 
-from parameterized import parameterized
-
 from google.appengine.ext import ndb
 from libs import time_util
 from waterfall.test.wf_testcase import WaterfallTestCase
@@ -23,7 +21,6 @@ _DEFAULT_LUCI_PROJECT = 'chromium'
 class IncrementalCoverageTest(WaterfallTestCase):
 
   @mock.patch.object(time_util, 'GetUTCNow', return_value=datetime(2020, 9, 21))
-  #   @mock.patch.object(bigquery_helper, '_GetBigqueryClient')
   @mock.patch.object(bigquery_helper, 'ReportRowsToBigquery', return_value={})
   def testExportIncrementalCoverageMetrics(self, mocked_report_rows, *_):
     datastore_entity = PresubmitCoverageData(
