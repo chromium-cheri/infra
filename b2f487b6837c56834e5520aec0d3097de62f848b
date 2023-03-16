@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c999c876_faa860d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1540893
+      },
+      "writtenOn": "2023-03-16T16:13:10Z",
+      "side": 1,
+      "message": "yeah I was checking the history and looks like we have been only uploading one per ProductBuildVersion. I think for the case when we upload 2",
+      "parentUuid": "c74a44ca_af23d53e",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 19
+      },
+      "revId": "b2f487b6837c56834e5520aec0d3097de62f848b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9cdd978d_c645f724",
@@ -143,6 +167,24 @@
       "writtenOn": "2023-03-16T15:33:57Z",
       "side": 1,
       "message": "There might be potential places where this is not concrete. For e.g., we\u0027ve been modifying `ProductBuildVersion` in plist to name our customized Xcode, and this solution will not be able to distinguish between these packages (However, we can ensure in policy that `CFBundleVersion` is also modified, or this seems simply not applicable since we can\u0027t modify the plist value since Mac OS 13).\n\nSo I think it\u0027s worth reconsidering using CIPD\u0027s internal checking logic for long term, rather than implementing our own, even though it requires much more complexity (i.e. moving Xcode.app into a deeper folder). Given that I\u0027m not an active owner here, I\u0027ll leave this as an optional suggestion, so that you can explore the trade offs and make decisions.\n\nConditionally LGTM if you can confirm the above customized Xcode is not an issue here.",
+      "revId": "b2f487b6837c56834e5520aec0d3097de62f848b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf09a2a8_f5439a78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540893
+      },
+      "writtenOn": "2023-03-16T16:13:10Z",
+      "side": 1,
+      "message": "yeah with MacOS13+, we won\u0027t be allowed to modify version.plist anymore (because it will fail codesign check). So I\u0027m thinking that we might allow users to override the ref tag using upload command (defaults to ProductBuildVersion)\nDuring install command, `cipd describe` would check the `CFBundleVersion` with the latest package associated with the ref tag (specified in upload)\nFor example, installing `14c18wk` (webkit version) would compare against the cipd packages that has the ref tag `14c18wk`, but installing `14c18` (normal version) would compare against the cipd packages that has the ref tag `14c18`, so they don\u0027t interfere.\n\nHowever, customizing ref tag would be a separate cl",
+      "parentUuid": "6e4240ef_3486fc34",
       "revId": "b2f487b6837c56834e5520aec0d3097de62f848b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
