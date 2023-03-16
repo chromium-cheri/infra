@@ -92,6 +92,30 @@
       },
       "revId": "19f1ae0e08799f4b5700ece4c92ffaa1d96ed3b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e85d34d9_78a5d054",
+        "filename": "go/src/infra/build/siso/reapi/cas.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-16T00:30:21Z",
+      "side": 1,
+      "message": "How expensive is it to call `blobs[i].Proto()` and `proto.Size()`? It seems fine for now, because it works, but I would have thought that the overhead is a constant factor, so it might be possible to just calculate it once and then add it to `blobs[i].SizeBytes` in the `sort.Search` inner function.",
+      "parentUuid": "398653b1_f1605b6d",
+      "range": {
+        "startLine": 237,
+        "startChar": 1,
+        "endLine": 242,
+        "endChar": 2
+      },
+      "revId": "19f1ae0e08799f4b5700ece4c92ffaa1d96ed3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
