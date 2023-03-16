@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f60dcef8_0b4f255e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540893
+      },
+      "writtenOn": "2023-03-16T03:03:44Z",
+      "side": 1,
+      "message": "Actually I\u0027m thinking it might make sense to just check whether the current install is on MacOS 13+ directly on mac_toolchain, instead of being passed as a flag. Any thoughts?",
+      "revId": "b2f487b6837c56834e5520aec0d3097de62f848b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
