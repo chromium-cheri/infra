@@ -140,6 +140,30 @@
       },
       "revId": "19f1ae0e08799f4b5700ece4c92ffaa1d96ed3b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba94a498_d22dd7d6",
+        "filename": "go/src/infra/build/siso/reapi/cas.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-16T02:36:45Z",
+      "side": 1,
+      "message": "I was wondering if we can simplify the logic by using a simple approximate calculation. Or use a similar calculation with remote-apis-sdks.\nhttps://github.com/bazelbuild/remote-apis-sdks/blob/a15001f75e6ad524a427f89d28a6bc77968d1f3b/go/pkg/cas/upload.go#L1209\n\nSorting the list by digest size + binary searching the split point\n-\u003e scan the list with the cheap size calculation.\n\nIt\u0027s not obvious which is better and how much.\nIf the speed doesn\u0027t change that much, the latter approach would be much easier to maintain.",
+      "parentUuid": "b790564f_e8c6d397",
+      "range": {
+        "startLine": 237,
+        "startChar": 1,
+        "endLine": 242,
+        "endChar": 2
+      },
+      "revId": "19f1ae0e08799f4b5700ece4c92ffaa1d96ed3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
