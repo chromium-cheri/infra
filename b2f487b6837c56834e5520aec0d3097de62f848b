@@ -211,6 +211,24 @@
       "parentUuid": "6e4240ef_3486fc34",
       "revId": "b2f487b6837c56834e5520aec0d3097de62f848b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32fdd18e_e7f006d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2023-03-16T16:21:55Z",
+      "side": 1,
+      "message": "I see. I might missed the fact that ref is compared first.\n\nIMO, there might not be customized Xcode anymore because you can\u0027t modify the package (including both the `ProductBuildVersion` field and the actual customization). So likely you don\u0027t need to make it possible to customize ref for that purpose.",
+      "parentUuid": "cf09a2a8_f5439a78",
+      "revId": "b2f487b6837c56834e5520aec0d3097de62f848b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
