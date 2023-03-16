@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "416c851f_2b9ebdcc",
+        "filename": "go/src/infra/build/siso/reapi/cas.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-16T03:55:02Z",
+      "side": 1,
+      "message": "Why do we need this?",
+      "revId": "19f1ae0e08799f4b5700ece4c92ffaa1d96ed3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a4de9426_7d03ba61",
         "filename": "go/src/infra/build/siso/reapi/cas.go",
         "patchSetId": 6
@@ -233,6 +250,29 @@
         "startChar": 1,
         "endLine": 242,
         "endChar": 2
+      },
+      "revId": "19f1ae0e08799f4b5700ece4c92ffaa1d96ed3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8945223b_5cf674d4",
+        "filename": "go/src/infra/build/siso/reapi/cas.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-16T03:55:02Z",
+      "side": 1,
+      "message": "any?",
+      "range": {
+        "startLine": 415,
+        "startChar": 61,
+        "endLine": 415,
+        "endChar": 72
       },
       "revId": "19f1ae0e08799f4b5700ece4c92ffaa1d96ed3b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
