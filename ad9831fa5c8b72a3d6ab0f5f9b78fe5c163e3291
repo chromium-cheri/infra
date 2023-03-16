@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67f6fb77_0b3531a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-16T22:02:57Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "ad9831fa5c8b72a3d6ab0f5f9b78fe5c163e3291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1355d947_1a5d74ac",
+        "filename": "go/src/infra/cros/cmd/labpack/logger/doc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-16T22:02:57Z",
+      "side": 1,
+      "message": "please update with new format of copyright",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 29
+      },
+      "revId": "ad9831fa5c8b72a3d6ab0f5f9b78fe5c163e3291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
