@@ -434,47 +434,46 @@ def GenTests(api):
     pkg_repo_path = sep.join(['%s', '3pp.pb'])
     plat = '%s-%s' % (goos, goarch)
 
-    test = (
-        api.test('integration_test_%s-%s-%s' % (goos, goarch, host_arch))
+    test = api.test(
+        'integration_test_%s-%s-%s' % (goos, goarch, host_arch),
         # Assume all hosts are 64 bits.
-        + api.platform(plat_name, 64, arch=host_arch) +
-        api.properties(GOOS=goos, GOARCH=goarch) +
-        api.properties(key_path=KEY_PATH) + api.buildbucket.ci_build() +
+        api.platform(plat_name, 64, arch=host_arch),
+        api.properties(GOOS=goos, GOARCH=goarch),
+        api.properties(key_path=KEY_PATH),
+        api.buildbucket.ci_build(),
         api.step_data(
             'find package specs',
             api.file.glob_paths([
                 pkg_repo_path % sep.join(pkg_dir.split('/'))
                 for pkg_dir, _ in pkgs
-            ])) +
+            ])),
         api.override_step_data(
             mk_name('building tools/already_uploaded',
                     'cipd describe 3pp/tools/already_uploaded/%s' % plat),
             api.cipd.example_describe(
                 '3pp/tools/already_uploaded/%s' % plat,
                 version='version:1.5.0-rc1',
-                test_data_tags=['version:1.5.0-rc1'])) +
+                test_data_tags=['version:1.5.0-rc1'])),
         api.step_data(
-          mk_name("building deps/deep_dep",
-                  "cipd describe source/deep_dep"),
-          api.cipd.example_describe(
-              'source/deep_dep',
-              version='latest',
-              test_data_tags=['version:1.2.3'])) +
+            mk_name("building deps/deep_dep", "cipd describe source/deep_dep"),
+            api.cipd.example_describe(
+                'source/deep_dep',
+                version='latest',
+                test_data_tags=['version:1.2.3'])),
         # Make sure cipd source itself does not have epoch or patch_version
         # in its version
         api.post_process(
-          post_process.StepCommandContains,
-          mk_name("building deps/deep_dep",
-                  "fetch sources",
-                  "cipd pkg-fetch source/deep_dep"),
-          ['-version', 'version:1.2.3']) +
+            post_process.StepCommandContains,
+            mk_name("building deps/deep_dep", "fetch sources",
+                    "cipd pkg-fetch source/deep_dep"),
+            ['-version', 'version:1.2.3']),
         # Make sure package built from cipd source has epoch & patch_version
         # in its version
         api.post_process(
-          post_process.StepCommandContains,
-          mk_name("building deps/deep_dep",
-                  "cipd describe 3pp/deps/deep_dep/%s" % plat),
-          ['-version', 'version:%s@1.2.3.cr0' % PACKAGE_EPOCH])
+            post_process.StepCommandContains,
+            mk_name("building deps/deep_dep",
+                    "cipd describe 3pp/deps/deep_dep/%s" % plat),
+            ['-version', 'version:%s@1.2.3.cr0' % PACKAGE_EPOCH]),
     )
 
     if plat_name != 'win':
@@ -496,94 +495,132 @@ def GenTests(api):
       test += api.step_data(
           mk_name("load package specs", "read %r" % pkg_spec_dir),
           api.file.read_text(spec))
+    test += api.post_process(post_process.StatusSuccess)
+    test += api.post_process(post_process.DropExpectation)
     yield test
 
+  def GetLoadPackageSpecsStepData(packages):
+    """Helper function to generate api.step_data.
+
+    Generates api.step_data calls for the "load package specs.read" step for
+    each package.
+
+    Args:
+      packages: A Dict[str, str]. The key is the name of the package, while the
+          value is the package spec to read.
+
+    Returns:
+      A tuple of api.step_data. Use *GetLoadPackageSpecsStepData() to apply
+      to a test.
+    """
+    steps = []
+    for pkg, spec in packages.items():
+      steps.append(
+          api.step_data(
+              mk_name('load package specs', "read '%s/3pp.pb'" % pkg),
+              api.file.read_text(spec)))
+    return tuple(steps)
+
+  def GetFindAndLoadPackageSpecsStepData(packages):
+    """Helper function to generate api.step_data.
+
+    Like GetLoadPackageSpecsStepData(), but also includes a "find package specs"
+    step globbing for each package.
+    """
+    step = api.step_data(
+        'find package specs',
+        api.file.glob_paths(['%s/3pp.pb' % pkg for pkg in packages]))
+    return (step,) + GetLoadPackageSpecsStepData(packages)
+
   # Test pkg_name when specs are not under "3pp" directory
-  yield (api.test('load-spec')
-      + api.properties(GOOS='linux', GOARCH='amd64')
-      + api.step_data(
+  yield api.test(
+      'load-spec',
+      api.properties(GOOS='linux', GOARCH='amd64'),
+      api.step_data(
           'find package specs',
           # Since glob_paths test api sorts the file names, names the test data
           # so that 0bar comes before 3pp.pb
-          api.file.glob_paths(['0bar/3pp.pb', '3pp.pb']))
-      + api.step_data(
+          api.file.glob_paths(['0bar/3pp.pb', '3pp.pb'])),
+      api.step_data(
           mk_name("load package specs", "read '0bar/3pp.pb'"),
-          api.file.read_text('create {} upload {pkg_prefix: "p_0bar"}'))
-      + api.post_process(
+          api.file.read_text('create {} upload {pkg_prefix: "p_0bar"}')),
+      api.post_process(
           post_process.MustRun,
-          mk_name("load package specs", "Compute hash for 'p_0bar/0bar'"))
-      + api.expect_exception('Exception')
-      + api.post_process(post_process.ResultReasonRE,
-                         'Expecting the spec PB in a deeper folder')
-      + api.post_process(post_process.StatusException)
-      + api.post_process(post_process.DropExpectation)
+          mk_name("load package specs", "Compute hash for 'p_0bar/0bar'")),
+      api.expect_exception('Exception'),
+      api.post_process(post_process.ResultReasonRE,
+                       'Expecting the spec PB in a deeper folder'),
+      api.post_process(post_process.StatusException),
+      api.post_process(post_process.DropExpectation),
   )
 
   # Test pkg_name when specs are under "3pp" directory
-  yield (api.test('load-spec-3pp-dir')
-      + api.properties(GOOS='linux', GOARCH='amd64')
-      + api.step_data(
+  yield api.test(
+      'load-spec-3pp-dir',
+      api.properties(GOOS='linux', GOARCH='amd64'),
+      api.step_data(
           'find package specs',
           # Since glob_paths test api sorts the file names, names the test data
           # so that 0bar comes before 3pp.pb
-          api.file.glob_paths(['0bar/3pp/3pp.pb', '3pp/3pp.pb']))
-      + api.step_data(
+          api.file.glob_paths(['0bar/3pp/3pp.pb', '3pp/3pp.pb'])),
+      api.step_data(
           mk_name("load package specs", "read '0bar/3pp/3pp.pb'"),
-          api.file.read_text('create {} upload {pkg_prefix: "p_0bar"}'))
-      + api.post_process(
+          api.file.read_text('create {} upload {pkg_prefix: "p_0bar"}')),
+      api.post_process(
           post_process.MustRun,
-          mk_name("load package specs", "Compute hash for 'p_0bar/0bar'"))
-      + api.expect_exception('Exception')
-      + api.post_process(post_process.ResultReasonRE,
-                         'Expecting the spec PB in a deeper folder')
-      + api.post_process(post_process.StatusException)
-      + api.post_process(post_process.DropExpectation)
+          mk_name("load package specs", "Compute hash for 'p_0bar/0bar'")),
+      api.expect_exception('Exception'),
+      api.post_process(post_process.ResultReasonRE,
+                       'Expecting the spec PB in a deeper folder'),
+      api.post_process(post_process.StatusException),
+      api.post_process(post_process.DropExpectation),
   )
 
-  yield (api.test('empty-spec')
-      + api.properties(GOOS='linux', GOARCH='amd64')
-      + api.step_data('find package specs',
-                      api.file.glob_paths(['empty/3pp.pb']))
-      + api.post_process(post_process.StatusFailure)
-      + api.post_process(post_process.DropExpectation)
+  yield api.test(
+      'empty-spec',
+      api.properties(GOOS='linux', GOARCH='amd64'),
+      api.step_data('find package specs',
+                    api.file.glob_paths(['empty/3pp.pb'])),
+      api.post_process(post_process.StatusFailure),
+      api.post_process(post_process.DropExpectation),
   )
 
-  yield (api.test('bad-spec')
-      + api.properties(GOOS='linux', GOARCH='amd64')
-      + api.step_data(
-          'find package specs',
-          api.file.glob_paths(['bad/3pp.pb']))
-         + api.step_data(mk_name("load package specs", "read 'bad/3pp.pb'"),
-                      api.file.read_text('narwhal'))
-      + api.expect_exception('BadParse')
-      + api.post_process(post_process.StatusException)
-      + api.post_process(post_process.DropExpectation)
+  yield api.test(
+      'bad-spec',
+      api.properties(GOOS='linux', GOARCH='amd64'),
+      api.step_data('find package specs', api.file.glob_paths(['bad/3pp.pb'])),
+      api.step_data(
+          mk_name("load package specs", "read 'bad/3pp.pb'"),
+          api.file.read_text('narwhal')),
+      api.expect_exception('BadParse'),
+      api.post_process(post_process.StatusException),
+      api.post_process(post_process.DropExpectation),
   )
 
-  yield (api.test('duplicate-load')
-      + api.properties(GOOS='linux', GOARCH='amd64', load_dupe=True)
-      + api.step_data(
-          'find package specs',
-          api.file.glob_paths(['something/3pp.pb']))
-      + api.step_data(
-          mk_name("load package specs", "read 'something/3pp.pb'"),
-          api.file.read_text('create {} upload {pkg_prefix: "p_something"}'))
-      + api.post_process(
+  pkgs = {
+      'something': 'create {} upload {pkg_prefix: "p_something"}',
+  }
+  yield api.test(
+      'duplicate-load',
+      api.properties(GOOS='linux', GOARCH='amd64', load_dupe=True),
+      *GetFindAndLoadPackageSpecsStepData(pkgs),
+      api.post_process(
           post_process.MustRun,
           mk_name("load package specs",
-                  "Compute hash for 'p_something/something'"))
-      + api.step_data(
-          'find package specs (2)',
-          api.file.glob_paths(['path/something/3pp.pb']))
-      + api.step_data(
+                  "Compute hash for 'p_something/something'")),
+      api.step_data('find package specs (2)',
+                    api.file.glob_paths(['path/something/3pp.pb'])),
+      api.step_data(
           mk_name("load package specs (2)", "read 'path/something/3pp.pb'"),
-          api.file.read_text('create {} upload {pkg_prefix: "p_something"}'))
-      + api.expect_exception('DuplicatePackage')
-      + api.post_process(post_process.StatusException)
-      + api.post_process(post_process.DropExpectation)
+          api.file.read_text('create {} upload {pkg_prefix: "p_something"}')),
+      api.expect_exception('DuplicatePackage'),
+      api.post_process(post_process.StatusException),
+      api.post_process(post_process.DropExpectation),
   )
 
-  dep = '''
+  pkgs = {
+      'dep':
+          '''
   create {
     platform_re: "linux-amd64|mac-.*"
     source { git {
@@ -593,9 +630,9 @@ def GenTests(api):
     build {}
   }
   upload { pkg_prefix: "pkg" }
-  '''
-
-  tool = '''
+  ''',
+      'tool':
+          '''
   create {
     platform_re: "linux-amd64|mac-.*"
     source { git {
@@ -606,40 +643,43 @@ def GenTests(api):
     build { tool: "pkg/dep" }
   }
   upload { pkg_prefix: "build_tools" }
-  '''
-  yield (api.test('building-package-failed')
-      + api.properties(GOOS='linux', GOARCH='amd64')
-      + api.properties(key_path=KEY_PATH)
-      + api.step_data(
-          'find package specs',
-          api.file.glob_paths(['%s/3pp.pb' % pkg for pkg in ['dep', 'tool']]))
-      + api.step_data(
-          mk_name("load package specs", "read 'dep/3pp.pb'"),
-          api.file.read_text(dep))
-      + api.step_data(
-          mk_name("load package specs", "read 'tool/3pp.pb'"),
-          api.file.read_text(tool))
-      + api.step_data(
+  ''',
+  }
+  yield api.test(
+      'building-package-failed',
+      api.properties(GOOS='linux', GOARCH='amd64'),
+      api.properties(key_path=KEY_PATH),
+      *GetFindAndLoadPackageSpecsStepData(pkgs),
+      api.step_data(
           mk_name(
-              'building pkg/dep', 'run installation',
-              'install.sh '
+              'building pkg/dep', 'run installation', 'install.sh '
               '[START_DIR]/3pp/wd/pkg/dep/linux-amd64/1.5.0-rc1/out '
               '[START_DIR]/3pp/wd/pkg/dep/linux-amd64/1.5.0-rc1/deps_prefix'),
-          retcode=1)
-      + api.override_step_data(
-          mk_name('building build_tools/tool',
-                  'fetch sources',
-                  'installing tools',
-                  'building pkg/dep',
+          retcode=1),
+      api.override_step_data(
+          mk_name('building build_tools/tool', 'fetch sources',
+                  'installing tools', 'building pkg/dep',
                   'cipd describe 3pp/pkg/dep/linux-amd64'),
           api.cipd.example_describe(
-          '3pp/pkg/dep/linux-amd64',
-          version='version:1.5.0-rc1', test_data_tags=['version:1.5.0-rc1']),
-      )
+              '3pp/pkg/dep/linux-amd64',
+              version='version:1.5.0-rc1',
+              test_data_tags=['version:1.5.0-rc1']),
+      ),
+      api.post_process(
+          post_process.SummaryMarkdown,
+          "1 out of 3 aggregated steps failed: Step('building pkg/dep.run "
+          "installation.install.sh "
+          "[START_DIR]/3pp/wd/pkg/dep/linux-amd64/1.5.0-rc1/out "
+          "[START_DIR]/3pp/wd/pkg/dep/linux-amd64/1.5.0-rc1/deps_prefix') "
+          "(retcode: 1)"),
+      api.post_process(post_process.StatusFailure),
+      api.post_process(post_process.DropExpectation),
   )
 
   # test for patch version
-  tool1 = '''
+  pkgs = {
+      'tool1':
+          '''
   create {
     platform_re: "linux-amd64|mac-.*"
     source {
@@ -652,8 +692,9 @@ def GenTests(api):
     build {}
   }
   upload { pkg_prefix: "pkg" }
-  '''
-  tool2 = '''
+  ''',
+      'tool2':
+          '''
   create {
     platform_re: "linux-amd64|mac-.*"
     source {
@@ -666,150 +707,171 @@ def GenTests(api):
     build {}
   }
   upload { pkg_prefix: "pkg" }
-  '''
-  yield (api.test('package-patch-changed')
-      + api.properties(GOOS='linux', GOARCH='amd64')
-      + api.properties(key_path=KEY_PATH)
-      + api.step_data(
-          'find package specs',
-          api.file.glob_paths(['%s/3pp.pb' % pkg for pkg in ['tool1', 'tool2']]))
-      + api.step_data(
-          mk_name("load package specs", "read 'tool1/3pp.pb'"),
-          api.file.read_text(tool1))
-      + api.step_data(
-          mk_name("load package specs", "read 'tool2/3pp.pb'"),
-          api.file.read_text(tool2))
-      + api.step_data(
+  ''',
+  }
+  yield api.test(
+      'package-patch-changed',
+      api.properties(GOOS='linux', GOARCH='amd64'),
+      api.properties(key_path=KEY_PATH),
+      *GetFindAndLoadPackageSpecsStepData(pkgs),
+      api.post_process(
+          post_process.StepCommandContains,
           mk_name(
-              'building pkg/tool1', 'run installation',
-              'install.sh '
-              '[START_DIR]/3pp/wd/pkg/dep/linux-amd64/1.5.0-rc1/out '
-              '[START_DIR]/3pp/wd/pkg/dep/linux-amd64/1.5.0-rc1/deps_prefix'),
-        )
-      + api.step_data(
+              'building pkg/tool1', 'run installation', 'install.sh '
+              '[START_DIR]/3pp/wd/pkg/tool1/linux-amd64/1.5.0-rc1/out '
+              '[START_DIR]/3pp/wd/pkg/tool1/linux-amd64/1.5.0-rc1/deps_prefix'),
+          [
+              '--env',
+              '_3PP_PATCH_VERSION',
+              'chromium.1',
+          ]),
+      api.post_process(
+          post_process.StepCommandContains,
           mk_name(
-              'building pkg/tool2', 'run installation',
-              'install.sh '
-              '[START_DIR]/3pp/wd/pkg/dep/linux-amd64/1.5.0-rc1/out '
-              '[START_DIR]/3pp/wd/pkg/dep/linux-amd64/1.5.0-rc1/deps_prefix'),
-        )
+              'building pkg/tool2', 'run installation', 'install.sh '
+              '[START_DIR]/3pp/wd/pkg/tool2/linux-amd64/1.5.0-rc1/out '
+              '[START_DIR]/3pp/wd/pkg/tool2/linux-amd64/1.5.0-rc1/deps_prefix'),
+          [
+              '--env',
+              '_3PP_PATCH_VERSION',
+              'chromium.2',
+          ]),
+      api.post_process(post_process.StatusSuccess),
+      api.post_process(post_process.DropExpectation),
   )
 
   # test for git tag movement.
   pkg = 'dir_deps/bottom_dep_git'
-  yield (api.test('catch-git-tag-movement')
-      + api.properties(GOOS='linux', GOARCH='amd64', use_new_checkout=True)
-      + api.step_data('find package specs',
-                      api.file.glob_paths(['%s/3pp.pb' % pkg]))
-      + api.step_data(
+  yield api.test(
+      'catch-git-tag-movement',
+      api.properties(GOOS='linux', GOARCH='amd64', use_new_checkout=True),
+      api.step_data('find package specs',
+                    api.file.glob_paths(['%s/3pp.pb' % pkg])),
+      api.step_data(
           mk_name("load package specs", "read '%s/3pp.pb'" % pkg),
-          api.file.read_text(pkgs_dict[pkg]))
-      + api.override_step_data(
-          mk_name('building deps/bottom_dep_git',
-                  'fetch sources',
+          api.file.read_text(pkgs_dict[pkg])),
+      api.override_step_data(
+          mk_name('building deps/bottom_dep_git', 'fetch sources',
                   'cipd describe 3pp/sources/git/go.repo/dep/linux-amd64'),
-        api.cipd.example_describe(
-        '3pp/sources/git/go.repo/dep/linux-amd64',
-        version='version:1.5.0-rc1',
-        test_data_tags=['version:1.5.0-rc1','external_hash:deadbeef']),
-      )
-      + api.expect_exception('AssertionError')
-         + api.post_process(post_process.ResultReasonRE,
-                            'External hash verification failed')
-      + api.post_process(post_process.StepFailure,
-                         mk_name('building deps/bottom_dep_git',
-                                 'fetch sources',
-                                 'Verify External Hash'))
-      + api.post_process(post_process.StatusException)
-      + api.post_process(post_process.DropExpectation)
+          api.cipd.example_describe(
+              '3pp/sources/git/go.repo/dep/linux-amd64',
+              version='version:1.5.0-rc1',
+              test_data_tags=['version:1.5.0-rc1', 'external_hash:deadbeef']),
+      ),
+      api.expect_exception('AssertionError'),
+      api.post_process(post_process.ResultReasonRE,
+                       'External hash verification failed'),
+      api.post_process(
+          post_process.StepFailure,
+          mk_name('building deps/bottom_dep_git', 'fetch sources',
+                  'Verify External Hash')),
+      api.post_process(post_process.StatusException),
+      api.post_process(post_process.DropExpectation),
   )
 
-  yield (api.test('ambiguous-version-tag') +
-         api.properties(GOOS='linux', GOARCH='amd64', use_new_checkout=True) +
-         api.step_data('find package specs',
-                       api.file.glob_paths(['%s/3pp.pb' % pkg])) +
-         api.step_data(
-             mk_name("load package specs", "read '%s/3pp.pb'" % pkg),
-             api.file.read_text(pkgs_dict[pkg])) + api.step_data(
-                 mk_name('building deps/bottom_dep_git',
-                         'cipd describe 3pp/deps/bottom_dep_git/linux-amd64'),
-                 api.json.output({
-                     "error": ("ambiguity when resolving the tag, " +
-                               "more than one instance has it"),
-                     "result": None
-                 }),
-                 retcode=1))
+  bottom_dep_git_name = mk_name(
+      'building deps/bottom_dep_git',
+      'cipd describe 3pp/deps/bottom_dep_git/linux-amd64')
+  yield api.test(
+      'ambiguous-version-tag',
+      api.properties(GOOS='linux', GOARCH='amd64', use_new_checkout=True),
+      api.step_data('find package specs',
+                    api.file.glob_paths(['%s/3pp.pb' % pkg])),
+      api.step_data(
+          mk_name("load package specs", "read '%s/3pp.pb'" % pkg),
+          api.file.read_text(pkgs_dict[pkg])),
+      api.step_data(
+          bottom_dep_git_name,
+          api.json.output({
+              "error": ("ambiguity when resolving the tag, " +
+                        "more than one instance has it"),
+              "result": None
+          }),
+          retcode=1),
+      api.post_process(post_process.StepTextEquals, bottom_dep_git_name,
+                       "multiple instances with tag 'version:2@1.5.0-rc1'"),
+      api.post_process(post_process.StatusSuccess),
+      api.post_process(post_process.DropExpectation),
+  )
 
   # test for source url package.
   pkg = 'dir_deps/bottom_dep_url'
-  yield (api.test('source-url-test')
-      + api.properties(GOOS='linux', GOARCH='amd64', use_new_checkout=True)
-      + api.step_data('find package specs',
-                      api.file.glob_paths(['%s/3pp.pb' % pkg]))
-      + api.step_data(
+  yield api.test(
+      'source-url-test',
+      api.properties(GOOS='linux', GOARCH='amd64', use_new_checkout=True),
+      api.step_data('find package specs',
+                    api.file.glob_paths(['%s/3pp.pb' % pkg])),
+      api.step_data(
           mk_name("load package specs", "read '%s/3pp.pb'" % pkg),
-          api.file.read_text(pkgs_dict[pkg]))
-      + api.post_process(
+          api.file.read_text(pkgs_dict[pkg])),
+      api.post_process(
           post_process.MustRun,
-          mk_name("building deps/bottom_dep_url",
-                  "fetch sources",
-                  "GET https://some.internet.example.com"))
-      + api.post_process(post_process.StatusSuccess)
-      + api.post_process(post_process.DropExpectation)
+          mk_name("building deps/bottom_dep_url", "fetch sources",
+                  "GET https://some.internet.example.com")),
+      api.post_process(post_process.StatusSuccess),
+      api.post_process(post_process.DropExpectation),
   )
 
-  yield (api.test('empty-source_cache_prefix')
-      + api.properties(GOOS='linux', GOARCH='amd64', source_cache_prefix='',
-                       use_new_checkout=True)
-      + api.expect_exception('AssertionError')
-      + api.post_process(post_process.ResultReasonRE,
-                         'A non-empty source cache prefix is required.')
-      + api.post_process(post_process.StatusException)
-      + api.post_process(post_process.DropExpectation)
+  yield api.test(
+      'empty-source_cache_prefix',
+      api.properties(
+          GOOS='linux',
+          GOARCH='amd64',
+          source_cache_prefix='',
+          use_new_checkout=True),
+      api.expect_exception('AssertionError'),
+      api.post_process(post_process.ResultReasonRE,
+                       'A non-empty source cache prefix is required.'),
+      api.post_process(post_process.StatusException),
+      api.post_process(post_process.DropExpectation),
   )
 
-  yield (api.test('experimental-mode')
-      + api.properties(GOOS='linux', GOARCH='amd64', experimental=True)
-      + api.post_process(post_process.StepCommandRE, 'echo package_prefix',
-                         ['echo', 'experimental/3pp'])
-      + api.post_process(post_process.StatusSuccess)
-      + api.post_process(post_process.DropExpectation)
+  yield api.test(
+      'experimental-mode',
+      api.properties(GOOS='linux', GOARCH='amd64', experimental=True),
+      api.post_process(post_process.StepCommandRE, 'echo package_prefix',
+                       ['echo', 'experimental/3pp']),
+      api.post_process(post_process.StatusSuccess),
+      api.post_process(post_process.DropExpectation),
   )
 
-  yield (api.test('empty-package_prefix-in-experimental-mode')
-      + api.properties(GOOS='linux', GOARCH='amd64', experimental=True,
-                       package_prefix='')
-      + api.post_process(post_process.StepCommandRE, 'echo package_prefix',
-                         ['echo', 'experimental'])
-      + api.post_process(post_process.StatusSuccess)
-      + api.post_process(post_process.DropExpectation)
+  yield api.test(
+      'empty-package_prefix-in-experimental-mode',
+      api.properties(
+          GOOS='linux', GOARCH='amd64', experimental=True, package_prefix=''),
+      api.post_process(post_process.StepCommandRE, 'echo package_prefix',
+                       ['echo', 'experimental']),
+      api.post_process(post_process.StatusSuccess),
+      api.post_process(post_process.DropExpectation),
   )
 
   # test fail to resolve latest for source CIPD package
   pkg = 'dir_deps/deep_dep'
-  yield (api.test('source-cipd-latest-failure')
-      + api.properties(GOOS='linux', GOARCH='amd64', use_new_checkout=True)
-      + api.step_data('find package specs',
-                      api.file.glob_paths(['%s/3pp.pb' % pkg]))
-      + api.step_data(
+  yield api.test(
+      'source-cipd-latest-failure',
+      api.properties(GOOS='linux', GOARCH='amd64', use_new_checkout=True),
+      api.step_data('find package specs',
+                    api.file.glob_paths(['%s/3pp.pb' % pkg])),
+      api.step_data(
           mk_name("load package specs", "read '%s/3pp.pb'" % pkg),
-          api.file.read_text(pkgs_dict[pkg]))
-      + api.step_data(
-          mk_name("building deps/deep_dep",
-                  "cipd describe source/deep_dep"),
+          api.file.read_text(pkgs_dict[pkg])),
+      api.step_data(
+          mk_name("building deps/deep_dep", "cipd describe source/deep_dep"),
           api.cipd.example_describe(
               'source/deep_dep',
               version='latest',
-              test_data_tags=['non-version:1']))
-      + api.expect_exception('AssertionError')
-      + api.post_process(post_process.ResultReasonRE,
-                         'Failed to resolve the latest version')
-      + api.post_process(post_process.DropExpectation)
+              test_data_tags=['non-version:1'])),
+      api.expect_exception('AssertionError'),
+      api.post_process(post_process.ResultReasonRE,
+                       'Failed to resolve the latest version'),
+      api.post_process(post_process.DropExpectation),
   )
 
   # Tools may need to depend on themselves for a host version to use when
   # cross-compiling.
-  spec = '''
+  pkgs = {
+      'dir_build_tools/self_dependency':
+          '''
   create {
     source { script { name: "fetch.py" } }
   }
@@ -818,18 +880,21 @@ def GenTests(api):
     build { tool: "tools/self_dependency" }
   }
   upload { pkg_prefix: "tools" }
-  '''
-  yield (api.test('cross-compile-self-dep') + api.platform('linux', 64) +
-         api.properties(GOOS='linux', GOARCH='arm64') +
-         api.properties(key_path=KEY_PATH) + api.step_data(
-             'find package specs',
-             api.file.glob_paths(['dir_build_tools/self_dependency/3pp.pb'])) +
-         api.step_data(
-             mk_name("load package specs",
-                     "read 'dir_build_tools/self_dependency/3pp.pb'"),
-             api.file.read_text(spec)))
+  ''',
+  }
+  yield api.test(
+      'cross-compile-self-dep',
+      api.platform('linux', 64),
+      api.properties(GOOS='linux', GOARCH='arm64'),
+      api.properties(key_path=KEY_PATH),
+      *GetFindAndLoadPackageSpecsStepData(pkgs),
+      api.post_process(post_process.StatusSuccess),
+      api.post_process(post_process.DropExpectation),
+  )
 
-  spec = '''
+  pkgs = {
+      'dir_tools/tool':
+          '''
   create {
     source { git {
         repo: "https://chromium.googlesource.com/external/go.repo/dep"
@@ -838,55 +903,50 @@ def GenTests(api):
     } }
   }
   upload { pkg_prefix: "tools" }
-  '''
-  yield (api.test('git-tag-filter') + api.platform('linux', 64) +
-         api.properties(GOOS='linux', GOARCH='amd64')
-         + api.properties(key_path=KEY_PATH)
-         + api.step_data(
-             'find package specs',
-             api.file.glob_paths(['dir_tools/tool/3pp.pb']))
-         + api.step_data(
-             mk_name("load package specs",
-                     "read 'dir_tools/tool/3pp.pb'"),
-             api.file.read_text(spec))
-         + api.post_process(
-             post_process.StepCommandContains,
-             mk_name("building tools/tool",
-                     "cipd describe 3pp/tools/tool/linux-amd64"),
-             ['-version', 'version:%s@1.4.1' % PACKAGE_EPOCH]))
+  ''',
+  }
+  yield api.test(
+      'git-tag-filter',
+      api.platform('linux', 64),
+      api.properties(GOOS='linux', GOARCH='amd64'),
+      api.properties(key_path=KEY_PATH),
+      *GetFindAndLoadPackageSpecsStepData(pkgs),
+      api.post_process(
+          post_process.StepCommandContains,
+          mk_name("building tools/tool",
+                  "cipd describe 3pp/tools/tool/linux-amd64"),
+          ['-version', 'version:%s@1.4.1' % PACKAGE_EPOCH]),
+      api.post_process(post_process.StatusSuccess),
+      api.post_process(post_process.DropExpectation),
+  )
 
   def links_include(check, step_odict, step, link_name):
     check(
         'step result for %s contained link named %s' % (step, link_name),
         link_name in step_odict[step].links)
 
-  yield (api.test('link-in-do-upload')
-      + api.properties(GOOS='linux', GOARCH='amd64', use_new_checkout=True)
-      + api.step_data('find package specs',
-                      api.file.glob_paths(['dir_deps/bottom_dep_git/3pp.pb',
-                                           'dir_deps/bottom_dep_url/3pp.pb']))
-      + api.step_data(mk_name("load package specs",
-                              "read 'dir_deps/bottom_dep_git/3pp.pb'"),
-                      api.file.read_text(pkgs_dict['dir_deps/bottom_dep_git']))
-      + api.step_data(mk_name("load package specs",
-                              "read 'dir_deps/bottom_dep_url/3pp.pb'"),
-                      api.file.read_text(pkgs_dict['dir_deps/bottom_dep_url']))
-      + api.override_step_data(
-          mk_name('building deps/bottom_dep_git',
-                  'do upload',
+  pkgs = {
+      'dir_deps/bottom_dep_git': pkgs_dict['dir_deps/bottom_dep_git'],
+      'dir_deps/bottom_dep_url': pkgs_dict['dir_deps/bottom_dep_url'],
+  }
+  yield api.test(
+      'link-in-do-upload',
+      api.properties(GOOS='linux', GOARCH='amd64', use_new_checkout=True),
+      *GetFindAndLoadPackageSpecsStepData(pkgs),
+      api.override_step_data(
+          mk_name('building deps/bottom_dep_git', 'do upload',
                   'register 3pp/deps/bottom_dep_git/linux-amd64'),
           api.json.output({
               'result': {
                   'instance_id': 'instance-id-bottom_dep_git',
                   'package': '3pp/deps/bottom_dep_git/linux-amd64'
               },
-          }))
-      + api.post_process(links_include,
-                         mk_name('building deps/bottom_dep_git', 'do upload'),
-                         'instance-id-bottom_dep_git')
-      + api.override_step_data(
-          mk_name('building deps/bottom_dep_url',
-                  'do upload',
+          })),
+      api.post_process(links_include,
+                       mk_name('building deps/bottom_dep_git', 'do upload'),
+                       'instance-id-bottom_dep_git'),
+      api.override_step_data(
+          mk_name('building deps/bottom_dep_url', 'do upload',
                   'cipd describe 3pp/deps/bottom_dep_url/linux-amd64'),
           api.json.output({
               'result': {
@@ -897,24 +957,25 @@ def GenTests(api):
                   'registered_by': 'user_a',
                   'registered_ts': 1234,
               },
-          }))
-      + api.post_process(links_include,
-                         mk_name('building deps/bottom_dep_url', 'do upload'),
-                         'instance-id-bottom_dep_url')
-      + api.post_process(post_process.StatusSuccess)
-      + api.post_process(post_process.DropExpectation)
+          })),
+      api.post_process(links_include,
+                       mk_name('building deps/bottom_dep_url', 'do upload'),
+                       'instance-id-bottom_dep_url'),
+      api.post_process(post_process.StatusSuccess),
+      api.post_process(post_process.DropExpectation),
   )
 
-  pkgs = sorted(
-      dict(
-          a='''
+  pkgs = {
+      'a':
+          '''
     create {
       source { script { name: "fetch.py" } }
       build { dep: 'prefix/deps/not_rebuilt' }
     }
     upload { pkg_prefix: "prefix/deps" }
     ''',
-          b='''
+      'b':
+          '''
     create {
       build { tool: 'prefix/deps/a' }
       source { script { name: "fetch.py" } }
@@ -922,54 +983,56 @@ def GenTests(api):
     create { build { dep: 'prefix/deps/c' } }
     upload { pkg_prefix: "prefix/deps" }
     ''',
-          c='''
+      'c':
+          '''
     create {
       build { dep: 'prefix/deps/a' }
       source { script { name: "fetch.py" } }
     }
     upload { pkg_prefix: "prefix/deps" }
     ''',
-          unaffected='''
+      'unaffected':
+          '''
     create {
       source { script { name: "fetch.py" } }
     }
     upload { pkg_prefix: "prefix/deps" }
     ''',
-          not_rebuilt='''
+      'not_rebuilt':
+          '''
     create {
       source { script { name: "fetch.py" } }
     }
     upload { pkg_prefix: "prefix/deps" }
     ''',
-      ).items())
-  test = (
-      api.test('tryjob') + api.platform('linux', 64) + api.properties(
+  }
+  yield api.test(
+      'tryjob',
+      api.platform('linux', 64),
+      api.properties(
           GOOS='linux',
           GOARCH='amd64',
           use_new_checkout=True,
-          tryserver_affected_files=['a/3pp.pb']) +
-      api.buildbucket.try_build('infra') +
-      api.tryserver.gerrit_change_target_ref('refs/branch-heads/foo') +
-      api.step_data('find package specs',
-                    api.file.glob_paths([n + '/3pp.pb' for n, _ in pkgs])))
-  for pkg, spec in pkgs:
-    test += api.step_data(
-        mk_name('load package specs', 'read \'%s/3pp.pb\'' % pkg),
-        api.file.read_text(spec))
-  test += api.override_step_data(
-      mk_name('building prefix/deps/not_rebuilt',
-              'cipd describe 3pp/prefix/deps/not_rebuilt/linux-amd64'),
-      api.cipd.example_describe(
-          '3pp/prefix/deps/not_rebuilt/linux-amd64',
-          version='version:1.5.0-rc1',
-          test_data_tags=['version:1.5.0-rc1']))
-  yield test
+          tryserver_affected_files=['a/3pp.pb']),
+      api.buildbucket.try_build('infra'),
+      api.tryserver.gerrit_change_target_ref('refs/branch-heads/foo'),
+      *GetFindAndLoadPackageSpecsStepData(pkgs),
+      api.override_step_data(
+          mk_name('building prefix/deps/not_rebuilt',
+                  'cipd describe 3pp/prefix/deps/not_rebuilt/linux-amd64'),
+          api.cipd.example_describe(
+              '3pp/prefix/deps/not_rebuilt/linux-amd64',
+              version='version:1.5.0-rc1',
+              test_data_tags=['version:1.5.0-rc1'])),
+      api.post_process(post_process.StatusSuccess),
+      api.post_process(post_process.DropExpectation),
+  )
 
   # An edge case which at first appears to be a circular dependency, but
   # actually is not due to the use of platform_re.
-  pkgs = sorted(
-      dict(
-          a='''
+  pkgs = {
+      'a':
+          '''
     create {
       source { script { name: "fetch.py" } }
     }
@@ -979,7 +1042,8 @@ def GenTests(api):
     }
     upload { pkg_prefix: "prefix/deps" }
     ''',
-          b='''
+      'b':
+          '''
     create {
       source { script { name: "fetch.py" } }
     }
@@ -989,156 +1053,160 @@ def GenTests(api):
     }
     upload { pkg_prefix: "prefix/deps" }
     ''',
-      ).items())
-  test = (
-      api.test('tryjob-circular') + api.platform('linux', 64) + api.properties(
-          GOOS='linux',
-          GOARCH='amd64',
-          use_new_checkout=True,
-          tryserver_affected_files=['b/3pp.pb']) +
-      api.buildbucket.try_build('infra') +
-      api.tryserver.gerrit_change_target_ref('refs/branch-heads/foo') +
-      api.step_data('find package specs',
-                    api.file.glob_paths([n + '/3pp.pb' for n, _ in pkgs])))
-  for pkg, spec in pkgs:
-    test += api.step_data(
-        mk_name('load package specs', 'read \'%s/3pp.pb\'' % pkg),
-        api.file.read_text(spec))
-  yield test
-
-  pkgs = sorted(
-      dict(
-          a='''
-    create {
-      source { script { name: "fetch.py" } }
-    }
-    upload { pkg_prefix: "prefix/deps" }
-    ''',
-          b='''
-    create {
-      source { script { name: "fetch.py" } }
-    }
-    upload { pkg_prefix: "prefix/deps" }
-    ''',
-      ).items())
-  test = (
-      api.test('tryjob-fullrebuild') + api.platform('linux', 64) +
+  }
+  yield api.test(
+      'tryjob-circular',
+      api.platform('linux', 64),
       api.properties(
           GOOS='linux',
           GOARCH='amd64',
           use_new_checkout=True,
-          tryserver_affected_files=['file_outside_package']) +
-      api.buildbucket.try_build('infra') +
-      api.tryserver.gerrit_change_target_ref('refs/branch-heads/foo') +
-      api.step_data('find package specs',
-                    api.file.glob_paths([n + '/3pp.pb' for n, _ in pkgs])))
-  for pkg, spec in pkgs:
-    test += api.step_data(
-        mk_name('load package specs', 'read \'%s/3pp.pb\'' % pkg),
-        api.file.read_text(spec))
-  yield test
+          tryserver_affected_files=['b/3pp.pb']),
+      api.buildbucket.try_build('infra'),
+      api.tryserver.gerrit_change_target_ref('refs/branch-heads/foo'),
+      *GetFindAndLoadPackageSpecsStepData(pkgs),
+      api.post_process(post_process.StatusSuccess),
+      api.post_process(post_process.DropExpectation),
+  )
 
-  pkgs = sorted(
-      dict(
-          a='''
+  pkgs = {
+      'a':
+          '''
+    create {
+      source { script { name: "fetch.py" } }
+    }
+    upload { pkg_prefix: "prefix/deps" }
+    ''',
+      'b':
+          '''
+    create {
+      source { script { name: "fetch.py" } }
+    }
+    upload { pkg_prefix: "prefix/deps" }
+    ''',
+  }
+  yield api.test(
+      'tryjob-fullrebuild',
+      api.platform('linux', 64),
+      api.properties(
+          GOOS='linux',
+          GOARCH='amd64',
+          use_new_checkout=True,
+          tryserver_affected_files=['file_outside_package']),
+      api.buildbucket.try_build('infra'),
+      api.tryserver.gerrit_change_target_ref('refs/branch-heads/foo'),
+      *GetFindAndLoadPackageSpecsStepData(pkgs),
+      api.post_process(post_process.StatusSuccess),
+      api.post_process(post_process.DropExpectation),
+  )
+
+  pkgs = {
+      'a':
+          '''
     create {
       source { script { name: "fetch.py" } }
       build { dep: "missing_dep" }
     }
     upload { pkg_prefix: "prefix/deps" }
-    ''',).items())
-  test = (
-      api.test('missing-dep') + api.platform('linux', 64) +
-      api.properties(GOOS='linux', GOARCH='amd64') +
-      api.buildbucket.ci_build() +
-      api.step_data('find package specs',
-                    api.file.glob_paths([n + '/3pp.pb' for n, _ in pkgs])))
-  for pkg, spec in pkgs:
-    test += api.step_data(
-        mk_name('load package specs', 'read \'%s/3pp.pb\'' % pkg),
-        api.file.read_text(spec))
-  test += (
-      api.step_data('compute build plan') +
-      api.post_process(post_process.StatusFailure))
-  yield test
+    ''',
+  }
+  yield api.test(
+      'missing-dep',
+      api.platform('linux', 64),
+      api.properties(GOOS='linux', GOARCH='amd64'),
+      api.buildbucket.ci_build(),
+      *GetFindAndLoadPackageSpecsStepData(pkgs),
+      api.step_data('compute build plan'),
+      api.post_process(
+          post_process.SummaryMarkdown,
+          'No spec was found for dep "missing_dep" of package "prefix/deps/a"'),
+      api.post_process(post_process.StatusFailure),
+      api.post_process(post_process.DropExpectation),
+  )
 
-  pkgs = sorted(
-      dict(
-          a='''
+  pkgs = {
+      'a':
+          '''
     create {
       source { script { name: "fetch.py" } }
       build { tool: "missing_tool" }
     }
     upload { pkg_prefix: "prefix/deps" }
-    ''',).items())
-  test = (
-      api.test('missing-tool') + api.platform('linux', 64) +
-      api.properties(GOOS='linux', GOARCH='amd64') +
-      api.buildbucket.ci_build() +
-      api.step_data('find package specs',
-                    api.file.glob_paths([n + '/3pp.pb' for n, _ in pkgs])))
-  for pkg, spec in pkgs:
-    test += api.step_data(
-        mk_name('load package specs', 'read \'%s/3pp.pb\'' % pkg),
-        api.file.read_text(spec))
-  test += (
-      api.step_data('compute build plan') +
-      api.post_process(post_process.StatusFailure))
-  yield test
+    ''',
+  }
+  yield api.test(
+      'missing-tool',
+      api.platform('linux', 64),
+      api.properties(GOOS='linux', GOARCH='amd64'),
+      api.buildbucket.ci_build(),
+      *GetFindAndLoadPackageSpecsStepData(pkgs),
+      api.step_data('compute build plan'),
+      api.post_process(
+          post_process.SummaryMarkdown,
+          'No spec was found for tool "missing_tool" of package '
+          '"prefix/deps/a"'),
+      api.post_process(post_process.StatusFailure),
+      api.post_process(post_process.DropExpectation),
+  )
 
-  pkgs = sorted(
-      dict(
-          a='''
+  pkgs = {
+      'a':
+          '''
     create {
       source { script { name: "fetch.py" } }
     }
     upload { pkg_prefix: "prefix/deps" }
-    ''',).items())
-  test = (
-      api.test('missing-pkg') + api.platform('linux', 64) +
-      api.properties(GOOS='linux', GOARCH='amd64', to_build=['prefix/deps/b']) +
-      api.buildbucket.ci_build() +
-      api.step_data('find package specs',
-                    api.file.glob_paths([n + '/3pp.pb' for n, _ in pkgs])))
-  for pkg, spec in pkgs:
-    test += api.step_data(
-        mk_name('load package specs', 'read \'%s/3pp.pb\'' % pkg),
-        api.file.read_text(spec))
-  test += (
-      api.step_data('compute build plan') +
-      api.post_process(post_process.StatusFailure))
-  yield test
+    ''',
+  }
+  yield api.test(
+      'missing-pkg',
+      api.platform('linux', 64),
+      api.properties(GOOS='linux', GOARCH='amd64', to_build=['prefix/deps/b']),
+      api.buildbucket.ci_build(),
+      *GetFindAndLoadPackageSpecsStepData(pkgs),
+      api.step_data('compute build plan'),
+      api.post_process(post_process.SummaryMarkdown,
+                       'No spec found for requested package "prefix/deps/b"'),
+      api.post_process(post_process.StatusFailure),
+      api.post_process(post_process.DropExpectation),
+  )
 
-  spec = '''
+  pkgs = {
+      'dir_build_tools/external_tool':
+          '''
   create {
     source { script { name: "fetch.py" } }
     build { external_tool: "infra/tools/external/${platform}@2@1.4.1" }
   }
   upload { pkg_prefix: "tools" }
-  '''
-  yield (api.test('external-tool') + api.platform('linux', 64) +
-         api.properties(GOOS='linux', GOARCH='arm64') +
-         api.properties(key_path=KEY_PATH) + api.step_data(
-             'find package specs',
-             api.file.glob_paths(['dir_build_tools/external_tool/3pp.pb'])) +
-         api.step_data(
-             mk_name("load package specs",
-                     "read 'dir_build_tools/external_tool/3pp.pb'"),
-             api.file.read_text(spec)))
+  ''',
+  }
+  yield api.test(
+      'external-tool',
+      api.platform('linux', 64),
+      api.properties(GOOS='linux', GOARCH='arm64'),
+      api.properties(key_path=KEY_PATH),
+      *GetFindAndLoadPackageSpecsStepData(pkgs),
+      api.post_process(post_process.StatusSuccess),
+      api.post_process(post_process.DropExpectation),
+  )
 
-  spec = '''
+  pkgs = {
+      'dir_build_tools/external_dep':
+          '''
   create {
     source { script { name: "fetch.py" } }
     build { external_dep: "infra/libs/external/${platform}@2@1.4.1" }
   }
   upload { pkg_prefix: "tools" }
-  '''
-  yield (api.test('external-dep') + api.platform('linux', 64) +
-         api.properties(GOOS='linux', GOARCH='arm64') +
-         api.properties(key_path=KEY_PATH) + api.step_data(
-             'find package specs',
-             api.file.glob_paths(['dir_build_tools/external_dep/3pp.pb'])) +
-         api.step_data(
-             mk_name("load package specs",
-                     "read 'dir_build_tools/external_dep/3pp.pb'"),
-             api.file.read_text(spec)))
+  ''',
+  }
+  yield api.test(
+      'external-dep',
+      api.platform('linux', 64),
+      api.properties(GOOS='linux', GOARCH='arm64'),
+      api.properties(key_path=KEY_PATH),
+      *GetFindAndLoadPackageSpecsStepData(pkgs),
+      api.post_process(post_process.StatusSuccess),
+      api.post_process(post_process.DropExpectation),
+  )
