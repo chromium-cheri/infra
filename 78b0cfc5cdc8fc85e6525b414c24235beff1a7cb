@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a096c1a5_f09cb4f6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cbi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2023-03-16T23:11:49Z",
+      "side": 1,
+      "message": "This is used by Backup CBI still. This will be replaced in the following CL once we\u0027ve verified that Check CBI is working as expected on our lab devices.",
+      "revId": "78b0cfc5cdc8fc85e6525b414c24235beff1a7cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
