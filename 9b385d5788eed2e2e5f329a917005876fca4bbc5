@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e2bbd2f_f545fc59",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/shivas/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2023-03-16T21:48:01Z",
+      "side": 1,
+      "message": "Do you need this part? we can call command.Run() in the function below.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "9b385d5788eed2e2e5f329a917005876fca4bbc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a72b2131_0c0d0e19",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/shivas/dut_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2023-03-16T21:48:01Z",
+      "side": 1,
+      "message": "NIT: os/exec in separate block.",
+      "range": {
+        "startLine": 8,
+        "startChar": 1,
+        "endLine": 10,
+        "endChar": 10
+      },
+      "revId": "9b385d5788eed2e2e5f329a917005876fca4bbc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0ef716a_f621db3e",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/shivas/dut_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2023-03-16T21:48:01Z",
+      "side": 1,
+      "message": "do you need :\u003d here? Is this variable used in the function?",
+      "range": {
+        "startLine": 51,
+        "startChar": 17,
+        "endLine": 51,
+        "endChar": 18
+      },
+      "revId": "9b385d5788eed2e2e5f329a917005876fca4bbc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
