@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "870108db_336893fa",
+        "filename": "go/src/infra/libs/vmlab/api/image.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-16T13:46:17Z",
+      "side": 1,
+      "message": "Does it make sense to map \"FAILED\" to UNKNOWN if we don\u0027t handle it?",
+      "parentUuid": "b0756aed_ef2179da",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 17
+      },
+      "revId": "391f0be52992fb12e3227ad99867c6b176478d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "960f1009_182deffb",
@@ -142,6 +166,30 @@
       "side": 1,
       "message": "\u003e Do we want to list ALL images or provide filters to limit results?\n\nI think for the clean up code it makes sense returning all images so that all of them can be inspected. I added filter to this API anyway so that other use cases can have it.\n\n\u003e Also for new APIs, shall we start making it more extensible?\n\nIn our last meeting I thought the conclusion was that hard-coding project name was fine as images can be used across projects. Did I understand this incorrectly?",
       "parentUuid": "eb9bd50b_af786cd4",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 33
+      },
+      "revId": "391f0be52992fb12e3227ad99867c6b176478d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cf2b45c_207f4602",
+        "filename": "go/src/infra/libs/vmlab/api/interfaces.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-16T13:46:17Z",
+      "side": 1,
+      "message": "Discussed offline. In general, improve the documentation to mention intended use cases to avoid potential misusage.",
+      "parentUuid": "01bb0c66_f47d5938",
       "range": {
         "startLine": 26,
         "startChar": 1,

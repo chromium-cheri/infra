@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1c1c652_c843e1bc",
+        "filename": "go/src/infra/libs/vmlab/internal/image/cloudsdk/cloudsdk.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-16T13:46:17Z",
+      "side": 1,
+      "message": "This should be pollInterval?",
+      "range": {
+        "startLine": 154,
+        "startChar": 5,
+        "endLine": 154,
+        "endChar": 12
+      },
+      "revId": "c4f4b5ff145dbb2efc57373cb47c0f6f97d33554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "810a9552_8428940c",
+        "filename": "go/src/infra/libs/vmlab/internal/image/cloudsdk/cloudsdk.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-16T13:46:17Z",
+      "side": 1,
+      "message": "Discussed offline, change this condition to `gceImage.Status NOT IN (PENDING, READY)` might be an easy way to avoid affecting the GetImage logic.\nPlease check if relevant godoc needs update.",
+      "range": {
+        "startLine": 160,
+        "startChar": 4,
+        "endLine": 160,
+        "endChar": 50
+      },
+      "revId": "c4f4b5ff145dbb2efc57373cb47c0f6f97d33554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
