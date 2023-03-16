@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "963b92ff_620c8f70",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-03-16T16:24:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4109b145_add0b908",
+      "range": {
+        "startLine": 136,
+        "startChar": 3,
+        "endLine": 136,
+        "endChar": 13
+      },
+      "revId": "c14a4faf69ed894daaafbd84c5e9408d9d2b0fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a481736_e470adff",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d3fc199_a2c22a4e",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-03-16T16:24:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9a481736_e470adff",
+      "revId": "c14a4faf69ed894daaafbd84c5e9408d9d2b0fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f82cd02_07e883a8",
@@ -54,6 +96,24 @@
       "writtenOn": "2023-03-15T22:14:58Z",
       "side": 1,
       "message": "FuncSpan should be used at the very beginning of the function so its meaning is consistent everywhere.",
+      "revId": "c14a4faf69ed894daaafbd84c5e9408d9d2b0fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72f31d78_456c3a56",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-03-16T16:24:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5f82cd02_07e883a8",
       "revId": "c14a4faf69ed894daaafbd84c5e9408d9d2b0fc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
