@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0334200c_54691e82",
+        "filename": "appengine/monorail/.gcloudignore",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-03-16T01:18:28Z",
+      "side": 1,
+      "message": "I copied this list from .gitignore. It\u0027s 7 years old, and I don\u0027t know if we\u0027d ever get to cleaning it up.",
+      "parentUuid": "0d4d13d4_b62fbbba",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 36
+      },
+      "revId": "32d3df9ff39606e24450b624a9ef0d5c6bb8312b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81ac334d_9de5ed23",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-15T22:51:16Z",
       "side": 1,
       "message": "Why is this needed now and/or how did we debug this?",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 40
+      },
+      "revId": "32d3df9ff39606e24450b624a9ef0d5c6bb8312b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70bdb101_3dd85d55",
+        "filename": "appengine/monorail/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-03-16T01:18:28Z",
+      "side": 1,
+      "message": "This is needed because the default pickling protocol changed between Python 2 and 3. If you want Python 3 pickled contents to be unpicklable in Python 2, you need to specify the Python 2 pickling protocol. I debugged this by looking at the memcache source code on GitHub (but it didn\u0027t solve my issue, which I filed as https://github.com/GoogleCloudPlatform/appengine-python-standard/issues/70).\n\nBut it also turns out it\u0027s a documented flag. Added a comment with the link.\nhttps://cloud.google.com/appengine/docs/standard/python3/services/access#compatibility",
+      "parentUuid": "81ac334d_9de5ed23",
       "range": {
         "startLine": 36,
         "startChar": 2,
