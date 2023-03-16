@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "decf957b_9f121c03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2023-03-16T23:48:22Z",
+      "side": 1,
+      "message": "For now it\u0027s done manually. I am working to make us a TSE owners file we can link to but was having issues pushing a branch upstream. I think I might need some git admin help. Was gonna do a follow up, feel free to block this CL to wait for the TSE central file though.",
+      "revId": "09781f2e83d71c1aa5b1b9be438e558316ea86ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
