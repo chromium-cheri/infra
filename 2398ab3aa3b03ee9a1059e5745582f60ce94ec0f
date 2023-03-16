@@ -52,6 +52,24 @@
       "parentUuid": "58365ad8_df8b1710",
       "revId": "2398ab3aa3b03ee9a1059e5745582f60ce94ec0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df074c31_d61adce7",
+        "filename": "go/src/infra/build/siso/build/buildconfig/repo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-16T07:11:05Z",
+      "side": 1,
+      "message": "I see.",
+      "parentUuid": "2ddc0e24_a93c0da9",
+      "revId": "2398ab3aa3b03ee9a1059e5745582f60ce94ec0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
