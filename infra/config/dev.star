@@ -303,7 +303,7 @@ adhoc_builder(
             {
                 "name": "hello",
                 "fake_step": {
-                    "duration_secs": 90,
+                    "duration_secs": 60,
                 },
             },
         ],
