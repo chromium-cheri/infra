@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4b50351_617e53b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-17T09:14:46Z",
+      "side": 1,
+      "message": "I made https://crrev.com/c/4348400 to add some more comments.",
+      "revId": "e49392f3c1c7fa0beafff71604c16cc1372f7519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a835a7e_8ac54be0",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-17T09:14:46Z",
+      "side": 1,
+      "message": "Is this necessary if it\u0027s only printing the status?",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 39
+      },
+      "revId": "e49392f3c1c7fa0beafff71604c16cc1372f7519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c657542_170ff31c",
@@ -142,6 +182,52 @@
         "startChar": 3,
         "endLine": 236,
         "endChar": 6
+      },
+      "revId": "e49392f3c1c7fa0beafff71604c16cc1372f7519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38ce4e48_46a3d955",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-17T09:14:46Z",
+      "side": 1,
+      "message": "What does this check with the empty strings?",
+      "range": {
+        "startLine": 251,
+        "startChar": 4,
+        "endLine": 251,
+        "endChar": 28
+      },
+      "revId": "e49392f3c1c7fa0beafff71604c16cc1372f7519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4e76ea0_430d05b7",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-17T09:14:46Z",
+      "side": 1,
+      "message": "It\u0027s not in this CL. But it\u0027s better to add comments about what `queueTime` and `queueSize` are in `Step`.",
+      "range": {
+        "startLine": 256,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 0
       },
       "revId": "e49392f3c1c7fa0beafff71604c16cc1372f7519",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
