@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae94364c_d9853361",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-03-17T14:19:30Z",
+      "side": 1,
+      "message": "lgtm pending test fix",
+      "revId": "146fe1089ea0c23b6ae7eebd087281c231bfb8c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "567c68ae_fce6188d",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd_test.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-03-17T14:19:30Z",
+      "side": 1,
+      "message": "fyi- tests fail as this isn\u0027t implementing FakeMoblabClient \n\nsignature needs to be `CheckBuildStageStatus(context.Context, *moblabpb.CheckBuildStageStatusRequest, ...gax.CallOption)`",
+      "revId": "146fe1089ea0c23b6ae7eebd087281c231bfb8c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6be478d0_9ed895be",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd_test.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-03-17T14:19:30Z",
+      "side": 1,
+      "message": "same interface issue",
+      "revId": "146fe1089ea0c23b6ae7eebd087281c231bfb8c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
