@@ -247,6 +247,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e441aa5_b2051821",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-17T08:54:57Z",
+      "side": 1,
+      "message": "in https://chromium-review.googlesource.com/c/infra/infra/+/4348399",
+      "parentUuid": "8649f56f_2dbf9ea0",
+      "revId": "e49392f3c1c7fa0beafff71604c16cc1372f7519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a928ba6_4476cf1a",
@@ -296,6 +314,24 @@
       "side": 1,
       "message": "the change doesn\u0027t seems uploaded?",
       "parentUuid": "c6de2632_8711ce65",
+      "revId": "e49392f3c1c7fa0beafff71604c16cc1372f7519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "970dd05a_4a9ebbd0",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-17T08:54:57Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "c156f1eb_3d0b163c",
       "revId": "e49392f3c1c7fa0beafff71604c16cc1372f7519",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
