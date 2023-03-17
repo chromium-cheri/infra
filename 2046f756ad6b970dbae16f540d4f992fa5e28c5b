@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "408e5f6d_db7d2767",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-17T18:34:26Z",
+      "side": 1,
+      "message": "Thank you for addressing comments.",
+      "revId": "2046f756ad6b970dbae16f540d4f992fa5e28c5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18ea56d6_fd943848",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-17T18:34:26Z",
+      "side": 1,
+      "message": "i like the change, just nit:question if we expect th action done in 1 minutes, if not then extend the time for the action, later based on data you can reduce the time.",
+      "range": {
+        "startLine": 449,
+        "startChar": 2,
+        "endLine": 449,
+        "endChar": 13
+      },
+      "revId": "2046f756ad6b970dbae16f540d4f992fa5e28c5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
