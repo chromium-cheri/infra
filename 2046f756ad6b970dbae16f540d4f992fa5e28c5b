@@ -39,6 +39,30 @@
       },
       "revId": "2046f756ad6b970dbae16f540d4f992fa5e28c5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "299acf59_8717b67e",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2023-03-17T19:51:38Z",
+      "side": 1,
+      "message": "Realistically, this should always complete in a few seconds. However, given we have a 10 second timeout on each SSH command, and this call will run 8 or so SSH commands, if all of those commands (because of a slow or bad connection) take the maximum allotted time, we could timeout with just 1 minute. I\u0027ll bump this up to 3 minutes just to be safe. Also left a comment explaining this.",
+      "parentUuid": "18ea56d6_fd943848",
+      "range": {
+        "startLine": 449,
+        "startChar": 2,
+        "endLine": 449,
+        "endChar": 13
+      },
+      "revId": "2046f756ad6b970dbae16f540d4f992fa5e28c5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
