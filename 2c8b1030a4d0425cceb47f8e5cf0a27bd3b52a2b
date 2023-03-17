@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5f90bfc_c9c1f408",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1202834
+      },
+      "writtenOn": "2023-03-17T22:58:26Z",
+      "side": 1,
+      "message": "Did not expect this from cl description.  Can you explain the thinking for adding a 3 minute timeout here?  Seems reasonable; the q is just for gaining understanding.",
+      "range": {
+        "startLine": 485,
+        "startChar": 3,
+        "endLine": 485,
+        "endChar": 50
+      },
+      "revId": "2c8b1030a4d0425cceb47f8e5cf0a27bd3b52a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
