@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25858925_f6374201",
+        "filename": "go/src/infra/libs/vmlab/api/interfaces.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-17T19:26:34Z",
+      "side": 1,
+      "message": "These decisions can be documented in the code. I have commented in a few places that might be good to have them.",
+      "parentUuid": "d9798e01_678e719f",
+      "revId": "c4f4b5ff145dbb2efc57373cb47c0f6f97d33554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94e3a901_c7fb550b",

@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3ca1295_3af30948",
+        "filename": "go/src/infra/libs/vmlab/api/image.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-17T19:26:34Z",
+      "side": 1,
+      "message": "nit: needs an update",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 60
+      },
+      "revId": "dc492f425971b8f483d1565c6d62eda6e56c4879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00e6612c_568ffa42",
+        "filename": "go/src/infra/libs/vmlab/api/interfaces.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-17T19:26:34Z",
+      "side": 1,
+      "message": "nit: mention here these APIs are only to support MVP integration and will be deprecated once we have a cloud-native solution. link to Deniz\u0027 design doc.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 72
+      },
+      "revId": "dc492f425971b8f483d1565c6d62eda6e56c4879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98d37515_b43192e6",
+        "filename": "go/src/infra/libs/vmlab/internal/image/cloudsdk/cloudsdk.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-17T19:26:34Z",
+      "side": 1,
+      "message": "nit: add doc to say this hard-coding is intentional, and provide high level instructions on project changes, same as in your comment.",
+      "range": {
+        "startLine": 28,
+        "startChar": 16,
+        "endLine": 28,
+        "endChar": 39
+      },
+      "revId": "dc492f425971b8f483d1565c6d62eda6e56c4879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
