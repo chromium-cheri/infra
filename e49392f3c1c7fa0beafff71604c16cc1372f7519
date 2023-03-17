@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9d40130_22a947b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-17T08:02:40Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/infra/+/4348399",
+      "revId": "e49392f3c1c7fa0beafff71604c16cc1372f7519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c657542_170ff31c",
@@ -14,6 +31,30 @@
       "writtenOn": "2023-03-17T07:52:35Z",
       "side": 1,
       "message": "adds?",
+      "range": {
+        "startLine": 160,
+        "startChar": 22,
+        "endLine": 160,
+        "endChar": 25
+      },
+      "revId": "e49392f3c1c7fa0beafff71604c16cc1372f7519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e3c631e_8e054bbc",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-17T08:02:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c657542_170ff31c",
       "range": {
         "startLine": 160,
         "startChar": 22,
@@ -41,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "201f4735_b07439f8",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-17T08:02:40Z",
+      "side": 1,
+      "message": "no?\nit\u0027s common case for steps that waits some other generated file.",
+      "parentUuid": "a6d630db_91ebd330",
+      "revId": "e49392f3c1c7fa0beafff71604c16cc1372f7519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c026534_d8729d86",
@@ -54,6 +113,30 @@
       "writtenOn": "2023-03-17T07:52:35Z",
       "side": 1,
       "message": "add?",
+      "range": {
+        "startLine": 236,
+        "startChar": 3,
+        "endLine": 236,
+        "endChar": 6
+      },
+      "revId": "e49392f3c1c7fa0beafff71604c16cc1372f7519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8d9fa1e_fe2e88eb",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-17T08:02:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c026534_d8729d86",
       "range": {
         "startLine": 236,
         "startChar": 3,
@@ -87,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e8bc2a1_731791bb",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-17T08:02:40Z",
+      "side": 1,
+      "message": "want to keep backing array small.\n\nif `p.ready \u003d p.read[1:]`, then we can\u0027t access original p.ready[0] any more, but still allocated.",
+      "parentUuid": "b9945480_e1d6b9ae",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 294,
+        "endChar": 36
+      },
+      "revId": "e49392f3c1c7fa0beafff71604c16cc1372f7519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18049923_f754b32b",
@@ -104,6 +211,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8319adb3_23c0b254",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-17T08:02:40Z",
+      "side": 1,
+      "message": "Done.\n\nbut I\u0027m not sure it\u0027s good idea to preallocate always as it may allocate different size of array, which might not be good for allocator.",
+      "parentUuid": "18049923_f754b32b",
+      "revId": "e49392f3c1c7fa0beafff71604c16cc1372f7519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a928ba6_4476cf1a",
@@ -117,6 +242,24 @@
       "writtenOn": "2023-03-17T07:52:35Z",
       "side": 1,
       "message": "pre allocate?",
+      "revId": "e49392f3c1c7fa0beafff71604c16cc1372f7519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6de2632_8711ce65",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-17T08:02:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a928ba6_4476cf1a",
       "revId": "e49392f3c1c7fa0beafff71604c16cc1372f7519",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
