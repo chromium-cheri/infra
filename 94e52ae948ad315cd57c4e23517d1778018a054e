@@ -50,6 +50,24 @@
       "message": "Neat!\n\nI am however concerned about the loss of test coverage. Unless I\u0027m missing something, it seems like we will no longer have tests to ensure that:\n  1) a package is uploaded to cipd, when it\u0027s expected to be (and not uploaded, if it\u0027s not expected to be)\n  2) packages are named as expected (i.e. correct platforms when cross-compiling)\n  3) dockerbuild is invoked appropriately, mostly again to do with using the proper platforms when building host or target platform packages\n  4) snoopy integration works\n\nand maybe some other things.\n\nAny thoughts?",
       "revId": "94e52ae948ad315cd57c4e23517d1778018a054e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "726a7967_4132b0da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2023-03-17T17:23:08Z",
+      "side": 1,
+      "message": "We should be able to add coverage for that back if I know what I\u0027m looking for (step names, inputs we actually care about, etc.). There\u0027s a lot going on in some of these expectation files, so it\u0027s hard to know what exactly is important. If you can give some pointers in the files of what you want to make sure still gets verified, I can add coverage for that back in.",
+      "parentUuid": "68b027a8_dd65085b",
+      "revId": "94e52ae948ad315cd57c4e23517d1778018a054e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
