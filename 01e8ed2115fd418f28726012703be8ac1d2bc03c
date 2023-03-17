@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c16a2d0a_a37fdf9e",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/vmlab/vmlab.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2023-03-17T16:59:58Z",
+      "side": 1,
+      "message": "nit: wouldn\u0027t it be better to use a hashmap here? Aware that right now it\u0027s only 1, but as it grows, a hashmap would be much faster, at no real loss.",
+      "range": {
+        "startLine": 23,
+        "startChar": 4,
+        "endLine": 23,
+        "endChar": 19
+      },
+      "revId": "01e8ed2115fd418f28726012703be8ac1d2bc03c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
