@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3a69431_27a4b209",
+        "filename": "go/src/infra/build/siso/reapi/cas.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-17T08:38:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd00695a_0eeb4c28",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 45
+      },
+      "revId": "370d8ffff31b5f4898107622c94ec7fb89689f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f826a51c_e24abe86",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-17T03:39:07Z",
       "side": 1,
       "message": "// UploadAll uploads all blobs specified in ds that are still missing in the CAS.",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 49
+      },
+      "revId": "370d8ffff31b5f4898107622c94ec7fb89689f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bb951ac_e2f0807d",
+        "filename": "go/src/infra/build/siso/reapi/cas.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-17T08:38:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f826a51c_e24abe86",
       "range": {
         "startLine": 194,
         "startChar": 0,
