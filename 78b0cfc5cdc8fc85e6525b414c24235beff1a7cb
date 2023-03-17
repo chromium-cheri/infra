@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cbf2435a_29f79f8c",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2023-03-17T18:29:37Z",
+      "side": 1,
+      "message": "Good question. We don\u0027t actually. For a minute, I thought that we needed servo to be working to read/write CBI, but I\u0027ve just tested on a DUT without a servo connection and proven that to be false, so I\u0027m removing this condition.",
+      "parentUuid": "41c087bb_59d2585f",
+      "range": {
+        "startLine": 454,
+        "startChar": 4,
+        "endLine": 454,
+        "endChar": 29
+      },
+      "revId": "78b0cfc5cdc8fc85e6525b414c24235beff1a7cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a096c1a5_f09cb4f6",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cbi.go",
         "patchSetId": 1
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b18c8a8d_a670e096",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cbi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2023-03-17T18:29:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21de72b5_afbb4eaf",
+      "range": {
+        "startLine": 140,
+        "startChar": 5,
+        "endLine": 140,
+        "endChar": 24
+      },
+      "revId": "78b0cfc5cdc8fc85e6525b414c24235beff1a7cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf36b459_4ed3d8ae",
@@ -94,6 +142,30 @@
       "writtenOn": "2023-03-16T23:51:43Z",
       "side": 1,
       "message": "please do not include the content to the error as it will make error too big. please log it if requires and keep error shorter.",
+      "range": {
+        "startLine": 148,
+        "startChar": 2,
+        "endLine": 148,
+        "endChar": 140
+      },
+      "revId": "78b0cfc5cdc8fc85e6525b414c24235beff1a7cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfc3700e_5e6f2aed",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cbi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2023-03-17T18:29:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf36b459_4ed3d8ae",
       "range": {
         "startLine": 148,
         "startChar": 2,
