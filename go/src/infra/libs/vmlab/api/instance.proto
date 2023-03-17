@@ -7,6 +7,7 @@ syntax = "proto3";
 package vmlab.api;
 
 import "infra/libs/vmlab/api/image.proto";
+import "infra/vm_leaser/api/v1/vm_leaser.proto";
 
 option go_package = "infra/libs/vmlab/api";
 
@@ -16,6 +17,7 @@ enum ProviderId {
   UNKNOWN = 0;
   GCLOUD = 1;
   CLOUDSDK = 2;
+  VM_LEASER = 3;
 }
 
 // VMInstance represents a created VM instance.
@@ -55,6 +57,7 @@ message AddressPort {
 message Config {
   oneof backend {
     GCloudBackend gcloud_backend = 1;
+    vm_leaser.api.v1.VMRequirements vm_leaser_backend = 2;
   }
 
   // Gcloud properties. Most properties are passed through to the corresponding
