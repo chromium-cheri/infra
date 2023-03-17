@@ -16,6 +16,24 @@
       "message": "What does that prefix mean, can you add a comment?",
       "revId": "3b6568bee358c645db375ccd099b91748df3a62f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2d58658_07e4edcd",
+        "filename": "go/src/infra/build/siso/build/progress.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-17T07:29:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52a0e549_d8286b0c",
+      "revId": "3b6568bee358c645db375ccd099b91748df3a62f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
