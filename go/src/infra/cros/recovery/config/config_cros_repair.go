@@ -454,10 +454,7 @@ func crosRepairActions() map[string]*Action {
 				"CBI is present",
 				"UFS contains CBI contents",
 			},
-			Dependencies: []string{
-				"CBI contents contain valid magic",
-			},
-			ExecName:               "cros_cbi_contents_match",
+			ExecName:               "cros_cbi_contents_are_valid",
 			AllowFailAfterRecovery: true,
 		},
 		"Recover CBI With Contents From Inventory": {
