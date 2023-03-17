@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c657542_170ff31c",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-17T07:52:35Z",
+      "side": 1,
+      "message": "adds?",
+      "range": {
+        "startLine": 160,
+        "startChar": 22,
+        "endLine": 160,
+        "endChar": 25
+      },
+      "revId": "e49392f3c1c7fa0beafff71604c16cc1372f7519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6d630db_91ebd330",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-17T07:52:35Z",
+      "side": 1,
+      "message": "Better to show error or warning in this case?",
+      "revId": "e49392f3c1c7fa0beafff71604c16cc1372f7519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c026534_d8729d86",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-17T07:52:35Z",
+      "side": 1,
+      "message": "add?",
+      "range": {
+        "startLine": 236,
+        "startChar": 3,
+        "endLine": 236,
+        "endChar": 6
+      },
+      "revId": "e49392f3c1c7fa0beafff71604c16cc1372f7519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9945480_e1d6b9ae",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-17T07:52:35Z",
+      "side": 1,
+      "message": "Why not do `p.ready \u003d p.ready[1:]`?",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 294,
+        "endChar": 36
+      },
+      "revId": "e49392f3c1c7fa0beafff71604c16cc1372f7519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18049923_f754b32b",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-17T07:52:35Z",
+      "side": 1,
+      "message": "pre allocate?",
+      "revId": "e49392f3c1c7fa0beafff71604c16cc1372f7519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a928ba6_4476cf1a",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-17T07:52:35Z",
+      "side": 1,
+      "message": "pre allocate?",
+      "revId": "e49392f3c1c7fa0beafff71604c16cc1372f7519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
