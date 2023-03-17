@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b736775_891fdd92",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-03-17T21:12:22Z",
+      "side": 1,
+      "message": "SGTM. Can you add this to commit message?",
+      "parentUuid": "bc490f5b_d2e42d7f",
+      "revId": "2ae49d8d0e13d25fdfd82b6bde3523fac7922d1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2453d621_851b7eec",
