@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "147d1aa6_67bf57fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368301
+      },
+      "writtenOn": "2023-03-17T06:21:09Z",
+      "side": 1,
+      "message": "Sounds good. Looks like it\u0027s not worth implementing just to test this feature.",
+      "parentUuid": "87588200_ddb208c8",
+      "revId": "391f0be52992fb12e3227ad99867c6b176478d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "842096b2_fa7d2327",
@@ -114,6 +132,30 @@
       "side": 1,
       "message": "Does it make sense to map \"FAILED\" to UNKNOWN if we don\u0027t handle it?",
       "parentUuid": "b0756aed_ef2179da",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 17
+      },
+      "revId": "391f0be52992fb12e3227ad99867c6b176478d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "deab0346_8067e5ea",
+        "filename": "go/src/infra/libs/vmlab/api/image.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1368301
+      },
+      "writtenOn": "2023-03-17T06:21:09Z",
+      "side": 1,
+      "message": "I think let\u0027s keep it as FAILED so that it can be easily identified in recipe logs. Added logging to log the actual status.",
+      "parentUuid": "870108db_336893fa",
       "range": {
         "startLine": 28,
         "startChar": 4,
@@ -208,6 +250,30 @@
       "side": 1,
       "message": "Discussed offline. In general, improve the documentation to mention intended use cases to avoid potential misusage.",
       "parentUuid": "01bb0c66_f47d5938",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 33
+      },
+      "revId": "391f0be52992fb12e3227ad99867c6b176478d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c92f82b3_eb304645",
+        "filename": "go/src/infra/libs/vmlab/api/interfaces.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1368301
+      },
+      "writtenOn": "2023-03-17T06:21:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cf2b45c_207f4602",
       "range": {
         "startLine": 26,
         "startChar": 1,
