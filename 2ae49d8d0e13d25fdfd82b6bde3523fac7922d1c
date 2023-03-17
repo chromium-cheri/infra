@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07dcdd3d_c1324709",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-03-17T01:58:26Z",
+      "side": 1,
+      "message": "What is the fix for/what was the error?",
+      "revId": "2ae49d8d0e13d25fdfd82b6bde3523fac7922d1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2453d621_851b7eec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-03-17T01:58:26Z",
+      "side": 1,
+      "message": "LGTM % just a question",
+      "revId": "2ae49d8d0e13d25fdfd82b6bde3523fac7922d1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
