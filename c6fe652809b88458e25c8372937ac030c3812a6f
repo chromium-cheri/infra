@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abb17062_290ede22",
+        "filename": "go/src/infra/build/siso/build/cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-17T08:25:05Z",
+      "side": 1,
+      "message": "It returns an error at L77. So it still needs to be handled?\nI prefer handling it at caller side, though.",
+      "parentUuid": "c57f43c3_a306c964",
+      "range": {
+        "startLine": 50,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 11
+      },
+      "revId": "c6fe652809b88458e25c8372937ac030c3812a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42cbed44_4090dbe1",
@@ -95,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c673bee_94100a3a",
+        "filename": "go/src/infra/build/siso/build/cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-17T08:25:05Z",
+      "side": 1,
+      "message": "I\u0027m fine with `Get` if the struct is `ActionResultCache`.",
+      "parentUuid": "9d2d601f_b1bd822f",
+      "range": {
+        "startLine": 74,
+        "startChar": 16,
+        "endLine": 74,
+        "endChar": 19
+      },
+      "revId": "c6fe652809b88458e25c8372937ac030c3812a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e22d841b_ed53cb18",
@@ -132,6 +180,30 @@
       "side": 1,
       "message": "I feel it would be better to work Cache as if cache doesn\u0027t exist for this case.",
       "parentUuid": "e22d841b_ed53cb18",
+      "range": {
+        "startLine": 76,
+        "startChar": 16,
+        "endLine": 76,
+        "endChar": 30
+      },
+      "revId": "c6fe652809b88458e25c8372937ac030c3812a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba68c332_4fd527ee",
+        "filename": "go/src/infra/build/siso/build/cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-17T08:25:05Z",
+      "side": 1,
+      "message": "I think a `Cache` without `store` shouldn\u0027t exist. So we expect a caller to create an object with `NewCache()`, where `store` is checked.",
+      "parentUuid": "ca07f2be_2993467c",
       "range": {
         "startLine": 76,
         "startChar": 16,
@@ -224,6 +296,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "427f56cd_d1f8ab69",
+        "filename": "go/src/infra/build/siso/build/cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-17T08:25:05Z",
+      "side": 1,
+      "message": "In that case, you can write a small function to do that.\n\ne.g.\n```\ncmd.SetActionResult(result)\nsetActionResultStdout(cmd, result)\nsetActionResultStderr(cmd, result)\n```\n\nIt\u0027s an error prone to reuse `w` for different purposes. \nFor example, if you remove `w \u003d cmd.StderrWriter()` by accident. The code would still work unexpectedly.",
+      "parentUuid": "3cfb5ee2_97d57aa1",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 1
+      },
+      "revId": "c6fe652809b88458e25c8372937ac030c3812a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "842682d0_7b693883",
@@ -261,6 +357,30 @@
       "side": 1,
       "message": "here, sets outputs in the action result.\n\nL160, just updates output\u0027s mtime using the existing entry in hashfs.",
       "parentUuid": "842682d0_7b693883",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 109
+      },
+      "revId": "c6fe652809b88458e25c8372937ac030c3812a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ce85f3f_8304a8de",
+        "filename": "go/src/infra/build/siso/build/cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-17T08:25:05Z",
+      "side": 1,
+      "message": "I see. \nI thought it would be readable to update mtime in L94-L96.\nBut the entries are available only in `needOutputUpdate`.\n\nAck.",
+      "parentUuid": "1fa4484a_e18405e3",
       "range": {
         "startLine": 135,
         "startChar": 0,
@@ -313,6 +433,259 @@
         "startChar": 4,
         "endLine": 159,
         "endChar": 59
+      },
+      "revId": "c6fe652809b88458e25c8372937ac030c3812a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5582cd80_9f727468",
+        "filename": "go/src/infra/build/siso/build/local_cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-17T08:25:05Z",
+      "side": 1,
+      "message": "`implements CacheStore interface with local files.`",
+      "range": {
+        "startLine": 29,
+        "startChar": 14,
+        "endLine": 29,
+        "endChar": 30
+      },
+      "revId": "c6fe652809b88458e25c8372937ac030c3812a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a5570d0_b48b0671",
+        "filename": "go/src/infra/build/siso/build/local_cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-17T08:25:05Z",
+      "side": 1,
+      "message": "Why don\u0027t you check this in `NewLocalCache`?",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 0
+      },
+      "revId": "c6fe652809b88458e25c8372937ac030c3812a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3614b045_eef0c67c",
+        "filename": "go/src/infra/build/siso/build/local_cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-17T08:25:05Z",
+      "side": 1,
+      "message": "It\u0027s better to extract private functions to construct file name as it\u0027s used multiple times in other methods, too.",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 0
+      },
+      "revId": "c6fe652809b88458e25c8372937ac030c3812a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a93f53e_e6d389c0",
+        "filename": "go/src/infra/build/siso/build/local_cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-17T08:25:05Z",
+      "side": 1,
+      "message": "`fname` is not used in this method.",
+      "range": {
+        "startLine": 76,
+        "startChar": 37,
+        "endLine": 76,
+        "endChar": 42
+      },
+      "revId": "c6fe652809b88458e25c8372937ac030c3812a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93768787_9cd5a779",
+        "filename": "go/src/infra/build/siso/build/local_cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-17T08:25:05Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 0
+      },
+      "revId": "c6fe652809b88458e25c8372937ac030c3812a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "addee9ea_73da75a1",
+        "filename": "go/src/infra/build/siso/build/local_cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-17T08:25:05Z",
+      "side": 1,
+      "message": "same here. please consider extracting private functions.",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 0
+      },
+      "revId": "c6fe652809b88458e25c8372937ac030c3812a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9cbbe6b_1fa81c2d",
+        "filename": "go/src/infra/build/siso/build/local_cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-17T08:25:05Z",
+      "side": 1,
+      "message": "Please elaborate the message.",
+      "range": {
+        "startLine": 98,
+        "startChar": 32,
+        "endLine": 98,
+        "endChar": 52
+      },
+      "revId": "c6fe652809b88458e25c8372937ac030c3812a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d193b8d_5bf5cb22",
+        "filename": "go/src/infra/build/siso/build/local_cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-17T08:25:05Z",
+      "side": 1,
+      "message": "`fname` is not used in this method.",
+      "range": {
+        "startLine": 102,
+        "startChar": 30,
+        "endLine": 102,
+        "endChar": 35
+      },
+      "revId": "c6fe652809b88458e25c8372937ac030c3812a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be161906_d1f58127",
+        "filename": "go/src/infra/build/siso/build/local_cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-17T08:25:05Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 0
+      },
+      "revId": "c6fe652809b88458e25c8372937ac030c3812a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50f5266d_e79be518",
+        "filename": "go/src/infra/build/siso/build/local_cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-17T08:25:05Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 0
+      },
+      "revId": "c6fe652809b88458e25c8372937ac030c3812a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d97da621_0a9d9714",
+        "filename": "go/src/infra/build/siso/build/local_cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-17T08:25:05Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 0
       },
       "revId": "c6fe652809b88458e25c8372937ac030c3812a6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
