@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7f7b87b2_336936ae",
+        "filename": "go/src/infra/libs/vmlab/api/interfaces.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-03-17T01:29:50Z",
+      "side": 1,
+      "message": "Have we considered providing project, zone, etc. to ImageApi methods similar to InstanceApi interface (e.g. https://chromium.googlesource.com/infra/infra/+/refs/changes/73/4339473/3/go/src/infra/libs/vmlab/api/instance.proto#63)?",
+      "revId": "c4f4b5ff145dbb2efc57373cb47c0f6f97d33554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94e3a901_c7fb550b",
+        "filename": "go/src/infra/libs/vmlab/internal/image/cloudsdk/cloudsdk.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-03-17T01:29:50Z",
+      "side": 1,
+      "message": "Shouldn\u0027t project be a parameter that is passed to the API methods? Otherwise, vmlab will be limited to this specific project.",
+      "revId": "c4f4b5ff145dbb2efc57373cb47c0f6f97d33554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a1c1c652_c843e1bc",
         "filename": "go/src/infra/libs/vmlab/internal/image/cloudsdk/cloudsdk.go",
         "patchSetId": 3
