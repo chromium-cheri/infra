@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2955fef5_615f5828",
+        "filename": "go/src/infra/build/siso/build/progress.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-17T08:12:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d90c95f_39a42216",
+      "range": {
+        "startLine": 103,
+        "startChar": 49,
+        "endLine": 103,
+        "endChar": 60
+      },
+      "revId": "268c317e9fc27832844b8828ba2aef0a567f52c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1a83b5f_41bf9988",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-03-17T08:05:10Z",
       "side": 1,
       "message": "Could you add annotation for each printed values?",
+      "revId": "268c317e9fc27832844b8828ba2aef0a567f52c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bf81831_2be830de",
+        "filename": "go/src/infra/build/siso/build/progress.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-17T08:12:14Z",
+      "side": 1,
+      "message": "how?\nit needs to be fit in 80 columns\nor we\u0027ll need to use more lines.",
+      "parentUuid": "e1a83b5f_41bf9988",
       "revId": "268c317e9fc27832844b8828ba2aef0a567f52c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
