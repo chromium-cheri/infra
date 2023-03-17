@@ -1,4 +1,4 @@
-// Copyright 2021 The Chromium OS Authors. All rights reserved.
+// Copyright 2021 The Chromium Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -42,6 +42,10 @@ worker_rlimit_nofile 65535;
 
 pid        /var/run/nginx.pid;
 error_log  /var/log/nginx/error.log error;
+
+{{ range .NginxModules }}
+load_module {{ . }};
+{{ end }}
 
 events {
   accept_mutex on;
@@ -207,6 +211,9 @@ http {
       return 200 'The /list_image_dir RPC is not supported by GS Cache. Usage is discouraged.';
     }
   }
+  {{ range .NginxModuleDirectives}}
+  {{ . }};
+  {{ end }}
 }
 `
 
