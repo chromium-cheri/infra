@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9664e4ee_c49f92ba",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-17T22:21:07Z",
+      "side": 1,
+      "message": "nit: seems the action does recover and validate. maybe reflect it in the name?",
+      "range": {
+        "startLine": 468,
+        "startChar": 2,
+        "endLine": 468,
+        "endChar": 15
+      },
+      "revId": "1670da2345fad11de5e891f40a67a6c5aa688b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "383c1b0d_f8186f46",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-17T22:21:07Z",
+      "side": 1,
+      "message": "that seem like odd \n\n\"Restore CBI contents from UFS\",  \u003c-- fix the CBI\n\"Simple reboot\",\n\"Wait to be SSHable (normal boot)\",\n\"Invalidate CBI cache\",           \u003c-- reset CBI\n\"CBI contents are valid\",         \u003c-- check if CBI now is good\n\ndoes CBI will be good after we reset it?",
+      "range": {
+        "startLine": 478,
+        "startChar": 4,
+        "endLine": 482,
+        "endChar": 29
+      },
+      "revId": "1670da2345fad11de5e891f40a67a6c5aa688b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "025071e0_4b55242c",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-17T22:21:07Z",
+      "side": 1,
+      "message": "can we use \"cros_cbi_contents_are_valid\" her also as final check?",
+      "range": {
+        "startLine": 484,
+        "startChar": 16,
+        "endLine": 484,
+        "endChar": 29
+      },
+      "revId": "1670da2345fad11de5e891f40a67a6c5aa688b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2df16612_87612ec3",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-17T22:21:07Z",
+      "side": 1,
+      "message": "please set it as always run.",
+      "range": {
+        "startLine": 498,
+        "startChar": 2,
+        "endLine": 498,
+        "endChar": 26
+      },
+      "revId": "1670da2345fad11de5e891f40a67a6c5aa688b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
