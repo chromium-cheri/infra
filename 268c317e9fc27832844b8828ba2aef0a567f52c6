@@ -65,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c79b5831_d0348808",
+        "filename": "go/src/infra/build/siso/build/progress.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-17T08:22:01Z",
+      "side": 1,
+      "message": "http://b/274063598",
+      "parentUuid": "eca8ff02_58b2be58",
+      "revId": "268c317e9fc27832844b8828ba2aef0a567f52c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1a83b5f_41bf9988",
@@ -114,6 +132,24 @@
       "side": 1,
       "message": "Then I think it is better to use multiple lines.\nWithout explanation this is just noisy and cryptic output for users?",
       "parentUuid": "0bf81831_2be830de",
+      "revId": "268c317e9fc27832844b8828ba2aef0a567f52c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "229299ae_1c8a2262",
+        "filename": "go/src/infra/build/siso/build/progress.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-17T08:22:01Z",
+      "side": 1,
+      "message": "short annotation may also cryptic\nand long annotation requires many lines.\nI think it may be ok to have doc to explain it.\njust file a bug for it: http://b/274063598",
+      "parentUuid": "fee8a9f0_c6320eac",
       "revId": "268c317e9fc27832844b8828ba2aef0a567f52c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
