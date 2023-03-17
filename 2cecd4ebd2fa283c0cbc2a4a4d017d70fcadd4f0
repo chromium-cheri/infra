@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7550be8f_cab39bcd",
+        "filename": "go/src/infra/build/siso/build/buildconfig/fscache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-17T03:41:04Z",
+      "side": 1,
+      "message": "// Get reads the file fname from fsys into memory and returns its contents.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 42
+      },
+      "revId": "2cecd4ebd2fa283c0cbc2a4a4d017d70fcadd4f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
