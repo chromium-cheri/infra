@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c57f43c3_a306c964",
+        "filename": "go/src/infra/build/siso/build/cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-17T06:23:58Z",
+      "side": 1,
+      "message": "having condition here would make simpler in caller side?\n(and would need if we add enableWrite flag?)",
+      "parentUuid": "b3c75eb6_80491eb3",
+      "range": {
+        "startLine": 50,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 11
+      },
+      "revId": "c6fe652809b88458e25c8372937ac030c3812a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42cbed44_4090dbe1",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-17T05:00:43Z",
       "side": 1,
       "message": "I think `GetActionResult` is better.",
+      "range": {
+        "startLine": 74,
+        "startChar": 16,
+        "endLine": 74,
+        "endChar": 19
+      },
+      "revId": "c6fe652809b88458e25c8372937ac030c3812a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d2d601f_b1bd822f",
+        "filename": "go/src/infra/build/siso/build/cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-17T06:23:58Z",
+      "side": 1,
+      "message": "I prefer short name, but ok.",
+      "parentUuid": "42cbed44_4090dbe1",
       "range": {
         "startLine": 74,
         "startChar": 16,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca07f2be_2993467c",
+        "filename": "go/src/infra/build/siso/build/cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-17T06:23:58Z",
+      "side": 1,
+      "message": "I feel it would be better to work Cache as if cache doesn\u0027t exist for this case.",
+      "parentUuid": "e22d841b_ed53cb18",
+      "range": {
+        "startLine": 76,
+        "startChar": 16,
+        "endLine": 76,
+        "endChar": 30
+      },
+      "revId": "c6fe652809b88458e25c8372937ac030c3812a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c8553e1_42d0fb19",
@@ -87,6 +159,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de0bd374_1afeb8c8",
+        "filename": "go/src/infra/build/siso/build/cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-17T06:23:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c8553e1_42d0fb19",
+      "revId": "c6fe652809b88458e25c8372937ac030c3812a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8564b4b_6a1ca4b7",
@@ -100,6 +190,30 @@
       "writtenOn": "2023-03-17T05:00:43Z",
       "side": 1,
       "message": "nit: better to create a new object like `ew`.",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 1
+      },
+      "revId": "c6fe652809b88458e25c8372937ac030c3812a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cfb5ee2_97d57aa1",
+        "filename": "go/src/infra/build/siso/build/cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-17T06:23:58Z",
+      "side": 1,
+      "message": "better to unreference unused one soon, not keeping them in w?",
+      "parentUuid": "b8564b4b_6a1ca4b7",
       "range": {
         "startLine": 122,
         "startChar": 0,
@@ -133,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fa4484a_e18405e3",
+        "filename": "go/src/infra/build/siso/build/cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-17T06:23:58Z",
+      "side": 1,
+      "message": "here, sets outputs in the action result.\n\nL160, just updates output\u0027s mtime using the existing entry in hashfs.",
+      "parentUuid": "842682d0_7b693883",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 109
+      },
+      "revId": "c6fe652809b88458e25c8372937ac030c3812a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0402b1db_7b5dbe39",
@@ -146,6 +284,30 @@
       "writtenOn": "2023-03-17T05:00:43Z",
       "side": 1,
       "message": "Maybe, `all outputs were already generated by the previous action. only update mtime`?",
+      "range": {
+        "startLine": 159,
+        "startChar": 4,
+        "endLine": 159,
+        "endChar": 59
+      },
+      "revId": "c6fe652809b88458e25c8372937ac030c3812a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfb69d29_0946fcc8",
+        "filename": "go/src/infra/build/siso/build/cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-17T06:23:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0402b1db_7b5dbe39",
       "range": {
         "startLine": 159,
         "startChar": 4,
