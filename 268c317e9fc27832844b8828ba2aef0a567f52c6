@@ -50,6 +50,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eca8ff02_58b2be58",
+        "filename": "go/src/infra/build/siso/build/progress.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-17T08:16:46Z",
+      "side": 1,
+      "message": "annotate this too?",
+      "revId": "268c317e9fc27832844b8828ba2aef0a567f52c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e1a83b5f_41bf9988",
         "filename": "go/src/infra/build/siso/build/progress.go",
         "patchSetId": 3
@@ -79,6 +96,24 @@
       "side": 1,
       "message": "how?\nit needs to be fit in 80 columns\nor we\u0027ll need to use more lines.",
       "parentUuid": "e1a83b5f_41bf9988",
+      "revId": "268c317e9fc27832844b8828ba2aef0a567f52c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fee8a9f0_c6320eac",
+        "filename": "go/src/infra/build/siso/build/progress.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-17T08:16:46Z",
+      "side": 1,
+      "message": "Then I think it is better to use multiple lines.\nWithout explanation this is just noisy and cryptic output for users?",
+      "parentUuid": "0bf81831_2be830de",
       "revId": "268c317e9fc27832844b8828ba2aef0a567f52c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
