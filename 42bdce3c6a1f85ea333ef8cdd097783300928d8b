@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dab3557_6c0ba99c",
+        "filename": "go/src/infra/build/siso/build/cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-17T03:20:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58029c9d_501d1370",
+      "range": {
+        "startLine": 36,
+        "startChar": 14,
+        "endLine": 36,
+        "endChar": 15
+      },
+      "revId": "42bdce3c6a1f85ea333ef8cdd097783300928d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5362b82d_0774037b",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-03-17T03:02:21Z",
       "side": 1,
       "message": "remove?",
+      "range": {
+        "startLine": 38,
+        "startChar": 14,
+        "endLine": 38,
+        "endChar": 15
+      },
+      "revId": "42bdce3c6a1f85ea333ef8cdd097783300928d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5463567_482b91ec",
+        "filename": "go/src/infra/build/siso/build/cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-17T03:20:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5362b82d_0774037b",
       "range": {
         "startLine": 38,
         "startChar": 14,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "522d11cb_38a02cd4",
+        "filename": "go/src/infra/build/siso/build/cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-17T03:20:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00a94076_bccf4a59",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 14
+      },
+      "revId": "42bdce3c6a1f85ea333ef8cdd097783300928d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e67b0f56_c0892651",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "167ba504_c02666a8",
+        "filename": "go/src/infra/build/siso/build/cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-17T03:20:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e67b0f56_c0892651",
+      "range": {
+        "startLine": 66,
+        "startChar": 5,
+        "endLine": 66,
+        "endChar": 8
+      },
+      "revId": "42bdce3c6a1f85ea333ef8cdd097783300928d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebe2c966_8ce4bd82",
@@ -123,6 +219,30 @@
       "writtenOn": "2023-03-17T03:02:21Z",
       "side": 1,
       "message": "single space",
+      "range": {
+        "startLine": 73,
+        "startChar": 37,
+        "endLine": 73,
+        "endChar": 39
+      },
+      "revId": "42bdce3c6a1f85ea333ef8cdd097783300928d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7544670_45db9cae",
+        "filename": "go/src/infra/build/siso/build/cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-17T03:20:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebe2c966_8ce4bd82",
       "range": {
         "startLine": 73,
         "startChar": 37,
@@ -157,6 +277,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d234474_b29b8237",
+        "filename": "go/src/infra/build/siso/build/cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-17T03:20:24Z",
+      "side": 1,
+      "message": "it is bytes.Buffer?",
+      "parentUuid": "d5e6541f_a03ce529",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 0
+      },
+      "revId": "42bdce3c6a1f85ea333ef8cdd097783300928d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bab0396_c9366fdf",
@@ -171,6 +315,30 @@
       "side": 1,
       "message": "\u003e Error return value of `w.Write` is not checked\n\nPlease fix.",
       "parentUuid": "cdc74046_0dbfb3cb",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 0
+      },
+      "revId": "42bdce3c6a1f85ea333ef8cdd097783300928d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e98f34f_51995762",
+        "filename": "go/src/infra/build/siso/build/cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-17T03:20:24Z",
+      "side": 1,
+      "message": "it\u0027s bytes.Buffer?",
+      "parentUuid": "7bab0396_c9366fdf",
       "range": {
         "startLine": 117,
         "startChar": 0,
@@ -205,6 +373,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29916af9_79b4192f",
+        "filename": "go/src/infra/build/siso/build/cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-17T03:20:24Z",
+      "side": 1,
+      "message": "it\u0027s bytes.Buffer?",
+      "parentUuid": "47660d07_a871023e",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 0
+      },
+      "revId": "42bdce3c6a1f85ea333ef8cdd097783300928d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8945c903_dfe5142d",
@@ -219,6 +411,30 @@
       "side": 1,
       "message": "\u003e Error return value of `cmd.HashFS.Update` is not checked\n\nPlease fix.",
       "parentUuid": "fc24d52f_38bf6e26",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 0
+      },
+      "revId": "42bdce3c6a1f85ea333ef8cdd097783300928d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "360a23a6_032434d3",
+        "filename": "go/src/infra/build/siso/build/cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-17T03:20:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8945c903_dfe5142d",
       "range": {
         "startLine": 135,
         "startChar": 0,
@@ -253,6 +469,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cfd7c11_8f503862",
+        "filename": "go/src/infra/build/siso/build/cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-17T03:20:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d504541_bc5e8ec6",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 0
+      },
+      "revId": "42bdce3c6a1f85ea333ef8cdd097783300928d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03e7e16b_c0e052cf",
@@ -266,6 +506,30 @@
       "writtenOn": "2023-03-17T03:02:21Z",
       "side": 1,
       "message": "gets",
+      "range": {
+        "startLine": 53,
+        "startChar": 19,
+        "endLine": 53,
+        "endChar": 22
+      },
+      "revId": "42bdce3c6a1f85ea333ef8cdd097783300928d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "124939db_9d58d3f2",
+        "filename": "go/src/infra/build/siso/build/local_cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-17T03:20:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03e7e16b_c0e052cf",
       "range": {
         "startLine": 53,
         "startChar": 19,
@@ -300,6 +564,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7970c4b3_ebebae2f",
+        "filename": "go/src/infra/build/siso/build/local_cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-17T03:20:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17c7e67e_e0366f1a",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 0
+      },
+      "revId": "42bdce3c6a1f85ea333ef8cdd097783300928d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42a8a6d1_c86ea388",
@@ -314,6 +602,30 @@
       "side": 1,
       "message": "\u003e SA4005: ineffective assignment to field dataReadCloser.n\n\nPlease fix.",
       "parentUuid": "a63f0865_d7322cad",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 0
+      },
+      "revId": "42bdce3c6a1f85ea333ef8cdd097783300928d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f3b4015_275ce075",
+        "filename": "go/src/infra/build/siso/build/local_cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-17T03:20:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42a8a6d1_c86ea388",
       "range": {
         "startLine": 172,
         "startChar": 0,
