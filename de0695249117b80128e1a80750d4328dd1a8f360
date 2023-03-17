@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98bdf36a_b3246d8c",
+        "filename": "go/src/infra/build/siso/build/local_cache.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-17T07:20:14Z",
+      "side": 1,
+      "message": "TODO?",
+      "range": {
+        "startLine": 98,
+        "startChar": 32,
+        "endLine": 98,
+        "endChar": 35
+      },
+      "revId": "de0695249117b80128e1a80750d4328dd1a8f360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c94f435_8b8b18db",
+        "filename": "go/src/infra/build/siso/build/local_cache.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-17T07:20:14Z",
+      "side": 1,
+      "message": "TODO?",
+      "range": {
+        "startLine": 136,
+        "startChar": 34,
+        "endLine": 136,
+        "endChar": 37
+      },
+      "revId": "de0695249117b80128e1a80750d4328dd1a8f360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80de780c_5b174acc",
+        "filename": "go/src/infra/build/siso/build/local_cache.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-17T07:20:14Z",
+      "side": 1,
+      "message": "better to move this just before L182?",
+      "revId": "de0695249117b80128e1a80750d4328dd1a8f360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "121e8492_0774fce6",
+        "filename": "go/src/infra/build/siso/build/local_cache.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-17T07:20:14Z",
+      "side": 1,
+      "message": "Will this be closed when err\u003d\u003dnil case?\nhttps://pkg.go.dev/compress/gzip#Reader.Close",
+      "range": {
+        "startLine": 203,
+        "startChar": 27,
+        "endLine": 203,
+        "endChar": 28
+      },
+      "revId": "de0695249117b80128e1a80750d4328dd1a8f360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
