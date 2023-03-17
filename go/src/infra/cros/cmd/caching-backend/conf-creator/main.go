@@ -1,4 +1,4 @@
-// Copyright 2021 The Chromium OS Authors. All rights reserved.
+// Copyright 2021 The Chromium Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -15,6 +15,7 @@ import (
 	"net"
 	"os"
 	"strconv"
+	"strings"
 
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/grpc/prpc"
@@ -34,6 +35,8 @@ var (
 	gsaServerCount           = flag.Uint("gsa-server-count", 1, "The number of upstream gs_archive_server instances to be added in nginx-conf.")
 	gsaInitialPort           = flag.Uint("gsa-initial-port", 18000, "The port number for the first instance of the gs_archive_server in nginx.conf. Port number will increase by 1 for all subsequent entries.")
 	keepalivedInterface      = flag.String("keepalived-interface", "bond0", "The interface keepalived listens on.")
+	nginxModules             = flag.String("nginx-modules", "", "The comma-separated modules to be loaded to nginx.")
+	nginxModuleDirectives    = flag.String("nginx-module-directives", "", "The comma-separated module directive to be added to nginx.")
 )
 
 var (
@@ -87,6 +90,13 @@ func innerMain() error {
 		GSAInitialPort: int(*gsaInitialPort),
 		VirtualIP:      vip,
 	}
+	if *nginxModules != "" {
+		n.NginxModules = append(n.NginxModules, strings.Split(*nginxModules, ",")...)
+	}
+	if *nginxModuleDirectives != "" {
+		n.NginxModuleDirectives = append(n.NginxModuleDirectives, strings.Split(*nginxModuleDirectives, ",")...)
+	}
+
 	k := keepalivedConfData{
 		VirtualIP: vip,
 		Interface: *keepalivedInterface,
