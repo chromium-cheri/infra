@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd00695a_0eeb4c28",
+        "filename": "go/src/infra/build/siso/reapi/cas.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-17T03:39:07Z",
+      "side": 1,
+      "message": "I\u0027d phrase it as \"// Missing returns digests of missing blobs\".",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 45
+      },
+      "revId": "370d8ffff31b5f4898107622c94ec7fb89689f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f826a51c_e24abe86",
+        "filename": "go/src/infra/build/siso/reapi/cas.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-17T03:39:07Z",
+      "side": 1,
+      "message": "// UploadAll uploads all blobs specified in ds that are still missing in the CAS.",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 49
+      },
+      "revId": "370d8ffff31b5f4898107622c94ec7fb89689f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
