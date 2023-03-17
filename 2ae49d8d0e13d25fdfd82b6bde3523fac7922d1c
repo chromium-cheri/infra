@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc490f5b_d2e42d7f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-17T17:06:49Z",
+      "side": 1,
+      "message": "the plan has some actions re-usage which is allowed by engine but when tree created it causing loops. they way i create tree node every time new which avoid any loop links.",
+      "parentUuid": "07dcdd3d_c1324709",
+      "revId": "2ae49d8d0e13d25fdfd82b6bde3523fac7922d1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2453d621_851b7eec",
@@ -31,6 +49,23 @@
       "writtenOn": "2023-03-17T01:58:26Z",
       "side": 1,
       "message": "LGTM % just a question",
+      "revId": "2ae49d8d0e13d25fdfd82b6bde3523fac7922d1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18143767_a4c9b893",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-17T17:06:49Z",
+      "side": 1,
+      "message": "If no questions then i will merge it today before close the day.",
       "revId": "2ae49d8d0e13d25fdfd82b6bde3523fac7922d1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
