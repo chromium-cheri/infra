@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92e6a177_f1d2d15a",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2023-03-17T22:11:36Z",
+      "side": 1,
+      "message": "Renamed this to Recover CBI as the previous name sounded indistinguishable from \"Restore CBI Contents from UFS\"",
+      "revId": "231318391212a67dcd1fb7e6aee38991f5b4f29a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
