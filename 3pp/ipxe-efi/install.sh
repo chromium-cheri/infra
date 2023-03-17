@@ -11,21 +11,21 @@ PREFIX="$1"
 CONFIG="$(pwd)/src/config"
 
 enable_config=(
-  NET_PROTO_LLDP
-  DOWNLOAD_PROTO_HTTPS
-  CONSOLE_FRAMEBUFFER
-  NSLOOKUP_CMD
-  TIME_CMD
-  REBOOT_CMD
-  POWEROFF_CMD
-  NEIGHBOUR_CMD
-  PING_CMD
-  CONSOLE_CMD
-  NTP_CMD
+    'NET_PROTO_LLDP'
+    'DOWNLOAD_PROTO_HTTPS'
+    'CONSOLE_FRAMEBUFFER'
+    'NSLOOKUP_CMD'
+    'TIME_CMD'
+    'REBOOT_CMD'
+    'POWEROFF_CMD'
+    'NEIGHBOUR_CMD'
+    'PING_CMD'
+    'CONSOLE_CMD'
+    'NTP_CMD'
 )
 
 enable_console=(
-    CONSOLE_FRAMEBUFFER
+    'CONSOLE_FRAMEBUFFER'
 )
 
 for setting in "${enable_config[@]}"; do
@@ -39,5 +39,6 @@ for setting in "${enable_console[@]}"; do
 done
 
 cd src
-make bin-x86_64-efi/ipxe.efi
-cp bin-x86_64-efi/ipxe.efi "$PREFIX"
+arch="$(sed -r 's/[^-]+-(.*)/\1/' <<< "$_3PP_PLATFORM")"
+make "bin-${arch}-efi/ipxe.efi"
+cp "bin-${arch}-efi/ipxe.efi" "$PREFIX"
