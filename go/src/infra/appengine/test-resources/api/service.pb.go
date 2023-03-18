@@ -30,6 +30,59 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// Enumeration to specify the time period to fetch
+type Period int32
+
+const (
+	Period_UNSPECIFIED Period = 0
+	Period_DAY         Period = 1
+	Period_WEEK        Period = 2
+	Period_MONTH       Period = 3
+)
+
+// Enum value maps for Period.
+var (
+	Period_name = map[int32]string{
+		0: "UNSPECIFIED",
+		1: "DAY",
+		2: "WEEK",
+		3: "MONTH",
+	}
+	Period_value = map[string]int32{
+		"UNSPECIFIED": 0,
+		"DAY":         1,
+		"WEEK":        2,
+		"MONTH":       3,
+	}
+)
+
+func (x Period) Enum() *Period {
+	p := new(Period)
+	*p = x
+	return p
+}
+
+func (x Period) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (Period) Descriptor() protoreflect.EnumDescriptor {
+	return file_infra_appengine_test_resources_api_service_proto_enumTypes[0].Descriptor()
+}
+
+func (Period) Type() protoreflect.EnumType {
+	return &file_infra_appengine_test_resources_api_service_proto_enumTypes[0]
+}
+
+func (x Period) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use Period.Descriptor instead.
+func (Period) EnumDescriptor() ([]byte, []int) {
+	return file_infra_appengine_test_resources_api_service_proto_rawDescGZIP(), []int{0}
+}
+
 type UpdateMetricsTableRequest struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
@@ -117,6 +170,314 @@ func (*UpdateMetricsTableResponse) Descriptor() ([]byte, []int) {
 	return file_infra_appengine_test_resources_api_service_proto_rawDescGZIP(), []int{1}
 }
 
+type FetchTestMetricsRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	// Time period to fetch.
+	Period Period `protobuf:"varint,1,opt,name=period,proto3,enum=test_resources.Period" json:"period,omitempty"`
+	// Dates to fetch.  This should align to the period.
+	// Dates should be specified in YYYY-MM-DD format.
+	Dates []string `protobuf:"bytes,2,rep,name=dates,proto3" json:"dates,omitempty"`
+	// Metrics to fetch.  These are specific to th datasource.
+	// This is required.  If no metrics are specified an error is returned.
+	Metrics       []string                               `protobuf:"bytes,3,rep,name=metrics,proto3" json:"metrics,omitempty"`
+	FilterOptions *FetchTestMetricsRequest_FilterOptions `protobuf:"bytes,4,opt,name=filter_options,json=filterOptions,proto3" json:"filter_options,omitempty"`
+	PageSize      int64                                  `protobuf:"varint,5,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	PageToken     int64                                  `protobuf:"varint,6,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+}
+
+func (x *FetchTestMetricsRequest) Reset() {
+	*x = FetchTestMetricsRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_infra_appengine_test_resources_api_service_proto_msgTypes[2]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *FetchTestMetricsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FetchTestMetricsRequest) ProtoMessage() {}
+
+func (x *FetchTestMetricsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_infra_appengine_test_resources_api_service_proto_msgTypes[2]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FetchTestMetricsRequest.ProtoReflect.Descriptor instead.
+func (*FetchTestMetricsRequest) Descriptor() ([]byte, []int) {
+	return file_infra_appengine_test_resources_api_service_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *FetchTestMetricsRequest) GetPeriod() Period {
+	if x != nil {
+		return x.Period
+	}
+	return Period_UNSPECIFIED
+}
+
+func (x *FetchTestMetricsRequest) GetDates() []string {
+	if x != nil {
+		return x.Dates
+	}
+	return nil
+}
+
+func (x *FetchTestMetricsRequest) GetMetrics() []string {
+	if x != nil {
+		return x.Metrics
+	}
+	return nil
+}
+
+func (x *FetchTestMetricsRequest) GetFilterOptions() *FetchTestMetricsRequest_FilterOptions {
+	if x != nil {
+		return x.FilterOptions
+	}
+	return nil
+}
+
+func (x *FetchTestMetricsRequest) GetPageSize() int64 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *FetchTestMetricsRequest) GetPageToken() int64 {
+	if x != nil {
+		return x.PageToken
+	}
+	return 0
+}
+
+type TestMetricsData struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Data map[string]float64 `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty" protobuf_key:"bytes,1,opt,name=key,proto3" protobuf_val:"fixed64,2,opt,name=value,proto3"`
+}
+
+func (x *TestMetricsData) Reset() {
+	*x = TestMetricsData{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_infra_appengine_test_resources_api_service_proto_msgTypes[3]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *TestMetricsData) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TestMetricsData) ProtoMessage() {}
+
+func (x *TestMetricsData) ProtoReflect() protoreflect.Message {
+	mi := &file_infra_appengine_test_resources_api_service_proto_msgTypes[3]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TestMetricsData.ProtoReflect.Descriptor instead.
+func (*TestMetricsData) Descriptor() ([]byte, []int) {
+	return file_infra_appengine_test_resources_api_service_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *TestMetricsData) GetData() map[string]float64 {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type TestDateMetricData struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	TestName string `protobuf:"bytes,1,opt,name=test_name,json=testName,proto3" json:"test_name,omitempty"`
+	FileName string `protobuf:"bytes,3,opt,name=file_name,json=fileName,proto3" json:"file_name,omitempty"`
+	Suite    string `protobuf:"bytes,4,opt,name=suite,proto3" json:"suite,omitempty"`
+	// A set of data.  This is a map of dates (in YYYY-MM-DD format) to numbers.
+	MetricData map[string]*TestMetricsData `protobuf:"bytes,5,rep,name=metric_data,json=metricData,proto3" json:"metric_data,omitempty" protobuf_key:"bytes,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value,proto3"`
+}
+
+func (x *TestDateMetricData) Reset() {
+	*x = TestDateMetricData{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_infra_appengine_test_resources_api_service_proto_msgTypes[4]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *TestDateMetricData) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TestDateMetricData) ProtoMessage() {}
+
+func (x *TestDateMetricData) ProtoReflect() protoreflect.Message {
+	mi := &file_infra_appengine_test_resources_api_service_proto_msgTypes[4]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TestDateMetricData.ProtoReflect.Descriptor instead.
+func (*TestDateMetricData) Descriptor() ([]byte, []int) {
+	return file_infra_appengine_test_resources_api_service_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *TestDateMetricData) GetTestName() string {
+	if x != nil {
+		return x.TestName
+	}
+	return ""
+}
+
+func (x *TestDateMetricData) GetFileName() string {
+	if x != nil {
+		return x.FileName
+	}
+	return ""
+}
+
+func (x *TestDateMetricData) GetSuite() string {
+	if x != nil {
+		return x.Suite
+	}
+	return ""
+}
+
+func (x *TestDateMetricData) GetMetricData() map[string]*TestMetricsData {
+	if x != nil {
+		return x.MetricData
+	}
+	return nil
+}
+
+type FetchMetricsResponse struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	// test_id to more info and metrics
+	TestMetrics map[string]*TestDateMetricData `protobuf:"bytes,1,rep,name=test_metrics,json=testMetrics,proto3" json:"test_metrics,omitempty" protobuf_key:"bytes,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value,proto3"`
+}
+
+func (x *FetchMetricsResponse) Reset() {
+	*x = FetchMetricsResponse{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_infra_appengine_test_resources_api_service_proto_msgTypes[5]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *FetchMetricsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FetchMetricsResponse) ProtoMessage() {}
+
+func (x *FetchMetricsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_infra_appengine_test_resources_api_service_proto_msgTypes[5]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FetchMetricsResponse.ProtoReflect.Descriptor instead.
+func (*FetchMetricsResponse) Descriptor() ([]byte, []int) {
+	return file_infra_appengine_test_resources_api_service_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *FetchMetricsResponse) GetTestMetrics() map[string]*TestDateMetricData {
+	if x != nil {
+		return x.TestMetrics
+	}
+	return nil
+}
+
+type FetchTestMetricsRequest_FilterOptions struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	// Teams to fetch test metrics for. If no teams are specified returns
+	// unfiltered metrics
+	Team string `protobuf:"bytes,1,opt,name=team,proto3" json:"team,omitempty"`
+}
+
+func (x *FetchTestMetricsRequest_FilterOptions) Reset() {
+	*x = FetchTestMetricsRequest_FilterOptions{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_infra_appengine_test_resources_api_service_proto_msgTypes[6]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *FetchTestMetricsRequest_FilterOptions) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FetchTestMetricsRequest_FilterOptions) ProtoMessage() {}
+
+func (x *FetchTestMetricsRequest_FilterOptions) ProtoReflect() protoreflect.Message {
+	mi := &file_infra_appengine_test_resources_api_service_proto_msgTypes[6]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FetchTestMetricsRequest_FilterOptions.ProtoReflect.Descriptor instead.
+func (*FetchTestMetricsRequest_FilterOptions) Descriptor() ([]byte, []int) {
+	return file_infra_appengine_test_resources_api_service_proto_rawDescGZIP(), []int{2, 0}
+}
+
+func (x *FetchTestMetricsRequest_FilterOptions) GetTeam() string {
+	if x != nil {
+		return x.Team
+	}
+	return ""
+}
+
 var File_infra_appengine_test_resources_api_service_proto protoreflect.FileDescriptor
 
 var file_infra_appengine_test_resources_api_service_proto_rawDesc = []byte{
@@ -129,17 +490,86 @@ var file_infra_appengine_test_resources_api_service_proto_rawDesc = []byte{
 	0x14, 0x0a, 0x05, 0x64, 0x61, 0x74, 0x65, 0x73, 0x18, 0x01, 0x20, 0x03, 0x28, 0x09, 0x52, 0x05,
 	0x64, 0x61, 0x74, 0x65, 0x73, 0x22, 0x1c, 0x0a, 0x1a, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x4d,
 	0x65, 0x74, 0x72, 0x69, 0x63, 0x73, 0x54, 0x61, 0x62, 0x6c, 0x65, 0x52, 0x65, 0x73, 0x70, 0x6f,
-	0x6e, 0x73, 0x65, 0x32, 0x74, 0x0a, 0x05, 0x53, 0x74, 0x61, 0x74, 0x73, 0x12, 0x6b, 0x0a, 0x12,
-	0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x4d, 0x65, 0x74, 0x72, 0x69, 0x63, 0x73, 0x54, 0x61, 0x62,
-	0x6c, 0x65, 0x12, 0x29, 0x2e, 0x74, 0x65, 0x73, 0x74, 0x5f, 0x72, 0x65, 0x73, 0x6f, 0x75, 0x72,
-	0x63, 0x65, 0x73, 0x2e, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x4d, 0x65, 0x74, 0x72, 0x69, 0x63,
-	0x73, 0x54, 0x61, 0x62, 0x6c, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2a, 0x2e,
-	0x74, 0x65, 0x73, 0x74, 0x5f, 0x72, 0x65, 0x73, 0x6f, 0x75, 0x72, 0x63, 0x65, 0x73, 0x2e, 0x55,
-	0x70, 0x64, 0x61, 0x74, 0x65, 0x4d, 0x65, 0x74, 0x72, 0x69, 0x63, 0x73, 0x54, 0x61, 0x62, 0x6c,
-	0x65, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x42, 0x24, 0x5a, 0x22, 0x69, 0x6e, 0x66,
-	0x72, 0x61, 0x2f, 0x61, 0x70, 0x70, 0x65, 0x6e, 0x67, 0x69, 0x6e, 0x65, 0x2f, 0x74, 0x65, 0x73,
-	0x74, 0x2d, 0x72, 0x65, 0x73, 0x6f, 0x75, 0x72, 0x63, 0x65, 0x73, 0x2f, 0x61, 0x70, 0x69, 0x62,
-	0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
+	0x6e, 0x73, 0x65, 0x22, 0xb8, 0x02, 0x0a, 0x17, 0x46, 0x65, 0x74, 0x63, 0x68, 0x54, 0x65, 0x73,
+	0x74, 0x4d, 0x65, 0x74, 0x72, 0x69, 0x63, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12,
+	0x2e, 0x0a, 0x06, 0x70, 0x65, 0x72, 0x69, 0x6f, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0e, 0x32,
+	0x16, 0x2e, 0x74, 0x65, 0x73, 0x74, 0x5f, 0x72, 0x65, 0x73, 0x6f, 0x75, 0x72, 0x63, 0x65, 0x73,
+	0x2e, 0x50, 0x65, 0x72, 0x69, 0x6f, 0x64, 0x52, 0x06, 0x70, 0x65, 0x72, 0x69, 0x6f, 0x64, 0x12,
+	0x14, 0x0a, 0x05, 0x64, 0x61, 0x74, 0x65, 0x73, 0x18, 0x02, 0x20, 0x03, 0x28, 0x09, 0x52, 0x05,
+	0x64, 0x61, 0x74, 0x65, 0x73, 0x12, 0x18, 0x0a, 0x07, 0x6d, 0x65, 0x74, 0x72, 0x69, 0x63, 0x73,
+	0x18, 0x03, 0x20, 0x03, 0x28, 0x09, 0x52, 0x07, 0x6d, 0x65, 0x74, 0x72, 0x69, 0x63, 0x73, 0x12,
+	0x5c, 0x0a, 0x0e, 0x66, 0x69, 0x6c, 0x74, 0x65, 0x72, 0x5f, 0x6f, 0x70, 0x74, 0x69, 0x6f, 0x6e,
+	0x73, 0x18, 0x04, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x35, 0x2e, 0x74, 0x65, 0x73, 0x74, 0x5f, 0x72,
+	0x65, 0x73, 0x6f, 0x75, 0x72, 0x63, 0x65, 0x73, 0x2e, 0x46, 0x65, 0x74, 0x63, 0x68, 0x54, 0x65,
+	0x73, 0x74, 0x4d, 0x65, 0x74, 0x72, 0x69, 0x63, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74,
+	0x2e, 0x46, 0x69, 0x6c, 0x74, 0x65, 0x72, 0x4f, 0x70, 0x74, 0x69, 0x6f, 0x6e, 0x73, 0x52, 0x0d,
+	0x66, 0x69, 0x6c, 0x74, 0x65, 0x72, 0x4f, 0x70, 0x74, 0x69, 0x6f, 0x6e, 0x73, 0x12, 0x1b, 0x0a,
+	0x09, 0x70, 0x61, 0x67, 0x65, 0x5f, 0x73, 0x69, 0x7a, 0x65, 0x18, 0x05, 0x20, 0x01, 0x28, 0x03,
+	0x52, 0x08, 0x70, 0x61, 0x67, 0x65, 0x53, 0x69, 0x7a, 0x65, 0x12, 0x1d, 0x0a, 0x0a, 0x70, 0x61,
+	0x67, 0x65, 0x5f, 0x74, 0x6f, 0x6b, 0x65, 0x6e, 0x18, 0x06, 0x20, 0x01, 0x28, 0x03, 0x52, 0x09,
+	0x70, 0x61, 0x67, 0x65, 0x54, 0x6f, 0x6b, 0x65, 0x6e, 0x1a, 0x23, 0x0a, 0x0d, 0x46, 0x69, 0x6c,
+	0x74, 0x65, 0x72, 0x4f, 0x70, 0x74, 0x69, 0x6f, 0x6e, 0x73, 0x12, 0x12, 0x0a, 0x04, 0x74, 0x65,
+	0x61, 0x6d, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x04, 0x74, 0x65, 0x61, 0x6d, 0x22, 0x89,
+	0x01, 0x0a, 0x0f, 0x54, 0x65, 0x73, 0x74, 0x4d, 0x65, 0x74, 0x72, 0x69, 0x63, 0x73, 0x44, 0x61,
+	0x74, 0x61, 0x12, 0x3d, 0x0a, 0x04, 0x64, 0x61, 0x74, 0x61, 0x18, 0x01, 0x20, 0x03, 0x28, 0x0b,
+	0x32, 0x29, 0x2e, 0x74, 0x65, 0x73, 0x74, 0x5f, 0x72, 0x65, 0x73, 0x6f, 0x75, 0x72, 0x63, 0x65,
+	0x73, 0x2e, 0x54, 0x65, 0x73, 0x74, 0x4d, 0x65, 0x74, 0x72, 0x69, 0x63, 0x73, 0x44, 0x61, 0x74,
+	0x61, 0x2e, 0x44, 0x61, 0x74, 0x61, 0x45, 0x6e, 0x74, 0x72, 0x79, 0x52, 0x04, 0x64, 0x61, 0x74,
+	0x61, 0x1a, 0x37, 0x0a, 0x09, 0x44, 0x61, 0x74, 0x61, 0x45, 0x6e, 0x74, 0x72, 0x79, 0x12, 0x10,
+	0x0a, 0x03, 0x6b, 0x65, 0x79, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x03, 0x6b, 0x65, 0x79,
+	0x12, 0x14, 0x0a, 0x05, 0x76, 0x61, 0x6c, 0x75, 0x65, 0x18, 0x02, 0x20, 0x01, 0x28, 0x01, 0x52,
+	0x05, 0x76, 0x61, 0x6c, 0x75, 0x65, 0x3a, 0x02, 0x38, 0x01, 0x22, 0x99, 0x02, 0x0a, 0x12, 0x54,
+	0x65, 0x73, 0x74, 0x44, 0x61, 0x74, 0x65, 0x4d, 0x65, 0x74, 0x72, 0x69, 0x63, 0x44, 0x61, 0x74,
+	0x61, 0x12, 0x1b, 0x0a, 0x09, 0x74, 0x65, 0x73, 0x74, 0x5f, 0x6e, 0x61, 0x6d, 0x65, 0x18, 0x01,
+	0x20, 0x01, 0x28, 0x09, 0x52, 0x08, 0x74, 0x65, 0x73, 0x74, 0x4e, 0x61, 0x6d, 0x65, 0x12, 0x1b,
+	0x0a, 0x09, 0x66, 0x69, 0x6c, 0x65, 0x5f, 0x6e, 0x61, 0x6d, 0x65, 0x18, 0x03, 0x20, 0x01, 0x28,
+	0x09, 0x52, 0x08, 0x66, 0x69, 0x6c, 0x65, 0x4e, 0x61, 0x6d, 0x65, 0x12, 0x14, 0x0a, 0x05, 0x73,
+	0x75, 0x69, 0x74, 0x65, 0x18, 0x04, 0x20, 0x01, 0x28, 0x09, 0x52, 0x05, 0x73, 0x75, 0x69, 0x74,
+	0x65, 0x12, 0x53, 0x0a, 0x0b, 0x6d, 0x65, 0x74, 0x72, 0x69, 0x63, 0x5f, 0x64, 0x61, 0x74, 0x61,
+	0x18, 0x05, 0x20, 0x03, 0x28, 0x0b, 0x32, 0x32, 0x2e, 0x74, 0x65, 0x73, 0x74, 0x5f, 0x72, 0x65,
+	0x73, 0x6f, 0x75, 0x72, 0x63, 0x65, 0x73, 0x2e, 0x54, 0x65, 0x73, 0x74, 0x44, 0x61, 0x74, 0x65,
+	0x4d, 0x65, 0x74, 0x72, 0x69, 0x63, 0x44, 0x61, 0x74, 0x61, 0x2e, 0x4d, 0x65, 0x74, 0x72, 0x69,
+	0x63, 0x44, 0x61, 0x74, 0x61, 0x45, 0x6e, 0x74, 0x72, 0x79, 0x52, 0x0a, 0x6d, 0x65, 0x74, 0x72,
+	0x69, 0x63, 0x44, 0x61, 0x74, 0x61, 0x1a, 0x5e, 0x0a, 0x0f, 0x4d, 0x65, 0x74, 0x72, 0x69, 0x63,
+	0x44, 0x61, 0x74, 0x61, 0x45, 0x6e, 0x74, 0x72, 0x79, 0x12, 0x10, 0x0a, 0x03, 0x6b, 0x65, 0x79,
+	0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x03, 0x6b, 0x65, 0x79, 0x12, 0x35, 0x0a, 0x05, 0x76,
+	0x61, 0x6c, 0x75, 0x65, 0x18, 0x02, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x1f, 0x2e, 0x74, 0x65, 0x73,
+	0x74, 0x5f, 0x72, 0x65, 0x73, 0x6f, 0x75, 0x72, 0x63, 0x65, 0x73, 0x2e, 0x54, 0x65, 0x73, 0x74,
+	0x4d, 0x65, 0x74, 0x72, 0x69, 0x63, 0x73, 0x44, 0x61, 0x74, 0x61, 0x52, 0x05, 0x76, 0x61, 0x6c,
+	0x75, 0x65, 0x3a, 0x02, 0x38, 0x01, 0x22, 0xd4, 0x01, 0x0a, 0x14, 0x46, 0x65, 0x74, 0x63, 0x68,
+	0x4d, 0x65, 0x74, 0x72, 0x69, 0x63, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12,
+	0x58, 0x0a, 0x0c, 0x74, 0x65, 0x73, 0x74, 0x5f, 0x6d, 0x65, 0x74, 0x72, 0x69, 0x63, 0x73, 0x18,
+	0x01, 0x20, 0x03, 0x28, 0x0b, 0x32, 0x35, 0x2e, 0x74, 0x65, 0x73, 0x74, 0x5f, 0x72, 0x65, 0x73,
+	0x6f, 0x75, 0x72, 0x63, 0x65, 0x73, 0x2e, 0x46, 0x65, 0x74, 0x63, 0x68, 0x4d, 0x65, 0x74, 0x72,
+	0x69, 0x63, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x2e, 0x54, 0x65, 0x73, 0x74,
+	0x4d, 0x65, 0x74, 0x72, 0x69, 0x63, 0x73, 0x45, 0x6e, 0x74, 0x72, 0x79, 0x52, 0x0b, 0x74, 0x65,
+	0x73, 0x74, 0x4d, 0x65, 0x74, 0x72, 0x69, 0x63, 0x73, 0x1a, 0x62, 0x0a, 0x10, 0x54, 0x65, 0x73,
+	0x74, 0x4d, 0x65, 0x74, 0x72, 0x69, 0x63, 0x73, 0x45, 0x6e, 0x74, 0x72, 0x79, 0x12, 0x10, 0x0a,
+	0x03, 0x6b, 0x65, 0x79, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x03, 0x6b, 0x65, 0x79, 0x12,
+	0x38, 0x0a, 0x05, 0x76, 0x61, 0x6c, 0x75, 0x65, 0x18, 0x02, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x22,
+	0x2e, 0x74, 0x65, 0x73, 0x74, 0x5f, 0x72, 0x65, 0x73, 0x6f, 0x75, 0x72, 0x63, 0x65, 0x73, 0x2e,
+	0x54, 0x65, 0x73, 0x74, 0x44, 0x61, 0x74, 0x65, 0x4d, 0x65, 0x74, 0x72, 0x69, 0x63, 0x44, 0x61,
+	0x74, 0x61, 0x52, 0x05, 0x76, 0x61, 0x6c, 0x75, 0x65, 0x3a, 0x02, 0x38, 0x01, 0x2a, 0x37, 0x0a,
+	0x06, 0x50, 0x65, 0x72, 0x69, 0x6f, 0x64, 0x12, 0x0f, 0x0a, 0x0b, 0x55, 0x4e, 0x53, 0x50, 0x45,
+	0x43, 0x49, 0x46, 0x49, 0x45, 0x44, 0x10, 0x00, 0x12, 0x07, 0x0a, 0x03, 0x44, 0x41, 0x59, 0x10,
+	0x01, 0x12, 0x08, 0x0a, 0x04, 0x57, 0x45, 0x45, 0x4b, 0x10, 0x02, 0x12, 0x09, 0x0a, 0x05, 0x4d,
+	0x4f, 0x4e, 0x54, 0x48, 0x10, 0x03, 0x32, 0xd3, 0x01, 0x0a, 0x05, 0x53, 0x74, 0x61, 0x74, 0x73,
+	0x12, 0x5d, 0x0a, 0x0c, 0x46, 0x65, 0x74, 0x63, 0x68, 0x4d, 0x65, 0x74, 0x72, 0x69, 0x63, 0x73,
+	0x12, 0x27, 0x2e, 0x74, 0x65, 0x73, 0x74, 0x5f, 0x72, 0x65, 0x73, 0x6f, 0x75, 0x72, 0x63, 0x65,
+	0x73, 0x2e, 0x46, 0x65, 0x74, 0x63, 0x68, 0x54, 0x65, 0x73, 0x74, 0x4d, 0x65, 0x74, 0x72, 0x69,
+	0x63, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x24, 0x2e, 0x74, 0x65, 0x73, 0x74,
+	0x5f, 0x72, 0x65, 0x73, 0x6f, 0x75, 0x72, 0x63, 0x65, 0x73, 0x2e, 0x46, 0x65, 0x74, 0x63, 0x68,
+	0x4d, 0x65, 0x74, 0x72, 0x69, 0x63, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12,
+	0x6b, 0x0a, 0x12, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x4d, 0x65, 0x74, 0x72, 0x69, 0x63, 0x73,
+	0x54, 0x61, 0x62, 0x6c, 0x65, 0x12, 0x29, 0x2e, 0x74, 0x65, 0x73, 0x74, 0x5f, 0x72, 0x65, 0x73,
+	0x6f, 0x75, 0x72, 0x63, 0x65, 0x73, 0x2e, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x4d, 0x65, 0x74,
+	0x72, 0x69, 0x63, 0x73, 0x54, 0x61, 0x62, 0x6c, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74,
+	0x1a, 0x2a, 0x2e, 0x74, 0x65, 0x73, 0x74, 0x5f, 0x72, 0x65, 0x73, 0x6f, 0x75, 0x72, 0x63, 0x65,
+	0x73, 0x2e, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x4d, 0x65, 0x74, 0x72, 0x69, 0x63, 0x73, 0x54,
+	0x61, 0x62, 0x6c, 0x65, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x42, 0x24, 0x5a, 0x22,
+	0x69, 0x6e, 0x66, 0x72, 0x61, 0x2f, 0x61, 0x70, 0x70, 0x65, 0x6e, 0x67, 0x69, 0x6e, 0x65, 0x2f,
+	0x74, 0x65, 0x73, 0x74, 0x2d, 0x72, 0x65, 0x73, 0x6f, 0x75, 0x72, 0x63, 0x65, 0x73, 0x2f, 0x61,
+	0x70, 0x69, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
 }
 
 var (
@@ -154,19 +584,38 @@ func file_infra_appengine_test_resources_api_service_proto_rawDescGZIP() []byte 
 	return file_infra_appengine_test_resources_api_service_proto_rawDescData
 }
 
-var file_infra_appengine_test_resources_api_service_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_infra_appengine_test_resources_api_service_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_infra_appengine_test_resources_api_service_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
 var file_infra_appengine_test_resources_api_service_proto_goTypes = []interface{}{
-	(*UpdateMetricsTableRequest)(nil),  // 0: test_resources.UpdateMetricsTableRequest
-	(*UpdateMetricsTableResponse)(nil), // 1: test_resources.UpdateMetricsTableResponse
+	(Period)(0),                                   // 0: test_resources.Period
+	(*UpdateMetricsTableRequest)(nil),             // 1: test_resources.UpdateMetricsTableRequest
+	(*UpdateMetricsTableResponse)(nil),            // 2: test_resources.UpdateMetricsTableResponse
+	(*FetchTestMetricsRequest)(nil),               // 3: test_resources.FetchTestMetricsRequest
+	(*TestMetricsData)(nil),                       // 4: test_resources.TestMetricsData
+	(*TestDateMetricData)(nil),                    // 5: test_resources.TestDateMetricData
+	(*FetchMetricsResponse)(nil),                  // 6: test_resources.FetchMetricsResponse
+	(*FetchTestMetricsRequest_FilterOptions)(nil), // 7: test_resources.FetchTestMetricsRequest.FilterOptions
+	nil, // 8: test_resources.TestMetricsData.DataEntry
+	nil, // 9: test_resources.TestDateMetricData.MetricDataEntry
+	nil, // 10: test_resources.FetchMetricsResponse.TestMetricsEntry
 }
 var file_infra_appengine_test_resources_api_service_proto_depIdxs = []int32{
-	0, // 0: test_resources.Stats.UpdateMetricsTable:input_type -> test_resources.UpdateMetricsTableRequest
-	1, // 1: test_resources.Stats.UpdateMetricsTable:output_type -> test_resources.UpdateMetricsTableResponse
-	1, // [1:2] is the sub-list for method output_type
-	0, // [0:1] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	0,  // 0: test_resources.FetchTestMetricsRequest.period:type_name -> test_resources.Period
+	7,  // 1: test_resources.FetchTestMetricsRequest.filter_options:type_name -> test_resources.FetchTestMetricsRequest.FilterOptions
+	8,  // 2: test_resources.TestMetricsData.data:type_name -> test_resources.TestMetricsData.DataEntry
+	9,  // 3: test_resources.TestDateMetricData.metric_data:type_name -> test_resources.TestDateMetricData.MetricDataEntry
+	10, // 4: test_resources.FetchMetricsResponse.test_metrics:type_name -> test_resources.FetchMetricsResponse.TestMetricsEntry
+	4,  // 5: test_resources.TestDateMetricData.MetricDataEntry.value:type_name -> test_resources.TestMetricsData
+	5,  // 6: test_resources.FetchMetricsResponse.TestMetricsEntry.value:type_name -> test_resources.TestDateMetricData
+	3,  // 7: test_resources.Stats.FetchMetrics:input_type -> test_resources.FetchTestMetricsRequest
+	1,  // 8: test_resources.Stats.UpdateMetricsTable:input_type -> test_resources.UpdateMetricsTableRequest
+	6,  // 9: test_resources.Stats.FetchMetrics:output_type -> test_resources.FetchMetricsResponse
+	2,  // 10: test_resources.Stats.UpdateMetricsTable:output_type -> test_resources.UpdateMetricsTableResponse
+	9,  // [9:11] is the sub-list for method output_type
+	7,  // [7:9] is the sub-list for method input_type
+	7,  // [7:7] is the sub-list for extension type_name
+	7,  // [7:7] is the sub-list for extension extendee
+	0,  // [0:7] is the sub-list for field type_name
 }
 
 func init() { file_infra_appengine_test_resources_api_service_proto_init() }
@@ -199,19 +648,80 @@ func file_infra_appengine_test_resources_api_service_proto_init() {
 				return nil
 			}
 		}
+		file_infra_appengine_test_resources_api_service_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*FetchTestMetricsRequest); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_infra_appengine_test_resources_api_service_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*TestMetricsData); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_infra_appengine_test_resources_api_service_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*TestDateMetricData); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_infra_appengine_test_resources_api_service_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*FetchMetricsResponse); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_infra_appengine_test_resources_api_service_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*FetchTestMetricsRequest_FilterOptions); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: file_infra_appengine_test_resources_api_service_proto_rawDesc,
-			NumEnums:      0,
-			NumMessages:   2,
+			NumEnums:      1,
+			NumMessages:   10,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
 		GoTypes:           file_infra_appengine_test_resources_api_service_proto_goTypes,
 		DependencyIndexes: file_infra_appengine_test_resources_api_service_proto_depIdxs,
+		EnumInfos:         file_infra_appengine_test_resources_api_service_proto_enumTypes,
 		MessageInfos:      file_infra_appengine_test_resources_api_service_proto_msgTypes,
 	}.Build()
 	File_infra_appengine_test_resources_api_service_proto = out.File
@@ -232,6 +742,7 @@ const _ = grpc.SupportPackageIsVersion6
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://godoc.org/google.golang.org/grpc#ClientConn.NewStream.
 type StatsClient interface {
+	FetchMetrics(ctx context.Context, in *FetchTestMetricsRequest, opts ...grpc.CallOption) (*FetchMetricsResponse, error)
 	UpdateMetricsTable(ctx context.Context, in *UpdateMetricsTableRequest, opts ...grpc.CallOption) (*UpdateMetricsTableResponse, error)
 }
 type statsPRPCClient struct {
@@ -240,6 +751,15 @@ type statsPRPCClient struct {
 
 func NewStatsPRPCClient(client *prpc.Client) StatsClient {
 	return &statsPRPCClient{client}
+}
+
+func (c *statsPRPCClient) FetchMetrics(ctx context.Context, in *FetchTestMetricsRequest, opts ...grpc.CallOption) (*FetchMetricsResponse, error) {
+	out := new(FetchMetricsResponse)
+	err := c.client.Call(ctx, "test_resources.Stats", "FetchMetrics", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *statsPRPCClient) UpdateMetricsTable(ctx context.Context, in *UpdateMetricsTableRequest, opts ...grpc.CallOption) (*UpdateMetricsTableResponse, error) {
@@ -259,6 +779,15 @@ func NewStatsClient(cc grpc.ClientConnInterface) StatsClient {
 	return &statsClient{cc}
 }
 
+func (c *statsClient) FetchMetrics(ctx context.Context, in *FetchTestMetricsRequest, opts ...grpc.CallOption) (*FetchMetricsResponse, error) {
+	out := new(FetchMetricsResponse)
+	err := c.cc.Invoke(ctx, "/test_resources.Stats/FetchMetrics", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *statsClient) UpdateMetricsTable(ctx context.Context, in *UpdateMetricsTableRequest, opts ...grpc.CallOption) (*UpdateMetricsTableResponse, error) {
 	out := new(UpdateMetricsTableResponse)
 	err := c.cc.Invoke(ctx, "/test_resources.Stats/UpdateMetricsTable", in, out, opts...)
@@ -270,6 +799,7 @@ func (c *statsClient) UpdateMetricsTable(ctx context.Context, in *UpdateMetricsT
 
 // StatsServer is the server API for Stats service.
 type StatsServer interface {
+	FetchMetrics(context.Context, *FetchTestMetricsRequest) (*FetchMetricsResponse, error)
 	UpdateMetricsTable(context.Context, *UpdateMetricsTableRequest) (*UpdateMetricsTableResponse, error)
 }
 
@@ -277,12 +807,33 @@ type StatsServer interface {
 type UnimplementedStatsServer struct {
 }
 
+func (*UnimplementedStatsServer) FetchMetrics(context.Context, *FetchTestMetricsRequest) (*FetchMetricsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method FetchMetrics not implemented")
+}
 func (*UnimplementedStatsServer) UpdateMetricsTable(context.Context, *UpdateMetricsTableRequest) (*UpdateMetricsTableResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpdateMetricsTable not implemented")
 }
 
 func RegisterStatsServer(s prpc.Registrar, srv StatsServer) {
 	s.RegisterService(&_Stats_serviceDesc, srv)
+}
+
+func _Stats_FetchMetrics_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(FetchTestMetricsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(StatsServer).FetchMetrics(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/test_resources.Stats/FetchMetrics",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(StatsServer).FetchMetrics(ctx, req.(*FetchTestMetricsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _Stats_UpdateMetricsTable_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -307,6 +858,10 @@ var _Stats_serviceDesc = grpc.ServiceDesc{
 	ServiceName: "test_resources.Stats",
 	HandlerType: (*StatsServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "FetchMetrics",
+			Handler:    _Stats_FetchMetrics_Handler,
+		},
 		{
 			MethodName: "UpdateMetricsTable",
 			Handler:    _Stats_UpdateMetricsTable_Handler,

@@ -46,6 +46,7 @@ func main() {
 			}
 			c.Writer.WriteHeader(http.StatusOK)
 		})
+		api.RegisterStatsServer(srv, stats)
 		return nil
 	})
 }
@@ -62,6 +63,17 @@ func setupDataSourceClient(ctx context.Context) (*datasources.Client, error) {
 
 type testResourcesServer struct {
 	DataSources *datasources.Client
+}
+
+func (s *testResourcesServer) FetchMetrics(ctx context.Context, req *api.FetchTestMetricsRequest) (*api.FetchMetricsResponse, error) {
+	if req.Period == 0 {
+		return &api.FetchMetricsResponse{}, nil
+	}
+	response, err := s.DataSources.GetMetrics(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+	return response, nil
 }
 
 func (s *testResourcesServer) UpdateMetricsTable(ctx context.Context, req *api.UpdateMetricsTableRequest) (*api.UpdateMetricsTableResponse, error) {
