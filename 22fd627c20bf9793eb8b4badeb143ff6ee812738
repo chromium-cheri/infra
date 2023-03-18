@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff5e14b0_2c34b5aa",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-18T08:15:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03420fd7_17b21ba9",
+      "revId": "22fd627c20bf9793eb8b4badeb143ff6ee812738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cc785ed_3b9d03b2",
@@ -139,6 +157,24 @@
       "side": 1,
       "message": "Thanks! As discussed in chat, proposed grouping is \"1. stdlib, 2. third party, 3. infra repository\", I\u0027ll change it.",
       "parentUuid": "a8131f8e_e259b806",
+      "revId": "22fd627c20bf9793eb8b4badeb143ff6ee812738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "145331a7_1cd9d7d7",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-18T08:15:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b962b39a_d3569218",
       "revId": "22fd627c20bf9793eb8b4badeb143ff6ee812738",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -228,6 +264,30 @@
       "side": 1,
       "message": "Sorry, I misunderstood you here. I agree that the default value should be given as an explicit string in this case and will change it.",
       "parentUuid": "75e9cbe5_af1db027",
+      "range": {
+        "startLine": 38,
+        "startChar": 47,
+        "endLine": 38,
+        "endChar": 58
+      },
+      "revId": "22fd627c20bf9793eb8b4badeb143ff6ee812738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36b57698_a1ecd513",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-18T08:15:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3387d57_d4d8abed",
       "range": {
         "startLine": 38,
         "startChar": 47,
