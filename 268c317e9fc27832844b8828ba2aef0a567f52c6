@@ -236,6 +236,24 @@
       "parentUuid": "fee8a9f0_c6320eac",
       "revId": "268c317e9fc27832844b8828ba2aef0a567f52c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "693aa4b5_a4f21113",
+        "filename": "go/src/infra/build/siso/build/progress.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-18T02:49:54Z",
+      "side": 1,
+      "message": "I definitely think the UI needs some overhaul to be readable \u0026 understandable for our users, but I think it is a separate project that a team member can make a proposal for and then implement when we are done with the migration.\n\nI would welcome such a contribution very much. 😊",
+      "parentUuid": "229299ae_1c8a2262",
+      "revId": "268c317e9fc27832844b8828ba2aef0a567f52c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
