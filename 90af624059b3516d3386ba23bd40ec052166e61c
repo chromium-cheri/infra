@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f844547_9bc3f492",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-03-18T00:52:36Z",
+      "side": 1,
+      "message": "missing the `://`, also a little redundant since URL includes the protocol",
+      "range": {
+        "startLine": 69,
+        "startChar": 83,
+        "endLine": 69,
+        "endChar": 87
+      },
+      "revId": "90af624059b3516d3386ba23bd40ec052166e61c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "854c3622_deff76a2",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-03-18T00:52:36Z",
+      "side": 1,
+      "message": "this will crash if it is nil",
+      "range": {
+        "startLine": 108,
+        "startChar": 13,
+        "endLine": 108,
+        "endChar": 19
+      },
+      "revId": "90af624059b3516d3386ba23bd40ec052166e61c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "553e9721_7c080b30",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-03-18T00:52:36Z",
+      "side": 1,
+      "message": "s//Will post traces to %s/",
+      "range": {
+        "startLine": 117,
+        "startChar": 14,
+        "endLine": 117,
+        "endChar": 39
+      },
+      "revId": "90af624059b3516d3386ba23bd40ec052166e61c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b8ef4e0_3dbef379",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-03-18T00:52:36Z",
+      "side": 1,
+      "message": "avoid having too many \u003e2 return values.\n\nYou should name the close func return values so it is self-documenting",
+      "range": {
+        "startLine": 150,
+        "startChar": 66,
+        "endLine": 150,
+        "endChar": 74
+      },
+      "revId": "90af624059b3516d3386ba23bd40ec052166e61c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b799018b_8576b666",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-03-18T00:52:36Z",
+      "side": 1,
+      "message": "This is nil sometimes.",
+      "range": {
+        "startLine": 204,
+        "startChar": 4,
+        "endLine": 204,
+        "endChar": 10
+      },
+      "revId": "90af624059b3516d3386ba23bd40ec052166e61c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
