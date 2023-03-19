@@ -19,13 +19,12 @@ import (
 
 	log "github.com/golang/glog"
 	"github.com/maruel/subcommands"
-	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/client/versioncli"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/system/signals"
-	"go.chromium.org/luci/hardcoded/chromeinfra"
 
+	"infra/build/siso/auth/cred"
 	"infra/build/siso/subcmd/ninja"
 )
 
@@ -39,10 +38,6 @@ var (
 const version = "0.1"
 
 func getApplication() *cli.Application {
-	// Use go.chromium.org/luci/auth to authenticate.
-	authOpts := chromeinfra.DefaultAuthOptions()
-	authOpts.Scopes = []string{auth.OAuthScopeEmail, "https://www.googleapis.com/auth/cloud-platform"}
-
 	return &cli.Application{
 		Name:  "siso",
 		Title: "Ninja-compatible build system optimized for remote execution",
@@ -54,11 +49,11 @@ func getApplication() *cli.Application {
 		Commands: []*subcommands.Command{
 			subcommands.CmdHelp,
 
-			ninja.Cmd(authOpts),
+			ninja.Cmd(),
 
-			authcli.SubcommandInfo(authOpts, "whoami", false),
-			authcli.SubcommandLogin(authOpts, "login", false),
-			authcli.SubcommandLogout(authOpts, "logout", false),
+			authcli.SubcommandInfo(cred.AuthOpts(), "whoami", false),
+			authcli.SubcommandLogin(cred.AuthOpts(), "login", false),
+			authcli.SubcommandLogout(cred.AuthOpts(), "logout", false),
 			versioncli.CmdVersion(version),
 		},
 	}
