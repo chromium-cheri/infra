@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3db9291_326374ee",
+        "filename": "recipes/recipe_modules/support_3pp/tests/full.expected/integration_test_linux-amd64-intel.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 2097,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-03-19T22:34:10Z",
+      "side": 0,
+      "message": "Here, we should continue to verify that a source archive is uploaded to CIPD (if it doesn\u0027t already exist)",
+      "revId": "013ed11ab6650aee38d8df5ddba370fc9294a364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ba4a76f_0d57e360",
+        "filename": "recipes/recipe_modules/support_3pp/tests/full.expected/integration_test_linux-amd64-intel.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 2278,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-03-19T22:34:10Z",
+      "side": 0,
+      "message": "It would be good if we can keep some basic checks on the invocation of dockerbuild, especially the --platform flag value, and the environment variables that are passed through (`_3PP_*`).",
+      "revId": "013ed11ab6650aee38d8df5ddba370fc9294a364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27e3ad44_37af1847",
+        "filename": "recipes/recipe_modules/support_3pp/tests/full.expected/integration_test_linux-amd64-intel.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 2555,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-03-19T22:34:10Z",
+      "side": 0,
+      "message": "Similar to the source archive, we should verify that a CIPD package with the built package is uploaded (in the cases where the test currently expects it to be)",
+      "revId": "013ed11ab6650aee38d8df5ddba370fc9294a364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08e7a7c2_fe7c5cd3",
+        "filename": "recipes/recipe_modules/support_3pp/tests/full.expected/integration_test_linux-amd64-intel.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 2706,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-03-19T22:34:10Z",
+      "side": 0,
+      "message": "Also somehow verifying that the snoopy report step is being called",
+      "revId": "013ed11ab6650aee38d8df5ddba370fc9294a364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
