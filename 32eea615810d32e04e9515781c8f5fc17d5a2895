@@ -34,6 +34,24 @@
       "parentUuid": "ecfcc279_6e113a59",
       "revId": "32eea615810d32e04e9515781c8f5fc17d5a2895",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fb249a3_2999d4bb",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-20T06:11:08Z",
+      "side": 1,
+      "message": "May not, but I just feel it is natural to return generated outputs regardless of exit code and am wondering whether we can remove 3 lines of code.",
+      "parentUuid": "1a500a25_5b1e19e8",
+      "revId": "32eea615810d32e04e9515781c8f5fc17d5a2895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
