@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8fb6b23_776b6100",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-20T05:04:43Z",
+      "side": 1,
+      "message": "When you leave TODO with link to issue, could you add such link in label of CL description too?\nThen we can find the code related to bugs easily.",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 21
+      },
+      "revId": "7113babf557904a88e702adae087e251d5fd0b1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
