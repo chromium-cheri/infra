@@ -16,6 +16,24 @@
       "message": "Why not capture local outputs in this case?",
       "revId": "32eea615810d32e04e9515781c8f5fc17d5a2895",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a500a25_5b1e19e8",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-20T06:06:14Z",
+      "side": 1,
+      "message": "why do we need to capture local outputs for failed execution?",
+      "parentUuid": "ecfcc279_6e113a59",
+      "revId": "32eea615810d32e04e9515781c8f5fc17d5a2895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
