@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5b006aa_502290ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-20T05:44:52Z",
+      "side": 1,
+      "message": "I\u0027m sorry, I accidentally triggered the commit for this CL after reviewing, because I did not notice that it was not marked \"auto-submit\". 😞\n\nTakuto followed up in chat with me to explain this behavior of Gerrit, so I\u0027ll make sure to only CQ+2 for auto-submit changes in the future.",
+      "revId": "04d811823be72de95a4397263574d6d8e7b6dc92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
