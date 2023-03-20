@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b0e1e7c_e8018a80",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-20T11:58:24Z",
+      "side": 1,
+      "message": "@tikuta@chromium.org Isn\u0027t this the same issue as you flagged in my other review, where I forgot to use `defer`? There it was easy to fix, but here I\u0027m not so sure.\n\nHow could we make this work here? Maybe we should just remove the final `()` and thus never unregister this signal handler? Mhm..",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 36
+      },
+      "revId": "d9c0d33c38dcc5876b5ee91cb2c1c9a07e5369ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
