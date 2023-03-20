@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8695599_1f90ed50",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2023-03-20T19:22:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9664e4ee_c49f92ba",
+      "range": {
+        "startLine": 468,
+        "startChar": 2,
+        "endLine": 468,
+        "endChar": 15
+      },
+      "revId": "1670da2345fad11de5e891f40a67a6c5aa688b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "383c1b0d_f8186f46",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-17T22:21:07Z",
       "side": 1,
       "message": "that seem like odd \n\n\"Restore CBI contents from UFS\",  \u003c-- fix the CBI\n\"Simple reboot\",\n\"Wait to be SSHable (normal boot)\",\n\"Invalidate CBI cache\",           \u003c-- reset CBI\n\"CBI contents are valid\",         \u003c-- check if CBI now is good\n\ndoes CBI will be good after we reset it?",
+      "range": {
+        "startLine": 478,
+        "startChar": 4,
+        "endLine": 482,
+        "endChar": 29
+      },
+      "revId": "1670da2345fad11de5e891f40a67a6c5aa688b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58b124c1_d741beb2",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2023-03-20T19:22:28Z",
+      "side": 1,
+      "message": "In the large majority of scenarios, CBI contents should be fixed after we restart and invalidate cache. However, anecdotally we\u0027ve observed some DUTs will \"succeed\", as in return 0 and a success message, on writing CBI contents, but the contents in EEPROM are unchanged after reboot and cache invalidation. This affects only a few DUTs we\u0027ve observed from a specific model, and we\u0027re not quite sure what the cause would be. Running theory is that it may be a hardware fault, and is unfixable. However, we do not know that for sure. \n\nRegardless, it is outside the scope of recovery as far as we can tell, and we\u0027ll want to say that recovery failed if that happens.",
+      "parentUuid": "383c1b0d_f8186f46",
       "range": {
         "startLine": 478,
         "startChar": 4,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33dc91be_d3731e1a",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2023-03-20T19:22:28Z",
+      "side": 1,
+      "message": "Good idea. Moved valid check from being a dependency to being the exec.",
+      "parentUuid": "025071e0_4b55242c",
+      "range": {
+        "startLine": 484,
+        "startChar": 16,
+        "endLine": 484,
+        "endChar": 29
+      },
+      "revId": "1670da2345fad11de5e891f40a67a6c5aa688b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2df16612_87612ec3",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-03-17T22:21:07Z",
       "side": 1,
       "message": "please set it as always run.",
+      "range": {
+        "startLine": 498,
+        "startChar": 2,
+        "endLine": 498,
+        "endChar": 26
+      },
+      "revId": "1670da2345fad11de5e891f40a67a6c5aa688b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3defcb10_d3a728e4",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2023-03-20T19:22:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2df16612_87612ec3",
       "range": {
         "startLine": 498,
         "startChar": 2,

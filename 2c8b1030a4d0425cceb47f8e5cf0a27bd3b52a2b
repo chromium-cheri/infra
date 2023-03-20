@@ -22,6 +22,30 @@
       },
       "revId": "2c8b1030a4d0425cceb47f8e5cf0a27bd3b52a2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e3ed6ae_20404066",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2023-03-20T19:22:28Z",
+      "side": 1,
+      "message": "Yeah. This should take all of a few seconds to run, but a faulty connection could draw this out. See the comment attached to \"Check CBI\". Plus we also have to reboot the DUT and wait for a reconnect, which could take some time.\n\n// Realistically, this should always complete in a few seconds.\n\t\t\t// However, because we run mutliple ssh commands with a generous timeout\n\t\t\t// if all of those commands (because of a slow or bad connection)\n\t\t\t// take the maximum allotted time, we could timeout with\n\t\t\t// the default 1 minute timeout.",
+      "parentUuid": "f5f90bfc_c9c1f408",
+      "range": {
+        "startLine": 485,
+        "startChar": 3,
+        "endLine": 485,
+        "endChar": 50
+      },
+      "revId": "2c8b1030a4d0425cceb47f8e5cf0a27bd3b52a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
