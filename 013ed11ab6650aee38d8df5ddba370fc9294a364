@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66745fcd_4e03e9b8",
+        "filename": "recipes/recipe_modules/support_3pp/tests/full.expected/integration_test_linux-amd64-intel.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 2278,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-03-20T23:43:49Z",
+      "side": 0,
+      "message": "Ah, yes that is expected, dockerbuild is only used on Linux.",
+      "parentUuid": "f5cfb63b_b4c12d64",
+      "revId": "013ed11ab6650aee38d8df5ddba370fc9294a364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27e3ad44_37af1847",
