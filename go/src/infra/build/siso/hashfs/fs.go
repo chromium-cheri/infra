@@ -25,7 +25,10 @@ import (
 	"infra/build/siso/o11y/iometrics"
 	"infra/build/siso/reapi/digest"
 	"infra/build/siso/reapi/merkletree"
+	"infra/build/siso/sync/semaphore"
 )
+
+var FlushSemaphore = semaphore.New("fs-flush", runtime.NumCPU()*2)
 
 func localDigest(ctx context.Context, fname string, m *iometrics.IOMetrics) (digest.Data, error) {
 	// TODO(b/271059955): add xattr support.
@@ -555,6 +558,13 @@ func (d *directory) Delete(ctx context.Context, fname string) {
 }
 
 type HashFS struct {
+	IOMetrics *iometrics.IOMetrics
+}
+
+// Close closes the HashFS.
+func (hfs *HashFS) Close(Ctx context.Context) error {
+	// TODO(b/266518906): migrate from infra_internal/experimental
+	return errors.New("not implemented")
 }
 
 // FileSystem returns FileSystem interface at dir.
@@ -576,6 +586,16 @@ func (hfs *HashFS) Stat(ctx context.Context, root, fname string) (*FileInfo, err
 // ReadFile reads a contents of root/fname.
 func (hfs *HashFS) ReadFile(ctx context.Context, root, fname string) ([]byte, error) {
 	return nil, errors.New("hashfs.ReadFile: not implemented")
+}
+
+// WriteFile writes a contents in root/fname with mtime and cmdhash.
+func (hfs *HashFS) WriteFile(ctx context.Context, root, fname string, b []byte, isExecutable bool, mtime time.Time, cmdhash []byte) error {
+	return errors.New("hashfs.WriteFile: not implemented")
+}
+
+// Mkdir makes a directory at root/dirname.
+func (hfs *HashFS) Mkdir(ctx context.Context, root, dirname string) error {
+	return errors.New("hashfs.Mkdir: not implemented")
 }
 
 // Entries gets merkletree entries for inputs at root.
