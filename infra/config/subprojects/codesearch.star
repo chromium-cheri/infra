@@ -319,6 +319,23 @@ chromium_genfiles(
 )
 
 chromium_genfiles(
+    short_name = "ios",
+    name = "codesearch-gen-chromium-ios",
+    recipe_properties = {
+        "compile_targets": ["all"],
+        "platform": "mac",  # ios?
+        "sync_generated_files": True,
+        # Generated files will end up in out/ios-Debug/gen.
+        "gen_repo_out_dir": "ios-Debug",
+        "gen_repo_branch": "main",
+        "corpus": "chromium.googlesource.com/chromium/src",
+        "build_config": "ios",
+    },
+    os = "Mac-11",
+    cpu_cores = "4",
+)
+
+chromium_genfiles(
     short_name = "lcr",
     name = "codesearch-gen-chromium-lacros",
     recipe_properties = {
