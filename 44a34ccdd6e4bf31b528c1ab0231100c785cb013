@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9e6ad85_4e242ebb",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-20T04:12:30Z",
+      "side": 1,
+      "message": "package comment?",
+      "revId": "44a34ccdd6e4bf31b528c1ab0231100c785cb013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfaa4a04_2b1e8b7a",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-20T04:12:30Z",
+      "side": 1,
+      "message": "separate it from std imports",
+      "revId": "44a34ccdd6e4bf31b528c1ab0231100c785cb013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bc4ba8b_85d4c24d",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-20T04:12:30Z",
+      "side": 1,
+      "message": "doc comment?",
+      "revId": "44a34ccdd6e4bf31b528c1ab0231100c785cb013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
