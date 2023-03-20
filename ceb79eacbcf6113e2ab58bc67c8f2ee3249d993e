@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf3d482d_b82fe925",
+        "filename": "go/src/infra/build/siso/docs/starlark_config.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-20T02:16:06Z",
+      "side": 1,
+      "message": "fix to use \ndocker://gcr.io/chops-private-images-prod/rbe/siso-chromium/linux@sha256:d4fcda628ebcdb3dd79b166619c56da08d5d7bd43d1a7b1f69734904cc7a1bb2\n?",
+      "revId": "ceb79eacbcf6113e2ab58bc67c8f2ee3249d993e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed597d3a_090b56a9",
+        "filename": "go/src/infra/build/siso/docs/starlark_config.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-20T02:16:06Z",
+      "side": 1,
+      "message": "will print to log\nhttps://chrome-internal-review.googlesource.com/c/infra/infra_internal/+/5533629",
+      "revId": "ceb79eacbcf6113e2ab58bc67c8f2ee3249d993e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4980c283_d9540441",
+        "filename": "go/src/infra/build/siso/docs/starlark_config.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-20T02:16:06Z",
+      "side": 1,
+      "message": "drop link to star for now? (until it is migrated)",
+      "revId": "ceb79eacbcf6113e2ab58bc67c8f2ee3249d993e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
