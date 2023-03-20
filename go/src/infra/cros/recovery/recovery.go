@@ -303,10 +303,15 @@ func defaultConfiguration(tn buildbucket.TaskName, ds tlw.DUTSetupType) (*config
 		}
 	case buildbucket.DryRun:
 		return config.ConfigDryRun(), nil
+	case buildbucket.LightweightVerifier:
+		switch ds {
+		case tlw.DUTSetupTypeCros:
+			return config.CrosLightweightVerifierConfig(), nil
+		default:
+			return nil, errors.Reason("setup type: %q is not supported for task: %q!", ds, tn).Err()
+		}
 	case buildbucket.Custom:
 		return nil, errors.Reason("Setup type: %q does not have default configuration for custom tasks", ds).Err()
-	case buildbucket.LightweightVerifier:
-		return nil, errors.Reason("lightweight verifier is not yet supported").Err()
 	default:
 		return nil, errors.Reason("TaskName: %q is not supported..", tn).Err()
 	}
