@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28e2f133_a31d3157",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-20T07:19:34Z",
+      "side": 1,
+      "message": "in trace and profile data?",
+      "parentUuid": "f79b9535_f2815ae1",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 29
+      },
+      "revId": "b05cd4325c5efcd309f6219c95994febba5ff0e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "638234ef_b3bd42ca",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-20T07:14:52Z",
       "side": 1,
       "message": "I\u0027m thinking about whether we should rename this to something like depsCacheHit. (Doesn\u0027t have to be in this CL, just curious about your thought.)",
+      "range": {
+        "startLine": 141,
+        "startChar": 9,
+        "endLine": 141,
+        "endChar": 17
+      },
+      "revId": "b05cd4325c5efcd309f6219c95994febba5ff0e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55aa26b2_98bc35dd",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-20T07:19:34Z",
+      "side": 1,
+      "message": "ok, but depsCache has somehow different semantics in goma/reclient so I\u0027d like to use different terminology here.",
+      "parentUuid": "638234ef_b3bd42ca",
       "range": {
         "startLine": 141,
         "startChar": 9,
