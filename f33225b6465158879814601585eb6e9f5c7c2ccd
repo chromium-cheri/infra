@@ -122,6 +122,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cbdaf37b_c65f9661",
+        "filename": "go/src/infra/build/siso/build/buildconfig/encoding.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-20T06:06:33Z",
+      "side": 1,
+      "message": "What I think happens here is that below in `func builtinModule` we add the https://pkg.go.dev/go.starlark.net/lib/json module to our global namespace under the name of `__builtin_json`.\n\nWe could also add it directly under the name of `json`, but that means that it becomes a part of the global namespace: The user could always call it and wouldn\u0027t have to import it explicitly, which Ukai-san finds potentially problematic (and I agree, I think, because it\u0027s hard to know what\u0027s in the global namespace and where the stuff is coming from).\n\nThis file is a mechanism that allows users to explicitly import the `json` module by going through this level of indirection. In practice, it would look like this:\n\n`load(\"@builtin//encoding.star\", \"json\", \"proto\")`\n\nTakuto thinks, similar to how we do it in the other cases, this file should be called `json.star`, because it exports a single value `json`. Fumitoshi mentions that the `encoding.star` file could later also provide other values such as `proto` (or I guess `yaml`, `toml`, ...). In which case the `json.star` filename is no longer appropriate, but renaming it would mean all scripts would then have to be updated, too.\n\nTechnically, there\u0027s no requirement that the filename is the same as the value you\u0027re importing.\n\nI think it\u0027s a matter of style and not technical requirement whether we go for one `encoding` module that contains `json`, `yaml`, `proto`, ... or individual `json.star`, `proto.star`, `yaml.star`.\n\nMaybe the latter is a bit cleaner and more in line how these are also in different modules in Python?",
+      "parentUuid": "6b1d8a64_f604f5ac",
+      "range": {
+        "startLine": 5,
+        "startChar": 7,
+        "endLine": 5,
+        "endChar": 21
+      },
+      "revId": "f33225b6465158879814601585eb6e9f5c7c2ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af6fcbe0_1f89a23d",
         "filename": "go/src/infra/build/siso/build/buildconfig/star_builtin.go",
         "patchSetId": 1
