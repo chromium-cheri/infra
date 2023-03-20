@@ -232,6 +232,34 @@ var dutPlansCases = []struct {
 		nil,
 		true,
 	},
+	{
+		"cros lightweight verifier",
+		tlw.DUTSetupTypeCros,
+		buildbucket.LightweightVerifier,
+		nil,
+		false,
+	},
+	{
+		"cros browser lightweight verifier",
+		tlw.DUTSetupTypeCrosBrowser,
+		buildbucket.LightweightVerifier,
+		nil,
+		false,
+	},
+	{
+		"android lightweight verifier",
+		tlw.DUTSetupTypeAndroid,
+		buildbucket.LightweightVerifier,
+		nil,
+		false,
+	},
+	{
+		"android labstation verifier",
+		tlw.DUTSetupTypeLabstation,
+		buildbucket.LightweightVerifier,
+		nil,
+		false,
+	},
 }
 
 // TestLoadConfiguration tests default configuration used for recovery flow is loading right and parsibale without any issue.
