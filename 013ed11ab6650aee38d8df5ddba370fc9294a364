@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2acac695_99ab192d",
+        "filename": "recipes/recipe_modules/support_3pp/tests/full.expected/integration_test_linux-amd64-intel.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 2097,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2023-03-20T18:35:15Z",
+      "side": 0,
+      "message": "Done, added a `MustRunRE` check to all the `integration_test_` tests.",
+      "parentUuid": "b3db9291_326374ee",
+      "revId": "013ed11ab6650aee38d8df5ddba370fc9294a364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ba4a76f_0d57e360",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-03-19T22:34:10Z",
       "side": 0,
       "message": "It would be good if we can keep some basic checks on the invocation of dockerbuild, especially the --platform flag value, and the environment variables that are passed through (`_3PP_*`).",
+      "revId": "013ed11ab6650aee38d8df5ddba370fc9294a364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5cfb63b_b4c12d64",
+        "filename": "recipes/recipe_modules/support_3pp/tests/full.expected/integration_test_linux-amd64-intel.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 2278,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2023-03-20T18:35:15Z",
+      "side": 0,
+      "message": "It seems that not every platform does this, e.g. on Mac arm64, there\u0027s only the bash command that\u0027s after the `--` on Linux amd64 https://chromium-review.googlesource.com/c/infra/infra/+/4348039/2/recipes/recipe_modules/support_3pp/tests/full.expected/integration_test_mac-arm64-arm.json#b2490\n\nIs that expected?",
+      "parentUuid": "9ba4a76f_0d57e360",
       "revId": "013ed11ab6650aee38d8df5ddba370fc9294a364",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24a17541_59967e08",
+        "filename": "recipes/recipe_modules/support_3pp/tests/full.expected/integration_test_linux-amd64-intel.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 2555,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2023-03-20T18:35:15Z",
+      "side": 0,
+      "message": "Done, added a MustRunRE check to all the `integration_test_` tests.",
+      "parentUuid": "27e3ad44_37af1847",
+      "revId": "013ed11ab6650aee38d8df5ddba370fc9294a364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08e7a7c2_fe7c5cd3",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-03-19T22:34:10Z",
       "side": 0,
       "message": "Also somehow verifying that the snoopy report step is being called",
+      "revId": "013ed11ab6650aee38d8df5ddba370fc9294a364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7772503_447261a2",
+        "filename": "recipes/recipe_modules/support_3pp/tests/full.expected/integration_test_linux-amd64-intel.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 2706,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2023-03-20T18:35:15Z",
+      "side": 0,
+      "message": "Done, added a MustRunRE check to all the `integration_test_` tests.",
+      "parentUuid": "08e7a7c2_fe7c5cd3",
       "revId": "013ed11ab6650aee38d8df5ddba370fc9294a364",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
