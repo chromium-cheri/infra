@@ -16,6 +16,24 @@
       "message": "More than 1000 lines of code is too large. Could you split this to smaller CLs?",
       "revId": "a89e30e4b598e00a1d8f83090367d26f132152f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d964d941_d9c79a83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-20T05:45:57Z",
+      "side": 1,
+      "message": "ok \nhttps://chromium-review.googlesource.com/c/infra/infra/+/4349717",
+      "parentUuid": "572cd852_84c865a2",
+      "revId": "a89e30e4b598e00a1d8f83090367d26f132152f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
