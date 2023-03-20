@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddbd9f79_f2e50a49",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/signal.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2023-03-20T19:19:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa8587f2_92571da0",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 13
+      },
+      "revId": "0162e1dbf5fb5512dbf4fee11f06692b21519d20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2df9d0cc_cf8b9048",
@@ -54,6 +78,24 @@
       "writtenOn": "2023-03-18T00:35:31Z",
       "side": 1,
       "message": "There\u0027s a subtle, currently minor bug.  The cancel functions must be called to clean up resources.  We would never call the outerCancel if we don\u0027t get a signal.\n\nIf this function were to be used in a way where we call it repeatedly, e.g., for each request, then we would leak a lot of these functions.\n\nIt\u0027s pretty unlikely this would happen though.\n\nIdeally, the cancellation would be tied to the parent ctx, as the caller would close the parent ctx when the request is done, and we would have another goroutine to close our ctx.  But doing it right is tricky and adds many lines.\n\nRecommend leaving a comment\n\n// We leak the cancellation resource if we never get a signal.",
+      "revId": "0162e1dbf5fb5512dbf4fee11f06692b21519d20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce4b1da9_d6df99d9",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/signal.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2023-03-20T19:19:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2df9d0cc_cf8b9048",
       "revId": "0162e1dbf5fb5512dbf4fee11f06692b21519d20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
