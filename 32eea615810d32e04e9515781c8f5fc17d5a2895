@@ -70,6 +70,24 @@
       "parentUuid": "4fb249a3_2999d4bb",
       "revId": "32eea615810d32e04e9515781c8f5fc17d5a2895",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc6415f2_376fd727",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-20T06:24:08Z",
+      "side": 1,
+      "message": "Yeah, but such responsibility can be in caller side instead. If function captureLocalOutputs doesn\u0027t captures local outputs depending on status of the step, I think that could be confusing behavior.",
+      "parentUuid": "7e94723b_70eca8e9",
+      "revId": "32eea615810d32e04e9515781c8f5fc17d5a2895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
