@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f759247_3c78c553",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd_test.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-03-20T21:09:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "567c68ae_fce6188d",
+      "revId": "146fe1089ea0c23b6ae7eebd087281c231bfb8c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6be478d0_9ed895be",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-03-17T14:19:30Z",
       "side": 1,
       "message": "same interface issue",
+      "revId": "146fe1089ea0c23b6ae7eebd087281c231bfb8c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09c94221_7b82e01c",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd_test.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-03-20T21:09:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6be478d0_9ed895be",
       "revId": "146fe1089ea0c23b6ae7eebd087281c231bfb8c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
