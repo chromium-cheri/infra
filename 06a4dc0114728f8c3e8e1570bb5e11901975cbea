@@ -16,6 +16,23 @@
       "message": "I have addressed the open comments on this one. PTAL :)",
       "revId": "06a4dc0114728f8c3e8e1570bb5e11901975cbea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a09db4a_7af6a7eb",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-20T01:33:15Z",
+      "side": 1,
+      "message": "associate bug or user to TODO?",
+      "revId": "06a4dc0114728f8c3e8e1570bb5e11901975cbea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
