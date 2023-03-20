@@ -236,7 +236,7 @@ var dutPlansCases = []struct {
 		"cros lightweight verifier",
 		tlw.DUTSetupTypeCros,
 		buildbucket.LightweightVerifier,
-		nil,
+		[]string{"servo", "cros", "chameleon", "bluetooth_peer", "wifi_router", "close"},
 		true,
 	},
 	{
