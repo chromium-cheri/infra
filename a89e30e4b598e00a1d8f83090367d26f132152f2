@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "572cd852_84c865a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-20T05:16:06Z",
+      "side": 1,
+      "message": "More than 1000 lines of code is too large. Could you split this to smaller CLs?",
+      "revId": "a89e30e4b598e00a1d8f83090367d26f132152f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
