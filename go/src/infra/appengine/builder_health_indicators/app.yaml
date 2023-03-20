@@ -1,0 +1,10 @@
+runtime: go120
+
+handlers:
+- url: /internal/cron/builder-health-indicators/.*
+  script: auto
+  secure: always
+
+network:
+  forwarded_ports:
+  - 8800/tcp
