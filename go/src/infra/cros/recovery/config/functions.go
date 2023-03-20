@@ -5,10 +5,12 @@
 package config
 
 import (
-	"go.chromium.org/luci/common/errors"
+	"github.com/golang/protobuf/proto"
 )
 
 // RemoveRecoveries removes recovery actions.
-func RemoveRecoveries(_ *Configuration) (*Configuration, error) {
-	return nil, errors.Reason("not yet implemented").Err()
+func RemoveRecoveries(cfg *Configuration) (*Configuration, error) {
+	out := proto.Clone(cfg).(*Configuration)
+	err := out.Remove("recovery")
+	return out, err
 }
