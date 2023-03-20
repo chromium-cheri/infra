@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11f1ac09_63766bcb",
+        "filename": "go/src/infra/build/siso/docs/starlark_config.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-20T02:27:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf3d482d_b82fe925",
+      "revId": "ceb79eacbcf6113e2ab58bc67c8f2ee3249d993e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed597d3a_090b56a9",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-03-20T02:16:06Z",
       "side": 1,
       "message": "will print to log\nhttps://chrome-internal-review.googlesource.com/c/infra/infra_internal/+/5533629",
+      "revId": "ceb79eacbcf6113e2ab58bc67c8f2ee3249d993e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc2ce36e_5f9a2273",
+        "filename": "go/src/infra/build/siso/docs/starlark_config.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-20T02:27:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed597d3a_090b56a9",
       "revId": "ceb79eacbcf6113e2ab58bc67c8f2ee3249d993e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
