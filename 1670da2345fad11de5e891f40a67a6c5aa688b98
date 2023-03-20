@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e057354e_e13a9a0c",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-20T19:45:42Z",
+      "side": 1,
+      "message": "please add detail to the docs of the action. to explain cases of usage.",
+      "parentUuid": "58b124c1_d741beb2",
+      "range": {
+        "startLine": 478,
+        "startChar": 4,
+        "endLine": 482,
+        "endChar": 29
+      },
+      "revId": "1670da2345fad11de5e891f40a67a6c5aa688b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "025071e0_4b55242c",
         "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
         "patchSetId": 5
