@@ -6,6 +6,7 @@ package ninja
 
 import (
 	"fmt"
+	"infra/build/siso/auth/cred"
 	"os"
 
 	"github.com/maruel/subcommands"
@@ -17,7 +18,9 @@ func Cmd(authOpts auth.Options) *subcommands.Command {
 	return &subcommands.Command{
 		UsageLine: "ninja <args>...",
 		CommandRun: func() subcommands.CommandRun {
-			r := ninjaCmdRun{authOpts: authOpts}
+			r := ninjaCmdRun{
+				authOpts: authOpts,
+			}
 			return &r
 		},
 	}
@@ -31,11 +34,12 @@ type ninjaCmdRun struct {
 func (c *ninjaCmdRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	ctx := cli.GetContext(a, c, env)
 
-	au := auth.NewAuthenticator(ctx, auth.SilentLogin, c.authOpts)
-	if err := au.CheckLoginRequired(); err != nil {
-		fmt.Fprintln(os.Stderr, "Failed to authenticate. Please login with `siso login`")
+	_, err := cred.New(ctx, c.authOpts)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "Failed to authenticate. Please login with `siso login`.")
 		return 1
 	}
+
 	// Use au.PerRPCCredentials() to get PerRPCCredentials of google.golang.org/grpc/credentials.
 	// Use au.TokenSource() to get oauth2.TokenSource.
 	return 0
