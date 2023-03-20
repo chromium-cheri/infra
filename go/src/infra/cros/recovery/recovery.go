@@ -1,4 +1,4 @@
-// Copyright 2021 The Chromium OS Authors. All rights reserved.
+// Copyright 2021 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -305,6 +305,8 @@ func defaultConfiguration(tn buildbucket.TaskName, ds tlw.DUTSetupType) (*config
 		return config.ConfigDryRun(), nil
 	case buildbucket.Custom:
 		return nil, errors.Reason("Setup type: %q does not have default configuration for custom tasks", ds).Err()
+	case buildbucket.LightweightVerifier:
+		return nil, errors.Reason("lightweight verifier is not yet supported").Err()
 	default:
 		return nil, errors.Reason("TaskName: %q is not supported..", tn).Err()
 	}
