@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3847a284_63efd4f1",
+        "filename": "go/src/infra/build/siso/build/buildconfig/encoding.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-20T05:26:14Z",
+      "side": 1,
+      "message": "I want to make sure user loads the *.star to use non-default function starlark interpreter.\n\nI think we might want to have proto in encode.star?",
+      "parentUuid": "74170447_c1523041",
+      "range": {
+        "startLine": 5,
+        "startChar": 7,
+        "endLine": 5,
+        "endChar": 21
+      },
+      "revId": "f33225b6465158879814601585eb6e9f5c7c2ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af6fcbe0_1f89a23d",
         "filename": "go/src/infra/build/siso/build/buildconfig/star_builtin.go",
         "patchSetId": 1
@@ -121,6 +145,24 @@
       "side": 1,
       "message": "Then having such builtin now is YAGNI?",
       "parentUuid": "f8a3a06e_9133cd31",
+      "revId": "f33225b6465158879814601585eb6e9f5c7c2ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c25e57c_61463d15",
+        "filename": "go/src/infra/build/siso/build/buildconfig/star_builtin.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-20T05:26:14Z",
+      "side": 1,
+      "message": "maybe, but not expensive and not harmful?",
+      "parentUuid": "3a8211f1_878c1591",
       "revId": "f33225b6465158879814601585eb6e9f5c7c2ccd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
