@@ -22,6 +22,30 @@
       },
       "revId": "7113babf557904a88e702adae087e251d5fd0b1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e40b89d3_f80722e0",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-20T11:53:23Z",
+      "side": 1,
+      "message": "Good idea, thanks! I\u0027ll follow that for future CLs.",
+      "parentUuid": "d8fb6b23_776b6100",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 21
+      },
+      "revId": "7113babf557904a88e702adae087e251d5fd0b1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
