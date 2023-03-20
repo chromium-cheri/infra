@@ -22,6 +22,30 @@
       },
       "revId": "01e8ed2115fd418f28726012703be8ac1d2bc03c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6f2d270_f75d34e6",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/vmlab/vmlab.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-20T17:29:57Z",
+      "side": 1,
+      "message": "Good point! Updated the TODO bug: b/274006123 to include this idea.",
+      "parentUuid": "c16a2d0a_a37fdf9e",
+      "range": {
+        "startLine": 23,
+        "startChar": 4,
+        "endLine": 23,
+        "endChar": 19
+      },
+      "revId": "01e8ed2115fd418f28726012703be8ac1d2bc03c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
