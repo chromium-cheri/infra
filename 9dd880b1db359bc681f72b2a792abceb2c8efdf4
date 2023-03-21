@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3870c089_b9c34114",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-03-21T23:41:35Z",
+      "side": 1,
+      "message": "Consider replacing explicit \"go build\" and \"docker\" calls in the makefile with \"cloudbuildhelper\" too to avoid maintaining multiple build configurations.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "9dd880b1db359bc681f72b2a792abceb2c8efdf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e79ea834_a3869e61",
+        "filename": "go/src/infra/vm_leaser/cmd/cron/docker/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-03-21T23:41:35Z",
+      "side": 1,
+      "message": "why is it \".\" in one image but \"/\" in another? I don\u0027t think it matters what exactly to use, but better to be consistent and use the same path in both images.",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 19
+      },
+      "revId": "9dd880b1db359bc681f72b2a792abceb2c8efdf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
