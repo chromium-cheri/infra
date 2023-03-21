@@ -16,6 +16,24 @@
       "message": "I\u0027m sorry, I don\u0027t get it. What\u0027s the intent here?",
       "revId": "85ddc3124fcd7fbf303a85f169184fa54ae5427c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d913579_6aad1525",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-03-21T23:07:29Z",
+      "side": 1,
+      "message": "The new task `buildbucket.PostTest` changes the flow somewhat.\n\nThis task is *always* recovery-only.\n\nOther tasks can have recoveries enabled or disabled.",
+      "parentUuid": "0a1779ed_1fb55ac6",
+      "revId": "85ddc3124fcd7fbf303a85f169184fa54ae5427c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
