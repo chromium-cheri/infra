@@ -380,7 +380,7 @@ SPECS.update({
             '2.2.0',
             # The bundled freetype build script seems to not work for building
             # a 64-bit Windows library, so use prebuilt for now.
-            packaged=('windows-x64-py3.8',),
+            packaged=['windows-x64-py3.8', 'windows-x64-py3.11'],
             pyversions=['py3'],
             patches=('mac-arm64',),
             patch_version='chromium.4',
@@ -392,8 +392,12 @@ SPECS.update({
             # The freetype build script does not correctly support
             # cross-compiling, and there is also no 32-bit Windows wheel.
             skip_plat=[
-                'linux-armv6-py3.8', 'linux-armv6-py3.11', 'linux-arm64-py3.8',
-                'linux-arm64-py3.11', 'windows-x86-py3.8'
+                'linux-armv6-py3.8',
+                'linux-armv6-py3.11',
+                'linux-arm64-py3.8',
+                'linux-arm64-py3.11',
+                'windows-x86-py3.8',
+                'windows-x86-py3.11',
             ],
         ),
         # TODO: Update to gevent with greenlet 2 for Python 3.11.
@@ -592,7 +596,9 @@ SPECS.update({
                 'mac-x64-py3.8',
                 'mac-arm64-py3.8',
                 'windows-x86-py3.8',
+                'windows-x86-py3.11',
                 'windows-x64-py3.8',
+                'windows-x64-py3.11',
                 'linux-arm64-py3.8',
                 'linux-arm64-py3.11',
             ),
@@ -803,7 +809,9 @@ SPECS.update({
             ),
             packaged=(
                 'windows-x86-py3.8',
+                'windows-x86-py3.11',
                 'windows-x64-py3.8',
+                'windows-x64-py3.11',
             ),
             skip_plat=[
                 'linux-armv6-py3.8',
@@ -993,6 +1001,7 @@ SPECS.update({
                 'mac-x64-py3.8',
                 'mac-arm64-py3.8',
                 'windows-x64-py3.8',
+                'windows-x64-py3.11',
             ],
             arch_map={
                 'linux-arm64-py3.8': ['manylinux2014_aarch64'],
