@@ -16,6 +16,24 @@
       "message": "I\u0027m mostly worried about packages with ENV crap. There are attempts to keep using python2 for ENV, but python3/vpython stuff may leak through env vars.",
       "revId": "47cc86c7b2d8a581d08620d080793308905b8e03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29973778_3eec711d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-03-21T18:43:29Z",
+      "side": 1,
+      "message": "Yep, also worried about that, too; I figure we\u0027ll see?",
+      "parentUuid": "72a2fef4_c9080cd9",
+      "revId": "47cc86c7b2d8a581d08620d080793308905b8e03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
