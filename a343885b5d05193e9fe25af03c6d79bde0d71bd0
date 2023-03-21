@@ -22,6 +22,30 @@
       },
       "revId": "a343885b5d05193e9fe25af03c6d79bde0d71bd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b33e0a21_921cf6fe",
+        "filename": "go/src/infra/libs/vmlab/api/instance.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-03-21T23:14:38Z",
+      "side": 1,
+      "message": "Ah okay I\u0027ll follow your naming convention.",
+      "parentUuid": "29d55514_25406cf3",
+      "range": {
+        "startLine": 90,
+        "startChar": 10,
+        "endLine": 90,
+        "endChar": 12
+      },
+      "revId": "a343885b5d05193e9fe25af03c6d79bde0d71bd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
