@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6a24984_42e3a0c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-03-21T19:25:22Z",
+      "side": 1,
+      "message": "Some initial comments. Once we think this is fine we should probably get a view from Vadim.",
+      "revId": "8f7708b1ef899bfd3e8cdf6be480fe705e9262a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f9c5430_c958f412",
+        "filename": "go/src/infra/appengine/test-resources/api/service.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-03-21T19:25:22Z",
+      "side": 1,
+      "message": "Is there a date type that we should be using here?\n\nAlso, I think it might be more user friendly to have:\n\nfrom_date\nto_date\nperiod (day, week, month)",
+      "revId": "8f7708b1ef899bfd3e8cdf6be480fe705e9262a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bf1a276_909f7a26",
+        "filename": "go/src/infra/appengine/test-resources/internal/datasources/client.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-03-21T19:25:22Z",
+      "side": 1,
+      "message": "Seems strange to read this every time instead of just reading it on init and keeping it in memory.",
+      "revId": "8f7708b1ef899bfd3e8cdf6be480fe705e9262a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0a83d7a_177ba3af",
+        "filename": "go/src/infra/appengine/test-resources/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-03-21T19:25:22Z",
+      "side": 1,
+      "message": "The func here should probably be extracted into a local (and possibly exported) function.",
+      "revId": "8f7708b1ef899bfd3e8cdf6be480fe705e9262a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "535cfad8_f5c44e40",
+        "filename": "go/src/infra/appengine/test-resources/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-03-21T19:25:22Z",
+      "side": 1,
+      "message": "We should rename this client. In statsui it was called \"DataSources\" because the idea was that it was a generic client that could read from multiple datasources. I don\u0027t think you need that level of indirection here. Might as well just call it testmetrics.Client or something like that.",
+      "revId": "8f7708b1ef899bfd3e8cdf6be480fe705e9262a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aee4cb2_b7d158ed",
+        "filename": "go/src/infra/appengine/test-resources/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-03-21T19:25:22Z",
+      "side": 1,
+      "message": "We should probably start with some basic tests for each service method.",
+      "revId": "8f7708b1ef899bfd3e8cdf6be480fe705e9262a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
