@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7548948f_f46825f7",
+        "filename": "build/packages/swarm_docker.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-03-21T19:16:07Z",
+      "side": 1,
+      "message": "the new package only includes infra/libs and infra/services/swarm_docker folders.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 21
+      },
+      "revId": "b9267f89b6f432a832ec58f70ee5299eeb72de1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
