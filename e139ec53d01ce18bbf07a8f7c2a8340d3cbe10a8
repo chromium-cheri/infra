@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ac61e6d_793d0ff8",
+        "filename": "go/src/infra/unifiedfleet/app/controller/helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-03-21T22:50:43Z",
+      "side": 1,
+      "message": "Added code comments",
+      "parentUuid": "fd825bf4_ffa50f48",
+      "range": {
+        "startLine": 562,
+        "startChar": 5,
+        "endLine": 562,
+        "endChar": 16
+      },
+      "revId": "e139ec53d01ce18bbf07a8f7c2a8340d3cbe10a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c70fd793_23182970",
@@ -105,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67e76346_e050843d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-03-21T22:50:43Z",
+      "side": 1,
+      "message": "Yep, turns out `getFilterMap()` already uses a typedef.",
+      "parentUuid": "c70fd793_23182970",
+      "range": {
+        "startLine": 564,
+        "startChar": 21,
+        "endLine": 564,
+        "endChar": 50
+      },
+      "revId": "e139ec53d01ce18bbf07a8f7c2a8340d3cbe10a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "035807c8_91429816",
@@ -118,6 +166,30 @@
       "writtenOn": "2023-03-21T20:12:33Z",
       "side": 1,
       "message": "Same as above",
+      "range": {
+        "startLine": 565,
+        "startChar": 14,
+        "endLine": 565,
+        "endChar": 34
+      },
+      "revId": "e139ec53d01ce18bbf07a8f7c2a8340d3cbe10a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aea20ebe_d1fbc7b3",
+        "filename": "go/src/infra/unifiedfleet/app/controller/helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-03-21T22:50:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "035807c8_91429816",
       "range": {
         "startLine": 565,
         "startChar": 14,
