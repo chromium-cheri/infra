@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b845581b_6763dcc7",
+        "filename": "recipes/recipe_modules/support_3pp/tests/full.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2023-03-21T00:50:25Z",
+      "side": 1,
+      "message": "It\u0027s part of the dockerbuild check that I left around while I heard back from you.",
+      "parentUuid": "cf83b2ff_39690efc",
+      "revId": "fb1ab759e84287e0b16b5600acc0789afdef6710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6df85cc5_da023525",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-03-20T23:43:49Z",
       "side": 1,
       "message": "Is this the dockerbuild check that will need to be platform-dependent?",
+      "revId": "fb1ab759e84287e0b16b5600acc0789afdef6710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "defdee31_bb226f1f",
+        "filename": "recipes/recipe_modules/support_3pp/tests/full.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2023-03-21T00:50:25Z",
+      "side": 1,
+      "message": "Yep, moved a bit higher up now, though.",
+      "parentUuid": "6df85cc5_da023525",
       "revId": "fb1ab759e84287e0b16b5600acc0789afdef6710",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
