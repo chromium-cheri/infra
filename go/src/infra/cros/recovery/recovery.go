@@ -600,8 +600,13 @@ type RunArgs struct {
 	metricSaver metrics.MetricSaver
 }
 
-// EnableRecovery returns whether recovery is enabled.
+// GetEnableRecovery returns whether recovery is enabled.
+// Some tasks such as buildbucket.PostTest intentionally prevent recoveries from being run.
 func (a RunArgs) GetEnableRecovery() bool {
+	switch a.TaskName {
+	case buildbucket.PostTest:
+		return false
+	}
 	return a.EnableRecovery
 }
 
