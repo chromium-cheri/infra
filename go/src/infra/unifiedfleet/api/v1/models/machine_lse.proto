@@ -132,7 +132,7 @@ message MachineLSE {
     OwnershipData ownership = 22;
 
     // a virtual (non-physical) grouping
-    LogicalZone logicalZone = 23;
+    LogicalZone logical_zone = 23;
 }
 
 // ChromeBrowserMachineLSE refers to the entity
