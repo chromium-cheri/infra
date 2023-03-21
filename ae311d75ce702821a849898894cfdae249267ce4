@@ -16,6 +16,24 @@
       "message": "I believe the proto field is already in prod. This should be safe, but let me know if there\u0027s something I missed.",
       "revId": "ae311d75ce702821a849898894cfdae249267ce4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b8f42d0_dc915072",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-03-21T23:39:32Z",
+      "side": 1,
+      "message": "I, personally would prefer it if we reserved 13, reserved `logical_zone`, and created a new `logicalZone` field.",
+      "parentUuid": "996d20d7_f3c7ee62",
+      "revId": "ae311d75ce702821a849898894cfdae249267ce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
