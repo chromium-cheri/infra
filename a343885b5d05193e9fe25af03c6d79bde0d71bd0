@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29d55514_25406cf3",
+        "filename": "go/src/infra/libs/vmlab/api/instance.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-21T14:22:12Z",
+      "side": 1,
+      "message": "nit: Please help decide if this should follow the naming convention mentioned in the README, or this is more of an exception.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/libs/vmlab/README.md;l\u003d24;drc\u003df523bda76da9cc379ab6787107f36eb9a89436ee",
+      "range": {
+        "startLine": 90,
+        "startChar": 10,
+        "endLine": 90,
+        "endChar": 12
+      },
+      "revId": "a343885b5d05193e9fe25af03c6d79bde0d71bd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
