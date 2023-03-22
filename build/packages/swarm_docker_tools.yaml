@@ -2,6 +2,7 @@ package: infra/swarm_docker_tools
 description: swarm_docker, android_docker and cros_docker python code.
 platforms:
   - linux-amd64
+  - linux-arm64
 
 root: ../../
 data:
