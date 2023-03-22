@@ -87,6 +87,30 @@
       },
       "revId": "a53e3436b5435606e2bf6d11bdbfadb296f705c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09ba1230_058c9f55",
+        "filename": "build/packages/swarm_docker_tools.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2023-03-22T16:24:35Z",
+      "side": 1,
+      "message": "Actually.. I\u0027m just recalling that we need this for linux-arm64 as well because of fuchsia\u0027s arm linux servers.\n\nHopefully we didn\u0027t royally screw things over by already uploading a package without the `${platform}` suffix? ie: https://chrome-infra-packages.appspot.com/p/infra/swarm_docker_tools/+/GyzCZFF6J5dDuBOkqvrJ9Gpz4vWvH6jl12wFehgrGNoC\n\nUploaded https://chromium-review.googlesource.com/c/infra/infra/+/4361881 to add the platform.",
+      "parentUuid": "e3957709_b513d7b9",
+      "range": {
+        "startLine": 5,
+        "startChar": 4,
+        "endLine": 5,
+        "endChar": 13
+      },
+      "revId": "a53e3436b5435606e2bf6d11bdbfadb296f705c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
