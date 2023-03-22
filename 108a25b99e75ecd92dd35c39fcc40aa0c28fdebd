@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "098b8d82_1f6b49b0",
+        "filename": "go/src/infra/build/siso/reapi/exec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-22T06:49:14Z",
+      "side": 1,
+      "message": "w?",
+      "range": {
+        "startLine": 149,
+        "startChar": 26,
+        "endLine": 149,
+        "endChar": 27
+      },
+      "revId": "108a25b99e75ecd92dd35c39fcc40aa0c28fdebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0844cb2c_a8b90423",
+        "filename": "go/src/infra/build/siso/reapi/exec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-22T06:49:14Z",
+      "side": 1,
+      "message": "Use consistent \u0027cancelled\u0027 bewteen L194, L195 and L198?",
+      "range": {
+        "startLine": 195,
+        "startChar": 30,
+        "endLine": 195,
+        "endChar": 38
+      },
+      "revId": "108a25b99e75ecd92dd35c39fcc40aa0c28fdebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f62f7425_a7b8c995",
+        "filename": "go/src/infra/build/siso/reapi/exec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-22T06:49:14Z",
+      "side": 1,
+      "message": "status rather than error?",
+      "range": {
+        "startLine": 209,
+        "startChar": 38,
+        "endLine": 209,
+        "endChar": 43
+      },
+      "revId": "108a25b99e75ecd92dd35c39fcc40aa0c28fdebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
