@@ -22,6 +22,30 @@
       },
       "revId": "d9c0d33c38dcc5876b5ee91cb2c1c9a07e5369ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaa32bbc_ff09741e",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-22T08:24:22Z",
+      "side": 1,
+      "message": "I think you need to have this in `sisoMain` and pass `ctx` to `getApplication` then make this function returns that `ctx` instead of `ctx` from args?\n\n(But I\u0027m not sure that really follows https://pkg.go.dev/go.chromium.org/luci/common/cli#Application:~:text\u003dContextModificator%20takes%20a%20context%2C%20adds%20something%2C%20and%20returns%20a%20new%20one.)",
+      "parentUuid": "4b0e1e7c_e8018a80",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 36
+      },
+      "revId": "d9c0d33c38dcc5876b5ee91cb2c1c9a07e5369ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
