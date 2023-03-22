@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eae358f0_15494e09",
+        "filename": "go/src/infra/build/siso/reapi/cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-22T02:42:42Z",
+      "side": 1,
+      "message": "Move this to around L100?",
+      "revId": "385a1abea6be5d6ad7e18520a8edede453df4ca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "172c2554_ca3e17e1",
+        "filename": "go/src/infra/build/siso/reapi/cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-22T02:42:42Z",
+      "side": 1,
+      "message": "Return error from this?",
+      "revId": "385a1abea6be5d6ad7e18520a8edede453df4ca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
