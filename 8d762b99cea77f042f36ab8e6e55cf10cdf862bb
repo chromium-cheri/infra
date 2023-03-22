@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8daddb17_b0391666",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-22T06:02:59Z",
+      "side": 1,
+      "message": "Why does this need to be unset?",
+      "range": {
+        "startLine": 198,
+        "startChar": 10,
+        "endLine": 198,
+        "endChar": 28
+      },
+      "revId": "8d762b99cea77f042f36ab8e6e55cf10cdf862bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90bac524_11784f6f",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-22T06:02:59Z",
+      "side": 1,
+      "message": "I think this flag needs to be set by default, otherwise local runs tend to fail on dogfooders.",
+      "range": {
+        "startLine": 205,
+        "startChar": 19,
+        "endLine": 205,
+        "endChar": 69
+      },
+      "revId": "8d762b99cea77f042f36ab8e6e55cf10cdf862bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61c0c19b_4f780602",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-22T06:02:59Z",
+      "side": 1,
+      "message": "Maybe, better to disable file trace by default to not affect dogfooder builds?\nAlso, I think it\u0027s better to check this flag in `localexec.TraceEnabled()`.",
+      "range": {
+        "startLine": 220,
+        "startChar": 28,
+        "endLine": 220,
+        "endChar": 49
+      },
+      "revId": "8d762b99cea77f042f36ab8e6e55cf10cdf862bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad20e24d_82efdd42",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-22T06:02:59Z",
+      "side": 1,
+      "message": "Can `errors.Is(err, context.Canceled)` be true? it seems to return `err` at L249 if it\u0027s not nil.",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 39
+      },
+      "revId": "8d762b99cea77f042f36ab8e6e55cf10cdf862bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a5f6d04_1b8b6c78",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-22T06:02:59Z",
+      "side": 1,
+      "message": "Just curious why it prints log only when file trace is disabled?",
+      "range": {
+        "startLine": 260,
+        "startChar": 4,
+        "endLine": 261,
+        "endChar": 33
+      },
+      "revId": "8d762b99cea77f042f36ab8e6e55cf10cdf862bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2baa36c_66ae3c68",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-22T06:02:59Z",
+      "side": 1,
+      "message": "Is `err` always nil at this point?",
+      "range": {
+        "startLine": 264,
+        "startChar": 0,
+        "endLine": 267,
+        "endChar": 0
+      },
+      "revId": "8d762b99cea77f042f36ab8e6e55cf10cdf862bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d32e5900_c4aab5c3",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-22T06:02:59Z",
+      "side": 1,
+      "message": "just `return b.captureLocalOutputs(...)` as it doesn\u0027t do any error handling.",
+      "range": {
+        "startLine": 271,
+        "startChar": 1,
+        "endLine": 275,
+        "endChar": 11
+      },
+      "revId": "8d762b99cea77f042f36ab8e6e55cf10cdf862bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2576a0c_6ac7e9f4",
+        "filename": "go/src/infra/build/siso/execute/localexec/localexec.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-22T06:02:59Z",
+      "side": 1,
+      "message": "Isn\u0027t this just `return straceutil.Available(ctx)`?",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 63
+      },
+      "revId": "8d762b99cea77f042f36ab8e6e55cf10cdf862bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
