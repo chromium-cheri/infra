@@ -110,6 +110,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "832abf00_772006fb",
+        "filename": "go/src/infra/build/siso/execute/remoteexec/remoteexec.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-22T06:48:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3239098_a38e0ecb",
+      "range": {
+        "startLine": 80,
+        "startChar": 11,
+        "endLine": 80,
+        "endChar": 20
+      },
+      "revId": "b59bb4a1ad8fe7512d157c42968246b55b005ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbeb706f_d40aa95a",
@@ -123,6 +147,30 @@
       "writtenOn": "2023-03-22T06:39:30Z",
       "side": 1,
       "message": "Why this needs to process error case?",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 2
+      },
+      "revId": "b59bb4a1ad8fe7512d157c42968246b55b005ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84d39892_2d1a3b7f",
+        "filename": "go/src/infra/build/siso/execute/remoteexec/remoteexec.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-22T06:48:54Z",
+      "side": 1,
+      "message": "@ukai@google.com can you confirm?",
+      "parentUuid": "dbeb706f_d40aa95a",
       "range": {
         "startLine": 113,
         "startChar": 0,
@@ -169,6 +217,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5adfabe4_b17fb40c",
+        "filename": "go/src/infra/build/siso/execute/remoteexec/remoteexec.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-22T06:48:54Z",
+      "side": 1,
+      "message": "@ukai@google.com can you confirm?",
+      "parentUuid": "08aa5c9e_b7244995",
+      "revId": "b59bb4a1ad8fe7512d157c42968246b55b005ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8563505a_0b7b27aa",
         "filename": "go/src/infra/build/siso/execute/remoteexec/remoteexec.go",
         "patchSetId": 8
@@ -180,6 +246,24 @@
       "writtenOn": "2023-03-22T06:39:30Z",
       "side": 1,
       "message": "ditto",
+      "revId": "b59bb4a1ad8fe7512d157c42968246b55b005ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b06a045b_371e1132",
+        "filename": "go/src/infra/build/siso/execute/remoteexec/remoteexec.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-22T06:48:54Z",
+      "side": 1,
+      "message": "@ukai@google.com can you confirm?",
+      "parentUuid": "8563505a_0b7b27aa",
       "revId": "b59bb4a1ad8fe7512d157c42968246b55b005ccc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
