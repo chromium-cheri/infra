@@ -23,6 +23,102 @@
       },
       "revId": "6c29ffcf321d5da418f1443c480157d00e7d6d33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "088a2264_8f473043",
+        "filename": "go/src/infra/build/siso/execute/remoteexec/remoteexec.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-22T06:19:02Z",
+      "side": 1,
+      "message": "\u003e Error return value of `(io.Writer).Write` is not checked\n\n`bytes.Buffer` returns always nil at `Write()`.",
+      "parentUuid": "39ac86d0_c0b2153b",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 0
+      },
+      "revId": "6c29ffcf321d5da418f1443c480157d00e7d6d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3af13647_845e09fd",
+        "filename": "go/src/infra/build/siso/execute/remoteexec/remoteexec.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-22T06:19:02Z",
+      "side": 1,
+      "message": "\u003e Error return value of `w.Write` is not checked\n\n`bytes.Buffer` returns always nil at `Write()`.",
+      "parentUuid": "e404ed3f_f80ac179",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 0
+      },
+      "revId": "6c29ffcf321d5da418f1443c480157d00e7d6d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6f6b240_9a21809b",
+        "filename": "go/src/infra/build/siso/execute/remoteexec/remoteexec.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-22T06:19:02Z",
+      "side": 1,
+      "message": "\u003e Error return value of `w.Write` is not checked\n\n`bytes.Buffer` returns always nil at `Write()`.",
+      "parentUuid": "79428163_00938ba2",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 0
+      },
+      "revId": "6c29ffcf321d5da418f1443c480157d00e7d6d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3becb98f_72f113d1",
+        "filename": "go/src/infra/build/siso/execute/remoteexec/remoteexec.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-22T06:19:02Z",
+      "side": 1,
+      "message": "\u003e Error return value of `w.Write` is not checked\n\n`bytes.Buffer` returns always nil at `Write()`.",
+      "parentUuid": "060309a3_f3db6733",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 0
+      },
+      "revId": "6c29ffcf321d5da418f1443c480157d00e7d6d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
