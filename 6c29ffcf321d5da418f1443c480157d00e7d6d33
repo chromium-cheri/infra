@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51b16a02_fa929dfc",
+        "filename": "go/src/infra/build/siso/execute/remoteexec/remoteexec.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-22T06:06:20Z",
+      "side": 1,
+      "message": "\u003e Error return value of `cmd.HashFS.Update` is not checked\n\nDone",
+      "parentUuid": "358b40bb_4555b9bf",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 0
+      },
+      "revId": "6c29ffcf321d5da418f1443c480157d00e7d6d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
