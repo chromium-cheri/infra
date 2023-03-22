@@ -16,6 +16,24 @@
       "message": "Could you have more explanation what CasheStore does?",
       "revId": "dbb0dca4d5d187ef06a0a364feb2a9229b744216",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b173eb60_1453da50",
+        "filename": "go/src/infra/build/siso/reapi/cache.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-03-22T07:23:53Z",
+      "side": 1,
+      "message": "What about: \"CacheStore provides a thin wrapper around REAPI\u0027s CAS and ByteStream APIs that makes it easy get action results and download / upload blobs.\"?\n\nI think Junji is about to be OOO and has enabled Auto-Submit, so we can find a good comment for this, we could submit this CL and send a follow-up with this comment.",
+      "parentUuid": "d2dd030b_68b50ab5",
+      "revId": "dbb0dca4d5d187ef06a0a364feb2a9229b744216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
