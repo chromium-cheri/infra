@@ -41,6 +41,8 @@ message CreateVmInstanceRequest {
 
 // Request for the InstanceApi.Cleanup endpoint.
 message CleanupVmInstancesRequest {
+  // Configuration of the backend to cleanup the instance.
+  Config config = 2;
   // Instances with matching tags will be cleaned up.
   map<string, string> tag_filters = 1;
 }
