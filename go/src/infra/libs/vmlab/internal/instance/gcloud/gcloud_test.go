@@ -20,11 +20,12 @@ func (c fakeRandomGenerator) GetRandHex(l int) (string, error) {
 	return "aaaaaa", nil
 }
 
-type instanceCreateSuccessCommander struct {
+type mockCommander struct {
 	Commands *[][]string
+	Outputs  *[][]byte
 }
 
-func (c instanceCreateSuccessCommander) GetCommandOutput(command string, args ...string) ([]byte, error) {
+func (c mockCommander) GetCommandOutput(command string, args ...string) ([]byte, error) {
 	// Unused field are deleted.
 	if c.Commands != nil {
 		thisCommand := []string{}
@@ -32,7 +33,12 @@ func (c instanceCreateSuccessCommander) GetCommandOutput(command string, args ..
 		thisCommand = append(thisCommand, args...)
 		*c.Commands = append(*c.Commands, thisCommand)
 	}
-	return []byte(`
+	CurrentOutput := (*c.Outputs)[0]
+	(*c.Outputs) = (*c.Outputs)[1:]
+	return CurrentOutput, nil
+}
+
+var CREATE_SUCCESS_OUTPUT = []byte(`
 [
   {
     "networkInterfaces": [
@@ -47,13 +53,17 @@ func (c instanceCreateSuccessCommander) GetCommandOutput(command string, args ..
     ]
   }
 ]
-`), nil
-}
+`)
+
+var EMPTY_OUTPUT = []byte(``)
 
 func TestCreateWithPublicIpAddress(t *testing.T) {
 	gcloud, _ := New()
-	mockExecCommand := instanceCreateSuccessCommander{
+	mockExecCommand := mockCommander{
 		Commands: &[][]string{},
+		Outputs: &[][]byte{
+			CREATE_SUCCESS_OUTPUT,
+		},
 	}
 	execCommand = mockExecCommand
 	random = fakeRandomGenerator{}
@@ -99,8 +109,11 @@ func TestCreateWithPublicIpAddress(t *testing.T) {
 
 func TestCreateWithInternalIpAddress(t *testing.T) {
 	gcloud, _ := New()
-	mockExecCommand := instanceCreateSuccessCommander{
+	mockExecCommand := mockCommander{
 		Commands: &[][]string{},
+		Outputs: &[][]byte{
+			CREATE_SUCCESS_OUTPUT,
+		},
 	}
 	execCommand = mockExecCommand
 	random = fakeRandomGenerator{}
@@ -147,8 +160,11 @@ func TestCreateWithInternalIpAddress(t *testing.T) {
 
 func TestCreateWithTags(t *testing.T) {
 	gcloud, _ := New()
-	mockExecCommand := instanceCreateSuccessCommander{
+	mockExecCommand := mockCommander{
 		Commands: &[][]string{},
+		Outputs: &[][]byte{
+			CREATE_SUCCESS_OUTPUT,
+		},
 	}
 	execCommand = mockExecCommand
 	random = fakeRandomGenerator{}
@@ -232,9 +248,9 @@ func TestDeleteMissingZone(t *testing.T) {
 
 func TestDelete(t *testing.T) {
 	gcloud, _ := New()
-	// TODO(mingkong): consider to rename the mock
-	mockExecCommand := instanceCreateSuccessCommander{
+	mockExecCommand := mockCommander{
 		Commands: &[][]string{},
+		Outputs:  &[][]byte{EMPTY_OUTPUT},
 	}
 	execCommand = mockExecCommand
 	err := gcloud.Delete(
@@ -256,6 +272,58 @@ func TestDelete(t *testing.T) {
 		"gcloud", "compute", "instances", "delete", "instance1",
 		"--project=vmlab-project", "--zone=us-west-2", "--quiet"}
 	if diff := cmp.Diff(*mockExecCommand.Commands, [][]string{expectedCommand}); diff != "" {
+		t.Errorf("Executed wrong command: %v", diff)
+	}
+}
+
+func TestCleanup(t *testing.T) {
+	gcloud, _ := New()
+	mockExecCommand := mockCommander{
+		Commands: &[][]string{},
+		Outputs: &[][]byte{
+			[]byte(`gcetest-1
+gcetest-3
+`), EMPTY_OUTPUT, EMPTY_OUTPUT,
+		},
+	}
+	execCommand = mockExecCommand
+	err := gcloud.Cleanup(
+		&api.CleanupVmInstancesRequest{
+			Config: &api.Config{
+				Backend: &api.Config_GcloudBackend{
+					GcloudBackend: &api.Config_GCloudBackend{
+						Project:        "vmlab-project",
+						Zone:           "us-west-2",
+						MachineType:    "n2-standard-4",
+						InstancePrefix: "gcetest-",
+					},
+				},
+			},
+			TagFilters: map[string]string{
+				"swarming-bot": "vm-bot-1",
+				"label-model":  "betty",
+			},
+		})
+	if err != nil {
+		t.Errorf("Error: %v", err)
+	}
+	expectedCommands := [][]string{
+		// List Commands
+		{
+			"gcloud", "compute", "instances", "list",
+			"--project=vmlab-project", "--filter", "name~^gcetest-.* labels.label-model=betty labels.swarming-bot=vm-bot-1", "--format", "value('name')"},
+		// Delete First Result
+		{
+			"gcloud", "compute", "instances", "delete", "gcetest-1",
+			"--project=vmlab-project", "--zone=us-west-2", "--quiet",
+		},
+		// Delete Second Result
+		{
+			"gcloud", "compute", "instances", "delete", "gcetest-3",
+			"--project=vmlab-project", "--zone=us-west-2", "--quiet",
+		},
+	}
+	if diff := cmp.Diff(*mockExecCommand.Commands, expectedCommands); diff != "" {
 		t.Errorf("Executed wrong command: %v", diff)
 	}
 }

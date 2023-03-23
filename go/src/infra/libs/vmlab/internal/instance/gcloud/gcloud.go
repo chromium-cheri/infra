@@ -74,12 +74,15 @@ func (c realRandomGenerator) GetRandHex(l int) (string, error) {
 var execCommand commander = realCommander{}
 var random randomGenerator = realRandomGenerator{}
 
+var TAG_KEY_FORMAT = regexp.MustCompile(`[a-z][a-z\-_0-9]*`)
+var TAG_VALUE_FORMAT = regexp.MustCompile(`[a-z\-_0-9]+`)
+
 // New constructs a new api.InstanceApi with gcloud backend.
 func New() (api.InstanceApi, error) {
 	return &gcloudInstanceApi{}, nil
 }
 
-func checkGCloudConfig(gcloudConfig *api.Config_GCloudBackend) error {
+func checkGCloudConfig(gcloudConfig *api.Config_GCloudBackend, checkImage bool) error {
 	if gcloudConfig.GetProject() == "" {
 		return errors.New("project must be set")
 	}
@@ -92,12 +95,17 @@ func checkGCloudConfig(gcloudConfig *api.Config_GCloudBackend) error {
 	if gcloudConfig.GetInstancePrefix() == "" {
 		return errors.New("instance prefix must be set")
 	}
+
+	if !checkImage {
+		return nil
+	}
 	if gcloudConfig.GetImage().GetName() == "" {
 		return errors.New("image name must be set")
 	}
 	if gcloudConfig.GetImage().GetProject() == "" {
 		return errors.New("image project must be set")
 	}
+
 	return nil
 }
 
@@ -106,17 +114,15 @@ func (g *gcloudInstanceApi) Create(req *api.CreateVmInstanceRequest) (*api.VmIns
 	if gcloudConfig == nil {
 		return nil, fmt.Errorf("invalid argument: bad backend: want gcloud, got %v", req.GetConfig())
 	}
-	if err := checkGCloudConfig(gcloudConfig); err != nil {
+	if err := checkGCloudConfig(gcloudConfig, true); err != nil {
 		return nil, fmt.Errorf("invalid config argument: %w", err)
 	}
-	tagKeyFormat := regexp.MustCompile(`[a-z][a-z\-_0-9]*`)
-	tagValueFormat := regexp.MustCompile(`[a-z\-_0-9]+`)
 	tagsToSet := []string{}
 	for tagKey, tagValue := range req.Tags {
-		if !tagKeyFormat.MatchString(tagKey) {
+		if !TAG_KEY_FORMAT.MatchString(tagKey) {
 			return nil, fmt.Errorf("Tag key doesn't match format: %v", tagKey)
 		}
-		if !tagValueFormat.MatchString(tagValue) {
+		if !TAG_VALUE_FORMAT.MatchString(tagValue) {
 			return nil, fmt.Errorf("Tag value doesn't match format: %v", tagValue)
 		}
 		tagsToSet = append(tagsToSet, tagKey+"="+tagValue)
@@ -207,5 +213,57 @@ func (g *gcloudInstanceApi) Delete(ins *api.VmInstance) error {
 }
 
 func (g *gcloudInstanceApi) Cleanup(req *api.CleanupVmInstancesRequest) error {
-	return errors.New("not implemented")
+	gcloudConfig := req.GetConfig().GetGcloudBackend()
+	if gcloudConfig == nil {
+		return fmt.Errorf("invalid argument: bad backend: want gcloud, got %v", req.GetConfig())
+	}
+	if err := checkGCloudConfig(gcloudConfig, false); err != nil {
+		return fmt.Errorf("invalid config argument: %w", err)
+	}
+
+	filters := []string{}
+	for tagKey, tagValue := range req.TagFilters {
+		if !TAG_KEY_FORMAT.MatchString(tagKey) {
+			return fmt.Errorf("Tag key doesn't match format: %v", tagKey)
+		}
+		if !TAG_VALUE_FORMAT.MatchString(tagValue) {
+			return fmt.Errorf("Tag value doesn't match format: %v", tagValue)
+		}
+		filters = append(filters, "labels."+tagKey+"="+tagValue)
+	}
+	sort.Strings(filters)
+	filters = append([]string{"name~^" + gcloudConfig.GetInstancePrefix() + ".*"}, filters...)
+
+	gcloudListArgs := []string{}
+	gcloudListArgs = append(gcloudListArgs, "compute", "instances", "list",
+		"--project="+gcloudConfig.GetProject(),
+		"--filter", strings.Join(filters, " "), "--format", "value('name')")
+	listOuts, err := execCommand.GetCommandOutput("gcloud", gcloudListArgs...)
+	if err != nil {
+		return fmt.Errorf("failed to search instances: %v", extractErrorMessage(err))
+	}
+
+	deleteSuccess := []string{}
+	deleteFailure := []string{}
+	for _, instanceNameToDelete := range strings.Split(string(listOuts), "\n") {
+		instanceNameToDelete = strings.TrimSuffix(instanceNameToDelete, "\n")
+		if len(instanceNameToDelete) == 0 {
+			continue
+		}
+		instanceToDelete := api.VmInstance{
+			Name:   instanceNameToDelete,
+			Config: req.GetConfig(),
+		}
+		if err := g.Delete(&instanceToDelete); err != nil {
+			deleteFailure = append(deleteFailure, fmt.Sprintf("Failed to delete %s, %v", instanceNameToDelete, err))
+		} else {
+			deleteSuccess = append(deleteSuccess, instanceNameToDelete)
+		}
+	}
+
+	if len(deleteFailure) > 0 {
+		return errors.New("Some instances failed to delete:\n" + strings.Join(deleteFailure, "\n"))
+	}
+
+	return nil
 }
