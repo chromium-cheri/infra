@@ -40,18 +40,31 @@ PROPERTIES = {
 def RunSteps(api, go_version_variant, run_lint):
   cl = api.buildbucket.build.input.gerrit_changes[0]
   project = cl.project
-  assert project in ('infra/infra', 'infra/infra_internal'), (
-      'unknown project: "%s"' % project)
+  assert project in ('infra/infra', 'infra/infra_internal',
+                     'infra/infra_superproject'), ('unknown project: "%s"' %
+                                                   project)
+
   patch_root = project.split('/')[-1]
   internal = (patch_root == 'infra_internal')
+  config_name = patch_root
+  if patch_root == 'infra_superproject':
+    patch_root = '.'
 
   co = api.infra_checkout.checkout(
-      gclient_config_name=patch_root, patch_root=patch_root,
+      gclient_config_name=config_name, patch_root=patch_root,
       internal=internal,
       generate_env_with_system_python=True,
       go_version_variant=go_version_variant)
   co.commit_change()
   co.gclient_runhooks()
+
+  #api.step.empty('start', step_text=api.path['start_dir'])
+  #with api.context(cwd=api.path['start_dir']):
+  #  api.step('wtf', ['ls'])
+
+  #api.step.empty('checkout', step_text=api.path['start_dir'])
+  #with api.context(cwd=api.path['checkout']):
+  #  api.step('wtf (checkout)', ['ls'])
 
   if run_lint:
     with api.context(
@@ -74,8 +87,19 @@ def RunSteps(api, go_version_variant, run_lint):
   if not is_pure_go_change:
     with api.step.defer_results():
       if api.platform.arch != 'arm':
-        with api.context(cwd=co.path.join(patch_root)):
-          api.step('python tests', ['python3', 'test.py', 'test', '--verbose'])
+
+        if config_name == 'infra_superproject':
+          with api.context(cwd=co.path.join(patch_root, 'infra')):
+            api.step('python tests (infra)',
+                     ['python3', 'test.py', 'test', '--verbose'])
+          with api.context(cwd=co.path.join(patch_root, 'infra_internal')):
+            api.step('python tests (infra_internal)',
+                     ['python3', 'test.py', 'test', '--verbose'])
+        else:
+          with api.context(cwd=co.path.join(patch_root)):
+            api.step('python tests',
+                     ['python3', 'test.py', 'test', '--verbose'])
+
         if internal and (api.platform.is_linux or api.platform.is_mac) and any(
             f.startswith('appengine/chromiumdash') for f in files):
           cwd = api.path['checkout'].join('appengine', 'chromiumdash')
