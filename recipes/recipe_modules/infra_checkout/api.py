@@ -104,7 +104,10 @@ class InfraCheckoutApi(recipe_api.RecipeApi):
 
       def commit_change(self):
         assert patch_root
-        with self.m.context(cwd=path.join(patch_root)):
+        cwd = path
+        if patch_root != '.':
+          cwd = path.join(patch_root)
+        with self.m.context(cwd=cwd):
           self.m.git(
               '-c', 'user.email=commit-bot@chromium.org',
               '-c', 'user.name=The Commit Bot',
@@ -127,7 +130,10 @@ class InfraCheckoutApi(recipe_api.RecipeApi):
         git_args = ['diff', '--name-only', 'HEAD~', 'HEAD']
         if diff_filter:
           git_args.extend(['--diff-filter', diff_filter])
-        with self.m.context(cwd=path.join(patch_root)):
+        cwd = path
+        if patch_root != '.':
+          cwd = path.join(patch_root)
+        with self.m.context(cwd=cwd):
           result = self.m.git(
               *git_args,
               name='get change list',
