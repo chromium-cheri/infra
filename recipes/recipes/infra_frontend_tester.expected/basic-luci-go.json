@@ -2,6 +2,33 @@
   {
     "cmd": [
       "vpython3",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[CACHE]/builder"
+    ],
+    "infra_step": true,
+    "luci_context": {
+      "realm": {
+        "name": "infra/luci/luci-go:try"
+      },
+      "resultdb": {
+        "current_invocation": {
+          "name": "invocations/build:8945511751514863184",
+          "update_token": "token"
+        },
+        "hostname": "rdbhost"
+      }
+    },
+    "name": "ensure builder dir"
+  },
+  {
+    "cmd": [
+      "vpython3",
       "RECIPE_REPO[depot_tools]/gerrit_client.py",
       "changes",
       "--host",
@@ -17,6 +44,7 @@
       "-o",
       "DOWNLOAD_COMMANDS"
     ],
+    "cwd": "[CACHE]/builder",
     "env": {
       "PATH": "<PATH>:RECIPE_REPO[depot_tools]"
     },
@@ -79,6 +107,7 @@
       "--refs",
       "refs/heads/main"
     ],
+    "cwd": "[CACHE]/builder",
     "env": {
       "DEPOT_TOOLS_REPORT_BUILD": "infra/luci/luci-go/try/builder/8945511751514863184",
       "GIT_HTTP_LOW_SPEED_LIMIT": "102400",
@@ -162,7 +191,7 @@
       "RECIPE_REPO[depot_tools]/gclient.py",
       "runhooks"
     ],
-    "cwd": "[START_DIR]/infra",
+    "cwd": "[CACHE]/builder",
     "env": {
       "DEPOT_TOOLS_REPORT_BUILD": "infra/luci/luci-go/try/builder/8945511751514863184"
     },
@@ -230,7 +259,7 @@
       "npm",
       "ci"
     ],
-    "cwd": "[START_DIR]/infra/go/src/go.chromium.org/luci/analysis/frontend/ui",
+    "cwd": "[CACHE]/builder/infra/go/src/go.chromium.org/luci/analysis/frontend/ui",
     "env": {
       "PATH": "[START_DIR]/packages/bin:<PATH>"
     },
@@ -254,7 +283,7 @@
       "run",
       "test"
     ],
-    "cwd": "[START_DIR]/infra/go/src/go.chromium.org/luci/analysis/frontend/ui",
+    "cwd": "[CACHE]/builder/infra/go/src/go.chromium.org/luci/analysis/frontend/ui",
     "env": {
       "PATH": "[START_DIR]/packages/bin:<PATH>"
     },
@@ -277,7 +306,7 @@
       "npm",
       "ci"
     ],
-    "cwd": "[START_DIR]/infra/go/src/go.chromium.org/luci/bisection/frontend/ui",
+    "cwd": "[CACHE]/builder/infra/go/src/go.chromium.org/luci/bisection/frontend/ui",
     "env": {
       "PATH": "[START_DIR]/packages/bin:<PATH>"
     },
@@ -301,7 +330,7 @@
       "run",
       "test"
     ],
-    "cwd": "[START_DIR]/infra/go/src/go.chromium.org/luci/bisection/frontend/ui",
+    "cwd": "[CACHE]/builder/infra/go/src/go.chromium.org/luci/bisection/frontend/ui",
     "env": {
       "PATH": "[START_DIR]/packages/bin:<PATH>"
     },
@@ -324,7 +353,7 @@
       "npm",
       "ci"
     ],
-    "cwd": "[START_DIR]/infra/go/src/go.chromium.org/luci/milo/ui",
+    "cwd": "[CACHE]/builder/infra/go/src/go.chromium.org/luci/milo/ui",
     "env": {
       "PATH": "[START_DIR]/packages/bin:<PATH>"
     },
@@ -348,7 +377,7 @@
       "run",
       "test"
     ],
-    "cwd": "[START_DIR]/infra/go/src/go.chromium.org/luci/milo/ui",
+    "cwd": "[CACHE]/builder/infra/go/src/go.chromium.org/luci/milo/ui",
     "env": {
       "PATH": "[START_DIR]/packages/bin:<PATH>"
     },
