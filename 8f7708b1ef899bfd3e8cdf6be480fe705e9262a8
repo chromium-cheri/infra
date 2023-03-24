@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42d5adae_f90abed1",
+        "filename": "go/src/infra/appengine/test-resources/api/service.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-03-24T20:22:00Z",
+      "side": 1,
+      "message": "Done. Also there is a timestamp type but I can\u0027t find a date type",
+      "parentUuid": "8f9c5430_c958f412",
+      "revId": "8f7708b1ef899bfd3e8cdf6be480fe705e9262a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bf1a276_909f7a26",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-03-21T19:25:22Z",
       "side": 1,
       "message": "Seems strange to read this every time instead of just reading it on init and keeping it in memory.",
+      "revId": "8f7708b1ef899bfd3e8cdf6be480fe705e9262a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b72bbe2_014e8ac2",
+        "filename": "go/src/infra/appengine/test-resources/internal/datasources/client.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-03-24T20:22:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bf1a276_909f7a26",
       "revId": "8f7708b1ef899bfd3e8cdf6be480fe705e9262a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea12f9c1_97a0f35e",
+        "filename": "go/src/infra/appengine/test-resources/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-03-24T20:22:00Z",
+      "side": 1,
+      "message": "Done. I think I still need an anonymous function here to get the testResourcesServer reference though",
+      "parentUuid": "b0a83d7a_177ba3af",
+      "revId": "8f7708b1ef899bfd3e8cdf6be480fe705e9262a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "535cfad8_f5c44e40",
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0c8e615_79712b81",
+        "filename": "go/src/infra/appengine/test-resources/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-03-24T20:22:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "535cfad8_f5c44e40",
+      "revId": "8f7708b1ef899bfd3e8cdf6be480fe705e9262a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2aee4cb2_b7d158ed",
@@ -99,6 +171,24 @@
       "writtenOn": "2023-03-21T19:25:22Z",
       "side": 1,
       "message": "We should probably start with some basic tests for each service method.",
+      "revId": "8f7708b1ef899bfd3e8cdf6be480fe705e9262a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acecfa20_42b02c36",
+        "filename": "go/src/infra/appengine/test-resources/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-03-24T20:22:00Z",
+      "side": 1,
+      "message": "I\u0027m trying to find an example of unit testing with this bigquery client and I\u0027m not finding anything. I can create a fascade of the bigquery.Client and bigquery.Query types and interact with those instead but I don\u0027t think that\u0027s going to add a lot of complexity and I would ultimately just be checking that the query contains substrings I know it has without being able to verify the logic of those queries like an expectations test. Do you have any examples or suggestions for testing testing here? Might be a good question for Vadim",
+      "parentUuid": "2aee4cb2_b7d158ed",
       "revId": "8f7708b1ef899bfd3e8cdf6be480fe705e9262a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
