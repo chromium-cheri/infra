@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55ab27be_6c726e9a",
+        "filename": "go/src/infra/build/siso/build/mtimecheck.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-24T08:48:24Z",
+      "side": 1,
+      "message": "import these in 3rd block?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 30
+      },
+      "revId": "4b9950b47ee172c638de243f4f46a25e9cd3fd7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "306d3dd0_e96b6b31",
+        "filename": "go/src/infra/build/siso/build/mtimecheck.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-24T08:48:24Z",
+      "side": 1,
+      "message": "w?",
+      "range": {
+        "startLine": 112,
+        "startChar": 50,
+        "endLine": 112,
+        "endChar": 51
+      },
+      "revId": "4b9950b47ee172c638de243f4f46a25e9cd3fd7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
