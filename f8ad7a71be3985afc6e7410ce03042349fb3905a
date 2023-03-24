@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36be4c59_bc495798",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-24T09:20:56Z",
+      "side": 1,
+      "message": "What is skipped?",
+      "range": {
+        "startLine": 82,
+        "startChar": 18,
+        "endLine": 82,
+        "endChar": 25
+      },
+      "revId": "f8ad7a71be3985afc6e7410ce03042349fb3905a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2365329e_aacb4fb3",
+        "filename": "go/src/infra/build/siso/build/mtimecheck.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-24T09:20:56Z",
+      "side": 1,
+      "message": "What is the meaning of returned value?",
+      "revId": "f8ad7a71be3985afc6e7410ce03042349fb3905a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
