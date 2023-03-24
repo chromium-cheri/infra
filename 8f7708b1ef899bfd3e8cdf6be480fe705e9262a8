@@ -191,6 +191,24 @@
       "parentUuid": "2aee4cb2_b7d158ed",
       "revId": "8f7708b1ef899bfd3e8cdf6be480fe705e9262a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52d9485b_19882efe",
+        "filename": "go/src/infra/appengine/test-resources/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-03-24T21:53:27Z",
+      "side": 1,
+      "message": "I think the test here would actually be to mock out testmetrics.Client, and then test the testResourcesServer.* methods to make sure that they make the proper invocations to testmetrics.Client.\n\nIt\u0027s kinda silly because it\u0027s mostly pass-through, but down the line they may not be pass-through methods. It\u0027s also nice to start with tests in place, so that people are encouraged to add tests.\n\nAgree with asking Vadim.",
+      "parentUuid": "acecfa20_42b02c36",
+      "revId": "8f7708b1ef899bfd3e8cdf6be480fe705e9262a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

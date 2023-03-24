@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0181dd4_6fbffed7",
+        "filename": "go/src/infra/appengine/test-resources/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-03-24T21:53:27Z",
+      "side": 1,
+      "message": "Can you give it stats.updateDailySummary?",
+      "revId": "b7934f20a9578c985ac972f57dd4db346d799853",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
