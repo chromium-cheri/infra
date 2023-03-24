@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81de4066_6fc38f6d",
+        "filename": "recipes/recipes/infra_frontend_tester.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-24T23:56:34Z",
+      "side": 1,
+      "message": "This seems to be a new behavior. was it a bug before that checkout is NOT done in $cache/builder directory?",
+      "range": {
+        "startLine": 33,
+        "startChar": 27,
+        "endLine": 33,
+        "endChar": 42
+      },
+      "revId": "e045cb31ea57c34570a1666a1df3bb04c6baeb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
