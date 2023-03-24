@@ -70,6 +70,24 @@
       "parentUuid": "351fcd02_f55f408f",
       "revId": "f496cf1efbeffb68a58048ae7bf7349cfdc63851",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "635aa359_3bf359be",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-24T06:45:48Z",
+      "side": 1,
+      "message": "Why not return entry for given file path then?",
+      "parentUuid": "012177f4_903231f7",
+      "revId": "f496cf1efbeffb68a58048ae7bf7349cfdc63851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
