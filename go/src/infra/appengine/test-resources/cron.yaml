@@ -1,0 +1,4 @@
+cron:
+- description: "daily summary job"
+  url: /test_resources.Stats/update
+  schedule: every day 01:00
