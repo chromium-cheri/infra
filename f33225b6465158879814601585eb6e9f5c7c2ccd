@@ -144,6 +144,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d927e2bc_04d2072b",
+        "filename": "go/src/infra/build/siso/build/buildconfig/encoding.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-24T06:09:26Z",
+      "side": 1,
+      "message": "let\u0027s land this and fix later if needed.",
+      "parentUuid": "cbdaf37b_c65f9661",
+      "range": {
+        "startLine": 5,
+        "startChar": 7,
+        "endLine": 5,
+        "endChar": 21
+      },
+      "revId": "f33225b6465158879814601585eb6e9f5c7c2ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af6fcbe0_1f89a23d",
