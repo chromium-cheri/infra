@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e908f28a_b0f9540b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576012
+      },
+      "writtenOn": "2023-03-24T19:25:09Z",
+      "side": 1,
+      "message": "Is it possible the give the file a new prefix so we have 1 stale copy of the kzip with the old corpus name and 1 copy of the kzip with the new corpus name. That would help during the transition to make rollbacks and rollforwards easier.\n\nSomething like \u0027chromium_kythe-(\\w+)\\.kzip$\u0027 for the old kzip and \u0027chromium_cs_kythe-(\\w+)\\.kzip$\u0027 for the new kzip?",
+      "revId": "5c05d8b5ab8727470979b1e43afe671390577b4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
