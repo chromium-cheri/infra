@@ -34,6 +34,24 @@
       "parentUuid": "dca81a94_d65f3f96",
       "revId": "f496cf1efbeffb68a58048ae7bf7349cfdc63851",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "351fcd02_f55f408f",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-24T05:58:43Z",
+      "side": 1,
+      "message": "If this found directory from \u0027b\u0027, it means the entry returned from that is for \u0027/b\u0027 instead of \u0027/b/s/w/ir/cache/builder/src\u0027?",
+      "parentUuid": "97aade22_495c00b4",
+      "revId": "f496cf1efbeffb68a58048ae7bf7349cfdc63851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
