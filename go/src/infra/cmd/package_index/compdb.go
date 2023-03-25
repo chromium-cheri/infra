@@ -162,7 +162,7 @@ func getClangFiles(ctx context.Context, filepathsSet *ConcurrentSet,
 
 		// We should not package builtin clang header files, see
 		// crbug.com/513826
-		if strings.Contains(fname, "third_party/llvm-build") {
+		if strings.Contains(fname, "third_party/llvm-build") || strings.Contains(fname, "third_party/rust-toolchain") {
 			continue
 		}
 		files = append(files, fname)
@@ -271,7 +271,7 @@ func getClangUnit(ctx context.Context, clangInfo *clangUnitInfo, rootPath, outDi
 		fname := strings.TrimSpace(scanner.Text())
 		// We should not package builtin clang header files, see
 		// crbug.com/513826
-		if strings.Contains(fname, "third_party/llvm-build") {
+		if strings.Contains(fname, "third_party/llvm-build") || strings.Contains(fname, "third_party/rust-toolchain") {
 			continue
 		}
 
