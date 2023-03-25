@@ -209,6 +209,24 @@
       "parentUuid": "acecfa20_42b02c36",
       "revId": "8f7708b1ef899bfd3e8cdf6be480fe705e9262a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0881ac9f_ed6dc9be",
+        "filename": "go/src/infra/appengine/test-resources/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-03-25T00:16:57Z",
+      "side": 1,
+      "message": "Ah ok makes sense. Vadim, do you have any advice on handling unit tests around the BigQuery module? (also could you review the CL more generally?)",
+      "parentUuid": "52d9485b_19882efe",
+      "revId": "8f7708b1ef899bfd3e8cdf6be480fe705e9262a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
