@@ -708,9 +708,6 @@ class ProcessCodeCoverageData(BaseHandler):
         logging.info("Bypassing the check" + " as %s is not in allowlist",
                      author_email)
         return
-      url = 'https://%s/changes/%d/revisions/%d/review' % (
-          patch.host, patch.change, patch.patchset)
-      headers = {'Content-Type': 'application/json; charset=UTF-8'}
       # Block CL only some files have low coverage
       low_coverage_culprit_files = self._GetLowCoverageCulpritFiles(entity)
 
@@ -750,6 +747,20 @@ class ProcessCodeCoverageData(BaseHandler):
                      patch.change, patch.patchset)
         logging.info("low_coverage_culprit_files = %r",
                      low_coverage_culprit_files)
+        taskqueue.add(
+            name='%s-%d-%d' %
+            (patch.host.replace('.', '_'), patch.change, patch.patchset),
+            queue_name=constants.POSTREVIEW_REQUEST_QUEUE,
+            target=constants.CODE_COVERAGE_REFERENCED_COVERAGE_WORKER,
+            payload=json.dumps({
+                'host': patch.host,
+                'change': patch.change,
+                'patchset': patch.patchset,
+                'data': data
+            }),
+            url='/coverage/task/low-coverage-blocking',
+            transactional=True)
+
       else:
         _UpdateBlockingStatus(BlockingStatus.VERDICT_NOT_BLOCK)
         data = {
@@ -761,7 +772,19 @@ class ProcessCodeCoverageData(BaseHandler):
         logging.info(('Adding CodeCoverage+1 label for '
                       'project %s, change %d,  patchset %d'), patch.project,
                      patch.change, patch.patchset)
-      FinditHttpClient().Post(url, json.dumps(data), headers=headers)
+        taskqueue.add(
+            name='%s-%d-%d' %
+            (patch.host.replace('.', '_'), patch.change, patch.patchset),
+            queue_name=constants.POSTREVIEW_REQUEST_QUEUE,
+            target=constants.CODE_COVERAGE_REFERENCED_COVERAGE_WORKER,
+            payload=json.dumps({
+                'host': patch.host,
+                'change': patch.change,
+                'patchset': patch.patchset,
+                'data': data
+            }),
+            url='/coverage/task/low-coverage-blocking',
+            transactional=True)
 
   @ndb.transactional
   def _UpdateBlockingLowCoverageTracker(self,
