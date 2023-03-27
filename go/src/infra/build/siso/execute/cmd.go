@@ -547,3 +547,9 @@ type ExitError struct {
 func (e ExitError) Error() string {
 	return fmt.Sprintf("exit=%d", e.ExitCode)
 }
+
+// ResultFromEntries updates result from entries.
+func ResultFromEntries(result *rpb.ActionResult, entries []merkletree.Entry) {
+	// TODO(b/266518906): implement this.
+	log.Fatal("execute.ResultFromEntries: not implemented")
+}
