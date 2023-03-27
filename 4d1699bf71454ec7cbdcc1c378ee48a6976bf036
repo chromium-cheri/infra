@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3937133d_d8b1ba5c",
+        "filename": "go/src/infra/appengine/test-resources/api/service.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-03-27T19:14:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83121ecc_5211feb7",
+      "revId": "4d1699bf71454ec7cbdcc1c378ee48a6976bf036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43b52067_9f1b8ec2",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-03-27T17:23:34Z",
       "side": 1,
       "message": "Generally interfaces are defined in the consumer. Thus, you want to create the interface (and mock) in the main package.\n\nSee: https://github.com/golang/go/wiki/CodeReviewComments#interfaces",
+      "revId": "4d1699bf71454ec7cbdcc1c378ee48a6976bf036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fb9b35f_2e915040",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/client.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-03-27T19:14:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43b52067_9f1b8ec2",
       "revId": "4d1699bf71454ec7cbdcc1c378ee48a6976bf036",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a5375cb_79e763bb",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/client.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-03-27T19:14:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba51ed41_8386b110",
+      "revId": "4d1699bf71454ec7cbdcc1c378ee48a6976bf036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33725808_7bf3c853",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0c1d52a_6688bb26",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/client.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-03-27T19:14:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33725808_7bf3c853",
+      "revId": "4d1699bf71454ec7cbdcc1c378ee48a6976bf036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "576edc33_9bec19c1",
@@ -82,6 +154,24 @@
       "writtenOn": "2023-03-27T17:23:34Z",
       "side": 1,
       "message": "Should this take a date range instead of a singular date?\n\nAlso, what exactly is partition_time? Is it just ingestion time?",
+      "revId": "4d1699bf71454ec7cbdcc1c378ee48a6976bf036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75b4f4d8_f5646a0d",
+        "filename": "go/src/infra/appengine/test-resources/sql/update_test_metrics.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-03-27T19:14:09Z",
+      "side": 1,
+      "message": "I think we want to keep this a singular date. Flake for instance could be different depending on the date range so considering a day at a time will make us more resilient. We might need to change how we consider a test flake (maybe we just start looking at t.exonerated) for this reason. I also figure if the back fill fails mid-way for whatever reason we don\u0027t need to run the whole backfill again if some days succeeded.\n\nFrom the attempts table\u0027s description: \"This is a pseudo column that contains the UTC day that the partitioned data was loaded.\"",
+      "parentUuid": "576edc33_9bec19c1",
       "revId": "4d1699bf71454ec7cbdcc1c378ee48a6976bf036",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
