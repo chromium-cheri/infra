@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fcebdf5_b65fea4e",
+        "filename": "go/src/infra/build/siso/execute/remoteexec/remoteexec.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-27T06:14:58Z",
+      "side": 1,
+      "message": "make this consistent with L162?",
+      "range": {
+        "startLine": 163,
+        "startChar": 49,
+        "endLine": 163,
+        "endChar": 57
+      },
+      "revId": "fac3ae7992f78f527544625c4a1f5f902f643a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
