@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a48fb10_ce2facf6",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-27T09:24:34Z",
+      "side": 1,
+      "message": "You need to apply base64 encoding for b?",
+      "range": {
+        "startLine": 208,
+        "startChar": 2,
+        "endLine": 208,
+        "endChar": 8
+      },
+      "revId": "8cf061cd46904f02ce1015bef40b38e774971aa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
