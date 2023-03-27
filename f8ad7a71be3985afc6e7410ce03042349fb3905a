@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a030749_1358d120",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-27T05:58:03Z",
+      "side": 1,
+      "message": "`skip` is more appropriate than `skipped` then?",
+      "parentUuid": "d3e485bd_87b80512",
+      "range": {
+        "startLine": 82,
+        "startChar": 18,
+        "endLine": 82,
+        "endChar": 25
+      },
+      "revId": "f8ad7a71be3985afc6e7410ce03042349fb3905a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2365329e_aacb4fb3",
         "filename": "go/src/infra/build/siso/build/mtimecheck.go",
         "patchSetId": 3
