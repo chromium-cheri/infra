@@ -301,6 +301,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c793f1a0_2d6e298f",
+        "filename": "go/src/infra/build/siso/execute/remoteexec/remoteexec.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-27T02:19:45Z",
+      "side": 1,
+      "message": "I added a comment.",
+      "parentUuid": "66416642_9a186dfe",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 2
+      },
+      "revId": "b59bb4a1ad8fe7512d157c42968246b55b005ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c6b3279_990ef5ff",
@@ -389,6 +413,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce7799c6_f7b7294d",
+        "filename": "go/src/infra/build/siso/execute/remoteexec/remoteexec.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-27T02:19:45Z",
+      "side": 1,
+      "message": "I added a comment. Thank you!",
+      "parentUuid": "6a3ae81a_44189295",
+      "revId": "b59bb4a1ad8fe7512d157c42968246b55b005ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8563505a_0b7b27aa",
@@ -438,6 +480,24 @@
       "side": 1,
       "message": "ditto",
       "parentUuid": "b06a045b_371e1132",
+      "revId": "b59bb4a1ad8fe7512d157c42968246b55b005ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89064bd8_1d19a831",
+        "filename": "go/src/infra/build/siso/execute/remoteexec/remoteexec.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-27T02:19:45Z",
+      "side": 1,
+      "message": "I added a comment.",
+      "parentUuid": "b70f08b3_33d577d8",
       "revId": "b59bb4a1ad8fe7512d157c42968246b55b005ccc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
