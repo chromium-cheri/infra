@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "166d333f_3757cc35",
+        "filename": "go/src/infra/build/siso/build/buildconfig/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-27T06:06:18Z",
+      "side": 1,
+      "message": "I think you can reuse `configEntryPoint`.",
+      "range": {
+        "startLine": 118,
+        "startChar": 9,
+        "endLine": 118,
+        "endChar": 13
+      },
+      "revId": "b17818cd22bf41746dd51fdb2fcf0d2b1c080805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
