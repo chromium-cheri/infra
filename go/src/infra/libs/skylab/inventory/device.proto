@@ -143,7 +143,7 @@ message Shard {
 //
 // Keep sorted by field name.
 //
-// NEXT TAG: 40
+// NEXT TAG: 41
 message SchedulableLabels {
   // Whether this device supports ARC execution environment.
   optional bool arc = 20;
@@ -232,6 +232,13 @@ message SchedulableLabels {
 
   // The set of software licenses assigned to the device.
   repeated License licenses = 34;
+
+  // Next Tag: 2
+  enum LogicalZone {
+    LOGICAL_ZONE_UNSPECIFIED = 0;
+    LOGICAL_ZONE_DRILLZONE_SFO36 = 1;
+  }
+  optional LogicalZone logical_zone = 40;
 
   optional string model = 13;
 

@@ -1,4 +1,4 @@
-// Copyright 2019 The Chromium OS Authors. All rights reserved.
+// Copyright 2019 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -51,6 +51,9 @@ func basicConverter(dims Dimensions, ls *inventory.SchedulableLabels) {
 	if v := ls.GetPhase(); v != inventory.SchedulableLabels_PHASE_INVALID {
 		dims["label-phase"] = []string{v.String()}
 	}
+	if v := ls.GetLogicalZone(); v != inventory.SchedulableLabels_LOGICAL_ZONE_UNSPECIFIED {
+		dims["label-logical_zone"] = []string{v.String()}
+	}
 	for _, v := range ls.GetVariant() {
 		if v != "" {
 			appendDim(dims, "label-variant", v)
@@ -100,6 +103,12 @@ func basicReverter(ls *inventory.SchedulableLabels, d Dimensions) Dimensions {
 			*ls.Phase = inventory.SchedulableLabels_Phase(p)
 		}
 		delete(d, "label-phase")
+	}
+	if v, ok := getLastStringValue(d, "label-logical_zone"); ok {
+		if lz, ok := inventory.SchedulableLabels_LogicalZone_value[v]; ok {
+			*ls.LogicalZone = inventory.SchedulableLabels_LogicalZone(lz)
+		}
+		delete(d, "label-logical_zone")
 	}
 	ls.Variant = append(ls.Variant, d["label-variant"]...)
 	delete(d, "label-variant")
