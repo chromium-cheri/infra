@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b81a9215_8eb391da",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-27T07:47:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0357217d_af5ff34e",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 30
+      },
+      "revId": "be94944192142508cc24afc06c65b22b69368032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a118308c_10783c50",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-03-27T05:21:46Z",
       "side": 1,
       "message": "I think it is better to get version from CIPD api, otherwise this makes binaries different between every commit even if there are no functional changes?",
+      "revId": "be94944192142508cc24afc06c65b22b69368032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fb3f884_5998d99b",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-27T07:47:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a118308c_10783c50",
       "revId": "be94944192142508cc24afc06c65b22b69368032",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
