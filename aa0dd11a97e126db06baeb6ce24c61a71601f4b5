@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "902d890c_99d65176",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2023-03-27T17:50:09Z",
+      "side": 1,
+      "message": "Should we get it from c.pool and have default to be \"xolabs-satlab\"?",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 31
+      },
+      "revId": "aa0dd11a97e126db06baeb6ce24c61a71601f4b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58634451_2d785e60",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/site/site.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2023-03-27T17:50:09Z",
+      "side": 1,
+      "message": "NIT: Add comment for this var.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 39
+      },
+      "revId": "aa0dd11a97e126db06baeb6ce24c61a71601f4b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
