@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60453b97_82a04432",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-27T00:58:54Z",
+      "side": 1,
+      "message": "I made https://crrev.com/c/4369195 to follow up the comments.",
+      "revId": "108a25b99e75ecd92dd35c39fcc40aa0c28fdebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "098b8d82_1f6b49b0",
@@ -14,6 +31,30 @@
       "writtenOn": "2023-03-22T06:49:14Z",
       "side": 1,
       "message": "w?",
+      "range": {
+        "startLine": 149,
+        "startChar": 26,
+        "endLine": 149,
+        "endChar": 27
+      },
+      "revId": "108a25b99e75ecd92dd35c39fcc40aa0c28fdebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd0cbd8c_5d91c3e9",
+        "filename": "go/src/infra/build/siso/reapi/exec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-27T00:58:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "098b8d82_1f6b49b0",
       "range": {
         "startLine": 149,
         "startChar": 26,
@@ -47,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccfe1f2e_8eeeda18",
+        "filename": "go/src/infra/build/siso/reapi/exec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-27T00:58:54Z",
+      "side": 1,
+      "message": "fixed them to use `canceled`.",
+      "parentUuid": "0844cb2c_a8b90423",
+      "range": {
+        "startLine": 195,
+        "startChar": 30,
+        "endLine": 195,
+        "endChar": 38
+      },
+      "revId": "108a25b99e75ecd92dd35c39fcc40aa0c28fdebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f62f7425_a7b8c995",
@@ -60,6 +125,30 @@
       "writtenOn": "2023-03-22T06:49:14Z",
       "side": 1,
       "message": "status rather than error?",
+      "range": {
+        "startLine": 209,
+        "startChar": 38,
+        "endLine": 209,
+        "endChar": 43
+      },
+      "revId": "108a25b99e75ecd92dd35c39fcc40aa0c28fdebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0ebacc4_046cecff",
+        "filename": "go/src/infra/build/siso/reapi/exec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-27T00:58:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f62f7425_a7b8c995",
       "range": {
         "startLine": 209,
         "startChar": 38,
