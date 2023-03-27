@@ -118,6 +118,30 @@
       },
       "revId": "e045cb31ea57c34570a1666a1df3bb04c6baeb55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b5b94e5_26fe93f6",
+        "filename": "recipes/recipes/infra_frontend_tester.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-27T17:07:05Z",
+      "side": 1,
+      "message": "\u003e directory that already contains the git checkout of infra/infra_superproject\n\nthen yes, putting in cache directory makes absolute sense. \n\n\u003e api.path[\u0027start_dir\u0027].join(\u0027infra_checkout\u0027) an existing concept or something you\u0027re recommending for this case?\n\nnah, that\u0027s just a random name I\u0027m recommending. \n\nAlso, I just discovered that `$cache/builder` [may already be taken](https://chromium.googlesource.com/infra/luci/recipes-py/+/HEAD/recipe_modules/buildbucket/api.py#280). Maybe consider using a sub-directory under builder cache?",
+      "parentUuid": "70ba0601_de8d0ac2",
+      "range": {
+        "startLine": 33,
+        "startChar": 27,
+        "endLine": 33,
+        "endChar": 42
+      },
+      "revId": "e045cb31ea57c34570a1666a1df3bb04c6baeb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
