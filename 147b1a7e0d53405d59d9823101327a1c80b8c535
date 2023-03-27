@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b4d8c1d_6977a80c",
+        "filename": "go/src/infra/build/siso/build/rsp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-27T08:35:15Z",
+      "side": 1,
+      "message": "nit: should this span be created only when `step.cmd.RSPFile` is set?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 45
+      },
+      "revId": "147b1a7e0d53405d59d9823101327a1c80b8c535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfaaa6f7_1e61a613",
+        "filename": "go/src/infra/build/siso/build/rsp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-27T08:35:15Z",
+      "side": 1,
+      "message": "Why is it ok to ignore this error?",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 0
+      },
+      "revId": "147b1a7e0d53405d59d9823101327a1c80b8c535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
