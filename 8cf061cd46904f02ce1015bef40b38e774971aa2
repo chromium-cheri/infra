@@ -46,6 +46,30 @@
       },
       "revId": "8cf061cd46904f02ce1015bef40b38e774971aa2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e16197be_d56cd77d",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-27T09:27:28Z",
+      "side": 1,
+      "message": "Ah, I see. I missed the comment in the spec.",
+      "parentUuid": "6333e29a_2d589e3f",
+      "range": {
+        "startLine": 208,
+        "startChar": 2,
+        "endLine": 208,
+        "endChar": 8
+      },
+      "revId": "8cf061cd46904f02ce1015bef40b38e774971aa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
