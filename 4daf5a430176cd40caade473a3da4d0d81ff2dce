@@ -33,6 +33,24 @@
       "message": "Seems this because my review activities were counted on chromium.org email?",
       "revId": "4daf5a430176cd40caade473a3da4d0d81ff2dce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee99b627_c660ffd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-03-27T17:32:07Z",
+      "side": 1,
+      "message": "Yea, I think so. Looks like it tries to remove my `google.com` email, likely due to my review activities were counted on `chromium.org` email.",
+      "parentUuid": "b2badabc_da3f10a2",
+      "revId": "4daf5a430176cd40caade473a3da4d0d81ff2dce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
