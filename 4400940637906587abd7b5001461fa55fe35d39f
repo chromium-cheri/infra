@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e670656_f6404a9d",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-27T07:49:37Z",
+      "side": 1,
+      "message": "Better to return err if this is not nil?",
+      "range": {
+        "startLine": 192,
+        "startChar": 6,
+        "endLine": 192,
+        "endChar": 9
+      },
+      "revId": "4400940637906587abd7b5001461fa55fe35d39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
