@@ -94,6 +94,30 @@
       },
       "revId": "d9c0d33c38dcc5876b5ee91cb2c1c9a07e5369ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7928b98_1aa31da8",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-27T01:56:37Z",
+      "side": 1,
+      "message": "made https://crrev.com/c/4369196",
+      "parentUuid": "9083ac9f_a598e5cc",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 36
+      },
+      "revId": "d9c0d33c38dcc5876b5ee91cb2c1c9a07e5369ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
