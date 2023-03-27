@@ -227,6 +227,24 @@
       "parentUuid": "52d9485b_19882efe",
       "revId": "8f7708b1ef899bfd3e8cdf6be480fe705e9262a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e956c19a_8665d423",
+        "filename": "go/src/infra/appengine/test-resources/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-03-27T20:57:11Z",
+      "side": 1,
+      "message": "There\u0027s no good solution I know of. The best you can do is what Gary suggested, i.e. hide all BQ interactions behind a single interface and mock this interface in tests. That way you\u0027ll be able to test everything except BQ stuff itself. To test BQ stuff, if it is crucial, you can in theory write something similar to https://pkg.go.dev/go.chromium.org/luci/common/spantest#TempDB i.e. use a real, albeit temporary, BQ dataset. The test setup code will have to create it with appropriate schema, populate with fake data, etc. There no such tests now I know of.\n\nI\u0027ll review the CL.",
+      "parentUuid": "0881ac9f_ed6dc9be",
+      "revId": "8f7708b1ef899bfd3e8cdf6be480fe705e9262a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
