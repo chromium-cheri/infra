@@ -70,6 +70,30 @@
       },
       "revId": "e045cb31ea57c34570a1666a1df3bb04c6baeb55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36935bb0_34dce495",
+        "filename": "recipes/recipes/infra_frontend_tester.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-27T16:45:51Z",
+      "side": 1,
+      "message": "I think putting the checkout under the cache directory may defeat the purpose of always starting with empty directory. iiuc, the cache directory maybe [carried over between builder/recipe execution](https://chromium.googlesource.com/infra/luci/recipes-py/+/HEAD/README.recipes.md#recipe_modules-path). Therefore, if this same recipe is executed back to back on the same machine. Then, it\u0027s likely that `api.path[\u0027cache\u0027].join(\u0027builder\u0027)` in the second execution contains the checkout from the first execution. `/b/s/w/ir/x/w` is the staring cwd of recipe that will be cleaned up after recipe execution completes. Therefore, I think a better path here is `api.path[\u0027start_dir\u0027].join(\u0027infra_checkout\u0027)`.",
+      "parentUuid": "d9163d6f_e8344ee0",
+      "range": {
+        "startLine": 33,
+        "startChar": 27,
+        "endLine": 33,
+        "endChar": 42
+      },
+      "revId": "e045cb31ea57c34570a1666a1df3bb04c6baeb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
