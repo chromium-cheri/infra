@@ -106,6 +106,24 @@
       "parentUuid": "635aa359_3bf359be",
       "revId": "f496cf1efbeffb68a58048ae7bf7349cfdc63851",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa0645a6_6abdf2e2",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-27T07:28:08Z",
+      "side": 1,
+      "message": "Ah, I see. Made https://crrev.com/c/4372587 to clarify that bit more.",
+      "parentUuid": "454997f7_70716a4a",
+      "revId": "f496cf1efbeffb68a58048ae7bf7349cfdc63851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
