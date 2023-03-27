@@ -207,6 +207,30 @@
       },
       "revId": "e045cb31ea57c34570a1666a1df3bb04c6baeb55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebef6404_c48802d9",
+        "filename": "recipes/recipes/infra_frontend_tester.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-03-27T18:44:35Z",
+      "side": 1,
+      "message": "to be clear\n\nfor this infra_superproject builder:\nwe\u0027re checking out the infra/infra_superproject repo, which includes infra/infra as a deps.\n\ncache/builder/ is both \n1) the gclient_root (e.g. the dir that contains gclient\u0027s .gclient* files)\n2) and the root of the infra/infra_superproject repo checkout\n\n\nin comparison, for our infra builders:\nwe\u0027re checking out infra/infra directly.\ncache/builder is only:\n1) the gclient_root\n\nwhile cache/builder/infra is the root of the infra/infrs/ repo checkout",
+      "parentUuid": "1ba2a5d3_a63b2bea",
+      "range": {
+        "startLine": 33,
+        "startChar": 27,
+        "endLine": 33,
+        "endChar": 42
+      },
+      "revId": "e045cb31ea57c34570a1666a1df3bb04c6baeb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
