@@ -22,6 +22,30 @@
       },
       "revId": "4400940637906587abd7b5001461fa55fe35d39f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14c1a8b0_7b38a5b1",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-27T08:32:04Z",
+      "side": 1,
+      "message": "I think it should give up adding the version info in that case.\nIt\u0027s not critical for the functionality.\nThe previous patch also skips when `buildinfo` is nil.\nhttps://chromium-review.googlesource.com/c/infra/infra/+/4372581/1/go/src/infra/build/siso/reapi/reapi.go#194",
+      "parentUuid": "7e670656_f6404a9d",
+      "range": {
+        "startLine": 192,
+        "startChar": 6,
+        "endLine": 192,
+        "endChar": 9
+      },
+      "revId": "4400940637906587abd7b5001461fa55fe35d39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
