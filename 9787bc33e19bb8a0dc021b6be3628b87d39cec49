@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ecc8537_27b789fe",
+        "filename": "go/src/infra/build/siso/build/buildconfig/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-27T06:09:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7487375_77991788",
+      "range": {
+        "startLine": 26,
+        "startChar": 10,
+        "endLine": 26,
+        "endChar": 11
+      },
+      "revId": "9787bc33e19bb8a0dc021b6be3628b87d39cec49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46d7706a_c7e73464",
@@ -225,6 +249,30 @@
       "writtenOn": "2023-03-27T06:05:11Z",
       "side": 1,
       "message": "What does this \u0027h\u0027 mean?",
+      "range": {
+        "startLine": 129,
+        "startChar": 1,
+        "endLine": 129,
+        "endChar": 2
+      },
+      "revId": "9787bc33e19bb8a0dc021b6be3628b87d39cec49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fb5fdcf_4388b7cb",
+        "filename": "go/src/infra/build/siso/build/buildconfig/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-27T06:09:23Z",
+      "side": 1,
+      "message": "handler",
+      "parentUuid": "64f16041_9e1367e6",
       "range": {
         "startLine": 129,
         "startChar": 1,
