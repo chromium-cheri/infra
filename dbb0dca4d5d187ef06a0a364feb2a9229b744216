@@ -34,6 +34,24 @@
       "parentUuid": "d2dd030b_68b50ab5",
       "revId": "dbb0dca4d5d187ef06a0a364feb2a9229b744216",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10330d1c_27c6bbc0",
+        "filename": "go/src/infra/build/siso/reapi/cache.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-27T01:29:26Z",
+      "side": 1,
+      "message": "I updated the comment.",
+      "parentUuid": "b173eb60_1453da50",
+      "revId": "dbb0dca4d5d187ef06a0a364feb2a9229b744216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
