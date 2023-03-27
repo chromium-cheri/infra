@@ -39,6 +39,139 @@
       "message": "What is the meaning of returned value?",
       "revId": "f8ad7a71be3985afc6e7410ce03042349fb3905a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b2b9aca_52ee9c4b",
+        "filename": "go/src/infra/build/siso/build/mtimecheck.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-27T03:06:42Z",
+      "side": 1,
+      "message": "+1 to add a comment for this method.",
+      "parentUuid": "2365329e_aacb4fb3",
+      "revId": "f8ad7a71be3985afc6e7410ce03042349fb3905a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22d960c0_65e3ee84",
+        "filename": "go/src/infra/build/siso/build/mtimecheck.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-27T03:06:42Z",
+      "side": 1,
+      "message": "I feel this should be checked outside of this method.\n\n```\nif !b.clobber {\n  b.metimeCheck(...)\n  ...\n}\n\n```\n\nAlternatively, you can rename this method. e.g. `shouldRunStep`",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 0
+      },
+      "revId": "f8ad7a71be3985afc6e7410ce03042349fb3905a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c96e26b_5855fad5",
+        "filename": "go/src/infra/build/siso/build/mtimecheck.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-27T03:06:42Z",
+      "side": 1,
+      "message": "Comment suggestion:\n\"outputMtime returns the last modified output and its timestamp, as well as a command hash if all command hashes that produced the outputs are the same.\"",
+      "range": {
+        "startLine": 58,
+        "startChar": 5,
+        "endLine": 58,
+        "endChar": 16
+      },
+      "revId": "f8ad7a71be3985afc6e7410ce03042349fb3905a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b8ec475_c053ba5b",
+        "filename": "go/src/infra/build/siso/build/mtimecheck.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-27T03:06:42Z",
+      "side": 1,
+      "message": "nit: this can be a method of `Builder`.",
+      "range": {
+        "startLine": 58,
+        "startChar": 5,
+        "endLine": 58,
+        "endChar": 16
+      },
+      "revId": "f8ad7a71be3985afc6e7410ce03042349fb3905a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61fc1782_8c5905d7",
+        "filename": "go/src/infra/build/siso/build/mtimecheck.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-27T03:06:42Z",
+      "side": 1,
+      "message": "nit: this can be a method of `Builder`.",
+      "range": {
+        "startLine": 100,
+        "startChar": 5,
+        "endLine": 100,
+        "endChar": 15
+      },
+      "revId": "f8ad7a71be3985afc6e7410ce03042349fb3905a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f040c3c_59b76138",
+        "filename": "go/src/infra/build/siso/build/mtimecheck.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-27T03:06:42Z",
+      "side": 1,
+      "message": "Comment suggestion:\n\"inputMtime returns the last modified input, along with the timestamp of the modification.\"",
+      "range": {
+        "startLine": 100,
+        "startChar": 5,
+        "endLine": 100,
+        "endChar": 15
+      },
+      "revId": "f8ad7a71be3985afc6e7410ce03042349fb3905a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
