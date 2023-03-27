@@ -462,6 +462,7 @@ common {
 			type: 2
 			identifier: "my-office-identifier-B002"
 		}
+		logical_zone: LOGICAL_ZONE_UNSPECIFIED
 		modeminfo {
 			type: MODEM_TYPE_QUALCOMM_SC7180
 			imei: "imei"

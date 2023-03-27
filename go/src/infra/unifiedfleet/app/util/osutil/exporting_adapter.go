@@ -503,6 +503,15 @@ func setDutState(l *inventory.SchedulableLabels, s *chromeosLab.DutState) {
 	setCr50Configs(l, s)
 }
 
+func setLogicalZone(l *inventory.SchedulableLabels, lz ufspb.LogicalZone) {
+	switch lz {
+	case ufspb.LogicalZone_LOGICAL_ZONE_DRILLZONE_SFO36:
+		l.LogicalZone = inventory.SchedulableLabels_LOGICAL_ZONE_DRILLZONE_SFO36.Enum()
+	default:
+		l.LogicalZone = inventory.SchedulableLabels_LOGICAL_ZONE_UNSPECIFIED.Enum()
+	}
+}
+
 func createDutLabels(machine *ufspb.Machine, devConfig *device.Config, osType *inventory.SchedulableLabels_OSType) *inventory.SchedulableLabels {
 	// Use GetXXX in case any object is nil.
 	platform := machine.GetChromeosMachine().GetBuildTarget()
@@ -601,6 +610,7 @@ func adaptV2DutToV1DutSpec(data *ufspb.ChromeOSDeviceData) (*inventory.DeviceUnd
 	setDeviceConfig(labels, devConfig)
 	setManufacturingConfig(labels, data.GetManufacturingConfig())
 	setHwidData(labels, data.GetHwidData())
+	setLogicalZone(labels, lse.GetLogicalZone())
 
 	id := machine.GetName()
 	hostname := lse.GetName()
