@@ -3,6 +3,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "46d7706a_c7e73464",
+        "filename": "go/src/infra/build/siso/build/buildconfig/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-27T02:47:52Z",
+      "side": 1,
+      "message": "It\u0027s not only for this CL, but it\u0027s better to define these strings. e.g. builtin, config, config_overrides etc",
+      "range": {
+        "startLine": 65,
+        "startChar": 20,
+        "endLine": 65,
+        "endChar": 36
+      },
+      "revId": "9787bc33e19bb8a0dc021b6be3628b87d39cec49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "273e4a0d_04b6f899",
+        "filename": "go/src/infra/build/siso/build/buildconfig/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-27T02:47:52Z",
+      "side": 1,
+      "message": "Will the loader still be used later?",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 21
+      },
+      "revId": "9787bc33e19bb8a0dc021b6be3628b87d39cec49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9402454_d2a3de5f",
+        "filename": "go/src/infra/build/siso/build/buildconfig/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-27T02:47:52Z",
+      "side": 1,
+      "message": "ditto.\nbetter to define the field names.",
+      "range": {
+        "startLine": 115,
+        "startChar": 25,
+        "endLine": 115,
+        "endChar": 29
+      },
+      "revId": "9787bc33e19bb8a0dc021b6be3628b87d39cec49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11b6ad13_d805d1f0",
+        "filename": "go/src/infra/build/siso/build/buildconfig/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-27T02:47:52Z",
+      "side": 1,
+      "message": "This should have already been validated in `New()`, though.",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 0
+      },
+      "revId": "9787bc33e19bb8a0dc021b6be3628b87d39cec49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c016ba11_3e262e1a",
         "filename": "go/src/infra/build/siso/build/buildconfig/config_test.go",
         "patchSetId": 1
