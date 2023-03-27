@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2ebaf6a_46acd17d",
+        "filename": "go/src/infra/build/siso/build/rsp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-27T08:43:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b4d8c1d_6977a80c",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 45
+      },
+      "revId": "147b1a7e0d53405d59d9823101327a1c80b8c535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfaaa6f7_1e61a613",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-27T08:35:15Z",
       "side": 1,
       "message": "Why is it ok to ignore this error?",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 0
+      },
+      "revId": "147b1a7e0d53405d59d9823101327a1c80b8c535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b27a5ba_1ca163d2",
+        "filename": "go/src/infra/build/siso/build/rsp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-27T08:43:23Z",
+      "side": 1,
+      "message": "if it failed to write rsp file, it prints error message to console,\nand will probably fail to execute the command?\n\nanyway, changed to return error instead.",
+      "parentUuid": "cfaaa6f7_1e61a613",
       "range": {
         "startLine": 31,
         "startChar": 0,
