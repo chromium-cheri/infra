@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61419cf6_4d311b89",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-27T05:23:10Z",
+      "side": 1,
+      "message": "Why do we want to have system headers in container image?",
+      "revId": "f3422eed0b19e1eaa16c0ca43fdfc9bf8a6e6556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
