@@ -46,6 +46,53 @@
       },
       "revId": "4400940637906587abd7b5001461fa55fe35d39f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6baf393b_d1d19441",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-27T08:37:59Z",
+      "side": 1,
+      "message": "I see.",
+      "parentUuid": "14c1a8b0_7b38a5b1",
+      "range": {
+        "startLine": 192,
+        "startChar": 6,
+        "endLine": 192,
+        "endChar": 9
+      },
+      "revId": "4400940637906587abd7b5001461fa55fe35d39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa9b8a70_cc39cb5f",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-27T08:37:59Z",
+      "side": 1,
+      "message": "Is it better to use text representation if we use string for this?",
+      "range": {
+        "startLine": 206,
+        "startChar": 2,
+        "endLine": 206,
+        "endChar": 8
+      },
+      "revId": "4400940637906587abd7b5001461fa55fe35d39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
