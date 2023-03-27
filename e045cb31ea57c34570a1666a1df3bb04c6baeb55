@@ -22,6 +22,30 @@
       },
       "revId": "e045cb31ea57c34570a1666a1df3bb04c6baeb55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9163d6f_e8344ee0",
+        "filename": "recipes/recipes/infra_frontend_tester.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-03-27T16:33:44Z",
+      "side": 1,
+      "message": "before this change, the builder was running in `/b/s/w/ir/x/w` and i\u0027m not sure why or what the significance of this dir is.\nbut led runs pass\n\nand the requirement for the infra/infra_superproject, is the directory they run in must be empty in the beginning. `/b/s/w/ir/x/w` contains some recipe_cleanup script",
+      "parentUuid": "81de4066_6fc38f6d",
+      "range": {
+        "startLine": 33,
+        "startChar": 27,
+        "endLine": 33,
+        "endChar": 42
+      },
+      "revId": "e045cb31ea57c34570a1666a1df3bb04c6baeb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
