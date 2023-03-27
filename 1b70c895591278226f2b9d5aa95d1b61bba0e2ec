@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dbba813_f00944ae",
+        "filename": "go/src/infra/build/siso/build/mtimecheck.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-27T06:05:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cd4c135_95f6bd90",
+      "range": {
+        "startLine": 21,
+        "startChar": 41,
+        "endLine": 21,
+        "endChar": 43
+      },
+      "revId": "1b70c895591278226f2b9d5aa95d1b61bba0e2ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9ee8deb_edf3287e",
@@ -70,6 +94,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "473e2ef7_bc609c33",
+        "filename": "go/src/infra/build/siso/build/mtimecheck.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-27T06:05:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9ee8deb_edf3287e",
+      "range": {
+        "startLine": 60,
+        "startChar": 43,
+        "endLine": 60,
+        "endChar": 50
+      },
+      "revId": "1b70c895591278226f2b9d5aa95d1b61bba0e2ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "571484ec_6d61f510",
+        "filename": "go/src/infra/build/siso/build/mtimecheck.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-27T06:05:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "709d520d_49c76847",
+      "range": {
+        "startLine": 60,
+        "startChar": 52,
+        "endLine": 60,
+        "endChar": 56
+      },
+      "revId": "1b70c895591278226f2b9d5aa95d1b61bba0e2ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9fbf0e7_01cf6590",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a079bfd_2cc8ddbf",
+        "filename": "go/src/infra/build/siso/build/mtimecheck.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-27T06:05:19Z",
+      "side": 1,
+      "message": "no. all outputs of the step.",
+      "parentUuid": "e9fbf0e7_01cf6590",
+      "range": {
+        "startLine": 61,
+        "startChar": 34,
+        "endLine": 61,
+        "endChar": 41
+      },
+      "revId": "1b70c895591278226f2b9d5aa95d1b61bba0e2ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f937270b_968f27b7",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-03-27T05:58:03Z",
       "side": 1,
       "message": "input?",
+      "range": {
+        "startLine": 104,
+        "startChar": 40,
+        "endLine": 104,
+        "endChar": 46
+      },
+      "revId": "1b70c895591278226f2b9d5aa95d1b61bba0e2ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74c183b9_6610ff78",
+        "filename": "go/src/infra/build/siso/build/mtimecheck.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-27T06:05:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f937270b_968f27b7",
       "range": {
         "startLine": 104,
         "startChar": 40,
