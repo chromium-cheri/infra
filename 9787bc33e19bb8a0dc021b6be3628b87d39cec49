@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2790677e_a72a948e",
+        "filename": "go/src/infra/build/siso/build/buildconfig/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-27T06:01:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46d7706a_c7e73464",
+      "range": {
+        "startLine": 65,
+        "startChar": 20,
+        "endLine": 65,
+        "endChar": 36
+      },
+      "revId": "9787bc33e19bb8a0dc021b6be3628b87d39cec49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "273e4a0d_04b6f899",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-27T02:47:52Z",
       "side": 1,
       "message": "Will the loader still be used later?",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 21
+      },
+      "revId": "9787bc33e19bb8a0dc021b6be3628b87d39cec49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2be82de7_4ae67b68",
+        "filename": "go/src/infra/build/siso/build/buildconfig/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-27T06:01:05Z",
+      "side": 1,
+      "message": "ah, not used?",
+      "parentUuid": "273e4a0d_04b6f899",
       "range": {
         "startLine": 105,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b75ad67_7c23220f",
+        "filename": "go/src/infra/build/siso/build/buildconfig/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-27T06:01:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9402454_d2a3de5f",
+      "range": {
+        "startLine": 115,
+        "startChar": 25,
+        "endLine": 115,
+        "endChar": 29
+      },
+      "revId": "9787bc33e19bb8a0dc021b6be3628b87d39cec49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11b6ad13_d805d1f0",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-03-27T02:47:52Z",
       "side": 1,
       "message": "This should have already been validated in `New()`, though.",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 0
+      },
+      "revId": "9787bc33e19bb8a0dc021b6be3628b87d39cec49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7367ab0d_2a66c7a4",
+        "filename": "go/src/infra/build/siso/build/buildconfig/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-27T06:01:05Z",
+      "side": 1,
+      "message": "yeah, just defensive",
+      "parentUuid": "11b6ad13_d805d1f0",
       "range": {
         "startLine": 116,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "979936b4_c3502eba",
+        "filename": "go/src/infra/build/siso/build/buildconfig/config_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-27T06:01:05Z",
+      "side": 1,
+      "message": "what does it mean?\nassertion is not good.\n\ngo/go-style/decisions#assert",
+      "parentUuid": "c016ba11_3e262e1a",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 3
+      },
+      "revId": "9787bc33e19bb8a0dc021b6be3628b87d39cec49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "174d3d4b_4a505df8",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-03-27T02:26:31Z",
       "side": 1,
       "message": "Are these fields mandatory?",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 0
+      },
+      "revId": "9787bc33e19bb8a0dc021b6be3628b87d39cec49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e3305cb_c99e5b58",
+        "filename": "go/src/infra/build/siso/build/buildconfig/testdata/linux.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-27T06:01:05Z",
+      "side": 1,
+      "message": "yeah (filegroup is not required now, but will be added in future CL)",
+      "parentUuid": "174d3d4b_4a505df8",
       "range": {
         "startLine": 50,
         "startChar": 0,
