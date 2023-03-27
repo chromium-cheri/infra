@@ -46,6 +46,30 @@
       },
       "revId": "d9c0d33c38dcc5876b5ee91cb2c1c9a07e5369ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06ee43e4_73d53d4a",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-27T01:49:50Z",
+      "side": 1,
+      "message": "Hmm, calling `()` was not intentional.",
+      "parentUuid": "aaa32bbc_ff09741e",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 36
+      },
+      "revId": "d9c0d33c38dcc5876b5ee91cb2c1c9a07e5369ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
