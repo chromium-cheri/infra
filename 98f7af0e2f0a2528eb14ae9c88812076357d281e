@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae237a1d_de209f91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2023-03-27T22:34:00Z",
+      "side": 1,
+      "message": "Deployed to https://55664-f11c9b9-andrewjc-mr-expand-archive-perms-dot-monorail-dev.uc.r.appspot.com/\n\n- No change: the homepage does not show archived projects.\n- Change: anyone in the public may view archived page issues https://55664-f11c9b9-andrewjc-mr-expand-archive-perms-dot-monorail-dev.uc.r.appspot.com/p/project-for-archiving/issues/list and https://55664-f11c9b9-andrewjc-mr-expand-archive-perms-dot-monorail-dev.uc.r.appspot.com/p/project-for-archiving/issues/detail?id\u003d1",
+      "revId": "98f7af0e2f0a2528eb14ae9c88812076357d281e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
