@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cd401c6_c5a1f3cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2023-03-28T16:25:51Z",
+      "side": 1,
+      "message": "Would the design require some approval in team to land this change?",
+      "revId": "9208d230d7a5a52c1ed1e8231a44ef269119abc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27d68c65_f26bee36",
+        "filename": "appengine/findit/handlers/code_coverage/process_coverage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2023-03-28T16:25:51Z",
+      "side": 1,
+      "message": "It looks the design doc also compares successful_builders here?",
+      "range": {
+        "startLine": 790,
+        "startChar": 9,
+        "endLine": 791,
+        "endChar": 42
+      },
+      "revId": "9208d230d7a5a52c1ed1e8231a44ef269119abc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0adc5393_d66fb922",
+        "filename": "appengine/findit/handlers/code_coverage/process_coverage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2023-03-28T16:25:51Z",
+      "side": 1,
+      "message": "nit: sounds more relevant to be named `has_builder_failure`.",
+      "range": {
+        "startLine": 834,
+        "startChar": 6,
+        "endLine": 834,
+        "endChar": 24
+      },
+      "revId": "9208d230d7a5a52c1ed1e8231a44ef269119abc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec381ca2_4f8e0ae0",
+        "filename": "appengine/findit/handlers/code_coverage/process_coverage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2023-03-28T16:25:51Z",
+      "side": 1,
+      "message": "Any chance to modularize this and line 853-862 in this file \u0026 patchset?",
+      "range": {
+        "startLine": 890,
+        "startChar": 0,
+        "endLine": 900,
+        "endChar": 55
+      },
+      "revId": "9208d230d7a5a52c1ed1e8231a44ef269119abc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
