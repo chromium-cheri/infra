@@ -1069,6 +1069,9 @@ func crosRepairActions() map[string]*Action {
 				"wait_manager_when_not_expected:120",
 				"wait_manager_when_expected:15",
 			},
+			RecoveryActions: []string{
+				"Cold reset by servo and wait for SSH",
+			},
 			ExecTimeout: &durationpb.Duration{
 				Seconds: 180,
 			},

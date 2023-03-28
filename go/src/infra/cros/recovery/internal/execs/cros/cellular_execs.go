@@ -87,11 +87,30 @@ func hasCellularInfoExec(ctx context.Context, info *execs.ExecInfo) error {
 	return nil
 }
 
+// inCellularPool verifies that the DUT is in a pool prefixed by 'cellular'.
+func inCellularPool(d *tlw.Dut) bool {
+	extraAttributes := d.ExtraAttributes
+	if pools, ok := extraAttributes[tlw.ExtraAttributePools]; ok {
+		for _, pool := range pools {
+			if strings.HasPrefix(strings.ToLower(pool), "cellular") {
+				return true
+			}
+		}
+	}
+	return false
+}
+
 // auditCellularExec will validate cellular modem and connectivity state.
 func auditCellularExec(ctx context.Context, info *execs.ExecInfo) error {
 	c := info.GetChromeos().GetCellular()
 	if c == nil {
 		return errors.Reason("audit cellular: cellular data is not present in dut info").Err()
+	}
+
+	if d := info.GetDut(); d == nil || !inCellularPool(d) {
+		log.Debugf(ctx, "DUT is not in cellular pool, skipping modem check")
+		c.ModemState = tlw.HardwareState_HARDWARE_UNSPECIFIED
+		return nil
 	}
 
 	expected := cellular.IsExpected(ctx, info.DefaultRunner())
