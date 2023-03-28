@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3c89534_6e0b6d08",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2023-03-28T21:35:34Z",
+      "side": 1,
+      "message": "This seems like the wrong bug number?",
+      "range": {
+        "startLine": 9,
+        "startChar": 15,
+        "endLine": 9,
+        "endChar": 20
+      },
+      "revId": "36f6ffd89ef2fa0c852f7d684ca01e5d1b986866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c1936ec_39e545e5",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardConfig.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2023-03-28T21:35:34Z",
+      "side": 1,
+      "message": "I don\u0027t think I understand. We want to rename from WebVR to this... uhh WebXßR?",
+      "range": {
+        "startLine": 333,
+        "startChar": 17,
+        "endLine": 333,
+        "endChar": 23
+      },
+      "revId": "36f6ffd89ef2fa0c852f7d684ca01e5d1b986866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
