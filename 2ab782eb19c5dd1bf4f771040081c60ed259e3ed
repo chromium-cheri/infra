@@ -73,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad60b892_94dee520",
+        "filename": "go/src/infra/build/siso/build/buildconfig/star.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-28T02:04:59Z",
+      "side": 1,
+      "message": "I submitted https://crrev.com/c/4376317\nPleas rebase it and resolve conflicts.",
+      "parentUuid": "8bd53b78_f9dd82a6",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 0
+      },
+      "revId": "2ab782eb19c5dd1bf4f771040081c60ed259e3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fdb91093_b77fb1d0",
         "filename": "go/src/infra/build/siso/build/buildconfig/star.go",
         "patchSetId": 2
