@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "19034522_f4d1eec8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-03-28T20:39:12Z",
+      "side": 1,
+      "message": "Yeah we\u0027re going to be serving a front end with this, the cron is just to start generating the data we\u0027re going to need. The dashboard\u0027s proposal is here if you\u0027re curious: go/test-resources-proposal. Could you point me to any documentation for setting the GAE up correctly?",
+      "parentUuid": "0b4ec45c_2b9eb163",
+      "revId": "cc10b72ef23970ab4050738eb3f6f9a489f51e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e64f3386_404fedba",
         "filename": "go/src/infra/appengine/test-resources/app.yaml",
         "patchSetId": 13
@@ -49,6 +67,30 @@
       "writtenOn": "2023-03-27T22:58:30Z",
       "side": 1,
       "message": "this doesn\u0027t expose the cron handler. It is ok to just forward everything:\n\n```\nhandlers:\n- url: /.*\n  script: auto\n  secure: always\n```\n\nAlso you\u0027ll likely at some point will need to pass command line flags to the binary (in particular this will be needed to use auth groups for authorization).\n\nSee e.g. https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/deploy/service/app.yaml\n\n```\nservice: default\nruntime: go120\n\nluci_gae_vars:\n  chromium-test-resources-dev:\n    AUTH_SERVICE_HOST: chrome-infra-auth-dev.appspot.com\n    TS_MON_ACCOUNT: app-engine-metric-publishers@prodx-mon-chrome-infra.google.com.iam.gserviceaccount.com\n  chromium-test-resources:\n    AUTH_SERVICE_HOST: chrome-infra-auth.appspot.com\n    TS_MON_ACCOUNT: app-engine-metric-publishers@prodx-mon-chrome-infra.google.com.iam.gserviceaccount.com\n    \nentrypoint: \u003e\n  main\n  -auth-service-host ${AUTH_SERVICE_HOST}\n  -ts-mon-account ${TS_MON_ACCOUNT}\n```\n\n`-auth-service-host` is necessary to check groups in rpcacl interceptor.\n`-ts-mon-account` is necessary to send metrics to Monarch.",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 14
+      },
+      "revId": "cc10b72ef23970ab4050738eb3f6f9a489f51e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccecb3c2_e5cf3286",
+        "filename": "go/src/infra/appengine/test-resources/app.yaml",
+        "patchSetId": 13
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-03-28T20:39:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e64f3386_404fedba",
       "range": {
         "startLine": 3,
         "startChar": 0,
@@ -82,6 +124,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33c107a0_62c3c171",
+        "filename": "go/src/infra/appengine/test-resources/cron.yaml",
+        "patchSetId": 13
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-03-28T20:39:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7840f013_3c28c86b",
+      "range": {
+        "startLine": 3,
+        "startChar": 7,
+        "endLine": 3,
+        "endChar": 35
+      },
+      "revId": "cc10b72ef23970ab4050738eb3f6f9a489f51e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b81d2ba0_59477f16",
@@ -95,6 +161,30 @@
       "writtenOn": "2023-03-27T22:58:30Z",
       "side": 1,
       "message": "nit: go doesn\u0027t use prefixes like I or C",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 6
+      },
+      "revId": "cc10b72ef23970ab4050738eb3f6f9a489f51e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1488d0bc_13e9d011",
+        "filename": "go/src/infra/appengine/test-resources/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-03-28T20:39:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b81d2ba0_59477f16",
       "range": {
         "startLine": 30,
         "startChar": 5,
@@ -128,6 +218,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64c8742e_37e63ae9",
+        "filename": "go/src/infra/appengine/test-resources/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-03-28T20:39:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aac2cc38_321967b3",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 36
+      },
+      "revId": "cc10b72ef23970ab4050738eb3f6f9a489f51e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "030d680d_2c2130bd",
@@ -141,6 +255,30 @@
       "writtenOn": "2023-03-27T22:58:30Z",
       "side": 1,
       "message": "`cron.RegisterHandler(\"test_resources.Stats/update\", ...)`\n\nOtherwise you also need to implement authentication for cron handler, without it anyone on the internet can call them. (`cron` module does that internally, it also exposes monitoring metrics).",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 73
+      },
+      "revId": "cc10b72ef23970ab4050738eb3f6f9a489f51e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19876899_05a36eb1",
+        "filename": "go/src/infra/appengine/test-resources/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-03-28T20:39:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "030d680d_2c2130bd",
       "range": {
         "startLine": 50,
         "startChar": 2,
@@ -176,6 +314,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4394268c_e1d6955b",
+        "filename": "go/src/infra/appengine/test-resources/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-03-28T20:39:12Z",
+      "side": 1,
+      "message": "Is there a way to test these service calls? I\u0027m trying to use prpc with:\n```\nprpc call 127.0.0.1:8800 test_resources.Stats/UpdateMetricsTable \u003c\u003c EOF\n\u003e {\n\u003e \"from_date\": \"2023-03-13\",\n\u003e \"to_date\": \"2023-03-13\"\n\u003e }\n\u003e EOF\n```\n\nBut get an error `RPC failed transiently (retry in 1s): rpc error: code \u003d Internal desc \u003d prpc: no X-Prpc-Grpc-Code header, HTTP status 404, body: \"404 page not found\\n\" {\"host\":\"127.0.0.1:8800\", \"method\":\"Stats/UpdateMetricsTable\"`",
+      "parentUuid": "de63d02e_b0f5ef33",
+      "range": {
+        "startLine": 51,
+        "startChar": 31,
+        "endLine": 51,
+        "endChar": 36
+      },
+      "revId": "cc10b72ef23970ab4050738eb3f6f9a489f51e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "59846f0e_a8a3d0e0",
         "filename": "go/src/infra/appengine/test-resources/main.go",
         "patchSetId": 13
@@ -187,6 +349,30 @@
       "writtenOn": "2023-03-27T22:58:30Z",
       "side": 1,
       "message": "This should probably be passed as a flag (in app.yaml), to allow the staging instance of the service to use a different dataset. If it is always the same as the GAE cloud project, you can grab it from `srv.Options.CloudProject`.",
+      "range": {
+        "startLine": 76,
+        "startChar": 42,
+        "endLine": 76,
+        "endChar": 67
+      },
+      "revId": "cc10b72ef23970ab4050738eb3f6f9a489f51e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bca2f077_bbd55e29",
+        "filename": "go/src/infra/appengine/test-resources/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-03-28T20:39:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59846f0e_a8a3d0e0",
       "range": {
         "startLine": 76,
         "startChar": 42,
