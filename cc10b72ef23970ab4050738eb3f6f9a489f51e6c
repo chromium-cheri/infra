@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed7d6a6c_cfd94ad0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-03-28T17:54:45Z",
+      "side": 1,
+      "message": "This will have API endpoints added to this service, so it makes sense for it to be a GAE application.",
+      "parentUuid": "0b4ec45c_2b9eb163",
+      "revId": "cc10b72ef23970ab4050738eb3f6f9a489f51e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e64f3386_404fedba",
