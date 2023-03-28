@@ -403,6 +403,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2f645b9_78434178",
+        "filename": "go/src/infra/build/siso/build/buildconfig/star.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-28T02:39:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dea5bad_8d17913e",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 0
+      },
+      "revId": "2ab782eb19c5dd1bf4f771040081c60ed259e3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "102dc382_a03a13a7",
