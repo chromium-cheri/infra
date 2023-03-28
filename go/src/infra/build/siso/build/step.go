@@ -304,8 +304,7 @@ func newCmd(ctx context.Context, b *Builder, stepDef StepDef) *execute.Cmd {
 
 		Platform:      stepDef.Platform(),
 		RemoteWrapper: stepDef.Binding("remote_wrapper"),
-		// TODO(b/266518906): enable RemoteCommand
-		// RemoteCommand:   stepDef.Binding("remote_command"),
+		RemoteCommand:   stepDef.Binding("remote_command"),
 		RemoteInputs:    stepDef.RemoteInputs(),
 		CanonicalizeDir: stepDef.Binding("canonicalize_dir") != "",
 
