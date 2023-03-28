@@ -22,6 +22,30 @@
       },
       "revId": "b4f9ad0a15938a5256a250a396e57adc5dca3d52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81ad9762_e947e0a8",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-28T01:24:12Z",
+      "side": 1,
+      "message": "may need to construct tree for this directory?",
+      "parentUuid": "35bece7a_8bb6a4c0",
+      "range": {
+        "startLine": 557,
+        "startChar": 37,
+        "endLine": 557,
+        "endChar": 45
+      },
+      "revId": "b4f9ad0a15938a5256a250a396e57adc5dca3d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
