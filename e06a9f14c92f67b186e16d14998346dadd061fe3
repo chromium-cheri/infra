@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b902a92_cb1729ae",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-03-28T20:00:30Z",
+      "side": 1,
+      "message": "Can add as a condition instead, but since we\u0027re setting the ModemState it seems better to check as part of the audit.",
+      "range": {
+        "startLine": 110,
+        "startChar": 37,
+        "endLine": 110,
+        "endChar": 51
+      },
+      "revId": "e06a9f14c92f67b186e16d14998346dadd061fe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
