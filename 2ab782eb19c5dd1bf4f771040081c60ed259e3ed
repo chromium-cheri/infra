@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "379a0ba7_70624795",
+        "filename": "go/src/infra/build/siso/build/buildconfig/star.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-28T02:31:48Z",
+      "side": 1,
+      "message": "\u003e I don\u0027t think it\u0027s good idea to make it a method on *execute.Cmd.\n\nI missed that this is a different package. Ack.\n\n\u003e just starlark-related work in this package only.\n\nAck.",
+      "parentUuid": "339b7ff2_0ad6c17a",
+      "range": {
+        "startLine": 18,
+        "startChar": 5,
+        "endLine": 18,
+        "endChar": 12
+      },
+      "revId": "2ab782eb19c5dd1bf4f771040081c60ed259e3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19fb2abf_8451b8b8",
@@ -345,6 +369,30 @@
       "side": 1,
       "message": "to make a backing array of slice small enough.",
       "parentUuid": "83c4e16c_a3edefbc",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 0
+      },
+      "revId": "2ab782eb19c5dd1bf4f771040081c60ed259e3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dea5bad_8d17913e",
+        "filename": "go/src/infra/build/siso/build/buildconfig/star.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-28T02:31:48Z",
+      "side": 1,
+      "message": "Can you leave a comment for the reasoning?",
+      "parentUuid": "c26e4ed7_f5742896",
       "range": {
         "startLine": 104,
         "startChar": 0,

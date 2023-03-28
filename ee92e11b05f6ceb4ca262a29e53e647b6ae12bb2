@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbcd58cc_6ef2cef2",
+        "filename": "go/src/infra/build/siso/build/buildconfig/star.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-28T02:31:48Z",
+      "side": 1,
+      "message": "I think we should add more sections to the starlark config, so that it\u0027s easier to leave a link here.\nhttps://chromium.googlesource.com/infra/infra/+/main/go/src/infra/build/siso/docs/starlark_config.md#per_step-config\n\nI will follow up that.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 5
+      },
+      "revId": "ee92e11b05f6ceb4ca262a29e53e647b6ae12bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
