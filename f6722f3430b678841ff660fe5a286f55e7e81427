@@ -34,6 +34,24 @@
       "parentUuid": "fb7e0a7f_5f8693b5",
       "revId": "f6722f3430b678841ff660fe5a286f55e7e81427",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb3d8bdf_e83a797f",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-03-28T21:05:46Z",
+      "side": 1,
+      "message": "Done in PS 2.",
+      "parentUuid": "6beabe22_abaffbd4",
+      "revId": "f6722f3430b678841ff660fe5a286f55e7e81427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
