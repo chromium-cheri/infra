@@ -33,6 +33,24 @@
       "message": "(stamp for timezones... hopefully this sticks across patchsets)",
       "revId": "eae436aa8a0d275f26a5ec1a02acc12c5c139990",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99f54360_c109bb81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-03-28T04:40:21Z",
+      "side": 1,
+      "message": "As discussed offline, this is running various test.py files under https://source.chromium.org/chromium/infra/infra/+/main:luci/ which do rely on https://source.chromium.org/chromium/infra/infra/+/main:luci/.vpython for modules such as \u0027six\u0027. So I\u0027ll keep it as-is.",
+      "parentUuid": "83324025_66c1d8b0",
+      "revId": "eae436aa8a0d275f26a5ec1a02acc12c5c139990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
