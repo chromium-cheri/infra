@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "931532fc_951d3f2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-28T08:04:13Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "1382f6c0cb2f8b705caf1cea7c039de4051f607d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "936d60f9_7fda991e",
@@ -18,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28ec51b6_1aaaa3f5",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-28T08:04:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "936d60f9_7fda991e",
+      "revId": "1382f6c0cb2f8b705caf1cea7c039de4051f607d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ae62a8e_3fd40ea9",
@@ -31,6 +66,30 @@
       "writtenOn": "2023-03-28T07:25:24Z",
       "side": 1,
       "message": "space after \u0027,\u0027?",
+      "range": {
+        "startLine": 52,
+        "startChar": 10,
+        "endLine": 52,
+        "endChar": 11
+      },
+      "revId": "1382f6c0cb2f8b705caf1cea7c039de4051f607d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acf4050e_a07da817",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-28T08:04:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ae62a8e_3fd40ea9",
       "range": {
         "startLine": 52,
         "startChar": 10,
