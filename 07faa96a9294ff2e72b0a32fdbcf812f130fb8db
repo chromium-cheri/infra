@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16e53716_d5c428ef",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-28T02:39:56Z",
+      "side": 1,
+      "message": "```\ndedupInputs deduplicates inputs on Windows, which uses case insensitive file system. \nFor example, \"Windows.h\" is normalized as \"windows.h\".\nTODO(...): support for Mac.\n```",
+      "range": {
+        "startLine": 79,
+        "startChar": 5,
+        "endLine": 79,
+        "endChar": 16
+      },
+      "revId": "07faa96a9294ff2e72b0a32fdbcf812f130fb8db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
