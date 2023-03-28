@@ -16,6 +16,24 @@
       "message": "will it happened that people who originally can\u0027t see the issue start to able to see the issue after archive ?",
       "revId": "9e4163f9a994d7ef12b1ed2d10ddbfd18bb092b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f616baeb_f030de45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2023-03-28T21:27:03Z",
+      "side": 1,
+      "message": "Normal permissions are still applied. For instance: https://55664-f11c9b9-andrewjc-mr-expand-archive-perms-dot-monorail-dev.uc.r.appspot.com/p/project-for-archiving/issues/detail?id\u003d2 is a new issue I created, but only those with the Google (or admin or owner) role may view the issue",
+      "parentUuid": "9554a36e_73f2205b",
+      "revId": "9e4163f9a994d7ef12b1ed2d10ddbfd18bb092b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
