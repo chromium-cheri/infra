@@ -16,6 +16,23 @@
       "message": "Deployed to https://55664-f11c9b9-andrewjc-mr-expand-archive-perms-dot-monorail-dev.uc.r.appspot.com/\n\n- No change: the homepage does not show archived projects.\n- Change: anyone in the public may view archived page issues https://55664-f11c9b9-andrewjc-mr-expand-archive-perms-dot-monorail-dev.uc.r.appspot.com/p/project-for-archiving/issues/list and https://55664-f11c9b9-andrewjc-mr-expand-archive-perms-dot-monorail-dev.uc.r.appspot.com/p/project-for-archiving/issues/detail?id\u003d1",
       "revId": "98f7af0e2f0a2528eb14ae9c88812076357d281e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d75c5658_6b050c1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2023-03-28T16:43:40Z",
+      "side": 1,
+      "message": "Behavior LGTM - could we add a screenshot of the UX that external users see when a project is read only somewhere in the CL description?",
+      "revId": "98f7af0e2f0a2528eb14ae9c88812076357d281e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
