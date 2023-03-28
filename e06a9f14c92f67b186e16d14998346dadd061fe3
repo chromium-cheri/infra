@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc1575b1_975247ed",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-28T20:18:46Z",
+      "side": 1,
+      "message": "please add condition like http://cs/chromium_infra/go/src/infra/cros/recovery/config/config_cros_repair.go?l\u003d2141\n\n```\n\n\"Pools with cellular\": {\n    Docs: []string{\n\t\"Verify that device we check in the pool which has cellular.\",\n    },\n  ExecName: \"dut_not_in_pool\",\n  ExecExtraArgs: []string{\n\t\"pool1\",\n\t\"pool2\",\n  },\n},\n```",
+      "revId": "e06a9f14c92f67b186e16d14998346dadd061fe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87104bec_96d48b0e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-28T20:18:46Z",
+      "side": 1,
+      "message": "if we need something like regex then please create some custom exec next to dut_not_in_pool",
+      "revId": "e06a9f14c92f67b186e16d14998346dadd061fe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2b902a92_cb1729ae",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
         "patchSetId": 1
@@ -19,6 +53,29 @@
         "startChar": 37,
         "endLine": 110,
         "endChar": 51
+      },
+      "revId": "e06a9f14c92f67b186e16d14998346dadd061fe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06fa1c7e_eb62103a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-28T20:18:46Z",
+      "side": 1,
+      "message": "i think unspecified will be ignored in UFS to be set if it was specified already. probably we need something else.\n\nAlso this logic need to be in close plan with condition when pool is not Cellular",
+      "range": {
+        "startLine": 112,
+        "startChar": 21,
+        "endLine": 112,
+        "endChar": 55
       },
       "revId": "e06a9f14c92f67b186e16d14998346dadd061fe3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
