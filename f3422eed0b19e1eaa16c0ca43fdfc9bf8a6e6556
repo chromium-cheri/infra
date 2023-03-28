@@ -160,6 +160,24 @@
       "parentUuid": "88fdaacf_cf037b91",
       "revId": "f3422eed0b19e1eaa16c0ca43fdfc9bf8a6e6556",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91c625d6_24f6f9f9",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-28T04:35:43Z",
+      "side": 1,
+      "message": "Let\u0027s submit to unblock the migration. It\u0027s easy to revert this change.",
+      "parentUuid": "e9c3644b_bb8c4e61",
+      "revId": "f3422eed0b19e1eaa16c0ca43fdfc9bf8a6e6556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
