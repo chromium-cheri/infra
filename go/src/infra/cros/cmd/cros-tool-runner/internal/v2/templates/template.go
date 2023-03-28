@@ -35,6 +35,7 @@ var aCrosTkoPublishProcessor = newCrosTkoPublishProcessor()
 var aCrosRdbPublishProcessor = newCrosRdbPublishProcessor()
 var aCrosCpconPublishProcessor = newCrosRdbPublishProcessor()
 var aCacheServerProcessor = newCacheServerProcessor()
+var aCrosFirmwareProvisionProcessor = newFirmwareProvisionProcessor()
 
 // TemplateProcessor converts a container-specific template into a valid generic
 // StartContainerRequest. Besides request conversions, a TemplateProcessor is
@@ -94,6 +95,8 @@ func (r *RequestRouter) getActualProcessor(request *api.StartTemplatedContainerR
 		return aCacheServerProcessor, nil
 	case *api.Template_CrosPublish:
 		return r.getActualPublishProcessor(t.CrosPublish.PublishType)
+	case *api.Template_CrosFirmwareProvision:
+		return aCrosFirmwareProvisionProcessor, nil
 	default:
 		return nil, status.Error(codes.Unimplemented, fmt.Sprintf("%v to be implemented", t))
 	}
