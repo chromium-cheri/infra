@@ -199,7 +199,12 @@ func run(ctx context.Context, args []string, st *build.State, inputs *golangbuil
 		}
 
 		// Test this specific subrepo.
-		if err := runSingleSubrepoTests(ctx, goroot, "targetrepo", inputs.RaceMode); err != nil {
+		run := runSingleSubrepoTests
+		tryResultAdapter := inputs.Project == "build"
+		if tryResultAdapter {
+			run = runSingleSubrepoTestsWithResultAdapter
+		}
+		if err := run(ctx, goroot, "targetrepo", inputs.RaceMode); err != nil {
 			return err
 		}
 	}
@@ -229,6 +234,7 @@ func scriptExt() string {
 // it's our published minimum.
 var cipdDeps = `
 infra/3pp/tools/git/${platform} version:2@2.39.2.chromium.11
+infra/tools/result_adapter/${platform} latest
 @Subdir go_bootstrap
 infra/3pp/tools/go/${platform} version:2@1.19.3
 @Subdir cc/${os=windows}
@@ -499,7 +505,7 @@ func runSubrepoTests(ctx context.Context, goroot string) (err error) {
 }
 
 // runSingleSubrepoTests runs tests for Go packages in the module at dir
-// using the Go toolchain at goroot.
+// using the Go toolchain at goroot. It prints test results to stdout/stderr.
 //
 // TODO(dmitshur): For final version, don't forget to also test packages in nested modules.
 // TODO(dmitshur): Improve coverage (at cost of setup complexity) by running tests outside their repositories. See go.dev/issue/34352.
@@ -523,6 +529,20 @@ func runSingleSubrepoTests(ctx context.Context, goroot, dir string, race bool) e
 	}
 	args = append(args, "./...")
 	return runGo(ann{Name: "go test [-race] ./..."}, args...)
+}
+
+// runSingleSubrepoTestsWithResultAdapter runs tests for Go packages in the module at dir
+// using the Go toolchain at goroot. It uses result_adapter (go/result-sink#result-adapter)
+// to upload test results to ResultSink.
+func runSingleSubrepoTestsWithResultAdapter(ctx context.Context, goroot, dir string, race bool) error {
+	args := []string{"go", "--", filepath.Join(goroot, "bin", "go"), "test", "-json"}
+	if race {
+		args = append(args, "-race")
+	}
+	args = append(args, "./...")
+	cmd := exec.CommandContext(ctx, "result_adapter", args...)
+	cmd.Dir = dir
+	return runCommandAsStep(ctx, "go test -json [-race] ./... (with result_adapter)", cmd, false)
 }
 
 // runCommandAsStep runs the provided command as a build step.
