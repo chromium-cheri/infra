@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c84f7dc_d42ee083",
+        "filename": "go/src/infra/cros/cmd/try/try/release.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-03-28T19:13:26Z",
+      "side": 1,
+      "message": "I think we should get this logic in its own function so that we can rigorously test it with unit tests (in addition to end to end tests).",
+      "revId": "7253348d213d1cdcfe014dd70bb81be3962eb27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5938b656_7f190449",
+        "filename": "go/src/infra/cros/cmd/try/try/release.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-03-28T19:13:26Z",
+      "side": 1,
+      "message": "Do not submit",
+      "range": {
+        "startLine": 261,
+        "startChar": 0,
+        "endLine": 262,
+        "endChar": 9
+      },
+      "revId": "7253348d213d1cdcfe014dd70bb81be3962eb27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44371262_c196c079",
+        "filename": "go/src/infra/cros/cmd/try/try/run_base.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-03-28T19:13:26Z",
+      "side": 1,
+      "message": "LogErr wont have been set up yet, so `panic` seems good.",
+      "range": {
+        "startLine": 125,
+        "startChar": 2,
+        "endLine": 125,
+        "endChar": 7
+      },
+      "revId": "7253348d213d1cdcfe014dd70bb81be3962eb27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
