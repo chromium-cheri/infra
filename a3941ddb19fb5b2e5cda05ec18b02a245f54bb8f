@@ -16,6 +16,23 @@
       "message": "SGTM(actually I\u0027m leaning to not provision every time due to we have a lot of short tests so it time consuming), but I wondering isn\u0027t this the same strategy we\u0027re using in CFT?",
       "revId": "a3941ddb19fb5b2e5cda05ec18b02a245f54bb8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cc1dfe7_557b1a59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2023-03-28T23:20:09Z",
+      "side": 1,
+      "message": "Guys, this is reverting a change that will cause devices in the lab to run with potential mismatches/corrupt stateful files...",
+      "revId": "a3941ddb19fb5b2e5cda05ec18b02a245f54bb8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
