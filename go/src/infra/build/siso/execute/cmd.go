@@ -89,6 +89,11 @@ type Cmd struct {
 	// by build deps, nor in deps log.
 	ToolInputs []string
 
+	// If UseSystemInputs is true, inputs may include system includes,
+	// but it won't be included in remote exec request and expect such
+	// files exist in platform container image.
+	UseSystemInput bool
+
 	// Outputs are output files of the cmd, relative to ExecRoot.
 	Outputs []string
 
@@ -296,6 +301,18 @@ func (c *Cmd) Digest(ctx context.Context, ds *digest.Store) (digest.Digest, erro
 // inputTree returns Merkle tree entries for the cmd.
 func (c *Cmd) inputTree(ctx context.Context) ([]merkletree.Entry, error) {
 	inputs := c.AllInputs()
+
+	if c.UseSystemInput {
+		var newInputs []string
+		for _, input := range inputs {
+			if strings.HasPrefix(input, "../") {
+				continue
+			}
+			newInputs = append(newInputs, input)
+		}
+		clog.Infof(ctx, "drop %d system inputs -> %d", len(inputs)-len(newInputs), len(newInputs))
+		inputs = newInputs
+	}
 
 	if log.V(1) {
 		clog.Infof(ctx, "tree @%s %s", c.ExecRoot, inputs)
@@ -540,6 +557,30 @@ func (c *Cmd) EntriesFromResult(ctx context.Context, ds hashfs.DataSource, resul
 		})
 	}
 	return entries
+}
+
+// ResultFromEntries updates result from entries.
+func ResultFromEntries(result *rpb.ActionResult, entries []merkletree.Entry) {
+	for _, ent := range entries {
+		switch {
+		case ent.IsSymlink():
+			result.OutputSymlinks = append(result.OutputSymlinks, &rpb.OutputSymlink{
+				Path:   ent.Name,
+				Target: ent.Target,
+			})
+		case ent.IsDir():
+			result.OutputDirectories = append(result.OutputDirectories, &rpb.OutputDirectory{
+				Path:       ent.Name,
+				TreeDigest: digest.Empty.Proto(), // XXX?
+			})
+		default:
+			result.OutputFiles = append(result.OutputFiles, &rpb.OutputFile{
+				Path:         ent.Name,
+				Digest:       ent.Data.Digest().Proto(),
+				IsExecutable: ent.IsExecutable,
+			})
+		}
+	}
 }
 
 // ExitError is an error of cmd exit.
