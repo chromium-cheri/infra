@@ -109,8 +109,11 @@ def _IsAuthorInAllowlistForBlocking(author_email):
   if not author_email.endswith("@google.com"):
     return False
   author = author_email[:author_email.find("@")]
-  return author in waterfall_config.GetCodeCoverageSettings().get(
+  blocked_authors = waterfall_config.GetCodeCoverageSettings().get(
       'block_low_coverage_changes_authors', [])
+  if not blocked_authors:
+    return True
+  return author in blocked_authors
 
 
 def _IsFileInAllowlistForBlocking(file_path):
