@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24c107c8_767b0907",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-03-28T05:03:05Z",
+      "side": 1,
+      "message": "Seems to work as intended: https://chromium-review.googlesource.com/c/infra/luci/luci-py/+/4376400",
+      "revId": "45f55891790059b948d206fd923537d15b1ecaba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
