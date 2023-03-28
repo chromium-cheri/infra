@@ -1053,11 +1053,21 @@ func crosRepairActions() map[string]*Action {
 			},
 			AllowFailAfterRecovery: true,
 		},
+		"Is in cellular pool": {
+			Docs: []string{
+				"Verify that DUT name is belong Satlab.",
+			},
+			ExecName: "dut_regex_pool_match",
+			ExecExtraArgs: []string{
+				"regex:(?i)^cellular",
+			},
+		},
 		"Audit cellular": {
 			Docs: []string{
 				"Check cellular modem on the DUT is normal and update cellular modem state accordingly.",
 			},
 			Conditions: []string{
+				"Is in cellular pool",
 				"cros_has_mmcli",
 				"has_cellular_info",
 			},
@@ -1068,6 +1078,9 @@ func crosRepairActions() map[string]*Action {
 			ExecExtraArgs: []string{
 				"wait_manager_when_not_expected:120",
 				"wait_manager_when_expected:15",
+			},
+			RecoveryActions: []string{
+				"Cold reset by servo and wait for SSH",
 			},
 			ExecTimeout: &durationpb.Duration{
 				Seconds: 180,
