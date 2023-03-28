@@ -1,0 +1,189 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3956da16_21402180",
+        "filename": "go/src/infra/build/siso/build/buildconfig/star.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-28T01:10:45Z",
+      "side": 1,
+      "message": "Is this explanation correct?\n\"packCmd converts execute.Cmd in the starlark struct format\"?\n\n\u0027pack\u0027 may be ambiguous.\nSo It would make more sense to make it a method of `execute.Cmd` like\n`func (cmd *execute.Cmd) starlarkStruct(...)`\n\nIf it\u0027s a function, `cmdToStarlarkStrust` or `cmdToStarStruct` may be informative?",
+      "range": {
+        "startLine": 18,
+        "startChar": 5,
+        "endLine": 18,
+        "endChar": 12
+      },
+      "revId": "2ab782eb19c5dd1bf4f771040081c60ed259e3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19fb2abf_8451b8b8",
+        "filename": "go/src/infra/build/siso/build/buildconfig/star.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-28T01:10:45Z",
+      "side": 1,
+      "message": "What do you think about defining constants for these strings? This way, we can have comments and links to the starlark doc.",
+      "range": {
+        "startLine": 24,
+        "startChar": 3,
+        "endLine": 24,
+        "endChar": 7
+      },
+      "revId": "2ab782eb19c5dd1bf4f771040081c60ed259e3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bd53b78_f9dd82a6",
+        "filename": "go/src/infra/build/siso/build/buildconfig/star.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-28T01:10:45Z",
+      "side": 1,
+      "message": "\u003e func `packTuple` is unused\n\nThis is actually used in this patch\nI filed https://crbug.com/1428421",
+      "parentUuid": "39eb8594_469f24dd",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 0
+      },
+      "revId": "2ab782eb19c5dd1bf4f771040081c60ed259e3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdb91093_b77fb1d0",
+        "filename": "go/src/infra/build/siso/build/buildconfig/star.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-28T01:10:45Z",
+      "side": 1,
+      "message": "This would be shorter.\n```\nif !ok {\n  k \u003d env\n  v \u003d \"\"\n}\nerr :\u003d dict.SetKey(starlark.String(k), starlark.String(v))\n...\n```",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 10
+      },
+      "revId": "2ab782eb19c5dd1bf4f771040081c60ed259e3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09bb609c_312c1465",
+        "filename": "go/src/infra/build/siso/build/buildconfig/star.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-28T01:10:45Z",
+      "side": 1,
+      "message": "Is an env var without `\u003d` valid?",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 64
+      },
+      "revId": "2ab782eb19c5dd1bf4f771040081c60ed259e3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "234907e8_fa136db4",
+        "filename": "go/src/infra/build/siso/build/buildconfig/star.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-28T01:10:45Z",
+      "side": 1,
+      "message": "Can you add a comment? `uniqueList` may be an appropriate name.",
+      "range": {
+        "startLine": 89,
+        "startChar": 5,
+        "endLine": 89,
+        "endChar": 16
+      },
+      "revId": "2ab782eb19c5dd1bf4f771040081c60ed259e3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83c4e16c_a3edefbc",
+        "filename": "go/src/infra/build/siso/build/buildconfig/star.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-28T01:10:45Z",
+      "side": 1,
+      "message": "Why does this need to make a new list and copy `inputs` to `r`?",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 0
+      },
+      "revId": "2ab782eb19c5dd1bf4f771040081c60ed259e3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69083569_562c6bec",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-28T01:10:45Z",
+      "side": 1,
+      "message": "Sorry, I missed this.",
+      "range": {
+        "startLine": 552,
+        "startChar": 5,
+        "endLine": 552,
+        "endChar": 22
+      },
+      "revId": "2ab782eb19c5dd1bf4f771040081c60ed259e3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
