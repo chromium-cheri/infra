@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5269e7aa_c4b37184",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-28T03:47:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b55d864_624aac7d",
+      "revId": "c99ec559f08efa6463f7d1f6e9573c78a202db4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "900829c9_28bbee06",
@@ -31,6 +49,54 @@
       "writtenOn": "2023-03-28T02:56:45Z",
       "side": 1,
       "message": "add link to this in CL description label?",
+      "range": {
+        "startLine": 82,
+        "startChar": 10,
+        "endLine": 82,
+        "endChar": 19
+      },
+      "revId": "c99ec559f08efa6463f7d1f6e9573c78a202db4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cf7b1fe_acf5f976",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-28T03:47:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "900829c9_28bbee06",
+      "range": {
+        "startLine": 82,
+        "startChar": 10,
+        "endLine": 82,
+        "endChar": 19
+      },
+      "revId": "c99ec559f08efa6463f7d1f6e9573c78a202db4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13c7a25e_b182c4a7",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-28T03:47:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "900829c9_28bbee06",
       "range": {
         "startLine": 82,
         "startChar": 10,
