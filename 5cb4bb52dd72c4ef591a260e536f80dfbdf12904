@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6158b597_f76ea7bc",
+        "filename": "go/src/infra/build/siso/build/buildconfig/star.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-28T03:00:49Z",
+      "side": 1,
+      "message": "pre allocate?",
+      "revId": "5cb4bb52dd72c4ef591a260e536f80dfbdf12904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f32de78b_0e4e8a39",
+        "filename": "go/src/infra/build/siso/build/buildconfig/star.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-28T03:00:49Z",
+      "side": 1,
+      "message": "w?",
+      "range": {
+        "startLine": 74,
+        "startChar": 39,
+        "endLine": 74,
+        "endChar": 40
+      },
+      "revId": "5cb4bb52dd72c4ef591a260e536f80dfbdf12904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc2bd82f_bba27fdb",
+        "filename": "go/src/infra/build/siso/build/buildconfig/star.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-28T03:00:49Z",
+      "side": 1,
+      "message": "pre allocate?",
+      "revId": "5cb4bb52dd72c4ef591a260e536f80dfbdf12904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e73c90a1_e46b9a8b",
+        "filename": "go/src/infra/build/siso/build/buildconfig/star.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-28T03:00:49Z",
+      "side": 1,
+      "message": "pre allocate?",
+      "revId": "5cb4bb52dd72c4ef591a260e536f80dfbdf12904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
