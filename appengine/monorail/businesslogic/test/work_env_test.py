@@ -296,6 +296,7 @@ class WorkEnvTest(unittest.TestCase):
           'newproj', [111], [222], [333], 'summary', 'desc')
       actual = we.GetProject(project_id)
 
+    self.assertEqual(1, 2)
     self.assertEqual('summary', actual.summary)
     self.assertEqual('desc', actual.description)
     self.services.template.CreateDefaultProjectTemplates\

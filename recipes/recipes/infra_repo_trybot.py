@@ -46,8 +46,9 @@ def RunSteps(api, go_version_variant, run_lint):
 
   patch_root = project.split('/')[-1]
   internal = (patch_root == 'infra_internal')
-  config_name = patch_root
-  if patch_root == 'infra_superproject':
+  #config_name = patch_root
+  if patch_root in ('infra_superproject', 'infra'):
+    config_name = 'infra_superproject'
     patch_root = '.'
 
   co = api.infra_checkout.checkout(
