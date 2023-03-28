@@ -9,22 +9,26 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"regexp"
+	"strconv"
 	"strings"
 
 	"infra/cros/internal/cmd"
 	bb "infra/cros/lib/buildbucket"
 
 	"github.com/maruel/subcommands"
+	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/common/errors"
 )
 
-func GetCmdRelease() *subcommands.Command {
+func GetCmdRelease(authOpts auth.Options) *subcommands.Command {
 	return &subcommands.Command{
 		UsageLine: "release [flags]",
 		ShortDesc: "Run a release builder.",
 		CommandRun: func() subcommands.CommandRun {
 			c := &releaseRun{}
 			c.tryRunBase.cmdRunner = cmd.RealCommandRunner{}
+			c.createGerritClient(authOpts)
 			c.addDryrunFlag()
 			c.addBranchFlag("main")
 			c.addProductionFlag()
@@ -147,11 +151,66 @@ func (r *releaseRun) Run(_ subcommands.Application, _ []string, _ subcommands.En
 		// If gerrit patches are set, the orchestrator by default will try to do
 		// build planning, which is meaningless for release builds and drops
 		// all children. This property skips pruning.
+		var patchesAligned []int
+		var host string
+		var prefix string
+		patchSpec := regexp.MustCompile(`^crrev\.com\/([ci])\/(\d{7,8})$`)
+		regexMatch := patchSpec.FindStringSubmatch(r.patches[0])
+		if regexMatch[1] == "i" {
+			prefix = "crrev.com/i"
+			host = "https://chrome-internal-review.googlesource.com"
+		} else {
+			prefix = "crrev.com/c"
+			host = "https://chromium-review.googlesource.com"
+		}
+		parentDependentMap := make(map[int][]int)
+		for _, patch := range r.patches {
+			regexMatch := patchSpec.FindStringSubmatch(patch)
+			changeNumber, _ := strconv.Atoi(regexMatch[2])
+			relatedChanges, err := r.gerritClient.GetRelatedChanges(ctx, host, changeNumber)
+			if err != nil {
+				// TODO: Should we panic or continue with just the patch sent?
+				fmt.Print(err)
+			} else {
+				numberOfRelatedChanges := len(relatedChanges)
+				if numberOfRelatedChanges == 0 {
+					if _, ok := parentDependentMap[changeNumber]; !ok {
+						parentDependentMap[changeNumber] = []int{changeNumber}
+						patchesAligned = append(patchesAligned, changeNumber)
+					}
+				} else {
+					parentChange := relatedChanges[0].ChangeNumber
+					if _, ok := parentDependentMap[parentChange]; !ok {
+						parentDependentMap[parentChange] = make([]int, numberOfRelatedChanges)
+						for index, relatedChange := range relatedChanges {
+							parentDependentMap[parentChange][index] = relatedChange.ChangeNumber
+						}
+					}
+					changesToAdd := parentDependentMap[parentChange]
+					for index, change := range changesToAdd {
+						if change != -1 {
+							patchesAligned = append(patchesAligned, change)
+							changesToAdd[index] = -1
+							if change == changeNumber {
+								break
+							}
+						}
+					}
+				}
+			}
+		}
+		// fmt.Println(parentDependentMap)
+		// fmt.Println(patchesAligned)
+		patchListBBArgs := make([]string, len(patchesAligned))
+		for index, change := range patchesAligned {
+			patchListBBArgs[index] = fmt.Sprintf("%s/%d", prefix, change)
+		}
+		fmt.Println(patchListBBArgs)
 		if err := bb.SetProperty(propsStruct, "$chromeos/build_plan.disable_build_plan_pruning", true); err != nil {
 			r.LogErr(err.Error())
 			return CmdError
 		}
-		r.bbAddArgs = append(r.bbAddArgs, patchListToBBAddArgs(r.patches)...)
+		r.bbAddArgs = append(r.bbAddArgs, patchListToBBAddArgs(patchListBBArgs)...)
 	}
 
 	if r.useProdTests {
@@ -199,6 +258,8 @@ func (r *releaseRun) Run(_ subcommands.Application, _ []string, _ subcommands.En
 	}
 	r.bbAddArgs = append(r.bbAddArgs, "-p", fmt.Sprintf("@%s", propsFile.Name()))
 
+	// temporary hold for interactive runs
+	return 0
 	if err := r.runReleaseOrchestrator(ctx); err != nil {
 		r.LogErr(err.Error())
 		return CmdError
