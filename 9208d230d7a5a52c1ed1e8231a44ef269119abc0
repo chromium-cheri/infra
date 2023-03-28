@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bca83517_b0ff9c3d",
+        "filename": "appengine/findit/handlers/code_coverage/process_coverage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2023-03-28T17:57:27Z",
+      "side": 1,
+      "message": "Design doc compares successful_builders\u003d\u003dexpected_builders and processed_builders\u003d\u003dsuccessful_builders\n\n\nThe implementation condenses this into one condition processed_builders \u003d\u003d expected_builders",
+      "parentUuid": "27d68c65_f26bee36",
+      "range": {
+        "startLine": 790,
+        "startChar": 9,
+        "endLine": 791,
+        "endChar": 42
+      },
+      "revId": "9208d230d7a5a52c1ed1e8231a44ef269119abc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0adc5393_d66fb922",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa88740f_0c869239",
+        "filename": "appengine/findit/handlers/code_coverage/process_coverage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2023-03-28T17:57:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0adc5393_d66fb922",
+      "range": {
+        "startLine": 834,
+        "startChar": 6,
+        "endLine": 834,
+        "endChar": 24
+      },
+      "revId": "9208d230d7a5a52c1ed1e8231a44ef269119abc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec381ca2_4f8e0ae0",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-03-28T16:25:51Z",
       "side": 1,
       "message": "Any chance to modularize this and line 853-862 in this file \u0026 patchset?",
+      "range": {
+        "startLine": 890,
+        "startChar": 0,
+        "endLine": 900,
+        "endChar": 55
+      },
+      "revId": "9208d230d7a5a52c1ed1e8231a44ef269119abc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3943fccc_a23a9cc8",
+        "filename": "appengine/findit/handlers/code_coverage/process_coverage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2023-03-28T17:57:27Z",
+      "side": 1,
+      "message": "I\u0027ve moved entity fetching statement to _MayBeBlockCLForLowCoverage. Keeping the if condition here to make invocation precondition explicit. Also added the assertion in _MayBeBlockCLForLowCoverage for defensive coding",
+      "parentUuid": "ec381ca2_4f8e0ae0",
       "range": {
         "startLine": 890,
         "startChar": 0,
