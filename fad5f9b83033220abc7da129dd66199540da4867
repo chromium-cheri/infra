@@ -34,6 +34,24 @@
       "parentUuid": "7f90c6bc_d47ac8c4",
       "revId": "fad5f9b83033220abc7da129dd66199540da4867",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d6bd0cf_3a331ebd",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/pb.discovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 4752,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-03-28T17:08:57Z",
+      "side": 1,
+      "message": "I think it should be a part of some proto change. Check if it breaks anything. If it does then you might have missed it as a part of some CL",
+      "parentUuid": "7bc3e826_95a30a19",
+      "revId": "fad5f9b83033220abc7da129dd66199540da4867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
