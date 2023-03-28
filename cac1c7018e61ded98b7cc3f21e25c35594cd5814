@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e7f12c8_b0f12150",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137124
+      },
+      "writtenOn": "2023-03-28T16:40:11Z",
+      "side": 1,
+      "message": "LGTM. Please wait for Ming.",
+      "revId": "cac1c7018e61ded98b7cc3f21e25c35594cd5814",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01992f6a_001f14fc",
+        "filename": "go/src/infra/cmd/vmlab/internal/cmd/clean_images_cmd.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1137124
+      },
+      "writtenOn": "2023-03-28T16:40:11Z",
+      "side": 1,
+      "message": "having a separate imageRetentionUnknown ?",
+      "range": {
+        "startLine": 168,
+        "startChar": 8,
+        "endLine": 168,
+        "endChar": 29
+      },
+      "revId": "cac1c7018e61ded98b7cc3f21e25c35594cd5814",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
