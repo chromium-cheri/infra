@@ -46,6 +46,30 @@
       },
       "revId": "b4f9ad0a15938a5256a250a396e57adc5dca3d52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a2058d0_d00331c1",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-28T01:44:35Z",
+      "side": 1,
+      "message": "Ah, this is not implemented because it is used only for stamp or copy actions?",
+      "parentUuid": "81ad9762_e947e0a8",
+      "range": {
+        "startLine": 557,
+        "startChar": 37,
+        "endLine": 557,
+        "endChar": 45
+      },
+      "revId": "b4f9ad0a15938a5256a250a396e57adc5dca3d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
