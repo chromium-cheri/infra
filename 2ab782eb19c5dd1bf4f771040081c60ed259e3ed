@@ -184,6 +184,30 @@
       },
       "revId": "2ab782eb19c5dd1bf4f771040081c60ed259e3ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10ab3a75_3de72d13",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-28T01:21:46Z",
+      "side": 1,
+      "message": "I made https://crrev.com/c/4376317",
+      "parentUuid": "69083569_562c6bec",
+      "range": {
+        "startLine": 552,
+        "startChar": 5,
+        "endLine": 552,
+        "endChar": 22
+      },
+      "revId": "2ab782eb19c5dd1bf4f771040081c60ed259e3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
