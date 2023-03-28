@@ -105,6 +105,30 @@
       },
       "revId": "c99ec559f08efa6463f7d1f6e9573c78a202db4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1c813ea_4b52a83a",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-28T07:41:46Z",
+      "side": 1,
+      "message": "Seems not?\nIt is also better to follow http://shortn/_8fbFiRHmZX when filing bug for siso migration.",
+      "parentUuid": "13c7a25e_b182c4a7",
+      "range": {
+        "startLine": 82,
+        "startChar": 10,
+        "endLine": 82,
+        "endChar": 19
+      },
+      "revId": "c99ec559f08efa6463f7d1f6e9573c78a202db4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
