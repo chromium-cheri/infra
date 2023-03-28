@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83324025_66c1d8b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-03-28T00:28:51Z",
+      "side": 1,
+      "message": "Going to go with a strong \u0027maybe\u0027; did you try this locally?\n\nI think actually maybe it should just be cpython - the bootstrap stuff is actually assembling a virtual environment.",
+      "revId": "eae436aa8a0d275f26a5ec1a02acc12c5c139990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
