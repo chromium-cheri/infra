@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1574baef_b0eb00b5",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-29T04:22:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a1cdc72_9cf101c9",
+      "range": {
+        "startLine": 201,
+        "startChar": 4,
+        "endLine": 201,
+        "endChar": 11
+      },
+      "revId": "365f2bd27e6979e29b074d85da8b2e6434199ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aebfc768_5caa5304",
@@ -38,6 +62,30 @@
       "writtenOn": "2023-03-29T04:02:51Z",
       "side": 1,
       "message": "Recommend to use something like `CandidateFirmwareTarget` instead of `CandidateImageName`, as the later may give people an impression it\u0027s the full name of image.",
+      "range": {
+        "startLine": 202,
+        "startChar": 1,
+        "endLine": 202,
+        "endChar": 19
+      },
+      "revId": "365f2bd27e6979e29b074d85da8b2e6434199ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52f7df42_946e83fd",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-29T04:22:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aebfc768_5caa5304",
       "range": {
         "startLine": 202,
         "startChar": 1,
@@ -71,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a3c4470_b32c1f74",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-29T04:22:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb0765da_a4eef899",
+      "range": {
+        "startLine": 615,
+        "startChar": 0,
+        "endLine": 622,
+        "endChar": 33
+      },
+      "revId": "365f2bd27e6979e29b074d85da8b2e6434199ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e720f2b2_e7e4bd21",
@@ -84,6 +156,24 @@
       "writtenOn": "2023-03-29T04:02:51Z",
       "side": 1,
       "message": "Please logging here to indicate that firmware target override by input args.",
+      "revId": "365f2bd27e6979e29b074d85da8b2e6434199ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "367ce7f5_1e299d5d",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-29T04:22:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e720f2b2_e7e4bd21",
       "revId": "365f2bd27e6979e29b074d85da8b2e6434199ae4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
