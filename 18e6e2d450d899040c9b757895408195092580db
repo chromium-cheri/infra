@@ -56,6 +56,30 @@
       },
       "revId": "18e6e2d450d899040c9b757895408195092580db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fed3497_c10ae207",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/app/store.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-03-29T23:03:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1dd4512b_1f161348",
+      "range": {
+        "startLine": 9,
+        "startChar": 9,
+        "endLine": 9,
+        "endChar": 31
+      },
+      "revId": "18e6e2d450d899040c9b757895408195092580db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
