@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce935f95_4c3b26cf",
+        "filename": "appengine/findit/handlers/code_coverage/process_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2023-03-29T23:55:57Z",
+      "side": 0,
+      "message": "It is safe to remove this logic as in the new implementation, this logic gets invoked at line 926",
+      "range": {
+        "startLine": 911,
+        "startChar": 6,
+        "endLine": 917,
+        "endChar": 12
+      },
+      "revId": "2a200d693512019db784af7c31d66def147fbe6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
