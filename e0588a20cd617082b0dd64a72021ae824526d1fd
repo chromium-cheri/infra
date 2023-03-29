@@ -142,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9a779dc_572716a1",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-29T03:00:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "56857d96_34f183c0",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 0
+      },
+      "revId": "e0588a20cd617082b0dd64a72021ae824526d1fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "135e332f_79b83c3d",
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "because future `clang -M`, `tsc`, `grit` may access them without any prior info.",
       "parentUuid": "135e332f_79b83c3d",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 0
+      },
+      "revId": "e0588a20cd617082b0dd64a72021ae824526d1fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c64c7fb5_ea92b6c5",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-29T03:00:12Z",
+      "side": 1,
+      "message": "I see. It looks like we need to have all the generated source files.",
+      "parentUuid": "26ad3c3b_cfa8987f",
       "range": {
         "startLine": 132,
         "startChar": 0,
