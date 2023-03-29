@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b1bc6e2_870aca29",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-03-29T00:25:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc1575b1_975247ed",
+      "revId": "e06a9f14c92f67b186e16d14998346dadd061fe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87104bec_96d48b0e",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-03-28T20:18:46Z",
       "side": 1,
       "message": "if we need something like regex then please create some custom exec next to dut_not_in_pool",
+      "revId": "e06a9f14c92f67b186e16d14998346dadd061fe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13f72427_b096d308",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-03-29T00:25:43Z",
+      "side": 1,
+      "message": "Done. Added `dut_is_in_pool_regex` and `dut_is_not_in_pool_regex`",
+      "parentUuid": "87104bec_96d48b0e",
       "revId": "e06a9f14c92f67b186e16d14998346dadd061fe3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2d72268_e0311ed5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-03-29T00:25:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b902a92_cb1729ae",
+      "range": {
+        "startLine": 110,
+        "startChar": 37,
+        "endLine": 110,
+        "endChar": 51
+      },
+      "revId": "e06a9f14c92f67b186e16d14998346dadd061fe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06fa1c7e_eb62103a",
@@ -71,6 +131,30 @@
       "writtenOn": "2023-03-28T20:18:46Z",
       "side": 1,
       "message": "i think unspecified will be ignored in UFS to be set if it was specified already. probably we need something else.\n\nAlso this logic need to be in close plan with condition when pool is not Cellular",
+      "range": {
+        "startLine": 112,
+        "startChar": 21,
+        "endLine": 112,
+        "endChar": 55
+      },
+      "revId": "e06a9f14c92f67b186e16d14998346dadd061fe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6acf621_4f1972e7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-03-29T00:25:43Z",
+      "side": 1,
+      "message": "Added to close and changed to \"NOT_DETECTED\"",
+      "parentUuid": "06fa1c7e_eb62103a",
       "range": {
         "startLine": 112,
         "startChar": 21,
