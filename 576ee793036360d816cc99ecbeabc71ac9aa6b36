@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13827fe5_edb2c2f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2023-03-29T11:23:43Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "576ee793036360d816cc99ecbeabc71ac9aa6b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da44ed4c_3c7c6124",
+        "filename": "appengine/findit/handlers/code_coverage/process_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2023-03-29T11:23:43Z",
+      "side": 1,
+      "message": "Might need to update doc string (especially let people know when not configured, everyone with @google.com is in allowlist).",
+      "range": {
+        "startLine": 107,
+        "startChar": 54,
+        "endLine": 107,
+        "endChar": 55
+      },
+      "revId": "576ee793036360d816cc99ecbeabc71ac9aa6b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
