@@ -927,14 +927,34 @@ func servoRepairPlan() *Plan {
 				},
 				AllowFailAfterRecovery: true,
 			},
-			"Serial number is not servo_v4p1": {
+			"Allower power-cycle for servo_v4p1": {
 				Docs: []string{
-					"Verify that the servo serial number is not a servo_v4p1 serial number",
+					"Verify that the power-cycle is allowed for servo_v4p1 servos in setup.",
+					"Disable power-cycle by usb-hub for servo_v4p1 due to b/243042046",
+					"The built-in reboot and ethernet power control in v4p1 also makes power-cycle the entire device unnecessary.",
+					"Exception is Cambrionix usb-hub which in NPI process testing. (b/273755199)",
 				},
 				Conditions: []string{
-					"is_servo_v4p1_by_serial_number",
+					"Cambrionix reset script is not present",
 				},
-				ExecName: "sample_fail",
+				ExecName: "is_servo_v4p1_by_serial_number",
+				ExecExtraArgs: []string{
+					"reverse:true",
+				},
+				MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
+			},
+			"Cambrionix reset script is not present": {
+				Docs: []string{
+					"Verify that Cambrionix script, which perfroms power-cycle of servo board, is not present on labstation.",
+				},
+				ExecName: "cros_run_command",
+				ExecExtraArgs: []string{
+					// Use host of the plan.
+					"host:",
+					"command:test -f /usr/local/bin/cambronix_power_cycle",
+					"reverse:true",
+				},
+				MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 			},
 			"Is servo_v4(p1) with type-a connector": {
 				Docs: []string{
@@ -1623,10 +1643,7 @@ func servoRepairPlan() *Plan {
 					"Try to reset(power-cycle) the servo via smart usbhub.",
 				},
 				Conditions: []string{
-					// Disable power-cycle by smart hub for v4p1 due to b/243042046,
-					// The built-in reboot and ethernet power control in v4p1 also
-					// makes power-cycle the entire device unnecessary.
-					"Serial number is not servo_v4p1",
+					"Allower power-cycle for servo_v4p1",
 					// We try restart only if we lost network to the dut.
 					"DUT is not SSHable",
 				},
