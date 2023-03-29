@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "513b38f2_898dbbaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-29T00:44:58Z",
+      "side": 1,
+      "message": "We already had reviews in the internal repo.\n\nglob: https://crrev.com/i/5471030\nfilelist_file: https://crrev.com/i/5483450\n\nWhat was the conclusion on the filelist_file discussion https://chrome-internal-review.googlesource.com/c/infra/infra_internal/+/5483450/comment/4cbb4626_81f2d94d/?",
+      "revId": "c705abc6640cce0a9879b8dcaa5b7172dafcbd71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
