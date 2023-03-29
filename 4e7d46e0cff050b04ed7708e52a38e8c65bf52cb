@@ -52,6 +52,24 @@
       "parentUuid": "7766ee43_63164a61",
       "revId": "4e7d46e0cff050b04ed7708e52a38e8c65bf52cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f54fd95_6206759e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-03-29T21:25:21Z",
+      "side": 1,
+      "message": "Yea, I think your theory is right, e.g. I got similar CL to remove my @google.com account as well, likely due to my activities are all counted into chromium.org account.",
+      "parentUuid": "0666088a_98339295",
+      "revId": "4e7d46e0cff050b04ed7708e52a38e8c65bf52cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
