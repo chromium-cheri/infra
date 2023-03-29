@@ -16,6 +16,24 @@
       "message": "Please include changes that need to be in the `exporting_adapter.go` file too.",
       "revId": "7048a26cd13f354c2de241ba85f4652f032148a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30d55afb_5a5d888e",
+        "filename": "go/src/infra/unifiedfleet/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-03-29T15:16:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3040662_4f79f141",
+      "revId": "7048a26cd13f354c2de241ba85f4652f032148a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
