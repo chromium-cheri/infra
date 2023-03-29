@@ -214,6 +214,24 @@
       "parentUuid": "6b54fff4_9aa4b730",
       "revId": "f3422eed0b19e1eaa16c0ca43fdfc9bf8a6e6556",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90a69083_b838bae1",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-29T02:05:53Z",
+      "side": 1,
+      "message": "I think it\u0027s sufficient documentation.\ngoma assumes system include path for non input root files?\nhttps://goma-internal.googlesource.com/goma/+/refs/heads/master/remoteexec/exec.go#441",
+      "parentUuid": "e02a3dc4_198ecb79",
+      "revId": "f3422eed0b19e1eaa16c0ca43fdfc9bf8a6e6556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
