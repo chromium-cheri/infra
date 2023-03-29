@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "41df0b68_d596e0bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-03-29T19:38:32Z",
+      "side": 1,
+      "message": "I think I have an idea of what I need to do.\nTo setup terraform I follow (and convert my project setup with latchkey to use terraform instead):\nhttps://g3doc.corp.google.com/company/teams/chrome/cloud/iac.md?cl\u003dhead\nThis project needs to be my staging:\nhttp://google3/configs/cloud/gong/org_hierarchy/google.com/teams/chrome-teams/chrome-browser-infra-team/test-resources/project.chromium-test-resources/\nAnd I need to setup a prod project in\nhttp://google3/configs/cloud/gong/org_hierarchy/google.com/products/chrome-prod/\n\nI\u0027m not sure how I go about setting up deployment automation or deploying from a trusted machine though",
+      "parentUuid": "19034522_f4d1eec8",
+      "revId": "cc10b72ef23970ab4050738eb3f6f9a489f51e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e64f3386_404fedba",
         "filename": "go/src/infra/appengine/test-resources/app.yaml",
         "patchSetId": 13
