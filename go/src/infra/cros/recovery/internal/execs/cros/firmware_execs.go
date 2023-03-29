@@ -187,6 +187,8 @@ func updateFirmwareFromFirmwareImage(ctx context.Context, info *execs.ExecInfo) 
 		ForceUpdate:                 actionArgs.AsBool(ctx, "force", false),
 		UpdateEcAttemptCount:        actionArgs.AsInt(ctx, "update_ec_attempt_count", 0),
 		UpdateApAttemptCount:        actionArgs.AsInt(ctx, "update_ap_attempt_count", 0),
+		GBBFlags:                    actionArgs.AsString(ctx, "gbb_flags", ""),
+		CandidateImageName:          actionArgs.AsString(ctx, "candidate_image_name", ""),
 		UpdaterMode:                 actionArgs.AsString(ctx, "mode", defaultFirmwareImageUpdateMode),
 		UpdaterTimeout:              actionArgs.AsDuration(ctx, "updater_timeout", 600, time.Second),
 		UseCacheToExtractor:         actionArgs.AsBool(ctx, "use_cache_extractor", false),
