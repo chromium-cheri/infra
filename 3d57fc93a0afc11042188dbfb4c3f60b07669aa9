@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d577075_34b06d58",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-03-29T20:35:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edff6f62_4f0ea434",
+      "revId": "3d57fc93a0afc11042188dbfb4c3f60b07669aa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79acb72a_cd2929f5",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-03-29T17:57:33Z",
       "side": 1,
       "message": "Consolidate with the top-level one?",
+      "revId": "3d57fc93a0afc11042188dbfb4c3f60b07669aa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4248d2d_875fcdd3",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-03-29T20:35:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79acb72a_cd2929f5",
       "revId": "3d57fc93a0afc11042188dbfb4c3f60b07669aa9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
