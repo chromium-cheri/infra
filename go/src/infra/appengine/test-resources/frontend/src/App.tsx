@@ -1,0 +1,15 @@
+// Copyright 2023 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+import React from 'react';
+
+function App() {
+  return (
+    <div className="App">
+      Chromium Test Metrics Dashboard
+    </div>
+  );
+}
+
+export default App;
