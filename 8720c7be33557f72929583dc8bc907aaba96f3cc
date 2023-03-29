@@ -22,6 +22,30 @@
       },
       "revId": "8720c7be33557f72929583dc8bc907aaba96f3cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfa5f90b_5f369a07",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-03-29T22:01:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0294fa7a_e344fc94",
+      "range": {
+        "startLine": 554,
+        "startChar": 65,
+        "endLine": 554,
+        "endChar": 69
+      },
+      "revId": "8720c7be33557f72929583dc8bc907aaba96f3cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
