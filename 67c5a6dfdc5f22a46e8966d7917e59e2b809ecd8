@@ -16,6 +16,40 @@
       "message": "I\u0027ve confirmed it works locally (including the build triggering). please take one more look.",
       "revId": "67c5a6dfdc5f22a46e8966d7917e59e2b809ecd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eb865f5_cb34aafa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-03-29T22:15:06Z",
+      "side": 1,
+      "message": "Thanks.",
+      "revId": "67c5a6dfdc5f22a46e8966d7917e59e2b809ecd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45f4e514_ee989e29",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-03-29T22:15:06Z",
+      "side": 1,
+      "message": "(minor) I suggest adding a comment justifying this, like \"clear a non-empty GOROOT set by LUCI environment\" or so. That helps re-evaluate whether doing this is still needed later on.",
+      "revId": "67c5a6dfdc5f22a46e8966d7917e59e2b809ecd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
