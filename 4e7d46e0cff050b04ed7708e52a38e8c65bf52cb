@@ -34,6 +34,24 @@
       "parentUuid": "66c06826_158189a0",
       "revId": "4e7d46e0cff050b04ed7708e52a38e8c65bf52cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0666088a_98339295",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-03-29T20:08:29Z",
+      "side": 1,
+      "message": "No. I think abandoning this CL is the right thing to do since both those email addresses are \"me\". I\u0027m just giving my theory about where this comes from.",
+      "parentUuid": "7766ee43_63164a61",
+      "revId": "4e7d46e0cff050b04ed7708e52a38e8c65bf52cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
