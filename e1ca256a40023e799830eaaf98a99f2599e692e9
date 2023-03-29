@@ -16,6 +16,24 @@
       "message": "Any context on why we are making this change?",
       "revId": "e1ca256a40023e799830eaaf98a99f2599e692e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7331ab1_64324f8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-29T20:46:41Z",
+      "side": 1,
+      "message": "Updated the description. in short we should not allowed to fail for this actions but because drone is hand sometimes we are failing.",
+      "parentUuid": "68d57747_8e3ecfe9",
+      "revId": "e1ca256a40023e799830eaaf98a99f2599e692e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
