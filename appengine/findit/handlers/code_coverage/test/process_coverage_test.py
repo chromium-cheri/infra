@@ -849,10 +849,9 @@ class ProcessCodeCoverageDataTest(WaterfallTestCase):
     build.builder.bucket = 'try'
     build.builder.builder = 'android-nougat-x86-rel'
     build.output.properties.items.return_value = [
-        ('coverage_is_presubmit', True),
-        # coverage_gs_bucket and coverage_metadata_gs_paths properties are
-        # missing indicating this build did not produce any coverage data
-        ('mimic_builder_names', ['android-nougat-x86-rel'])
+        # coverage_gs_bucket, coverage_metadata_gs_paths and
+        # mimic_builder_names properties are missing indicating
+        # this build did not produce any coverage data
     ]
     build.input.gerrit_changes = [
         mock.Mock(
