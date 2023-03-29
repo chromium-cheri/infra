@@ -12,6 +12,15 @@ DEPS = [
 def RunSteps(api):
   """Runs infra{_internal} builds for infra_superproject changes."""
 
+  req = api.buildbucket.schedule_request(
+      'infra-try-bionic-64',
+      project='infra',
+      bucket = 'try',
+  )
+
+  build = api.buildbucket.run(
+      [req], raise_if_unsuccessful=True, step_name='schedule builds')[0]
+
   # TODO(crbug.com/1415507): schedule infra and infra_internal builds
   return
 
