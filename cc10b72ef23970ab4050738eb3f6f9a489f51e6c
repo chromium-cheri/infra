@@ -354,6 +354,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc480077_b95b3344",
+        "filename": "go/src/infra/appengine/test-resources/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-03-29T20:22:25Z",
+      "side": 1,
+      "message": "I figured out I need to call test_resources.Stats.UpdateMetricsTable. Sorry for the multiple sets of responses",
+      "parentUuid": "4394268c_e1d6955b",
+      "range": {
+        "startLine": 51,
+        "startChar": 31,
+        "endLine": 51,
+        "endChar": 36
+      },
+      "revId": "cc10b72ef23970ab4050738eb3f6f9a489f51e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59846f0e_a8a3d0e0",
