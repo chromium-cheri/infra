@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edff6f62_4f0ea434",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-03-29T17:57:33Z",
+      "side": 1,
+      "message": "I don\u0027t think this is necessary: https://cs.opensource.google/go/go/+/refs/tags/go1.20.2:src/os/exec/lp_windows.go;l\u003d83;drc\u003dea4631cc0cf301c824bd665a7980c13289ab5c9d",
+      "revId": "3d57fc93a0afc11042188dbfb4c3f60b07669aa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79acb72a_cd2929f5",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-03-29T17:57:33Z",
+      "side": 1,
+      "message": "Consolidate with the top-level one?",
+      "revId": "3d57fc93a0afc11042188dbfb4c3f60b07669aa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
