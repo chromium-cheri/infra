@@ -50,6 +50,24 @@
       "message": "(minor) I suggest adding a comment justifying this, like \"clear a non-empty GOROOT set by LUCI environment\" or so. That helps re-evaluate whether doing this is still needed later on.",
       "revId": "67c5a6dfdc5f22a46e8966d7917e59e2b809ecd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9710c0d_782eedce",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-03-29T22:34:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45f4e514_ee989e29",
+      "revId": "67c5a6dfdc5f22a46e8966d7917e59e2b809ecd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
