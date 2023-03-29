@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6435ed07_4e46d5ea",
+        "filename": "go/src/infra/libs/vmlab/internal/image/cloudsdk/cloudsdk.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-29T21:48:39Z",
+      "side": 1,
+      "message": "nit: use `gceImage.GetStatus()` for proto fields to avoid nil pointer errors",
+      "range": {
+        "startLine": 99,
+        "startChar": 20,
+        "endLine": 99,
+        "endChar": 27
+      },
+      "revId": "7c46c32ecf545fbfce3bdb1332781f173d64b674",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
