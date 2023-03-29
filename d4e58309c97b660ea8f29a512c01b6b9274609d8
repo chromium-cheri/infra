@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32e73b1a_ad0bc72f",
+        "filename": "go/src/infra/cmd/vmlab/internal/cmd/clean_images_cmd.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-29T21:43:06Z",
+      "side": 1,
+      "message": "nit: default is 1.",
+      "range": {
+        "startLine": 38,
+        "startChar": 81,
+        "endLine": 38,
+        "endChar": 82
+      },
+      "revId": "d4e58309c97b660ea8f29a512c01b6b9274609d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3a5cfea_5f4d069c",
+        "filename": "go/src/infra/libs/vmlab/internal/image/cloudsdk/cloudsdk.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-29T21:43:06Z",
+      "side": 1,
+      "message": "nit: these stars look redundant. Can you help check if they are required? I remember there is a shorthand to omit them but not sure.",
+      "range": {
+        "startLine": 256,
+        "startChar": 48,
+        "endLine": 256,
+        "endChar": 54
+      },
+      "revId": "d4e58309c97b660ea8f29a512c01b6b9274609d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
