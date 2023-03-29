@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e9fcc9a_c3402ceb",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-29T02:52:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a16366ff_3ba7cc73",
+      "range": {
+        "startLine": 112,
+        "startChar": 1,
+        "endLine": 112,
+        "endChar": 2
+      },
+      "revId": "e0588a20cd617082b0dd64a72021ae824526d1fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c082c049_3d2315e2",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-29T00:36:11Z",
       "side": 1,
       "message": "`outputs-local` to be consistent with `outputs`?",
+      "range": {
+        "startLine": 118,
+        "startChar": 15,
+        "endLine": 118,
+        "endChar": 21
+      },
+      "revId": "e0588a20cd617082b0dd64a72021ae824526d1fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9228fe1_3efd2b71",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-29T02:52:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c082c049_3d2315e2",
       "range": {
         "startLine": 118,
         "startChar": 15,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56857d96_34f183c0",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-29T02:52:22Z",
+      "side": 1,
+      "message": "step.cmd.Outputs is actual outputs of the command.\n\nstep.def.LocalOutputs is outputs of the step that should be written to the local disk, specified by StepDef.",
+      "parentUuid": "671f0b08_f748ff85",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 0
+      },
+      "revId": "e0588a20cd617082b0dd64a72021ae824526d1fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "135e332f_79b83c3d",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-03-29T00:36:11Z",
       "side": 1,
       "message": "Why does it need to force download these files?",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 0
+      },
+      "revId": "e0588a20cd617082b0dd64a72021ae824526d1fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26ad3c3b_cfa8987f",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-29T02:52:22Z",
+      "side": 1,
+      "message": "because future `clang -M`, `tsc`, `grit` may access them without any prior info.",
+      "parentUuid": "135e332f_79b83c3d",
       "range": {
         "startLine": 132,
         "startChar": 0,
