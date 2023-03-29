@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a1cdc72_9cf101c9",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-03-29T04:02:51Z",
+      "side": 1,
+      "message": "\u003e \"Custome\" is a possible misspelling of \"Custom\", \"Customs\", \"Costume\", or \"Customer\".\n\nPlease fix.",
+      "parentUuid": "af08ef2c_e2ad0d66",
+      "range": {
+        "startLine": 201,
+        "startChar": 4,
+        "endLine": 201,
+        "endChar": 11
+      },
+      "revId": "365f2bd27e6979e29b074d85da8b2e6434199ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aebfc768_5caa5304",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-03-29T04:02:51Z",
+      "side": 1,
+      "message": "Recommend to use something like `CandidateFirmwareTarget` instead of `CandidateImageName`, as the later may give people an impression it\u0027s the full name of image.",
+      "range": {
+        "startLine": 202,
+        "startChar": 1,
+        "endLine": 202,
+        "endChar": 19
+      },
+      "revId": "365f2bd27e6979e29b074d85da8b2e6434199ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb0765da_a4eef899",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-03-29T04:02:51Z",
+      "side": 1,
+      "message": "Update the rules in here so now input `CandidateImageName` will be honored in first priority.",
+      "range": {
+        "startLine": 615,
+        "startChar": 0,
+        "endLine": 622,
+        "endChar": 33
+      },
+      "revId": "365f2bd27e6979e29b074d85da8b2e6434199ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e720f2b2_e7e4bd21",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-03-29T04:02:51Z",
+      "side": 1,
+      "message": "Please logging here to indicate that firmware target override by input args.",
+      "revId": "365f2bd27e6979e29b074d85da8b2e6434199ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
