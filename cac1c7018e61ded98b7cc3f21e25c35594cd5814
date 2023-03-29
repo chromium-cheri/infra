@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7c036cf_b3533bff",
+        "filename": "go/src/infra/cmd/vmlab/internal/cmd/clean_images_cmd.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1368301
+      },
+      "writtenOn": "2023-03-29T07:25:05Z",
+      "side": 1,
+      "message": "Done. I assume it will depend on how reliable GCP API is. Not providing wait flag sounds good though.",
+      "parentUuid": "18df17fb_b7c64d80",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 17
+      },
+      "revId": "cac1c7018e61ded98b7cc3f21e25c35594cd5814",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "968170db_1218d183",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "994299c1_2170d213",
+        "filename": "go/src/infra/cmd/vmlab/internal/cmd/clean_images_cmd.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1368301
+      },
+      "writtenOn": "2023-03-29T07:25:05Z",
+      "side": 1,
+      "message": "It won\u0027t work if we use `[]api.GceImage` as it implicitly copies the protobuf message. I changed the API to use `[]*api.GceImage` instead and then this syntax works here.",
+      "parentUuid": "968170db_1218d183",
+      "range": {
+        "startLine": 120,
+        "startChar": 1,
+        "endLine": 120,
+        "endChar": 25
+      },
+      "revId": "cac1c7018e61ded98b7cc3f21e25c35594cd5814",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41a48d2e_ed20386a",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-03-28T23:17:07Z",
       "side": 1,
       "message": "How long will this take? Same comment as in https://crrev.com/c/4364462 about using goroutine to parallize:\nCan we make this call run in parallel/async? Also please consider how that will impact the API quota. (maybe making the parallel job size configurable in the request to have the caller decide?)",
+      "range": {
+        "startLine": 146,
+        "startChar": 12,
+        "endLine": 146,
+        "endChar": 53
+      },
+      "revId": "cac1c7018e61ded98b7cc3f21e25c35594cd5814",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a04367c_71f8459e",
+        "filename": "go/src/infra/cmd/vmlab/internal/cmd/clean_images_cmd.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1368301
+      },
+      "writtenOn": "2023-03-29T07:25:05Z",
+      "side": 1,
+      "message": "One delete call takes about 9s. The rate limit for all images/snapshots write (insert/delete/...) APIs in a single project is 375/minute:\nhttps://cloud.google.com/compute/resource-usage#api-rate-limits-global\n\nI implemented a rate limiter for goroutine in the form of requests per second.",
+      "parentUuid": "41a48d2e_ed20386a",
       "range": {
         "startLine": 146,
         "startChar": 12,
@@ -112,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d283481_0abe3327",
+        "filename": "go/src/infra/cmd/vmlab/internal/cmd/clean_images_cmd.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1368301
+      },
+      "writtenOn": "2023-03-29T07:25:05Z",
+      "side": 1,
+      "message": "My idea was that we don\u0027t delete unknown images but instead throw an error. So the retention time here doesn\u0027t matter. I used imageRetentionRelease here since taking pointer of constants is not allowed. Should we set a meaningful retention time for unknown images anyway?",
+      "parentUuid": "01992f6a_001f14fc",
+      "range": {
+        "startLine": 168,
+        "startChar": 8,
+        "endLine": 168,
+        "endChar": 29
+      },
+      "revId": "cac1c7018e61ded98b7cc3f21e25c35594cd5814",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "69feeab2_5279e295",
         "filename": "go/src/infra/cmd/vmlab/internal/cmd/clean_images_cmd_test.go",
         "patchSetId": 8
@@ -123,6 +219,30 @@
       "writtenOn": "2023-03-28T23:17:07Z",
       "side": 1,
       "message": "I forgot what are the differences btw this and []*api.GceImage. Does it make any practical difference for our use cases?",
+      "range": {
+        "startLine": 20,
+        "startChar": 38,
+        "endLine": 20,
+        "endChar": 52
+      },
+      "revId": "cac1c7018e61ded98b7cc3f21e25c35594cd5814",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee66a294_a951e8cb",
+        "filename": "go/src/infra/cmd/vmlab/internal/cmd/clean_images_cmd_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1368301
+      },
+      "writtenOn": "2023-03-29T07:25:05Z",
+      "side": 1,
+      "message": "No. I didn\u0027t realize we can use array of pointers. I changed to []*api.GceImage in this API.",
+      "parentUuid": "69feeab2_5279e295",
       "range": {
         "startLine": 20,
         "startChar": 38,
