@@ -55,7 +55,7 @@ def RunSteps(api):
     RunInfraInternalFrontendTests(api, env, api.path['checkout'])
   elif config_name == 'infra_superproject':
     RunInfraFrontendTests(api, env, api.path['checkout'].join('infra'))
-    # (TODO: crbug.com/1421776): add infra_internal
+    RunInfraFrontendTests(api, env, api.path['checkout'].join('infra_internal'))
   else:
     RunLuciGoTests(api, env)
 

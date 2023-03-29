@@ -87,8 +87,9 @@ def RunSteps(api, go_version_variant, run_lint):
           with api.context(cwd=co.path.join('infra')):
             api.step('python tests (infra)',
                      ['python3', 'test.py', 'test', '--verbose'])
-          # TODO(crbug.com/1421776): Add infra_internal tests
-          # when builders can checkout internal code.
+          with api.context(cwd=co.path.join('infra_internal')):
+            api.step('python tests (infra_internal)',
+                     ['python3', 'test.py', 'test', '--verbose'])
         else:
           with api.context(cwd=co.path.join(patch_root)):
             api.step('python tests',
