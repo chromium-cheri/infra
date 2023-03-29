@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe5fc680_9d065570",
+        "filename": "appengine/findit/handlers/code_coverage/process_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2023-03-29T19:08:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fb457ba_d24d161a",
+      "range": {
+        "startLine": 731,
+        "startChar": 10,
+        "endLine": 731,
+        "endChar": 17
+      },
+      "revId": "7cfd49478d219e8c2721b35da1a77d5c7c877e76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd3e7015_81eb7da3",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-03-29T11:34:05Z",
       "side": 1,
       "message": "Should this be under ```for threshold, low_coverage_files in \\\n          low_coverage_threshold_with_violators.items():```?",
+      "range": {
+        "startLine": 791,
+        "startChar": 8,
+        "endLine": 791,
+        "endChar": 67
+      },
+      "revId": "7cfd49478d219e8c2721b35da1a77d5c7c877e76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d7d60be_192c71d8",
+        "filename": "appengine/findit/handlers/code_coverage/process_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2023-03-29T19:08:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd3e7015_81eb7da3",
       "range": {
         "startLine": 791,
         "startChar": 8,
