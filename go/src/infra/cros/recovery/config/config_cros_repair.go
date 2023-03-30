@@ -42,9 +42,10 @@ func crosRepairPlan() *Plan {
 			"Verify RO_VPD data on DUT",
 			"Verify system info",
 			"Update Servo NIC mac address",
-			"Match provision labels",
 			"Backup CBI",
 			"Check CBI",
+			"Update OS provisioned info",
+			"Update JobRepo provisioned info",
 			"Set state: ready",
 			"Update special device labels",
 			"Collect dmesg logs from DUT",
@@ -1630,49 +1631,18 @@ func crosRepairActions() map[string]*Action {
 				"repair_failed_interval:10",
 			},
 		},
-		"Match provision labels": {
+		"Update JobRepo provisioned info": {
 			Docs: []string{
-				"Verify that provision labels is correct.",
+				"Read and update job_repo field in cros-provision labels.",
 			},
-			Dependencies: []string{
-				"Match CrOS version with provision label",
-				"Match job_repo_url with provision label",
-			},
-			ExecName: "sample_pass",
+			ExecName:   "cros_update_job_repo_url",
+			RunControl: RunControl_ALWAYS_RUN,
 		},
-		"Match CrOS version with provision label": {
+		"Update OS provisioned info": {
 			Docs: []string{
-				"Verify that cros-version match version on the host.",
+				"Read and update cros field in cros-provision labels.",
 			},
-			Dependencies: []string{
-				"Device is SSHable",
-			},
-			ExecName: "cros_match_cros_version_to_inventory",
-			RecoveryActions: []string{
-				"Update provisioned info",
-			},
-		},
-		"Match job_repo_url with provision label": {
-			Docs: []string{
-				"Verify that job_repo_url matches the version on the host.",
-			},
-			Dependencies: []string{
-				"Device is SSHable",
-			},
-			ExecName: "cros_match_job_repo_url_version_to_inventory",
-			RecoveryActions: []string{
-				"Update provisioned info",
-			},
-		},
-		"Update provisioned info": {
-			Docs: []string{
-				"Read and update cros-provision labels.",
-			},
-			Dependencies: []string{
-				"cros_update_provision_os_version",
-				"cros_update_job_repo_url",
-			},
-			ExecName:   "sample_pass",
+			ExecName:   "cros_update_provision_os_version",
 			RunControl: RunControl_ALWAYS_RUN,
 		},
 		"Switch to secure-mode and reboot": {
