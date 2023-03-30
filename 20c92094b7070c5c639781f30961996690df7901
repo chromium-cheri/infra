@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34b49de2_e9a52adf",
+        "filename": "go/src/infra/libs/vmlab/internal/instance/gcloud/gcloud.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1137124
+      },
+      "writtenOn": "2023-03-30T04:52:37Z",
+      "side": 1,
+      "message": "what do you mean by explicit validate? fields are explicitly validated in checkGcloudCOnfig? I don\u0027t want to dup check code among all funcs.\nRenamed to a name that less confusing.",
+      "parentUuid": "bb09fbf0_824ac9b8",
+      "range": {
+        "startLine": 220,
+        "startChar": 11,
+        "endLine": 220,
+        "endChar": 49
+      },
+      "revId": "20c92094b7070c5c639781f30961996690df7901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a81c8b5a_a4ee7fec",
         "filename": "go/src/infra/libs/vmlab/internal/instance/gcloud/gcloud.go",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2023-03-23T14:49:23Z",
       "side": 1,
       "message": "We may not want this: prefix is not reliable. Say one user has prefix `betty-`, another has prefix `betty-r-`. The first user may accidentally clean up the second user\u0027s instances.\n\nThe filter can be purely tag-based. If a user want to do this, they should save a custom prefix tag when creating the instance.",
+      "range": {
+        "startLine": 235,
+        "startChar": 38,
+        "endLine": 235,
+        "endChar": 70
+      },
+      "revId": "20c92094b7070c5c639781f30961996690df7901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f0b0152_17815f05",
+        "filename": "go/src/infra/libs/vmlab/internal/instance/gcloud/gcloud.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1137124
+      },
+      "writtenOn": "2023-03-30T04:52:37Z",
+      "side": 1,
+      "message": "Instance prefix is not image or board, but I assume it is a static config to distinguish other instances in the same GCP project.\n\nAKA. a GCP project can have VMTesting Instance + something else. Or can have multiple VM Testing Config in the same project.\n\nSo I would consider InstancePrefix is mandatory fields to identify your \"project\", and cleanup shouldn\u0027t touch instances outside your project.",
+      "parentUuid": "a81c8b5a_a4ee7fec",
       "range": {
         "startLine": 235,
         "startChar": 38,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e872bbd2_dfef090e",
+        "filename": "go/src/infra/libs/vmlab/internal/instance/gcloud/gcloud.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1137124
+      },
+      "writtenOn": "2023-03-30T04:52:37Z",
+      "side": 1,
+      "message": "I\u0027m thinking zone is also a static thing like project, instance_prefix.\nAKA\nTuple (GCP Project, Instance Prefix, Zone) uniquely identify a \"VM Testing Project Config\".\n\n(I should add filter zone in list)\n\n(one side topic: gcloud backend will be deprecated once VM leaser is ready, and we probably doesn\u0027t need to much effort on what to uniquely identify one config)",
+      "parentUuid": "4edb2a3b_6e66f476",
+      "range": {
+        "startLine": 255,
+        "startChar": 11,
+        "endLine": 255,
+        "endChar": 26
+      },
+      "revId": "20c92094b7070c5c639781f30961996690df7901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e6a559a1_7db978b7",
         "filename": "go/src/infra/libs/vmlab/internal/instance/gcloud/gcloud.go",
         "patchSetId": 1
@@ -100,6 +172,30 @@
       "writtenOn": "2023-03-23T14:49:23Z",
       "side": 1,
       "message": "Each Delete may take 2-3 minutes. Can we make this call run in parallel/async? Also please consider how that will impact the API quota. (maybe making the parallel job size configurable in the request to have the caller decide?)",
+      "range": {
+        "startLine": 257,
+        "startChar": 12,
+        "endLine": 257,
+        "endChar": 39
+      },
+      "revId": "20c92094b7070c5c639781f30961996690df7901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a475e46_4ff4f7fe",
+        "filename": "go/src/infra/libs/vmlab/internal/instance/gcloud/gcloud.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1137124
+      },
+      "writtenOn": "2023-03-30T04:52:37Z",
+      "side": 1,
+      "message": "In this case, should we refactor the API to provide list rather than cleanup, like what images are doing?",
+      "parentUuid": "e6a559a1_7db978b7",
       "range": {
         "startLine": 257,
         "startChar": 12,
