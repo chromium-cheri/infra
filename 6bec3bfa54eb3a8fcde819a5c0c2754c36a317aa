@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3be0a643_6b22c81c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-03-30T18:46:18Z",
+      "side": 1,
+      "message": "This is extremely helpful thank you",
+      "parentUuid": "3541a500_1d10c9be",
+      "revId": "6bec3bfa54eb3a8fcde819a5c0c2754c36a317aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "376441c5_c9cbc44e",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-03-29T22:20:10Z",
       "side": 1,
       "message": "mdb/chrome-browser-infra\n\nthis a group from https://chrome-infra-auth.appspot.com/auth/groups/mdb/chrome-browser-infra\n\nNote that when running locally by default (if not passing -auth-service-host) all groups are mocked to contain everyone.",
+      "range": {
+        "startLine": 27,
+        "startChar": 20,
+        "endLine": 27,
+        "endChar": 40
+      },
+      "revId": "6bec3bfa54eb3a8fcde819a5c0c2754c36a317aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "039842e8_36322a4a",
+        "filename": "go/src/infra/appengine/test-resources/main.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-03-30T18:46:18Z",
+      "side": 1,
+      "message": "Ah ok, done.",
+      "parentUuid": "376441c5_c9cbc44e",
       "range": {
         "startLine": 27,
         "startChar": 20,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b582ac1f_217c599a",
+        "filename": "go/src/infra/appengine/test-resources/main.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-03-30T18:46:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4017cb3f_6f54a56f",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 6
+      },
+      "revId": "6bec3bfa54eb3a8fcde819a5c0c2754c36a317aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb3fff3a_14e97f44",
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffb67321_729433fd",
+        "filename": "go/src/infra/appengine/test-resources/main.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-03-30T18:46:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb3fff3a_14e97f44",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 61
+      },
+      "revId": "6bec3bfa54eb3a8fcde819a5c0c2754c36a317aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cd0d553_7461c697",
@@ -100,6 +190,30 @@
       "writtenOn": "2023-03-29T22:20:10Z",
       "side": 1,
       "message": "gomock is a horrible library and in my experience it just leads to pain and suffering. For example, mock_client.go appears to be stale already (where if \"go:generate\" directive for it?). Then its DSL is cryptic and if it doesn\u0027t support something you need, you are stuck.\n\nInstead one usually manually writes \"targeted\" adhoc mocks using normal Go, e.g. I\u0027d start with \n\n```\ntype clientMock struct {\n  lastUpdateReq *api.UpdateMetricsTableRequest\n}\n\nfunc (cm *clientMock) UpdateSummary(_ context.Context, req *api.UpdateMetricsTableRequest) (*api.UpdateMetricsTableResponse, error) {\n  cm.lastUpdateReq \u003d req\n  return \u0026api.UpdateMetricsTableResponse{}, nil\n}\n\nfunc (cm *clientMock) UpdateDateSummary(context.Context, civil.Date) error {\n  panic(\"must not be called\")\n}\n\n...\n\nclientMock :\u003d \u0026clientMock{}\nsrv :\u003d \u0026testResourcesServer{\n  Client: mock,\n}\n...\nSo(clientMock.lastUpdateReq, ShouldResembleProto, ...)\n\n```\n\nand later extend it with more stuff as necessary (e.g. adding `err error` field to inject errors).\n\nBut it is up to you.",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 15
+      },
+      "revId": "6bec3bfa54eb3a8fcde819a5c0c2754c36a317aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e074c416_34d964d1",
+        "filename": "go/src/infra/appengine/test-resources/main_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-03-30T18:46:18Z",
+      "side": 1,
+      "message": "Ah yeah I\u0027ll take this suggestion. Done.",
+      "parentUuid": "4cd0d553_7461c697",
       "range": {
         "startLine": 31,
         "startChar": 2,
