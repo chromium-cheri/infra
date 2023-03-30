@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd919dd8_cb17c9dc",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-30T03:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f260a37_8b9e5fd8",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 3
+      },
+      "revId": "e76ef8ad004b2e72895f79a631ebcd7429e9e14e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c221366_77eeb71d",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-30T03:51:27Z",
       "side": 1,
       "message": "Is it ok to ignore this error?",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 54
+      },
+      "revId": "e76ef8ad004b2e72895f79a631ebcd7429e9e14e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79c01579_33108e69",
+        "filename": "go/src/infra/build/siso/build/run_remote.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-30T03:55:43Z",
+      "side": 1,
+      "message": "yeah, build itself should be ok.\njust failed to use the deps in the next build.",
+      "parentUuid": "0c221366_77eeb71d",
       "range": {
         "startLine": 48,
         "startChar": 0,
