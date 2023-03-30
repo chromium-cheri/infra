@@ -26,6 +26,7 @@ message Inputs {
     PROJECT_INFRA = 1;           // checkout infra solution
     PROJECT_INFRA_INTERNAL = 2;  // checkout infra_internal solution
     PROJECT_LUCI_GO = 3;         // checkout infra solution, apply CL to luci-go
+    PROJECT_COP = 4;             // checkout CoP image repository
   }
 
   // Mode of operation. Required.

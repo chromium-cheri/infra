@@ -19,9 +19,8 @@ DEPS = [
     'recipe_engine/properties',
     'recipe_engine/step',
     'recipe_engine/time',
-
     'depot_tools/gerrit',
-
+    'depot_tools/git',
     'cloudbuildhelper',
     'infra_checkout',
 ]
@@ -42,6 +41,8 @@ Metadata = namedtuple('Metadata', [
 # Prefer to use latest greatest Go version for binaries inside Docker images.
 GO_VERSION_VARIANT = 'bleeding_edge'
 
+COP_REPO_URL = 'https://chromium.googlesource.com/infra/cop/'
+
 
 def RunSteps(api, properties):
   try:
@@ -61,9 +62,19 @@ def RunSteps(api, properties):
     raise recipe_api.InfraFailure(
         'Unknown mode %s' % PROPERTIES.Mode.Name(properties.mode))
 
+  # Checkout the CoP image repository inside the infra checkout.
+  if properties.project == PROPERTIES.PROJECT_COP:
+    prefix = 'cop'
+    repo_path = meta.checkout.root.join(prefix)
+    api.git.checkout(COP_REPO_URL, 'main', repo_path, submodules=False)
+    manifests_paths = list(
+        map(lambda x: prefix + '/' + x, properties.manifests))
+  else:
+    manifests_paths = properties.manifests
+
   # Discover what *.yaml manifests (full paths to them) we need to build.
-  manifests = api.cloudbuildhelper.discover_manifests(
-      meta.checkout.root, properties.manifests)
+  manifests = api.cloudbuildhelper.discover_manifests(meta.checkout.root,
+                                                      manifests_paths)
   if not manifests:  # pragma: no cover
     raise recipe_api.InfraFailure('Found no manifests to build')
 
@@ -142,6 +153,9 @@ def _validate_props(p):  # pragma: no cover
   if p.project == PROPERTIES.PROJECT_LUCI_GO and p.mode != PROPERTIES.MODE_CL:
     raise ValueError('PROJECT_LUCI_GO can be used only together with MODE_CL')
 
+  if p.project == PROPERTIES.PROJECT_COP and p.mode != PROPERTIES.MODE_TS:
+    raise ValueError('PROJECT_COP can be used only together with MODE_TS')
+
 
 def _checkout_committed(api, mode, project):
   """Checks out some committed revision (based on Buildbucket properties).
@@ -155,16 +169,21 @@ def _checkout_committed(api, mode, project):
     (Metadata, build environment context manager).
   """
   conf, internal, repo_url = {
-    PROPERTIES.PROJECT_INFRA: (
-        'infra',
-        False,
-        'https://chromium.googlesource.com/infra/infra',
-    ),
-    PROPERTIES.PROJECT_INFRA_INTERNAL: (
-        'infra_internal',
-        True,
-        'https://chrome-internal.googlesource.com/infra/infra_internal',
-    ),
+      PROPERTIES.PROJECT_INFRA: (
+          'infra',
+          False,
+          'https://chromium.googlesource.com/infra/infra',
+      ),
+      PROPERTIES.PROJECT_INFRA_INTERNAL: (
+          'infra_internal',
+          True,
+          'https://chrome-internal.googlesource.com/infra/infra_internal',
+      ),
+      PROPERTIES.PROJECT_COP: (
+          'infra',
+          False,
+          COP_REPO_URL,
+      ),
   }[project]
 
   co = api.infra_checkout.checkout(
@@ -512,6 +531,13 @@ def GenTests(api):
           manifests=['infra_internal/build/images/deterministic'],
       )
   )
+
+  yield (api.test('ts-cop') + api.properties(
+      mode=PROPERTIES.MODE_TS,
+      project=PROPERTIES.PROJECT_COP,
+      infra='prod',
+      manifests=['build/images'],
+  ))
 
   yield (
       api.test('ts-infra') +
