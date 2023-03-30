@@ -164,7 +164,7 @@ func run(ctx context.Context, args []string, st *build.State, inputs *golangbuil
 
 	if inputs.Project == "go" {
 		// Fetch the main Go repository into goroot.
-		if err := fetchRepo(ctx, httpClient, "go", goroot, gitilesCommit, gerritChanges, isDryRun); err != nil {
+		if err := fetchRepo(ctx, httpClient, "go", inputs.GoBranch, goroot, gitilesCommit, gerritChanges, isDryRun); err != nil {
 			return err
 		}
 
@@ -210,10 +210,10 @@ func run(ctx context.Context, args []string, st *build.State, inputs *golangbuil
 		// Fetch the main and target repositories.
 		//
 		// TODO(mknyszek): Grab a prebuilt Go toolchain from a shared location instead.
-		if err := fetchGoRepoAtBranch(ctx, goroot, inputs.GoBranch); err != nil {
+		if err := fetchRepo(ctx, httpClient, "go", inputs.GoBranch, goroot, gitilesCommit, gerritChanges, isDryRun); err != nil {
 			return err
 		}
-		if err := fetchRepo(ctx, httpClient, inputs.Project, "targetrepo", gitilesCommit, gerritChanges, isDryRun); err != nil {
+		if err := fetchRepo(ctx, httpClient, inputs.Project, inputs.GoBranch, "targetrepo", gitilesCommit, gerritChanges, isDryRun); err != nil {
 			return err
 		}
 
@@ -296,11 +296,11 @@ const (
 	goHost       = "go.googlesource.com"
 	goReviewHost = "go-review.googlesource.com"
 	// N.B. Unfortunately Go still calls the main branch "master" due to technical issues.
-	tipBranch = "master" // nocheck
+	mainBranch = "master" // nocheck
 )
 
-func fetchRepo(ctx context.Context, hc *http.Client, project, dst string, commit *bbpb.GitilesCommit, changes []*bbpb.GerritChange, isDryRun bool) (err error) {
-	step, ctx := build.StartStep(ctx, "fetch repo")
+func fetchRepo(ctx context.Context, hc *http.Client, project, gobranch, dst string, commit *bbpb.GitilesCommit, changes []*bbpb.GerritChange, isDryRun bool) (err error) {
+	step, ctx := build.StartStep(ctx, "fetch "+project)
 	defer func() {
 		// Any failure in this function is an infrastructure failure.
 		err = build.AttachStatus(err, bbpb.Status_INFRA_FAILURE, nil)
@@ -315,26 +315,39 @@ func fetchRepo(ctx context.Context, hc *http.Client, project, dst string, commit
 		change = changes[0]
 	}
 
-	// Validate change and commit.
+	// Validate change and commit, and short-circuit for a few different cases.
 	if change != nil {
 		if change.Host != goReviewHost {
 			return fmt.Errorf("unsupported host %q, want %q", change.Host, goReviewHost)
 		}
-		if change.Project != project {
-			return fmt.Errorf("subrepo tests do not support cross-project triggers for trybots: triggered by %q", project)
+		switch {
+		case change.Project != "go" && project == "go":
+			// We're fetching the Go repo for a subrepo build against a subrepo CL.
+			return fetchGoRepoAtBranch(ctx, dst, gobranch)
+		case change.Project == "go" && project != "go":
+			// We're fetching the subrepo for a subrepo build against a Go CL.
+			return fetchSubRepoAtHEAD(ctx, project, dst)
+		case change.Project != "go" && project != "go" && change.Project != project:
+			// This case is something like a "build" commit for an "image" build, which
+			// doesn't make any sense.
+			return fmt.Errorf("unexpected change and project pairing: %s vs. %s", change.Project, project)
 		}
 	}
 	if commit != nil {
 		if commit.Host != goHost {
 			return fmt.Errorf("unsupported host %q, want %q", commit.Host, goHost)
 		}
-		if commit.Project != project {
-			if commit.Project != "go" {
-				return fmt.Errorf("unsupported trigger project for subrepo tests: %s", commit.Project)
-			}
-			// Subrepo test triggered by a change from a different project. Fetch at HEAD
-			// and download Go toolchain for this commit.
-			return fmt.Errorf("subrepo tests unimplemented")
+		switch {
+		case commit.Project != "go" && project == "go":
+			// We're fetching the Go repo for a subrepo build against a subrepo commit.
+			return fetchGoRepoAtBranch(ctx, dst, gobranch)
+		case commit.Project == "go" && project != "go":
+			// We're fetching the subrepo for a subrepo build against a Go commit.
+			return fetchSubRepoAtHEAD(ctx, project, dst)
+		case commit.Project != "go" && project != "go" && commit.Project != project:
+			// This case is something like a "build" commit for an "image" build, which
+			// doesn't make any sense.
+			return fmt.Errorf("unexpected commit and project pairing: %s vs. %s", commit.Project, project)
 		}
 	}
 	switch {
@@ -430,7 +443,7 @@ func fetchGoRepoAtBranch(ctx context.Context, dst, branch string) error {
 	if err := runGit(ctx, "git clone", "-C", ".", "clone", "--depth", "1", "-b", branch, "https://"+goHost+"/go", dst); err != nil {
 		return err
 	}
-	if branch == tipBranch {
+	if branch == mainBranch {
 		// Write a VERSION file when testing the main branch.
 		// Release branches have a checked-in VERSION file, reuse it as is for now.
 		if err := writeVersionFile(ctx, dst, "tip"); err != nil {
@@ -438,6 +451,11 @@ func fetchGoRepoAtBranch(ctx context.Context, dst, branch string) error {
 		}
 	}
 	return nil
+}
+
+// fetchSubRepoAtHEAD checks out the head of the specified branch of the main Go repository.
+func fetchSubRepoAtHEAD(ctx context.Context, project, dst string) error {
+	return runGit(ctx, "git clone", "-C", ".", "clone", "--depth", "1", "-b", mainBranch, "https://"+goHost+"/"+project, dst)
 }
 
 func writeVersionFile(ctx context.Context, dst, version string) error {
