@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf704d9a_009a9f93",
+        "filename": "go/src/infra/libs/vmlab/internal/instance/gcloud/gcloud.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-30T14:10:07Z",
+      "side": 1,
+      "message": "I was thinking project would be the only mandatory field so there won\u0027t be a lot of duplicate code. Providing the list API will make things cleaner, let\u0027s discuss in the other thread.",
+      "parentUuid": "34b49de2_e9a52adf",
+      "range": {
+        "startLine": 220,
+        "startChar": 11,
+        "endLine": 220,
+        "endChar": 49
+      },
+      "revId": "20c92094b7070c5c639781f30961996690df7901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a81c8b5a_a4ee7fec",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "Instance prefix is not image or board, but I assume it is a static config to distinguish other instances in the same GCP project.\n\nAKA. a GCP project can have VMTesting Instance + something else. Or can have multiple VM Testing Config in the same project.\n\nSo I would consider InstancePrefix is mandatory fields to identify your \"project\", and cleanup shouldn\u0027t touch instances outside your project.",
       "parentUuid": "a81c8b5a_a4ee7fec",
+      "range": {
+        "startLine": 235,
+        "startChar": 38,
+        "endLine": 235,
+        "endChar": 70
+      },
+      "revId": "20c92094b7070c5c639781f30961996690df7901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9d0f46b_ca6e4dc8",
+        "filename": "go/src/infra/libs/vmlab/internal/instance/gcloud/gcloud.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-30T14:10:07Z",
+      "side": 1,
+      "message": "Our CLI has the predefined configs, but some use cases call library directly, then prefix is freeform, and zone may change etc. For example, TRv2 calls lib directly, and I plan to make the hardcoding configurable:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_dutvm_executor.go;l\u003d147;drc\u003dae16d556043dd89f460ab899475c2106a0381729\n\nI feel the lib can leave more flexibility and responsibility to users. Let\u0027s discuss in the other thread.",
+      "parentUuid": "2f0b0152_17815f05",
       "range": {
         "startLine": 235,
         "startChar": 38,
@@ -159,6 +207,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97c24b13_e51616d1",
+        "filename": "go/src/infra/libs/vmlab/internal/instance/gcloud/gcloud.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-30T14:10:07Z",
+      "side": 1,
+      "message": "Acknowledged. Discuss in another comment.",
+      "parentUuid": "e872bbd2_dfef090e",
+      "range": {
+        "startLine": 255,
+        "startChar": 11,
+        "endLine": 255,
+        "endChar": 26
+      },
+      "revId": "20c92094b7070c5c639781f30961996690df7901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6a559a1_7db978b7",
@@ -196,6 +268,30 @@
       "side": 1,
       "message": "In this case, should we refactor the API to provide list rather than cleanup, like what images are doing?",
       "parentUuid": "e6a559a1_7db978b7",
+      "range": {
+        "startLine": 257,
+        "startChar": 12,
+        "endLine": 257,
+        "endChar": 39
+      },
+      "revId": "20c92094b7070c5c639781f30961996690df7901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1944d330_927d9ea7",
+        "filename": "go/src/infra/libs/vmlab/internal/instance/gcloud/gcloud.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-30T14:10:07Z",
+      "side": 1,
+      "message": "Yes, this sounds like a good option. List and delete are more flexible than cleanup, and will address ideas discussed in other comments.\n\nIn general, I would like a lib (or a service) to be very flexible, because once the API is provided, it is much more expensive to change the API than the client.",
+      "parentUuid": "1a475e46_4ff4f7fe",
       "range": {
         "startLine": 257,
         "startChar": 12,
