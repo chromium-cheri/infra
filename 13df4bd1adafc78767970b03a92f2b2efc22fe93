@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4af65b57_b9dbefd1",
+        "filename": "go/src/infra/appengine/test-resources/frontend/.eslintrc.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-03-30T17:27:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e128b994_ce8edc3c",
+      "revId": "13df4bd1adafc78767970b03a92f2b2efc22fe93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8759587_268825b5",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-03-30T03:19:00Z",
       "side": 1,
       "message": "We usually use prettier as an eslint plugin, can you please use the eslint config in the Example App to keep our code styles consistent?",
+      "revId": "13df4bd1adafc78767970b03a92f2b2efc22fe93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c38d0176_fec3030a",
+        "filename": "go/src/infra/appengine/test-resources/frontend/.prettierrc.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-03-30T17:27:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8759587_268825b5",
       "revId": "13df4bd1adafc78767970b03a92f2b2efc22fe93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd5c7a45_8bd62590",
+        "filename": "go/src/infra/appengine/test-resources/frontend/package.json",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-03-30T17:27:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "686e83d3_d661802a",
+      "revId": "13df4bd1adafc78767970b03a92f2b2efc22fe93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d86bc636_961c3ba1",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-03-30T03:19:00Z",
       "side": 1,
       "message": "Please use https://www.npmjs.com/package/sort-package-json to sort this file as the sections don\u0027t seem to be ordered.",
+      "revId": "13df4bd1adafc78767970b03a92f2b2efc22fe93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f038dc6_98acf7ef",
+        "filename": "go/src/infra/appengine/test-resources/frontend/package.json",
+        "patchSetId": 8
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-03-30T17:27:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d86bc636_961c3ba1",
       "revId": "13df4bd1adafc78767970b03a92f2b2efc22fe93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c02bd92_7265e141",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/App.test.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-03-30T17:27:39Z",
+      "side": 1,
+      "message": "Agree but I think that\u0027s fine to do when we start writing more tests? This was just mostly boilerplate to get in a working structure for others to work on.",
+      "parentUuid": "579cf6ab_f9e285a0",
+      "revId": "13df4bd1adafc78767970b03a92f2b2efc22fe93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9cf07226_a7a22a5d",
@@ -103,6 +193,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d7b7d27_02631787",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/App.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-03-30T17:27:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cf07226_a7a22a5d",
+      "revId": "13df4bd1adafc78767970b03a92f2b2efc22fe93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ba5b822_221fdbbb",
@@ -116,6 +224,24 @@
       "writtenOn": "2023-03-30T03:19:00Z",
       "side": 1,
       "message": "I would advise against using Redux, unless you have a large global UI state that a React Context cannot help with. There are several other methods to handle different types of state that are better than Redux.\nFor example, React Query for server state, React Router for URL state, and React context for global state.",
+      "revId": "13df4bd1adafc78767970b03a92f2b2efc22fe93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "384bd03c_6ccb3add",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/app/store.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-03-30T17:27:39Z",
+      "side": 1,
+      "message": "I made it available in the boilerplate but yes we\u0027ll look at context and react query and see if it\u0027s suitable for what we\u0027re doing.\n\nLong term this app is going to be handling a lot of different dashboards (code coverage, flakiness, and others) so complex state management might be necessary, but I agree that if we can make context and react query work then that\u0027d be ideal.",
+      "parentUuid": "8ba5b822_221fdbbb",
       "revId": "13df4bd1adafc78767970b03a92f2b2efc22fe93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
