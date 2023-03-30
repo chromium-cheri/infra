@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2e0d13b2_7ba7e5b5",
+        "filename": "go/src/infra/cros/cmd/try/try/release.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1549273
+      },
+      "writtenOn": "2023-03-30T05:47:12Z",
+      "side": 1,
+      "message": "Moved to its own function, next step is to have the unit tests",
+      "parentUuid": "4c84f7dc_d42ee083",
+      "revId": "7253348d213d1cdcfe014dd70bb81be3962eb27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5938b656_7f190449",
         "filename": "go/src/infra/cros/cmd/try/try/release.go",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2023-03-28T19:13:26Z",
       "side": 1,
       "message": "Do not submit",
+      "range": {
+        "startLine": 261,
+        "startChar": 0,
+        "endLine": 262,
+        "endChar": 9
+      },
+      "revId": "7253348d213d1cdcfe014dd70bb81be3962eb27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33b96b3e_b9ee9172",
+        "filename": "go/src/infra/cros/cmd/try/try/release.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1549273
+      },
+      "writtenOn": "2023-03-30T05:47:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5938b656_7f190449",
       "range": {
         "startLine": 261,
         "startChar": 0,
@@ -78,6 +120,30 @@
       "side": 1,
       "message": "\u003e SA4004: the surrounding loop is unconditionally terminated\n\nPlease fix.",
       "parentUuid": "17cfbe06_6f0385dd",
+      "range": {
+        "startLine": 441,
+        "startChar": 0,
+        "endLine": 441,
+        "endChar": 0
+      },
+      "revId": "7253348d213d1cdcfe014dd70bb81be3962eb27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d2bcb75_54e15f2a",
+        "filename": "go/src/infra/cros/internal/gerrit/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1549273
+      },
+      "writtenOn": "2023-03-30T05:47:12Z",
+      "side": 1,
+      "message": "guess I don\u0027t fully understand this one, working on it",
+      "parentUuid": "70045bfb_118ac6f0",
       "range": {
         "startLine": 441,
         "startChar": 0,
