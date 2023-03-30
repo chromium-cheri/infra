@@ -82,6 +82,9 @@ type Builder struct {
 
 	outputLocal OutputLocalFunc
 
+	cacheSema *semaphore.Semaphore
+	cache     *Cache
+
 	localexecLogWriter io.Writer
 
 	clobber bool
@@ -180,6 +183,10 @@ func (b *Builder) outputs(ctx context.Context, step *Step) error {
 		}
 	}
 	return nil
+}
+
+func (b *Builder) cacheHit(ctx context.Context, step *Step) {
+	b.progress.step(ctx, b, step, "c "+step.cmd.Desc)
 }
 
 func (b *Builder) skipped(ctx context.Context, step *Step) {
