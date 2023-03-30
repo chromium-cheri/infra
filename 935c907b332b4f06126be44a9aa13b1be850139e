@@ -16,6 +16,24 @@
       "message": "L388 of https://crrev.com/c/4362861 sets xcode_build_version for all platforms when testing, would it make a difference to just do always this instead and let xcode_build_version be null for non-ios?\n\n```\nproperties \u003d {\n    \"recipe_properties\": recipe_properties,\n    \"xcode_build_version\": xcode_build_version,\n},          \n```",
       "revId": "935c907b332b4f06126be44a9aa13b1be850139e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd4be146_4175bd06",
+        "filename": "infra/config/subprojects/codesearch.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1551929
+      },
+      "writtenOn": "2023-03-30T21:02:40Z",
+      "side": 1,
+      "message": "That works for me, I wasn\u0027t sure if setting that property to null for all the other platforms would cause issues. I updated to always set xcode_build_version.",
+      "parentUuid": "65c88d46_ec7ef796",
+      "revId": "935c907b332b4f06126be44a9aa13b1be850139e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
