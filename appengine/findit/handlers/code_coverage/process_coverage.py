@@ -786,7 +786,9 @@ class ProcessCodeCoverageData(BaseHandler):
           msg_body += "\n" + "\n".join(file_names_with_bullets)
         msg_footer = ('Please add tests for uncovered lines, '
                       'or add Low-Coverage-Reason:<reason> in '
-                      'the change description. If you think coverage is '
+                      'the change description to bypass '
+                      '(See go/bypass-low-coverage-check to know when it is '
+                      'okay to bypass). If you think coverage is '
                       'underreported, file a bug to Infra>Test>CodeCoverage')
         data = {
             'labels': {
