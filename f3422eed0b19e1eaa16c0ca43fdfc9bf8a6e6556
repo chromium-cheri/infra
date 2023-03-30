@@ -250,6 +250,24 @@
       "parentUuid": "90a69083_b838bae1",
       "revId": "f3422eed0b19e1eaa16c0ca43fdfc9bf8a6e6556",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e4f0329_ea1de7be",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-30T05:12:20Z",
+      "side": 1,
+      "message": "I still don\u0027t want to have this. Why cannot we defer this until when llvm/skia want to use siso?\nI think this is YAGNI. And I also don\u0027t think llvm/skia folks can understand how to use this feature from existing document without much help from us.",
+      "parentUuid": "3bd546d7_90f3c1d9",
+      "revId": "f3422eed0b19e1eaa16c0ca43fdfc9bf8a6e6556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
