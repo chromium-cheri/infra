@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e128b994_ce8edc3c",
+        "filename": "go/src/infra/appengine/test-resources/frontend/.eslintrc.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-03-30T03:19:00Z",
+      "side": 1,
+      "message": "That order of plugins would result in an override of some of google\u0027s rules, please see the example app\u0027s config for a correct order.",
+      "revId": "13df4bd1adafc78767970b03a92f2b2efc22fe93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8759587_268825b5",
+        "filename": "go/src/infra/appengine/test-resources/frontend/.prettierrc.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-03-30T03:19:00Z",
+      "side": 1,
+      "message": "We usually use prettier as an eslint plugin, can you please use the eslint config in the Example App to keep our code styles consistent?",
+      "revId": "13df4bd1adafc78767970b03a92f2b2efc22fe93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "686e83d3_d661802a",
+        "filename": "go/src/infra/appengine/test-resources/frontend/package.json",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-03-30T03:19:00Z",
+      "side": 1,
+      "message": "Please make sure to request an audit mirror to be created for this",
+      "revId": "13df4bd1adafc78767970b03a92f2b2efc22fe93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d86bc636_961c3ba1",
+        "filename": "go/src/infra/appengine/test-resources/frontend/package.json",
+        "patchSetId": 8
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-03-30T03:19:00Z",
+      "side": 1,
+      "message": "Please use https://www.npmjs.com/package/sort-package-json to sort this file as the sections don\u0027t seem to be ordered.",
+      "revId": "13df4bd1adafc78767970b03a92f2b2efc22fe93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "579cf6ab_f9e285a0",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/App.test.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-03-30T03:19:00Z",
+      "side": 1,
+      "message": "You will likely repeat this `render(\u003cProvider\u003e \u003c/Provider\u003e)` logic, it would be better to extract it to it\u0027s own method.",
+      "revId": "13df4bd1adafc78767970b03a92f2b2efc22fe93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cf07226_a7a22a5d",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/App.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-03-30T03:19:00Z",
+      "side": 1,
+      "message": "you don\u0027t need this import if you use `jsx: \"react-jsx\"` in your tsconfig.",
+      "revId": "13df4bd1adafc78767970b03a92f2b2efc22fe93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ba5b822_221fdbbb",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/app/store.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-03-30T03:19:00Z",
+      "side": 1,
+      "message": "I would advise against using Redux, unless you have a large global UI state that a React Context cannot help with. There are several other methods to handle different types of state that are better than Redux.\nFor example, React Query for server state, React Router for URL state, and React context for global state.",
+      "revId": "13df4bd1adafc78767970b03a92f2b2efc22fe93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
