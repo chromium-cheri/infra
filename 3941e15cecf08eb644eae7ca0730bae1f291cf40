@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38e1b50c_b947bbb4",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-30T07:37:08Z",
+      "side": 1,
+      "message": "It\u0027s better to have a command and rename like `progressStepCachehHit`.",
+      "range": {
+        "startLine": 188,
+        "startChar": 18,
+        "endLine": 188,
+        "endChar": 26
+      },
+      "revId": "3941e15cecf08eb644eae7ca0730bae1f291cf40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "016d827e_ceac97a4",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-30T07:37:08Z",
+      "side": 1,
+      "message": "This too. Add a comment + consider renaming like `progressStepSkipped`",
+      "range": {
+        "startLine": 192,
+        "startChar": 18,
+        "endLine": 192,
+        "endChar": 25
+      },
+      "revId": "3941e15cecf08eb644eae7ca0730bae1f291cf40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bedea62_1533f858",
+        "filename": "go/src/infra/build/siso/build/run_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-30T07:37:08Z",
+      "side": 1,
+      "message": "`runCmdWithCache checks and returns the ActionResult cache or runs the command if the cache is not available`",
+      "revId": "3941e15cecf08eb644eae7ca0730bae1f291cf40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9b83ed5_f4822292",
+        "filename": "go/src/infra/build/siso/build/run_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-30T07:37:08Z",
+      "side": 1,
+      "message": "nit\nYou can ommit because this doesn\u0027t seem to add new information to `no allow-localfallback`.",
+      "range": {
+        "startLine": 55,
+        "startChar": 34,
+        "endLine": 55,
+        "endChar": 55
+      },
+      "revId": "3941e15cecf08eb644eae7ca0730bae1f291cf40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a7f0055_058b303c",
+        "filename": "go/src/infra/build/siso/build/run_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-30T07:37:08Z",
+      "side": 1,
+      "message": "`runRemoteOrLocal`? or add a comment to clarify.",
+      "range": {
+        "startLine": 63,
+        "startChar": 18,
+        "endLine": 63,
+        "endChar": 24
+      },
+      "revId": "3941e15cecf08eb644eae7ca0730bae1f291cf40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
