@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f28d94e1_7076600d",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-03-30T18:50:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12f39b77_eda5e78a",
+      "revId": "e5ecd4b352b2a0ca5d6d9f1f13e4655f99d825fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6a39f21_17f7fff0",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bf851a2_50216399",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-03-30T18:50:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6a39f21_17f7fff0",
+      "revId": "e5ecd4b352b2a0ca5d6d9f1f13e4655f99d825fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ae68f7a_6e5377d8",
@@ -48,6 +84,30 @@
       "writtenOn": "2023-03-30T18:02:26Z",
       "side": 1,
       "message": "(minor) This part isn\u0027t right (doesn\u0027t match the function name and its implementation).",
+      "range": {
+        "startLine": 456,
+        "startChar": 45,
+        "endLine": 456,
+        "endChar": 91
+      },
+      "revId": "e5ecd4b352b2a0ca5d6d9f1f13e4655f99d825fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0244771f_03031b5a",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-03-30T18:50:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ae68f7a_6e5377d8",
       "range": {
         "startLine": 456,
         "startChar": 45,
