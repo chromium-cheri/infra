@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03e087ab_d64750b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-03-30T21:30:33Z",
+      "side": 1,
+      "message": "images_builder recipe has a close relative in gae_tarball_uploader recipe, and gae_tarball_uploader has support for building out of custom repos added in https://chromium.googlesource.com/infra/infra/+/0a00528ffe8dedaa1fd1adc776e41364bf4fc558\n\nI would very much prefer if at least *.proto would be structured in the same way.",
+      "revId": "e00e15fec0c8e473c952232338f0886ea8bbcb75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
