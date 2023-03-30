@@ -160,6 +160,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61f7cd68_5e1cb892",
+        "filename": "go/src/infra/libs/vmlab/internal/instance/gcloud/gcloud.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-03-30T15:52:36Z",
+      "side": 1,
+      "message": "About how to make it configurable, I haven\u0027t got time to work on it but just some raw ideas:\n- load balancing between different regions/zones\n- compare usage and quota to automatically change region for new instances, (similar to RoboCrop autoscaling?)\n\nSo the config can be very dynamic if these ideas are feasible. :)",
+      "parentUuid": "f9d0f46b_ca6e4dc8",
+      "range": {
+        "startLine": 235,
+        "startChar": 38,
+        "endLine": 235,
+        "endChar": 70
+      },
+      "revId": "20c92094b7070c5c639781f30961996690df7901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4edb2a3b_6e66f476",
