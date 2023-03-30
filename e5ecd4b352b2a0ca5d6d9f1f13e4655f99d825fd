@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12f39b77_eda5e78a",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-03-30T17:51:25Z",
+      "side": 1,
+      "message": "Maybe this validation should be up a level? We know much better what we\u0027re doing there, without having to reverse engineer it like this.",
+      "revId": "e5ecd4b352b2a0ca5d6d9f1f13e4655f99d825fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6a39f21_17f7fff0",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-03-30T17:51:25Z",
+      "side": 1,
+      "message": "AFAICT this is a perfect duplicate of the logic above with change replaced by commit? Seems ripe for a small refactor.",
+      "revId": "e5ecd4b352b2a0ca5d6d9f1f13e4655f99d825fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
