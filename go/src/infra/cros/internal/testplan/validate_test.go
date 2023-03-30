@@ -163,11 +163,40 @@ func TestValidateMapping(t *testing.T) {
 				},
 			},
 		},
+		{
+			"regexp doesn't match file",
+			&dirmd.Mapping{
+				Dirs: map[string]*dirmdpb.Metadata{
+					"a/b": {
+						TeamEmail: "exampleteam@google.com",
+						Chromeos: &chromeos.ChromeOS{
+							Cq: &chromeos.ChromeOS_CQ{
+								SourceTestPlans: []*plan.SourceTestPlan{
+									{
+										TestPlanStarlarkFiles: []*plan.SourceTestPlan_TestPlanStarlarkFile{
+											{
+												Host:    "chromium.googlesource.com",
+												Project: "test/repo",
+												Path:    "a/b/c/test.star",
+											},
+										},
+										// This doesn't match anything under
+										// ./testdata/good_dirmd. This isn't an
+										// error, but a warning is logged.
+										PathRegexps: []string{"a/b/c/d/nomatch.*"},
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
 	}
 
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
-			assert.NilError(t, ValidateMapping(ctx, client, test.mapping))
+			assert.NilError(t, ValidateMapping(ctx, client, test.mapping, "./testdata/good_dirmd"))
 		})
 	}
 }
@@ -324,7 +353,7 @@ func TestValidateMappingErrors(t *testing.T) {
 
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
-			err := ValidateMapping(ctx, client, test.mapping)
+			err := ValidateMapping(ctx, client, test.mapping, "./testdata")
 			assert.ErrorContains(t, err, test.errorSubstring)
 		})
 	}
