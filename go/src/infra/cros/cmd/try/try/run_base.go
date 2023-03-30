@@ -14,9 +14,11 @@ import (
 	"strings"
 
 	"infra/cros/internal/cmd"
+	"infra/cros/internal/gerrit"
 	"infra/cros/lib/buildbucket"
 
 	"github.com/maruel/subcommands"
+	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/common/errors"
 )
 
@@ -34,11 +36,12 @@ func (l *list) String() string {
 // tryRunBase contains data for a single `try` command run.
 type tryRunBase struct {
 	subcommands.CommandRunBase
-	stdoutLog *log.Logger
-	stderrLog *log.Logger
-	bbAddArgs []string
-	cmdRunner cmd.CommandRunner
-	bbClient  *buildbucket.Client
+	stdoutLog    *log.Logger
+	stderrLog    *log.Logger
+	bbAddArgs    []string
+	cmdRunner    cmd.CommandRunner
+	bbClient     *buildbucket.Client
+	gerritClient *gerrit.ProdClient
 	// Used for testing.
 	skipProductionPrompt bool
 
@@ -111,6 +114,20 @@ func (t *tryRunBase) run(ctx context.Context) (int, error) {
 		return CmdError, err
 	}
 	return Success, nil
+}
+
+// createGerritClient adds an authenticated gerrit client
+func (t *tryRunBase) createGerritClient(authOpts auth.Options) {
+	ctx := context.Background()
+	authedClient, err := auth.NewAuthenticator(ctx, auth.SilentLogin, authOpts).Client()
+	if err != nil {
+		// use LogErr?
+		panic(errors.Annotate(err, "Please run `%s auth-login` and sign in with your @google.com account", os.Args[0]).Err().Error())
+	}
+	t.gerritClient, err = gerrit.NewClient(authedClient)
+	if err != nil {
+		panic(err)
+	}
 }
 
 // promptYes prompts the user yes or no and returns the response as a boolean.

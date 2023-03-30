@@ -4,6 +4,7 @@
 package try
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"os"
@@ -12,6 +13,7 @@ import (
 
 	"infra/cros/internal/assert"
 	"infra/cros/internal/cmd"
+	"infra/cros/internal/gerrit"
 	bb "infra/cros/lib/buildbucket"
 )
 
@@ -342,3 +344,50 @@ func TestRun_patches(t *testing.T) {
 		patches:      []string{"crrev.com/c/1234567"},
 	})
 }
+
+type GerritClientMock struct {
+}
+
+func (c *GerritClientMock) GetRelatedChanges(_ context.Context, host string, changeNumber int) ([]gerrit.Change, error) {
+	emptyChain := []gerrit.Change{}
+	validChain := []gerrit.Change{
+		{ChangeNumber: 4279218},
+		{ChangeNumber: 4279217},
+		{ChangeNumber: 4279216},
+		{ChangeNumber: 4279215},
+		{ChangeNumber: 4279214},
+		{ChangeNumber: 4279213},
+		{ChangeNumber: 4279212},
+		{ChangeNumber: 4279211},
+		{ChangeNumber: 4279210},
+	}
+	relatedChangeMap := map[int][]gerrit.Change{
+		4279218: validChain,
+		4279216: validChain,
+		4279211: validChain,
+		4279210: validChain,
+		4273260: emptyChain,
+	}
+	patchChains := map[string]map[int][]gerrit.Change{
+		"https://chromium-review.googlesource.com":        relatedChangeMap,
+		"https://chrome-internal-review.googlesource.com": relatedChangeMap,
+	}
+	fmt.Println(patchChains)
+	if changeNumber == 1111111 {
+		return []gerrit.Change{}, fmt.Errorf("Error fetching related changes for changeNumber:%d", changeNumber)
+	}
+	return patchChains[host][changeNumber], nil
+}
+
+/*
+Scenarios
+chain of 3 changes crrev/c        : A -> B -> C
+another chain of 3 changes crrev/i: D -> F -> Z
+
+- cros try -g A, A
+- cros try -g E
+- cros try -g A, C
+- cros try -g A, C, Z
+- cros try -g B, D
+- cros try -g B, F, Z, C
+*/
