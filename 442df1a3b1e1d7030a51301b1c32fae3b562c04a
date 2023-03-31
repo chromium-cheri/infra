@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c2a0468_27b5b866",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power_cycle_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-31T19:41:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7e3bbec_06ebd3aa",
+      "range": {
+        "startLine": 84,
+        "startChar": 34,
+        "endLine": 84,
+        "endChar": 44
+      },
+      "revId": "442df1a3b1e1d7030a51301b1c32fae3b562c04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eefb2060_4eb8a883",
@@ -54,6 +78,24 @@
       "writtenOn": "2023-03-31T18:43:29Z",
       "side": 1,
       "message": "Do we still need it here? `runCommandExec` is very commonly used generic exec, so having a reserve option makes sense there, but for this kind of specific goal exec it may hurt readability of our configuration.",
+      "revId": "442df1a3b1e1d7030a51301b1c32fae3b562c04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "199f419d_2e0f7bba",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_types_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-03-31T19:41:24Z",
+      "side": 1,
+      "message": "i prefer to keep it as already in the place. resolved offline as good to keep it.",
+      "parentUuid": "eefb2060_4eb8a883",
       "revId": "442df1a3b1e1d7030a51301b1c32fae3b562c04a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
