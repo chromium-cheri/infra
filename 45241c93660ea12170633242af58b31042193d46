@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a808185_3d984960",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1634,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-03-31T19:56:47Z",
+      "side": 1,
+      "message": "nit: Why do we combine the word here while they\u0027re separate word in exec?",
+      "range": {
+        "startLine": 1634,
+        "startChar": 10,
+        "endLine": 1634,
+        "endChar": 17
+      },
+      "revId": "45241c93660ea12170633242af58b31042193d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "733dc36a_64288fb4",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1638,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-03-31T19:56:47Z",
+      "side": 1,
+      "message": "Since we always run it now, should we combine this exec with `matchJobRepoURLVersionToInvExec` to a `cros_update_job_repo_url_if_mismatch`? So that we can skip unnecessary reach to caching service to avoid potential repair flakiness can be caused from it.",
+      "revId": "45241c93660ea12170633242af58b31042193d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
