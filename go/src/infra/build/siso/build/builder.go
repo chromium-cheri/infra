@@ -69,6 +69,8 @@ type Builder struct {
 
 	stepSema *semaphore.Semaphore
 
+	preprocSema *semaphore.Semaphore
+
 	localSema *semaphore.Semaphore
 	localExec localexec.LocalExec
 
@@ -196,6 +198,19 @@ func (b *Builder) progressStepCacheHit(ctx context.Context, step *Step) {
 // progressStepCacheHit shows progress of the skipped step.
 func (b *Builder) progressStepSkipped(ctx context.Context, step *Step) {
 	b.progress.step(ctx, b, step, "- "+step.cmd.Desc)
+}
+
+// progressStepCacheHit shows progress of the started step.
+func (b *Builder) progressStepStarted(ctx context.Context, step *Step) {
+	step.SetPhase(stepStart)
+	step.startTime = time.Now()
+	b.progress.step(ctx, b, step, "S "+step.cmd.Desc)
+}
+
+// progressStepCacheHit shows progress of the finished step.
+func (b *Builder) progressStepFinished(ctx context.Context, step *Step) {
+	step.SetPhase(stepDone)
+	b.progress.step(ctx, b, step, "F "+step.cmd.Desc)
 }
 
 var errNotRelocatable = errors.New("request is not relocatable")
