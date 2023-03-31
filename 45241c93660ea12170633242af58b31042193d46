@@ -39,6 +39,24 @@
       "message": "Since we always run it now, should we combine this exec with `matchJobRepoURLVersionToInvExec` to a `cros_update_job_repo_url_if_mismatch`? So that we can skip unnecessary reach to caching service to avoid potential repair flakiness can be caused from it.",
       "revId": "45241c93660ea12170633242af58b31042193d46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b95324b4_b9b52dc8",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1638,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-03-31T20:45:38Z",
+      "side": 1,
+      "message": "Just realized `GetCacheUrl` doesn\u0027t actually hit caching service via offline sync, so this comment is optional. Sorry about confusion.",
+      "parentUuid": "733dc36a_64288fb4",
+      "revId": "45241c93660ea12170633242af58b31042193d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
