@@ -1,5 +1,46 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a11e58bc_a12a650a",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-31T08:57:03Z",
+      "side": 1,
+      "message": "progressStepStarted?",
+      "revId": "ef6a1755d969d127dc05b6d94b1048d997de7017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99b9a819_179f807a",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-31T08:57:03Z",
+      "side": 1,
+      "message": "progressStepFinished",
+      "range": {
+        "startLine": 210,
+        "startChar": 3,
+        "endLine": 210,
+        "endChar": 23
+      },
+      "revId": "ef6a1755d969d127dc05b6d94b1048d997de7017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
