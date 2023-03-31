@@ -118,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25d46840_6b3083db",
+        "filename": "go/src/infra/build/siso/build/run_step.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-31T08:37:59Z",
+      "side": 1,
+      "message": "not sure it should to do or not.",
+      "parentUuid": "01a752f3_75eebcdd",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 47
+      },
+      "revId": "0a656f23ab6a61a9cf341ef7570f9e1324c40505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90f1eb56_adadf865",
@@ -225,6 +249,30 @@
       "writtenOn": "2023-03-31T08:25:52Z",
       "side": 1,
       "message": "is this a todo?",
+      "range": {
+        "startLine": 74,
+        "startChar": 5,
+        "endLine": 74,
+        "endChar": 51
+      },
+      "revId": "0a656f23ab6a61a9cf341ef7570f9e1324c40505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d731b8d5_a9d0b989",
+        "filename": "go/src/infra/build/siso/build/run_step.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-03-31T08:37:59Z",
+      "side": 1,
+      "message": "not sure it should to do or not.",
+      "parentUuid": "168d18e2_b62ff699",
       "range": {
         "startLine": 74,
         "startChar": 5,
