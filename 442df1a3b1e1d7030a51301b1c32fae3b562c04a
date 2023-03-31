@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7ad1e37_8c9d07b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-03-31T18:43:29Z",
+      "side": 1,
+      "message": "SGTM % comments",
+      "revId": "442df1a3b1e1d7030a51301b1c32fae3b562c04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7e3bbec_06ebd3aa",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power_cycle_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-03-31T18:43:29Z",
+      "side": 1,
+      "message": "power-cycle",
+      "range": {
+        "startLine": 84,
+        "startChar": 34,
+        "endLine": 84,
+        "endChar": 44
+      },
+      "revId": "442df1a3b1e1d7030a51301b1c32fae3b562c04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eefb2060_4eb8a883",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_types_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-03-31T18:43:29Z",
+      "side": 1,
+      "message": "Do we still need it here? `runCommandExec` is very commonly used generic exec, so having a reserve option makes sense there, but for this kind of specific goal exec it may hurt readability of our configuration.",
+      "revId": "442df1a3b1e1d7030a51301b1c32fae3b562c04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
