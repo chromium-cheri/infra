@@ -6,14 +6,34 @@ PYTHON_VERSION_COMPATIBILITY = "PY2+3"
 
 DEPS = [
     'recipe_engine/buildbucket',
+    'recipe_engine/swarming',
 ]
 
 
 def RunSteps(api):
   """Runs infra{_internal} builds for infra_superproject changes."""
 
-  # TODO(crbug.com/1415507): schedule infra and infra_internal builds
-  return
+  reqs = []
+  reqs.append(
+      api.buildbucket.schedule_request(
+          'infra-internal-try-frontend',
+          project='infra-internal',
+          bucket='try',
+          swarming_parent_run_id=api.swarming.task_id,
+      ))
+
+  reqs.append(
+      api.buildbucket.schedule_request(
+          'infra-internal-tester-bionic-64',
+          project='infra-internal',
+          bucket='try',
+          swarming_parent_run_id=api.swarming.task_id,
+      ))
+
+  api.buildbucket.run(
+      reqs, raise_if_unsuccessful=True, step_name='schedule builds')
+
+  # TODO(crbug.com/1415507): schedule infra builds
 
 
 def GenTests(api):
