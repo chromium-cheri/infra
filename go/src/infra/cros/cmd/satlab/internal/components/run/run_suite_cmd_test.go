@@ -51,19 +51,19 @@ func (f *FakeBuildbucketClient) ScheduleCTPBuild(context.Context) (*buildbucketp
 	}, nil
 }
 
-// TestRunSuite tests the innerRun function of our command with fake Moblab and Buildbucket clients
+// TestRun tests the innerRun function of our command with fake Moblab and Buildbucket clients
 // It tests input entirely, partially, and not at all user given
-func TestRunSuite(t *testing.T) {
+func TestRun(t *testing.T) {
 	t.Parallel()
 
 	type test struct {
-		inputCommand *runSuite
+		inputCommand *run
 	}
 
 	tests := []test{
 		{
-			&runSuite{
-				runSuiteFlags: runSuiteFlags{
+			&run{
+				runFlags: runFlags{
 					suite:     "rlz",
 					board:     "zork",
 					model:     "gumboz",
