@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5af46bd3_c49ad3bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2023-03-31T12:42:53Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "8bdf67914b65b390d2a5193ea86827663bcf930b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "475268ce_c67bce79",
+        "filename": "appengine/findit/handlers/code_coverage/process_coverage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2023-03-31T12:42:53Z",
+      "side": 1,
+      "message": "I think it\u0027s fine at this time to use an internal link and doc. Would we need to leave a TODO to serve external users in the future?",
+      "range": {
+        "startLine": 790,
+        "startChar": 34,
+        "endLine": 790,
+        "endChar": 62
+      },
+      "revId": "8bdf67914b65b390d2a5193ea86827663bcf930b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
