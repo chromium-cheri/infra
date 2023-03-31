@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77734d78_8dc21ad0",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1646,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-03-31T01:44:39Z",
+      "side": 1,
+      "message": "I feel the logic is too complex to maintain as it involves some kind of \"double negation/reserve\" in there.Can we have something like \"Servo allows power-cycle\" as condition in here with its own exec to put all logic in? I understand this will lead to some duplicate code block in exec, but it\u0027s much easier to maintain when the condition of allow power-cycle getting changed.",
+      "revId": "1bfa4b1005140bf316bdcae846a4fec4f0fe9285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
