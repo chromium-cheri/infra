@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24867df2_aa9b9d24",
+        "filename": "go/src/infra/build/siso/build/run_step.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-31T08:16:50Z",
+      "side": 1,
+      "message": "This is a really important logic. Can you give a comment to tell the overview of the flow?\nThe key points would be \n\n- Expand inputs \n  - gcc/msvc -\u003e use deps log logic\n  - others -\u003e expand via Siso config?\n- Run step(or commamd?) handler to do some more dynamic stuff.\n- Setup RSP file\n- Try running cmd with deps log cache (aka fast deps)\n- If failed, run deps command (e.g. clang -M) to correct the deps log and retry the command.\n\nYou can also mention that there are bunch of flags that control the failures.\n\n- keep-going-handle-error\n- fail-on-stdouterr\n- no-fast-deps-fallback\netc",
+      "range": {
+        "startLine": 21,
+        "startChar": 18,
+        "endLine": 21,
+        "endChar": 25
+      },
+      "revId": "0a656f23ab6a61a9cf341ef7570f9e1324c40505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5edc794_7a530718",
+        "filename": "go/src/infra/build/siso/build/run_step.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-31T08:16:50Z",
+      "side": 1,
+      "message": "Doesn\u0027t this overwrite err if it\u0027s not nil?",
+      "range": {
+        "startLine": 28,
+        "startChar": 3,
+        "endLine": 28,
+        "endChar": 6
+      },
+      "revId": "0a656f23ab6a61a9cf341ef7570f9e1324c40505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90f1eb56_adadf865",
+        "filename": "go/src/infra/build/siso/build/run_step.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-31T08:16:50Z",
+      "side": 1,
+      "message": "nit:\nyou can move this logging to `b.phonyDone()`.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 3
+      },
+      "revId": "0a656f23ab6a61a9cf341ef7570f9e1324c40505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6824cc6a_3dac9403",
+        "filename": "go/src/infra/build/siso/build/run_step.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-31T08:16:50Z",
+      "side": 1,
+      "message": "What is this for?",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 3
+      },
+      "revId": "0a656f23ab6a61a9cf341ef7570f9e1324c40505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05fff075_8418e974",
+        "filename": "go/src/infra/build/siso/build/run_step.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-03-31T08:16:50Z",
+      "side": 1,
+      "message": "I would extract this block as `tryRunCmdWithFastDeps` or something.",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 2
+      },
+      "revId": "0a656f23ab6a61a9cf341ef7570f9e1324c40505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
