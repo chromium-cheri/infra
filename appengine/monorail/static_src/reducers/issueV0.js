@@ -18,14 +18,14 @@ import {fieldTypes, extractTypeForIssue,
 import {removePrefix, objectToMap} from 'shared/helpers.js';
 import {issueRefToString, issueToIssueRefString,
   issueStringToRef, issueNameToRefString} from 'shared/convertersV0.js';
-import {fromShortlink} from 'shared/federated.js';
+// import {fromShortlink} from 'shared/federated.js';
 import {createReducer, createRequestReducer,
   createKeyedRequestReducer} from './redux-helpers.js';
 import * as projectV0 from './projectV0.js';
 import * as userV0 from './userV0.js';
 import {fieldValueMapKey} from 'shared/metadata-helpers.js';
 import {prpcClient} from 'prpc-client-instance.js';
-import loadGapi, {fetchGapiEmail} from 'shared/gapi-loader.js';
+// import loadGapi, {fetchGapiEmail} from 'shared/gapi-loader.js';
 import 'shared/typedef.js';
 
 /** @typedef {import('redux').AnyAction} AnyAction */
@@ -93,9 +93,9 @@ const FETCH_RELATED_ISSUES_START = 'FETCH_RELATED_ISSUES_START';
 const FETCH_RELATED_ISSUES_SUCCESS = 'FETCH_RELATED_ISSUES_SUCCESS';
 const FETCH_RELATED_ISSUES_FAILURE = 'FETCH_RELATED_ISSUES_FAILURE';
 
-const FETCH_FEDERATED_REFERENCES_START = 'FETCH_FEDERATED_REFERENCES_START';
-const FETCH_FEDERATED_REFERENCES_SUCCESS = 'FETCH_FEDERATED_REFERENCES_SUCCESS';
-const FETCH_FEDERATED_REFERENCES_FAILURE = 'FETCH_FEDERATED_REFERENCES_FAILURE';
+// const FETCH_FEDERATED_REFERENCES_START = 'FETCH_FEDERATED_REFERENCES_START';
+// const FETCH_FEDERATED_REFERENCES_SUCCESS = 'FETCH_FEDERATED_REFERENCES_SUCCESS';
+// const FETCH_FEDERATED_REFERENCES_FAILURE = 'FETCH_FEDERATED_REFERENCES_FAILURE';
 
 const CONVERT_START = 'CONVERT_START';
 const CONVERT_SUCCESS = 'CONVERT_SUCCESS';
@@ -138,7 +138,6 @@ const UPDATE_APPROVAL_FAILURE = 'UPDATE_APPROVAL_FAILURE';
     presubmit: ReduxRequestState,
     fetchComments: ReduxRequestState,
     fetchCommentReferences: ReduxRequestState,
-    fetchFederatedReferences: ReduxRequestState,
     fetchRelatedIssues: ReduxRequestState,
     fetchStarredIssues: ReduxRequestState,
     fetchStarredIssues: ReduxRequestState,
@@ -346,19 +345,19 @@ const commentReferencesReducer = createReducer({}, {
  */
 export const relatedIssuesReducer = createReducer({}, {
   [FETCH_RELATED_ISSUES_SUCCESS]: (_state, {relatedIssues}) => relatedIssues,
-  [FETCH_FEDERATED_REFERENCES_SUCCESS]: (state, {fedRefIssueRefs}) => {
-    if (!fedRefIssueRefs) {
-      return state;
-    }
+  // [FETCH_FEDERATED_REFERENCES_SUCCESS]: (state, {fedRefIssueRefs}) => {
+  //   if (!fedRefIssueRefs) {
+  //     return state;
+  //   }
 
-    const fedRefStates = {};
-    fedRefIssueRefs.forEach((ref) => {
-      fedRefStates[ref.extIdentifier] = ref;
-    });
+  //   const fedRefStates = {};
+  //   fedRefIssueRefs.forEach((ref) => {
+  //     fedRefStates[ref.extIdentifier] = ref;
+  //   });
 
-    // Return a new object, in Redux fashion.
-    return Object.assign(fedRefStates, state);
-  },
+  //   // Return a new object, in Redux fashion.
+  //   return Object.assign(fedRefStates, state);
+  // },
 });
 
 /**
@@ -449,10 +448,10 @@ const requestsReducer = combineReducers({
       FETCH_COMMENT_REFERENCES_START,
       FETCH_COMMENT_REFERENCES_SUCCESS,
       FETCH_COMMENT_REFERENCES_FAILURE),
-  fetchFederatedReferences: createRequestReducer(
-      FETCH_FEDERATED_REFERENCES_START,
-      FETCH_FEDERATED_REFERENCES_SUCCESS,
-      FETCH_FEDERATED_REFERENCES_FAILURE),
+  // fetchFederatedReferences: createRequestReducer(
+  //     FETCH_FEDERATED_REFERENCES_START,
+  //     FETCH_FEDERATED_REFERENCES_SUCCESS,
+  //     FETCH_FEDERATED_REFERENCES_FAILURE),
   fetchRelatedIssues: createRequestReducer(
       FETCH_RELATED_ISSUES_START,
       FETCH_RELATED_ISSUES_SUCCESS,
@@ -946,46 +945,46 @@ export const fetchReferencedUsers = (issue) => async (dispatch) => {
   }
 };
 
-export const fetchFederatedReferences = (issue) => async (dispatch) => {
-  dispatch({type: FETCH_FEDERATED_REFERENCES_START});
+// export const fetchFederatedReferences = (issue) => async (dispatch) => {
+//   dispatch({type: FETCH_FEDERATED_REFERENCES_START});
 
-  // Concat all potential fedrefs together, convert from shortlink to classes,
-  // then fire off a request to fetch the status of each.
-  const fedRefs = []
-      .concat(issue.danglingBlockingRefs || [])
-      .concat(issue.danglingBlockedOnRefs || [])
-      .concat(issue.mergedIntoIssueRef ? [issue.mergedIntoIssueRef] : [])
-      .filter((ref) => ref && ref.extIdentifier)
-      .map((ref) => fromShortlink(ref.extIdentifier))
-      .filter((fedRef) => fedRef);
+//   // Concat all potential fedrefs together, convert from shortlink to classes,
+//   // then fire off a request to fetch the status of each.
+//   const fedRefs = []
+//       .concat(issue.danglingBlockingRefs || [])
+//       .concat(issue.danglingBlockedOnRefs || [])
+//       .concat(issue.mergedIntoIssueRef ? [issue.mergedIntoIssueRef] : [])
+//       .filter((ref) => ref && ref.extIdentifier)
+//       .map((ref) => fromShortlink(ref.extIdentifier))
+//       .filter((fedRef) => fedRef);
 
-  // If no FedRefs, return empty Map.
-  if (fedRefs.length === 0) {
-    return;
-  }
+//   // If no FedRefs, return empty Map.
+//   if (fedRefs.length === 0) {
+//     return;
+//   }
 
-  try {
-    // Load email separately since it might have changed.
-    await loadGapi();
-    const email = await fetchGapiEmail();
+//   try {
+//     // Load email separately since it might have changed.
+//     await loadGapi();
+//     const email = await fetchGapiEmail();
 
-    // If already logged in, dispatch login success event.
-    dispatch({
-      type: userV0.GAPI_LOGIN_SUCCESS,
-      email: email,
-    });
+//     // If already logged in, dispatch login success event.
+//     dispatch({
+//       type: userV0.GAPI_LOGIN_SUCCESS,
+//       email: email,
+//     });
 
-    await Promise.all(fedRefs.map((fedRef) => fedRef.getFederatedDetails()));
-    const fedRefIssueRefs = fedRefs.map((fedRef) => fedRef.toIssueRef());
+//     await Promise.all(fedRefs.map((fedRef) => fedRef.getFederatedDetails()));
+//     const fedRefIssueRefs = fedRefs.map((fedRef) => fedRef.toIssueRef());
 
-    dispatch({
-      type: FETCH_FEDERATED_REFERENCES_SUCCESS,
-      fedRefIssueRefs: fedRefIssueRefs,
-    });
-  } catch (error) {
-    dispatch({type: FETCH_FEDERATED_REFERENCES_FAILURE, error});
-  }
-};
+//     dispatch({
+//       type: FETCH_FEDERATED_REFERENCES_SUCCESS,
+//       fedRefIssueRefs: fedRefIssueRefs,
+//     });
+//   } catch (error) {
+//     dispatch({type: FETCH_FEDERATED_REFERENCES_FAILURE, error});
+//   }
+// };
 
 // TODO(zhangtiff): Figure out if we can reduce request/response sizes by
 // diffing issues to fetch against issues we already know about to avoid
@@ -1005,9 +1004,9 @@ export const fetchRelatedIssues = (issue) => async (dispatch) => {
     issueRefs: refsToFetch,
   };
   try {
-    // Fire off call to fetch FedRefs. Since it might take longer it is
-    // handled by a separate reducer.
-    dispatch(fetchFederatedReferences(issue));
+    // // Fire off call to fetch FedRefs. Since it might take longer it is
+    // // handled by a separate reducer.
+    // dispatch(fetchFederatedReferences(issue));
 
     const resp = await prpcClient.call(
         'monorail.Issues', 'ListReferencedIssues', message);

@@ -11,7 +11,7 @@ import * as example from 'shared/test/constants-issueV0.js';
 import {fieldTypes} from 'shared/issue-fields.js';
 import {issueToIssueRef, issueRefToString} from 'shared/convertersV0.js';
 import {prpcClient} from 'prpc-client-instance.js';
-import {getSigninInstance} from 'shared/gapi-loader.js';
+// import {getSigninInstance} from 'shared/gapi-loader.js';
 import {migratedTypes} from 'shared/issue-fields.js';
 
 let prpcCall;
@@ -1167,64 +1167,64 @@ describe('issue', () => {
         delete window.gapi;
       });
 
-      describe('fetchFederatedReferences', () => {
-        it('returns an empty map if no fedrefs found', async () => {
-          const dispatch = sinon.stub();
-          const testIssue = {};
-          const action = issueV0.fetchFederatedReferences(testIssue);
-          const result = await action(dispatch);
+      // describe('fetchFederatedReferences', () => {
+      //   it('returns an empty map if no fedrefs found', async () => {
+      //     const dispatch = sinon.stub();
+      //     const testIssue = {};
+      //     const action = issueV0.fetchFederatedReferences(testIssue);
+      //     const result = await action(dispatch);
 
-          assert.equal(dispatch.getCalls().length, 1);
-          sinon.assert.calledWith(dispatch, {
-            type: 'FETCH_FEDERATED_REFERENCES_START',
-          });
-          assert.isUndefined(result);
-        });
+      //     assert.equal(dispatch.getCalls().length, 1);
+      //     sinon.assert.calledWith(dispatch, {
+      //       type: 'FETCH_FEDERATED_REFERENCES_START',
+      //     });
+      //     assert.isUndefined(result);
+      //   });
 
-        it('fetches from Buganizer API', async () => {
-          const dispatch = sinon.stub();
-          const testIssue = {
-            danglingBlockingRefs: [
-              {extIdentifier: 'b/123456'},
-            ],
-            danglingBlockedOnRefs: [
-              {extIdentifier: 'b/654321'},
-            ],
-            mergedIntoIssueRef: {
-              extIdentifier: 'b/987654',
-            },
-          };
-          const action = issueV0.fetchFederatedReferences(testIssue);
-          await action(dispatch);
+      //   it('fetches from Buganizer API', async () => {
+      //     const dispatch = sinon.stub();
+      //     const testIssue = {
+      //       danglingBlockingRefs: [
+      //         {extIdentifier: 'b/123456'},
+      //       ],
+      //       danglingBlockedOnRefs: [
+      //         {extIdentifier: 'b/654321'},
+      //       ],
+      //       mergedIntoIssueRef: {
+      //         extIdentifier: 'b/987654',
+      //       },
+      //     };
+      //     const action = issueV0.fetchFederatedReferences(testIssue);
+      //     await action(dispatch);
 
-          sinon.assert.calledWith(dispatch, {
-            type: 'FETCH_FEDERATED_REFERENCES_START',
-          });
-          sinon.assert.calledWith(dispatch, {
-            type: 'GAPI_LOGIN_SUCCESS',
-            email: 'rutabaga@google.com',
-          });
-          sinon.assert.calledWith(dispatch, {
-            type: 'FETCH_FEDERATED_REFERENCES_SUCCESS',
-            fedRefIssueRefs: [
-              {
-                extIdentifier: 'b/123456',
-                statusRef: {meansOpen: false},
-                summary: 'Rutabaga title',
-              },
-              {
-                extIdentifier: 'b/654321',
-                statusRef: {meansOpen: false},
-                summary: 'Rutabaga title',
-              },
-              {
-                extIdentifier: 'b/987654',
-                statusRef: {meansOpen: false},
-                summary: 'Rutabaga title',
-              },
-            ],
-          });
-        });
+      //     sinon.assert.calledWith(dispatch, {
+      //       type: 'FETCH_FEDERATED_REFERENCES_START',
+      //     });
+      //     sinon.assert.calledWith(dispatch, {
+      //       type: 'GAPI_LOGIN_SUCCESS',
+      //       email: 'rutabaga@google.com',
+      //     });
+      //     sinon.assert.calledWith(dispatch, {
+      //       type: 'FETCH_FEDERATED_REFERENCES_SUCCESS',
+      //       fedRefIssueRefs: [
+      //         {
+      //           extIdentifier: 'b/123456',
+      //           statusRef: {meansOpen: false},
+      //           summary: 'Rutabaga title',
+      //         },
+      //         {
+      //           extIdentifier: 'b/654321',
+      //           statusRef: {meansOpen: false},
+      //           summary: 'Rutabaga title',
+      //         },
+      //         {
+      //           extIdentifier: 'b/987654',
+      //           statusRef: {meansOpen: false},
+      //           summary: 'Rutabaga title',
+      //         },
+      //       ],
+      //     });
+      //   });
       });
 
       describe('fetchRelatedIssues', () => {

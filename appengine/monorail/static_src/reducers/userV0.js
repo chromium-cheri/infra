@@ -8,7 +8,7 @@ import {createReducer, createRequestReducer} from './redux-helpers.js';
 import {prpcClient} from 'prpc-client-instance.js';
 import {objectToMap} from 'shared/helpers.js';
 import {userRefToId, userToUserRef} from 'shared/convertersV0.js';
-import loadGapi, {fetchGapiEmail} from 'shared/gapi-loader.js';
+// import loadGapi, {fetchGapiEmail} from 'shared/gapi-loader.js';
 import {DEFAULT_MD_PROJECTS} from 'shared/md-helper.js';
 import {viewedProjectName} from 'reducers/projectV0.js';
 
@@ -33,13 +33,13 @@ export const SET_PREFS_START = 'userV0/SET_PREFS_START';
 export const SET_PREFS_SUCCESS = 'userV0/SET_PREFS_SUCCESS';
 export const SET_PREFS_FAILURE = 'userV0/SET_PREFS_FAILURE';
 
-const GAPI_LOGIN_START = 'GAPI_LOGIN_START';
-export const GAPI_LOGIN_SUCCESS = 'GAPI_LOGIN_SUCCESS';
-const GAPI_LOGIN_FAILURE = 'GAPI_LOGIN_FAILURE';
+// const GAPI_LOGIN_START = 'GAPI_LOGIN_START';
+// export const GAPI_LOGIN_SUCCESS = 'GAPI_LOGIN_SUCCESS';
+// const GAPI_LOGIN_FAILURE = 'GAPI_LOGIN_FAILURE';
 
-const GAPI_LOGOUT_START = 'GAPI_LOGOUT_START';
-export const GAPI_LOGOUT_SUCCESS = 'GAPI_LOGOUT_SUCCESS';
-const GAPI_LOGOUT_FAILURE = 'GAPI_LOGOUT_FAILURE';
+// const GAPI_LOGOUT_START = 'GAPI_LOGOUT_START';
+// export const GAPI_LOGOUT_SUCCESS = 'GAPI_LOGOUT_SUCCESS';
+// const GAPI_LOGOUT_FAILURE = 'GAPI_LOGOUT_FAILURE';
 
 
 // Monorial UserPrefs are stored as plain strings in Monorail's backend.
@@ -58,7 +58,6 @@ const NON_BOOLEAN_PREFS = new Set(['test_non_bool']);
     groups: Array,
     hotlists: Array,
     prefs: Object,
-    gapiEmail: String,
   },
   requests: {
     fetch: Object,
@@ -77,12 +76,12 @@ const USER_DEFAULT = {
   prefsLoaded: false,
 };
 
-const gapiEmailReducer = (user, action) => {
-  return {
-    ...user,
-    gapiEmail: action.email || '',
-  };
-};
+// const gapiEmailReducer = (user, action) => {
+//   return {
+//     ...user,
+//     gapiEmail: action.email || '',
+//   };
+// };
 
 export const currentUserReducer = createReducer(USER_DEFAULT, {
   [FETCH_SUCCESS]: (_user, action) => {
@@ -113,8 +112,8 @@ export const currentUserReducer = createReducer(USER_DEFAULT, {
       prefs,
     };
   },
-  [GAPI_LOGIN_SUCCESS]: gapiEmailReducer,
-  [GAPI_LOGOUT_SUCCESS]: gapiEmailReducer,
+  // [GAPI_LOGIN_SUCCESS]: gapiEmailReducer,
+  // [GAPI_LOGOUT_SUCCESS]: gapiEmailReducer,
 });
 
 export const usersByIdReducer = createReducer({}, {
@@ -341,44 +340,44 @@ export const setPrefs = (newPrefs, saveChanges = true) => async (dispatch) => {
   }
 };
 
-/**
- * Action creator to initiate the gapi.js login flow.
- *
- * @return {Promise} Resolved only when gapi.js login succeeds.
- */
-export const initGapiLogin = () => (dispatch) => {
-  dispatch({type: GAPI_LOGIN_START});
+// /**
+//  * Action creator to initiate the gapi.js login flow.
+//  *
+//  * @return {Promise} Resolved only when gapi.js login succeeds.
+//  */
+// export const initGapiLogin = () => (dispatch) => {
+//   dispatch({type: GAPI_LOGIN_START});
 
-  return new Promise(async (resolve) => {
-    try {
-      await loadGapi();
-      gapi.auth2.getAuthInstance().signIn().then(async () => {
-        const email = await fetchGapiEmail();
-        dispatch({type: GAPI_LOGIN_SUCCESS, email: email});
-        resolve();
-      });
-    } catch (error) {
-      // TODO(jeffcarp): Pop up a message that signIn failed.
-      dispatch({type: GAPI_LOGIN_FAILURE, error});
-    }
-  });
-};
+//   return new Promise(async (resolve) => {
+//     try {
+//       await loadGapi();
+//       gapi.auth2.getAuthInstance().signIn().then(async () => {
+//         const email = await fetchGapiEmail();
+//         dispatch({type: GAPI_LOGIN_SUCCESS, email: email});
+//         resolve();
+//       });
+//     } catch (error) {
+//       // TODO(jeffcarp): Pop up a message that signIn failed.
+//       dispatch({type: GAPI_LOGIN_FAILURE, error});
+//     }
+//   });
+// };
 
-/**
- * Action creator to log the user out of gapi.js
- *
- * @return {undefined}
- */
-export const initGapiLogout = () => async (dispatch) => {
-  dispatch({type: GAPI_LOGOUT_START});
+// /**
+//  * Action creator to log the user out of gapi.js
+//  *
+//  * @return {undefined}
+//  */
+// export const initGapiLogout = () => async (dispatch) => {
+//   dispatch({type: GAPI_LOGOUT_START});
 
-  try {
-    await loadGapi();
-    gapi.auth2.getAuthInstance().signOut().then(() => {
-      dispatch({type: GAPI_LOGOUT_SUCCESS, email: ''});
-    });
-  } catch (error) {
-    // TODO(jeffcarp): Pop up a message that signOut failed.
-    dispatch({type: GAPI_LOGOUT_FAILURE, error});
-  }
-};
+//   try {
+//     await loadGapi();
+//     gapi.auth2.getAuthInstance().signOut().then(() => {
+//       dispatch({type: GAPI_LOGOUT_SUCCESS, email: ''});
+//     });
+//   } catch (error) {
+//     // TODO(jeffcarp): Pop up a message that signOut failed.
+//     dispatch({type: GAPI_LOGOUT_FAILURE, error});
+//   }
+// };
