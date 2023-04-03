@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d47c865_aacf63ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-04-03T13:57:02Z",
+      "side": 1,
+      "message": "this is more subjective- i still feel this CL could have been split up (in the future, no need to do it retroactively). \n\neach of the three features you list could reasonably be isolated into a separate CL, and would be super easy to review by themselves. thrown into one CL requires a bit more tracing to understand why each change is made",
+      "revId": "febbba32e1298aed19c7abf0cf2a60d8875d9d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cda34000_80e58cd0",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-04-03T13:57:02Z",
+      "side": 1,
+      "message": "needing a `\\n` at the start of the message is weird. is the message above it not properly adding a `\\n`?\n\nadditionally- see my other comment wrt output- i dont think it helps the user to get this message every time",
+      "revId": "febbba32e1298aed19c7abf0cf2a60d8875d9d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a36cf39a_1a18dc62",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-04-03T13:57:02Z",
+      "side": 1,
+      "message": "please either move this out to `innerRun` or remove this\n\nit unnecessarily adds a dependency on the test plan for no functional purpose\n\nadditionally, i suspect these messages will become noise most of the time. i would consider cutting them entirely or putting behind a `-verbose` flag",
+      "revId": "febbba32e1298aed19c7abf0cf2a60d8875d9d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c95db94a_2ffc1907",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-04-03T13:57:02Z",
+      "side": 1,
+      "message": "should also test behavior around adding the default pool",
+      "revId": "febbba32e1298aed19c7abf0cf2a60d8875d9d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed0a5e08_e6732e14",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_flags.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-04-03T13:57:02Z",
+      "side": 1,
+      "message": "\u003e var `myFlags` is unused\n\nPlease fix.",
+      "parentUuid": "cbee1660_a42c9e7e",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 0
+      },
+      "revId": "febbba32e1298aed19c7abf0cf2a60d8875d9d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
