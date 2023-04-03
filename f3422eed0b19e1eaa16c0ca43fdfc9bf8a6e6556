@@ -286,6 +286,24 @@
       "parentUuid": "7e4f0329_ea1de7be",
       "revId": "f3422eed0b19e1eaa16c0ca43fdfc9bf8a6e6556",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67ba92b8_edf1913b",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-04-03T03:17:36Z",
+      "side": 1,
+      "message": "Agree with unblocking the code transfer. \nThere are many topics that we can\u0027t agree on immediately.\nBut that\u0027s ok at this stage.",
+      "parentUuid": "79b15b96_8947b4d3",
+      "revId": "f3422eed0b19e1eaa16c0ca43fdfc9bf8a6e6556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
