@@ -1,4 +1,4 @@
-// Copyright 2020 The Chromium OS Authors. All rights reserved.
+// Copyright 2023 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -75,6 +75,19 @@ func IsInBrowserZone(name string) bool {
 	default:
 		return false
 	}
+}
+
+// IsInSFPZone checks if a given zone name indicates it's a SfP zone. This check
+// looks for a string of format "ZONE_SFP_*"
+func IsSFPZone(zone string) bool {
+	s := strings.Split(zone, "_")
+
+	// not a zone string
+	if s[0] != "ZONE" || len(s) < 3 {
+		return false
+	}
+
+	return s[1] == "SFP"
 }
 
 // GetIPName returns a formatted IP name
