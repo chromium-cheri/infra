@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fa1fdfb_2dc4ea34",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-04-03T19:36:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cda34000_80e58cd0",
+      "revId": "febbba32e1298aed19c7abf0cf2a60d8875d9d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a36cf39a_1a18dc62",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-04-03T13:57:02Z",
       "side": 1,
       "message": "please either move this out to `innerRun` or remove this\n\nit unnecessarily adds a dependency on the test plan for no functional purpose\n\nadditionally, i suspect these messages will become noise most of the time. i would consider cutting them entirely or putting behind a `-verbose` flag",
+      "revId": "febbba32e1298aed19c7abf0cf2a60d8875d9d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "987d0a9d_a18f3add",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-04-03T19:36:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a36cf39a_1a18dc62",
       "revId": "febbba32e1298aed19c7abf0cf2a60d8875d9d31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c21da60_94bd97d9",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-04-03T19:36:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c95db94a_2ffc1907",
+      "revId": "febbba32e1298aed19c7abf0cf2a60d8875d9d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed0a5e08_e6732e14",
@@ -83,6 +137,30 @@
       "side": 1,
       "message": "\u003e var `myFlags` is unused\n\nPlease fix.",
       "parentUuid": "cbee1660_a42c9e7e",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 0
+      },
+      "revId": "febbba32e1298aed19c7abf0cf2a60d8875d9d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bd37212_b0aef5e6",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_flags.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-04-03T19:36:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed0a5e08_e6732e14",
       "range": {
         "startLine": 27,
         "startChar": 0,
