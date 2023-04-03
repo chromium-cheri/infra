@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "110389b5_beb34118",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-04-03T01:41:38Z",
+      "side": 1,
+      "message": "Is the purpose of this make+copy call to reduce the memory used by the array in case we found duplicate inputs (which means we would have prealloc\u0027ed a too high capacity in line 87)?\n\nShould we do this only if `len(inputs) !\u003d len(cmd.Inputs)` to avoid an unnecessary allocation?\n\nRelatedly, shouldn\u0027t we use a `set` data type for `execute.Cmd.Inputs`, instead of collecting inputs in a list and then deduplicating them later?",
+      "revId": "f12a0fc0fa3d2f633907ae4a490c01b37c957d55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
