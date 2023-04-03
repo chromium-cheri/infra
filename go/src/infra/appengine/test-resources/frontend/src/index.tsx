@@ -9,6 +9,8 @@ import { CssBaseline } from '@mui/material';
 import { store } from './app/store';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
+import NavBar from './components/navBar';
+import TestResourcesPage from './pages/testResourcesPage';
 
 // Below ESlint is disabled based on ReactJS recommendation
 // https://reactjs.org/blog/2022/03/08/react-18-upgrade-guide.html#updates-to-client-rendering-apis
@@ -16,11 +18,15 @@ import reportWebVitals from './reportWebVitals';
 const container = document.getElementById('root')!;
 const root = createRoot(container);
 
+// TODO - Navbar will control the page navigation so we won't be loading
+// the TestResourcesPage like we are now
 root.render(
     <React.StrictMode>
       <Provider store={store}>
         <CssBaseline />
         <App />
+        <NavBar></NavBar>
+        <TestResourcesPage></TestResourcesPage>
       </Provider>
     </React.StrictMode>,
 );

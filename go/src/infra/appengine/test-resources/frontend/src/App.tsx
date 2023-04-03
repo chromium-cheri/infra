@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 
 const App = () => {
-  return <div className="App">Chromium Test Metrics Dashboard</div>;
+  return <div className="App"></div>;
 };
 
 export default App;
