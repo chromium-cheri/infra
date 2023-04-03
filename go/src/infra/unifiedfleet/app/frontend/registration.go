@@ -187,6 +187,11 @@ func (fs *FleetServerImpl) UpdateRack(ctx context.Context, req *ufsAPI.UpdateRac
 
 // GetRack gets the rack information from database.
 func (fs *FleetServerImpl) GetRack(ctx context.Context, req *ufsAPI.GetRackRequest) (rsp *ufspb.Rack, err error) {
+
+	if err := util.CheckPermission(ctx, util.TestPerm, "chromeos:testing"); err != nil {
+		return nil, err
+	}
+
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()

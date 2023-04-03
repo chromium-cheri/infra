@@ -97,6 +97,8 @@ var (
 
 	// ResourcesImport allows to import resource resources.
 	ResourcesImport = realms.RegisterPermission("ufs.resources.import")
+
+	TestPerm = realms.RegisterPermission("buildbucket.builders.get")
 )
 
 // CurrentUser returns the current user
