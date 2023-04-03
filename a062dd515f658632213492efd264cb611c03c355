@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e18f40ee_58e951ab",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-04-03T05:50:56Z",
+      "side": 1,
+      "message": "will resolve in separate CL",
+      "parentUuid": "072e4924_f0f0f0cc",
+      "range": {
+        "startLine": 75,
+        "startChar": 55,
+        "endLine": 75,
+        "endChar": 57
+      },
+      "revId": "a062dd515f658632213492efd264cb611c03c355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ada2cac9_76a0ea0d",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-02-22T06:39:37Z",
       "side": 1,
       "message": "wrap err too?",
+      "range": {
+        "startLine": 90,
+        "startChar": 34,
+        "endLine": 90,
+        "endChar": 37
+      },
+      "revId": "a062dd515f658632213492efd264cb611c03c355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e8809e3_f3e48be8",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-04-03T05:50:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ada2cac9_76a0ea0d",
       "range": {
         "startLine": 90,
         "startChar": 34,
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb09fe7a_ecbf7f26",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-04-03T05:50:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33866b9e_0a486159",
+      "revId": "a062dd515f658632213492efd264cb611c03c355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0159fe53_1f8b89c8",
@@ -94,6 +160,24 @@
       "writtenOn": "2023-02-22T07:17:44Z",
       "side": 1,
       "message": "better to set pathname into depsLogPaths here?",
+      "revId": "a062dd515f658632213492efd264cb611c03c355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b24b92e_d4352862",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-04-03T05:50:56Z",
+      "side": 1,
+      "message": "resolved https://chromium-review.googlesource.com/c/infra/infra/+/4273892/comment/33866b9e_0a486159/ by taking first option, this comment would only work for the second option.",
+      "parentUuid": "0159fe53_1f8b89c8",
       "revId": "a062dd515f658632213492efd264cb611c03c355",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca27be70_7853a8ca",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-04-03T05:50:56Z",
+      "side": 1,
+      "message": "will leave as possible followup in b/276677041",
+      "parentUuid": "d0b617bc_0d93d626",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 0
+      },
+      "revId": "71922a47692cc24c986adea1dcded21dcc560e2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5317aae8_48f70b0e",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-02-21T07:12:47Z",
       "side": 1,
       "message": "Shouldn\u0027t an error be returned at L223?\nYou may also want to leave an error log `if outID \u003d\u003d 0`.",
+      "range": {
+        "startLine": 228,
+        "startChar": 37,
+        "endLine": 228,
+        "endChar": 44
+      },
+      "revId": "71922a47692cc24c986adea1dcded21dcc560e2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca8c0587_0f56997f",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-04-03T05:50:56Z",
+      "side": 1,
+      "message": "outID\u003d\u003d0 is possible, disallowing it breaks tests.\n\nchanged check to outID !\u003d -1",
+      "parentUuid": "5317aae8_48f70b0e",
       "range": {
         "startLine": 228,
         "startChar": 37,
