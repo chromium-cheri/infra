@@ -33,6 +33,24 @@
       "message": "What\u0027s possible with retries here on top?",
       "revId": "77d35eed5a60b5248defce45fbd4e0a1229c3624",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c771efdc_87b0668b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2023-04-03T22:28:36Z",
+      "side": 1,
+      "message": "recipes has a 10min timeout, then `MustFetchChanges` inside the gobin has a 5 min timeout. So 5 mins, unless we want to extend `MustFetchChanges` too. I thought 5 mins was a good starter since it\u0027s 2x + a little.",
+      "parentUuid": "3eef1828_99904cf2",
+      "revId": "77d35eed5a60b5248defce45fbd4e0a1229c3624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
