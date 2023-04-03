@@ -51,6 +51,24 @@
       "parentUuid": "3eef1828_99904cf2",
       "revId": "77d35eed5a60b5248defce45fbd4e0a1229c3624",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aff6a24c_1cfa8c34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2023-04-03T22:30:12Z",
+      "side": 1,
+      "message": "Ideally we\u0027d wait like 30+ minutes to prevent transient errors and try via binary backoff. However, we can ship this and revisit if we still see these.",
+      "parentUuid": "c771efdc_87b0668b",
+      "revId": "77d35eed5a60b5248defce45fbd4e0a1229c3624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
