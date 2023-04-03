@@ -16,6 +16,24 @@
       "message": "i do have some concern about listing out all partner zones here. working on understanding if that is going to be okay. unfortunately this does appear to be \"needed\" or we would have to figure out how to migrate/provide ability to specify zone without using this enum",
       "revId": "2ae6976139186aa73edc38605ab61991d5e24575",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "601f16b8_454e5a9b",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/location.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-04-03T20:12:55Z",
+      "side": 1,
+      "message": "after chatting it over, we plan to use codename approach. should be okay to have that be public",
+      "parentUuid": "192f6375_b6909a6c",
+      "revId": "2ae6976139186aa73edc38605ab61991d5e24575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
