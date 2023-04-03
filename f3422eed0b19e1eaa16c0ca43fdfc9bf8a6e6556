@@ -268,6 +268,24 @@
       "parentUuid": "3bd546d7_90f3c1d9",
       "revId": "f3422eed0b19e1eaa16c0ca43fdfc9bf8a6e6556",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79b15b96_8947b4d3",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-04-03T02:35:22Z",
+      "side": 1,
+      "message": "It is OK to have features that are (explicitly) undocumented and/or marked as experimental. This one is so small that debating over it for days, blocking the migration from completing, is not what we should do.\n\nSiso is not finished, we will add and remove code and features all the time while we work on it during this year, while we work towards converging towards the simplest solution that is sufficient for our goals.\n\nBut we will never get there if we don\u0027t get this migration done ASAP, so let\u0027s submit this and figure it out later. Siso is version 0.1, not 1.0 - there is neither a claim nor a guarantee for stability yet.",
+      "parentUuid": "7e4f0329_ea1de7be",
+      "revId": "f3422eed0b19e1eaa16c0ca43fdfc9bf8a6e6556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
