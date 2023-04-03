@@ -50,7 +50,8 @@ func (c *tlwClient) CopyFileFrom(ctx context.Context, req *tlw.CopyRequest) (mai
 	}
 	// The containerized servo-host does not support SSH so we need use docker client.
 	if c.isServoHost(req.Resource) && isServodContainer(dut) {
-		d, cErr := c.dockerClient(ctx)
+		d, dockeCloser, cErr := c.dockerClient(ctx, dut)
+		defer dockeCloser()
 		if cErr != nil {
 			return errors.Annotate(cErr, "copy file from %q", req.Resource).Err()
 		}

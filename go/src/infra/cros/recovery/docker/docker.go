@@ -35,7 +35,9 @@ import (
 const (
 	// Connection to docker service can be set by socket or by open tcp connection.
 	dockerSocketFilePath = "/var/run/docker.sock"
-	dockerTcpPath        = "tcp://192.168.231.1:2375"
+	DockerTcpPort        = 2375
+	dockerTcpSufix       = "tcp://"
+	dockerTcpPath        = "192.168.231.1:2375"
 
 	// Enable more debug logs to triage issue.
 	// Will be set to false after stabilize work with container.
@@ -50,8 +52,13 @@ type dockerClient struct {
 }
 
 // NewClient creates client to work with docker client.
-func NewClient(ctx context.Context) (Client, error) {
-	if client, err := createDockerClient(ctx); err != nil {
+func NewClient(ctx context.Context, tcpAddr string, useSocket bool) (Client, error) {
+	if tcpAddr == "" {
+		tcpAddr = dockerTcpPath
+	} else {
+		tcpAddr = tcpAddr
+	}
+	if client, err := createDockerClient(ctx, tcpAddr, useSocket); err != nil {
 		log.Debugf(ctx, "New docker client: failed to create docker client: %s", err)
 		if client != nil {
 			client.Close()
@@ -69,31 +76,56 @@ func NewClient(ctx context.Context) (Client, error) {
 }
 
 // Create Docker Client.
-func createDockerClient(ctx context.Context) (*client.Client, error) {
+func createDockerClient(ctx context.Context, tcpAddr string, useSocket bool) (*client.Client, error) {
 	// If the dockerd socket exists, use the default option.
-	// Otherwise, try to use the tcp connection local host IP 192.168.231.1:2375
-	if _, err := os.Lstat(dockerSocketFilePath); err != nil {
-		if !base_error.Is(err, os.ErrNotExist) {
-			log.Debugf(ctx, "Docker file is not exist: %v", err)
-			return nil, err
+	// Otherwise, try to use the tcp connection.
+	if useSocket {
+		log.Debugf(ctx, "Docker try to connect by socket...")
+		if _, err := os.Lstat(dockerSocketFilePath); err != nil {
+			if !base_error.Is(err, os.ErrNotExist) {
+				log.Debugf(ctx, "Docker socket file is not exist: %v", err)
+				return nil, err
+			}
+			log.Debugf(ctx, "Docker socket file check fail: %v", err)
+		} else {
+			log.Debugf(ctx, "Docker client connecting over docker.sock")
+			return client.NewClientWithOpts(client.FromEnv, client.WithAPIVersionNegotiation())
 		}
-		log.Debugf(ctx, "Docker file check fail: %v", err)
-		log.Debugf(ctx, "Docker client connecting over TCP")
-		// Default HTTPClient inside the Docker Client object fails to
-		// connects to docker daemon. Create the transport with DialContext and use
-		// this while initializing new docker client object.
-		timeout := time.Duration(1 * time.Second)
-		transport := &http.Transport{
-			DialContext: (&net.Dialer{
-				Timeout: timeout,
-			}).DialContext,
-		}
-		c := http.Client{Transport: transport}
-
-		return client.NewClientWithOpts(client.WithHost(dockerTcpPath), client.WithHTTPClient(&c), client.WithAPIVersionNegotiation())
 	}
-	log.Debugf(ctx, "Docker client connecting over docker.sock")
-	return client.NewClientWithOpts(client.FromEnv, client.WithAPIVersionNegotiation())
+	if tcpAddr != "" {
+		log.Debugf(ctx, "Docker try to connect over TCP by %q", tcpAddr)
+		var transport *http.Transport
+		if tcpAddr == dockerTcpPath {
+			// Default HTTPClient inside the Docker Client object fails to
+			// connects to docker daemon. Create the transport with DialContext and use
+			// this while initializing new docker client object.
+			timeout := time.Duration(1 * time.Second)
+			transport = &http.Transport{
+				DialContext: (&net.Dialer{
+					Timeout: timeout,
+				}).DialContext,
+			}
+		} else {
+			transport = &http.Transport{
+				DialContext: func(ctx context.Context, network, addr string) (net.Conn, error) {
+					return net.Dial("tcp", tcpAddr)
+				},
+			}
+		}
+		c := http.Client{
+			// No tls
+			// No proxy
+			Transport: transport,
+		}
+
+		return client.NewClientWithOpts(
+			client.WithHost(dockerTcpSufix+tcpAddr),
+			client.WithHTTPClient(&c),
+			// client.WithTimeout(time.Second),
+			client.WithAPIVersionNegotiation(),
+		)
+	}
+	return nil, errors.Reason("create docker client: fail as not other option to connect").Err()
 }
 
 // Pull is pulling docker image.
@@ -163,6 +195,7 @@ func (d *dockerClient) Start(ctx context.Context, containerName string, req *Con
 	if err != nil {
 		return nil, errors.Annotate(err, "Fail to pull Docker image: %q", req.ImageName).Err()
 	}
+	log.Debugf(ctx, "Created container with ID: %v", c.ID)
 	ctx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
 
@@ -283,19 +316,19 @@ func (d *dockerClient) execSDK(ctx context.Context, containerName string, req *E
 	defer aresp.Close()
 
 	var outBuf, errBuf bytes.Buffer
-	outputDone := make(chan error, 1)
-
+	outputDone := make(chan bool, 1)
+	var errCopy error
 	go func() {
 		// Demultiplexing the exec stdout into two buffers
-		_, err = stdcopy.StdCopy(&outBuf, &errBuf, aresp.Reader)
-		outputDone <- err
+		_, errCopy = stdcopy.StdCopy(&outBuf, &errBuf, aresp.Reader)
+		outputDone <- true
 	}()
 
 	select {
-	case err := <-outputDone:
-		if err != nil {
+	case <-outputDone:
+		if errCopy != nil {
 			log.Debugf(ctx, "Fail to get output docker exec cmd %+v on container %q\n", req.Cmd, containerName)
-			return &ExecResponse{ExitCode: 1}, err
+			return &ExecResponse{ExitCode: 1}, errors.Annotate(errCopy, "docker exec").Err()
 		}
 		break
 
@@ -323,7 +356,12 @@ func (d *dockerClient) PrintAll(ctx context.Context) error {
 		return errors.Annotate(err, "docker print all").Err()
 	}
 	for _, container := range containers {
-		log.Debugf(ctx, "docker ps: %s %s\n", container.ID[:10], container.Image)
+		name := "unknown"
+		if len(container.Names) > 0 {
+			// Remove first chat as names look like `/some_name` where user mostly use 'some_name'.
+			name = strings.TrimPrefix(container.Names[0], "/")
+		}
+		log.Debugf(ctx, "docker ps: %s %q -> %s\n", container.ID[:10], name, container.Image)
 	}
 	return nil
 }

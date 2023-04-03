@@ -58,6 +58,7 @@ func newForwarder(listener net.Listener, connFunc func() (net.Conn, error), errF
 			}
 			local, err := f.ls.Accept()
 			if err != nil {
+				log.Println("Local listerenr did not accepted: %s ", err)
 				break
 			}
 			go func() {
@@ -103,10 +104,10 @@ func (f *Forwarder) handleConn(src net.Conn) error {
 
 	dst, err := f.connFunc()
 	if err != nil {
-		return err
+		return errors.Annotate(err, "handle conn").Err()
 	}
 	defer dst.Close()
-
+	log.Println("->Reading starting...")
 	ch := make(chan error)
 	go func() {
 		_, err := io.Copy(src, dst)
@@ -123,5 +124,6 @@ func (f *Forwarder) handleConn(src net.Conn) error {
 			firstErr = err
 		}
 	}
+	log.Println("->Reading done...")
 	return firstErr
 }

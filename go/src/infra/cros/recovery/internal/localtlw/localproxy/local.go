@@ -1,4 +1,4 @@
-// Copyright 2021 The ChromiumOS Authors. All rights reserved.
+// Copyright 2021 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -7,6 +7,7 @@ package localproxy
 import (
 	"context"
 	"fmt"
+	"log"
 
 	"infra/cros/recovery/internal/localtlw/ssh"
 )
@@ -22,6 +23,9 @@ var (
 // RegHost registers the hostname for proxy connections map.
 // If hostname i snot known then new proxy will be created and register to map.
 func RegHost(ctx context.Context, hostname string, jumpHostname string) error {
+	if jumpHostname != "" {
+		log.Printf("---> proxy: %q  ==> %q\n", hostname, jumpHostname)
+	}
 	if _, ok := hostProxyPortMap[hostname]; !ok {
 		p := newProxy(ctx, hostname, lastUsedProxyPort, jumpHostname)
 		if p.Port() == lastUsedProxyPort {

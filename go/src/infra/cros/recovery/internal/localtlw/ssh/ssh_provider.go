@@ -5,6 +5,8 @@
 package ssh
 
 import (
+	"log"
+
 	"golang.org/x/crypto/ssh"
 )
 
@@ -30,6 +32,7 @@ func NewProvider(config *ssh.ClientConfig) SSHProvider {
 
 // Get provides SSH client for requested host.
 func (c *sshProviderImpl) Get(addr string) (SSHClient, error) {
+	log.Printf("-- > Try connection to %q\n", addr)
 	return NewClient(addr, c.config)
 }
 
