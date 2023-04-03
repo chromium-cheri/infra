@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "91778b01_a16c7d72",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-04-03T19:42:16Z",
+      "side": 1,
+      "message": "nit: i still see this",
+      "parentUuid": "2fa1fdfb_2dc4ea34",
+      "revId": "febbba32e1298aed19c7abf0cf2a60d8875d9d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a36cf39a_1a18dc62",
         "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd.go",
         "patchSetId": 2
