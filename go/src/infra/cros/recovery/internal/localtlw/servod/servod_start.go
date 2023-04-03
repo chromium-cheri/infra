@@ -63,7 +63,62 @@ func StartServod(ctx context.Context, req *StartServodRequest) error {
 
 func startServodOnLocalContainer(ctx context.Context, req *StartServodRequest) error {
 	log.Debugf(ctx, "Start servod on local container with %#v", req.Options)
-	d, err := newDockerClient(ctx)
+	d, err := NewLocalDockerClient(ctx)
+	if err != nil {
+		return errors.Annotate(err, "start servod container").Err()
+	}
+	// Print all containers to know if something wrong.
+	d.PrintAll(ctx)
+	log.Debugf(ctx, "Removing old container %q before start new one!", req.ContainerName)
+	if err := d.Remove(ctx, req.ContainerName, true); err != nil {
+		log.Debugf(ctx, "Fail to remove container (not-critical): %s", err)
+	}
+	// If a port is not specified then the request for a container without servod.
+	startServod := req.Options.GetServodPort() > 0
+	envVar := GenerateParams(req.Options)
+	var exposePorts []string
+	containerStartArgs := []string{"tail", "-f", "/dev/null"}
+	if startServod {
+		containerStartArgs = []string{"bash", "/start_servod.sh"}
+		if dev.IsActive(ctx) {
+			exposePorts = append(exposePorts, fmt.Sprintf("%d:%d/tcp", req.Options.GetServodPort(), req.Options.GetServodPort()))
+		}
+	}
+	containerArgs := createServodContainerArgs(true, exposePorts, envVar, containerStartArgs)
+	// Servod expected to start in less 1 minutes.
+	// Image is small is expected to be download in less 1 minute.
+	// To be safe we set 4 minutes to be sure everything will work.
+	if _, err := d.Start(ctx, req.ContainerName, containerArgs, 5*time.Minute); err != nil {
+		return errors.Annotate(err, "start servod container").Err()
+	}
+	if startServod {
+		// Waiting to finish servod initialization.
+		// Wait 3 seconds as sometimes container is not fully initialized and fail
+		// when start ing working with servod or tooling.
+		time.Sleep(3 * time.Second)
+		if err := dockerVerifyServodDaemonIsUp(ctx, d, req.ContainerName, req.Options.GetServodPort(), 60); err != nil {
+			return errors.Annotate(err, "start servod container").Err()
+		}
+	}
+	log.Debugf(ctx, "Servod container %s started and up!", req.ContainerName)
+	return nil
+
+}
+
+func startServodOnRemoteContainer(ctx context.Context, req *StartServodRequest) error {
+	log.Debugf(ctx, "--> Start host %#v", req.Host)
+	host := localproxy.BuildAddr(req.Host)
+	log.Debugf(ctx, "--> Start host %#v", host)
+	sc, err := req.SSHProvider.Get(host)
+	if err != nil {
+		log.Debugf(ctx, "--> <------ %s", err)
+		time.Sleep(time.Hour)
+		return errors.Annotate(err, "call servod labstation 1").Err()
+	}
+	defer sc.Close()
+	log.Debugf(ctx, "Start servod on local container with %#v", req.Options)
+	d, closer, err := NewRemoteDockerClient(ctx, sc)
+	defer closer()
 	if err != nil {
 		return errors.Annotate(err, "start servod container").Err()
 	}
@@ -104,11 +159,6 @@ func startServodOnLocalContainer(ctx context.Context, req *StartServodRequest) e
 	}
 	log.Debugf(ctx, "Servod container %s started and up!", req.ContainerName)
 	return nil
-
-}
-
-func startServodOnRemoteContainer(ctx context.Context, req *StartServodRequest) error {
-	return errors.Reason("start servod on remote container: not implemented").Err()
 }
 
 func startServodLabstation(ctx context.Context, req *StartServodRequest) error {
@@ -144,7 +194,12 @@ func getEnv(key, defaultvalue string) string {
 
 // defaultDockerNetwork provides network in which docker need to run.
 func defaultDockerNetwork() string {
-	return os.Getenv("DOCKER_DEFAULT_NETWORK")
+	network := os.Getenv("DOCKER_DEFAULT_NETWORK")
+	if network == "" {
+		// If we cannot read venv  then we run with host network.
+		network = "host"
+	}
+	return network
 }
 
 // createServodContainerArgs creates default args for servodContainer.

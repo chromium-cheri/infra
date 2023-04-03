@@ -100,9 +100,10 @@ func (c *tlwClient) Ping(ctx context.Context, resourceName string, count int) er
 	if err != nil {
 		return errors.Annotate(err, "ping").Err()
 	}
-	if c.isServoHost(resourceName) && isServodContainer(dut) {
+	if c.isServoHost(resourceName) && isServodContainer(dut) && servoContainerName(dut) == resourceName {
 		log.Infof(ctx, "Ping: servod container %s starting...", resourceName)
-		d, err := c.dockerClient(ctx)
+		d, dockerCloser, err := c.dockerClient(ctx, dut)
+		defer func() { dockerCloser() }()
 		if err != nil {
 			return errors.Annotate(err, "ping").Err()
 		}
@@ -148,7 +149,8 @@ func (c *tlwClient) Run(ctx context.Context, req *tlw.RunRequest) *tlw.RunResult
 			log.Infof(ctx, "Container execution is not supported in background!")
 			log.Infof(ctx, "Please file a bug if your require to run in background.")
 		}
-		d, err := c.dockerClient(ctx)
+		d, dockerCloser, err := c.dockerClient(ctx, dut)
+		defer dockerCloser()
 		if err != nil {
 			return &tlw.RunResult{
 				Command:  fullCmd,
@@ -177,6 +179,7 @@ func (c *tlwClient) Run(ctx context.Context, req *tlw.RunRequest) *tlw.RunResult
 				Stderr:   fmt.Sprintf("run: %s", err),
 			}
 		} else if containerIsUp {
+			log.Infof(ctx, "Servod container %q is up, running by exec!", containerName)
 			// As container is created and running we can execute the commands.
 			if res, err := d.Exec(ctx, containerName, eReq); err != nil {
 				return &tlw.RunResult{
@@ -193,6 +196,7 @@ func (c *tlwClient) Run(ctx context.Context, req *tlw.RunRequest) *tlw.RunResult
 				}
 			}
 		} else {
+			log.Infof(ctx, "Servod container %q is down, running as start!", containerName)
 			// If container is down we will run all command directly by container.
 			// TODO(otabek): Simplify running a container when move outside.
 			containerArgs := createServodContainerArgs(false, nil, nil, eReq.Cmd)

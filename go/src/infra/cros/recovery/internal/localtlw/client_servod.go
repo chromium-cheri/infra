@@ -14,6 +14,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cros/recovery/docker"
+	"infra/cros/recovery/internal/localtlw/localproxy"
 	"infra/cros/recovery/internal/localtlw/servod"
 	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/tlw"
@@ -189,9 +190,29 @@ func (c *tlwClient) isServoHost(host string) bool {
 }
 
 // dockerClient provides docker client for target container by expected name of container.
-func (c *tlwClient) dockerClient(ctx context.Context) (docker.Client, error) {
-	d, err := docker.NewClient(ctx)
-	return d, errors.Annotate(err, "docker client").Err()
+func (c *tlwClient) dockerClient(ctx context.Context, dut *tlw.Dut) (dc docker.Client, closer func() error, err error) {
+	var closers []func() error
+	closer = func() error {
+		// Always revers as defer works by LIFO.
+		for i := len(closers) - 1; i >= 0; i-- {
+			closers[i]()
+		}
+		return nil
+	}
+	if servo := dut.GetChromeos().GetServo(); servo != nil && servo.GetName() != servo.GetContainerName() {
+		host := localproxy.BuildAddr(servo.GetName())
+		log.Infof(ctx, "== new host %q", host)
+		sc, err := c.sshProvider.Get(host)
+		if err != nil {
+			return nil, closer, errors.Annotate(err, "docker client").Err()
+		}
+		// closers = append(closers, sc.Close)
+		d, dCloser, err := servod.NewRemoteDockerClient(ctx, sc)
+		closers = append(closers, dCloser)
+		return d, closer, errors.Annotate(err, "docker client").Err()
+	}
+	d, err := servod.NewLocalDockerClient(ctx)
+	return d, closer, errors.Annotate(err, "docker client").Err()
 }
 
 // isServodContainer checks if DUT using servod-container.

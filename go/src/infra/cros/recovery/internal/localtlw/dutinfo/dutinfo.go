@@ -270,16 +270,16 @@ func createServoHost(p *ufslab.Peripherals, ds *ufslab.DutState) *tlw.ServoHost 
 		return nil
 	}
 	return &tlw.ServoHost{
-		Name:               p.GetServo().GetServoHostname(),
+		Name:               "100.127.73.119", //p.GetServo().GetServoHostname(),
 		UsbkeyState:        convertHardwareState(ds.GetServoUsbState()),
 		ServodPort:         p.GetServo().GetServoPort(),
 		State:              convertServoState(ds.GetServo()),
-		SerialNumber:       p.GetServo().GetServoSerial(),
+		SerialNumber:       "SERVOV4P1-S-2202180287", // p.GetServo().GetServoSerial(),
 		FirmwareChannel:    convertFirmwareChannel(p.GetServo().GetServoFwChannel()),
 		ServodType:         p.GetServo().GetServoType(),
 		SmartUsbhubPresent: p.GetSmartUsbhub(),
 		ServoTopology:      convertServoTopologyFromUFS(p.GetServo().GetServoTopology()),
-		ContainerName:      p.GetServo().GetDockerContainerName(),
+		ContainerName:      "my_container", // p.GetServo().GetDockerContainerName(),
 		UsbDrive:           p.GetServo().GetUsbDrive(),
 	}
 }

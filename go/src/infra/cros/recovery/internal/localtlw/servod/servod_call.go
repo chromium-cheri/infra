@@ -15,7 +15,6 @@ import (
 	xmlrpc_value "go.chromium.org/chromiumos/config/go/api/test/xmlrpc"
 	"go.chromium.org/luci/common/errors"
 
-	"infra/cros/recovery/docker"
 	"infra/cros/recovery/internal/localtlw/localproxy"
 	"infra/cros/recovery/internal/localtlw/ssh"
 	"infra/cros/recovery/internal/localtlw/xmlrpc"
@@ -62,7 +61,7 @@ func CallServod(ctx context.Context, req *ServodCallRequest) (*xmlrpc_value.Valu
 }
 func callServodOnLocalContainer(ctx context.Context, req *ServodCallRequest) (*xmlrpc_value.Value, error) {
 	log.Debugf(ctx, "Start call with %#v", req.Options)
-	d, err := newDockerClient(ctx)
+	d, err := NewLocalDockerClient(ctx)
 	if err != nil {
 		return nil, errors.Annotate(err, "call servod on local container").Err()
 	}
@@ -116,9 +115,4 @@ func callServodLabstation(ctx context.Context, req *ServodCallRequest) (*xmlrpc_
 	}
 	c := xmlrpc.New(host, port)
 	return Call(ctx, c, req.CallTimeout, req.CallMethod, req.CallArguments)
-}
-
-func newDockerClient(ctx context.Context) (docker.Client, error) {
-	d, err := docker.NewClient(ctx)
-	return d, errors.Annotate(err, "new docker client").Err()
 }

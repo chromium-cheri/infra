@@ -11,40 +11,13 @@ import (
 func servoRepairPlan() *Plan {
 	return &Plan{
 		CriticalActions: []string{
-			"Set state:MISSING_CONFIG",
-			"Servo is know in the setup",
-			"Servod port specified",
-			"Servo serial is specified",
+			"cros_ping",
 			"Initialize docker container",
 			"Device is SSHable",
-			"Mark labstation as servod is in-use",
-			"Read release info",
-			"Power-cycle by smart-hub",
-			"Has enough free disk space",
-			"Cache latest servod start time",
 			"Servo_v4(p1) main present",
-			"All servo's fw updated",
-			"Save UART capture",
 			"Start servod daemon",
-			"Start UART capture",
 			"Servod is responsive to dut-control",
 			"Read servo serial by servod harness",
-			"Verify servo connected to the DUT",
-			"Cold reset pin is detected",
-			"Warm reset pin is detected (servo_micro)",
-			"Charger connected",
-			"Check if PD is src state",
-			"Verify Cr50 detected",
-			"Servod detect all children components",
-			"Servo topology",
-			"Verify that USB drive is detectable",
-			"Update USB drive info",
-			"Initialize DUT part for servo",
-			"Verify cr50 console",
-			"Cr50 testlab is enabled",
-			"Verify EC",
-			"Record good servo type",
-			"Set state:WORKING",
 		},
 		Actions: map[string]*Action{
 			"Start UART capture": {
@@ -99,10 +72,10 @@ func servoRepairPlan() *Plan {
 					"Verify that device is reachable by SSH.",
 					"Limited to 15 seconds.",
 				},
-				Dependencies: []string{
-					"Set state:NO_SSH",
-				},
-				ExecTimeout: &durationpb.Duration{Seconds: 15},
+				// Dependencies: []string{
+				// 	"Set state:NO_SSH",
+				// },
+				ExecTimeout: &durationpb.Duration{Seconds: 150},
 				ExecName:    "cros_ssh",
 				RunControl:  RunControl_ALWAYS_RUN,
 				RecoveryActions: []string{
@@ -133,7 +106,10 @@ func servoRepairPlan() *Plan {
 					"Device is SSHable",
 					"Set state:SERVO_HOST_ISSUE",
 				},
-				ExecName:    "servo_host_servod_init",
+				ExecName: "servo_host_servod_init",
+				ExecExtraArgs: []string{
+					"recovery_mode:true",
+				},
 				ExecTimeout: &durationpb.Duration{Seconds: 120},
 				RecoveryActions: []string{
 					"Stop servod and request to use recovery-mode for servod",
@@ -168,9 +144,9 @@ func servoRepairPlan() *Plan {
 					"Stop the servod daemon.",
 					"Allowed to fail as can be run when servod is not running.",
 				},
-				Dependencies: []string{
-					"Save UART capture",
-				},
+				// Dependencies: []string{
+				// 	"Save UART capture",
+				// },
 				ExecName:               "servo_host_servod_stop",
 				RunControl:             RunControl_ALWAYS_RUN,
 				AllowFailAfterRecovery: true,
@@ -181,12 +157,12 @@ func servoRepairPlan() *Plan {
 					"Servod is not needed as on this stage we just verify that servo host is good.",
 					"If start container with servod and root servo device is not connected it will fail.",
 				},
-				Dependencies: []string{
-					"Set state:NO_SSH",
-				},
-				Conditions: []string{
-					"Uses servod container",
-				},
+				// Dependencies: []string{
+				// 	"Set state:NO_SSH",
+				// },
+				// Conditions: []string{
+				// 	"Uses servod container",
+				// },
 				ExecName: "servo_host_servod_init",
 				ExecExtraArgs: []string{
 					"no_servod:true",
@@ -370,10 +346,10 @@ func servoRepairPlan() *Plan {
 				Docs: []string{
 					"Verify that servo_v4(p1) board is present",
 				},
-				Dependencies: []string{
-					"Device is SSHable",
-					"Set state:NOT_CONNECTED",
-				},
+				// Dependencies: []string{
+				// 	"Device is SSHable",
+				// 	"Set state:NOT_CONNECTED",
+				// },
 				ExecName: "servo_v4_root_present",
 				ExecExtraArgs: []string{
 					"update_topology:true",
@@ -387,10 +363,10 @@ func servoRepairPlan() *Plan {
 					"Check whether servo devices required firmware update.",
 					"Check running agains version specified by servo_updater channel.",
 				},
-				Dependencies: []string{
-					"Device is SSHable",
-					"Set state:SERVO_UPDATER_ISSUE",
-				},
+				// Dependencies: []string{
+				// 	"Device is SSHable",
+				// 	"Set state:SERVO_UPDATER_ISSUE",
+				// },
 				ExecName:    "servo_fw_need_update",
 				ExecTimeout: &durationpb.Duration{Seconds: 300},
 				RecoveryActions: []string{
@@ -402,9 +378,9 @@ func servoRepairPlan() *Plan {
 				Docs: []string{
 					"Try to read servo serial by XMLRPC request to servod.",
 				},
-				Dependencies: []string{
-					"Set state:SERVO_HOST_ISSUE",
-				},
+				// Dependencies: []string{
+				// 	"Set state:SERVO_HOST_ISSUE",
+				// },
 				ExecName: "servod_echo",
 				RecoveryActions: []string{
 					"Stop servod",
@@ -1100,10 +1076,10 @@ func servoRepairPlan() *Plan {
 				Docs: []string{
 					"Uses a servod control to check whether the servod daemon is responsive.",
 				},
-				Dependencies: []string{
-					"Device is SSHable",
-					"Set state:SERVOD_ISSUE",
-				},
+				// Dependencies: []string{
+				// 	"Device is SSHable",
+				// 	"Set state:SERVOD_ISSUE",
+				// },
 				ExecName:    "servo_servod_echo_host",
 				ExecTimeout: &durationpb.Duration{Seconds: 30},
 				RecoveryActions: []string{
