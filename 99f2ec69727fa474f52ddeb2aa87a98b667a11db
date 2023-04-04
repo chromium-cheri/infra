@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a0968d1_4b09c73e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-04T16:24:00Z",
+      "side": 1,
+      "message": "did you run check with mallet to test that data is working as expected?",
+      "revId": "99f2ec69727fa474f52ddeb2aa87a98b667a11db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1d0f6018_76da8f18",
@@ -14,6 +31,134 @@
       "writtenOn": "2023-04-04T12:41:00Z",
       "side": 1,
       "message": "Otabek, this is the change for detecting whether badblocks need to be run.\n\nCan you please review this?",
+      "revId": "99f2ec69727fa474f52ddeb2aa87a98b667a11db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eca427d_fec56a79",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-04T16:24:00Z",
+      "side": 1,
+      "message": "please extra as const as used in 2 places.\n\nalso we save data as observation but searching as action. i think we need create custom action for this logic and search for that.",
+      "revId": "99f2ec69727fa474f52ddeb2aa87a98b667a11db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ab4c0f7_ae4b7b04",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-04T16:24:00Z",
+      "side": 1,
+      "message": "if we use action then we can use start-time from it, so we do not need to work with abservations.",
+      "range": {
+        "startLine": 439,
+        "startChar": 1,
+        "endLine": 440,
+        "endChar": 32
+      },
+      "revId": "99f2ec69727fa474f52ddeb2aa87a98b667a11db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ae5189f_09cf24af",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-04T16:24:00Z",
+      "side": 1,
+      "message": "please add details about tracking logic to be understandable for reader.",
+      "revId": "99f2ec69727fa474f52ddeb2aa87a98b667a11db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58b5015b_58e2daa2",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-04T16:24:00Z",
+      "side": 1,
+      "message": "\u003e timeformat: 2006-02-01 should be 2006-01-02\n\nPlease fix.",
+      "parentUuid": "0b3cef0c_cae1b6a6",
+      "range": {
+        "startLine": 542,
+        "startChar": 0,
+        "endLine": 542,
+        "endChar": 0
+      },
+      "revId": "99f2ec69727fa474f52ddeb2aa87a98b667a11db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c04f188_c6e603f1",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-04T16:24:00Z",
+      "side": 1,
+      "message": "\u003e timeformat: 2006-02-01 should be 2006-01-02\n\nPlease fix.",
+      "parentUuid": "5eea992d_0eb69e59",
+      "range": {
+        "startLine": 553,
+        "startChar": 0,
+        "endLine": 553,
+        "endChar": 0
+      },
+      "revId": "99f2ec69727fa474f52ddeb2aa87a98b667a11db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6591731_95ea5c59",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-04T16:24:00Z",
+      "side": 1,
+      "message": "maybe add AddObservation to the BadBlocksArgs like others params?",
+      "range": {
+        "startLine": 45,
+        "startChar": 48,
+        "endLine": 45,
+        "endChar": 67
+      },
       "revId": "99f2ec69727fa474f52ddeb2aa87a98b667a11db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
