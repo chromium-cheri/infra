@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd7ec5b6_e899e640",
+        "filename": "go/src/infra/libs/vmlab/internal/instance/vm_leaser/vm_leaser.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-04-04T22:12:00Z",
+      "side": 1,
+      "message": "Is there a reason to remove Cleanup from VMLeaser rather than adding the List method separately? As far as I know, VM Leaser will need this method? Cc: justinsuen@",
+      "revId": "2bccb017c583a0ee75ca25823ad1c5bbf0793fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
