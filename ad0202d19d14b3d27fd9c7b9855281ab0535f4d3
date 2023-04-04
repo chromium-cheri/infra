@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6527494_b11ead1c",
+        "filename": "go/src/infra/build/siso/build/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-04-04T06:46:53Z",
+      "side": 1,
+      "message": "It is better to leave TODO to make this private after the migration?",
+      "revId": "ad0202d19d14b3d27fd9c7b9855281ab0535f4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
