@@ -51,6 +51,24 @@
       "message": "I think comment like this doesn\u0027t help much to know which fields can be private after the migration.",
       "revId": "735a443cf080125cf0811a607c01b9bae5dee621",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1888697c_0d93d1d8",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-04-04T06:57:46Z",
+      "side": 1,
+      "message": "I think this is something an IDE or a tool can easily tell us once we\u0027re done with the migration? Just \"find references\" for each public field and see if there\u0027s any use outside this file should work.",
+      "parentUuid": "db3e1657_ef0f592b",
+      "revId": "735a443cf080125cf0811a607c01b9bae5dee621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
