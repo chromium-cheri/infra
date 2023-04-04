@@ -163,7 +163,7 @@ func installFromUSBDriveInRecoveryModeExec(ctx context.Context, info *execs.Exec
 					TimeoutRW: timeoutRW,
 					TimeoutRO: timeoutRO,
 				}
-				if err := storage.CheckBadblocks(ctx, &bbArgs); err != nil {
+				if err := storage.CheckBadblocks(ctx, &bbArgs, info.AddObservation); err != nil {
 					if execs.SSHErrorInternal.In(err) {
 						log.Debugf(ctx, "Install from usb drive: bad blocks check command returned a negative error code, not setting needs replacement state for the DUT.")
 					} else {

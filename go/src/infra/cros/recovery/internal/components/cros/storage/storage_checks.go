@@ -404,28 +404,50 @@ func AuditStorageSMART(ctx context.Context, r components.Runner, storage *tlw.St
 
 // isItTimeToRunBadBlocksRO determines if it is time to run the RO
 // badblock again on this device.
-func isItTimeToRunBadBlocksRO(ctx context.Context, metrics metrics.Metrics) error {
-	// TODO(b/242584223): complete the implementation of this function using the
-	// information about when the last time RO bad-blocks was run for
-	// this device. This is captured by bug b/242584223. The default
-	// value of 'nil' returned here will cause the badblocks check to
-	// always be run. This does not have any affect on the correctness
-	// of badblocks audit, it just will execute the audit even when it
-	// is not required.
-	return nil
+func isItTimeToRunBadBlocksRO(ctx context.Context, metric metrics.Metrics, hostname string) error {
+	metricsKind := "dut_storage_r0"
+	// The number of days before which a new RO badblocks cannot
+	// be run.
+	days := 6
+	return badBlocksHelper(ctx, metric, hostname, metricsKind, days)
 }
 
 // isItTimeToRunBadBlocksRW determines if it is time to run the RW
 // badblock again on this device.
-func isItTimeToRunBadBlocksRW(ctx context.Context, metrics metrics.Metrics) error {
-	// TODO(b/242584223): complete the implementation of this function using the
-	// information about when the last time RW bad-blocks was run for
-	// this device. This is captured by bug b/242584223. The default
-	// value of the "not-implemented" error returned here will cause
-	// the badblocks check to not be run. This will be changed once
-	// the logic to check whether it is time to execute the bad blocks
-	// is ready.
-	return errors.Reason("is it time to run bad blocks: not implemented").Err()
+func isItTimeToRunBadBlocksRW(ctx context.Context, metric metrics.Metrics, hostname string) error {
+	metricsKind := "dut_storage_rw"
+	// The number of days before which a new RW badblocks cannot
+	// be run.
+	days := 60
+	return badBlocksHelper(ctx, metric, hostname, metricsKind, days)
+}
+
+// badBlocksHelper determines whether it is time to execute the badblocks check.
+func badBlocksHelper(ctx context.Context, metric metrics.Metrics, hostname, metricsKind string, days int) error {
+	karteQuery := &metrics.Query{
+		Hostname:   hostname,
+		ActionKind: metricsKind,
+	}
+	queryRes, err := metric.Search(ctx, karteQuery)
+	if err != nil {
+		return errors.Annotate(err, "bad blocks helper").Err()
+	}
+	matchedQueryResCount := len(queryRes.Actions)
+	if matchedQueryResCount == 0 {
+		return errors.Reason("bad blocks helper: No match of the metrics kind %q found in karte.", metricsKind).Err()
+	}
+	mostRecent := queryRes.Actions[0].Observations[0].Value
+	layout := "2006-02-01 15:04:05"
+	if mostRecentExecutionTime, err := time.Parse(layout, mostRecent); err != nil {
+		return errors.Annotate(err, "bad blocks helper").Err()
+	} else {
+		now := time.Now()
+		nextExecutionTime := mostRecentExecutionTime.AddDate(0, 0, days)
+		if now.After(nextExecutionTime) {
+			return nil
+		}
+	}
+	return errors.Reason("bad blocks helper: it is not yet time to execute badblocks.").Err()
 }
 
 // AuditMode represents the type of audit mode.
@@ -494,10 +516,12 @@ type BadBlocksArgs struct {
 	TimeoutRO time.Duration
 }
 
+type AddObservation func(observation *metrics.Observation)
+
 // CheckBadblocks executes the bad-blocks check on the storage device.
 //
 // It will also mark the DUT for replacement if required.
-func CheckBadblocks(ctx context.Context, bbArgs *BadBlocksArgs) error {
+func CheckBadblocks(ctx context.Context, bbArgs *BadBlocksArgs, observe AddObservation) error {
 	if !auditModes[bbArgs.AuditMode] {
 		errors.Reason("check bad blocks: unknown audit mode %q", bbArgs.AuditMode).Err()
 	}
@@ -514,7 +538,9 @@ func CheckBadblocks(ctx context.Context, bbArgs *BadBlocksArgs) error {
 	case auditModeAuto:
 		// The mode "auto" means that we will determine the
 		// appropriate mode for badblocks ourselves.
-		if err := isItTimeToRunBadBlocksRO(ctx, bbArgs.Metrics); err == nil {
+		if err := isItTimeToRunBadBlocksRO(ctx, bbArgs.Metrics, bbArgs.Dut.Name); err == nil {
+			currentTime := time.Now().Format("2006-02-01 15:04:05")
+			observe(metrics.NewStringObservation("dut_storage_ro", currentTime))
 			bbArgs.AuditMode = auditModeRO
 		} else {
 			log.Debugf(ctx, "Check Bad Blocks: error while checking if it is time to run RO badblocks (non-critical): %s.", err)
@@ -523,7 +549,9 @@ func CheckBadblocks(ctx context.Context, bbArgs *BadBlocksArgs) error {
 		// setting it to "ro" above. This is intentional. The "rw"
 		// badblocks is a stronger check, and if it is the right time
 		// for it, it will supercede any "ro" checks.
-		if err := isItTimeToRunBadBlocksRW(ctx, bbArgs.Metrics); err == nil {
+		if err := isItTimeToRunBadBlocksRW(ctx, bbArgs.Metrics, bbArgs.Dut.Name); err == nil {
+			currentTime := time.Now().Format("2006-02-01 15:04:05")
+			observe(metrics.NewStringObservation("dut_storage_rw", currentTime))
 			bbArgs.AuditMode = auditModeRW
 		} else {
 			log.Debugf(ctx, "Check Bad Blocks: error while checking if it is time to run RW badblocks (non-critical): %s.", err)

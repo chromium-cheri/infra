@@ -42,7 +42,7 @@ func auditStorageBadblocksExec(ctx context.Context, info *execs.ExecInfo) error 
 		TimeoutRW: timeoutRW,
 		TimeoutRO: timeoutRO,
 	}
-	if err := storage.CheckBadblocks(ctx, &bbArgs); err != nil {
+	if err := storage.CheckBadblocks(ctx, &bbArgs, info.AddObservation); err != nil {
 		return errors.Annotate(err, "audit storage bad blocks").Err()
 	}
 	return nil
