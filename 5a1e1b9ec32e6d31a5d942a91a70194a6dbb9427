@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb49641b_e0534bd8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-04-04T14:23:14Z",
+      "side": 1,
+      "message": "PTAL.\n\nnoop builder hasn\u0027t thrown any errors for past 24-ish hours. I think these builders are ok to migrate now.\n\nAlso wrt task_backend being default as None in adhoc_builder(), it\u0027s ok from the starlark code perspective:\n https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/lucicfg/starlark/stdlib/internal/luci/rules/builder.star;l\u003d291",
+      "revId": "5a1e1b9ec32e6d31a5d942a91a70194a6dbb9427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
