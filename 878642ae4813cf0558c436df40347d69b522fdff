@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e894e34_226abeb4",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-04-04T04:18:10Z",
+      "side": 1,
+      "message": "\u003e ineffectual assignment to tc\n\nOn purpose (if yes: add comment to explain?), or really unused?",
+      "parentUuid": "2e2aaa75_3fccf43c",
+      "range": {
+        "startLine": 397,
+        "startChar": 0,
+        "endLine": 397,
+        "endChar": 0
+      },
+      "revId": "878642ae4813cf0558c436df40347d69b522fdff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
