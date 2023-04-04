@@ -34,6 +34,23 @@
       "parentUuid": "ea2244a4_de27010a",
       "revId": "735a443cf080125cf0811a607c01b9bae5dee621",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db3e1657_ef0f592b",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-04-04T06:53:57Z",
+      "side": 1,
+      "message": "I think comment like this doesn\u0027t help much to know which fields can be private after the migration.",
+      "revId": "735a443cf080125cf0811a607c01b9bae5dee621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
