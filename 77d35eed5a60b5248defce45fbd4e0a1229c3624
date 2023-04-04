@@ -69,6 +69,24 @@
       "parentUuid": "c771efdc_87b0668b",
       "revId": "77d35eed5a60b5248defce45fbd4e0a1229c3624",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd919482_e9a8623f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2023-04-04T16:33:57Z",
+      "side": 1,
+      "message": "Ah yep good point. The `DoWithRetry` is called within `fetchHostChanges` with `shared.DefaultOpts` (i.e. `Options{BaseDelay: 10 * time.Second, BackoffBase: 2.0, Retries: 5}`), which would be exhaused in ~5 mins\n\nMoving to `ExtremeOpts` (and adjusting timeouts) would give us ~30 mins. Will follow up with a recipes change to adjust timeout.",
+      "parentUuid": "aff6a24c_1cfa8c34",
+      "revId": "77d35eed5a60b5248defce45fbd4e0a1229c3624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
