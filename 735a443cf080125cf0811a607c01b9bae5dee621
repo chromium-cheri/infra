@@ -69,6 +69,24 @@
       "parentUuid": "db3e1657_ef0f592b",
       "revId": "735a443cf080125cf0811a607c01b9bae5dee621",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7efc9ef_889be953",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-04-04T07:08:23Z",
+      "side": 1,
+      "message": "I think applying \"find references\" to all public fields is still too much cumbersome and I\u0027m not sure whether there are existing tools doing that automatically.",
+      "parentUuid": "1888697c_0d93d1d8",
+      "revId": "735a443cf080125cf0811a607c01b9bae5dee621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
