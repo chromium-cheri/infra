@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1460e6d0_d04b3c64",
+        "filename": "go/src/infra/libs/vmlab/internal/instance/gcloud/gcloud.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-04-04T15:15:18Z",
+      "side": 1,
+      "message": "Sorry my previous comment was not clear. For status, I was thinking from a client perspective: if I use the list API, it would be useful to know the status of the returned instances, like running, or stopped. This is not necessarily related to the cleanup use case.\n\nAnd for cleanup:\n\n`The current only use case for cleanup is to delete VMs on the same swarming bot`, do you plan to change the prototype implementation to call this?\n\nFor my test runner v2 implementation, I don\u0027t have a per-bot cleanup, I was assuming there is a cronjob process to do bulk cleanup similar to that of images. (could be in the same cronjob).\n\nIf we do per-bot cleanup,\n- a bot is recycled every 48 hours, there could be orphans.\n- the create API doesn\u0027t use bot name as prefix to name instances, the name now is  `ctrprotype-[randome number]`\n- no matter how cleanup is triggered, we need to make sure both gcloud and vmleaser backends behave the same way to avoid the client side (caller) changes when switching from one to another.\n\nWe can discuss in our next meeting.",
+      "parentUuid": "c0266c49_cc92edd3",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 27
+      },
+      "revId": "3dc16629042b301465dfd1f097bf6404616b47dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06b6489c_74c512cb",
         "filename": "go/src/infra/libs/vmlab/internal/instance/gcloud/gcloud.go",
         "patchSetId": 6
