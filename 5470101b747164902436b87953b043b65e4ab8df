@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a814640b_620ae6a6",
+        "filename": "go/src/infra/build/siso/build/metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-04-04T04:52:05Z",
+      "side": 1,
+      "message": "Better to leave TODO to make this private after the migration?",
+      "revId": "5470101b747164902436b87953b043b65e4ab8df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
