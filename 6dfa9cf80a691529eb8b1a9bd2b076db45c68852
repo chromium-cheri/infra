@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b259440_5b3ff1a7",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-04-04T07:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "823e1f2e_9241ebf7",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 31
+      },
+      "revId": "6dfa9cf80a691529eb8b1a9bd2b076db45c68852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d68f463c_d8925c40",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-04T07:23:40Z",
       "side": 1,
       "message": "please define a constant with a comment.",
+      "range": {
+        "startLine": 196,
+        "startChar": 14,
+        "endLine": 196,
+        "endChar": 18
+      },
+      "revId": "6dfa9cf80a691529eb8b1a9bd2b076db45c68852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdf3182a_8b6fa292",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-04-04T07:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d68f463c_d8925c40",
       "range": {
         "startLine": 196,
         "startChar": 14,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "534d10f5_3e432b8b",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-04-04T07:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dae192c8_ad21eaf1",
+      "range": {
+        "startLine": 198,
+        "startChar": 16,
+        "endLine": 198,
+        "endChar": 18
+      },
+      "revId": "6dfa9cf80a691529eb8b1a9bd2b076db45c68852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc33052c_3ece55b1",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-04-04T07:23:40Z",
       "side": 1,
       "message": "Where is `maxThreads` used other than the logger.Infof just below?",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 0
+      },
+      "revId": "6dfa9cf80a691529eb8b1a9bd2b076db45c68852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef4a67ca_f3a46851",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-04-04T07:28:05Z",
+      "side": 1,
+      "message": "debug.SetMaxThreads ?",
+      "parentUuid": "bc33052c_3ece55b1",
       "range": {
         "startLine": 201,
         "startChar": 0,
