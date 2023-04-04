@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82bd49a8_b958566e",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-04-04T04:49:31Z",
+      "side": 1,
+      "message": "better to leave TODO to make this private after the migration?",
+      "revId": "7b6f4ed9d83d0c52c51615d968649d6c894970cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
