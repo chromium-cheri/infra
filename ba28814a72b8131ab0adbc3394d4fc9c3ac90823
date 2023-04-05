@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c435a35_e6085c06",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-04-05T07:40:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "329899f9_b07c72c6",
+      "revId": "ba28814a72b8131ab0adbc3394d4fc9c3ac90823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "253cd8c5_3139ecf9",
@@ -108,6 +126,30 @@
       "side": 1,
       "message": "I reworded this comment with my understanding of what the code does.",
       "parentUuid": "253cd8c5_3139ecf9",
+      "range": {
+        "startLine": 131,
+        "startChar": 8,
+        "endLine": 131,
+        "endChar": 56
+      },
+      "revId": "ba28814a72b8131ab0adbc3394d4fc9c3ac90823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e13ee8e7_d7ba9fcf",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-04-05T07:40:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2dcd6a4d_13e15990",
       "range": {
         "startLine": 131,
         "startChar": 8,
@@ -196,6 +238,24 @@
       "side": 1,
       "message": "I checked the code of `w.Close`: In case the gzip.Writer is in an error situation, it does nothing and just returns the error again.\n\nSo while it wouldn\u0027t hurt to call w.Close in this case, it seems to be not necessary, WDYT?",
       "parentUuid": "d20a0b42_007bac36",
+      "revId": "ba28814a72b8131ab0adbc3394d4fc9c3ac90823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8523558_5095112e",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-04-05T07:40:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "45f1bf5b_4241ecf1",
       "revId": "ba28814a72b8131ab0adbc3394d4fc9c3ac90823",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
