@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9903342c_88dc64d5",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-04-05T07:35:01Z",
+      "side": 1,
+      "message": "Good point - I just tried to run the tests and they already pass, so let me remove the t.Skip calls.",
+      "parentUuid": "4df844dc_fe529851",
+      "revId": "c607a45e18e850b9ba68ea801239af706c65e04c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e4a94b2_ac8c1d35",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9131b499_533d8fe2",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-04-05T07:35:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e4a94b2_ac8c1d35",
+      "revId": "c607a45e18e850b9ba68ea801239af706c65e04c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5a8e600_8af85ea4",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-04-05T07:23:55Z",
       "side": 1,
       "message": "pre allocate?",
+      "revId": "c607a45e18e850b9ba68ea801239af706c65e04c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5fa7d58_1db3a800",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-04-05T07:35:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5a8e600_8af85ea4",
       "revId": "c607a45e18e850b9ba68ea801239af706c65e04c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
