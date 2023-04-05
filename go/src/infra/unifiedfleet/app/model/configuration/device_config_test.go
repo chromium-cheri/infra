@@ -1,0 +1,151 @@
+// Copyright 2023 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+package configuration
+
+import (
+	"fmt"
+	"testing"
+
+	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/appengine/gaetesting"
+	. "go.chromium.org/luci/common/testing/assertions"
+	"go.chromium.org/luci/gae/service/datastore"
+
+	ufsdevice "infra/unifiedfleet/api/v1/models/chromeos/device"
+	. "infra/unifiedfleet/app/model/datastore"
+)
+
+func makeDevCfg(board string, model string, variant string, tams []string) *ufsdevice.Config {
+	return &ufsdevice.Config{
+		Id:  makeCfgID(board, model, variant),
+		Tam: tams,
+	}
+}
+
+func makeCfgID(board string, model string, variant string) *ufsdevice.ConfigId {
+	return &ufsdevice.ConfigId{
+		PlatformId: &ufsdevice.PlatformId{Value: board},
+		ModelId:    &ufsdevice.ModelId{Value: model},
+		VariantId:  &ufsdevice.VariantId{Value: variant},
+	}
+}
+
+// boardRealmAssigner just sets the realm to be equal to the board.
+func boardRealmAssigner(c *ufsdevice.Config) string {
+	return c.Id.PlatformId.Value
+}
+
+func TestBatchUpdateDeviceConfig(t *testing.T) {
+	t.Parallel()
+	ctx := gaetesting.TestingContextWithAppID("go-test")
+	datastore.GetTestable(ctx).Consistent(true)
+
+	Convey("When a valid config is added", t, func() {
+		cfgs := make([]*ufsdevice.Config, 3)
+		for i := 0; i < 2; i++ {
+			cfgs[i] = makeDevCfg(fmt.Sprintf("board-%d", i), fmt.Sprintf("model-%d", i), fmt.Sprintf("variant-%d", i), []string{fmt.Sprintf("test-%d", i)})
+		}
+		resp, err := BatchUpdateDeviceConfigs(ctx, []*ufsdevice.Config{cfgs[0]}, BlankRealmAssigner)
+		So(err, ShouldBeNil)
+		So(resp, ShouldResembleProto, []*ufsdevice.Config{cfgs[0]})
+		Convey("That config is written to datastore", func() {
+			cfg0, err := GetDeviceConfig(ctx, makeCfgID("board-0", "model-0", "variant-0"))
+			So(err, ShouldBeNil)
+			So(cfg0, ShouldResembleProto, cfgs[0])
+		})
+		Convey("When both that config and another config is added", func() {
+			resp, err := BatchUpdateDeviceConfigs(ctx, []*ufsdevice.Config{cfgs[0], cfgs[1]}, BlankRealmAssigner)
+			So(err, ShouldBeNil)
+			So(resp, ShouldResembleProto, []*ufsdevice.Config{cfgs[0], cfgs[1]})
+			Convey("Both configs are accessible", func() {
+				cfg0, err := GetDeviceConfig(ctx, makeCfgID("board-0", "model-0", "variant-0"))
+				So(err, ShouldBeNil)
+				So(cfg0, ShouldResembleProto, cfgs[0])
+				cfg1, err := GetDeviceConfig(ctx, makeCfgID("board-1", "model-1", "variant-1"))
+				So(err, ShouldBeNil)
+				So(cfg1, ShouldResembleProto, cfgs[1])
+			})
+		})
+	})
+
+	Convey("When an invalid config is added in a batch request", t, func() {
+		badCfg := &ufsdevice.Config{}
+		goodCfg := makeDevCfg("board", "model", "variant", []string{"email"})
+
+		resp, err := BatchUpdateDeviceConfigs(ctx, []*ufsdevice.Config{badCfg, goodCfg}, BlankRealmAssigner)
+		So(err, ShouldNotBeNil)
+		So(resp, ShouldBeNil)
+		Convey("No configs from that request are added", func() {
+			_, err := GetDeviceConfig(ctx, makeCfgID("board", "model", "variant"))
+			So(err, ShouldNotBeNil)
+		})
+	})
+
+	Convey("When inserting a config with a specific realm", t, func() {
+		cfg := makeDevCfg("board", "model", "variant", []string{"email"})
+
+		// note boardRealmAssigner
+		resp, err := BatchUpdateDeviceConfigs(ctx, []*ufsdevice.Config{cfg}, boardRealmAssigner)
+		So(err, ShouldBeNil)
+		So(resp, ShouldResembleProto, []*ufsdevice.Config{cfg})
+		Convey("Entity in datastore has correct realm", func() {
+			entity := &DeviceConfigEntity{
+				ID: GetDeviceConfigIDStr(makeCfgID("board", "model", "variant")),
+			}
+			err := datastore.Get(ctx, entity)
+			So(err, ShouldBeNil)
+			So(entity.Realm, ShouldEqual, "board")
+		})
+	})
+}
+
+func TestGetDeviceConfig(t *testing.T) {
+	t.Parallel()
+	ctx := gaetesting.TestingContextWithAppID("go-test")
+	cfg := makeDevCfg("board", "model", "variant", []string{"email"})
+
+	Convey("When a config is added", t, func() {
+		resp, err := BatchUpdateDeviceConfigs(ctx, []*ufsdevice.Config{cfg}, BlankRealmAssigner)
+		So(err, ShouldBeNil)
+		So(resp, ShouldResembleProto, []*ufsdevice.Config{cfg})
+		Convey("That config can be accessed", func() {
+			cfg_resp, err := GetDeviceConfig(ctx, makeCfgID("board", "model", "variant"))
+			So(err, ShouldBeNil)
+			So(cfg_resp, ShouldResembleProto, cfg)
+		})
+		Convey("Another config cannot be accessed", func() {
+			cfg_resp, err := GetDeviceConfig(ctx, makeCfgID("board2", "model2", "variant2"))
+			So(cfg_resp, ShouldBeNil)
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, NotFound)
+		})
+		Convey("A config with an invalid ID cannot be accessed", func() {
+			cfg_resp, err := GetDeviceConfig(ctx, &ufsdevice.ConfigId{})
+			So(cfg_resp, ShouldBeNil)
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, InternalError)
+		})
+	})
+}
+
+func TestGetDeviceConfigIDStr(t *testing.T) {
+	t.Parallel()
+
+	Convey("test full config", t, func() {
+		cfgID := makeCfgID("board", "model", "variant")
+		id := GetDeviceConfigIDStr(cfgID)
+		So(id, ShouldEqual, "board.model.variant")
+	})
+	Convey("test board/model", t, func() {
+		cfgID := makeCfgID("board", "model", "")
+		id := GetDeviceConfigIDStr(cfgID)
+		So(id, ShouldEqual, "board.model.")
+	})
+	Convey("test empty config", t, func() {
+		cfgID := &ufsdevice.ConfigId{}
+		id := GetDeviceConfigIDStr(cfgID)
+		So(id, ShouldEqual, "..")
+	})
+}
