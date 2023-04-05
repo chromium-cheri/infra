@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39054bb8_1bfb2243",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-04-05T05:24:47Z",
+      "side": 1,
+      "message": "Typo for strategy?",
+      "range": {
+        "startLine": 128,
+        "startChar": 57,
+        "endLine": 128,
+        "endChar": 66
+      },
+      "revId": "fe4591e670a248b33299dd64b05fd7ffe46ba2f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
