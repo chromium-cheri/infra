@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a371372a_7adcba0b",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-04-05T02:27:37Z",
+      "side": 1,
+      "message": "ah, it was intended so, but it currently depends on ui package, so not using it.\ndeleted.",
+      "parentUuid": "95c6ea0a_9e1e624d",
+      "range": {
+        "startLine": 67,
+        "startChar": 1,
+        "endLine": 67,
+        "endChar": 7
+      },
+      "revId": "315613358491b522810e710ee7a08f72238cc048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3e65ec5_04739202",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-04T07:38:55Z",
       "side": 1,
       "message": "Shall we drop this option for now?",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 24
+      },
+      "revId": "315613358491b522810e710ee7a08f72238cc048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "692f8f52_67fb20f9",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-04-05T02:27:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3e65ec5_04739202",
       "range": {
         "startLine": 72,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "193e76b3_91994084",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-04-05T02:27:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ba00b35_c04d2809",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 33
+      },
+      "revId": "315613358491b522810e710ee7a08f72238cc048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43685784_fe86d9b3",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-04-04T07:38:55Z",
       "side": 1,
       "message": "Please add comments about what these modes are.",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 0
+      },
+      "revId": "315613358491b522810e710ee7a08f72238cc048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f826e47e_5ba82b80",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-04-05T02:27:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43685784_fe86d9b3",
       "range": {
         "startLine": 84,
         "startChar": 0,
