@@ -16,6 +16,24 @@
       "message": "Allocate size for dirents?",
       "revId": "6d5596c0179718378ba389fe74acef14a0f612df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2920201a_91acb1bd",
+        "filename": "go/src/infra/build/siso/hashfs/filesystem.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-04-05T05:42:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "095f9fdf_ba03fb97",
+      "revId": "6d5596c0179718378ba389fe74acef14a0f612df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
