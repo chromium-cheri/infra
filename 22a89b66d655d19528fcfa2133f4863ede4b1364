@@ -212,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55e82674_5a051635",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-04-05T07:39:39Z",
+      "side": 1,
+      "message": "I think I\u0027ll add a comment for that ^^;",
+      "parentUuid": "85539d7e_a60b9d02",
+      "range": {
+        "startLine": 544,
+        "startChar": 3,
+        "endLine": 544,
+        "endChar": 25
+      },
+      "revId": "22a89b66d655d19528fcfa2133f4863ede4b1364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc68a8dd_3454e310",
