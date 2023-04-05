@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d62d3c0_6e4c5a59",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-04-05T06:49:35Z",
+      "side": 1,
+      "message": "Import this in second block.",
+      "revId": "22a89b66d655d19528fcfa2133f4863ede4b1364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5252e348_4f45a619",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-04-05T06:49:35Z",
+      "side": 1,
+      "message": "return err?",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 314,
+        "endChar": 11
+      },
+      "revId": "22a89b66d655d19528fcfa2133f4863ede4b1364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1f90b46_4ca11edb",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-04-05T06:49:35Z",
+      "side": 1,
+      "message": "pre allocate this?",
+      "revId": "22a89b66d655d19528fcfa2133f4863ede4b1364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae2631bd_6cc50a9c",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-04-05T06:49:35Z",
+      "side": 1,
+      "message": "TODO?",
+      "range": {
+        "startLine": 536,
+        "startChar": 6,
+        "endLine": 536,
+        "endChar": 9
+      },
+      "revId": "22a89b66d655d19528fcfa2133f4863ede4b1364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc68a8dd_3454e310",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-04-05T06:49:35Z",
+      "side": 1,
+      "message": "exist?",
+      "range": {
+        "startLine": 699,
+        "startChar": 20,
+        "endLine": 699,
+        "endChar": 26
+      },
+      "revId": "22a89b66d655d19528fcfa2133f4863ede4b1364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
