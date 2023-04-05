@@ -96,6 +96,23 @@
       "message": "close w as well?",
       "revId": "ba28814a72b8131ab0adbc3394d4fc9c3ac90823",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0a0dc18_876696e5",
+        "filename": "go/src/infra/build/siso/hashfs/state_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-04-05T07:00:40Z",
+      "side": 1,
+      "message": "pre allocate this?",
+      "revId": "ba28814a72b8131ab0adbc3394d4fc9c3ac90823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
