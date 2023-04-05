@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5745b8e1_60f3a467",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-04-05T07:36:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0e4e4f2_721549bc",
+      "revId": "ba28814a72b8131ab0adbc3394d4fc9c3ac90823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62585fae_91954320",
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "329899f9_b07c72c6",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-04-05T07:36:47Z",
+      "side": 1,
+      "message": "I see why it would be a good idea in general, but in this case there seems to be no reason to do it:\n\n- The `Close` method of `gzip.Reader` is documented as \"It does not close the underlying io.Reader\", but the underlying reader is a `bytes.Reader` which does not have to be closed, so we don\u0027t have to worry about that.\n- The `Close` method of `gzip.Reader` just forwards the call to `inflate`\u0027s `Close` method, which does nothing except return an error (it does not free any resources). However, as we are already in an error-handling situation, we would ignore the return value of the Close call here.\n\nThus it seems there is no good reason to call it, WDYT?",
+      "parentUuid": "62585fae_91954320",
+      "revId": "ba28814a72b8131ab0adbc3394d4fc9c3ac90823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "253cd8c5_3139ecf9",
         "filename": "go/src/infra/build/siso/hashfs/state.go",
         "patchSetId": 1
@@ -48,6 +84,30 @@
       "writtenOn": "2023-04-05T07:00:13Z",
       "side": 1,
       "message": "Is this correct English statement?",
+      "range": {
+        "startLine": 131,
+        "startChar": 8,
+        "endLine": 131,
+        "endChar": 56
+      },
+      "revId": "ba28814a72b8131ab0adbc3394d4fc9c3ac90823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dcd6a4d_13e15990",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-04-05T07:36:47Z",
+      "side": 1,
+      "message": "I reworded this comment with my understanding of what the code does.",
+      "parentUuid": "253cd8c5_3139ecf9",
       "range": {
         "startLine": 131,
         "startChar": 8,
@@ -81,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8154620_8fa8f4a2",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-04-05T07:36:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac3a2e4e_dd5457b7",
+      "range": {
+        "startLine": 186,
+        "startChar": 23,
+        "endLine": 186,
+        "endChar": 33
+      },
+      "revId": "ba28814a72b8131ab0adbc3394d4fc9c3ac90823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d20a0b42_007bac36",
@@ -100,6 +184,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "45f1bf5b_4241ecf1",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-04-05T07:36:47Z",
+      "side": 1,
+      "message": "I checked the code of `w.Close`: In case the gzip.Writer is in an error situation, it does nothing and just returns the error again.\n\nSo while it wouldn\u0027t hurt to call w.Close in this case, it seems to be not necessary, WDYT?",
+      "parentUuid": "d20a0b42_007bac36",
+      "revId": "ba28814a72b8131ab0adbc3394d4fc9c3ac90823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0a0dc18_876696e5",
         "filename": "go/src/infra/build/siso/hashfs/state_test.go",
         "patchSetId": 1
@@ -111,6 +213,24 @@
       "writtenOn": "2023-04-05T07:00:40Z",
       "side": 1,
       "message": "pre allocate this?",
+      "revId": "ba28814a72b8131ab0adbc3394d4fc9c3ac90823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98b47be5_5430f4c1",
+        "filename": "go/src/infra/build/siso/hashfs/state_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-04-05T07:36:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0a0dc18_876696e5",
       "revId": "ba28814a72b8131ab0adbc3394d4fc9c3ac90823",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
