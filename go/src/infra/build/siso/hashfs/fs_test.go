@@ -22,8 +22,6 @@ import (
 )
 
 func TestStamp(t *testing.T) {
-	t.Skip("TODO(b/266518906): hashfs package is not implemented")
-
 	t.Parallel()
 	ctx := context.Background()
 	execRoot := t.TempDir()
@@ -104,8 +102,6 @@ func setupFiles(t *testing.T, dir string, files map[string]string) {
 }
 
 func TestReadDir(t *testing.T) {
-	t.Skip("TODO(b/266518906): hashfs package is not implemented")
-
 	dir := t.TempDir()
 	setupFiles(t, dir, map[string]string{
 		"base/base.h":        "",
