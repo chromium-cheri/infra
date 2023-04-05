@@ -16,6 +16,24 @@
       "message": "Should we rate limit this action to e.g. once per day? My concern is this will adding a 2 minutes overhead to all no-op repairs which is a significant increase.",
       "revId": "1f3433afb0b76855a370bdd1d2286c638a3a2d38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45154f17_607e253a",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1587,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-05T22:49:50Z",
+      "side": 1,
+      "message": "the action used only for \"Audit USB-drive from DUT\" which used only for audit-usb task. no auto-repair flow is affected by changes. the new action created to avoid mix with repair flow.",
+      "parentUuid": "ed338017_04e9d6e4",
+      "revId": "1f3433afb0b76855a370bdd1d2286c638a3a2d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
