@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba5e7b9c_f2dcc615",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-05T03:09:31Z",
+      "side": 1,
+      "message": "please add secondary condition `|| lifeValue \u003e\u003d 100`",
+      "range": {
+        "startLine": 282,
+        "startChar": 18,
+        "endLine": 282,
+        "endChar": 19
+      },
+      "revId": "062c43fe95e03ff9d11fee8677eb1d9c966ea5b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
