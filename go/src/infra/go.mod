@@ -49,7 +49,7 @@ require (
 	github.com/jdxcode/netrc v0.0.0-20210204082910-926c7f70242a
 	github.com/julienschmidt/httprouter v1.3.0
 	github.com/klauspost/compress v1.15.15
-	github.com/kr/pretty v0.3.0
+	github.com/kr/pretty v0.3.1
 	github.com/kylelemons/godebug v1.1.0
 	github.com/linkedin/goavro/v2 v2.11.0
 	github.com/maruel/subcommands v1.1.1
@@ -63,6 +63,7 @@ require (
 	github.com/savaki/jq v0.0.0-20161209013833-0e6baecebbf8
 	github.com/shirou/gopsutil/v3 v3.22.12
 	github.com/smartystreets/goconvey v1.7.2
+	github.com/spf13/afero v1.9.5
 	github.com/ulikunitz/xz v0.5.10
 	github.com/waigani/diffparser v0.0.0-20190828052634-7391f219313d
 	go.chromium.org/chromiumos/config/go v0.0.0-20230102123018-be9aaedc3af8
@@ -109,6 +110,7 @@ require (
 	k8s.io/apimachinery v0.22.12
 	k8s.io/client-go v0.22.12
 	k8s.io/metrics v0.22.12
+	mvdan.cc/sh/v3 v3.6.0
 	sigs.k8s.io/yaml v1.3.0
 )
 

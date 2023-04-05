@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 //go:build windows
 
-package builtins
+package actions
 
 import (
 	"encoding/binary"
@@ -12,7 +12,7 @@ import (
 	"golang.org/x/sys/windows"
 )
 
-const SymlinkCookie = "!<symlink>"
+const symlinkCookie = "!<symlink>"
 
 // Create a plain file includes src. This is not the real symlink but accepted
 // as a workaround for cygwin when using winsymlinks:sys.
@@ -25,7 +25,7 @@ func symlink(src, dst string) error {
 	defer f.Close()
 
 	// Symlink magic header
-	if _, err := f.Write([]byte(SymlinkCookie)); err != nil {
+	if _, err := f.Write([]byte(symlinkCookie)); err != nil {
 		return err
 	}
 

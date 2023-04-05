@@ -10,6 +10,8 @@ import (
 	"time"
 
 	"infra/libs/cipkg"
+	"infra/libs/cipkg/actions"
+	"infra/libs/cipkg/builds"
 	"infra/tools/pkgbuild/pkg/spec"
 	"infra/tools/pkgbuild/pkg/stdenv"
 
@@ -57,7 +59,7 @@ func main() {
 		names = b.SpecLoader.ListAllByFullName()
 	}
 
-	var pkgs []cipkg.Package
+	var pkgs []builds.Package
 	for _, name := range names {
 		pkg, err := b.Add(ctx, name)
 		if err != nil {
@@ -80,7 +82,10 @@ func main() {
 	}
 
 	for _, pkg := range pkgs {
-		fmt.Println(pkg.Metadata().CacheKey, pkg.Metadata().Version) // (TODO): Upload package here
+		if a, ok := pkg.Action().(*actions.Metadata[cipkg.PackageMetadata]); ok {
+			metadata := a.Data()
+			fmt.Println(metadata.CacheKey, metadata.Version) // (TODO): Upload package here
+		}
 	}
 
 	app.Prune(ctx, time.Hour*24, 256)
