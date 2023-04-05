@@ -22,6 +22,30 @@
       },
       "revId": "062c43fe95e03ff9d11fee8677eb1d9c966ea5b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f9bdfa7_1c6cd7e2",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-04-05T22:19:16Z",
+      "side": 1,
+      "message": "I added a TODO to add that later, because this logic never worked before so for pre-caution I want to see how many DUTs in lab now may get marked in `needs_replacement` because this reason.",
+      "parentUuid": "ba5e7b9c_f2dcc615",
+      "range": {
+        "startLine": 282,
+        "startChar": 18,
+        "endLine": 282,
+        "endChar": 19
+      },
+      "revId": "062c43fe95e03ff9d11fee8677eb1d9c966ea5b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
