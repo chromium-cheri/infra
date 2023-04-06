@@ -52,6 +52,24 @@
       "parentUuid": "a8acd10b_d82924eb",
       "revId": "71b0b64a1614d1d9523eba767bf8890307610823",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02bd793f_823f284d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-04-06T08:46:11Z",
+      "side": 1,
+      "message": "yeah, it does file access and record it the result in .siso_localexec without any failure.\n\ndo you want no-file-access-trace is on by default?",
+      "parentUuid": "301d8c66_25535d97",
+      "revId": "71b0b64a1614d1d9523eba767bf8890307610823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
