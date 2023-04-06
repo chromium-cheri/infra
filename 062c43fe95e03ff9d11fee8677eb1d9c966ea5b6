@@ -87,6 +87,30 @@
       },
       "revId": "062c43fe95e03ff9d11fee8677eb1d9c966ea5b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77336dde_35b064ce",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-04-06T00:40:03Z",
+      "side": 1,
+      "message": "Oh this actually will making collect data easier, I added an observation and will update 276998432 to include tracking for monitoring this data. Thanks!",
+      "parentUuid": "1b92e80a_9bb9278e",
+      "range": {
+        "startLine": 282,
+        "startChar": 18,
+        "endLine": 282,
+        "endChar": 19
+      },
+      "revId": "062c43fe95e03ff9d11fee8677eb1d9c966ea5b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
