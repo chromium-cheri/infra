@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2b3b16f_81d5f8d0",
+        "filename": "go/src/infra/unifiedfleet/app/util/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-04-06T19:14:39Z",
+      "side": 1,
+      "message": "Nit: If possible define hardcoded values as const,here and in otherwises as well.",
+      "range": {
+        "startLine": 90,
+        "startChar": 17,
+        "endLine": 90,
+        "endChar": 20
+      },
+      "revId": "c420ee9fb0e992b5fe51ddcbfe8ccb38050fecce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
