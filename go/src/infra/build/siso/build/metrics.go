@@ -95,6 +95,7 @@ type StepMetric struct {
 	Inputs  int `json:"inputs"`  // how many input files.
 	Outputs int `json:"outputs"` // how many output files.
 
+	// TODO(b/266518906): make this private after the migration.
 	Skip bool // whether the step was skipped during the build.
 }
 
