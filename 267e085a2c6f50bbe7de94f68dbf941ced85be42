@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68858570_b53f0af3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-04-06T14:16:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "997421be_ce98b5d6",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "267e085a2c6f50bbe7de94f68dbf941ced85be42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "148bb64e_db5a10ea",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4b25787_c75c63f5",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/device_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-04-06T14:16:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "148bb64e_db5a10ea",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 47
+      },
+      "revId": "267e085a2c6f50bbe7de94f68dbf941ced85be42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78a49e1f_2584c5ac",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-04-06T00:10:25Z",
       "side": 1,
       "message": "Should be capitalized if needs to be exported.",
+      "range": {
+        "startLine": 44,
+        "startChar": 3,
+        "endLine": 44,
+        "endChar": 21
+      },
+      "revId": "267e085a2c6f50bbe7de94f68dbf941ced85be42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "757cfd51_e3c04797",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/device_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-04-06T14:16:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78a49e1f_2584c5ac",
       "range": {
         "startLine": 44,
         "startChar": 3,
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0e4ad786_10129ed5",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/device_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-04-06T14:16:56Z",
+      "side": 1,
+      "message": "i think `||` - if either model or platform are empty we should throw an err. we expect both in configs\n\nmy understanding is based on the documentation here: https://chrome-internal.googlesource.com/chromeos/infra/config/+/refs/heads/main/deviceconfig/device_configs_helper.star#16",
+      "parentUuid": "f9e23f44_45b21d0d",
+      "range": {
+        "startLine": 61,
+        "startChar": 40,
+        "endLine": 61,
+        "endChar": 42
+      },
+      "revId": "267e085a2c6f50bbe7de94f68dbf941ced85be42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d46d8d0e_26da29b1",
         "filename": "go/src/infra/unifiedfleet/app/model/configuration/device_config.go",
         "patchSetId": 2
@@ -106,6 +202,30 @@
       "writtenOn": "2023-04-06T00:10:25Z",
       "side": 1,
       "message": "I wonder why we do this in other places too. But I think following the `if err !\u003d nil` pattern is better.\n\n```\nif err !\u003d nil {\n  return nil, err\n}\nreturn configs, nil\n```\n\nAlso returning `configs, nil` is a bit clearer that there is no error imo.",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 16
+      },
+      "revId": "267e085a2c6f50bbe7de94f68dbf941ced85be42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0c11a50_ccf38bdf",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/device_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-04-06T14:16:56Z",
+      "side": 1,
+      "message": "done, agreed, that is more readable",
+      "parentUuid": "d46d8d0e_26da29b1",
       "range": {
         "startLine": 98,
         "startChar": 0,
@@ -162,6 +282,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca0687cc_58ee4096",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/device_config_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-04-06T14:16:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a44428a5_e127a9e6",
+      "range": {
+        "startLine": 21,
+        "startChar": 16,
+        "endLine": 21,
+        "endChar": 58
+      },
+      "revId": "267e085a2c6f50bbe7de94f68dbf941ced85be42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6e7d47d_58b86040",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/device_config_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-04-06T14:16:56Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "95dbab24_870dbcb3",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 15
+      },
+      "revId": "267e085a2c6f50bbe7de94f68dbf941ced85be42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd5707a6_f3b65fce",
@@ -208,6 +376,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbc67e6e_349ffb52",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/device_config_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-04-06T14:16:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e8619be_8a1fa038",
+      "range": {
+        "startLine": 28,
+        "startChar": 15,
+        "endLine": 28,
+        "endChar": 57
+      },
+      "revId": "267e085a2c6f50bbe7de94f68dbf941ced85be42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "614ec960_01616624",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/device_config_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-04-06T14:16:56Z",
+      "side": 1,
+      "message": "done, agreed it might be helpful. since it will be easy to pull into non-testing code, will leave as-is in this CL",
+      "parentUuid": "fd5707a6_f3b65fce",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 14
+      },
+      "revId": "267e085a2c6f50bbe7de94f68dbf941ced85be42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ca17abb_d1a4c855",
@@ -221,6 +437,30 @@
       "writtenOn": "2023-04-06T00:10:25Z",
       "side": 1,
       "message": "Any reason you\u0027re opting for `board.model.` as opposed to `board.model`?",
+      "range": {
+        "startLine": 145,
+        "startChar": 22,
+        "endLine": 145,
+        "endChar": 36
+      },
+      "revId": "267e085a2c6f50bbe7de94f68dbf941ced85be42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76870b31_a8707331",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/device_config_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-04-06T14:16:56Z",
+      "side": 1,
+      "message": "matching existing behavior: https://chromium.googlesource.com/codesearch/infra/infra.git/+/HEAD/go/src/infra/cros/lab_inventory/deviceconfig/deviceconfig.go#25\n\nthe effort/risk to change this is low, but i still didnt think it was worth adding an unnecessary variable into the migration. i dont have a strong opinion on this",
+      "parentUuid": "7ca17abb_d1a4c855",
       "range": {
         "startLine": 145,
         "startChar": 22,
