@@ -16,6 +16,24 @@
       "message": "Better to leave TODO to make this private after the migration?",
       "revId": "5470101b747164902436b87953b043b65e4ab8df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6169352f_450a474d",
+        "filename": "go/src/infra/build/siso/build/metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-04-06T05:21:06Z",
+      "side": 1,
+      "message": "Made https://crrev.com/c/4403009.",
+      "parentUuid": "a814640b_620ae6a6",
+      "revId": "5470101b747164902436b87953b043b65e4ab8df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
