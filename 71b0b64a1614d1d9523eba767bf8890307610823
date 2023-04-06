@@ -34,6 +34,24 @@
       "parentUuid": "2df7f64b_e3248c9e",
       "revId": "71b0b64a1614d1d9523eba767bf8890307610823",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "301d8c66_25535d97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-04-06T08:38:22Z",
+      "side": 1,
+      "message": "I thought it does file trace regardless of step rules.\nMaybe, I\u0027m wrong?\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/build/siso/build/run_local.go;l\u003d43-57;drc\u003d8ed1f3ebaa59594f4b1abbd328296a963980e954",
+      "parentUuid": "a8acd10b_d82924eb",
+      "revId": "71b0b64a1614d1d9523eba767bf8890307610823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
