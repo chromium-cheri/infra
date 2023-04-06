@@ -16,4 +16,5 @@ var CronJobNames = map[string]string{
 	"goldeneyeDevicesSyncCron":   "ufs.sync_goldeneye_devices.sync",
 	"SwarmingLabelsDiffCron":     "ufs.swarming_labels_diff",
 	"botConfigSyncCron":          "ufs.sync_bot_config.sync",
+	"deviceConfigSyncCron":       "ufs.device_config.sync",
 }
