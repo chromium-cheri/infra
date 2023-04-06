@@ -33,6 +33,24 @@
       "message": "```\nphilwo@philwo-pc:~/chromium/src$ siso ninja -C out/default chrome\nloading fs state...done 30.054µs\nupdate filegroups... 23.121µs\nloading build.ninja...done 58.036µs\nschedule pending:1+ready:1 (node:0 edge:2) 337.836µs\nrebuild manifest 2\nError: panic in build: runtime error: invalid memory address or nil pointer dereference\n```",
       "revId": "9cef39080dd3dd383029857ff08eceba2793aed6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dd2a322_540a8492",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-04-06T06:42:13Z",
+      "side": 1,
+      "message": "hmm\n\nW0406 15:41:07.186899 1187798 builder.go:314] panic in build: runtime error: invalid memory address or nil pointer dereference\ngoroutine 1 [running]:\ninfra/build/siso/build.(*Builder).Build.func1()\n        /usr/local/google/home/ukai/src/infra_internal/infra/go/src/infra/build/siso/build/builder.go:313 +0x86\npanic({0xd179e0, 0x158ff90})\n        /usr/local/google/home/ukai/src/infra_internal/golang/go/src/runtime/panic.go:890 +0x263\ninfra/build/siso/reapi.(*Client).IOMetrics(...)\n        /usr/local/google/home/ukai/src/infra_internal/infra/go/src/infra/build/siso/reapi/reapi.go:184\n        \nwill address in another CL.",
+      "parentUuid": "4dbc38d6_a0aa591e",
+      "revId": "9cef39080dd3dd383029857ff08eceba2793aed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
