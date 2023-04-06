@@ -88,6 +88,24 @@
       "parentUuid": "2dae935e_251cda0d",
       "revId": "2d6e8cb55e50a16f760b354bc9a5a00e1317c03d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3ede0af_a9ce5700",
+        "filename": "go/src/infra/cros/cmd/test_plan_generator/test_plan_generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-04-06T22:32:28Z",
+      "side": 1,
+      "message": "crrev.com/c/4405786",
+      "parentUuid": "d59bb24e_fb1c9db5",
+      "revId": "2d6e8cb55e50a16f760b354bc9a5a00e1317c03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
