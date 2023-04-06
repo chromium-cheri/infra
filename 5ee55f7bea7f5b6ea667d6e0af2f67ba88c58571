@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09546daf_87233ad9",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-04-06T23:44:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5fbc42b_eb9fb761",
+      "range": {
+        "startLine": 208,
+        "startChar": 27,
+        "endLine": 208,
+        "endChar": 49
+      },
+      "revId": "5ee55f7bea7f5b6ea667d6e0af2f67ba88c58571",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11a97ada_229bf3eb",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-05T19:25:01Z",
       "side": 1,
       "message": "I believe GetDockerHostBoxIdentifier should return fully qualified satlab identifier, \"satlab-\u003cserial number\u003e\". I don\u0027t think we need to prefix satlab again.\nhttps://source.corp.google.com/chromium_infra/go/src/infra/cros/cmd/satlab/internal/commands/satlab_commands.go;l\u003d36?q\u003dGetDockerHostBoxIdentifier\u0026sq\u003d",
+      "range": {
+        "startLine": 214,
+        "startChar": 15,
+        "endLine": 214,
+        "endChar": 53
+      },
+      "revId": "5ee55f7bea7f5b6ea667d6e0af2f67ba88c58571",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3480597_bee18d14",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-04-06T23:44:30Z",
+      "side": 1,
+      "message": "GetDockerHostBoxIdentifier only returns the \u003cserial-number\u003e, it is necessary to append \"satlab-\"",
+      "parentUuid": "11a97ada_229bf3eb",
       "range": {
         "startLine": 214,
         "startChar": 15,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aceea214_9af7324a",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_flags.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-04-06T23:44:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ce8266d_f6ff502f",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 6
+      },
+      "revId": "5ee55f7bea7f5b6ea667d6e0af2f67ba88c58571",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6256711c_79bf5022",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-04-05T19:25:01Z",
       "side": 1,
       "message": "This is not drone ID, it is satlab identifier basically the `satlab-\u003csatlab box serial number\u003e",
+      "range": {
+        "startLine": 38,
+        "startChar": 43,
+        "endLine": 38,
+        "endChar": 51
+      },
+      "revId": "5ee55f7bea7f5b6ea667d6e0af2f67ba88c58571",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "687768c3_7c0d1c39",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/run/run_suite_flags.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-04-06T23:44:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6256711c_79bf5022",
       "range": {
         "startLine": 38,
         "startChar": 43,
