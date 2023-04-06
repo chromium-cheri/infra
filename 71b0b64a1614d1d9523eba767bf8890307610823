@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2df7f64b_e3248c9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-04-06T07:45:08Z",
+      "side": 1,
+      "message": "Shall we also change the default behavior to not enable file trace in dogfooder builds?",
+      "revId": "71b0b64a1614d1d9523eba767bf8890307610823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
