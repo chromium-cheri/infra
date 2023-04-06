@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 //go:build !windows
 
-package builtins
+package actions
 
 import (
 	"os"

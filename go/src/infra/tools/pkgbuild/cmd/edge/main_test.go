@@ -10,9 +10,10 @@ import (
 	"errors"
 	"fmt"
 	"infra/libs/cipkg"
+	"infra/libs/cipkg/actions"
+	"infra/libs/cipkg/builds"
 	"infra/libs/cipkg/builtins"
-	"infra/libs/cipkg/utilities"
-	. "infra/libs/cipkg/utilities/testing"
+	"infra/libs/cipkg/testutils"
 	"infra/tools/pkgbuild/pkg/spec"
 	"infra/tools/pkgbuild/pkg/stdenv"
 	"io/fs"
@@ -28,14 +29,12 @@ import (
 //go:embed tests
 var tests embed.FS
 
-func initStdenv(build *utilities.Platform) {
+func initStdenv(build actions.Platform) {
 	So(stdenv.Init(&stdenv.Config{
 		XcodeDeveloper: &builtins.CopyFiles{
-			Name:  "xcode_import",
 			Files: embed.FS{},
 		},
 		WinSDK: &builtins.CopyFiles{
-			Name:  "winsdk_files",
 			Files: embed.FS{},
 		},
 		FindBinary: func(bin string) (string, error) {
@@ -44,6 +43,11 @@ func initStdenv(build *utilities.Platform) {
 		},
 		BuildPlatform: build,
 	}), ShouldBeNil)
+}
+
+func getCommand(a actions.Action) (cipkg.PackageMetadata, *actions.Command) {
+	ma := a.(*actions.Metadata[cipkg.PackageMetadata])
+	return ma.Data(), ma.Action.(*actions.Command)
 }
 
 func TestBuildPackagesFromSpec(t *testing.T) {
@@ -58,16 +62,16 @@ func TestBuildPackagesFromSpec(t *testing.T) {
 	}
 
 	Convey("Native platform", t, func() {
-		buildPlatform := utilities.CurrentPlatform()
+		buildPlatform := cipkg.CurrentPlatform()
 		cipdPlatform := platform.CurrentPlatform()
 
 		initStdenv(buildPlatform)
 
-		mockBuild := NewMockBuild()
-		mockPackageManage := NewMockPackageManage()
+		mockBuild := testutils.NewMockBuild()
+		mockPackageManage := testutils.NewMockPackageManage()
 		b := &PackageBuilder{
 			Packages: mockPackageManage,
-			Platforms: cipkg.Platforms{
+			Platforms: builds.Platforms{
 				Build:  buildPlatform,
 				Host:   buildPlatform,
 				Target: buildPlatform,
@@ -76,7 +80,7 @@ func TestBuildPackagesFromSpec(t *testing.T) {
 			CIPDTarget:        cipdPlatform,
 			SpecLoader:        loader,
 			BuildTempDir:      buildTemp,
-			DerivationBuilder: utilities.NewBuilder(mockPackageManage),
+			DerivationBuilder: cipkg.NewBuilder(mockPackageManage),
 
 			BuildFunc: mockBuild.Build,
 		}
@@ -87,10 +91,10 @@ func TestBuildPackagesFromSpec(t *testing.T) {
 			err = b.BuildAll(ctx)
 			So(err, ShouldBeNil)
 
-			drv := pkg.Derivation()
-			So(drv.Name, ShouldEqual, "ninja")
-			So(drv.Platform, ShouldEqual, buildPlatform.String())
-			So(builtins.GetEnv("_3PP_PLATFORM", drv.Env), ShouldEqual, cipdPlatform)
+			meta, cmd := getCommand(pkg.Action())
+			So(meta.Name, ShouldEqual, "ninja")
+			So(cmd.Platform, ShouldResemble, buildPlatform)
+			So(cmd.Env.Get("_3PP_PLATFORM"), ShouldEqual, cipdPlatform)
 		})
 
 		Convey("Build go", func() {
@@ -99,26 +103,26 @@ func TestBuildPackagesFromSpec(t *testing.T) {
 			err = b.BuildAll(ctx)
 			So(err, ShouldBeNil)
 
-			drv := pkg.Derivation()
-			So(drv.Name, ShouldEqual, "go")
-			So(drv.Platform, ShouldEqual, buildPlatform.String())
-			So(builtins.GetEnv("_3PP_PLATFORM", drv.Env), ShouldEqual, cipdPlatform)
+			meta, cmd := getCommand(pkg.Action())
+			So(meta.Name, ShouldEqual, "go")
+			So(cmd.Platform, ShouldResemble, buildPlatform)
+			So(cmd.Env.Get("_3PP_PLATFORM"), ShouldEqual, cipdPlatform)
 		})
 	})
 
 	Convey("Cross-compile platform", t, func() {
-		buildPlatform := utilities.NewPlatform("linux", "amd64")
-		hostPlatform := utilities.NewPlatform("linux", "arm64")
+		buildPlatform := cipkg.NewPlatform("linux", "amd64")
+		hostPlatform := cipkg.NewPlatform("linux", "arm64")
 		cipdHost := "linux-amd64"
 		cipdTarget := "linux-arm64"
 
 		initStdenv(buildPlatform)
 
-		mockBuild := NewMockBuild()
-		mockPackageManage := NewMockPackageManage()
+		mockBuild := testutils.NewMockBuild()
+		mockPackageManage := testutils.NewMockPackageManage()
 		b := &PackageBuilder{
 			Packages: mockPackageManage,
-			Platforms: cipkg.Platforms{
+			Platforms: builds.Platforms{
 				Build:  buildPlatform,
 				Host:   hostPlatform,
 				Target: hostPlatform,
@@ -127,7 +131,7 @@ func TestBuildPackagesFromSpec(t *testing.T) {
 			CIPDTarget:        cipdTarget,
 			SpecLoader:        loader,
 			BuildTempDir:      buildTemp,
-			DerivationBuilder: utilities.NewBuilder(mockPackageManage),
+			DerivationBuilder: cipkg.NewBuilder(mockPackageManage),
 
 			BuildFunc: mockBuild.Build,
 		}
@@ -138,10 +142,10 @@ func TestBuildPackagesFromSpec(t *testing.T) {
 			err = b.BuildAll(ctx)
 			So(err, ShouldBeNil)
 
-			drv := pkg.Derivation()
-			So(drv.Name, ShouldEqual, "ninja")
-			So(drv.Platform, ShouldEqual, buildPlatform.String())
-			So(builtins.GetEnv("_3PP_PLATFORM", drv.Env), ShouldEqual, cipdTarget)
+			meta, cmd := getCommand(pkg.Action())
+			So(meta.Name, ShouldEqual, "ninja")
+			So(cmd.Platform, ShouldResemble, buildPlatform)
+			So(cmd.Env.Get("_3PP_PLATFORM"), ShouldEqual, cipdTarget)
 		})
 
 		// If a dependency is not available, ErrPackageNotAvailable should be the
@@ -175,16 +179,16 @@ func TestPackageSources(t *testing.T) {
 	}
 
 	Convey("Native platform", t, func() {
-		buildPlatform := utilities.NewPlatform("linux", "amd64")
+		buildPlatform := cipkg.NewPlatform("linux", "amd64")
 		cipdPlatform := "linux-amd64"
 
 		initStdenv(buildPlatform)
 
-		mockBuild := NewMockBuild()
-		mockPackageManage := NewMockPackageManage()
+		mockBuild := testutils.NewMockBuild()
+		mockPackageManage := testutils.NewMockPackageManage()
 		b := &PackageBuilder{
 			Packages: mockPackageManage,
-			Platforms: cipkg.Platforms{
+			Platforms: builds.Platforms{
 				Build:  buildPlatform,
 				Host:   buildPlatform,
 				Target: buildPlatform,
@@ -193,7 +197,7 @@ func TestPackageSources(t *testing.T) {
 			CIPDTarget:        cipdPlatform,
 			SpecLoader:        loader,
 			BuildTempDir:      buildTemp,
-			DerivationBuilder: utilities.NewBuilder(mockPackageManage),
+			DerivationBuilder: cipkg.NewBuilder(mockPackageManage),
 
 			BuildFunc: mockBuild.Build,
 		}
@@ -233,12 +237,14 @@ func TestPackageSources(t *testing.T) {
 	})
 }
 
-func verifySource(t *testing.T, pkgs []cipkg.Package, metadata cipkg.PackageMetadata) {
+func verifySource(t *testing.T, pkgs []builds.Package, metadata cipkg.PackageMetadata) {
 	t.Helper()
-	name := fmt.Sprintf("%s_source", pkgs[len(pkgs)-1].Derivation().Name)
+	type M = *actions.Metadata[cipkg.PackageMetadata]
+	name := fmt.Sprintf("%s_source", pkgs[len(pkgs)-1].Action().(M).Data().Name)
 	for _, p := range pkgs {
-		if p.Derivation().Name == name {
-			So(p.Metadata(), ShouldResemble, metadata)
+		if a, ok := p.Action().(M); ok && a.Data().Name == name {
+			metadata.Name = name
+			So(a.Data(), ShouldResemble, metadata)
 			return
 		}
 	}

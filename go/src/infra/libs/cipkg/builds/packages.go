@@ -1,11 +1,12 @@
-// Copyright 2022 The Chromium Authors. All rights reserved.
+// Copyright 2022 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-package cipkg
+package builds
 
 import (
 	"context"
+	"infra/libs/cipkg/actions"
 	"time"
 )
 
@@ -31,45 +32,23 @@ func (ctx *BuildContext) WithPlatform(plats Platforms) *BuildContext {
 
 // Platforms is the cross-compile platform tuple.
 type Platforms struct {
-	Build  Platform
-	Host   Platform
-	Target Platform
+	Build  actions.Platform
+	Host   actions.Platform
+	Target actions.Platform
 }
 
-// Platform includes key-value pairs that represent the platform.
-// The minimal platform should at least include os and arch.
-type Platform interface {
-	OS() string
-	Arch() string
-	Get(key string) string
-	String() string
-}
-
-// PackageManager represents the management interface for packages. Generator relies on
-// storage to provide a place to store and retrieve packages.
+// PackageManager represents the management interface for packages. Generator
+// relies on storage to provide a place to store and retrieve packages.
 type PackageManager interface {
 	// Get(id) returns the handler for the package. It won't try to make package
 	// available in the storage and not promising the returned package is valid.
-	// Get a package added by Add(...) with valid derivation will always return a
-	// valid package.
+	// Get a package added by Add(...) with valid step will always return a valid
+	// package.
 	Get(id string) Package
 
-	// Add(drv, metadata) returns a valid package if derivation is valid. Whether
-	// the derivation will be persisted when it's added depends on storage's
-	// implementation.
-	Add(drv Derivation, metadata PackageMetadata) Package
-}
-
-// PackageMetadata includes all the information for managing packages.
-type PackageMetadata struct {
-	// Version of the package
-	Version string
-
-	// Runtime dependencies for the package.
-	Dependencies []string
-
-	// Key for caching the package. It depends on storage to interpret the key.
-	CacheKey string
+	// Add(action) returns a valid package if derivation is valid. Whether the step
+	// will be persisted when it's added depending on storage's implementation.
+	Add(a actions.Action) Package
 }
 
 type PackageStatus struct {
@@ -83,19 +62,18 @@ type PackageStatus struct {
 // Package shouldn't be modified after build. The implementation should ensure
 // TryRemove failed if there is any reference to the package.
 type Package interface {
-	// Derivation() returns the derivation of the Package. For ill-formed
-	// packages (package is retrieved without adding the derivation), calling
-	// Derivation() will PANIC. We either need to know how to build the
-	// package (require derivation) or we have the ID and the package is
-	// available in someplace where we can retrieve it by ID. In any cases,
-	// trying to get Derivation() from an ill-formed package is a fatal error.
-	Derivation() Derivation
+	// Name() returns the name of the package.
+	Name() string
 
-	// Metadata() returns the metadata of the Package. For ill-formed
-	// packages (package is retrieved without adding the derivation), calling
-	// Metadata() will PANIC. Storage may modify the added metadata based on its
-	// implementation.
-	Metadata() PackageMetadata
+	// ID() returns the unique ID of the package.
+	ID() string
+
+	// Action() returns the action to build the Package.
+	Action() actions.Action
+
+	// Metadata() returns the metadata of the Package. Storage may modify the
+	// added metadata based on its implementation.
+	// Metadata() any
 
 	// Directory() returns the output directory.
 	Directory() string
@@ -107,7 +85,7 @@ type Package interface {
 	// - Set up the build environment (e.g. create output directory).
 	// - Mark package available if build function successfully returns.
 	// Calling build function is expected to trigger the actual build.
-	Build(func(Package) error) error
+	Build(builder func(Package) (actions.Derivation, error)) error
 
 	// Status() returns the status for the package.
 	Status() PackageStatus
@@ -127,4 +105,7 @@ type Package interface {
 	// IncRef() only succeeds if the package is available.
 	IncRef() error
 	DecRef() error
+
+	// Dependencies() includes all the runtime dependencies of the package.
+	Dependencies() []string
 }

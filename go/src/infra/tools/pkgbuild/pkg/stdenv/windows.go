@@ -1,35 +1,38 @@
 // Copyright 2022 The Chromium Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
+
 package stdenv
 
 import (
 	"fmt"
 	"io"
 	"os"
+	"path"
 	"path/filepath"
 
 	"infra/libs/cipkg"
+	"infra/libs/cipkg/builds"
 	"infra/libs/cipkg/builtins"
-	"infra/libs/cipkg/utilities"
 )
 
-func importWindows(cfg *Config, bins ...string) (gs []cipkg.Generator, err error) {
+func importWindows(cfg *Config, bins ...string) (gs []builds.Generator, err error) {
 	// Import posix utilities from MinGW
 	// We use bash.exe to locate where MinGW is installed.
-	path, err := cfg.FindBinary("bash.exe")
+	bpath, err := cfg.FindBinary("bash.exe")
 	if err != nil {
 		return nil, fmt.Errorf("failed to find MinGW: %w", err)
 	}
-	path = filepath.Dir(path)
+	bpath = filepath.Dir(bpath)
 
-	g := &builtins.Import{Name: "posix_import"}
+	g := cipkg.ImportTargets{
+		Metadata:  cipkg.PackageMetadata{Name: "posix_import"},
+		Generator: builtins.ImportTargets{},
+	}
 	for _, bin := range bins {
-		g.Targets = append(g.Targets, builtins.ImportTarget{
-			Source:      filepath.Join(path, bin+".exe"),
-			Destination: "bin",
-			Type:        builtins.ImportExecutable,
-		})
+		g.Generator[path.Join("bin", bin+".exe")] = builtins.ImportTarget{
+			Source: filepath.Join(bpath, bin+".exe"),
+		}
 	}
 	gs = append(gs, g)
 
@@ -51,16 +54,18 @@ func importWindows(cfg *Config, bins ...string) (gs []cipkg.Generator, err error
 			return nil, fmt.Errorf("failed to read sdk manifest: %w", err)
 		}
 
-		winSDK = &builtins.CopyFiles{
-			Name:    "winsdk_files",
-			Files:   vsFs,
-			Version: string(ver),
+		winSDK = &cipkg.CopyFiles{
+			Metadata: cipkg.PackageMetadata{Name: "winsdk_files"},
+			Generator: builtins.CopyFiles{
+				Files:   vsFs,
+				Version: string(ver),
+			},
 		}
 	}
 	gs = append(gs, winSDK)
 
 	// Import platform-specific tools
-	g, err = builtins.FromPathBatch("windows_import", cfg.FindBinary,
+	g, err = cipkg.FromPathBatch("windows_import", cfg.FindBinary,
 		"attrib",
 		"cmd",
 		"where",
@@ -70,7 +75,7 @@ func importWindows(cfg *Config, bins ...string) (gs []cipkg.Generator, err error
 	return
 }
 
-func (g *Generator) generateWindows(ctx *cipkg.BuildContext, tmpl *utilities.BaseGenerator) error {
+func (g *Generator) generateWindows(ctx *builds.BuildContext, tmpl *cipkg.BaseGenerator) error {
 	proc_arch := ctx.Platforms.Build.Arch()
 	if proc_arch == "386" {
 		proc_arch = "x86"
@@ -85,10 +90,8 @@ func (g *Generator) generateWindows(ctx *cipkg.BuildContext, tmpl *utilities.Bas
 		return fmt.Errorf("host architecture not supported yet: %s", ctx.Platforms.Host)
 	}
 
-	tmpl.Env = append(tmpl.Env,
-		fmt.Sprintf("PROCESSOR_ARCHITECTURE=%s", proc_arch),
-		"winsdk_root={{.winsdk_files}}",
-		fmt.Sprintf("sdk_arch=%s", sdk_arch),
-	)
+	tmpl.Env.Set("PROCESSOR_ARCHITECTURE", proc_arch)
+	tmpl.Env.Set("winsdk_root", "{{.winsdk_files}}")
+	tmpl.Env.Set("sdk_arch", sdk_arch)
 	return nil
 }
