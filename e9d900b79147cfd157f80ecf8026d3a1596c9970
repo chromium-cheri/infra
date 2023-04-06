@@ -16,6 +16,24 @@
       "message": "This fixes the segfault, next stop:\n\n```\nphilwo@philwo-pc:~/chromium/src$ siso ninja -C out/default chrome\nreapi instance: default_instance\nError: failed to dial remotebuildexecution.googleapis.com:443: grpc: no transport security set (use grpc.WithTransportCredentials(insecure.NewCredentials()) explicitly or set credentials)\n```",
       "revId": "e9d900b79147cfd157f80ecf8026d3a1596c9970",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aea0000_7eb3b477",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-04-06T06:51:52Z",
+      "side": 1,
+      "message": "hmm?\n\nI think reapi is not used when project id is set\nby https://chromium.googlesource.com/infra/infra/+/ac4294cc2ee7cba7ae6a7fd2105f78f785716087\n?",
+      "parentUuid": "de96d8bc_f8fbefc3",
+      "revId": "e9d900b79147cfd157f80ecf8026d3a1596c9970",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
