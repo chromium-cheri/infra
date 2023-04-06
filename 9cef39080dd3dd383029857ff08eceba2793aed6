@@ -16,6 +16,23 @@
       "message": "I tried this patch, but it crashes with a segfault - maybe we don\u0027t handle credential \u003d\u003d nil correctly?",
       "revId": "9cef39080dd3dd383029857ff08eceba2793aed6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dbc38d6_a0aa591e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2023-04-06T06:37:44Z",
+      "side": 1,
+      "message": "```\nphilwo@philwo-pc:~/chromium/src$ siso ninja -C out/default chrome\nloading fs state...done 30.054µs\nupdate filegroups... 23.121µs\nloading build.ninja...done 58.036µs\nschedule pending:1+ready:1 (node:0 edge:2) 337.836µs\nrebuild manifest 2\nError: panic in build: runtime error: invalid memory address or nil pointer dereference\n```",
+      "revId": "9cef39080dd3dd383029857ff08eceba2793aed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
