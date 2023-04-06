@@ -1,0 +1,327 @@
+#!/usr/bin/env python3
+# Copyright 2023 The Chromium Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import os
+import json
+import tarfile
+import shutil
+import subprocess
+import sys
+import zipfile
+
+
+def print_file(file_name):
+  with open(file_name, "r") as f:
+      print(f.read())
+
+def print_files(dir_name):
+    files = os.listdir(dir_name)
+    print("starting for " + dir_name)
+    for file in files:
+      print(file)
+    print("ending for " + dir_name)
+
+def find_files(filename, search_path):
+    result = []
+
+# Wlaking top-down from the root
+    for root, dir, files in os.walk(search_path):
+      if filename in files:
+        result.append(os.path.join(root, filename))
+    return result
+
+def nmake_windows_builder():
+  init_directory = os.getcwd()
+  os.chdir("./httpd")
+
+  # nmake /f Makefile.win _buildr
+  # set CL=/D_WIN32_WINNT#0x0600 /D "WIN64" /D "_WIN64"
+  # set _LINK_=/MANIFEST /MACHINE:x64
+  if os.environ.get("_3PP_PLATFORM") == "windows-amd64":
+    os.environ["CL"] = "/D_WIN32_WINNT#0x0600 /D \"WIN64\" /D \"_WIN64\""
+    os.environ["_LINK_"] = "/MANIFEST /MACHINE:x64"
+    print("setting x64 settings")
+  elif os.environ.get("_3PP_PLATFORM") == "windows-arm64":
+    # export CL=/D_WIN32_WINNT#0x0600 /D \"WIN64\" /D \"_WIN64\""
+    # export _LINK=/MANIFEST /MACHINE:arm64
+    print("using arm architecture")
+    os.environ["CL"] = "/D_WIN32_WINNT=0x0A600 /D \"ARM64\" /D \"_ARM64_\""
+    os.environ["_LINK_"] = "/MANIFEST /MACHINE:arm64"
+  res = subprocess.run(["nmake", "-f", "Makefile.win", "_buildr", "CPU=ARM64"])
+  print("exit process for nmake is %d" % res.returncode)
+  if (res.returncode != 0):
+    print("nmake -f Makefile.win _buildr failed")
+    os.chdir("./srclib/apr/tools")
+    # gcc gen_test_char.c -I"(where ever apr is)/apr/include" -o gen_test_char
+    # res = subprocess.run(["gcc", "gen_test_char.c", "-I", "./apr.include", "-o", "gen_test_char"])
+    # gcc -Wall -O2 -DCROSS_COMPILE gen_test_char.c -s -o gen_test_char
+    os.system("gcc -Wall -O2 -DCROSS_COMPILE gen_test_char.c -s -o gen_test_char")
+    print_files(".")
+
+    os.chdir("..")
+    os.remove("./LibR/gen_test_char.exe")
+    os.rename("./tools/gen_test_char.exe", "./LibR/gen_test_char.exe")
+
+    # arm-64 might need a retry
+    os.chdir(init_directory)
+    os.chdir("./httpd")
+    print("retry - nihar")
+    res = subprocess.run(["nmake", "-f", "Makefile.win", "_buildr", "CPU=ARM64"])
+
+    if res.returncode != 0:
+      os.chdir(init_directory)
+      print("gcc failed")
+      return sys.exit(res.returncode)
+    else:
+      os.chdir(init_directory)
+      print("gcc success")
+      return sys.exit(res.returncode)
+
+
+
+    # print_files(".")
+    # print_files("./srclib/apr/LibR")
+    # os.chdir("./srclib/apr/LibR")
+    # print_files(".")
+    # os.chdir("../../../../../../../../../../../../../../../../../..")
+    # find_files("file.exe", ".")
+
+    return 1
+
+  os.chdir(init_directory)
+
+def build_openssl():
+  init_directory = os.getcwd()
+  os.chdir("./httpd/srclib/openssl")
+
+  #   :openssl
+  # REM === OpenSSL ===
+  # rem https://github.com/openssl/openssl.git
+  # cd /d "%OPENSSL_DIR%"
+  # git clean -xfd
+  # git checkout tags/OpenSSL_1_1_1l
+  # rem Win64Build
+  # perl Configure no-comp VC-WIN64A
+  # rem Win32Build
+  # rem perl Configure no-comp VC-WIN32
+  # nmake -f makefile VC-WIN64-ARM
+  res = 1
+
+  if os.environ.get("_3PP_PLATFORM") == "windows-amd64":
+    res = subprocess.run(["perl.bat", "Configure", "no-comp", "VC-WIN64A"])
+  elif os.environ.get("_3PP_PLATFORM") == "windows-arm64":
+    res = subprocess.run(["perl.bat", "Configure", "no-comp", "VC-WIN64-ARM"])
+  else:
+    res = subprocess.run(["perl.bat", "Configure", "no-comp", "VC-WIN32"])
+  if (res.returncode != 0):
+    print("open ssl perl failed")
+    return sys.exit(res.returncode)
+  
+  res = subprocess.run(["nmake", "-f", "makefile"])
+
+  if (res.returncode != 0):
+    print("open ssl nmake failed")
+    return sys.exit(res.returncode)
+
+  os.chdir(init_directory)
+
+def enable_openssl_apr():
+  with open("./httpd/srclib/apr-util/include/apu.hw", "r") as f:
+    lines = f.readlines()
+  with open("./httpd/srclib/apr-util/include/apu.hw", "w") as f:
+    for line in lines:
+      if "APU_HAVE_CRYPTO" in line:
+        print("nihar replaced crypto 0 with 1")
+        f.write(line.replace("0", "1"))
+      else:
+        f.write(line)
+
+def apr_uses_x64():
+  # CFG="apr - Win32
+  with open("./httpd/Makefile.win", "r") as f:
+    lines = f.readlines()
+  with open("./httpd/Makefile.win", "w") as f:
+    for line in lines:
+      if "CFG=\"apr - Win32" in line:
+        print("nihar replaced apr make settings to x64 build")
+        f.write(line.replace("Win32", "x64"))
+      else:
+        f.write(line)
+
+
+def cmake_pcre():
+  init_directory = os.getcwd()
+  os.chdir("./httpd/srclib/pcre")
+
+  cmd = []
+  cmd.append("cmake")
+  cmd.append("-G")
+  cmd.append("NMake Makefiles")
+  cmd.append("-DCMAKE_BUILD_TYPE=RelWithDebInfo")
+  cmd.append("-DBUILD_SHARED_LIBS=ON")
+  cmd.append("-DPCRE_BUILD_PCRECPP=OFF")
+  cmd.append("-DPCRE_BUILD_PCREGREP=OFF")
+  cmd.append("-DPCRE_SUPPORT_UTF=ON")
+  cmd.append("-DPCRE_SUPPORT_JIT=ON")
+  cmd.append("-DPCRE_SUPPORT_BSR_ANYCRLF=ON")
+  cmd.append("-DPCRE_SUPPORT_UNICODE_PROPERTIES=ON")
+  # cmd.append("-DPCRE_REBUILD_CHARTABLES=ON")
+
+  res = subprocess.run(cmd)
+
+  if (res.returncode != 0):
+    print("cmake -G NMake Makefiles failed")
+    sys.exit(0)
+
+  res = subprocess.run(["nmake"])
+  # devenv PCRE.sln /build "Release|x64" /project pcre
+  # res = subprocess.run(["devenv", "PCRE.sln", "/build", "Release|win32", "/project", "pcre"])
+
+  if (res.returncode != 0):
+    print("nmake inside pcre failed")
+    return sys.exit(res.returncode)
+
+  os.chdir(init_directory)
+
+
+def delete_old_windows_compiler():
+  with open("./httpd/srclib/apr/include/apr.hw", "r") as f:
+    lines = f.readlines()
+  with open("./httpd/srclib/apr/include/apr.hw", "w") as f:
+    for line in lines:
+      if line.strip("\n") != "#define _WIN32_WINNT 0x0501":
+        f.write(line)
+
+def unzip_tar_file(tar_file, old_name, clean_name, location):
+  file = tarfile.open(tar_file)
+  file.extractall(location)
+  file.close()
+  os.rename(
+      os.path.join(location, old_name), os.path.join(location, clean_name))
+  
+def unzip_zip_file(zip_file_name, location):
+  # Open the zip file in read mode.
+  with zipfile.ZipFile(zip_file_name, "r") as zip_file:
+
+      # Extract all the files and folders from the zip file to the current directory.
+      zip_file.extractall(location)
+
+  # Close the `ZipFile` object.
+  zip_file.close()
+
+
+def unzip_tar_files():
+  unzip_tar_file("../httpd-2.4.55.tar.gz", "httpd-2.4.55", "httpd", ".")
+  unzip_tar_file("../apr-1.7.2.tar.gz", "apr-1.7.2", "apr", "./httpd/srclib")
+  unzip_tar_file("../apr-iconv-1.2.2.tar.gz", "apr-iconv-1.2.2", "apr-iconv",
+                 "./httpd/srclib")
+  unzip_tar_file("../apr-util-1.5.4.tar.gz", "apr-util-1.5.4", "apr-util",
+                 "./httpd/srclib")
+  unzip_tar_file("../pcre-8.45.tar.gz", "pcre-8.45", "pcre", "./httpd/srclib")
+  unzip_tar_file("../openssl-1.1.1j.tar.gz", "openssl-1.1.1j", "openssl", "./httpd/srclib")
+  unzip_tar_file("../php-7.3.31.tar.gz", "php-7.3.31", "php", ".")
+  unzip_zip_file("../winlibs-x86_64-posix-seh-gcc-12.2.0-mingw-w64ucrt-10.0.0-r4.zip", ".")
+
+def setup_php_env():
+  init_directory = os.getcwd()
+
+  res = subprocess.run(["git", "clone", "--depth=1", "https://github.com/php/php-sdk-binary-tools.git"])
+  
+  if (res.returncode != 0):
+    print("git clone inside php failed")
+    return sys.exit(res.returncode)
+  os.chdir("./php-sdk-binary-tools")
+  print(os.environ["PATH"])
+  subprocess.run(["bin/vswhere"])
+  
+  res = subprocess.run(["phpsdk-vs17-x64.bat"])
+
+  if (res.returncode != 0):
+    print("phpsdk-vs17-x64.bat inside php failed")
+    return sys.exit(res.returncode)
+  
+  res = subprocess.run(["bin/phpsdk_buildtree.bat", "phpdev"])
+  if (res.returncode != 0):
+    print("phpsdk_buildtree.bat inside php failed")
+    return sys.exit(res.returncode)
+  print(os.getcwd())
+  print_files(".")
+  os.chdir(init_directory)
+
+def nmake_php():
+  init_directory = os.getcwd()
+  setup_php_env()
+  os.chdir("./php")
+
+  res = subprocess.run(["cscript.exe", "./win32/build/buildconf.js"])
+
+  if (res.returncode != 0):
+    print("cscript inside php failed")
+    return sys.exit(res.returncode)
+  
+  res = subprocess.run(["configure.bat", "--help"])
+
+  if (res.returncode != 0):
+    print("configure.bat inside php failed")
+    return sys.exit(res.returncode)
+  
+  res = subprocess.run(["configure.js", "--enable-wincache"])
+
+  if (res.returncode != 0):
+    print("configure.js inside php failed")
+    return sys.exit(res.returncode)
+  
+  res = subprocess.run(["nmake"])
+
+  if (res.returncode != 0):
+    print("nmake inside php failed")
+    return sys.exit(res.returncode)
+
+  os.chdir(init_directory)
+
+def save_mingw_to_path():
+  init_dir = os.getcwd()
+  os.chdir("./mingw64/bin")
+  mingw_path = os.getcwd()
+  os.environ["PATH"] = os.environ.get("PATH") + ";" + mingw_path
+  print(os.environ.get("PATH"))
+  os.chdir(init_dir)
+
+
+
+def main():
+
+  os.mkdir("./src")
+  os.chdir("./src")
+
+  # Iterate over the list of files.
+
+  # print_files(os.path.join(sys.argv[2], ".cipd\\pkgs"))
+  # print_files(os.path.join(sys.argv[2], "include\\openssl"))
+  unzip_tar_files()
+  save_mingw_to_path()
+
+  # os.mkdir("./httpd/srclib/openssl")
+  # shutil.copytree(os.path.join(sys.argv[2], "include\\openssl"), './httpd/include/openssl')
+
+
+  delete_old_windows_compiler()
+  # apr_uses_x64()
+
+  cmake_pcre()
+  build_openssl()
+
+  enable_openssl_apr()
+
+  nmake_windows_builder()
+  
+
+  # nmake_php()
+
+  
+
+
+if __name__ == '__main__':
+  main()
