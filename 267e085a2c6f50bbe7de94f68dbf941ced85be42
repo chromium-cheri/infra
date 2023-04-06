@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "997421be_ce98b5d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-04-06T00:10:54Z",
+      "side": 1,
+      "message": "Please add `ufs:` tag.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "267e085a2c6f50bbe7de94f68dbf941ced85be42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "148bb64e_db5a10ea",
         "filename": "go/src/infra/unifiedfleet/app/model/configuration/device_config.go",
         "patchSetId": 2
