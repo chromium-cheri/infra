@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "148bb64e_db5a10ea",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/device_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-04-06T00:10:25Z",
+      "side": 1,
+      "message": "Both are the same. Please remove one and fix package usage below.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 47
+      },
+      "revId": "267e085a2c6f50bbe7de94f68dbf941ced85be42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78a49e1f_2584c5ac",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/device_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-04-06T00:10:25Z",
+      "side": 1,
+      "message": "Should be capitalized if needs to be exported.",
+      "range": {
+        "startLine": 44,
+        "startChar": 3,
+        "endLine": 44,
+        "endChar": 21
+      },
+      "revId": "267e085a2c6f50bbe7de94f68dbf941ced85be42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9e23f44_45b21d0d",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/device_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-04-06T00:10:25Z",
+      "side": 1,
+      "message": "Should this be `\u0026\u0026`?",
+      "range": {
+        "startLine": 61,
+        "startChar": 40,
+        "endLine": 61,
+        "endChar": 42
+      },
+      "revId": "267e085a2c6f50bbe7de94f68dbf941ced85be42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d46d8d0e_26da29b1",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/device_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-04-06T00:10:25Z",
+      "side": 1,
+      "message": "I wonder why we do this in other places too. But I think following the `if err !\u003d nil` pattern is better.\n\n```\nif err !\u003d nil {\n  return nil, err\n}\nreturn configs, nil\n```\n\nAlso returning `configs, nil` is a bit clearer that there is no error imo.",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 16
+      },
+      "revId": "267e085a2c6f50bbe7de94f68dbf941ced85be42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95dbab24_870dbcb3",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/device_config_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-04-06T00:10:25Z",
+      "side": 1,
+      "message": "Please add comment. Can you rename to `mockDevCfg` or something to specify that it\u0027s for testing only?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 15
+      },
+      "revId": "267e085a2c6f50bbe7de94f68dbf941ced85be42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a44428a5_e127a9e6",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/device_config_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-04-06T00:10:25Z",
+      "side": 1,
+      "message": "Can shorten to `board, model, variant string, tams []string`.",
+      "range": {
+        "startLine": 21,
+        "startChar": 16,
+        "endLine": 21,
+        "endChar": 58
+      },
+      "revId": "267e085a2c6f50bbe7de94f68dbf941ced85be42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd5707a6_f3b65fce",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/device_config_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-04-06T00:10:25Z",
+      "side": 1,
+      "message": "Please add comment. Can you rename to `mockCfgID` or something to specify that it\u0027s for testing only? Although this seems to be useful as a general helper for `configuration` package.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 14
+      },
+      "revId": "267e085a2c6f50bbe7de94f68dbf941ced85be42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e8619be_8a1fa038",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/device_config_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-04-06T00:10:25Z",
+      "side": 1,
+      "message": "Can shorten to `board, model, variant string`.",
+      "range": {
+        "startLine": 28,
+        "startChar": 15,
+        "endLine": 28,
+        "endChar": 57
+      },
+      "revId": "267e085a2c6f50bbe7de94f68dbf941ced85be42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ca17abb_d1a4c855",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/device_config_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-04-06T00:10:25Z",
+      "side": 1,
+      "message": "Any reason you\u0027re opting for `board.model.` as opposed to `board.model`?",
+      "range": {
+        "startLine": 145,
+        "startChar": 22,
+        "endLine": 145,
+        "endChar": 36
+      },
+      "revId": "267e085a2c6f50bbe7de94f68dbf941ced85be42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
