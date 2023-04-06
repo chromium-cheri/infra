@@ -99,6 +99,12 @@ var Jobs = []*cron.CronTab{
 		TrigType: cron.EVERY,
 		Job:      getBotConfigs,
 	},
+	{
+		Name:     util.CronJobNames["deviceConfigSyncCron"],
+		Time:     1 * time.Hour,
+		TrigType: cron.EVERY,
+		Job:      syncDeviceConfigs,
+	},
 }
 
 // InitServer initializes a cron server.
