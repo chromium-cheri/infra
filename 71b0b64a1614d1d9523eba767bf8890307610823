@@ -16,6 +16,24 @@
       "message": "Shall we also change the default behavior to not enable file trace in dogfooder builds?",
       "revId": "71b0b64a1614d1d9523eba767bf8890307610823",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8acd10b_d82924eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-04-06T08:13:10Z",
+      "side": 1,
+      "message": "for now, we don\u0027t have step rule so much, so it won\u0027t check inputs/outputs error of steps.",
+      "parentUuid": "2df7f64b_e3248c9e",
+      "revId": "71b0b64a1614d1d9523eba767bf8890307610823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
