@@ -189,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86f63b27_905f3c9f",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/device_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-04-06T18:08:29Z",
+      "side": 1,
+      "message": "Ah yes sorry I misread the logic in my brain.",
+      "parentUuid": "0e4ad786_10129ed5",
+      "range": {
+        "startLine": 61,
+        "startChar": 40,
+        "endLine": 61,
+        "endChar": 42
+      },
+      "revId": "267e085a2c6f50bbe7de94f68dbf941ced85be42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d46d8d0e_26da29b1",
@@ -461,6 +485,30 @@
       "side": 1,
       "message": "matching existing behavior: https://chromium.googlesource.com/codesearch/infra/infra.git/+/HEAD/go/src/infra/cros/lab_inventory/deviceconfig/deviceconfig.go#25\n\nthe effort/risk to change this is low, but i still didnt think it was worth adding an unnecessary variable into the migration. i dont have a strong opinion on this",
       "parentUuid": "7ca17abb_d1a4c855",
+      "range": {
+        "startLine": 145,
+        "startChar": 22,
+        "endLine": 145,
+        "endChar": 36
+      },
+      "revId": "267e085a2c6f50bbe7de94f68dbf941ced85be42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "524690fd_b2c99509",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/device_config_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-04-06T18:08:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "76870b31_a8707331",
       "range": {
         "startLine": 145,
         "startChar": 22,
