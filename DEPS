@@ -168,6 +168,19 @@ hooks = [
       "--upgrade",
     ],
   },
+  {
+    "pattern": ".",
+    "action": [
+      "echo", "bobseld"
+    ],
+  },
+  {
+    "pattern": ".",
+    "action": [
+      "bash", "migration_warning.sh"
+    ],
+    "condition": "test_run"
+  },
 ]
 
 recursedeps = ['build', 'infra/luci']
