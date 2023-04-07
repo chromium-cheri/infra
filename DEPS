@@ -15,6 +15,8 @@ vars = {
   # This is used during the transition phase of moving infra repos to git
   # submodules. To add new deps here check with the Chrome Source Team.
   "infra_superproject_checkout": False,
+
+  "test_run": False
 }
 
 deps = {
@@ -167,6 +169,13 @@ hooks = [
       "-r", "./infra/appengine/monorail/requirements.py2.txt",
       "--upgrade",
     ],
+  },
+  {
+    "pattern": ".",
+    "action": [
+      "bash", "migration_warning.sh"
+    ],
+    "condition": "not infra_superproject_checkout",
   },
 ]
 
