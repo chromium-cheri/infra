@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c353bb7e_7a459740",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/device_config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-04-07T14:12:29Z",
+      "side": 1,
+      "message": "`time.Now()` previously caused unit test failures in CQ, but not locally",
+      "revId": "d2c44b3364bed4a6ba954aeb8e2111220d67632a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
