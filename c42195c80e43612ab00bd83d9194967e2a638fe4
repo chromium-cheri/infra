@@ -22,6 +22,30 @@
       },
       "revId": "c42195c80e43612ab00bd83d9194967e2a638fe4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84a8847a_c6e69fe4",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-07T17:28:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "315f85a9_d7f76d81",
+      "range": {
+        "startLine": 120,
+        "startChar": 1,
+        "endLine": 120,
+        "endChar": 18
+      },
+      "revId": "c42195c80e43612ab00bd83d9194967e2a638fe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
