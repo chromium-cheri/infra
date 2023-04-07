@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a2f9fb9_7a509a2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-04-07T21:56:32Z",
+      "side": 1,
+      "message": "I was gonna comment that you may need to change [here](https://chromium.googlesource.com/infra/luci/recipes-py/+/b558aa996d1ebbf054decd3bbc5fbda769359445/recipe_modules/tricium/legacy_analyzers.py#69) as well but I just figured go is already in the path filter. Then it\u0027s more of a bug rather than a feature here that go is not allowlisted.\n\nThanks for the fix.",
+      "revId": "28f2070ce2df40e008a0327d95de6b15a1e62062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
