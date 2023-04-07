@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e37621fb_b63bae63",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-04-07T06:23:45Z",
+      "side": 1,
+      "message": "Hmm, I see.",
+      "parentUuid": "8fc09b70_f9463648",
+      "revId": "22aee0d64c467cfc247123bc80a66a3669f52a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8dfd6a12_af002646",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76898029_b4a4c73a",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-04-07T06:23:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8dfd6a12_af002646",
+      "revId": "22aee0d64c467cfc247123bc80a66a3669f52a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c999f529_32e81afe",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-04-07T03:21:07Z",
       "side": 1,
       "message": "ditto",
+      "revId": "22aee0d64c467cfc247123bc80a66a3669f52a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12849a5a_f0eb3d14",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-04-07T06:23:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c999f529_32e81afe",
       "revId": "22aee0d64c467cfc247123bc80a66a3669f52a22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
