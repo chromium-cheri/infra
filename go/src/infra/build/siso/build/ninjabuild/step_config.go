@@ -59,7 +59,7 @@ func (ii *IndirectInputs) filter(ctx context.Context) func(context.Context, stri
 			continue
 		}
 		if strings.HasPrefix(in, "*") && !strings.ContainsAny(in[1:], "*?[\\/") {
-			// just has * prefix, and no patterm meta or '/' in suffix.
+			// just has * prefix, and no pattern meta or '/' in suffix.
 			// just suffix match with base name.
 			suffix := in[1:]
 			m = append(m, func(ctx context.Context, p string, debug bool) bool {
@@ -189,8 +189,8 @@ type StepRule struct {
 
 	// Deps specifies deps type.
 	//
-	//   deps="gcc". Use `gcc -M` or deps log.
-	//   deps="msvc". Use `clang-cl /showIncludes` or deps log.
+	//   deps="gcc": Use `gcc -M` or deps log.
+	//   deps="msvc": Use `clang-cl /showIncludes` or deps log.
 	//   deps="depfile": Use `depfile` if `depfile` is specified.
 	//   deps="none": ignore deps of the step.
 	Deps string `json:"deps,omitempty"`
@@ -253,7 +253,7 @@ func (r *StepRule) Init() error {
 	}
 	if r.ActionName == "" && len(r.ActionOuts) == 0 && r.CommandPrefix == "" {
 		buf, err := json.Marshal(r)
-		return fmt.Errorf("no selector in rule %s: %v", buf, err)
+		return fmt.Errorf("no selector in rule %s: %w", buf, err)
 	}
 	sort.Strings(r.Inputs)
 	return nil
@@ -284,11 +284,11 @@ func (sc StepConfig) Init(ctx context.Context) error {
 	for _, rule := range sc.Rules {
 		if rule.Name == "" {
 			buf, err := json.Marshal(rule)
-			return fmt.Errorf("no name in rule: %s: %v", buf, err)
+			return fmt.Errorf("no name in rule: %s: %w", buf, err)
 		}
 		if seen[rule.Name] {
 			buf, err := json.Marshal(rule)
-			return fmt.Errorf("duplicate name in rule %s: %v", buf, err)
+			return fmt.Errorf("duplicate name in rule %s: %w", buf, err)
 		}
 		seen[rule.Name] = true
 		err := rule.Init()
