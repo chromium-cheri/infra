@@ -16,6 +16,24 @@
       "message": "is http://go/bbid/8784456682290835649an example of this?",
       "revId": "cbc18ff14222f4084f427b7945f08fc3d0e98a68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2abd0ed0_90d6a07b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-04-07T19:20:40Z",
+      "side": 1,
+      "message": "Yes! retries weren\u0027t doing anything.",
+      "parentUuid": "12e270fe_ad28a43f",
+      "revId": "cbc18ff14222f4084f427b7945f08fc3d0e98a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
