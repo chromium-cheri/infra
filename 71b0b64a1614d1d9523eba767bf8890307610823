@@ -70,6 +70,24 @@
       "parentUuid": "301d8c66_25535d97",
       "revId": "71b0b64a1614d1d9523eba767bf8890307610823",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e884cdff_3a102fee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-04-07T00:55:23Z",
+      "side": 1,
+      "message": "I think so, if it adds overhead to build speed or bothers users with error/warning messages.\nTo encourage users to fix build dependencies, more user friendly messages + documentations are necessary (http://b/276390237). It\u0027s also necessary for users to enable the file trace mode explicitly.",
+      "parentUuid": "02bd793f_823f284d",
+      "revId": "71b0b64a1614d1d9523eba767bf8890307610823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
