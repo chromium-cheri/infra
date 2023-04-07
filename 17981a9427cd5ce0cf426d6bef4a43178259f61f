@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b40de7c4_f7c3a8a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-04-07T20:53:00Z",
+      "side": 1,
+      "message": "The change has been verified using LED. See the bug b/277363790 for more info.\nBut this change doesn\u0027t fix the bug: there seems to be other root causes.",
+      "revId": "17981a9427cd5ce0cf426d6bef4a43178259f61f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
