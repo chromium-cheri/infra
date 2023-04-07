@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bed16e9_8f1afdf4",
+        "filename": "infra/config/dev.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2023-04-07T23:51:35Z",
+      "side": 0,
+      "message": "I presumed nothing on dev should actually be closing trees, so removed this. Can add it back if yall want.",
+      "range": {
+        "startLine": 165,
+        "startChar": 69,
+        "endLine": 165,
+        "endChar": 88
+      },
+      "revId": "ecc2f6c0722726386c3422a93d853db46e9a908a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
