@@ -1,4 +1,4 @@
-// Copyright 2022 The Chromium OS Authors. All rights reserved.
+// Copyright 2022 The Chromium Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -44,7 +44,10 @@ func Upload(ctx context.Context, gsClient gsClient, params *Params) error {
 	if params.MaxConcurrentJobs <= 0 {
 		return errors.Reason("upload: max jobs must be positive").Err()
 	}
-	dirWriter := gs.NewDirWriter(gsClient, params.MaxConcurrentJobs)
+	// Do not retry upload files if failed.
+	// Try to upload files only once.
+	retryLimit := 0
+	dirWriter := gs.NewDirWriter(gsClient, params.MaxConcurrentJobs, retryLimit)
 	if err := dirWriter.WriteDir(ctx, params.SourceDir, lucigs.Path(params.GSURL)); err != nil {
 		return errors.Annotate(err, "upload: upload main directory").Err()
 	}
