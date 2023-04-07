@@ -7,7 +7,6 @@ package build
 import (
 	"bytes"
 	"context"
-	"errors"
 	"fmt"
 	"path/filepath"
 	"time"
@@ -82,21 +81,13 @@ func (b *Builder) runLocal(ctx context.Context, step *Step) error {
 	if err != nil {
 		return err
 	}
-	if !errors.Is(err, context.Canceled) {
-		if step.Cmd.FileTrace != nil {
-			cerr := b.checkTrace(ctx, step, dur)
-			if cerr != nil {
-				clog.Warningf(ctx, "failed to check trace %v", cerr)
-				if err == nil {
-					err = cerr
-				}
-			}
-		} else {
-			b.logLocalExec(ctx, step, dur)
+	if step.Cmd.FileTrace != nil {
+		err := b.checkTrace(ctx, step, dur)
+		if err != nil {
+			clog.Warningf(ctx, "failed to check trace %v", err)
 		}
-	}
-	if err != nil {
-		return err
+	} else {
+		b.logLocalExec(ctx, step, dur)
 	}
 	err = b.updateDeps(ctx, step)
 	if err != nil {
