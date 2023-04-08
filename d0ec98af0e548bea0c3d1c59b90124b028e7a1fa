@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b0d21c0_56e76f71",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-04-08T00:23:17Z",
+      "side": 1,
+      "message": "This mapping basically distributes supported list of target platforms across available builders: a platform should be covered by at least one builder (and it doesn\u0027t really matter which one - we just want to make sure Go cross-compilation for this target platforms succeeds; this doesn\u0027t depend much on the host OS).\n\nPlatforms are spread out across builders to parallelize work.\n\nWhen trusty and xenial builders were physically removed in some previous CL, we actually lost coverage for linux-amd64, linux-386, linux-arm64, linux-mips64, linux-mips64le. I guess no one cares (these builders are just testing packages can built, actual builds happen on infra-packager-* builders). This list was also missing many other platforms we build for (see infra-packager-linux-* builders below).\n\nLets keep only the least exotic platforms:\n\n```\n    \u0027infra-continuous-bionic-64\u0027: [\n        \u0027native:test\u0027,\n    ],\n    \u0027infra-continuous-jammy-64\u0027: [\n        \u0027linux-arm64\u0027,\n    ],\n```",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 6
+      },
+      "revId": "d0ec98af0e548bea0c3d1c59b90124b028e7a1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "430d2760_08e0cac7",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-04-08T00:23:17Z",
+      "side": 1,
+      "message": "No Linux builders here at all is concerning. It appears we do have infra-internal-continuous-bionic-64 (which is broken, but whatever). Lets add\n\n```\n   \u0027infra-internal-continuous-bionic-64\u0027: [\n       \u0027native:test\u0027,\n       \u0027linux-arm64\u0027,\n   ],\n```",
+      "range": {
+        "startLine": 87,
+        "startChar": 6,
+        "endLine": 87,
+        "endChar": 23
+      },
+      "revId": "d0ec98af0e548bea0c3d1c59b90124b028e7a1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
