@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c23658c_82122a45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-04-09T21:38:45Z",
+      "side": 1,
+      "message": "Otabek, can you please review this change?\n\nWhen we run badblocks, we need to allow adequate timeout so that RO or RW badblocks can complete. Without this change, the badblocks will complete with error due to timeout.\n\nThe timeout needs to be more than 5400, which is the assigned timeout for RW badblocks. So, the updated values add 5400 to the previous timeout values when they were too low.",
+      "revId": "55acd7c454dee11d0911a6d6adde0fcb5c0c9780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
