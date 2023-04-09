@@ -1,4 +1,4 @@
-// Copyright 2021 The Chromium OS Authors. All rights reserved.
+// Copyright 2021 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -404,28 +404,43 @@ func AuditStorageSMART(ctx context.Context, r components.Runner, storage *tlw.St
 
 // isItTimeToRunBadBlocksRO determines if it is time to run the RO
 // badblock again on this device.
-func isItTimeToRunBadBlocksRO(ctx context.Context, metrics metrics.Metrics) error {
-	// TODO(b/242584223): complete the implementation of this function using the
-	// information about when the last time RO bad-blocks was run for
-	// this device. This is captured by bug b/242584223. The default
-	// value of 'nil' returned here will cause the badblocks check to
-	// always be run. This does not have any affect on the correctness
-	// of badblocks audit, it just will execute the audit even when it
-	// is not required.
-	return nil
+func isItTimeToRunBadBlocksRO(ctx context.Context, metric metrics.Metrics, hostname string) error {
+	// RO badblocks should not be run if the previous run was done
+	// less than 6 days ago.
+	return badBlocksHelper(ctx, metric, hostname, metrics.BadBlocksROExecutionKind, 6)
 }
 
 // isItTimeToRunBadBlocksRW determines if it is time to run the RW
 // badblock again on this device.
-func isItTimeToRunBadBlocksRW(ctx context.Context, metrics metrics.Metrics) error {
-	// TODO(b/242584223): complete the implementation of this function using the
-	// information about when the last time RW bad-blocks was run for
-	// this device. This is captured by bug b/242584223. The default
-	// value of the "not-implemented" error returned here will cause
-	// the badblocks check to not be run. This will be changed once
-	// the logic to check whether it is time to execute the bad blocks
-	// is ready.
-	return errors.Reason("is it time to run bad blocks: not implemented").Err()
+func isItTimeToRunBadBlocksRW(ctx context.Context, metric metrics.Metrics, hostname string) error {
+	// RW badblocks should not be run if the previous run was done
+	// less than 60 days ago.
+	return badBlocksHelper(ctx, metric, hostname, metrics.BadBlocksRWExecutionKind, 60)
+}
+
+// badBlocksHelper determines whether it is time to execute the badblocks check.
+func badBlocksHelper(ctx context.Context, metric metrics.Metrics, hostname, metricsKind string, days int) error {
+	karteQuery := &metrics.Query{
+		Hostname:   hostname,
+		ActionKind: metricsKind,
+	}
+	queryRes, err := metric.Search(ctx, karteQuery)
+	if err != nil {
+		return errors.Annotate(err, "bad blocks helper").Err()
+	}
+	if len(queryRes.Actions) == 0 {
+		// If no records for a previous badblock execution are
+		// detected, we need to allow execution.
+		log.Debugf(ctx, "bad blocks helper: No match of the metrics kind %q found in karte.", metricsKind)
+		return nil
+	}
+	mostRecentExecutionTime := queryRes.Actions[len(queryRes.Actions)-1].StartTime
+	now := time.Now()
+	nextExecutionTime := mostRecentExecutionTime.AddDate(0, 0, days)
+	if now.After(nextExecutionTime) {
+		return nil
+	}
+	return errors.Reason("bad blocks helper: it is not yet time to execute badblocks.").Err()
 }
 
 // AuditMode represents the type of audit mode.
@@ -454,13 +469,17 @@ var badBlockCommands = map[AuditMode]string{
 }
 
 // runBadBlocksCheck executes the badblocks check on device.
-func runBadBlocksCheck(ctx context.Context, run components.Runner, timeout time.Duration, mainStorage string, badBlocksMode AuditMode) (string, error) {
-	if badBlockCommands[badBlocksMode] == "" {
-		return "", errors.Reason("run bad blocks check: unknown badblocks mode %q", badBlocksMode).Err()
+func runBadBlocksCheck(ctx context.Context, mainStorage string, bbArgs *BadBlocksArgs) (string, error) {
+	if badBlockCommands[bbArgs.AuditMode] == "" {
+		return "", errors.Reason("run bad blocks check: unknown badblocks mode %q", bbArgs.AuditMode).Err()
 	}
-	badBlocksCmd := fmt.Sprintf(badBlockCommands[badBlocksMode], mainStorage)
-	log.Debugf(ctx, "Run Bad Blocks Check: executing command %q", badBlocksCmd)
-	cmdResult, err := run(ctx, timeout, badBlocksCmd)
+	badBlocksCmd := fmt.Sprintf(badBlockCommands[bbArgs.AuditMode], mainStorage)
+	timeout := bbArgs.TimeoutRO
+	if bbArgs.AuditMode == auditModeRW {
+		timeout = bbArgs.TimeoutRW
+	}
+	log.Debugf(ctx, "Run Bad Blocks Check: executing command %q with timeout : %d", badBlocksCmd, timeout)
+	cmdResult, err := bbArgs.Run(ctx, timeout, badBlocksCmd)
 	if err != nil {
 		return "", errors.Annotate(err, "run bad blocks check").Err()
 	}
@@ -470,6 +489,9 @@ func runBadBlocksCheck(ctx context.Context, run components.Runner, timeout time.
 		log.Debugf(ctx, "Run Bad Blocks Check: non-empty result of badblocks command is %q", badBlocksCmd)
 		return cmdResult, errors.Reason("run bad blocks check: badblocks output is non empty: %q", cmdResult).Err()
 	}
+	// Creating a metric is sufficient to create a record about this
+	// invocation of the badblocks.
+	bbArgs.NewMetric(bbArgs.BadBlocksExecutionKind)
 	return "", nil
 }
 
@@ -485,13 +507,15 @@ var auditModes = map[AuditMode]bool{
 // BadBlocksArgs collects together all the parameters that are
 // applicable for bad blocks execution.
 type BadBlocksArgs struct {
-	AuditMode AuditMode
-	Run       components.Runner
-	Storage   *tlw.Storage
-	Dut       *tlw.Dut
-	Metrics   metrics.Metrics
-	TimeoutRW time.Duration
-	TimeoutRO time.Duration
+	AuditMode              AuditMode
+	Run                    components.Runner
+	Storage                *tlw.Storage
+	Dut                    *tlw.Dut
+	Metrics                metrics.Metrics
+	TimeoutRW              time.Duration
+	TimeoutRO              time.Duration
+	NewMetric              func(kind string) *metrics.Action
+	BadBlocksExecutionKind string
 }
 
 // CheckBadblocks executes the bad-blocks check on the storage device.
@@ -514,8 +538,10 @@ func CheckBadblocks(ctx context.Context, bbArgs *BadBlocksArgs) error {
 	case auditModeAuto:
 		// The mode "auto" means that we will determine the
 		// appropriate mode for badblocks ourselves.
-		if err := isItTimeToRunBadBlocksRO(ctx, bbArgs.Metrics); err == nil {
+		if err := isItTimeToRunBadBlocksRO(ctx, bbArgs.Metrics, bbArgs.Dut.Name); err == nil {
+			log.Debugf(ctx, "Check Bad Blocks: it is time to run RO badblocks")
 			bbArgs.AuditMode = auditModeRO
+			bbArgs.BadBlocksExecutionKind = metrics.BadBlocksROExecutionKind
 		} else {
 			log.Debugf(ctx, "Check Bad Blocks: error while checking if it is time to run RO badblocks (non-critical): %s.", err)
 		}
@@ -523,8 +549,10 @@ func CheckBadblocks(ctx context.Context, bbArgs *BadBlocksArgs) error {
 		// setting it to "ro" above. This is intentional. The "rw"
 		// badblocks is a stronger check, and if it is the right time
 		// for it, it will supercede any "ro" checks.
-		if err := isItTimeToRunBadBlocksRW(ctx, bbArgs.Metrics); err == nil {
+		if err := isItTimeToRunBadBlocksRW(ctx, bbArgs.Metrics, bbArgs.Dut.Name); err == nil {
+			log.Debugf(ctx, "Check Bad Blocks: it is time to run RW badblocks")
 			bbArgs.AuditMode = auditModeRW
+			bbArgs.BadBlocksExecutionKind = metrics.BadBlocksRWExecutionKind
 		} else {
 			log.Debugf(ctx, "Check Bad Blocks: error while checking if it is time to run RW badblocks (non-critical): %s.", err)
 		}
@@ -551,7 +579,7 @@ func CheckBadblocks(ctx context.Context, bbArgs *BadBlocksArgs) error {
 		log.Debugf(ctx, "Check Bad Blocks: not booted from USB device, RW badblocks on main storage cannot be done even if selected (non-critical).")
 	}
 	if usbBootErr == nil && bbArgs.AuditMode == auditModeRW {
-		if out, err := runBadBlocksCheck(ctx, bbArgs.Run, bbArgs.TimeoutRW, mainStorage, bbArgs.AuditMode); err != nil {
+		if out, err := runBadBlocksCheck(ctx, mainStorage, bbArgs); err != nil {
 			if out != "" {
 				if execs.SSHErrorInternal.In(err) {
 					log.Debugf(ctx, "Check Bad Blocks: RW bad blocks check command returned a negative error code, not setting needs replacement state for storage device.")
@@ -569,7 +597,7 @@ func CheckBadblocks(ctx context.Context, bbArgs *BadBlocksArgs) error {
 		// audit, it will only avoid any unnecessary execution.
 	}
 	if bbArgs.AuditMode == auditModeRO {
-		if out, err := runBadBlocksCheck(ctx, bbArgs.Run, bbArgs.TimeoutRO, mainStorage, bbArgs.AuditMode); err != nil {
+		if out, err := runBadBlocksCheck(ctx, mainStorage, bbArgs); err != nil {
 			if out != "" {
 				if execs.SSHErrorInternal.In(err) {
 					log.Debugf(ctx, "Check Bad Blocks: RO bad blocks check command returned a negative error code, not setting needs replacement state for storage device.")
