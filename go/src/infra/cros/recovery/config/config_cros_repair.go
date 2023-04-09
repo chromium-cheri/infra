@@ -2455,7 +2455,7 @@ func crosRepairActions() map[string]*Action {
 				"custom_command_timeout:60",
 				"custom_commands:chromeos-firemwareupdate --mode=recovery",
 			},
-			ExecTimeout: &durationpb.Duration{Seconds: 1000},
+			ExecTimeout: &durationpb.Duration{Seconds: 6400},
 			RunControl:  RunControl_ALWAYS_RUN,
 		},
 		"Restore FW and reset GBB flags from USB drive": {
@@ -2473,7 +2473,7 @@ func crosRepairActions() map[string]*Action {
 				"custom_command_timeout:60",
 				"custom_commands:/usr/share/vboot/bin/set_gbb_flags.sh 0 ## chromeos-firemwareupdate --mode=recovery",
 			},
-			ExecTimeout: &durationpb.Duration{Seconds: 1000},
+			ExecTimeout: &durationpb.Duration{Seconds: 6400},
 			RunControl:  RunControl_ALWAYS_RUN,
 		},
 		"Restore from TPM 0x54 error": {
@@ -2491,7 +2491,7 @@ func crosRepairActions() map[string]*Action {
 				"custom_command_timeout:60",
 				"custom_commands:tpm_manager_client status ## tpm_manager_client take_ownership ## cryptohome --action=remove_firmware_management_parameters",
 			},
-			ExecTimeout: &durationpb.Duration{Seconds: 1000},
+			ExecTimeout: &durationpb.Duration{Seconds: 6400},
 			RunControl:  RunControl_ALWAYS_RUN,
 		},
 		"Boot DUT from USB in DEV mode": {
