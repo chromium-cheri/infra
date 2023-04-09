@@ -402,6 +402,13 @@ func AuditStorageSMART(ctx context.Context, r components.Runner, storage *tlw.St
 	}
 }
 
+const (
+	// Karte metrics type for recording execution of RO badblocks.
+	dutStorageRO = "dut_storage_ro"
+	// Karte metrics type for recording execution of RW badblocks.
+	dutStorageRW = "dut_storage_rw"
+)
+
 // isItTimeToRunBadBlocksRO determines if it is time to run the RO
 // badblock again on this device.
 func isItTimeToRunBadBlocksRO(ctx context.Context, metric metrics.Metrics, hostname string) error {
