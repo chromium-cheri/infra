@@ -9,22 +9,27 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"regexp"
+	"strconv"
 	"strings"
 
 	"infra/cros/internal/cmd"
+	"infra/cros/internal/gerrit"
 	bb "infra/cros/lib/buildbucket"
 
 	"github.com/maruel/subcommands"
+	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/common/errors"
 )
 
-func GetCmdRelease() *subcommands.Command {
+func GetCmdRelease(authOpts auth.Options) *subcommands.Command {
 	return &subcommands.Command{
 		UsageLine: "release [flags]",
 		ShortDesc: "Run a release builder.",
 		CommandRun: func() subcommands.CommandRun {
 			c := &releaseRun{}
 			c.tryRunBase.cmdRunner = cmd.RealCommandRunner{}
+			c.createGerritClient(authOpts)
 			c.addDryrunFlag()
 			c.addBranchFlag("main")
 			c.addProductionFlag()
@@ -40,6 +45,62 @@ func GetCmdRelease() *subcommands.Command {
 			return c
 		},
 	}
+}
+
+func alignPatches(ctx context.Context, client gerrit.Client, patches []string) ([]string, error) {
+	hostMap := map[string]string{
+		"c": "https://chromium-review.googlesource.com",
+		"i": "https://chrome-internal-review.googlesource.com",
+	}
+	patchSpec := regexp.MustCompile(`^crrev\.com\/([ci])\/(\d{7,8})$`)
+	var patchesAligned []string
+	var host string
+	parentDependentMap := make(map[string]map[int][]int)
+	parentDependentMapOriginal := make(map[string]map[int][]int)
+	for key := range hostMap {
+		parentDependentMap[key] = make(map[int][]int)
+		parentDependentMapOriginal[key] = make(map[int][]int)
+	}
+	for _, patch := range patches {
+		regexMatch := patchSpec.FindStringSubmatch(patch)
+		host = hostMap[regexMatch[1]]
+		changeNumber, _ := strconv.Atoi(regexMatch[2])
+		relatedChanges, err := client.GetRelatedChanges(ctx, host, changeNumber)
+		if err != nil {
+			return []string{}, err
+		}
+		numberOfRelatedChanges := len(relatedChanges)
+		if numberOfRelatedChanges == 0 {
+			if _, ok := parentDependentMap[regexMatch[1]][changeNumber]; !ok {
+				parentDependentMap[regexMatch[1]][changeNumber] = []int{changeNumber}
+				patchesAligned = append(patchesAligned, fmt.Sprintf("crrev.com/%s/%d", regexMatch[1], changeNumber))
+			}
+		} else {
+			parentChange := relatedChanges[0].ChangeNumber
+			if _, ok := parentDependentMap[regexMatch[1]][parentChange]; !ok {
+				parentDependentMap[regexMatch[1]][parentChange] = make([]int, numberOfRelatedChanges)
+				parentDependentMapOriginal[regexMatch[1]][parentChange] = make([]int, numberOfRelatedChanges)
+				for index, relatedChange := range relatedChanges {
+					parentDependentMap[regexMatch[1]][parentChange][index] = relatedChange.ChangeNumber
+					parentDependentMapOriginal[regexMatch[1]][parentChange][index] = relatedChange.ChangeNumber
+				}
+			}
+			changesToAdd := parentDependentMap[regexMatch[1]][parentChange]
+			for index, change := range changesToAdd {
+				if (parentDependentMapOriginal[regexMatch[1]][parentChange][index] == changeNumber) && (change == -1) {
+					break
+				}
+				if change != -1 {
+					patchesAligned = append(patchesAligned, fmt.Sprintf("crrev.com/%s/%d", regexMatch[1], change))
+					changesToAdd[index] = -1
+					if change == changeNumber {
+						break
+					}
+				}
+			}
+		}
+	}
+	return patchesAligned, nil
 }
 
 // releaseRun tracks relevant info for a given `try release` run.
@@ -147,11 +208,16 @@ func (r *releaseRun) Run(_ subcommands.Application, _ []string, _ subcommands.En
 		// If gerrit patches are set, the orchestrator by default will try to do
 		// build planning, which is meaningless for release builds and drops
 		// all children. This property skips pruning.
+		patchListBBArgs, err := alignPatches(ctx, r.gerritClient, r.patches)
+		if err != nil {
+			r.LogErr(err.Error())
+			return CmdError
+		}
 		if err := bb.SetProperty(propsStruct, "$chromeos/build_plan.disable_build_plan_pruning", true); err != nil {
 			r.LogErr(err.Error())
 			return CmdError
 		}
-		r.bbAddArgs = append(r.bbAddArgs, patchListToBBAddArgs(r.patches)...)
+		r.bbAddArgs = append(r.bbAddArgs, patchListToBBAddArgs(patchListBBArgs)...)
 	}
 
 	if r.useProdTests {

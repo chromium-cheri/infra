@@ -4,14 +4,17 @@
 package try
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"os"
 	"reflect"
+	"strings"
 	"testing"
 
 	"infra/cros/internal/assert"
 	"infra/cros/internal/cmd"
+	"infra/cros/internal/gerrit"
 	bb "infra/cros/lib/buildbucket"
 )
 
@@ -340,5 +343,160 @@ func TestRun_patches(t *testing.T) {
 		skipPaygen:   false,
 		expectedOrch: "staging-release-R106.15054.B-orchestrator",
 		patches:      []string{"crrev.com/c/1234567"},
+	})
+}
+
+func TestAlignPatches(t *testing.T) {
+	emptyChain := []gerrit.Change{}
+	externalChain := []gerrit.Change{
+		{ChangeNumber: 4279218},
+		{ChangeNumber: 4279217},
+		{ChangeNumber: 4279216},
+		{ChangeNumber: 4279215},
+		{ChangeNumber: 4279214},
+		{ChangeNumber: 4279213},
+		{ChangeNumber: 4279212},
+		{ChangeNumber: 4279211},
+		{ChangeNumber: 4279210},
+	}
+	internalChain := []gerrit.Change{
+		{ChangeNumber: 5279218},
+		{ChangeNumber: 5279217},
+		{ChangeNumber: 5279216},
+		{ChangeNumber: 5279215},
+		{ChangeNumber: 5279214},
+		{ChangeNumber: 5279213},
+		{ChangeNumber: 5279212},
+		{ChangeNumber: 5279211},
+		{ChangeNumber: 5279210},
+	}
+	externalChangeMap := map[int][]gerrit.Change{
+		4279218: externalChain,
+		4279216: externalChain,
+		4279211: externalChain,
+		4279210: externalChain,
+		4273260: emptyChain,
+	}
+	internalChangeMap := map[int][]gerrit.Change{
+		5279218: internalChain,
+		5279216: internalChain,
+		5279211: internalChain,
+		5279210: internalChain,
+		5273260: emptyChain,
+	}
+	patchChains := map[string]map[int][]gerrit.Change{
+		"https://chromium-review.googlesource.com":        externalChangeMap,
+		"https://chrome-internal-review.googlesource.com": internalChangeMap,
+	}
+	mockClient := &gerrit.MockClient{
+		T:                      t,
+		ExpectedRelatedChanges: patchChains,
+	}
+	ctx := context.Background()
+	t.Run("GetRelated error", func(t *testing.T) {
+		t.Parallel()
+		// single entry patchlist with non-existent change
+		patchesAligned, err := alignPatches(ctx, mockClient, []string{"crrev.com/i/5273269"})
+		assert.NonNilError(t, err)
+		assert.IntsEqual(t, 0, len(patchesAligned))
+		// patchlist with single non-existent change
+		patchesAligned, err = alignPatches(ctx, mockClient, []string{"crrev.com/i/5279210", "crrev.com/i/5273269"})
+		assert.NonNilError(t, err)
+		assert.IntsEqual(t, 0, len(patchesAligned))
+	})
+	t.Run("GetRelated empty list", func(t *testing.T) {
+		t.Parallel()
+		// patch with no related changes
+		patchesAligned, err := alignPatches(ctx, mockClient, []string{"crrev.com/c/4273260"})
+		assert.NilError(t, err)
+		assert.IntsEqual(t, 1, len(patchesAligned))
+		assert.StringArrsEqual(t, []string{"crrev.com/c/4273260"}, patchesAligned)
+		// internal and external changes with no related changes - ordering is maitained because of no related changes
+		patchesAligned, _ = alignPatches(ctx, mockClient, []string{"crrev.com/c/4273260", "crrev.com/i/5273260"})
+		assert.IntsEqual(t, 2, len(patchesAligned))
+		assert.StringArrsEqual(t, []string{"crrev.com/c/4273260", "crrev.com/i/5273260"}, patchesAligned)
+	})
+	t.Run("CrosTry duplicate input", func(t *testing.T) {
+		t.Parallel()
+		// duplicates are not duplicated
+		patchesAligned, _ := alignPatches(ctx, mockClient, []string{"crrev.com/c/4273260", "crrev.com/i/5273260", "crrev.com/c/4273260"})
+		assert.IntsEqual(t, 2, len(patchesAligned))
+		assert.StringArrsEqual(t, []string{"crrev.com/c/4273260", "crrev.com/i/5273260"}, patchesAligned)
+		patchesAligned, _ = alignPatches(ctx, mockClient, []string{"crrev.com/i/5279216", "crrev.com/i/5279218", "crrev.com/i/5279216"})
+		assert.IntsEqual(t, 3, len(patchesAligned))
+		for index := 0; index < 3; index++ {
+			assert.StringsEqual(t, fmt.Sprintf("crrev.com/i/%d", internalChain[index].ChangeNumber), patchesAligned[index])
+		}
+	})
+	t.Run("CrosTry single patch", func(t *testing.T) {
+		t.Parallel()
+		// top of the chain
+		patchesAligned, _ := alignPatches(ctx, mockClient, []string{"crrev.com/i/5279218"})
+		assert.StringArrsEqual(t, []string{"crrev.com/i/5279218"}, patchesAligned)
+		// last of the chain
+		patchesAligned, _ = alignPatches(ctx, mockClient, []string{"crrev.com/i/5279210"})
+		assert.IntsEqual(t, len(internalChain), len(patchesAligned))
+		for index, change := range internalChain {
+			assert.StringsEqual(t, fmt.Sprintf("crrev.com/i/%d", change.ChangeNumber), patchesAligned[index])
+		}
+		// 3rd in chain
+		patchesAligned, _ = alignPatches(ctx, mockClient, []string{"crrev.com/i/5279216"})
+		assert.IntsEqual(t, 3, len(patchesAligned))
+		for index := 0; index < 3; index++ {
+			assert.StringsEqual(t, fmt.Sprintf("crrev.com/i/%d", internalChain[index].ChangeNumber), patchesAligned[index])
+		}
+	})
+	t.Run("CrosTry multiple patches", func(t *testing.T) {
+		t.Parallel()
+		// 3rd in chain and top
+		patchesAligned, _ := alignPatches(ctx, mockClient, []string{"crrev.com/i/5279216", "crrev.com/i/5279218"})
+		assert.IntsEqual(t, 3, len(patchesAligned))
+		for index := 0; index < 3; index++ {
+			assert.StringsEqual(t, fmt.Sprintf("crrev.com/i/%d", internalChain[index].ChangeNumber), patchesAligned[index])
+		}
+		// 3rd in chain and 1 before last
+		patchesAligned, _ = alignPatches(ctx, mockClient, []string{"crrev.com/i/5279216", "crrev.com/i/5279211"})
+		assert.IntsEqual(t, 8, len(patchesAligned))
+		for index := 0; index < 8; index++ {
+			assert.StringsEqual(t, fmt.Sprintf("crrev.com/i/%d", internalChain[index].ChangeNumber), patchesAligned[index])
+		}
+		// patch ordering when aligned
+		patchesAligned, _ = alignPatches(ctx, mockClient, []string{"crrev.com/i/5279216", "crrev.com/c/4279211", "crrev.com/c/4273260", "crrev.com/i/5273260", "crrev.com/i/5279211"})
+		assert.IntsEqual(t, 18, len(patchesAligned))
+		expectedFromInternal := make(map[string]int)
+		expectedFromExternal := make(map[string]int)
+		for index := 0; index < 8; index++ {
+			expectedFromInternal[fmt.Sprintf("crrev.com/i/%d", internalChain[index].ChangeNumber)] = index
+			expectedFromExternal[fmt.Sprintf("crrev.com/c/%d", externalChain[index].ChangeNumber)] = index
+		}
+		lastInternalVisited := 0
+		lastExternalVisited := 0
+		var expectSingleInternal bool
+		var expectSingleExternal bool
+		for _, patch := range patchesAligned {
+			if patch == "crrev.com/i/5273260" {
+				expectSingleInternal = true
+				continue
+			}
+			if patch == "crrev.com/c/4273260" {
+				expectSingleExternal = true
+				continue
+			}
+			if strings.Contains(patch, "crrev.com/i/") {
+				if expectedFromInternal[patch] < lastInternalVisited {
+					t.Errorf("Unexpected order for patch %s", patch)
+				} else {
+					lastInternalVisited = expectedFromInternal[patch]
+				}
+			} else {
+				if expectedFromExternal[patch] < lastExternalVisited {
+					t.Errorf("Unexpected order for patch %s", patch)
+				} else {
+					lastExternalVisited = expectedFromExternal[patch]
+				}
+			}
+		}
+		assert.Assert(t, expectSingleInternal)
+		assert.Assert(t, expectSingleExternal)
 	})
 }
