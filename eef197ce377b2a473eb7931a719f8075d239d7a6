@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "010a78cd_b3d7fa56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-04-09T21:37:41Z",
+      "side": 1,
+      "message": "Otabek, can you please review this change?\n\nWhen we run badblocks, we need to allow adequate timeout so that RO or RW badblocks can complete. Without this change, the badblocks will complete with error due to timeout (which is 1 minute by default).\n\nThe timeout needs to be more than 5400, which is the assigned timeout for RW badblocks. \n\nThis has been manually tested using mallet.",
+      "revId": "eef197ce377b2a473eb7931a719f8075d239d7a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
