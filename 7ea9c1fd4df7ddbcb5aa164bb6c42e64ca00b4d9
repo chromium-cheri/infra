@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2198de8_33091264",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-04-10T20:39:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d32bd401_7c97f065",
+      "range": {
+        "startLine": 422,
+        "startChar": 5,
+        "endLine": 422,
+        "endChar": 20
+      },
+      "revId": "7ea9c1fd4df7ddbcb5aa164bb6c42e64ca00b4d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f523c50a_d221a345",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-10T18:54:16Z",
       "side": 1,
       "message": "please set limit for faster search (probably 1)",
+      "range": {
+        "startLine": 423,
+        "startChar": 15,
+        "endLine": 423,
+        "endChar": 30
+      },
+      "revId": "7ea9c1fd4df7ddbcb5aa164bb6c42e64ca00b4d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "621a0659_78093aed",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-04-10T20:39:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f523c50a_d221a345",
       "range": {
         "startLine": 423,
         "startChar": 15,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7f92b10_9d20b588",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-04-10T20:39:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e010e7b_714ea2d9",
+      "range": {
+        "startLine": 492,
+        "startChar": 1,
+        "endLine": 494,
+        "endChar": 48
+      },
+      "revId": "7ea9c1fd4df7ddbcb5aa164bb6c42e64ca00b4d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ca59f4a_fd512a00",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-04-10T18:54:16Z",
       "side": 1,
       "message": "wonder if we need to remember it here if we still have logic to detect the command and what we do for ro and rw in the functions. maybe just keep the logic allocated in place when we use it only?",
+      "range": {
+        "startLine": 518,
+        "startChar": 1,
+        "endLine": 518,
+        "endChar": 30
+      },
+      "revId": "7ea9c1fd4df7ddbcb5aa164bb6c42e64ca00b4d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc419c41_2a906967",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-04-10T20:39:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ca59f4a_fd512a00",
       "range": {
         "startLine": 518,
         "startChar": 1,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b19027b4_0033e6d1",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-04-10T20:39:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47e5b0ef_b969a501",
+      "range": {
+        "startLine": 525,
+        "startChar": 1,
+        "endLine": 527,
+        "endChar": 2
+      },
+      "revId": "7ea9c1fd4df7ddbcb5aa164bb6c42e64ca00b4d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e2c40ee_0f6b9f2a",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-04-10T18:54:16Z",
       "side": 1,
       "message": "please do return nil if ro and RW is not ready to run.",
+      "range": {
+        "startLine": 538,
+        "startChar": 6,
+        "endLine": 538,
+        "endChar": 19
+      },
+      "revId": "7ea9c1fd4df7ddbcb5aa164bb6c42e64ca00b4d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17d22071_45ad74d4",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-04-10T20:39:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e2c40ee_0f6b9f2a",
       "range": {
         "startLine": 538,
         "startChar": 6,
