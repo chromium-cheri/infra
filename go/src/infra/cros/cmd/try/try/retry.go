@@ -161,6 +161,52 @@ type buildInfo struct {
 	signingSummary map[string]string
 }
 
+// getRetryBBID will return the BBID of the retry build for the given BBID or
+// just the BBID if no retry exists.
+func (r *retryRun) getRetryBBID(ctx context.Context, bbid string) (string, error) {
+	buildData, err := r.bbClient.GetBuild(ctx, bbid)
+	if err != nil {
+		return "", err
+	}
+
+	builder := buildData.GetBuilder()
+	builderName := fmt.Sprintf("%s/%s/%s", builder.GetProject(), builder.GetBucket(), builder.GetBuilder())
+
+	r.LogOut("Checking for previous retries...\n")
+	builds, err := r.bbClient.ListBuilds(ctx, builderName)
+	if err != nil {
+		return "", err
+	}
+
+	for {
+		var retryBuild string
+
+		r.LogOut("Checking for previous retries for %s (%s)...\n", bbid, builderName)
+		// Scan through all builds with the given name (there's no way to query by
+		// input property). Builds are returned ordered by time so we should be good.
+		for _, build := range builds {
+			inputProps := build.GetInput().GetProperties().AsMap()
+			if retryBBID, ok := bb.GetProp(inputProps, "$chromeos/checkpoint.original_build_bbid"); ok {
+				buildBBID := fmt.Sprintf("%v", build.GetId())
+				if retryBBID.(string) == bbid {
+					if retryBuild != "" {
+						return "", fmt.Errorf("Found multiple retries (%s, %s) for build %s. "+
+							"This should never happen, the build is likely corrupted. Please file a go/cros-rbs-bug.",
+							retryBuild, buildBBID, bbid)
+					}
+					retryBuild = buildBBID
+				}
+			}
+		}
+
+		if retryBuild == "" {
+			return bbid, nil
+		}
+		r.LogOut("Found retry %s.\n", retryBuild)
+		bbid = retryBuild
+	}
+}
+
 // getChildBuildInfo gets information about child builders. The map keys are the
 // builder name.
 func (r *retryRun) getChildBuildInfo(ctx context.Context, parentBuildOutputProps *structpb.Struct) (map[string]buildInfo, error) {
@@ -180,6 +226,19 @@ func (r *retryRun) getChildBuildInfo(ctx context.Context, parentBuildOutputProps
 		originalBuildInputProps := buildData.GetInput().GetProperties()
 		if originalBuildInputProps.AsMap()["recipe"] != "build_release" {
 			continue
+		}
+
+		// If the build wasn't successful, get the last build in retry chain.
+		if buildData.GetStatus() != bbpb.Status_SUCCESS {
+			bbid, err = r.getRetryBBID(ctx, v.(string))
+			if err != nil {
+				return nil, err
+			}
+			buildData, err = r.bbClient.GetBuild(ctx, bbid)
+			if err != nil {
+				return nil, errors.Annotate(err, "Could not get output props for %s", bbid).Err()
+			}
+			originalBuildInputProps = buildData.GetInput().GetProperties()
 		}
 		originalBuildOutputProps := buildData.GetOutput().GetProperties()
 
@@ -438,6 +497,18 @@ func (r *retryRun) innerRun() (string, int) {
 		r.LogErr(err.Error())
 		return "", ret
 	}
+
+	// Find the end of the retry chain.
+	var err error
+	retryBBID, err := r.getRetryBBID(ctx, r.originalBBID)
+	if err != nil {
+		r.LogErr(err.Error())
+		return "", CmdError
+	}
+	if retryBBID != r.originalBBID {
+		r.LogOut("Found retry build %s for build %s, retrying that instead.", retryBBID, r.originalBBID)
+	}
+	r.originalBBID = retryBBID
 
 	buildData, err := r.bbClient.GetBuild(ctx, r.originalBBID)
 	if err != nil {
