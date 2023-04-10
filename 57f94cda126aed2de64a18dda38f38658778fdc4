@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6530792d_5ace02cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-04-10T15:25:14Z",
+      "side": 1,
+      "message": "This is to fix an oversight of https://crrev.com/c/4403900 to run docker login again right before docker pull cros-publish",
+      "revId": "57f94cda126aed2de64a18dda38f38658778fdc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
