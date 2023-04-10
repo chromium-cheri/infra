@@ -51,6 +51,24 @@
       "parentUuid": "2fc76f1f_96631e34",
       "revId": "125c6aac0de0d099630e38906b03a0b9dd52281e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d668e67d_5aa8fd3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-04-10T20:50:04Z",
+      "side": 1,
+      "message": "I mean these code are just doing static analysis without having to build the source.",
+      "parentUuid": "bff039a9_8781bdbf",
+      "revId": "125c6aac0de0d099630e38906b03a0b9dd52281e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
