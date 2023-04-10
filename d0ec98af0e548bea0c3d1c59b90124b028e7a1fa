@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a544f985_7cba815f",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2023-04-10T20:30:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b0d21c0_56e76f71",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 6
+      },
+      "revId": "d0ec98af0e548bea0c3d1c59b90124b028e7a1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "430d2760_08e0cac7",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-08T00:23:17Z",
       "side": 1,
       "message": "No Linux builders here at all is concerning. It appears we do have infra-internal-continuous-bionic-64 (which is broken, but whatever). Lets add\n\n```\n   \u0027infra-internal-continuous-bionic-64\u0027: [\n       \u0027native:test\u0027,\n       \u0027linux-arm64\u0027,\n   ],\n```",
+      "range": {
+        "startLine": 87,
+        "startChar": 6,
+        "endLine": 87,
+        "endChar": 23
+      },
+      "revId": "d0ec98af0e548bea0c3d1c59b90124b028e7a1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bfb2404_ff14e1d0",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2023-04-10T20:30:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "430d2760_08e0cac7",
       "range": {
         "startLine": 87,
         "startChar": 6,
