@@ -33,6 +33,24 @@
       "message": "I don\u0027t have any context on this: however wrt paths, I generally recommend switching to absolute paths as early as possible in the stack, and (if necessary) converting back to relative paths as late as possible.",
       "revId": "125c6aac0de0d099630e38906b03a0b9dd52281e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bff039a9_8781bdbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-04-10T20:49:19Z",
+      "side": 1,
+      "message": "Noted. This is just a quick fix where absolute path is used when relative path should be used. And I hope one day, these code will be moved to AyeAye so that we can kill Tricium",
+      "parentUuid": "2fc76f1f_96631e34",
+      "revId": "125c6aac0de0d099630e38906b03a0b9dd52281e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
