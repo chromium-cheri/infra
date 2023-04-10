@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c0ccbb0_3ad6a598",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-04-10T18:07:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08347873_e09f31c1",
+      "range": {
+        "startLine": 196,
+        "startChar": 29,
+        "endLine": 196,
+        "endChar": 34
+      },
+      "revId": "2ac4738e24c48344c6d98c199d43b3d2975e418d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fea4abc_d564e3bf",
