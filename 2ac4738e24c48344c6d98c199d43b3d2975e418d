@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "127ce9d4_2e45e380",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-10T18:09:34Z",
+      "side": 1,
+      "message": "removed the line as previous line describe the reason.",
+      "parentUuid": "8fea4abc_d564e3bf",
+      "range": {
+        "startLine": 197,
+        "startChar": 4,
+        "endLine": 197,
+        "endChar": 77
+      },
+      "revId": "2ac4738e24c48344c6d98c199d43b3d2975e418d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "269efdb2_46e5f767",
@@ -108,6 +132,54 @@
       "writtenOn": "2023-04-10T18:07:36Z",
       "side": 1,
       "message": "writing -\u003e written",
+      "range": {
+        "startLine": 202,
+        "startChar": 60,
+        "endLine": 202,
+        "endChar": 67
+      },
+      "revId": "2ac4738e24c48344c6d98c199d43b3d2975e418d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "145ff4a0_bd583793",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-10T18:09:34Z",
+      "side": 1,
+      "message": "removed as above comment describe it.",
+      "parentUuid": "269efdb2_46e5f767",
+      "range": {
+        "startLine": 202,
+        "startChar": 4,
+        "endLine": 202,
+        "endChar": 7
+      },
+      "revId": "2ac4738e24c48344c6d98c199d43b3d2975e418d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aeb76af_3177037f",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-10T18:09:34Z",
+      "side": 1,
+      "message": "removed as above comment describe it.",
+      "parentUuid": "fc11e33a_c6b204ac",
       "range": {
         "startLine": 202,
         "startChar": 60,
