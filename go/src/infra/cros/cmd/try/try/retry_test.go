@@ -403,6 +403,129 @@ func TestRetry_childBuilder_failedNoRetrySummary(t *testing.T) {
 }
 
 const (
+	retryOriginalBuildJSON = `{
+		"id": "8794230068334833058",
+		"builder": {
+			"project": "chromeos",
+			"bucket": "staging",
+			"builder": "staging-zork-release-main"
+		},
+		"status": "FAILURE",
+		"input": {
+			"properties": {
+				"recipe": "build_release",
+				"input_prop": 102
+			}
+		},
+		"output": {
+			"properties": {
+				"retry_summary": {
+					"DEBUG_SYMBOLS": "FAILURE",
+					"PUSH_IMAGES": "SUCCESS",
+					"STAGE_ARTIFACTS": "SUCCESS"
+				}
+			}
+		}
+	}`
+
+	retryJSON = `{
+		"id": "8794230068334833059",
+		"builder": {
+			"project": "chromeos",
+			"bucket": "staging",
+			"builder": "staging-zork-release-main"
+		},
+		"status": "FAILURE",
+		"input": {
+			"properties": {
+				"recipe": "build_release",
+				"input_prop": 102,
+				"$chromeos/checkpoint": {
+					"retry": true,
+					"original_build_bbid": "8794230068334833058"
+				}
+			}
+		},
+		"output": {
+			"properties": {
+				"retry_summary": {
+					"COLLECT_SIGNING": "FAILURE",
+					"DEBUG_SYMBOLS": "SUCCESS",
+					"PUSH_IMAGES": "SUCCESS",
+					"STAGE_ARTIFACTS": "SUCCESS"
+				}
+			}
+		}
+	}`
+)
+
+func TestRetry_childBuilder_previousRetries(t *testing.T) {
+	t.Parallel()
+
+	propsFile, err := os.CreateTemp("", "input_props")
+	defer os.Remove(propsFile.Name())
+	assert.NilError(t, err)
+
+	originalBBID := "8794230068334833058"
+	previousRetryBBID := "8794230068334833059"
+	f := &cmd.FakeCommandRunnerMulti{
+		CommandRunners: []cmd.FakeCommandRunner{
+			bb.FakeAuthInfoRunner("bb", 0),
+			bb.FakeAuthInfoRunner("led", 0),
+			{
+				ExpectedCmd: []string{
+					"led", "auth-info",
+				},
+				Stdout: "Logged in as sundar@google.com.\n\nOAuth token details:\n...",
+			},
+			{
+				ExpectedCmd: []string{"bb", "get", originalBBID, "-p", "-json"},
+				Stdout:      stripNewlines(retryOriginalBuildJSON),
+			},
+			{
+				ExpectedCmd: []string{"bb", "ls", "chromeos/staging/staging-zork-release-main", "-p", "-json"},
+				Stdout:      stripNewlines(retryOriginalBuildJSON) + "\n" + stripNewlines(retryJSON),
+			},
+			{
+				ExpectedCmd: []string{"bb", "get", previousRetryBBID, "-p", "-json"},
+				Stdout:      stripNewlines(retryJSON),
+			},
+		},
+	}
+	expectedBuilder := "chromeos/staging/staging-zork-release-main"
+	expectedAddCmd := []string{"bb", "add", expectedBuilder}
+	expectedAddCmd = append(expectedAddCmd, "-t", "tryjob-launcher:sundar@google.com")
+	expectedAddCmd = append(expectedAddCmd, "-p", fmt.Sprintf("@%s", propsFile.Name()))
+
+	f.CommandRunners = append(f.CommandRunners,
+		cmd.FakeCommandRunner{
+			ExpectedCmd: expectedAddCmd,
+			Stdout:      bbAddOutput("123"),
+		},
+	)
+
+	r := retryRun{
+		propsFile:    propsFile,
+		originalBBID: originalBBID,
+		tryRunBase: tryRunBase{
+			cmdRunner: f,
+		},
+	}
+	ret := r.Run(nil, nil, nil)
+	assert.IntsEqual(t, ret, Success)
+
+	properties, err := bb.ReadStructFromFile(propsFile.Name())
+	assert.NilError(t, err)
+
+	checkpointProps := properties.GetFields()["$chromeos/checkpoint"].GetStructValue()
+
+	assert.Assert(t, checkpointProps.GetFields()["retry"].GetBoolValue())
+
+	originalBuildBBID := checkpointProps.GetFields()["original_build_bbid"].GetStringValue()
+	assert.StringsEqual(t, originalBuildBBID, previousRetryBBID)
+}
+
+const (
 	noRetrySummaryJSON = `{
 	"id": "879423006833483308",
 	"builder": {
