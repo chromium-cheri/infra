@@ -176,6 +176,30 @@
       },
       "revId": "7253348d213d1cdcfe014dd70bb81be3962eb27d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f95307ff_af69eb4b",
+        "filename": "go/src/infra/cros/internal/gerrit/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1549273
+      },
+      "writtenOn": "2023-04-10T13:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d2bcb75_54e15f2a",
+      "range": {
+        "startLine": 441,
+        "startChar": 0,
+        "endLine": 441,
+        "endChar": 0
+      },
+      "revId": "7253348d213d1cdcfe014dd70bb81be3962eb27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
