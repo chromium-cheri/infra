@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d32bd401_7c97f065",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-10T18:54:16Z",
+      "side": 1,
+      "message": "nit: Maybe \u0027isTimeToRunChecks\u0027 to meet the desription?",
+      "range": {
+        "startLine": 422,
+        "startChar": 5,
+        "endLine": 422,
+        "endChar": 20
+      },
+      "revId": "7ea9c1fd4df7ddbcb5aa164bb6c42e64ca00b4d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f523c50a_d221a345",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-10T18:54:16Z",
+      "side": 1,
+      "message": "please set limit for faster search (probably 1)",
+      "range": {
+        "startLine": 423,
+        "startChar": 15,
+        "endLine": 423,
+        "endChar": 30
+      },
+      "revId": "7ea9c1fd4df7ddbcb5aa164bb6c42e64ca00b4d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e010e7b_714ea2d9",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-10T18:54:16Z",
+      "side": 1,
+      "message": "please create metric before run command as if we fail we still need remember that we run it to avoid run it again.\n\nif we run \nro: cretae only ro metric\nrw: create ro and rw metrics, as if we run rw that also cover ro check.",
+      "range": {
+        "startLine": 492,
+        "startChar": 1,
+        "endLine": 494,
+        "endChar": 48
+      },
+      "revId": "7ea9c1fd4df7ddbcb5aa164bb6c42e64ca00b4d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ca59f4a_fd512a00",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-10T18:54:16Z",
+      "side": 1,
+      "message": "wonder if we need to remember it here if we still have logic to detect the command and what we do for ro and rw in the functions. maybe just keep the logic allocated in place when we use it only?",
+      "range": {
+        "startLine": 518,
+        "startChar": 1,
+        "endLine": 518,
+        "endChar": 30
+      },
+      "revId": "7ea9c1fd4df7ddbcb5aa164bb6c42e64ca00b4d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47e5b0ef_b969a501",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-10T18:54:16Z",
+      "side": 1,
+      "message": "i think it easier to convert it to default option of the switch to avoid keep two logic to check.",
+      "range": {
+        "startLine": 525,
+        "startChar": 1,
+        "endLine": 527,
+        "endChar": 2
+      },
+      "revId": "7ea9c1fd4df7ddbcb5aa164bb6c42e64ca00b4d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e2c40ee_0f6b9f2a",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-10T18:54:16Z",
+      "side": 1,
+      "message": "please do return nil if ro and RW is not ready to run.",
+      "range": {
+        "startLine": 538,
+        "startChar": 6,
+        "endLine": 538,
+        "endChar": 19
+      },
+      "revId": "7ea9c1fd4df7ddbcb5aa164bb6c42e64ca00b4d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
