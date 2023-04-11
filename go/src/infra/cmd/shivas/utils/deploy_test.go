@@ -28,7 +28,7 @@ func newStubClient() stubClient {
 	return stubClient{LastCall: &buildbucket.ScheduleLabpackTaskParams{}}
 }
 
-func (c stubClient) ScheduleLabpackTask(ctx context.Context, params *buildbucket.ScheduleLabpackTaskParams) (string, int64, error) {
+func (c stubClient) ScheduleLabpackTask(ctx context.Context, params *buildbucket.ScheduleLabpackTaskParams, _ string) (string, int64, error) {
 	// Since this func is pass by value, we need to change the value at the
 	// address of the pointer (since the address remains constant b/t calls).
 	*c.LastCall = *params
