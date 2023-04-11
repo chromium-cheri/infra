@@ -556,6 +556,11 @@ func CheckBadblocks(ctx context.Context, bbArgs *BadBlocksArgs) error {
 		} else {
 			log.Debugf(ctx, "Check Bad Blocks: error while checking if it is time to run RO badblocks (non-critical): %s.", err)
 		}
+		usbBootErr := cros.IsBootedFromExternalStorage(ctx, bbArgs.Run)
+		if usbBootErr != nil {
+			log.Debugf(ctx, "Check Bad Blocks: not booted from USB device, RW badblocks on main storage cannot be done even if selected (non-critical).")
+			break
+		}
 		// Here we might end up overwriting the AuditMode after also
 		// setting it to "ro" above. This is intentional. The "rw"
 		// badblocks is a stronger check, and if it is the right time
@@ -566,18 +571,18 @@ func CheckBadblocks(ctx context.Context, bbArgs *BadBlocksArgs) error {
 		} else {
 			log.Debugf(ctx, "Check Bad Blocks: error while checking if it is time to run RW badblocks (non-critical): %s.", err)
 		}
-		if bbArgs.AuditMode == auditModeAuto {
-			// The audit mode did not flip to either RO, or RW
-			// modes. Hence. there is nothing more to be done, and we
-			// want to stop right here.
-			return nil
-		}
 	case auditModeRW, auditModeRO:
 		// These audit modes will drive the execution below.
 	default:
 		return errors.Reason("check bad blocks: unknown audit mode %q", bbArgs.AuditMode).Err()
 	}
 	log.Debugf(ctx, "Check Bad Blocks: the finalized audit mode is :%q", bbArgs.AuditMode)
+	if bbArgs.AuditMode == auditModeAuto {
+		// The audit mode did not flip to either RO, or RW
+		// modes. Hence. there is nothing more to be done, and we want
+		// to stop right here.
+		return nil
+	}
 	mainStorage, err := cros.DeviceMainStoragePath(ctx, bbArgs.Run)
 	if err != nil {
 		return errors.Annotate(err, "check bad blocks").Err()
@@ -588,17 +593,7 @@ func CheckBadblocks(ctx context.Context, bbArgs *BadBlocksArgs) error {
 		// is empty. This following the logic in legacy repair.
 		return nil
 	}
-	// TODO(b/242570493): We shouldn't have to create a new logger to
-	// pass to IsBootedFromExternalStorage. The method should be able
-	// to obtain the logger from ctx. This will be addressed in
-	// b/242570493. This function currently does not make use of the
-	// logger. Hence we are passing a value of nil. When this bug is
-	// resolve, we will not pass the logger at all.
-	usbBootErr := cros.IsBootedFromExternalStorage(ctx, bbArgs.Run)
-	if usbBootErr != nil {
-		log.Debugf(ctx, "Check Bad Blocks: not booted from USB device, RW badblocks on main storage cannot be done even if selected (non-critical).")
-	}
-	if usbBootErr == nil && bbArgs.AuditMode == auditModeRW {
+	if bbArgs.AuditMode == auditModeRW {
 		if out, err := runBadBlocksCheck(ctx, mainStorage, bbArgs); err != nil {
 			if out != "" {
 				if execs.SSHErrorInternal.In(err) {
