@@ -21,9 +21,10 @@ import (
 )
 
 const (
-	retriesTimeout = 5 * time.Minute
-	testRetries    = 1
-	testBaseDelay  = 1
+	retriesTimeout   = 5 * time.Minute
+	testRetries      = 1
+	testBaseDelay    = 1
+	readOnlyErrorMsg = "project state READ_ONLY does not permit write"
 )
 
 // GerritProjectBranch contains all the details for creating a new Gerrit branch
@@ -95,32 +96,41 @@ func (c *Client) CreateRemoteBranchesAPI(authedClient *http.Client, branches []G
 		<-throttle
 		b := b
 		g.Go(func() error {
-			if skipRetries {
-				err := c.createRemoteBranch(authedClient, b, dryRun)
-				if err != nil {
-					return err
-				}
-			} else {
-				ctx, cancel := context.WithTimeout(context.Background(), retriesTimeout)
-				defer cancel()
-				opts := shared.DefaultOpts
-				if isTest {
-					opts.Retries = testRetries
-					opts.BaseDelay = testBaseDelay
-				}
-				err := shared.DoWithRetry(ctx, opts, func() error {
+			err := func() error {
+				if skipRetries {
 					err := c.createRemoteBranch(authedClient, b, dryRun)
-					return err
-				})
-				if err != nil {
-					return err
+					if err != nil {
+						return err
+					}
+				} else {
+					ctx, cancel := context.WithTimeout(context.Background(), retriesTimeout)
+					defer cancel()
+					opts := shared.DefaultOpts
+					if isTest {
+						opts.Retries = testRetries
+						opts.BaseDelay = testBaseDelay
+					}
+					err := shared.DoWithRetry(ctx, opts, func() error {
+						err := c.createRemoteBranch(authedClient, b, dryRun)
+						return err
+					})
+					if err != nil {
+						return err
+					}
 				}
+				count := atomic.AddInt64(&createCount, 1)
+				if count%10 == 0 {
+					c.LogOut("%sCreated %v of %v remote branches", logPrefix, count, len(branches))
+				}
+				return nil
+			}()
+			if strings.Contains(err.Error(), readOnlyErrorMsg) &&
+				(b.Project != "chromeos/manifest-internal" && b.Project != "chromiumos/manifest") {
+				c.LogErr("Warning: Branch for %v failed with '%s' error. Continuing with best-effort branch creation.",
+					b, readOnlyErrorMsg)
+				return nil
 			}
-			count := atomic.AddInt64(&createCount, 1)
-			if count%10 == 0 {
-				c.LogOut("%sCreated %v of %v remote branches", logPrefix, count, len(branches))
-			}
-			return nil
+			return err
 		})
 	}
 	err := g.Wait()
