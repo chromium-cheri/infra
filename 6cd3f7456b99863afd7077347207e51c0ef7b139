@@ -22,6 +22,30 @@
       },
       "revId": "6cd3f7456b99863afd7077347207e51c0ef7b139",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31d27a24_bed15f1d",
+        "filename": "go/src/infra/appengine/poros/frontend/src/features/asset/AssetList.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2023-04-11T18:56:29Z",
+      "side": 1,
+      "message": "The value being compared is locale String(https://www.w3schools.com/jsref/jsref_tolocalestring.asp) instead of Date. Just removed the empty space in line 72.",
+      "parentUuid": "23757877_3b388fb5",
+      "range": {
+        "startLine": 73,
+        "startChar": 14,
+        "endLine": 73,
+        "endChar": 20
+      },
+      "revId": "6cd3f7456b99863afd7077347207e51c0ef7b139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
