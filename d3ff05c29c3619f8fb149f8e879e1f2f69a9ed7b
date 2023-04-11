@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e10aec57_5a781356",
+        "filename": "go/src/infra/appengine/poros/frontend/src/features/asset/AssetList.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1376756
+      },
+      "writtenOn": "2023-04-11T18:59:31Z",
+      "side": 1,
+      "message": "but this field is a Date.",
+      "range": {
+        "startLine": 73,
+        "startChar": 49,
+        "endLine": 73,
+        "endChar": 53
+      },
+      "revId": "d3ff05c29c3619f8fb149f8e879e1f2f69a9ed7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
