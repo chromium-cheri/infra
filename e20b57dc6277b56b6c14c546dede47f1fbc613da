@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60278546_cb7f7c50",
+        "filename": "go/src/infra/cmd/vmlab/internal/cmd/cleanup_instances_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-04-11T16:11:42Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 44,
+        "startChar": 97,
+        "endLine": 44,
+        "endChar": 104
+      },
+      "revId": "e20b57dc6277b56b6c14c546dede47f1fbc613da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "431dbd2a_cba62183",
+        "filename": "go/src/infra/cmd/vmlab/internal/cmd/cleanup_instances_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-04-11T16:11:42Z",
+      "side": 1,
+      "message": "The current implementation is not based on retention, but by swarming bot name right?\nIs it supposed to do by retention in the future?",
+      "range": {
+        "startLine": 129,
+        "startChar": 20,
+        "endLine": 129,
+        "endChar": 68
+      },
+      "revId": "e20b57dc6277b56b6c14c546dede47f1fbc613da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
