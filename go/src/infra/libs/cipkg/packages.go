@@ -1,19 +1,18 @@
-// Copyright 2022 The Chromium Authors. All rights reserved.
+// Copyright 2022 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-package utilities
+package cipkg
 
 import (
 	"context"
-	"encoding/json"
 	"fmt"
+	"infra/libs/cipkg/actions"
+	"infra/libs/cipkg/builds"
 	"io/fs"
 	"os"
 	"path/filepath"
 	"time"
-
-	"infra/libs/cipkg"
 
 	"github.com/danjacques/gofslock/fslock"
 	"go.chromium.org/luci/common/clock"
@@ -21,14 +20,31 @@ import (
 	"go.chromium.org/luci/common/system/filesystem"
 )
 
+// PackageMetadata includes all the information for managing packages.
+type PackageMetadata struct {
+	// Name of the package
+	Name string
+
+	// Version of the package
+	Version string
+
+	// Runtime dependencies for the package.
+	Dependencies []string
+
+	// Key for caching the package. It depends on storage to interpret the key.
+	CacheKey string
+}
+
 func blocker() error { return clock.Sleep(context.Background(), time.Millisecond*10).Err }
+
+var _ builds.PackageManager = &LocalPackageManager{}
 
 // LocalPackageManager is a PackageManager implementation that stores packages
 // locally. It supports recording package references acrossing multiple
 // instances using fslock.
 type LocalPackageManager struct {
 	storagePath string
-	packages    map[string]cipkg.Package
+	packages    map[string]builds.Package
 }
 
 func NewLocalPackageManager(path string) (*LocalPackageManager, error) {
@@ -37,12 +53,12 @@ func NewLocalPackageManager(path string) (*LocalPackageManager, error) {
 	}
 	s := &LocalPackageManager{
 		storagePath: path,
-		packages:    make(map[string]cipkg.Package),
+		packages:    make(map[string]builds.Package),
 	}
 	return s, nil
 }
 
-func (pm *LocalPackageManager) Get(id string) cipkg.Package {
+func (pm *LocalPackageManager) Get(id string) builds.Package {
 	if pkg := pm.packages[id]; pkg != nil {
 		return pkg
 	}
@@ -54,15 +70,24 @@ func (pm *LocalPackageManager) Get(id string) cipkg.Package {
 	}
 }
 
-func (pm *LocalPackageManager) Add(drv cipkg.Derivation, m cipkg.PackageMetadata) cipkg.Package {
-	id := drv.ID()
-	pkg := &LocalPackage{
-		baseDirectory: filepath.Join(pm.storagePath, id),
-		derivation:    &drv,
-		metadata:      &m,
-		lockFile:      filepath.Join(pm.storagePath, fmt.Sprintf(".%s.lock", id)),
+func (pm *LocalPackageManager) Add(a actions.Action) builds.Package {
+	pkg := &LocalPackage{action: a}
+
+	if ma, ok := a.(*actions.Metadata[PackageMetadata]); ok {
+		pkg.metadata = ma.Data()
+		pkg.id = pkg.metadata.Name + "-" + actions.GetID(a)
+		pkg.name = pkg.metadata.Name
+		pkg.dependencies = pkg.metadata.Dependencies
+	} else {
+		pkg.id = actions.GetID(a)
+		pkg.name = pkg.id
+		pkg.dependencies = a.GetInputs()
 	}
-	pm.packages[id] = pkg
+
+	pkg.baseDirectory = filepath.Join(pm.storagePath, pkg.id)
+	pkg.lockFile = filepath.Join(pm.storagePath, fmt.Sprintf(".%s.lock", pkg.id))
+
+	pm.packages[pkg.id] = pkg
 	return pkg
 }
 
@@ -93,26 +118,27 @@ func (pm *LocalPackageManager) Prune(c context.Context, ttl time.Duration, max i
 }
 
 type LocalPackage struct {
+	id           string
+	name         string
+	dependencies []string
+	action       actions.Action
+	metadata     PackageMetadata
+
 	baseDirectory string
-	derivation    *cipkg.Derivation
-	metadata      *cipkg.PackageMetadata
 	lockFile      string
 	rlockHandle   fslock.Handle
 }
 
-func (p *LocalPackage) Derivation() cipkg.Derivation {
-	return *p.derivation
-}
-
-func (p *LocalPackage) Metadata() cipkg.PackageMetadata {
-	return *p.metadata
-}
+func (p *LocalPackage) ID() string             { return p.id }
+func (p *LocalPackage) Name() string           { return p.name }
+func (p *LocalPackage) Dependencies() []string { return p.dependencies }
+func (p *LocalPackage) Action() actions.Action { return p.action }
 
 func (p *LocalPackage) Directory() string {
 	return filepath.Join(p.baseDirectory, "contents")
 }
 
-func (p *LocalPackage) Build(builder func(cipkg.Package) error) error {
+func (p *LocalPackage) Build(builder func(builds.Package) (actions.Derivation, error)) error {
 	if p.rlockHandle != nil {
 		return fmt.Errorf("can't build package when read lock is held")
 	}
@@ -129,8 +155,9 @@ func (p *LocalPackage) Build(builder func(cipkg.Package) error) error {
 			return fmt.Errorf("failed to create package dir: %s: %w", p.Directory(), err)
 		}
 
-		if err := builder(p); err != nil {
-			return fmt.Errorf("failed to build derivation: %w", err)
+		drv, err := builder(p)
+		if err != nil {
+			return fmt.Errorf("failed to execute action: %w", err)
 		}
 
 		f, err := os.Create(p.stampPath())
@@ -138,7 +165,7 @@ func (p *LocalPackage) Build(builder func(cipkg.Package) error) error {
 			return fmt.Errorf("failed to create stamp file: %s: %w", p.stampPath(), err)
 		}
 		defer f.Close()
-		if err := json.NewEncoder(f).Encode(p.Derivation()); err != nil {
+		if _, err := f.WriteString(drv.String()); err != nil {
 			return fmt.Errorf("failed to encode stamp file: %s: %w", p.stampPath(), err)
 		}
 		return nil
@@ -164,15 +191,15 @@ func (p *LocalPackage) TryRemove() (ok bool, err error) {
 	}
 }
 
-func (p *LocalPackage) Status() cipkg.PackageStatus {
+func (p *LocalPackage) Status() builds.PackageStatus {
 	if s, err := os.Stat(p.stampPath()); err == nil {
-		return cipkg.PackageStatus{
+		return builds.PackageStatus{
 			Available: true,
 			LastUsed:  s.ModTime(),
 		}
 	}
 
-	return cipkg.PackageStatus{
+	return builds.PackageStatus{
 		Available: false,
 	}
 }
@@ -231,29 +258,29 @@ func (p *LocalPackage) touch() error {
 // IncRefRecursive will IncRef the package with all its dependencies
 // recursively. If an error happened, it may end up with only part of the
 // packages are referenced.
-func IncRefRecursive(pm cipkg.PackageManager, pkg cipkg.Package) error {
+func IncRefRecursive(pm builds.PackageManager, pkg builds.Package) error {
 	return doPackageRecursive(pm, pkg, make(map[string]struct{}),
-		func(pkg cipkg.Package) error { return pkg.IncRef() })
+		func(pkg builds.Package) error { return pkg.IncRef() })
 }
 
 // DecRefRecursive will DecRef the package with all its dependencies
 // recursively. If an error happened, it may end up with only part of the
 // packages are dereferenced.
-func DecRefRecursive(pm cipkg.PackageManager, pkg cipkg.Package) error {
+func DecRefRecursive(pm builds.PackageManager, pkg builds.Package) error {
 	return doPackageRecursive(pm, pkg, make(map[string]struct{}),
-		func(pkg cipkg.Package) error { return pkg.DecRef() })
+		func(pkg builds.Package) error { return pkg.DecRef() })
 }
 
-func doPackageRecursive(pm cipkg.PackageManager, pkg cipkg.Package, visited map[string]struct{}, f func(cipkg.Package) error) error {
-	if _, ok := visited[pkg.Derivation().ID()]; ok {
+func doPackageRecursive(pm builds.PackageManager, pkg builds.Package, visited map[string]struct{}, f func(builds.Package) error) error {
+	if _, ok := visited[pkg.ID()]; ok {
 		return nil
 	}
 	if err := f(pkg); err != nil {
 		return err
 	}
-	visited[pkg.Derivation().ID()] = struct{}{}
+	visited[pkg.ID()] = struct{}{}
 
-	for _, id := range pkg.Metadata().Dependencies {
+	for _, id := range pkg.Dependencies() {
 		dep := pm.Get(id)
 		if err := doPackageRecursive(pm, dep, visited, f); err != nil {
 			return err

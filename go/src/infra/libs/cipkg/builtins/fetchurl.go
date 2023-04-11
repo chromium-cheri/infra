@@ -1,134 +1,142 @@
+// Copyright 2023 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
 package builtins
 
 import (
 	"bytes"
-	"context"
 	"crypto"
 	"encoding/hex"
-	"encoding/json"
 	"fmt"
 	"hash"
 	"io"
+	"io/fs"
 	"net/http"
-	"os"
-	"os/exec"
 	"path"
-	"path/filepath"
+	"strings"
 
-	"infra/libs/cipkg"
+	"infra/libs/cipkg/actions"
+	"infra/libs/cipkg/builds"
+	"infra/libs/cipkg/fsutils"
 )
 
-// Fetch url(s) in a single derivation. Usually FetchURLsBuilder shouldn't be
-// used directly. Use FetchURLs for downloading multiple URLs and FetchURL for
-// single.
-const FetchURLsBuilder = BuiltinBuilderPrefix + "fetchURLs"
-
-type FetchURLs struct {
-	Name string
-	URLs []FetchURL
-}
-
-func (f *FetchURLs) Generate(ctx *cipkg.BuildContext) (cipkg.Derivation, cipkg.PackageMetadata, error) {
-	arg, err := json.Marshal(f)
-	if err != nil {
-		return cipkg.Derivation{}, cipkg.PackageMetadata{}, fmt.Errorf("encode json failed: %v: %w", arg, err)
-	}
-	return cipkg.Derivation{
-		Name:    f.Name,
-		Builder: FetchURLsBuilder,
-		Args:    []string{string(arg)},
-	}, cipkg.PackageMetadata{}, nil
-}
+var _ builds.Generator = &FetchURLs{}
 
 type FetchURL struct {
-	Name          string
 	URL           string
-	Filename      string
-	Executable    bool
+	Mode          fs.FileMode
 	HashAlgorithm crypto.Hash
 	HashString    string
 }
 
-func (f *FetchURL) Generate(ctx *cipkg.BuildContext) (cipkg.Derivation, cipkg.PackageMetadata, error) {
-	return (&FetchURLs{
-		Name: f.Name,
-		URLs: []FetchURL{*f},
-	}).Generate(ctx)
+func (u *FetchURL) fixed() string {
+	if u.HashAlgorithm != HashIgnore {
+		return fmt.Sprintf("url:%s:%s", u.HashAlgorithm, u.HashString)
+	}
+	return fmt.Sprintf("url:%s", u.URL)
 }
 
-func fetchURLs(ctx context.Context, cmd *exec.Cmd) error {
-	// cmd.Args = ["builtin:fetchURLs", FetchURLs{...}]
-	if len(cmd.Args) != 2 {
-		return fmt.Errorf("invalid arguments: %v", cmd.Args)
-	}
-	out := GetEnv("out", cmd.Env)
+// FetchURLs downloads files from servers.
+type FetchURLs map[string]FetchURL
 
-	var arg FetchURLs
-	if err := json.Unmarshal([]byte(cmd.Args[1]), &arg); err != nil {
-		return fmt.Errorf("parse argument failed: %s: %w", cmd.Args, err)
-	}
-
-	for _, a := range arg.URLs {
-		if err := fetchURL(ctx, out, a); err != nil {
-			return fmt.Errorf("fetch url failed: %v: %w", arg, err)
+func (f FetchURLs) Generate(ctx *builds.BuildContext) (actions.Action, error) {
+	mfs := fsutils.NewMemFS()
+	cleaned := make(FetchURLs)
+	for name, u := range f {
+		if u.HashAlgorithm == 0 {
+			return nil, fmt.Errorf("unknown hash algorithm: %d", u.HashAlgorithm)
 		}
+		if u.Mode == 0 {
+			// default rw-rw-r--
+			u.Mode = 0664
+		}
+
+		name = path.Clean(name)
+		fixed := u.fixed()
+		if err := mfs.Add(fsutils.FileData{
+			Name: name,
+			Mode: u.Mode,
+			Size: int64(len(fixed)),
+		}.ToFSFile(strings.NewReader(fixed))); err != nil {
+			return nil, err
+		}
+		cleaned[name] = u
 	}
 
-	return nil
+	hf := crypto.MD5
+	h := hf.New()
+	if err := getHashFromFS(mfs, false, h); err != nil {
+		return nil, err
+	}
+	fixed := fmt.Sprintf("url:%s:%x", hf, h.Sum(nil))
+
+	mfs.Overlay = cleaned
+	actions.StoreOutput(fixed, mfs)
+
+	return &actions.Files{
+		FixedOutput: fixed,
+	}, nil
 }
 
-func fetchURL(ctx context.Context, out string, arg FetchURL) error {
-	var h hash.Hash
-	switch {
-	case arg.HashAlgorithm == HashIgnore:
-		h = &emptyHash{}
-	case arg.HashAlgorithm.Available():
-		h = arg.HashAlgorithm.New()
-	default:
-		return fmt.Errorf("unavailable hash algorithm: %s", arg.HashAlgorithm)
-	}
-	hv, err := hex.DecodeString(arg.HashString)
-	if err != nil {
-		return fmt.Errorf("decode hash string failed: %s: %w", arg.HashString, err)
+func (f FetchURLs) Open(name string) (fs.File, error) {
+	name = path.Clean(name)
+
+	u, ok := f[name]
+	if !ok {
+		return nil, fs.ErrNotExist
 	}
 
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, arg.URL, nil)
-	if err != nil {
-		return fmt.Errorf("new request failed: %w", err)
-	}
-	resp, err := http.DefaultClient.Do(req)
-	if err != nil {
-		return fmt.Errorf("get url failed: %w", err)
-	}
-	defer resp.Body.Close()
-
-	if arg.Filename == "" {
-		arg.Filename = path.Base(req.URL.Path)
-	}
-	filename := filepath.Join(out, arg.Filename)
-	f, err := os.Create(filename)
-	if err != nil {
-		return fmt.Errorf("create file failed: %s: %w", filename, err)
-	}
-	defer f.Close()
-
-	r := io.TeeReader(resp.Body, h)
-	if _, err := io.Copy(f, r); err != nil {
-		return fmt.Errorf("download file failed: %s: %w", filename, err)
-	}
-	hresp := h.Sum(nil)
-	if !bytes.Equal(hv, hresp) {
-		return fmt.Errorf("hash value mismatch: expected: %x, result: %x", hv, hresp)
+	tr := http.DefaultTransport.(*http.Transport).Clone()
+	tr.DisableCompression = true
+	clt := &http.Client{
+		Transport: tr,
 	}
 
-	if arg.Executable {
-		finfo, err := f.Stat()
+	resp, err := clt.Get(u.URL)
+	if err != nil {
+		return nil, fmt.Errorf("get url failed: %w", err)
+	}
+
+	r := resp.Body
+	if u.HashAlgorithm != HashIgnore {
+		h := u.HashAlgorithm.New()
+		expected, err := hex.DecodeString(u.HashString)
 		if err != nil {
-			return fmt.Errorf("get file info failed: %s: %w", filename, err)
+			return nil, fmt.Errorf("decode hash string failed: %s: %w", u.HashString, err)
 		}
-		if err := os.Chmod(filename, finfo.Mode()|0111); err != nil {
-			return fmt.Errorf("chmod file failed: %s: %w", filename, err)
-		}
+		r = newVerifyReader(r, h, expected)
+	}
+
+	return fsutils.FileData{
+		Name: name,
+		Size: resp.ContentLength,
+		Mode: u.Mode,
+	}.ToFSFile(r), nil
+}
+
+type verifyReader struct {
+	io.Reader
+	hash     hash.Hash
+	expected []byte
+}
+
+func newVerifyReader(r io.Reader, h hash.Hash, expected []byte) io.ReadCloser {
+	return &verifyReader{
+		Reader:   io.TeeReader(r, h),
+		hash:     h,
+		expected: expected,
+	}
+}
+
+func (r *verifyReader) Close() error {
+	actual := r.hash.Sum(nil)
+	if !bytes.Equal(r.expected, actual) {
+		return fmt.Errorf("hash mismatch: expected: %x, actual: %x", r.expected, actual)
+	}
+
+	if c, ok := r.Reader.(io.Closer); ok {
+		return c.Close()
 	}
 	return nil
 }
