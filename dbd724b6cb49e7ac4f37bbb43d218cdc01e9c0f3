@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9707adce_a415e5ac",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/config_sync.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-04-11T17:07:37Z",
+      "side": 1,
+      "message": "i based the code here on a similar CL: https://crrev.com/c/3852638\n\nhowever, i was unable to test. naively, i ran `make dev-dumper` and triggered the sync via shivas but metrics from that (for any cron) don\u0027t appear to be showing up when i query via Query Explorer.",
+      "revId": "dbd724b6cb49e7ac4f37bbb43d218cdc01e9c0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
