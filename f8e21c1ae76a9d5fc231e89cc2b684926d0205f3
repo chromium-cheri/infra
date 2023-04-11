@@ -58,6 +58,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f755163_d0fce3c8",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-04-11T23:42:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e0433231_3a361692",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 14
+      },
+      "revId": "f8e21c1ae76a9d5fc231e89cc2b684926d0205f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "223c08b8_210d0067",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-04-11T23:42:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "98002609_fd39689b",
+      "revId": "f8e21c1ae76a9d5fc231e89cc2b684926d0205f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf97aaaa_1d1547e2",
@@ -71,6 +113,24 @@
       "writtenOn": "2023-04-11T22:22:33Z",
       "side": 1,
       "message": "Can we merge it to the initialization of `nginxConfData` above?",
+      "revId": "f8e21c1ae76a9d5fc231e89cc2b684926d0205f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7498d0ca_168498c4",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-04-11T23:42:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cf97aaaa_1d1547e2",
       "revId": "f8e21c1ae76a9d5fc231e89cc2b684926d0205f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
