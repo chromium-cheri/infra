@@ -6,6 +6,7 @@ from __future__ import print_function
 
 import ast
 import contextlib
+import distro
 import hashlib
 import os
 import platform
@@ -38,12 +39,12 @@ class DepsConflictException(Exception):
 
 def platform_tag():
   if sys.platform.startswith('linux'):
-    return '_{0}_{1}'.format(*platform.linux_distribution())
+    return '_{0}_{1}'.format(*distro.linux_distribution())
   return ''
 
 
 def print_deps(deps, indent=1, with_implicit=True):
-  for dep, entry in deps.iteritems():
+  for dep, entry in deps.items():
     if not with_implicit and entry.get('implicit'):
       continue
     print('  ' * indent + '%s: %r' % (dep, entry))
@@ -96,7 +97,7 @@ def build_manifest(deps):
 
 def read_python_literal(path):
   if os.path.exists(path):
-    with open(path, 'rb') as f:
+    with open(path) as f:
       return ast.literal_eval(f.read())
 
 
@@ -114,7 +115,7 @@ def merge_deps(paths):
 def filter_deps(deps, tag_to_check):
   out = {}
   kicked = {}
-  for pkg, dep in deps.iteritems():
+  for pkg, dep in deps.items():
     p = dep.get('only_on', None)
     if not p or tag_to_check in p:
       out[pkg] = dep

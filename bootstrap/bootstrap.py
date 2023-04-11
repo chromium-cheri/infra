@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # Copyright 2014 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
@@ -6,6 +6,7 @@
 from __future__ import print_function
 
 import argparse
+import base64
 import contextlib
 import glob
 import logging
@@ -73,7 +74,7 @@ def ls(prefix):
     raise Exception("exceeded allowed retries!")
   entries = data.get('items', [])
   for entry in entries:
-    entry['md5Hash'] = entry['md5Hash'].decode('base64').encode('hex')
+    entry['md5Hash'] = base64.b64decode(entry['md5Hash']).hex()
     entry['local'] = False
     entry['link'] = OBJECT_URL.format(entry['name'], entry['md5Hash'])
   # Also look in the local cache
@@ -104,7 +105,7 @@ def get_links(deps):
   pep425_tags = compatibility_tags.get_supported()
   links = []
 
-  for name, dep in deps.iteritems():
+  for name, dep in deps.items():
     version, source_sha = dep['version'] , sha_for(dep)
     prefix = '{}-{}-{}_{}'.format(name, version, dep['build'], source_sha)
 
@@ -229,7 +230,8 @@ def activate_env(env, manifest, quiet=False):
     print('  Activating environment')
   bin_dir = 'Scripts' if sys.platform.startswith('win') else 'bin'
   activate_this = os.path.join(env, bin_dir, 'activate_this.py')
-  execfile(activate_this, dict(__file__=activate_this))
+  with open(activate_this) as f:
+    exec(f.read(), dict(__file__=activate_this))
 
   if cur_manifest is None:
     deps = manifest.get('deps', {})
