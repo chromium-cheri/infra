@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdff462d_cd56713b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-04-11T01:51:46Z",
+      "side": 1,
+      "message": "Seems like something went wrong with rebase?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 52
+      },
+      "revId": "5b335e4c37a1e7d78e322127670c2b08494b15a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6a301ec_3adc30ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-04-11T01:51:46Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "5b335e4c37a1e7d78e322127670c2b08494b15a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2457851_d6881373",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/config_sync_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-04-11T01:51:46Z",
+      "side": 1,
+      "message": "Can you also verify that it\u0027s not fetchable outside the namespace?",
+      "revId": "5b335e4c37a1e7d78e322127670c2b08494b15a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
