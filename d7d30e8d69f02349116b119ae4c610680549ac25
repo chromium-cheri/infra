@@ -16,6 +16,75 @@
       "message": "Okay, now this is again ready for review.",
       "revId": "d7d30e8d69f02349116b119ae4c610680549ac25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93224079_1832653b",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-11T01:41:58Z",
+      "side": 1,
+      "message": "RW can be set only if device booted from USB-stick http://cs/chromeos_public/src/third_party/labpack/files/server/cros/storage/storage_validate.py?l\u003d127",
+      "range": {
+        "startLine": 565,
+        "startChar": 3,
+        "endLine": 565,
+        "endChar": 33
+      },
+      "revId": "d7d30e8d69f02349116b119ae4c610680549ac25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90307aa8_07e663f9",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-11T01:41:58Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 575,
+        "startChar": 6,
+        "endLine": 575,
+        "endChar": 17
+      },
+      "revId": "d7d30e8d69f02349116b119ae4c610680549ac25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "433802b6_a58d8df0",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-11T01:41:58Z",
+      "side": 1,
+      "message": "does it mean we will run RO/RW in any case if user specified it?\n\noriginal logic specified if user wants badblocks or not and rest was specified by boots. let verify it. if we want skip it then we can set special option for that to skip check.",
+      "range": {
+        "startLine": 575,
+        "startChar": 1,
+        "endLine": 575,
+        "endChar": 31
+      },
+      "revId": "d7d30e8d69f02349116b119ae4c610680549ac25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
