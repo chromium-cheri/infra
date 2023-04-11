@@ -98,7 +98,7 @@ def RunSteps(api, go_version_variant, run_lint):
         if (api.platform.is_linux or api.platform.is_mac) and any(
             f.startswith('appengine/monorail') for f in files):
           cwd = api.path['checkout'].join('appengine', 'monorail')
-          with api.context(cwd=cwd):
+          with api.context(cwd=co.path.join(patch_root)):
             api.step('monorail python3 tests', ['vpython3', 'test.py'])
 
       if not internal and api.platform.is_linux and api.platform.bits == 64:
