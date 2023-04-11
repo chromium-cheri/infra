@@ -34,6 +34,24 @@
       "parentUuid": "d294deed_9405db55",
       "revId": "feb8ee985a4890c41067266bc1b0f0448b5e3d7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0503aec2_8f82a727",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_dutvm_executor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2023-04-11T22:22:39Z",
+      "side": 1,
+      "message": "Sure :) I mean the:\n\n```\tcmd :\u003d exec.Command(\"/usr/bin/ssh\",\n\t\t\"-o\", \"ConnectTimeout\u003d120\",\n\t\t\"-o\", \"StrictHostKeyChecking\u003dno\",\n\t\t\"-o\", \"UserKnownHostsFile\u003d/dev/null\",\n\t\t\"-o\", \"BatchMode\u003dyes\",\n\t\t\"root@\"+ip,\n\t\t\"true\")\n```\n\nit is an ssh command generated and has an area which is concat (i.e.: \"root@\"+ip). Checking that this is what is generated correctly it good to ensure nothing got mangled and that the command out is the command intended.",
+      "parentUuid": "82d25c87_2ff06318",
+      "revId": "feb8ee985a4890c41067266bc1b0f0448b5e3d7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
