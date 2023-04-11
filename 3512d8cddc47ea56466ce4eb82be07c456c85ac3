@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "596dceaa_e0f9be40",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-04-11T20:26:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd6e5113_9b23304a",
+      "range": {
+        "startLine": 141,
+        "startChar": 46,
+        "endLine": 141,
+        "endChar": 66
+      },
+      "revId": "3512d8cddc47ea56466ce4eb82be07c456c85ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a7ecfb9_5bfdfb4c",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-04-11T20:23:01Z",
       "side": 1,
       "message": "Does this exist for arm64? I think we should limit this amd64 too.",
+      "range": {
+        "startLine": 180,
+        "startChar": 43,
+        "endLine": 180,
+        "endChar": 56
+      },
+      "revId": "3512d8cddc47ea56466ce4eb82be07c456c85ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac7458a9_8c6092c2",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-04-11T20:26:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a7ecfb9_5bfdfb4c",
       "range": {
         "startLine": 180,
         "startChar": 43,
