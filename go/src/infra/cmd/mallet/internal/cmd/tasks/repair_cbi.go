@@ -30,6 +30,7 @@ var RepairCBI = &subcommands.Command{
 		c := &cbiRepairCommandRun{}
 		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
+		c.Flags.BoolVar(&c.bootFromUSB, "boot-from-usb", false, "Boot the device from USB before running CBI repair.")
 		return c
 	},
 }
@@ -38,6 +39,8 @@ type cbiRepairCommandRun struct {
 	subcommands.CommandRunBase
 	authFlags authcli.Flags
 	envFlags  site.EnvFlags
+
+	bootFromUSB bool
 }
 
 func (command *cbiRepairCommandRun) Run(app subcommands.Application, args []string, env subcommands.Env) int {
@@ -61,7 +64,13 @@ func (command *cbiRepairCommandRun) innerRun(app subcommands.Application, args [
 	if err != nil {
 		return errors.Annotate(err, "repair CBI").Err()
 	}
-	plan, err := json.Marshal(config.RecoverCBIFromInventoryConfig())
+	plan := []byte{}
+	err = nil
+	if command.bootFromUSB {
+		plan, err = json.Marshal(config.RecoverCBIFromInventoryConfigWithBootFromUSB())
+	} else {
+		plan, err = json.Marshal(config.RecoverCBIFromInventoryConfig())
+	}
 	if err != nil {
 		return errors.Reason("repair CBI: failed to create JSON config: %v", err).Err()
 	}
