@@ -52,6 +52,24 @@
       "parentUuid": "82d25c87_2ff06318",
       "revId": "feb8ee985a4890c41067266bc1b0f0448b5e3d7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d94d17d_21a68c18",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_dutvm_executor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-04-11T23:40:20Z",
+      "side": 1,
+      "message": "Manual integration test was done through LED to verify the correctness of the impl: https://logs.chromium.org/logs/chromeos/buildbucket/cr-buildbucket/8784070417345994113/+/u/cros_test_runner/u/step/11/log/0\n\nThe existing unit test [here](https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_dutvm_executor_test.go;l\u003d146;drc\u003dcfe3b62e1b89884d534ea4df47772bf1beb3705e) verifies the \"unbrokenness\" of the impl.\n(I checked the test case will fail fast and produce the following error: \"ssh: connect to host 1.2.3.4 port 22: Network is unreachable\". This is good because the unit test won\u0027t pend 2 minutes before timeout. Similarly, if the impl is incorrect, it won\u0027t break anything because errors are intentionally ignored.)\n\nWhile strings can be compared, I feel it still cannot replace the manual integration test to verify the correctness. And I expect any changes to the command will be verified manually.\n\nPlease let me know if this address the test coverage concerns.",
+      "parentUuid": "0503aec2_8f82a727",
+      "revId": "feb8ee985a4890c41067266bc1b0f0448b5e3d7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
