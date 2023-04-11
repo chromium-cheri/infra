@@ -10,6 +10,7 @@ import (
 	"errors"
 	"fmt"
 	"path/filepath"
+	"strings"
 	"time"
 
 	rpb "github.com/bazelbuild/remote-apis/build/bazel/remote/execution/v2"
@@ -41,7 +42,10 @@ func (b *Builder) runLocal(ctx context.Context, step *Step) error {
 		return err
 	}
 	enableTrace := experiments.Enabled("file-access-trace", "enable file-access-trace")
-	if localexec.TraceEnabled(ctx) {
+	switch {
+	case strings.Contains(step.cmd.Args[0], "gomacc") || strings.Contains(step.cmd.Args[0], "rewrapper"):
+		// no need to file trace for gomacc/rewwapper.
+	case localexec.TraceEnabled(ctx):
 		// check impure explicitly set in config,
 		// rather than step.cmd.Pure.
 		// step.cmd.Pure may be false when config is not set
@@ -54,7 +58,7 @@ func (b *Builder) runLocal(ctx context.Context, step *Step) error {
 		} else {
 			clog.Warningf(ctx, "disable file-access-trace impure=%t file-access-trace=%t", impure, enableTrace)
 		}
-	} else if enableTrace {
+	case enableTrace:
 		clog.Warningf(ctx, "unable to use file-access-trace")
 	}
 
