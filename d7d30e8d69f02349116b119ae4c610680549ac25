@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00e357e2_82c4c3d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-04-11T02:41:35Z",
+      "side": 1,
+      "message": "Otabek, I have answered the review comments, but have left them as unresolved incase you thing differently about them. Can you have another look?",
+      "revId": "d7d30e8d69f02349116b119ae4c610680549ac25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93224079_1832653b",
@@ -31,6 +48,30 @@
       "writtenOn": "2023-04-11T01:41:58Z",
       "side": 1,
       "message": "RW can be set only if device booted from USB-stick http://cs/chromeos_public/src/third_party/labpack/files/server/cros/storage/storage_validate.py?l\u003d127",
+      "range": {
+        "startLine": 565,
+        "startChar": 3,
+        "endLine": 565,
+        "endChar": 33
+      },
+      "revId": "d7d30e8d69f02349116b119ae4c610680549ac25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1e4387a_286163d2",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-04-11T02:41:35Z",
+      "side": 1,
+      "message": "We set the mode to RW here, but we act on it only if booted from external device:\nhttp://cs/chromium_infra/go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go;l\u003d549;rcl\u003d5c4196047c4ad5c9a50edfbee576674b2d131c29\n\nThe statement under discussion here has existed since before current CL (i.e. is not a change introduced in the current CL): \nhttp://cs/chromium_infra/go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go;l\u003d523;rcl\u003d5c4196047c4ad5c9a50edfbee576674b2d131c29",
+      "parentUuid": "93224079_1832653b",
       "range": {
         "startLine": 565,
         "startChar": 3,
@@ -82,6 +123,54 @@
         "startChar": 1,
         "endLine": 575,
         "endChar": 31
+      },
+      "revId": "d7d30e8d69f02349116b119ae4c610680549ac25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6ba2a73_8e751f98",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-04-11T02:41:35Z",
+      "side": 1,
+      "message": "If the user specifies RW, we still check whether the device is booted from external device before we act upon it. This is done at the same location as also mentioned above:\nhttp://cs/chromium_infra/go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go;l\u003d549;rcl\u003d5c4196047c4ad5c9a50edfbee576674b2d131c29",
+      "parentUuid": "433802b6_a58d8df0",
+      "range": {
+        "startLine": 575,
+        "startChar": 1,
+        "endLine": 575,
+        "endChar": 31
+      },
+      "revId": "d7d30e8d69f02349116b119ae4c610680549ac25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c5fc51a_9a7dcacd",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-04-11T02:41:35Z",
+      "side": 1,
+      "message": "RO check will be done if the user specifies.\n\nRW check will be done only if the device is booted from external device.",
+      "parentUuid": "90307aa8_07e663f9",
+      "range": {
+        "startLine": 575,
+        "startChar": 6,
+        "endLine": 575,
+        "endChar": 17
       },
       "revId": "d7d30e8d69f02349116b119ae4c610680549ac25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
