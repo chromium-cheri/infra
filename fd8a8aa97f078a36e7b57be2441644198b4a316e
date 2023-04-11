@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0bbc5ce_5331ea15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-04-11T01:56:44Z",
+      "side": 1,
+      "message": "I\u0027m slightly curious why you need it renamed, since each platform goes in a separate package anyway, but it\u0027s not a big deal.",
+      "revId": "fd8a8aa97f078a36e7b57be2441644198b4a316e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0f17bf3_9efbc7eb",
+        "filename": "3pp/ipxe-efi/install.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-04-11T01:56:44Z",
+      "side": 1,
+      "message": "Instead of this conditional, why not just:\n\ncp \"${build_path}/ipxe.efi\" \"${PREFIX}/${binary}\"\n\n?",
+      "revId": "fd8a8aa97f078a36e7b57be2441644198b4a316e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
