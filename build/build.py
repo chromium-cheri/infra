@@ -274,7 +274,7 @@ class PackageDef(collections.namedtuple(
         cmd.append(bundle['root'])
 
         print('Running %s' % ' '.join(cmd))
-        subprocess.check_call(cmd)
+        subprocess.check_call(cmd, text=True)
 
     for cp in pkg_def.get('copies', ()):
       plat = cp.get('platforms')
@@ -436,7 +436,9 @@ def cipd_export(ensure_contents, dst_root, cipd_exe):
       args,
       stdin=subprocess.PIPE,
       stderr=subprocess.STDOUT,
-      executable=cipd_exe)
+      executable=cipd_exe,
+      text=True,
+  )
   out, _ = cmd.communicate(ensure_contents.encode())
   if cmd.returncode:
     raise subprocess.CalledProcessError(cmd.returncode, args, output=out)
@@ -553,7 +555,9 @@ def run_host_python2(script, args):
   subprocess.check_call(
       args=['python', '-u', script] + list(args),
       executable=python_exe,
-      env=environ)
+      env=environ,
+      text=True,
+  )
 
 
 def find_cipd():
@@ -587,7 +591,9 @@ def run_cipd(cipd_exe, cmd, args):
     cmd_line = [cipd_exe, cmd, '-json-output', temp_file] + list(args)
 
     print('Running %s' % ' '.join(cmd_line))
-    exit_code = subprocess.call(args=cmd_line, executable=cmd_line[0])
+    exit_code = subprocess.call(
+        args=cmd_line, executable=cmd_line[0], text=True,
+    )
     try:
       with open(temp_file, 'r') as f:
         json_output = json.load(f)
@@ -689,7 +695,9 @@ def bootstrap_go_toolset(go_workspace):
         args=[
             sys.executable, '-u',
             os.path.join(go_workspace, get_env_dot_py()), 'go', 'env'
-        ]).decode()
+        ],
+        text=True,
+    )
     # See https://github.com/golang/go/blob/master/src/cmd/go/env.go for format
     # of the output.
     print('Go environ:')
@@ -707,7 +715,9 @@ def bootstrap_go_toolset(go_workspace):
         args=[
             sys.executable, '-u',
             os.path.join(go_workspace, get_env_dot_py()), 'go', 'version'
-        ]).decode()
+        ],
+        text=True,
+    )
     print(output.strip())
 
     # We want only "go1.15.8" part.
@@ -736,7 +746,9 @@ def run_go_clean(go_workspace, go_environ, packages):
             os.path.join(go_workspace, get_env_dot_py()), 'go', 'clean', '-i',
             '-r'
         ] + list(packages),
-        stderr=subprocess.STDOUT)
+        stderr=subprocess.STDOUT,
+        text=True,
+    )
     # Above command is either silent (without '-x') or too verbose (with '-x').
     # Prefer silent version, but add a note that it's alright.
     print('Done.')
@@ -769,7 +781,9 @@ def run_go_install(go_workspace, go_environ, packages):
   with workspace_env(go_environ):
     print_go_step_title('Building:\n  %s' % '\n  '.join(packages))
     subprocess.check_call(
-        args=args, stderr=subprocess.STDOUT)
+        args=args, stderr=subprocess.STDOUT,
+        text=True,
+    )
 
 
 def run_go_build(go_workspace, go_environ, package, output):
@@ -797,7 +811,9 @@ def run_go_build(go_workspace, go_environ, package, output):
   with workspace_env(go_environ):
     print_go_step_title('Building %s' % (package,))
     subprocess.check_call(
-        args=args, stderr=subprocess.STDOUT)
+        args=args, stderr=subprocess.STDOUT,
+        text=True,
+    )
 
 
 def find_main_module(module_map, pkg):
@@ -1012,7 +1028,10 @@ def get_linux_host_arch():
   """
   try:
     # Query "dpkg" to identify the userspace architecture.
-    return subprocess.check_output(['dpkg', '--print-architecture']).strip()
+    return subprocess.check_output(
+        ['dpkg', '--print-architecture'],
+        text=True,
+    ).strip()
   except OSError:
     # This Linux distribution doesn't use "dpkg".
     return None
@@ -1050,8 +1069,6 @@ def get_host_package_vars():
   # If we didn't override our system architecture, identify it using "platform".
   sys_arch = sys_arch or platform.machine()
   sys_arch_lower = sys_arch.lower()
-  if PY2:
-    sys_arch_lower = sys_arch_lower.decode()
 
   # amd64, 386, etc.
   platform_arch = {
@@ -1408,7 +1425,7 @@ def run(
   print_title('CIPD client')
   cipd_exe = find_cipd()
   print('Binary: %s' % cipd_exe)
-  subprocess.check_call(['cipd', 'version'], executable=cipd_exe)
+  subprocess.check_call(['cipd', 'version'], executable=cipd_exe, text=True)
 
   # Remove old build artifacts to avoid stale files in case the script crashes
   # for some reason.
