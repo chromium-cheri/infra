@@ -246,6 +246,54 @@
       },
       "revId": "d7d30e8d69f02349116b119ae4c610680549ac25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66ba67e8_5f72c651",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-04-12T18:36:08Z",
+      "side": 1,
+      "message": "Yes, we should run user-specified RW check only if booted from external device. \n\nI have added this check. \n\nFor user-specified RO check, in legacy, we do not check whether the DUT has booted from external device. Hence, such a check is not added here too.",
+      "parentUuid": "cef58644_24123979",
+      "range": {
+        "startLine": 575,
+        "startChar": 1,
+        "endLine": 575,
+        "endChar": 31
+      },
+      "revId": "d7d30e8d69f02349116b119ae4c610680549ac25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56c97228_77320b35",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-04-12T18:36:08Z",
+      "side": 1,
+      "message": "Sure, so, with the new patch, we will check whether DUT is booted from external device for user-specified RW check. \n\nFor RO check, we don\u0027t need such a check.",
+      "parentUuid": "65c2dca4_fa498825",
+      "range": {
+        "startLine": 575,
+        "startChar": 6,
+        "endLine": 575,
+        "endChar": 17
+      },
+      "revId": "d7d30e8d69f02349116b119ae4c610680549ac25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
