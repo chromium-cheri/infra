@@ -57,6 +57,24 @@
       "parentUuid": "da72ca01_391ee4ac",
       "revId": "f67e54fafeef7896a889c476bfe19809df2445b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "303971e1_a3697e5b",
+        "filename": "go/src/infra/build/siso/build/deps.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-04-12T02:07:05Z",
+      "side": 1,
+      "message": "But if siso is used, users don\u0027t need to set such args?",
+      "parentUuid": "036d2e64_b894aaa9",
+      "revId": "f67e54fafeef7896a889c476bfe19809df2445b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
