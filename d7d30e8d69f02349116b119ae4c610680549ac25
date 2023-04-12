@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e3e1936_8a9c8636",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-12T17:49:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1e4387a_286163d2",
+      "range": {
+        "startLine": 565,
+        "startChar": 3,
+        "endLine": 565,
+        "endChar": 33
+      },
+      "revId": "d7d30e8d69f02349116b119ae4c610680549ac25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90307aa8_07e663f9",
@@ -166,6 +190,54 @@
       "side": 1,
       "message": "RO check will be done if the user specifies.\n\nRW check will be done only if the device is booted from external device.",
       "parentUuid": "90307aa8_07e663f9",
+      "range": {
+        "startLine": 575,
+        "startChar": 6,
+        "endLine": 575,
+        "endChar": 17
+      },
+      "revId": "d7d30e8d69f02349116b119ae4c610680549ac25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cef58644_24123979",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-12T17:49:03Z",
+      "side": 1,
+      "message": "i am sorry. i think, i do not understand it.\n\nif user specify RW then logic run in any cases even device was not booted from usb-stick",
+      "parentUuid": "f6ba2a73_8e751f98",
+      "range": {
+        "startLine": 575,
+        "startChar": 1,
+        "endLine": 575,
+        "endChar": 31
+      },
+      "revId": "d7d30e8d69f02349116b119ae4c610680549ac25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65c2dca4_fa498825",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-12T17:49:03Z",
+      "side": 1,
+      "message": "i an sorry i do not understand when we check it if user specified RO or RW directly.\n\nseem we will run check always if user specified RO/RW direct",
+      "parentUuid": "3c5fc51a_9a7dcacd",
       "range": {
         "startLine": 575,
         "startChar": 6,
