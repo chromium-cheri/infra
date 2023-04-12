@@ -1,4 +1,4 @@
-// Copyright 2020 The Chromium OS Authors. All rights reserved.
+// Copyright 2020 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -26,6 +26,7 @@ import (
 	version_compare "infra/libs/version"
 	"infra/unifiedfleet/app/acl"
 	"infra/unifiedfleet/app/config"
+	"infra/unifiedfleet/app/controller"
 	"infra/unifiedfleet/app/external"
 	"infra/unifiedfleet/app/frontend"
 	"infra/unifiedfleet/app/util"
@@ -77,6 +78,7 @@ func main() {
 			},
 		}
 		frontend.InstallHandlers(srv.Routes, router.NewMiddlewareChain(openIDCheck.GetMiddleware()))
+		controller.EnsureVerifierSubscription(srv.Context)
 		return nil
 	})
 }
