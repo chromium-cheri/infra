@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5239166_e4ce9372",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2023-04-12T08:28:13Z",
+      "side": 1,
+      "message": "Also update README for the behavior change?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 45
+      },
+      "revId": "12c592183f99c383aef35e34a0bd755e6d225345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "eb6d09ca_41075cca",
@@ -14,6 +37,29 @@
       "writtenOn": "2023-04-11T21:28:32Z",
       "side": 1,
       "message": "Uploaded xc14.3 as a single mac package and tested in https://chromium-review.googlesource.com/c/chromium/src/+/4415539, basically by setting kind\u003dmac, and no more infra issues were observed.\n\nBefore there were always 1-2 \"missing shard\" infra issues happening in ios16-sdk-simulator per run. For example: https://ci.chromium.org/ui/p/chromium/builders/ci/ios16-sdk-simulator/1791/overview",
+      "revId": "12c592183f99c383aef35e34a0bd755e6d225345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e58008b9_31209c5a",
+        "filename": "go/src/infra/cmd/mac_toolchain/package.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2023-04-12T08:28:13Z",
+      "side": 1,
+      "message": "It seems `defaultExcludePrefixes` is empty, so this will be empty. You can just use an empty list and no longer have `excludePrefixesForMacPackage` to make it straightforward.",
+      "range": {
+        "startLine": 139,
+        "startChar": 19,
+        "endLine": 139,
+        "endChar": 47
+      },
       "revId": "12c592183f99c383aef35e34a0bd755e6d225345",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
