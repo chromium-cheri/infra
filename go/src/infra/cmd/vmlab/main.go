@@ -1,4 +1,4 @@
-// Copyright 2023 The Chromium OS Authors. All rights reserved.
+// Copyright 2023 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -8,11 +8,11 @@ import (
 	"context"
 	"os"
 
-	"infra/cmd/vmlab/internal/cmd"
-
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/logging/gologger"
+
+	"infra/cmd/vmlab/internal/cmd"
 )
 
 var application = &cli.Application{
