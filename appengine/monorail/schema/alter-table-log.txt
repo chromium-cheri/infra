@@ -1746,3 +1746,10 @@ ALTER TABLE Project ADD COLUMN issue_notify_always_detailed BOOLEAN DEFAULT FALS
 
 ALTER TABLE IssueUpdate ADD COLUMN added_component_id VARCHAR(80);
 ALTER TABLE IssueUpdate ADD COLUMN removed_component_id VARCHAR(80);
+
+================================================================
+2023-04-12: Drop CommentContent.comment_id and make
+Comment.commentcontent_id NOT NULL.
+
+ALTER TABLE CommentContent DROP COLUMN comment_id;
+ALTER TABLE Comment MODIFY commentcontent_id INT NOT NULL;

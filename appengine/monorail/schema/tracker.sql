@@ -353,8 +353,6 @@ CREATE TABLE DanglingIssueRelation (
 
 CREATE TABLE CommentContent (
   id INT NOT NULL AUTO_INCREMENT,
-  -- TODO(jrobbins): drop comment_id after Comment.commentcontent_id is added.
-  comment_id INT NOT NULL,  -- Note: no forign key reference.
   content MEDIUMTEXT COLLATE utf8mb4_unicode_ci,
   inbound_message MEDIUMTEXT COLLATE utf8mb4_unicode_ci,
 
@@ -369,7 +367,7 @@ CREATE TABLE Comment (
   project_id SMALLINT UNSIGNED NOT NULL,
 
   commenter_id INT UNSIGNED NOT NULL,
-  commentcontent_id INT,  -- TODO(jrobbins) make this NOT NULL.
+  commentcontent_id INT NOT NULL,
 
   deleted_by INT UNSIGNED,
   is_spam BOOLEAN DEFAULT FALSE,
