@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f198d5ca_a57c20e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-04-12T20:58:02Z",
+      "side": 1,
+      "message": "https://chrome-internal-review.googlesource.com/c/infradata/k8s/+/5742434 is not currently working because the entrypoint is failing.",
+      "revId": "3f62d0becc3842e9cabd6fcc4b3e3ac3390f6628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
