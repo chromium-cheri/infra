@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86b0dd9c_e95e3fe8",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1532,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-04-12T02:56:13Z",
+      "side": 1,
+      "message": "this will pick up the --go-workspace CLI option",
+      "revId": "7811d502b8c66dee41d34a5aa5428b36dbc4904f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
