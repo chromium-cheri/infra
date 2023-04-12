@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc081474_2b82110d",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-04-12T02:47:58Z",
+      "side": 1,
+      "message": "Ah, I didn\u0027t catch this earlier. Making this change results in \"exported method Phase returns unexported type build.stepPhase, which can be annoying to use\": https://screenshot.googleplex.com/3pnHiQFeVPUtp5R",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 39
+      },
+      "revId": "7ace3c0216575af2c3df92584d345af6c47660eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
