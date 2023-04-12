@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77f84d6a_54666aed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-04-12T07:05:37Z",
+      "side": 1,
+      "message": "Are tests (on the bots) executed in Py3? The test.py script still hard-codes using Py2:\nhttps://source.chromium.org/chromium/infra/infra/+/main:test.py;l\u003d85;drc\u003d244060b741971bd1e096bc8fcbab5a3c58959347",
+      "range": {
+        "startLine": 7,
+        "startChar": 40,
+        "endLine": 7,
+        "endChar": 66
+      },
+      "revId": "5f66bca6329e841a4eab4a7885823c532912331c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb2b779c_d44d486a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-04-12T07:05:37Z",
+      "side": 1,
+      "message": "Thanks for working on this! If this script still works post-py3 migration, we\u0027d like to use it again from a recipe.",
+      "revId": "5f66bca6329e841a4eab4a7885823c532912331c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
