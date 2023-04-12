@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "fd3a91db_df22a357",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-04-12T07:13:41Z",
+      "side": 1,
+      "message": "Unfortunately no. I tested this by hand locally with:\n\n$ vpython3 -vpython-spec infra/tools/send_ts_mon_values/standalone.vpython3 -m unittest -v infra.tools.send_ts_mon_values.test.common_test\n\nhttps://crbug.com/1348441 tracks updating test.py to somehow run py3 tests, but it hasn\u0027t gotten much attention yet.",
+      "parentUuid": "77f84d6a_54666aed",
+      "range": {
+        "startLine": 7,
+        "startChar": 40,
+        "endLine": 7,
+        "endChar": 66
+      },
+      "revId": "5f66bca6329e841a4eab4a7885823c532912331c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "eb2b779c_d44d486a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
