@@ -70,6 +70,24 @@
       "parentUuid": "0503aec2_8f82a727",
       "revId": "feb8ee985a4890c41067266bc1b0f0448b5e3d7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44b1cf25_8950989e",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_dutvm_executor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2023-04-12T00:30:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2d94d17d_21a68c18",
+      "revId": "feb8ee985a4890c41067266bc1b0f0448b5e3d7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
