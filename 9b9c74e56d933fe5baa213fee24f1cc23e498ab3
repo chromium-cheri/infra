@@ -16,6 +16,24 @@
       "message": "thank you! I see this won\u0027t rebuild unless the version number changes though.. Does it make sense to open a ticket to delete the cipd package or is there an easier way?",
       "revId": "9b9c74e56d933fe5baa213fee24f1cc23e498ab3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "864020d4_e6fbd315",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-04-12T23:06:53Z",
+      "side": 1,
+      "message": "Oh, whoops, you\u0027re right. We\u0027ll need to bump patch_version. I\u0027ll create a CL now to take care of it.",
+      "parentUuid": "61a61db1_9c38b0f1",
+      "revId": "9b9c74e56d933fe5baa213fee24f1cc23e498ab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
