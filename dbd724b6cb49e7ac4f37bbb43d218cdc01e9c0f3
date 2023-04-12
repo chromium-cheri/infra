@@ -34,6 +34,24 @@
       "parentUuid": "9707adce_a415e5ac",
       "revId": "dbd724b6cb49e7ac4f37bbb43d218cdc01e9c0f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "deef1853_8b4e41b5",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/config_sync.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-04-12T20:22:29Z",
+      "side": 1,
+      "message": "ack. for completions sake- the current cron is a no-op until enabled by configs. my plan is to\n* merge this change\n* verify metrics populate\n* put CLs to enable sync via editing configs",
+      "parentUuid": "f48fbc2a_f7e60062",
+      "revId": "dbd724b6cb49e7ac4f37bbb43d218cdc01e9c0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
