@@ -7,6 +7,8 @@ import base64
 import os
 import unittest
 
+import six
+
 from infra_libs import ts_mon
 from infra.tools.send_ts_mon_values import common
 
@@ -80,8 +82,8 @@ class JsonParsingTest(unittest.TestCase):
   def test_json_parsing_base64(self):
     json_str = ('{"name": "testname", "value": 13, '
                 '"myfield": "mystring", "otherfield": 42}')
-    json_base64 = base64.b64encode(json_str)
-    md = common.json_to_metric_data(json_base64)
+    json_base64 = base64.b64encode(six.ensure_binary(json_str))
+    md = common.json_to_metric_data(six.ensure_text(json_base64))
     self.assertIsInstance(md.name, str)
     self.assertEquals(md.name, "testname")
     self.assertEquals(md.points[0].value, 13)
