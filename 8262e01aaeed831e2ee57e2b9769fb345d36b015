@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e0e7027_0d338078",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-04-12T23:19:43Z",
+      "side": 1,
+      "message": "A fix for something that was giving me 500 errors while adding comments in dev server. I don\u0027t know why we never fixed this before now.",
+      "revId": "8262e01aaeed831e2ee57e2b9769fb345d36b015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
