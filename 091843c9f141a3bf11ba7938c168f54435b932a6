@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ba24666_c7bcea20",
+        "filename": "go/src/infra/vm_leaser/client/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-04-13T00:49:40Z",
+      "side": 1,
+      "message": "Nit: Maybe rename this to reflect that it is the endpoint?",
+      "revId": "091843c9f141a3bf11ba7938c168f54435b932a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
