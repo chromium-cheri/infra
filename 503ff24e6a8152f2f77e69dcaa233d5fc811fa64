@@ -16,6 +16,24 @@
       "message": "Nit: Similar to https://chromium-review.googlesource.com/c/infra/infra/+/4417438, we should also consider renaming these?",
       "revId": "503ff24e6a8152f2f77e69dcaa233d5fc811fa64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "529a70ad_caff4d08",
+        "filename": "go/src/infra/vm_leaser/internal/site/site.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-04-13T05:39:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e04ec25b_b41d172f",
+      "revId": "503ff24e6a8152f2f77e69dcaa233d5fc811fa64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
