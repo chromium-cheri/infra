@@ -63,6 +63,23 @@
       "message": "Thanks for working on this! If this script still works post-py3 migration, we\u0027d like to use it again from a recipe.",
       "revId": "5f66bca6329e841a4eab4a7885823c532912331c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db271595_c98e850f",
+        "filename": "infra/tools/send_ts_mon_values/test/common_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-04-13T00:22:15Z",
+      "side": 1,
+      "message": "lol this is.... weird.",
+      "revId": "5f66bca6329e841a4eab4a7885823c532912331c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
