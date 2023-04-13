@@ -1,4 +1,4 @@
-// Copyright 2022 The Chromium Authors. All rights reserved.
+// Copyright 2023 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -6,14 +6,16 @@ package builtins
 
 import (
 	"bytes"
-	"context"
 	"fmt"
+	"io/fs"
 	"os/exec"
 	"path/filepath"
 	"reflect"
 	"strings"
 
-	"infra/libs/cipkg"
+	"infra/libs/cipkg/actions"
+	"infra/libs/cipkg/builds"
+	"infra/libs/cipkg/fsutils"
 
 	"go.chromium.org/luci/cipd/client/cipd"
 	"go.chromium.org/luci/cipd/client/cipd/ensure"
@@ -25,10 +27,7 @@ import (
 // CIPDExport is used for downloading CIPD packages. It behaves similar to
 // `cipd export` for the provided ensure file and use ${out} as the cipd
 // root path.
-const CIPDExportBuilder = BuiltinBuilderPrefix + "cipdExport"
-
 type CIPDExport struct {
-	Name     string
 	Ensure   ensure.File
 	Expander template.Expander
 
@@ -41,7 +40,7 @@ type CIPDExport struct {
 	ServiceURL          string
 }
 
-func (c *CIPDExport) Generate(ctx *cipkg.BuildContext) (cipkg.Derivation, cipkg.PackageMetadata, error) {
+func (c CIPDExport) Generate(ctx *builds.BuildContext) (actions.Action, error) {
 	// Expand template based on ctx.Platform.Host before pass it to cipd client
 	// for cross-compile
 	expander := c.Expander
@@ -54,27 +53,38 @@ func (c *CIPDExport) Generate(ctx *cipkg.BuildContext) (cipkg.Derivation, cipkg.
 
 	ef, err := expandEnsureFile(&c.Ensure, expander)
 	if err != nil {
-		return cipkg.Derivation{}, cipkg.PackageMetadata{}, fmt.Errorf("failed to expand ensure file: %v: %w", c.Ensure, err)
+		return nil, fmt.Errorf("failed to expand ensure file: %v: %w", c.Ensure, err)
 	}
 
 	var w strings.Builder
 	if err := ef.Serialize(&w); err != nil {
-		return cipkg.Derivation{}, cipkg.PackageMetadata{}, fmt.Errorf("failed to encode ensure file: %v: %w", ef, err)
+		return nil, fmt.Errorf("failed to encode ensure file: %v: %w", ef, err)
 	}
 
-	// Construct environment variables for cipd client.
-	// Use cipd related host environment as default value.
-	var env []string
-	hostEnv := environ.FromCtx(ctx.Context)
+	// Generate the package for ensure file which cipd export depends on.
+	const efName = "ensure_file.txt"
+	memFS := fsutils.NewMemFS()
+	if err := memFS.Add(fsutils.FileData{
+		Name: efName,
+		Size: int64(w.Len()),
+		Mode: fs.ModePerm,
+	}.ToFSFile(strings.NewReader(w.String()))); err != nil {
+		return nil, err
+	}
+	cf, err := CopyFiles{Files: memFS}.Generate(ctx)
+	if err != nil {
+		return nil, err
+	}
+	cfPkg := ctx.Packages.Add(cf)
+	efPath := filepath.Join(cfPkg.Directory(), efName)
+
+	// Pass all host environment variables to cipd unless overridden.
+	envs := environ.FromCtx(ctx)
 	addEnv := func(k string, v any) {
 		if vv := reflect.ValueOf(v); !vv.IsValid() || vv.IsZero() {
-			if hostV, ok := hostEnv.Lookup(k); !ok {
-				return
-			} else {
-				v = hostV
-			}
+			return
 		}
-		env = append(env, fmt.Sprintf("%s=%v", k, v))
+		envs.Set(k, fmt.Sprintf("%v", v))
 	}
 
 	addEnv(cipd.EnvConfigFile, c.ConfigFile)
@@ -85,33 +95,15 @@ func (c *CIPDExport) Generate(ctx *cipkg.BuildContext) (cipkg.Derivation, cipkg.
 	addEnv(cipd.EnvAdmissionPlugin, c.AdmissionPlugin)
 	addEnv(cipd.EnvCIPDServiceURL, c.ServiceURL)
 
-	return cipkg.Derivation{
-		Name:    c.Name,
-		Builder: CIPDExportBuilder,
-		Args:    []string{w.String()},
-		Env:     env,
-	}, cipkg.PackageMetadata{}, nil
-}
-
-func cipdExport(ctx context.Context, cmd *exec.Cmd) error {
-	// cmd.Args = ["builtin:cipdEnsure", Ensure{...}]
-	if len(cmd.Args) != 2 {
-		return fmt.Errorf("invalid arguments: %v", cmd.Args)
-	}
-	out := GetEnv("out", cmd.Env)
-
-	export := CIPDCommand("export", "--root", out, "--ensure-file", "-")
-	export.Env = cmd.Env
-	export.Dir = cmd.Dir
-	export.Stdin = strings.NewReader(cmd.Args[1])
-	export.Stdout = cmd.Stdout
-	export.Stderr = cmd.Stderr
-
-	if err := export.Run(); err != nil {
-		return fmt.Errorf("failed to export packages: %w", err)
-	}
-
-	return nil
+	cmd := CIPDCommand("export", "--root", "${out}", "--ensure-file", efPath)
+	return &actions.Command{
+		Args:        cmd.Args,
+		Env:         envs,
+		ExpandArgs:  true,
+		Platform:    ctx.Platforms.Build,
+		FixedOutput: fmt.Sprintf("cipd:%s", cfPkg.ID()),
+		Inputs:      []string{cfPkg.ID()},
+	}, nil
 }
 
 func cloneEnsureFile(ef *ensure.File) (*ensure.File, error) {
@@ -165,15 +157,19 @@ func cipdArch(arch string) string {
 // exec.Command already did that and store the path in Cmd.Path, but doesn't
 // work properly for .bat script.
 func CIPDCommand(arg ...string) *exec.Cmd {
-	cipd := "cipd"
-	if path, err := exec.LookPath("cipd"); err == nil {
-		cipd = path
-	}
+	cipd := lookup("cipd")
 
 	// Use cmd to execute batch file on windows.
 	if filepath.Ext(cipd) == ".bat" {
-		return exec.Command("cmd.exe", append([]string{"/C", cipd}, arg...)...)
+		return exec.Command(lookup("cmd.exe"), append([]string{"/C", cipd}, arg...)...)
 	}
 
 	return exec.Command(cipd, arg...)
+}
+
+func lookup(bin string) string {
+	if path, err := exec.LookPath(bin); err == nil {
+		return path
+	}
+	return bin
 }

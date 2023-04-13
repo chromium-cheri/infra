@@ -1,81 +1,109 @@
-// Copyright 2022 The Chromium Authors. All rights reserved.
+// Copyright 2022 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
 package cipkg
 
 import (
-	"errors"
+	"fmt"
+	"infra/libs/cipkg/actions"
+	"infra/libs/cipkg/builds"
+	"os"
+	"strings"
+	"text/template"
+
+	"go.chromium.org/luci/common/system/environ"
 )
 
-type Generator interface {
-	Generate(ctx *BuildContext) (Derivation, PackageMetadata, error)
+type BaseDependency struct {
+	Runtime   bool
+	Type      builds.DependencyType
+	Generator builds.Generator
 }
 
-var (
-	ErrUnknowDependencyType = errors.New("unknown dependency type")
-)
+type BaseGenerator struct {
+	Args         []string
+	Env          environ.Env
+	Dependencies []BaseDependency
 
-// Different dependency types are used to calculate dependency's cross-compile
-// platform from the dependent's.
-type DependencyType int
+	Metadata PackageMetadata
+}
 
-func (t DependencyType) String() string {
-	switch t {
-	case DepsBuildBuild:
-		return "depsBuildBuild"
-	case DepsBuildHost:
-		return "depsBuildHost"
-	case DepsBuildTarget:
-		return "depsBuildTarget"
-	case DepsHostHost:
-		return "depsHostHost"
-	case DepsHostTarget:
-		return "depsHostTarget"
-	case DepsTargetTarget:
-		return "depsTargetTarget"
-	default:
-		return "depsUnknown"
+func (g *BaseGenerator) Generate(ctx *builds.BuildContext) (actions.Action, error) {
+	// Generate dependencies' derivation
+	var inputs, rDeps []string
+	dirs := make(map[string]string)
+	envDeps := make(map[string][]string)
+	for _, dep := range g.Dependencies {
+		d := &builds.Dependency{
+			Type:      dep.Type,
+			Generator: dep.Generator,
+		}
+		pkg, err := d.Generate(ctx)
+		if err != nil {
+			return nil, err
+		}
+
+		inputs = append(inputs, pkg.ID())
+		dirs[pkg.Name()] = pkg.Directory()
+		envDeps[d.Type.String()] = append(envDeps[d.Type.String()], pkg.Directory())
+		if dep.Runtime {
+			rDeps = append(rDeps, pkg.ID())
+		}
+
 	}
-}
 
-const (
-	DepsUnknown DependencyType = iota
-	DepsBuildBuild
-	DepsBuildHost
-	DepsBuildTarget
-	DepsHostHost
-	DepsHostTarget
-	DepsTargetTarget
-	DepsMaxNum
-)
-
-type Dependency struct {
-	Type      DependencyType
-	Generator Generator
-}
-
-func (dep *Dependency) Generate(ctx *BuildContext) (Package, error) {
-	var plats Platforms
-	switch dep.Type {
-	case DepsBuildBuild:
-		plats = Platforms{ctx.Platforms.Build, ctx.Platforms.Build, ctx.Platforms.Build}
-	case DepsBuildHost:
-		plats = Platforms{ctx.Platforms.Build, ctx.Platforms.Build, ctx.Platforms.Host}
-	case DepsBuildTarget:
-		plats = Platforms{ctx.Platforms.Build, ctx.Platforms.Build, ctx.Platforms.Target}
-	case DepsHostHost:
-		plats = Platforms{ctx.Platforms.Build, ctx.Platforms.Host, ctx.Platforms.Host}
-	case DepsHostTarget:
-		plats = Platforms{ctx.Platforms.Build, ctx.Platforms.Host, ctx.Platforms.Target}
-	case DepsTargetTarget:
-		plats = Platforms{ctx.Platforms.Build, ctx.Platforms.Target, ctx.Platforms.Target}
-	default:
-		return nil, ErrUnknowDependencyType
-	}
-	drv, meta, err := dep.Generator.Generate(ctx.WithPlatform(plats))
+	// Render templates for Builder, Args, Env
+	tmpl := template.New("base").Option("missingkey=error")
+	args, err := renderAll(tmpl, "arg", g.Args, dirs)
 	if err != nil {
 		return nil, err
 	}
-	return ctx.Packages.Add(drv, meta), nil
+	envStrings, err := renderAll(tmpl, "env", g.Env.Sorted(), dirs)
+	if err != nil {
+		return nil, err
+	}
+	env := environ.New(envStrings)
+
+	// Add dependencies' environment variables. Iterate through dependency types
+	// to ensure a deterministic order.
+	for i := builds.DepsUnknown; i < builds.DepsMaxNum; i++ {
+		e := i.String()
+		if deps, ok := envDeps[e]; ok {
+			env.Set(e, strings.Join(deps, string(os.PathListSeparator)))
+		}
+	}
+
+	m := g.Metadata
+	m.Dependencies = append(rDeps, m.Dependencies...)
+	return actions.WithMetadata(m, &actions.Command{
+		Args:     args,
+		Env:      env,
+		Platform: ctx.Platforms.Build,
+		Inputs:   inputs,
+	}), nil
+}
+
+func renderAll(tmpl *template.Template, prefix string, raw []string, data interface{}) ([]string, error) {
+	var ret []string
+	for i, r := range raw {
+		a, err := render(tmpl.New(fmt.Sprintf("%s_%d", prefix, i)), r, data)
+		if err != nil {
+			return nil, err
+		}
+		ret = append(ret, a)
+	}
+	return ret, nil
+}
+
+func render(tmpl *template.Template, raw string, data interface{}) (string, error) {
+	t, err := tmpl.Parse(raw)
+	if err != nil {
+		return "", err
+	}
+	var b strings.Builder
+	if err := t.Execute(&b, data); err != nil {
+		return "", err
+	}
+	return b.String(), nil
 }

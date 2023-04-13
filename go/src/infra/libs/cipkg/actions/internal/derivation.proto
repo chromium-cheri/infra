@@ -1,0 +1,55 @@
+// Copyright 2023 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+option go_package = "infra/libs/cipkg/actions/internal";
+
+// Derivation is the common interface across different types of actions. It
+// should contain all information used during the execution in its definition.
+// NOTE: ${out} is not part of the derivation. We can't determine the output
+// directory before we have a deterministic derivation so it has to be added
+// during the execution.
+message Derivation {
+  oneof action {
+    CommandAction command = 1;
+    FilesAction files = 2;
+  }
+  // inputs are ids of all packages referred by this derivation.
+  // It depends on the package manager to interpret the ID.
+  repeated string inputs = 4;
+}
+
+message CommandAction {
+  // platform is where the command is executed.
+  string platform = 1;
+  // args are arguments passed to the action.
+  repeated string args = 2;
+  // env includes environment variables for the execution.
+  repeated string env = 3;
+  // expand args using environment variables (including ${out}). This is useful
+  // when executing commands without a shell.
+  bool expand_args = 4;
+  // WARNING: Using fixed_output means shifting the responsibility for
+  // detecting any change from derivation to generator. This should be rarely
+  // touched and most of its use cases have a builtin generator implemented to
+  // take care of the generated fixed_output value. Any use of it outside the
+  // builtin modules are strongly discouraged. YOU HAVE BEEN WARNED.
+  // fixed_output, if set, represents the content of the output.
+  // ID will be generated based on fixed_output instead.
+  string fixed_output = 5;
+}
+
+message FilesAction {
+  // If follow_symlinks is false, new symbolic links will be created instead of
+  // copying files they point to.
+  bool follow_symlinks = 1;
+  // WARNING: Using fixed_output means shifting the responsibility for
+  // detecting any change from derivation to generator. This should be rarely
+  // touched and most of its use cases have a builtin generator implemented to
+  // take care of the generated fixed_output value. Any use of it outside the
+  // builtin modules are strongly discouraged. YOU HAVE BEEN WARNED.
+  // fixed_output represents the content of the output.
+  string fixed_output = 2;
+}

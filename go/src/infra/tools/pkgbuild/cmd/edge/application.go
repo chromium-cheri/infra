@@ -1,12 +1,13 @@
+// Copyright 2023 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
 package main
 
 import (
 	"context"
-	"crypto"
-	"encoding/json"
 	"flag"
 	"fmt"
-	"io/fs"
 	"os"
 	"path"
 	"path/filepath"
@@ -14,8 +15,8 @@ import (
 	"time"
 
 	"infra/libs/cipkg"
-	"infra/libs/cipkg/builtins"
-	"infra/libs/cipkg/utilities"
+	"infra/libs/cipkg/actions"
+	"infra/libs/cipkg/builds"
 	"infra/tools/pkgbuild/pkg/packages"
 	"infra/tools/pkgbuild/pkg/spec"
 
@@ -36,9 +37,6 @@ type Application struct {
 	// Spec pool directory for finding 3pp specs.
 	SpecPoolDir string
 
-	// If not empty, statistics data will be stored.
-	StatisticsDir string
-
 	// CIPD service URL for downloading and uploading packages.
 	CIPDService string
 	// (TODO): If true, upload packages to CIPD service.
@@ -56,7 +54,7 @@ type Application struct {
 	Packages []string
 
 	// Local Package Manager
-	packages *utilities.LocalPackageManager
+	packages *cipkg.LocalPackageManager
 }
 
 func (a *Application) Parse(args []string) error {
@@ -68,8 +66,6 @@ func (a *Application) Parse(args []string) error {
 
 	fs.StringVar(&a.StorageDir, "storage-dir", a.StorageDir, "Required; Local storage directory for build and cache packages.")
 	fs.StringVar(&a.SpecPoolDir, "spec-pool", a.SpecPoolDir, "Required; Spec pool directory for finding 3pp specs.")
-
-	fs.StringVar(&a.StatisticsDir, "statistics-dir", a.StatisticsDir, "If statistics-dir is not empty, statistics data will be stored. This may slow down the build.")
 
 	fs.StringVar(&a.CIPDService, "cipd-service", a.CIPDService, "CIPD service URL for downloading and uploading packages.")
 	fs.BoolVar(&a.Upload, "upload", a.Upload, "If upload is true, packages will be uploaded to CIPD.")
@@ -115,7 +111,7 @@ func (a *Application) Parse(args []string) error {
 
 func (a *Application) NewBuilder(ctx context.Context) (*PackageBuilder, error) {
 	var err error
-	a.packages, err = utilities.NewLocalPackageManager(a.StorageDir)
+	a.packages, err = cipkg.NewLocalPackageManager(a.StorageDir)
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to load storage").Err()
 	}
@@ -139,8 +135,8 @@ func (a *Application) NewBuilder(ctx context.Context) (*PackageBuilder, error) {
 
 	return &PackageBuilder{
 		Packages: pm,
-		Platforms: cipkg.Platforms{
-			Build:  utilities.CurrentPlatform(),
+		Platforms: builds.Platforms{
+			Build:  cipkg.CurrentPlatform(),
 			Host:   target,
 			Target: target,
 		},
@@ -150,9 +146,7 @@ func (a *Application) NewBuilder(ctx context.Context) (*PackageBuilder, error) {
 		SpecLoader: loader,
 
 		BuildTempDir:      filepath.Join(a.StorageDir, "temp"),
-		DerivationBuilder: utilities.NewBuilder(pm),
-
-		StatisticsDir: a.StatisticsDir,
+		DerivationBuilder: cipkg.NewBuilder(pm),
 	}, nil
 }
 
@@ -161,44 +155,42 @@ func (a *Application) Prune(ctx context.Context, ttl time.Duration, max int) {
 }
 
 type PackageBuilder struct {
-	Packages  cipkg.PackageManager
-	Platforms cipkg.Platforms
+	Packages  builds.PackageManager
+	Platforms builds.Platforms
 
 	CIPDHost   string
 	CIPDTarget string
 	SpecLoader *spec.SpecLoader
 
 	BuildTempDir      string
-	DerivationBuilder *utilities.Builder
-
-	StatisticsDir string
+	DerivationBuilder *cipkg.Builder
 
 	// Override the default build func
-	BuildFunc func(p cipkg.Package) error
+	BuildFunc func(p builds.Package) (actions.Derivation, error)
 }
 
 // Add(...) loads 3pp spec by name and convert it into a cipkg.Package. If the
 // 3pp spec depends on other specs, they will also be loaded and added.
 // The package is added to the builder so its content will be available after
 // BuildAll(...) executed.
-func (b *PackageBuilder) Add(ctx context.Context, name string) (cipkg.Package, error) {
+func (b *PackageBuilder) Add(ctx context.Context, name string) (builds.Package, error) {
 	g, err := b.SpecLoader.FromSpec(name, b.CIPDHost, b.CIPDTarget)
 	if err != nil {
 		return nil, err
 	}
 
 	// Generate derivations
-	bctx := &cipkg.BuildContext{
+	bctx := &builds.BuildContext{
 		Platforms: b.Platforms,
 		Packages:  b.Packages,
 		Context:   ctx,
 	}
 
-	drv, meta, err := g.Generate(bctx)
+	a, err := g.Generate(bctx)
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to generate derivation").Err()
+		return nil, errors.Annotate(err, "failed to generate action").Err()
 	}
-	pkg := b.Packages.Add(drv, meta)
+	pkg := b.Packages.Add(a)
 
 	if err := b.DerivationBuilder.Add(pkg); err != nil {
 		return nil, errors.Annotate(err, "failed to add package to builder").Err()
@@ -216,66 +208,35 @@ func (b *PackageBuilder) BuildAll(ctx context.Context) error {
 		return err
 	}
 
-	f := func(p cipkg.Package) error {
-		id := p.Derivation().ID()
-		logging.Infof(ctx, "build package %s", id)
+	f := func(p builds.Package) (actions.Derivation, error) {
+		logging.Infof(ctx, "build package %s", p.ID())
 
-		d, err := os.MkdirTemp(b.BuildTempDir, fmt.Sprintf("%s-", id))
+		d, err := os.MkdirTemp(b.BuildTempDir, fmt.Sprintf("%s-", p.ID()))
 		if err != nil {
-			return err
+			return actions.Derivation{}, err
 		}
 		var out strings.Builder
-		cmd := utilities.CommandFromPackage(p)
-		cmd.Stdout = &out
-		cmd.Stderr = &out
-		cmd.Dir = d
-		if err := builtins.Execute(ctx, cmd); err != nil {
+		drv, err := actions.Execute(&actions.ExecutionContext{
+			OutputDir:  p.Directory(),
+			WorkingDir: d,
+
+			Stdout: &out,
+			Stderr: &out,
+
+			Context: ctx,
+		}, p.Action())
+		if err != nil {
 			logging.Errorf(ctx, "%s", out.String())
-			return err
+			return actions.Derivation{}, err
 		}
+
 		logging.Debugf(ctx, "%s", out.String())
-		return nil
-	}
-
-	if b.StatisticsDir != "" {
-		if err := os.MkdirAll(b.StatisticsDir, os.ModePerm); err != nil {
-			return err
-		}
-		buildF := f
-		f = func(p cipkg.Package) error {
-			id := p.Derivation().ID()
-
-			startTime := time.Now()
-			if err := buildF(p); err != nil {
-				return err
-			}
-			endTime := time.Now()
-
-			h := crypto.SHA256.New()
-			if err := builtins.WalkDir(os.DirFS(p.Directory()), ".", h, func(string, fs.DirEntry, error) error { return nil }); err != nil {
-				return err
-			}
-
-			stat, err := os.Create(filepath.Join(b.StatisticsDir, id+".json"))
-			if err != nil {
-				return err
-			}
-			defer stat.Close()
-
-			return json.NewEncoder(stat).Encode(map[string]any{
-				"buildTimeSeconds": endTime.Sub(startTime).Seconds(),
-				"resultSHA256":     fmt.Sprintf("%x", h.Sum(nil)),
-			})
-		}
+		return drv, nil
 	}
 
 	if b.BuildFunc != nil {
 		f = b.BuildFunc
 	}
 
-	if err := b.DerivationBuilder.BuildAll(f); err != nil {
-		return errors.Annotate(err, "failed to build package").Err()
-	}
-
-	return nil
+	return b.DerivationBuilder.BuildAll(f)
 }
