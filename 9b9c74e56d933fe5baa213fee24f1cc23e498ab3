@@ -52,6 +52,24 @@
       "parentUuid": "864020d4_e6fbd315",
       "revId": "9b9c74e56d933fe5baa213fee24f1cc23e498ab3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0be18f3a_5da126b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1408727
+      },
+      "writtenOn": "2023-04-13T19:18:35Z",
+      "side": 1,
+      "message": "This had an unintended consequence I believe.\nAfter setting this version string, it seems like version 1.0.0+ is being built.\n\nWhile a little difficult to test, the version string is embedded in the binary.\n\nThe initial build: (https://chrome-infra-packages.appspot.com/p/infra/3pp/tools/ipxe-efi/linux-arm64/+/hvrAekmhLUwrpAwbJzFfT6MoIiCA5kvtzdzvQjuoIu0C)\n\n```\n$ strings ipxe.efi | grep 1.0.0\n$ strings ipxe.efi | grep 1.21.1\n1.21.1 (g988d2)\n```\n\nThe current build: (https://chrome-infra-packages.appspot.com/p/infra/3pp/tools/ipxe-efi/linux-arm64/+/tOptSShG2JvFTjsTI1Dv0yyM6CqF0HzkDjc-9A6sA4wC)\n\n```\n$ strings ipxe-arm64.efi | grep 1.21.1\n$ strings ipxe-arm64.efi | grep 1.0.0\n1.0.0+\n```\n\nDo you have any suggestion?",
+      "parentUuid": "6c996cd3_8423b08f",
+      "revId": "9b9c74e56d933fe5baa213fee24f1cc23e498ab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
