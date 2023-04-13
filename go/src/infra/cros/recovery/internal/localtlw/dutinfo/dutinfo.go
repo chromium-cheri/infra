@@ -1,4 +1,4 @@
-// Copyright 2021 The Chromium OS Authors. All rights reserved.
+// Copyright 2023 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -120,12 +120,12 @@ func adaptUfsDutToTLWDut(data *ufspb.ChromeOSDeviceData) (*tlw.Dut, error) {
 	var battery *tlw.Battery
 	supplyType := tlw.ChromeOS_POWER_SUPPLY_UNSPECIFIED
 	if dc != nil {
+		battery = &tlw.Battery{
+			State: convertHardwareState(ds.GetBatteryState()),
+		}
 		switch dc.GetPower() {
 		case ufsdevice.Config_POWER_SUPPLY_BATTERY:
 			supplyType = tlw.ChromeOS_BATTERY
-			battery = &tlw.Battery{
-				State: convertHardwareState(ds.GetBatteryState()),
-			}
 		case ufsdevice.Config_POWER_SUPPLY_AC_ONLY:
 			supplyType = tlw.ChromeOS_AC_ONLY
 		}
