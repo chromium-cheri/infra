@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b83c0154_69714e22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-04-13T17:46:24Z",
+      "side": 1,
+      "message": "The review email chrome-fleet-infra-sw-reviewers didn\u0027t work :(",
+      "revId": "0b5834719886d82795f8d8e1e51522b1bd0a424d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3245dee1_30909a19",
+        "filename": "go/src/infra/unifiedfleet/app/controller/pubsub_component.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-04-13T17:46:24Z",
+      "side": 1,
+      "message": "Make public!!",
+      "range": {
+        "startLine": 18,
+        "startChar": 5,
+        "endLine": 18,
+        "endChar": 28
+      },
+      "revId": "0b5834719886d82795f8d8e1e51522b1bd0a424d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
