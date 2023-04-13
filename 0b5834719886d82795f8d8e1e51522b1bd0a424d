@@ -39,6 +39,80 @@
       },
       "revId": "0b5834719886d82795f8d8e1e51522b1bd0a424d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99425802_c1134ca3",
+        "filename": "go/src/infra/unifiedfleet/app/untrusted/deployment_verifier.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-04-13T18:00:59Z",
+      "side": 1,
+      "message": "Please document this constant.",
+      "revId": "0b5834719886d82795f8d8e1e51522b1bd0a424d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b10d5439_982eae2b",
+        "filename": "go/src/infra/unifiedfleet/app/untrusted/deployment_verifier.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-04-13T18:00:59Z",
+      "side": 1,
+      "message": "Why doesn\u0027t this function return an error?",
+      "range": {
+        "startLine": 51,
+        "startChar": 50,
+        "endLine": 51,
+        "endChar": 52
+      },
+      "revId": "0b5834719886d82795f8d8e1e51522b1bd0a424d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84fd39d5_5cf9aac4",
+        "filename": "go/src/infra/unifiedfleet/app/untrusted/deployment_verifier.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-04-13T18:00:59Z",
+      "side": 1,
+      "message": "please document this function.",
+      "revId": "0b5834719886d82795f8d8e1e51522b1bd0a424d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30c3131c_562283c1",
+        "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-04-13T18:00:59Z",
+      "side": 1,
+      "message": "If we can do it early enough, consider panicking if we fail to set up the subscription.",
+      "revId": "0b5834719886d82795f8d8e1e51522b1bd0a424d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
