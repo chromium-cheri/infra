@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53f27e71_e208438e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-04-13T17:46:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "413fb875_b48091b9",
+      "revId": "e40173cb0683cd44c35f2452fc0a9124103d0706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "345fcd1c_e5688354",
@@ -102,6 +120,30 @@
       "side": 1,
       "message": "Not sure, was following TKOPublish\u0027s convention",
       "parentUuid": "3b60498c_09bfa724",
+      "range": {
+        "startLine": 110,
+        "startChar": 30,
+        "endLine": 110,
+        "endChar": 48
+      },
+      "revId": "e40173cb0683cd44c35f2452fc0a9124103d0706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1642832c_41956cbc",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/tests_execution_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-04-13T17:46:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b2cddd2_3ef22327",
       "range": {
         "startLine": 110,
         "startChar": 30,
