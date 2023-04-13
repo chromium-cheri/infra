@@ -58,6 +58,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abaf9e18_a60090e9",
+        "filename": "go/src/infra/unifiedfleet/app/untrusted/deployment_verifier.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-04-13T18:26:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99425802_c1134ca3",
+      "revId": "0b5834719886d82795f8d8e1e51522b1bd0a424d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b10d5439_982eae2b",
@@ -98,6 +116,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e318bc73_a2bb812e",
+        "filename": "go/src/infra/unifiedfleet/app/untrusted/deployment_verifier.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-04-13T18:26:20Z",
+      "side": 1,
+      "message": "Because it should not https://pkg.go.dev/go.chromium.org/luci/server/router#Handler",
+      "parentUuid": "b10d5439_982eae2b",
+      "range": {
+        "startLine": 51,
+        "startChar": 50,
+        "endLine": 51,
+        "endChar": 52
+      },
+      "revId": "0b5834719886d82795f8d8e1e51522b1bd0a424d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "866cab7d_c2a7462d",
+        "filename": "go/src/infra/unifiedfleet/app/untrusted/deployment_verifier.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-04-13T18:26:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84fd39d5_5cf9aac4",
+      "revId": "0b5834719886d82795f8d8e1e51522b1bd0a424d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30c3131c_562283c1",
@@ -111,6 +171,24 @@
       "writtenOn": "2023-04-13T18:00:59Z",
       "side": 1,
       "message": "If we can do it early enough, consider panicking if we fail to set up the subscription.",
+      "revId": "0b5834719886d82795f8d8e1e51522b1bd0a424d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b5162f1_92065f6d",
+        "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-04-13T18:26:20Z",
+      "side": 1,
+      "message": "It is still experimental feature. And as such don\u0027t want it crashing the service on failure. Will do before release",
+      "parentUuid": "30c3131c_562283c1",
       "revId": "0b5834719886d82795f8d8e1e51522b1bd0a424d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
