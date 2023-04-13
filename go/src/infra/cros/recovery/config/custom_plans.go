@@ -90,6 +90,25 @@ func RecoverCBIFromInventoryConfig() *Configuration {
 	}
 }
 
+// RecoverCBIFromInventoryConfigWithBootFromUSB boots the device from USB and then restores backup CBI contents from UFS
+func RecoverCBIFromInventoryConfigWithBootFromUSB() *Configuration {
+	return &Configuration{
+		PlanNames: []string{
+			PlanCrOS,
+		},
+		Plans: map[string]*Plan{
+			PlanServo: setAllowFail(servoRepairPlan(), false),
+			PlanCrOS: {
+				CriticalActions: []string{
+					"Recover and Validate CBI With Boot From USB",
+				},
+				Actions: crosRepairActions(),
+			},
+			PlanClosing: setAllowFail(crosClosePlan(), true),
+		},
+	}
+}
+
 func EraseMRCCacheConfig() *Configuration {
 	return &Configuration{
 		PlanNames: []string{

@@ -487,6 +487,16 @@ func crosRepairActions() map[string]*Action {
 			ExecName:    "cros_cbi_contents_are_valid",
 			ExecTimeout: &durationpb.Duration{Seconds: 180},
 		},
+		"Recover and Validate CBI With Boot From USB": {
+			Docs: []string{
+				"Boots the device into dev mode from USB and then runs CBI recovery",
+			},
+			Dependencies: []string{
+				"Boot DUT from USB in DEV mode",
+				"Recover and Validate CBI",
+			},
+			ExecName: "sample_pass",
+		},
 		"Restore CBI contents from UFS": {
 			Docs: []string{
 				"Restore backup CBI contents from UFS.",
