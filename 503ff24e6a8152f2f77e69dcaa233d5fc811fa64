@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e04ec25b_b41d172f",
+        "filename": "go/src/infra/vm_leaser/internal/site/site.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-04-13T00:56:47Z",
+      "side": 1,
+      "message": "Nit: Similar to https://chromium-review.googlesource.com/c/infra/infra/+/4417438, we should also consider renaming these?",
+      "revId": "503ff24e6a8152f2f77e69dcaa233d5fc811fa64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
