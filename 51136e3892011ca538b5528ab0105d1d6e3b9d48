@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1339b136_202be521",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-04-13T20:52:50Z",
+      "side": 1,
+      "message": "We had seen this error during bug bash, but I assumed it was because I had corrupted the monorail-dev memcache data with bytes objects in previous Python 3 tests, and that it wouldn\u0027t show up with https://crrev.com/c/4405339 landed. Turns out I was mistaken. I think, but haven\u0027t confirmed, that the hack that I added to fix ndb Model unpickling also causes strings to be read from memcache as bytes.\n\n[1] https://github.com/GoogleCloudPlatform/appengine-python-standard/issues/70",
+      "revId": "51136e3892011ca538b5528ab0105d1d6e3b9d48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
