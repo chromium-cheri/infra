@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44df3756_ea38db6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2023-04-14T17:48:03Z",
+      "side": 1,
+      "message": "lgtm with a comment",
+      "revId": "8b79804f3efa6ae5f9cd43dd36350421599b26a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e55a4fe_09b7bf7d",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2023-04-14T17:48:03Z",
+      "side": 1,
+      "message": "Is there a plan to track the impact of this change? It might make our infra unstable (mysteriously 😄) in the future.\n\nAlso, suggest update the comment here to reflect this change.",
+      "range": {
+        "startLine": 114,
+        "startChar": 60,
+        "endLine": 114,
+        "endChar": 72
+      },
+      "revId": "8b79804f3efa6ae5f9cd43dd36350421599b26a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
