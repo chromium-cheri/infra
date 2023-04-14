@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea26a05b_6947f70b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-04-14T22:41:03Z",
+      "side": 1,
+      "message": "LGTM % small typo!",
+      "revId": "51aca442bf6c22eaf8717ad74eb94f37c41d7f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1a3554a_5fbbd59b",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/device_config_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-04-14T22:41:03Z",
+      "side": 1,
+      "message": "Typo: existent",
+      "range": {
+        "startLine": 139,
+        "startChar": 96,
+        "endLine": 139,
+        "endChar": 106
+      },
+      "revId": "51aca442bf6c22eaf8717ad74eb94f37c41d7f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
