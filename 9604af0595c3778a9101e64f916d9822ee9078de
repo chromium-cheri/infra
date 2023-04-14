@@ -50,6 +50,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0395561c_96a5959b",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-04-14T08:31:58Z",
+      "side": 1,
+      "message": "Does this mean \"TODO: RequestSize\"?",
+      "range": {
+        "startLine": 582,
+        "startChar": 5,
+        "endLine": 582,
+        "endChar": 16
+      },
+      "revId": "9604af0595c3778a9101e64f916d9822ee9078de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf076e28_d32e0156",
+        "filename": "go/src/infra/build/siso/o11y/clog/clog.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-04-14T08:31:58Z",
+      "side": 1,
+      "message": "I don\u0027t feel very strongly about this, but found it a bit surprising to see this here - why not print this message from Siso\u0027s main after instantiating the logger with this `New` method, instead of here in this constructor as a side-effect?",
+      "range": {
+        "startLine": 60,
+        "startChar": 1,
+        "endLine": 60,
+        "endChar": 118
+      },
+      "revId": "9604af0595c3778a9101e64f916d9822ee9078de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ef0e3a81_7c75157d",
         "filename": "go/src/infra/build/siso/o11y/clog/clog.go",
         "patchSetId": 2
