@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a510b19_06dead3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-04-14T22:06:29Z",
+      "side": 1,
+      "message": "I left a few comments about details in a few places, but generally this looks good.",
+      "revId": "194fe0a57112b770f6143a700dc843d2531afaaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3ee102c_fc53ff06",
+        "filename": "go/src/infra/experimental/golangbuild/fetch.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-04-14T22:06:29Z",
+      "side": 1,
+      "message": "This might be a style preference that doesn\u0027t make a big difference, but to me it feels like these properties could be made slightly easier to read by factoring them into documentation of corresponding fields. Something like:\n\n```Go\n// project is the go.googlesource.com project.\nproject string\n// branch is the branch for that project to fetch\n// if both change and commit are nil. If commit is non-nil,\n// it\u0027s the branch that that commit.Ref is a part of.\nbranch string\n// change is a Gerrit CL to fetch. If this is non-nil, commit must be nil.\nchange *bbpb.GerritChange\n// commit is a Gitiles commit to fetch. If this is non-nil, change must be nil.\ncommit *bbpb.GitilesCommit\n// rebase controls whether to rebase change onto branch.\n// This field applies when change is non-nil, and must have zero value otherwise.\nrebase bool\n```\n\nBut feel free to leave it as is if you prefer current approach.",
+      "revId": "194fe0a57112b770f6143a700dc843d2531afaaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd0ca459_6d4c1f96",
+        "filename": "go/src/infra/experimental/golangbuild/fetch.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-04-14T22:06:29Z",
+      "side": 1,
+      "message": "Seems like this command\u0027s Env is never set from environ.FromCtx?",
+      "range": {
+        "startLine": 174,
+        "startChar": 40,
+        "endLine": 174,
+        "endChar": 80
+      },
+      "revId": "194fe0a57112b770f6143a700dc843d2531afaaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac5b6e9c_03b95ede",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-04-14T22:06:29Z",
+      "side": 1,
+      "message": "This seems to go against \"All commands must explicitly set Env from environ.FromCtx.\" as is. But maybe the \u0027cipd ensure\u0027 step doesn\u0027t need the same env as running other commands?",
+      "range": {
+        "startLine": 243,
+        "startChar": 1,
+        "endLine": 243,
+        "endChar": 27
+      },
+      "revId": "194fe0a57112b770f6143a700dc843d2531afaaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

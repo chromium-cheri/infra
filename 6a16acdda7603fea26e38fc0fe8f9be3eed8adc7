@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2108c028_0e34964b",
+        "filename": "go/src/infra/experimental/golangbuild/fetch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-04-14T22:06:29Z",
+      "side": 1,
+      "message": "I know you\u0027re just moving this code, but might as well incorporate a trivial fixup here:\n\ns/main Go/specified/",
+      "range": {
+        "startLine": 126,
+        "startChar": 72,
+        "endLine": 126,
+        "endChar": 79
+      },
+      "revId": "6a16acdda7603fea26e38fc0fe8f9be3eed8adc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
