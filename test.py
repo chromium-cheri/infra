@@ -82,8 +82,8 @@ if sys.platform == 'win32':
   python_bin = os.path.join('ENV', 'Scripts', 'python')
   expect_tests_path = os.path.join('ENV', 'Scripts', 'expect_tests')
 else:
-  python_bin = os.path.join('ENV', 'bin', 'python')
-  expect_tests_path = os.path.join('ENV', 'bin', 'expect_tests')
+  python_bin = 'vpython'
+  expect_tests_path = os.path.join('packages', 'expect_tests', 'scripts', 'expect_tests')
 
 command = sys.argv[1]
 args = sys.argv[2:]
@@ -151,7 +151,7 @@ for module in modules:
   if not any(flag.startswith('--html-report-subdir') for flag in module_flags):
     module_flags.append('--html-report-subdir=%s' % module_path)
   cmd = [python_bin, expect_tests_path, command, module] + module_flags
-  module_exit_code = subprocess.call(cmd)
+  module_exit_code = subprocess.call(cmd, env=dict(os.environ, PYTHONPATH='packages/expect_tests/'))
   exit_code = module_exit_code or exit_code
   if module_exit_code:
     failed_modules.append(module)
