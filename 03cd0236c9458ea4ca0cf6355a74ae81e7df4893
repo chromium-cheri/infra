@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ee71d79_0b267033",
+        "filename": "appengine/monorail/framework/monorailrequest.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2023-04-14T21:44:56Z",
+      "side": 1,
+      "message": "Google Issue Tracker is Buganizer\u0027s public facing name: https://developers.google.com/issue-tracker \n\nWe may want to call this something different since this feature is public. \n\nPossible ideas: \n- \"no_b_redir\" - since \"b/1234\" is the Monorail uses for marking issues from Google Issue Tracker. \n- \"no_tracker_redir\" - More generic term to refer to content that has migrated issue trackers",
+      "range": {
+        "startLine": 314,
+        "startChar": 9,
+        "endLine": 314,
+        "endChar": 27
+      },
+      "revId": "03cd0236c9458ea4ca0cf6355a74ae81e7df4893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
