@@ -18,6 +18,9 @@ from types import MethodType
 
 LOGGER = logging.getLogger(__name__)
 
+# TODO(https://crbug.com/1413695): Remove Python3 fallback.
+IS_PYTHON2 = sys.version_info.major == 2
+
 
 class GitException(UserWarning):
   """Indicate that an error occured in the infra.libs.git module."""
@@ -49,7 +52,9 @@ class Git(object):
     LOGGER.debug('Running `%s` with %s', ' '.join(cmd), kwargs)
     out = subprocess.check_output(
         cmd, stderr=subprocess.STDOUT, **kwargs)
-    return out
+    if IS_PYTHON2:
+      return out
+    return out.decode('utf-8')
 
   @property
   def bare(self):  # pragma: no cover
