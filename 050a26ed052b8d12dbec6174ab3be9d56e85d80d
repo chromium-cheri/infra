@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f93a468e_520cb48a",
+        "filename": ".vpython3",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-04-14T19:23:39Z",
+      "side": 1,
+      "message": "There is a very experimental tool at https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/tools/vpython/utils/python_finder.py\n\nInterested to know what your experience is if you try this, but in general we\u0027re aware this is painful and it\u0027s on the roadmap to make it more automatic.",
+      "parentUuid": "abe09cec_9b664de7",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 12
+      },
+      "revId": "050a26ed052b8d12dbec6174ab3be9d56e85d80d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "95c3ec0f_842fe45c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -71,6 +95,30 @@
       "writtenOn": "2023-04-14T15:45:46Z",
       "side": 1,
       "message": "nit: I think could do `six.ensure_text()` instead if six is available. (Maybe it\u0027s not though?)",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 30
+      },
+      "revId": "050a26ed052b8d12dbec6174ab3be9d56e85d80d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ddf9d2c_0fc66ade",
+        "filename": "infra/libs/git.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-04-14T19:23:39Z",
+      "side": 1,
+      "message": "I think six should be available if we add it to .vpython(3)",
+      "parentUuid": "a3396787_27188e5f",
       "range": {
         "startLine": 55,
         "startChar": 4,
