@@ -39,6 +39,30 @@
       },
       "revId": "8b79804f3efa6ae5f9cd43dd36350421599b26a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16a5a4d8_7fe4bc86",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1540893
+      },
+      "writtenOn": "2023-04-14T18:47:59Z",
+      "side": 1,
+      "message": "I\u0027m not sure if updating the permission is still needed as I don\u0027t see any issues running Xcode locally without updating permission, which is why I didn\u0027t remove it. I have not seen permission failing to update at all besides in MacOS13+... so I\u0027m yet to verify this change later on the tester, as I don\u0027t have a good way to test mac_toolchain changes on try jobs...\nAnd SG updated comments",
+      "parentUuid": "7e55a4fe_09b7bf7d",
+      "range": {
+        "startLine": 114,
+        "startChar": 60,
+        "endLine": 114,
+        "endChar": 72
+      },
+      "revId": "8b79804f3efa6ae5f9cd43dd36350421599b26a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
