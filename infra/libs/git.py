@@ -18,6 +18,7 @@ from types import MethodType
 
 LOGGER = logging.getLogger(__name__)
 
+# Whitespace
 
 class GitException(UserWarning):
   """Indicate that an error occured in the infra.libs.git module."""
