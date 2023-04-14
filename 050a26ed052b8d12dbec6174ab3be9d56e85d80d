@@ -39,6 +39,69 @@
       "message": "PTAL. Some trybots are acting up, filed https://crbug.com/1433277 for that. Hope they get green by retrying.",
       "revId": "050a26ed052b8d12dbec6174ab3be9d56e85d80d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efff96f6_2573c205",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2023-04-14T15:45:46Z",
+      "side": 1,
+      "message": "+robbie too who\u0027s been looking at py compatibility stuff in infra lately",
+      "revId": "050a26ed052b8d12dbec6174ab3be9d56e85d80d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3396787_27188e5f",
+        "filename": "infra/libs/git.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2023-04-14T15:45:46Z",
+      "side": 1,
+      "message": "nit: I think could do `six.ensure_text()` instead if six is available. (Maybe it\u0027s not though?)",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 30
+      },
+      "revId": "050a26ed052b8d12dbec6174ab3be9d56e85d80d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b40031ca_8b43fefe",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2023-04-14T15:45:46Z",
+      "side": 1,
+      "message": "nit: Could also just do `from six.moves import queue`",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 23
+      },
+      "revId": "050a26ed052b8d12dbec6174ab3be9d56e85d80d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
