@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1d17b16_9eb1f671",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-04-14T07:44:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "567577fe_74243ad4",
+      "range": {
+        "startLine": 568,
+        "startChar": 5,
+        "endLine": 568,
+        "endChar": 30
+      },
+      "revId": "9604af0595c3778a9101e64f916d9822ee9078de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef0e3a81_7c75157d",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-04-14T06:59:57Z",
       "side": 1,
       "message": "better to avoid internal link?",
+      "revId": "9604af0595c3778a9101e64f916d9822ee9078de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaf14d2c_d0c254e8",
+        "filename": "go/src/infra/build/siso/o11y/clog/clog.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-04-14T07:44:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef0e3a81_7c75157d",
       "revId": "9604af0595c3778a9101e64f916d9822ee9078de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
