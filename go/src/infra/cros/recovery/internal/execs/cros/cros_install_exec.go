@@ -19,6 +19,7 @@ import (
 	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/internal/retry"
 	"infra/cros/recovery/logger/metrics"
+	"infra/cros/recovery/tlw"
 )
 
 // Boot device from servo USB drive when device is in DEV mode.
@@ -63,8 +64,9 @@ func runChromeosInstallCommandWhenBootFromUSBDriveExec(ctx context.Context, info
 	run := info.DefaultRunner()
 	actionArgs := info.GetActionArgs(ctx)
 	err := cros.RunInstallOSCommand(ctx, info.GetExecTimeout(), run)
-	if cros.StorageIssuesExist(ctx, err) {
+	if issueReason := cros.StorageIssuesExist(ctx, err); !issueReason.IsGiven() {
 		info.GetDut().State = dutstate.NeedsReplacement
+		info.GetDut().DutStateReason = issueReason
 		log.Debugf(ctx, "Setting DUT state: %s", dutstate.NeedsReplacement)
 		newAnnotator := errors.Annotate(err, "install from usb drive in recovery mode: storage needs replacement").Tag(retry.LoopBreakTag())
 		if actionArgs.AsBool(ctx, "allowed_abort_plan", true) {
@@ -130,8 +132,9 @@ func installFromUSBDriveInRecoveryModeExec(ctx context.Context, info *execs.Exec
 			installTimeout := am.AsDuration(ctx, "install_timeout", 600, time.Second)
 			if err := cros.RunInstallOSCommand(ctx, installTimeout, dutRun); err != nil {
 				finishedOSInstall = "failed"
-				if cros.StorageIssuesExist(ctx, err) {
+				if issueReason := cros.StorageIssuesExist(ctx, err); issueReason.IsGiven() {
 					info.GetDut().State = dutstate.NeedsReplacement
+					info.GetDut().DutStateReason = issueReason
 					log.Debugf(ctx, "Setting DUT state: %s", dutstate.NeedsReplacement)
 					newAnnotator := errors.Annotate(err, "install from usb drive in recovery mode: storage needs replacement").Tag(retry.LoopBreakTag())
 					if am.AsBool(ctx, "allowed_abort_plan", true) {
@@ -170,6 +173,7 @@ func installFromUSBDriveInRecoveryModeExec(ctx context.Context, info *execs.Exec
 					} else {
 						log.Debugf(ctx, "Setting the DUT state as %q", string(dutstate.NeedsReplacement))
 						info.GetDut().State = dutstate.NeedsReplacement
+						info.GetDut().DutStateReason = tlw.DutStateReasonInternalStorageFailureFromBadblocksCheck
 					}
 					newAnnotator := errors.Annotate(err, "install from usb drive in recovery mode").Tag(retry.LoopBreakTag())
 					if am.AsBool(ctx, "allowed_abort_plan", true) {
