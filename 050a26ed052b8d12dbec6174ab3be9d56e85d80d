@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95c3ec0f_842fe45c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-04-14T14:45:02Z",
+      "side": 1,
+      "message": "PTAL. Some trybots are acting up, filed https://crbug.com/1433277 for that. Hope they get green by retrying.",
+      "revId": "050a26ed052b8d12dbec6174ab3be9d56e85d80d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
