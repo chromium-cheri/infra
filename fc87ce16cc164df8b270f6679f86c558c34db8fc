@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d790825c_d27d5666",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-04-15T15:17:50Z",
+      "side": 1,
+      "message": "Small update to also make the legacy tests work. PTAL again, since a new file changed. The bug https://crbug.com/1433277 still blocks one of the trybots.",
+      "revId": "fc87ce16cc164df8b270f6679f86c558c34db8fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fd6d5c2_3a583f7c",
+        "filename": "bootstrap/deps.pyl",
+        "patchSetId": 10
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-04-15T15:17:50Z",
+      "side": 1,
+      "message": "I bumped this to the latest version in gs://chrome-python-wheelhouse/wheels - this version just has the ensure_binary method, called by the tests.",
+      "range": {
+        "startLine": 274,
+        "startChar": 18,
+        "endLine": 274,
+        "endChar": 20
+      },
+      "revId": "fc87ce16cc164df8b270f6679f86c558c34db8fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

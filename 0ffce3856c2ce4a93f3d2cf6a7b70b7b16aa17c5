@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1284be8_ff897f21",
+        "filename": ".vpython3",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-04-15T15:17:50Z",
+      "side": 1,
+      "message": "This is only needed by the test, which I run like this:\nvpython3 -m unittest -v infra.services.lkgr_finder.test.lkgr_lib_test\n\nI wasn\u0027t able to move this into a more specific .vpython3 file such that vpython combines that file and this one here. Maybe it has to do with how the script is called with the -m parameter. If I use the -vpython-spec parameter, vpython only uses that spec file and not the top-level one, and I wanted to avoid copying it all over.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 1
+      },
+      "revId": "0ffce3856c2ce4a93f3d2cf6a7b70b7b16aa17c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

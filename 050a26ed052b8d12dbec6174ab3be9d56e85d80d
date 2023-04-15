@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "aba1cd51_c116aec0",
+        "filename": ".vpython3",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-04-15T15:17:50Z",
+      "side": 1,
+      "message": "This errors out for me. Guess it\u0027s because infra_libs is something not on pypi but only on cipd?",
+      "parentUuid": "f93a468e_520cb48a",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 12
+      },
+      "revId": "050a26ed052b8d12dbec6174ab3be9d56e85d80d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "95c3ec0f_842fe45c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -143,6 +167,30 @@
       "side": 1,
       "message": "Done. Guess it is. It\u0027s in both .vpython files and it\u0027s in the deps.pyl config for the legacy ENV bootstrapper.",
       "parentUuid": "a3396787_27188e5f",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 30
+      },
+      "revId": "050a26ed052b8d12dbec6174ab3be9d56e85d80d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "622fa5d5_61fed7df",
+        "filename": "infra/libs/git.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-04-15T15:17:50Z",
+      "side": 1,
+      "message": "Actually I needed to bump its version in the legacy deps.pyl so that the legacy python tests keep working.",
+      "parentUuid": "8ec8d9f9_05cc911e",
       "range": {
         "startLine": 55,
         "startChar": 4,
