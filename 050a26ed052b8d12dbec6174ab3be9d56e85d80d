@@ -129,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ec8d9f9_05cc911e",
+        "filename": "infra/libs/git.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-04-15T09:20:30Z",
+      "side": 1,
+      "message": "Done. Guess it is. It\u0027s in both .vpython files and it\u0027s in the deps.pyl config for the legacy ENV bootstrapper.",
+      "parentUuid": "a3396787_27188e5f",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 30
+      },
+      "revId": "050a26ed052b8d12dbec6174ab3be9d56e85d80d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b40031ca_8b43fefe",
@@ -142,6 +166,30 @@
       "writtenOn": "2023-04-14T15:45:46Z",
       "side": 1,
       "message": "nit: Could also just do `from six.moves import queue`",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 23
+      },
+      "revId": "050a26ed052b8d12dbec6174ab3be9d56e85d80d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "066fdf56_75b2d451",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-04-15T09:20:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b40031ca_8b43fefe",
       "range": {
         "startLine": 37,
         "startChar": 0,
