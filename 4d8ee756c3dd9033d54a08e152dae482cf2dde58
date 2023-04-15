@@ -33,6 +33,24 @@
       "message": "You also need to handle devboards here.",
       "revId": "4d8ee756c3dd9033d54a08e152dae482cf2dde58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d99edb96_c6a2e0fc",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-15T01:37:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a72fe107_aacc40af",
+      "revId": "4d8ee756c3dd9033d54a08e152dae482cf2dde58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
