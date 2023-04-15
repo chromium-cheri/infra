@@ -242,6 +242,8 @@ func defaultConfiguration(tn buildbucket.TaskName, ds tlw.DUTSetupType) (*config
 			return config.AndroidRepairConfig(), nil
 		case tlw.DUTSetupTypeCrosVM:
 			return config.CrosVMSuccessConfig(), nil
+		case tlw.DUTSetupTypeDevBoard:
+			return config.CrosDevBoardConfig(), nil
 		default:
 			return nil, errors.Reason("Setup type: %q is not supported for task: %q!", ds, tn).Err()
 		}
@@ -258,6 +260,8 @@ func defaultConfiguration(tn buildbucket.TaskName, ds tlw.DUTSetupType) (*config
 			return config.AndroidRepairConfig(), nil
 		case tlw.DUTSetupTypeCrosVM:
 			return config.CrosVMSuccessConfig(), nil
+		case tlw.DUTSetupTypeDevBoard:
+			return config.CrosDevBoardConfig(), nil
 		default:
 			return nil, errors.Reason("Setup type: %q is not supported for task: %q!", ds, tn).Err()
 		}
@@ -271,6 +275,8 @@ func defaultConfiguration(tn buildbucket.TaskName, ds tlw.DUTSetupType) (*config
 			return config.LabstationDeployConfig(), nil
 		case tlw.DUTSetupTypeAndroid:
 			return config.AndroidDeployConfig(), nil
+		case tlw.DUTSetupTypeDevBoard:
+			return config.CrosDevBoardConfig(), nil
 		default:
 			return nil, errors.Reason("Setup type: %q is not supported for task: %q!", ds, tn).Err()
 		}

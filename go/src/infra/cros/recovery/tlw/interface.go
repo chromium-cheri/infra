@@ -1,4 +1,4 @@
-// Copyright 2021 The Chromium OS Authors. All rights reserved.
+// Copyright 2021 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -79,6 +79,8 @@ const (
 	DUTSetupTypeIOS DUTSetupType = "IOS"
 	// Special setup for CrOSVM fake devices.
 	DUTSetupTypeCrosVM DUTSetupType = "CROSVM"
+	// Special setup for DevBoard devices.
+	DUTSetupTypeDevBoard DUTSetupType = "DEV_BOARD"
 )
 
 const (

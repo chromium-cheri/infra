@@ -1,4 +1,4 @@
-// Copyright 2021 The Chromium OS Authors. All rights reserved.
+// Copyright 2021 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -33,6 +33,8 @@ func ConvertDut(data *ufspb.ChromeOSDeviceData) (dut *tlw.Dut, err error) {
 		return adaptUfsDutToTLWDut(data)
 	} else if data.GetLabConfig().GetChromeosMachineLse().GetDeviceLse().GetLabstation() != nil {
 		return adaptUfsLabstationToTLWDut(data)
+	} else if data.GetLabConfig().GetChromeosMachineLse().GetDeviceLse().GetDevboard() != nil {
+		return adaptUfsDevBoardToTLWDut(data)
 	}
 	return nil, errors.Reason("convert dut: unexpected case!").Err()
 }
@@ -246,6 +248,24 @@ func adaptUfsLabstationToTLWDut(data *ufspb.ChromeOSDeviceData) (*tlw.Dut, error
 		},
 		ExtraAttributes: map[string][]string{
 			tlw.ExtraAttributePools: l.GetPools(),
+		},
+		ProvisionedInfo: &tlw.ProvisionedInfo{},
+	}
+	return d, nil
+}
+
+func adaptUfsDevBoardToTLWDut(data *ufspb.ChromeOSDeviceData) (*tlw.Dut, error) {
+	lc := data.GetLabConfig()
+	db := lc.GetChromeosMachineLse().GetDeviceLse().GetDevboard()
+	// ds := data.GetDutState()
+	machine := data.GetMachine()
+	name := lc.GetName()
+	d := &tlw.Dut{
+		Id:        machine.GetName(),
+		Name:      name,
+		SetupType: tlw.DUTSetupTypeDevBoard,
+		ExtraAttributes: map[string][]string{
+			tlw.ExtraAttributePools: db.GetPools(),
 		},
 		ProvisionedInfo: &tlw.ProvisionedInfo{},
 	}
