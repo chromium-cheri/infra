@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6f03b22_379adfb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-15T02:01:26Z",
+      "side": 1,
+      "message": "That is true. I though to set it later but better set it now.",
+      "parentUuid": "4a51be20_697127cc",
+      "revId": "dfd0e43e34e6c9f7de1201653a38c28fb89d8987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a65e193_4eaca00c",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-04-14T23:07:17Z",
       "side": 1,
       "message": "IIUC, you want `issueReason.IsGiven()` instead of `!issueReason.IsGiven()` here?",
+      "range": {
+        "startLine": 67,
+        "startChar": 54,
+        "endLine": 67,
+        "endChar": 76
+      },
+      "revId": "dfd0e43e34e6c9f7de1201653a38c28fb89d8987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b0b1923_1d250907",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-15T02:01:26Z",
+      "side": 1,
+      "message": "copy-paste is evil. :)",
+      "parentUuid": "3a65e193_4eaca00c",
       "range": {
         "startLine": 67,
         "startChar": 54,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e71b770_05d92bb9",
+        "filename": "go/src/infra/cros/recovery/tlw/dut_state_reasons.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-15T02:01:26Z",
+      "side": 1,
+      "message": "i like NotEmpty. thanks.",
+      "parentUuid": "37b15dc2_3239ee1a",
+      "range": {
+        "startLine": 22,
+        "startChar": 24,
+        "endLine": 22,
+        "endChar": 31
+      },
+      "revId": "dfd0e43e34e6c9f7de1201653a38c28fb89d8987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b43bb4f_8245b5b4",
@@ -77,6 +143,24 @@
       "writtenOn": "2023-04-14T23:07:17Z",
       "side": 1,
       "message": "nit: Use `DutStateReasonEmpty` instead of \"\"?",
+      "revId": "dfd0e43e34e6c9f7de1201653a38c28fb89d8987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae4ce809_b7baec46",
+        "filename": "go/src/infra/cros/recovery/tlw/dut_state_reasons.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-15T02:01:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b43bb4f_8245b5b4",
       "revId": "dfd0e43e34e6c9f7de1201653a38c28fb89d8987",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
