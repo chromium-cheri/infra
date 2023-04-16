@@ -308,8 +308,10 @@ class MonorailRequest(MonorailRequestBase):
 
     self.continue_issue_id = self.GetIntParam(
         'continue_issue_id', default_value=0)
-    self.redir = self.GetParam('redir')
+    self.redir = self.GetParam('redir')  #redir indicator for BrandedDomain
 
+    self.no_tracker_redir = self.GetIntParam(
+        'no_tracker_redir', default_value=0)
     # Search scope, a.k.a., canned query ID
     # TODO(jrobbins): make configurable
     self.can = self.GetIntParam(
