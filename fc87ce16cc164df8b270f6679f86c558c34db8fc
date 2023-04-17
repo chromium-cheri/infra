@@ -39,6 +39,30 @@
       },
       "revId": "fc87ce16cc164df8b270f6679f86c558c34db8fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b4cbad8_7c3f9635",
+        "filename": "bootstrap/deps.pyl",
+        "patchSetId": 10
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-04-17T20:29:51Z",
+      "side": 1,
+      "message": "Yeah, this is still pretty old since we are not updating these wheelhouse wheels anymore, but it should be ok for the moment.",
+      "parentUuid": "3fd6d5c2_3a583f7c",
+      "range": {
+        "startLine": 274,
+        "startChar": 18,
+        "endLine": 274,
+        "endChar": 20
+      },
+      "revId": "fc87ce16cc164df8b270f6679f86c558c34db8fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
