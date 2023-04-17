@@ -8,6 +8,9 @@ from __future__ import division
 from __future__ import absolute_import
 
 import datetime
+from components import utils
+
+utils.ensure_endpoints_on_path()
 import endpoints
 import logging
 from mock import Mock, patch, ANY

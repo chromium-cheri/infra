@@ -8,6 +8,9 @@ __author__ = 'agable@google.com (Aaron Gable)'
 
 
 import collections
+from components import utils
+
+utils.ensure_endpoints_on_path()
 import endpoints
 import functools
 import logging
