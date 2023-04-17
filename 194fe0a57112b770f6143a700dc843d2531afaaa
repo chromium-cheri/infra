@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59d56d8a_91c3421c",
+        "filename": "go/src/infra/experimental/golangbuild/fetch.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-04-17T20:54:50Z",
+      "side": 1,
+      "message": "works for me, fixed.",
+      "parentUuid": "f3ee102c_fc53ff06",
+      "revId": "194fe0a57112b770f6143a700dc843d2531afaaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd0ca459_6d4c1f96",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d4a3968_47cf90dc",
+        "filename": "go/src/infra/experimental/golangbuild/fetch.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-04-17T20:54:50Z",
+      "side": 1,
+      "message": "you\u0027re right. I think that guideline isn\u0027t really useful to enforce. removed it and fixed up the relevant places.",
+      "parentUuid": "fd0ca459_6d4c1f96",
+      "range": {
+        "startLine": 174,
+        "startChar": 40,
+        "endLine": 174,
+        "endChar": 80
+      },
+      "revId": "194fe0a57112b770f6143a700dc843d2531afaaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac5b6e9c_03b95ede",
@@ -71,6 +113,30 @@
       "writtenOn": "2023-04-14T22:06:29Z",
       "side": 1,
       "message": "This seems to go against \"All commands must explicitly set Env from environ.FromCtx.\" as is. But maybe the \u0027cipd ensure\u0027 step doesn\u0027t need the same env as running other commands?",
+      "range": {
+        "startLine": 243,
+        "startChar": 1,
+        "endLine": 243,
+        "endChar": 27
+      },
+      "revId": "194fe0a57112b770f6143a700dc843d2531afaaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "643940be_8fe26ed0",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-04-17T20:54:50Z",
+      "side": 1,
+      "message": "you\u0027re right, and I don\u0027t think it\u0027s useful to enforce everywhere including here. I removed the guideline.",
+      "parentUuid": "ac5b6e9c_03b95ede",
       "range": {
         "startLine": 243,
         "startChar": 1,
