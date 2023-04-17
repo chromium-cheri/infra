@@ -7,10 +7,11 @@ import functools
 
 # Not all apps enable endpoints. If the import fails, the app will not
 # use @instrument_endpoint() decorator, so it is safe to ignore it.
-try:
-  import endpoints
-except ImportError:  # pragma: no cover
-  pass
+from py_components import utils
+
+utils.ensure_endpoints_on_path()
+
+import endpoints
 
 from infra_libs.ts_mon import exporter
 from infra_libs.ts_mon.common import http_metrics
