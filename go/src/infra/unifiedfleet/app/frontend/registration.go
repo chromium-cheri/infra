@@ -1,4 +1,4 @@
-// Copyright 2020 The Chromium OS Authors. All rights reserved.
+// Copyright 2020 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -961,7 +961,7 @@ func (fs *FleetServerImpl) RenameSwitch(ctx context.Context, req *ufsAPI.RenameS
 	}
 	// https://aip.dev/122 - as per AIP guideline
 	s.Name = util.AddPrefix(util.SwitchCollection, s.Name)
-	return nil, err
+	return s, err
 }
 
 // CreateAsset creates an asset entry in database.
@@ -1069,8 +1069,8 @@ func (fs *FleetServerImpl) RenameAsset(ctx context.Context, req *ufsAPI.RenameAs
 	newName := util.RemovePrefix(req.NewName)
 	rsp, err = controller.RenameAsset(ctx, name, newName)
 	if err != nil {
-		return
+		return nil, err
 	}
 	rsp.Name = util.AddPrefix(util.AssetCollection, rsp.Name)
-	return
+	return rsp, err
 }
