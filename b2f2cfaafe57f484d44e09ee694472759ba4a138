@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6e98773_834fda87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-04-17T22:22:48Z",
+      "side": 1,
+      "message": "Thanks.",
+      "revId": "b2f2cfaafe57f484d44e09ee694472759ba4a138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7fb5bdc_a2284fe6",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-04-17T22:22:48Z",
+      "side": 1,
+      "message": "(style nit) Consider shortening this further to 1 or 2 letters per https://go.dev/s/style#receiver-names (perhaps \u0027b\u0027, \u0027sp\u0027, or \u0027s\u0027, whichever works better). \u0027spec\u0027 feels slightly more like a variable or package name.",
+      "range": {
+        "startLine": 134,
+        "startChar": 6,
+        "endLine": 134,
+        "endChar": 10
+      },
+      "revId": "b2f2cfaafe57f484d44e09ee694472759ba4a138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60014b57_a5a34719",
+        "filename": "go/src/infra/experimental/golangbuild/fetch.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-04-17T22:22:48Z",
+      "side": 1,
+      "message": "(nit) `s/i/I/`",
+      "range": {
+        "startLine": 39,
+        "startChar": 41,
+        "endLine": 39,
+        "endChar": 42
+      },
+      "revId": "b2f2cfaafe57f484d44e09ee694472759ba4a138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
