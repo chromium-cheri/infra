@@ -22,6 +22,30 @@
       },
       "revId": "1de23b89c63cb6e73716c1fbb7bbbc1bd03130c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b3245cd_e5710963",
+        "filename": "appengine_module/testing_utils/testing.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-04-17T18:52:22Z",
+      "side": 1,
+      "message": "I think we\u0027ll need to create \"components\" symlink in https://chromium.googlesource.com/infra/infra/+/refs/heads/main/appengine/predator/first_party/\n\n(Similar to e.g. https://chromium.googlesource.com/infra/infra/+/refs/heads/main/appengine/cr-buildbucket/components This is how \"components\" is discovered... Symlinks are also necessary to make GAE deployment work: it uploads a directory, recursively, but nothing above it, so just sys.path manipulation with \"../../..\" will not work).",
+      "parentUuid": "d76e6361_2294cf6e",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 30
+      },
+      "revId": "1de23b89c63cb6e73716c1fbb7bbbc1bd03130c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
