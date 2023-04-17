@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f0745dd_ebb76f7c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-04-17T08:34:02Z",
+      "side": 1,
+      "message": "take this?",
+      "revId": "5ecf298478cd179a0d30ca5f0eb1a6f5ce5983f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "521d5307_d36b4365",
+        "filename": "go/src/infra/build/siso/docs/starlark_config.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-04-17T08:34:02Z",
+      "side": 1,
+      "message": "using?",
+      "range": {
+        "startLine": 173,
+        "startChar": 40,
+        "endLine": 173,
+        "endChar": 45
+      },
+      "revId": "5ecf298478cd179a0d30ca5f0eb1a6f5ce5983f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
