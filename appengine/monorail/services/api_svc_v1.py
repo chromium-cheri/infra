@@ -19,6 +19,9 @@ from __future__ import absolute_import
 
 import calendar
 import datetime
+from components import utils
+
+utils.ensure_endpoints_on_path()
 import endpoints
 import functools
 import logging
