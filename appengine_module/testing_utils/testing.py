@@ -15,6 +15,8 @@ if six.PY2:
   import dev_appserver
   dev_appserver.fix_sys_path()
 
+  from components import utils
+  utils.ensure_endpoints_on_path()
   import endpoints
 
 from google.appengine.api import oauth

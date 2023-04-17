@@ -7,6 +7,9 @@ from __future__ import print_function
 from __future__ import division
 from __future__ import absolute_import
 
+from components import utils
+
+utils.ensure_endpoints_on_path()
 import endpoints
 import mock
 import re

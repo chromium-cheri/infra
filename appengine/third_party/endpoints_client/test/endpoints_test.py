@@ -8,7 +8,6 @@ import unittest
 from apiclient.errors import HttpError
 from endpoints_client import endpoints
 
-
 class EndpointsTestCase(unittest.TestCase):
   def setUp(self):
     super(EndpointsTestCase, self).setUp()
