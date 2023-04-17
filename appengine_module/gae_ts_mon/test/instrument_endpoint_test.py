@@ -4,6 +4,9 @@
 
 import mock
 
+from components import utils
+
+utils.ensure_endpoints_on_path()
 import endpoints
 import gae_ts_mon
 
