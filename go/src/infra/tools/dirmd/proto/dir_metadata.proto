@@ -18,6 +18,7 @@ import "infra/tools/dirmd/proto/chromeos/chromeos.proto";
 // `a/b`'s Monorail project is "chromium".
 // Note: this semantics can be extended to opt-out individual fields from
 // inheritance.
+// next = 12;
 message Metadata {
   reserved 8;
   reserved "inherit_from";
@@ -78,6 +79,15 @@ message Metadata {
 
   // ChromeOS specific metadata.
   chrome.dir_metadata.chromeos.ChromeOS chromeos = 9;
+
+  // Metadata Overrides
+  //
+  // Used for files that require different Metadata from the one specified in
+  // the same dir or inherited from levels above. Override metadata should only
+  // apply to files within the diorectory specified, and cannot be inherited.
+  // Values for Metadata specified in these ovrrides should follow the same
+  // rules.
+  repeated MetadataOverride overrides = 11;
 }
 
 // WPT is WebPlatformTest-specific metadata.
@@ -141,4 +151,9 @@ message ResultDB {
   // A list of tags to be attached to results of tests defined in a directory.
   // Each tag must be formatted as "key:value", and keys can be repeated.
   repeated string tags = 1;
+}
+
+message MetadataOverride {
+  repeated string file_patterns = 1;
+  Metadata metadata = 2;
 }

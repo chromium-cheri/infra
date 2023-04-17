@@ -42,20 +42,22 @@ func (u *Updater) bqWrite(ctx context.Context, mapping *dirmd.Mapping) error {
 	if u.BqTable == nil {
 		return nil
 	}
-	schema, err := generateSchema()
-	if err != nil {
-		return err
-	}
-	tblMD := &bigquery.TableMetadata{
-		TimePartitioning: &bigquery.TimePartitioning{
-			Field:      "partition_time",
-			Expiration: partitionExpirationTime,
-		},
-		Schema: schema,
-	}
-	if err := bq.EnsureTable(ctx, u.BqTable, tblMD); err != nil {
-		return err
-	}
+	// schema, err := generateSchema()
+	// if err != nil {
+	// 	return err
+	// }
+	// tblMD := &bigquery.TableMetadata{
+	// 	TimePartitioning: &bigquery.TimePartitioning{
+	// 		Field:      "partition_time",
+	// 		Expiration: partitionExpirationTime,
+	// 	},
+	// 	Schema: schema,
+	// }
+
+
+	// if err := bq.EnsureTable(ctx, u.BqTable, tblMD); err != nil {
+	// 	return err
+	// }
 	return writeToBQ(ctx, u.BqTable.Inserter(), mapping, u.Commit)
 }
 
