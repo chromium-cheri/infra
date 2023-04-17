@@ -46,6 +46,30 @@
       },
       "revId": "1de23b89c63cb6e73716c1fbb7bbbc1bd03130c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d7d6fda_40dae126",
+        "filename": "appengine_module/testing_utils/testing.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-04-17T18:54:15Z",
+      "side": 1,
+      "message": "Yah, don\u0027t think `predator` does the simlink so must create it too.",
+      "parentUuid": "8b3245cd_e5710963",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 30
+      },
+      "revId": "1de23b89c63cb6e73716c1fbb7bbbc1bd03130c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
