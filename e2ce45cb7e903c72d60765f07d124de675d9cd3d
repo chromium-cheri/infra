@@ -22,6 +22,30 @@
       },
       "revId": "e2ce45cb7e903c72d60765f07d124de675d9cd3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99188a1b_5b6f5773",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-04-18T08:17:11Z",
+      "side": 1,
+      "message": "no.\n\nwe need the same logic in localexec server.",
+      "parentUuid": "e975b26f_1b90ace5",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 78
+      },
+      "revId": "e2ce45cb7e903c72d60765f07d124de675d9cd3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
