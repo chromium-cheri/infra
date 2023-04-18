@@ -16,6 +16,24 @@
       "message": "Hi,\nThis change broke findit\n\npasthana@pasthana-desktop:~/infra/appengine/findit$ - (addjsref)$ make test\nps auxef | grep ENV/bin/expect_tests | grep -v grep | \\\n  awk \u0027{print $2}\u0027 | xargs kill -9 \u003e/dev/null 2\u003e\u00261 | echo\n\n\"../../ENV/bin/python\" ../../test.py test appengine/findit \\\n      --html-report /usr/local/google/home/pasthana/infra/appengine/findit/.tmp/coverage\nRunning appengine/findit...\nProcess Process-1:\nTraceback (most recent call last):\n  File \"/usr/local/google/home/pasthana/depot_tools/.cipd_bin/2.7/lib/python2.7/multiprocessing/process.py\", line 267, in _bootstrap\n    self.run()\n  File \"/usr/local/google/home/pasthana/depot_tools/.cipd_bin/2.7/lib/python2.7/multiprocessing/process.py\", line 114, in run\n    self._target(*self._args, **self._kwargs)\n  File \"/usr/local/google/home/pasthana/infra/ENV/lib/python2.7/site-packages/expect_tests/pipeline.py\", line 480, in result_loop_single_context\n    execfile(pretest_filename)\n  File \"/usr/local/google/home/pasthana/infra/appengine/findit/.expect_tests_pretest.py\", line 54, in \u003cmodule\u003e\n    _load_appengine_config(pretest_filename)\n  File \"/usr/local/google/home/pasthana/infra/appengine/findit/.expect_tests_pretest.py\", line 41, in _load_appengine_config\n    import appengine_config  # Unused Variable pylint: disable\u003dW0612\n  File \"/usr/local/google/home/pasthana/infra/appengine/findit/appengine_config.py\", line 26, in \u003cmodule\u003e\n    utils.import_third_party()\nAttributeError: \u0027module\u0027 object has no attribute \u0027import_third_party\u0027",
       "revId": "383e603fd358b07cd2719d3a26d12454c7ab6bf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbbb764e_dadd9e65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-04-18T20:27:07Z",
+      "side": 1,
+      "message": "Run \"gclient sync\" or otherwise make sure your local checkout matches DEPS: https://chromium.googlesource.com/infra/infra/+/refs/heads/main/DEPS (in particular this entry is relevant https://chromium.googlesource.com/infra/infra/+/refs/heads/main/DEPS#33)",
+      "parentUuid": "4cf8e993_5fc06530",
+      "revId": "383e603fd358b07cd2719d3a26d12454c7ab6bf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
