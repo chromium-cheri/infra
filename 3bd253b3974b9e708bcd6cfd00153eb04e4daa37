@@ -16,6 +16,29 @@
       "message": "Could I get another review? Thanks!",
       "revId": "3bd253b3974b9e708bcd6cfd00153eb04e4daa37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17c65dbe_6520504e",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/inventory_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 946,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-04-18T17:24:34Z",
+      "side": 1,
+      "message": "Why is this allowed?",
+      "range": {
+        "startLine": 946,
+        "startChar": 3,
+        "endLine": 946,
+        "endChar": 26
+      },
+      "revId": "3bd253b3974b9e708bcd6cfd00153eb04e4daa37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
