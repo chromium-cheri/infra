@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51d8b9dc_8aae47eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-04-18T21:12:35Z",
+      "side": 1,
+      "message": "Can you move the proto changes into a separate CL to reduce the scope of this CL?",
+      "revId": "39e8093384684bfe33ef893baf2e3390606763c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
