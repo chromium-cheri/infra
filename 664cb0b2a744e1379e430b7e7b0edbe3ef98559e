@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58f5ef91_f72e1d6a",
+        "filename": "go/src/infra/tools/result_adapter/cmd_tast.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-04-18T07:20:05Z",
+      "side": 1,
+      "message": "I don\u0027t really know anything about tauto, isn\u0027t there one test per invocation anyway?\n\nI will submit this anyway, please feel free to follow up with autotest if you like.",
+      "parentUuid": "90fdc17f_628fb6cc",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 58
+      },
+      "revId": "664cb0b2a744e1379e430b7e7b0edbe3ef98559e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7aa5b025_d1bc327b",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-18T06:49:59Z",
       "side": 1,
       "message": "nit: make this a const variable above?",
+      "range": {
+        "startLine": 160,
+        "startChar": 38,
+        "endLine": 160,
+        "endChar": 67
+      },
+      "revId": "664cb0b2a744e1379e430b7e7b0edbe3ef98559e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9c19c0c_ad59433e",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-04-18T07:20:05Z",
+      "side": 1,
+      "message": "I find this easier to read, let me know if you have a strong preference.",
+      "parentUuid": "7aa5b025_d1bc327b",
       "range": {
         "startLine": 160,
         "startChar": 38,
