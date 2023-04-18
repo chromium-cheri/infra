@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e4d1c34_9f0b5a4b",
+        "filename": "infra/libs/git.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-04-18T08:15:35Z",
+      "side": 1,
+      "message": "Thanks, I\u0027ll flip this to Py3 now and then rip out this transition stuff.",
+      "parentUuid": "90087415_6891c33f",
+      "revId": "08892713ac7c6856da591288d07700d10f28158e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e0750a6_409b1562",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-04-18T06:34:24Z",
       "side": 1,
       "message": "similarly, you can set the encoding for this file with a kwarg on py3",
+      "revId": "08892713ac7c6856da591288d07700d10f28158e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b63687f_9a6ac801",
+        "filename": "infra/services/lkgr_finder/test/lkgr_lib_test.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-04-18T08:15:35Z",
+      "side": 1,
+      "message": "Thanks, I\u0027ll flip this to Py3 now and then rip out this transition stuff.",
+      "parentUuid": "1e0750a6_409b1562",
       "revId": "08892713ac7c6856da591288d07700d10f28158e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
