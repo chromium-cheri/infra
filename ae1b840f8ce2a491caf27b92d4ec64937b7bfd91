@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "411364e1_d0a9f3ba",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-18T18:05:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbf0253d_e1ab9d62",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "ae1b840f8ce2a491caf27b92d4ec64937b7bfd91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7007bcc_e15a2891",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-04-14T21:26:38Z",
       "side": 1,
       "message": "Don\u0027t need to change year. go/chromium-update-copyright-2022",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 18
+      },
+      "revId": "ae1b840f8ce2a491caf27b92d4ec64937b7bfd91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0841693_b0976b90",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-18T18:05:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7007bcc_e15a2891",
       "range": {
         "startLine": 1,
         "startChar": 13,
