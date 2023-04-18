@@ -70,6 +70,24 @@
       "parentUuid": "6c996cd3_8423b08f",
       "revId": "9b9c74e56d933fe5baa213fee24f1cc23e498ab3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e838379_26853a00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-04-18T15:02:34Z",
+      "side": 1,
+      "message": "Good catch. I believe it\u0027s still building version 1.21.1, however it looks like the version embedding relies on the contents of \".git\", which will be missing if the package is rebuilt from the source cache ( https://github.com/ipxe/ipxe/blob/v1.21.1/src/Makefile#L211 )\n\nThe only workaround I see would be to define VERSION_MAJOR, VERSION_MINOR, and VERSION_PATCH on the \u0027make\u0027 command line, probably by splitting apart the value of _3PP_VERSION. If we are doing this, it probably also makes sense to set EXTRAVERSION to the patch_version part of _3PP_VERSION.\n\n@fancl@chromium.org any other suggestions?",
+      "parentUuid": "0be18f3a_5da126b4",
+      "revId": "9b9c74e56d933fe5baa213fee24f1cc23e498ab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
