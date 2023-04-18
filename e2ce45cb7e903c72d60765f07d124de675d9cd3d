@@ -46,6 +46,30 @@
       },
       "revId": "e2ce45cb7e903c72d60765f07d124de675d9cd3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc187b23_b8847bb1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-04-18T08:29:42Z",
+      "side": 1,
+      "message": "I see. I thought forking from localexec server is better. Thanks.",
+      "parentUuid": "99188a1b_5b6f5773",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 78
+      },
+      "revId": "e2ce45cb7e903c72d60765f07d124de675d9cd3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
