@@ -7,16 +7,16 @@ package vmleaser
 import (
 	"testing"
 
-	"infra/libs/vmlab/api"
+	vmlabpb "infra/libs/vmlab/api"
 )
 
-func TestCreate(t *testing.T) {
+func TestCreate_EmptyRequest(t *testing.T) {
 	vmLeaser, err := New()
 	if err != nil {
 		t.Errorf("Error: %v", err)
 	}
 
-	ins, err := vmLeaser.Create(&api.CreateVmInstanceRequest{})
+	ins, err := vmLeaser.Create(&vmlabpb.CreateVmInstanceRequest{})
 	if ins != nil {
 		t.Errorf("VmInstance = %v, but want nil", ins)
 	}
@@ -25,25 +25,25 @@ func TestCreate(t *testing.T) {
 	}
 }
 
-func TestDelete(t *testing.T) {
+func TestDelete_EmptyRequest(t *testing.T) {
 	vmLeaser, err := New()
 	if err != nil {
 		t.Errorf("Error: %v", err)
 	}
 
-	err = vmLeaser.Delete(&api.VmInstance{})
+	err = vmLeaser.Delete(&vmlabpb.VmInstance{})
 	if err == nil {
 		t.Errorf("error should not be nil")
 	}
 }
 
-func TestList(t *testing.T) {
+func TestList_EmptyRequest(t *testing.T) {
 	vmLeaser, err := New()
 	if err != nil {
 		t.Errorf("Error: %v", err)
 	}
 
-	_, err = vmLeaser.List(&api.ListVmInstancesRequest{})
+	_, err = vmLeaser.List(&vmlabpb.ListVmInstancesRequest{})
 	if err == nil {
 		t.Errorf("error should not be nil")
 	}
