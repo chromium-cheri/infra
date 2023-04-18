@@ -1,6 +1,6 @@
-// Copyright 2023 The Chromium Authors
-// Use of this source code is governed by a BSD-style license that can be
-// found in the LICENSE file.
+// Copyright 2023 The LUCI Authors. All rights reserved.
+// Use of this source code is governed under the Apache License, Version 2.0
+// that can be found in the LICENSE file.
 
 syntax = "proto3";
 
@@ -9,7 +9,65 @@ package test_resources;
 option go_package = "infra/appengine/test-resources/api";
 
 service Stats {
+  rpc ListTeams(ListTeamsRequest) returns (ListTeamsResponse);
+  rpc ListTests(ListTestsRequest) returns (ListTestsResponse);
+  rpc FetchTestMetrics(FetchTestMetricsRequest) returns (FetchTestMetricsResponse);
   rpc UpdateMetricsTable(UpdateMetricsTableRequest) returns (UpdateMetricsTableResponse);
+}
+
+message FetchTestMetricsRequest {
+  // Time period to fetch.
+  Period period = 1;
+  // Dates to fetch.  This should align to the period.
+  // Dates should be specified in YYYY-MM-DD format.
+  repeated string dates = 2;
+  // Metrics to fetch.  These are specific to th datasource.
+  // This is required.  If no metrics are specified an error is returned.
+  repeated string metrics = 3;
+  // Test ids to get the requested metrics for.
+  // This is required. If no test ids are specified an error is returned.
+  repeated string test_ids = 4;
+}
+
+// Enumeration to specify the time period to fetch
+enum Period {
+  UNSPECIFIED = 0;
+  DAY = 1;
+  WEEK = 2;
+  MONTH = 3;
+}
+
+message ListTeamsRequest {
+  // Date to check for test_ids
+  // Date should be specified in YYYY-MM-DD format.
+  string date = 1;
+  // Max response
+  int64 page_size = 2;
+  // offset to read the next page
+  int64 page_token = 3;
+}
+
+message ListTeamsResponse {
+  repeated string teams = 1;
+}
+
+message ListTestsRequest {
+  // gets the tests belonging to this team
+  string team = 1;
+  // gets the tests within this directory
+  // file names can be treated as a directory that contains multiple tests
+  string directory = 2;
+  // Date to check for test_ids
+  // Date should be specified in YYYY-MM-DD format.
+  string date = 3;
+  // Max response
+  int64 page_size = 4;
+  // offset to read the next page
+  int64 page_token = 5;
+}
+
+message ListTestsResponse {
+  repeated string test_id = 1;
 }
 
 message UpdateMetricsTableRequest {
@@ -22,4 +80,32 @@ message UpdateMetricsTableRequest {
 }
 
 message UpdateMetricsTableResponse {
+}
+
+message TestMetricsData {
+  // The requested metric mapped to the value of that metric
+  map<string, double> data = 1;
+}
+
+message TestVariantData {
+  // The suite which this test belongs to
+  string suite = 1;
+  // The builder which this test was run on
+  string builder = 2;
+  // A set of data.  This is a map of dates (in YYYY-MM-DD format) to numbers.
+  map<string, TestMetricsData> metric_data = 3;
+}
+
+message TestDateMetricData {
+  // The test's name
+  string test_name = 1;
+  // The file in which the test is contained
+  string file_name = 2;
+  // Variant hashes to their data
+  map<string, TestVariantData> variants_data = 3;
+}
+
+message FetchTestMetricsResponse {
+  // test_id to more info and metrics
+  map<string, TestDateMetricData> test_metrics = 1;
 }

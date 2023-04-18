@@ -26,6 +26,18 @@ func (cm *clientMock) UpdateDateSummary(context.Context, civil.Date) error {
 	panic("must not be called")
 }
 
+func (cm *clientMock) GetTestMetrics(ctx context.Context, req *api.FetchTestMetricsRequest) (*api.FetchTestMetricsResponse, error) {
+	panic("must not be called")
+}
+
+func (cm *clientMock) ListTeams(ctx context.Context, req *api.ListTeamsRequest) (*api.ListTeamsResponse, error) {
+	panic("must not be called")
+}
+
+func (cm *clientMock) ListTests(ctx context.Context, req *api.ListTestsRequest) (*api.ListTestsResponse, error) {
+	panic("must not be called")
+}
+
 func TestUpdateDailySummary(t *testing.T) {
 	t.Parallel()
 
