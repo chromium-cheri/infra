@@ -88,6 +88,24 @@
       "parentUuid": "0be18f3a_5da126b4",
       "revId": "9b9c74e56d933fe5baa213fee24f1cc23e498ab3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b80c7b42_c6413caa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-04-18T15:15:16Z",
+      "side": 1,
+      "message": "I feel like also the behavior should be the same regardless of whether the source was cached (i.e. don\u0027t have .git present in the first build if it won\u0027t be present in subsequent builds)\n\nalso + @iannucci@chromium.org fyi",
+      "parentUuid": "4e838379_26853a00",
+      "revId": "9b9c74e56d933fe5baa213fee24f1cc23e498ab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
