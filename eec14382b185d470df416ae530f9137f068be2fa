@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff854f70_1cc685d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-04-18T23:56:15Z",
+      "side": 1,
+      "message": "I\u0027m wondering if it\u0027ll be more maintainable in the future to do the redirect outside of the servlet framework. It may be easier to keep all the redirect code in one place, rather than distributing it across a bunch of servlets, and will be easier to separate from the rest of Monorail when it\u0027s eventually turned down.",
+      "revId": "eec14382b185d470df416ae530f9137f068be2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
