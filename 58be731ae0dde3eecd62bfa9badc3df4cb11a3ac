@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "129d5c35_f374f43e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-04-18T16:55:57Z",
+      "side": 1,
+      "message": "LGTM + nits",
+      "revId": "58be731ae0dde3eecd62bfa9badc3df4cb11a3ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "350e3f43_1a6d99b3",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/registration.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-04-18T16:55:57Z",
+      "side": 1,
+      "message": "If we make this `rsp`. Then we can just return",
+      "range": {
+        "startLine": 964,
+        "startChar": 8,
+        "endLine": 964,
+        "endChar": 9
+      },
+      "revId": "58be731ae0dde3eecd62bfa9badc3df4cb11a3ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36ddfb27_deaac9f9",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/registration.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1075,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-04-18T16:55:57Z",
+      "side": 1,
+      "message": "It doesn\u0027t change anything. This function has a named return.",
+      "range": {
+        "startLine": 1075,
+        "startChar": 8,
+        "endLine": 1075,
+        "endChar": 16
+      },
+      "revId": "58be731ae0dde3eecd62bfa9badc3df4cb11a3ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
