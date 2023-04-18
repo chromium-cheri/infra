@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90fdc17f_628fb6cc",
+        "filename": "go/src/infra/tools/result_adapter/cmd_tast.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-04-18T06:49:59Z",
+      "side": 1,
+      "message": "Do you need to support this for Tauto results?",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 58
+      },
+      "revId": "664cb0b2a744e1379e430b7e7b0edbe3ef98559e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aa5b025_d1bc327b",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-04-18T06:49:59Z",
+      "side": 1,
+      "message": "nit: make this a const variable above?",
+      "range": {
+        "startLine": 160,
+        "startChar": 38,
+        "endLine": 160,
+        "endChar": 67
+      },
+      "revId": "664cb0b2a744e1379e430b7e7b0edbe3ef98559e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
