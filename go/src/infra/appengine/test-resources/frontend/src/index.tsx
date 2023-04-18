@@ -16,6 +16,8 @@ import reportWebVitals from './reportWebVitals';
 const container = document.getElementById('root')!;
 const root = createRoot(container);
 
+// TODO - Navbar will control the page navigation so we won't be loading
+// the TestResourcesPage like we are now
 root.render(
     <React.StrictMode>
       <Provider store={store}>
