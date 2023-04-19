@@ -600,7 +600,6 @@ loop:
 	wg.Wait()
 	close(errch)
 	err = <-errch
-	b.progress.step(ctx, b, nil, fmt.Sprintf("build finished: %v\n", err))
 	return err
 }
 
