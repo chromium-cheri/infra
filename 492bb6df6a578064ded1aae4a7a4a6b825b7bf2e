@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3df8d3cd_8a4a36ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2023-04-19T15:12:43Z",
+      "side": 1,
+      "message": "Are we worried about potential performance impacts or timeouts? The computed derived fields are already quite expensive",
+      "revId": "492bb6df6a578064ded1aae4a7a4a6b825b7bf2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
