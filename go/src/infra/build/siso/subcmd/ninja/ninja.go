@@ -243,7 +243,6 @@ func (c *ninjaCmdRun) run(ctx context.Context) (err error) {
 	}
 	config.Metadata.KV["args.gn"] = string(gnargs)
 
-	var spin ui.Spinner
 	// depsLogBucket
 
 	var localDepsLog *ninjautil.DepsLog
@@ -288,13 +287,12 @@ func (c *ninjaCmdRun) run(ctx context.Context) (err error) {
 	if err != nil {
 		clog.Warningf(ctx, "no cache enabled: %v", err)
 	}
-	spin.Start("loading fs state...")
+	log.Infoln("loading fs state...")
 	c.fsopt.DataSource = dataSource{
 		cache:  cacheStore,
 		client: client,
 	}
 	hashFS, err := hashfs.New(ctx, *c.fsopt)
-	spin.Stop(err)
 	if err != nil {
 		return err
 	}
@@ -407,7 +405,11 @@ func (c *ninjaCmdRun) run(ctx context.Context) (err error) {
 			clog.Infof(ctx, "refresh hashfs done. build retry")
 			continue
 		}
-		clog.Infof(ctx, "build finished: %v", err)
+		if err != nil {
+			errmsg := fmt.Sprintf("build failed: %v", err)
+			ui.PrintLines(errmsg)
+			clog.Infof(ctx, errmsg)
+		}
 		return err
 	}
 }
