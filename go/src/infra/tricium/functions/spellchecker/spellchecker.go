@@ -36,6 +36,7 @@ type wordSegment struct {
 const (
 	commentsJSONPath = "comment_formats.json"
 	dictPath         = "dictionary.txt"
+	extraDictPath    = "dictionary_extra.txt"
 	minWordLength    = 4
 	maxWordLength    = 39
 )
@@ -147,7 +148,7 @@ func main() {
 		log.Panicf("Unexpected argument.")
 	}
 	cp := loadCommentsJSONFile()
-	dict = loadDictionaryFile()
+	dict = loadDict()
 
 	// Read Tricium input FILES data.
 	input := &tricium.Data_Files{}
@@ -477,12 +478,21 @@ func fixesMessage(fixes []string) string {
 	}
 }
 
+// loadDict loads the standard dictionary and merges with extra dictionary words
+func loadDict() map[string][]string {
+	ret := loadDictionaryFile(dictPath)
+	for key, values := range loadDictionaryFile(extraDictPath) {
+		ret[key] = values
+	}
+	return ret
+}
+
 // loadDictionaryFile reads the dictionary file and constructs a map of
 // misspellings to slices of proposed fixes.
 //
 // All keys in the dictionary are lower-case.
-func loadDictionaryFile() map[string][]string {
-	f := openFileOrDie(dictPath)
+func loadDictionaryFile(path string) map[string][]string {
+	f := openFileOrDie(path)
 	defer closeFileOrDie(f)
 
 	dictMap := make(map[string][]string)
