@@ -2857,6 +2857,9 @@ func crosRepairActions() map[string]*Action {
 			AllowFailAfterRecovery: true,
 		},
 		"Set dev_boot_usb is enabled": {
+			Conditions: []string{
+				"Is not Flex device",
+			},
 			Docs: []string{
 				"Set dev_boot_usb=1 to enable booting from USB drive in DEV mode.",
 			},
