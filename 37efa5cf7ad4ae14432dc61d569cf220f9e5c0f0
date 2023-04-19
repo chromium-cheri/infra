@@ -16,6 +16,24 @@
       "message": "Break after this line.",
       "revId": "37efa5cf7ad4ae14432dc61d569cf220f9e5c0f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58dc55fd_7778e15d",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-19T17:18:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b223907d_aabae1cc",
+      "revId": "37efa5cf7ad4ae14432dc61d569cf220f9e5c0f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
