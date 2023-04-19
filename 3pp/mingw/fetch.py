@@ -19,6 +19,7 @@ def get_download_url():
   # and reading the list of packages being installed.
   packages = [
       "binutils-2.37-4-any.pkg.tar.zst",
+      "bison-3.8.2-4-x86_64.pkg.tar.zst",
       "crt-git-9.0.0.6373.5be8fcd83-1-any.pkg.tar.zst",
       "gcc-11.2.0-6-any.pkg.tar.zst",
       "gcc-libs-11.2.0-6-any.pkg.tar.zst",
