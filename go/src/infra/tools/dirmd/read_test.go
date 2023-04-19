@@ -104,6 +104,38 @@ func TestRead(t *testing.T) {
 			})
 		})
 
+		Convey(`Original with Files`, func() {
+			m, err := ReadMapping(ctx, dirmdpb.MappingForm_ORIGINAL, false, "testdata/root/subdir_with_files")
+			So(err, ShouldBeNil)
+			So(m.Proto(), ShouldResembleProto, &dirmdpb.Mapping{
+				Dirs: map[string]*dirmdpb.Metadata{
+					rootKey: {
+						TeamEmail: "chromium-review@chromium.org",
+						Os:        dirmdpb.OS_LINUX,
+					},
+					rootKey + "/subdir_with_files": {
+						Monorail: &dirmdpb.Monorail{
+							Project:   "chromium",
+							Component: "Some>Component",
+						},
+						Overrides: []*dirmdpb.MetadataOverride{
+							{
+								FilePatterns: []string{
+									"*.txt",
+								},
+								Metadata: &dirmdpb.Metadata{
+									Monorail: &dirmdpb.Monorail{
+										Component: "Some>Other>Component",
+									},
+								},
+							},
+						},
+					},
+				},
+				Repos: dummyRepos,
+			})
+		})
+
 		Convey(`Full`, func() {
 			m, err := ReadMapping(ctx, dirmdpb.MappingForm_FULL, false, "testdata/root")
 			So(err, ShouldBeNil)
