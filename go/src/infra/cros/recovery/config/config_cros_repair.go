@@ -46,6 +46,7 @@ func crosRepairPlan() *Plan {
 			"Backup CBI",
 			"Check CBI",
 			"Update provisioned info",
+			"Is crosid readbable",
 			"Set state: ready",
 			"Update special device labels",
 			"Collect dmesg logs from DUT",
@@ -3088,6 +3089,31 @@ func crosRepairActions() map[string]*Action {
 				"Wait to be SSHable (normal boot)",
 			},
 			ExecName: "cros_kernel_priority_has_not_changed",
+		},
+		"Is crosid present": {
+			Docs: []string{
+				"Verify if crosid file is present on the ChromeOS",
+			},
+			ExecName: "cros_run_command",
+			ExecExtraArgs: []string{
+				"host:",
+				"command:which crosid",
+			},
+		},
+		"Is crosid readbable": {
+			Docs: []string{
+				"Verify if crosid file is present on the ChromeOS",
+			},
+			Conditions: []string{
+				"Device is SSHable",
+				"Is crosid present",
+			},
+			ExecName: "cros_run_command",
+			ExecExtraArgs: []string{
+				"host:",
+				"command:crosid",
+			},
+			AllowFailAfterRecovery: true,
 		},
 	}
 }
