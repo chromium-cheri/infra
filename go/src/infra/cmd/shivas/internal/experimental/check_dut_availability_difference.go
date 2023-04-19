@@ -7,6 +7,7 @@ package experimental
 import (
 	"context"
 	"fmt"
+	"net/http"
 	"sort"
 	"time"
 
@@ -15,8 +16,11 @@ import (
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
 	"google.golang.org/api/iterator"
+	"google.golang.org/api/sheets/v4"
 
 	"infra/cmd/shivas/site"
+	"infra/cmdsupport/cmdlib"
+	"infra/libs/sheet"
 )
 
 // AuditDutsCmd contains audit-duts command specification
@@ -69,6 +73,10 @@ func (c *dutAvailabilityDiffRun) Run(a subcommands.Application, args []string, e
 
 func (c *dutAvailabilityDiffRun) innerRun(a subcommands.Application, args []string, env subcommands.Env) (err error) {
 	ctx := cli.GetContext(a, c, env)
+	hc, err := cmdlib.NewHTTPClient(ctx, &c.authFlags)
+	if err != nil {
+		return err
+	}
 	client, err := bigquery.NewClient(ctx, "unified-fleet-system")
 	if err != nil {
 		return err
@@ -81,8 +89,8 @@ func (c *dutAvailabilityDiffRun) innerRun(a subcommands.Application, args []stri
 	if err != nil {
 		return err
 	}
-	printDutAvailabilityDiff(beforeDUTAvailabilities, afterDUTAvailabilities, c.before_date, c.after_date, c.dut_state)
-	return nil
+	val := printDutAvailabilityDiff(beforeDUTAvailabilities, afterDUTAvailabilities, c.before_date, c.after_date, c.dut_state)
+	return insertSheet(ctx, hc, val, c.dut_state, c.before_date)
 }
 
 type dutAvalability struct {
@@ -137,7 +145,7 @@ func queryDUTAvailability(ctx context.Context, client *bigquery.Client, date, du
 	return res, nil
 }
 
-func printDutAvailabilityDiff(before, after map[string]*dutAvalability, before_date, after_date, dut_state string) {
+func printDutAvailabilityDiff(before, after map[string]*dutAvalability, before_date, after_date, dut_state string) [][]interface{} {
 	increasedMap := make(map[string]int)
 	decreasedMap := make(map[string]int)
 	increasedBoards := make([]string, 0)
@@ -171,30 +179,148 @@ func printDutAvailabilityDiff(before, after map[string]*dutAvalability, before_d
 	sort.SliceStable(increasedBoards, func(i, j int) bool {
 		return increasedMap[increasedBoards[i]] > increasedMap[increasedBoards[j]]
 	})
+
+	val := make([][]interface{}, 0)
 	fmt.Printf("#### %s to %s (dut_state: %s) ####\n", before_date, after_date, dut_state)
 	fmt.Printf("Total %d DUTs increased\n", increaseTotal)
+	index := 1
+	val = append(val, [][]interface{}{
+		{
+			"Index",
+			"Total",
+			"Board",
+			"Before",
+			"After",
+		},
+		{
+			index,
+			fmt.Sprintf("Total %d DUTs increased", increaseTotal),
+			"",
+			"",
+			"",
+		},
+	}...)
 	for i, b := range increasedBoards {
 		var beforeTotal int
 		if vb, ok := before[b]; ok {
 			beforeTotal = vb.total
 		}
 		fmt.Printf("\t%s: %d -> %d\n", b, beforeTotal, after[b].total)
+		index += 1
+		val = append(val, []interface{}{
+			index,
+			"",
+			b,
+			beforeTotal,
+			after[b].total,
+		})
 		if i >= 10 {
 			break
 		}
 	}
+
 	sort.SliceStable(decreasedBoards, func(i, j int) bool {
 		return decreasedMap[decreasedBoards[i]] > decreasedMap[decreasedBoards[j]]
 	})
 	fmt.Printf("Total %d DUTs decreased\n", decreaseTotal)
+	index += 1
+	val = append(val, []interface{}{
+		index,
+		fmt.Sprintf("Total %d DUTs decreased", decreaseTotal),
+		"",
+		"",
+		"",
+	})
 	for i, b := range decreasedBoards {
 		var afterTotal int
 		if vb, ok := after[b]; ok {
 			afterTotal = vb.total
 		}
 		fmt.Printf("\t%s: %d -> %d\n", b, before[b].total, afterTotal)
+		index += 1
+		val = append(val, []interface{}{
+			index,
+			"",
+			b,
+			before[b].total,
+			afterTotal,
+		})
 		if i >= 10 {
 			break
 		}
 	}
+
+	return val
+}
+
+var sheetIDMap = map[string]string{
+	"needs_manual_repair": "1RktUvLfr1_VmbZbaeivMLeIeH7yoCmgcQ3Nf7VAz0_E",
+}
+
+const valueRenderOption = "FORMATTED_VALUE"
+const dateTimeRenderOption = "FORMATTED_STRING"
+const curSheetTitle = "Changes"
+
+func insertSheet(ctx context.Context, hc *http.Client, val [][]interface{}, dutState, destSheetTitle string) error {
+	sheetID, ok := sheetIDMap[dutState]
+	if !ok {
+		fmt.Println("Skip inserting to spreadsheet as no spreadsheet ID provided.")
+		return nil
+	}
+	sheetClient, err := sheet.NewClient(ctx, hc)
+	if err != nil {
+		return err
+	}
+	err = sheetClient.CreateSheet(ctx, sheetID, &sheets.BatchUpdateSpreadsheetRequest{
+		Requests: []*sheets.Request{
+			{
+				AddSheet: &sheets.AddSheetRequest{
+					Properties: &sheets.SheetProperties{
+						Index: 3,
+						Title: destSheetTitle,
+					},
+				},
+			},
+		},
+	})
+	if err != nil {
+		return err
+	}
+
+	resp, err := sheetClient.GetValue(ctx, sheetID, curSheetTitle, valueRenderOption, dateTimeRenderOption)
+	if err != nil {
+		return err
+	}
+	if err := sheetClient.UpdateValue(ctx, sheetID, destSheetTitle, "RAW", "OVERWRITE", &sheets.ValueRange{
+		Values: resp.Values,
+	}); err != nil {
+		return err
+	}
+	// deResp, err := sheetClient.GetValue(ctx, sheetID, decreasedSheetTitle, valueRenderOption, dateTimeRenderOption)
+	// if err != nil {
+	// 	return err
+	// }
+	// if err := sheetClient.UpdateValue(ctx, sheetID, destSheetTitle, "RAW", "OVERWRITE", &sheets.ValueRange{
+	// 	Values: deResp.Values,
+	// }); err != nil {
+	// 	return err
+	// }
+
+	if err := sheetClient.ClearValue(ctx, sheetID, curSheetTitle); err != nil {
+		return err
+	}
+	// if err := sheetClient.ClearValue(ctx, sheetID, decreasedSheetTitle); err != nil {
+	// 	return err
+	// }
+	if err := sheetClient.UpdateValue(ctx, sheetID, curSheetTitle, "RAW", "OVERWRITE", &sheets.ValueRange{
+		Values: val,
+	}); err != nil {
+		return err
+	}
+	// if err := sheetClient.UpdateValue(ctx, sheetID, decreasedSheetTitle, "RAW", "OVERWRITE", &sheets.ValueRange{
+	// 	Values: deVal,
+	// }); err != nil {
+	// 	return err
+	// }
+	return nil
 }
