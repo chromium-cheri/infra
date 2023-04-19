@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d582a002_50e023e4",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-04-19T06:47:30Z",
+      "side": 1,
+      "message": "rewrapper sounds like just rewrapper of reclient,\nbut it includes gomacc.",
+      "parentUuid": "788f22cb_2792d5fa",
+      "range": {
+        "startLine": 218,
+        "startChar": 1,
+        "endLine": 218,
+        "endChar": 7
+      },
+      "revId": "c11e4cf7eb65efd8745e6de7356d7067bf5b0db0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66d23f72_1e1915d9",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-19T06:37:00Z",
       "side": 1,
       "message": "better to make this link?",
+      "range": {
+        "startLine": 269,
+        "startChar": 18,
+        "endLine": 269,
+        "endChar": 42
+      },
+      "revId": "c11e4cf7eb65efd8745e6de7356d7067bf5b0db0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e4bb8e8_ffde1d47",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-04-19T06:47:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66d23f72_1e1915d9",
       "range": {
         "startLine": 269,
         "startChar": 18,
