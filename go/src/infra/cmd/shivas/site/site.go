@@ -158,6 +158,7 @@ func SecretsDir() string {
 	if configDir == "" {
 		configDir = filepath.Join(os.Getenv("HOME"), ".cache")
 	}
+	fmt.Println(filepath.Join(configDir, "shivas", "auth"))
 	return filepath.Join(configDir, "shivas", "auth")
 }
 

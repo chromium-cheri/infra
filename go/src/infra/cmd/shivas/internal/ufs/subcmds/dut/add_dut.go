@@ -11,7 +11,6 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/google/uuid"
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
@@ -24,7 +23,6 @@ import (
 	"infra/cmd/shivas/site"
 	"infra/cmd/shivas/utils"
 	"infra/cmdsupport/cmdlib"
-	"infra/libs/skylab/buildbucket"
 	"infra/libs/skylab/common/heuristics"
 	swarming "infra/libs/swarming"
 	ufspb "infra/unifiedfleet/api/v1/models"
@@ -261,23 +259,23 @@ func (c *addDUT) innerRun(a subcommands.Application, args []string, env subcomma
 	if err != nil {
 		return err
 	}
-	var bc buildbucket.Client
-	var sessionTag string
-	if c.paris {
-		var err error
-		fmt.Fprintf(a.GetErr(), "Using PARIS flow for repair\n")
-		hc, err := buildbucket.NewHTTPClient(ctx, &c.authFlags)
-		if err != nil {
-			return err
-		}
-		bc, err = buildbucket.NewClient(ctx, hc, site.DefaultPRPCOptions, "chromeos", "labpack", "labpack")
-		if err != nil {
-			return err
-		}
-		sessionTag = fmt.Sprintf("admin-session:%s", uuid.New().String())
-	} else {
-		c.updateDeployActions()
-	}
+	// var bc buildbucket.Client
+	// var sessionTag string
+	// if c.paris {
+	// 	var err error
+	// 	fmt.Fprintf(a.GetErr(), "Using PARIS flow for repair\n")
+	// 	hc, err := buildbucket.NewHTTPClient(ctx, &c.authFlags)
+	// 	if err != nil {
+	// 		return err
+	// 	}
+	// 	bc, err = buildbucket.NewClient(ctx, hc, site.DefaultPRPCOptions, "chromeos", "labpack", "labpack")
+	// 	if err != nil {
+	// 		return err
+	// 	}
+	// 	sessionTag = fmt.Sprintf("admin-session:%s", uuid.New().String())
+	// } else {
+	// 	c.updateDeployActions()
+	// }
 
 	// Created client to update UFS when required.
 	var ic ufsAPI.FleetClient
@@ -301,21 +299,21 @@ func (c *addDUT) innerRun(a subcommands.Application, args []string, env subcomma
 				continue
 			}
 		}
-		if c.paris {
-			utils.ScheduleDeployTask(ctx, bc, e, param.DUT.GetName(), sessionTag)
-		} else {
-			c.deployDutToSwarming(ctx, tc, param.DUT)
-		}
+		// if c.paris {
+		// 	utils.ScheduleDeployTask(ctx, bc, e, param.DUT.GetName(), sessionTag)
+		// } else {
+		// 	c.deployDutToSwarming(ctx, tc, param.DUT)
+		// }
 	}
-	if len(dutParams) > 1 {
-		var link string
-		if c.paris {
-			link = utils.TasksBatchLink(e.SwarmingService, sessionTag)
-		} else {
-			link = tc.SessionTasksURL()
-		}
-		fmt.Fprintf(a.GetOut(), "\nBatch tasks URL: %s\n\n", link)
-	}
+	// if len(dutParams) > 1 {
+	// 	var link string
+	// 	if c.paris {
+	// 		link = utils.TasksBatchLink(e.SwarmingService, sessionTag)
+	// 	} else {
+	// 		link = tc.SessionTasksURL()
+	// 	}
+	// 	fmt.Fprintf(a.GetOut(), "\nBatch tasks URL: %s\n\n", link)
+	// }
 	return nil
 }
 

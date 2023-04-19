@@ -113,7 +113,7 @@ func CreateDUT(ctx context.Context, machinelse *ufspb.MachineLSE) (*ufspb.Machin
 			return errors.Annotate(err, "Fail to update machine %s", machine.GetName()).Err()
 		}
 		hc.LogMachineChanges(oldMachine, machine)
-		machinelse.ResourceState = ufspb.State_STATE_REGISTERED
+		machinelse.ResourceState = ufspb.State_STATE_SERVING
 		_, err = inventory.BatchUpdateMachineLSEs(ctx, machinelses)
 		if err != nil {
 			return errors.Annotate(err, "Failed to BatchUpdate MachineLSEs").Err()
