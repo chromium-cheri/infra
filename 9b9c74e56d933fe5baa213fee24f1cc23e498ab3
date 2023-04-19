@@ -142,6 +142,24 @@
       "parentUuid": "6e7d0b7e_d875aa21",
       "revId": "9b9c74e56d933fe5baa213fee24f1cc23e498ab3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e7e3d68_5b0b41df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-04-19T01:56:33Z",
+      "side": 1,
+      "message": "Oh, right. I haven\u0027t removed it locally. Setting VERSION directly works fine regardless of \".git\" if we don\u0027t want to splitting _3PP_VERSION. A quick search in code doesn\u0027t find any use of those intermediate versions (VERSION_MAJOR, VERSION_MINOR, VERSION_PATCH).",
+      "parentUuid": "6c42ed17_2699a26b",
+      "revId": "9b9c74e56d933fe5baa213fee24f1cc23e498ab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
