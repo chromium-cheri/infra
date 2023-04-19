@@ -129,15 +129,12 @@ func updateFilegroups(ctx context.Context, config *buildconfig.Config, hashFS *h
 		}
 	}
 	started := time.Now()
-	ui.PrintLines("update filegroups...")
-	defer func() {
-		ui.PrintLines(fmt.Sprintf("update filegroups... %s\n", time.Since(started)))
-	}()
+	clog.Infof(ctx, "update filegroups...\n")
 	fg, err = config.UpdateFilegroups(ctx, hashFS, buildPath, fg)
 	if err != nil {
 		return err
 	}
-	clog.Infof(ctx, "updated %d filegroups", len(fg.Filegroups))
+	clog.Infof(ctx, "updated %d filegroups. %s", len(fg.Filegroups), time.Since(started))
 	buf, err := json.MarshalIndent(fg, "", " ")
 	if err != nil {
 		return fmt.Errorf("failed to marshal filegroups: %v", err)
