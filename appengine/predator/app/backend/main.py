@@ -2,7 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-import webapp2
+from flask import Flask
 
 import gae_ts_mon
 
@@ -21,20 +21,26 @@ pipeline_backend_application = pipeline_handlers._APP
 # service account and change to gae_ts_mon.initialize_prod()
 gae_ts_mon.initialize_adhoc(pipeline_backend_application)
 
-
 backend_handler_mappings = [
     ('/process/update-component-config',
-     update_component_config.UpdateComponentConfig),
-    ('/process/rerun-analyses', rerun_analyses.RerunAnalyses),
-    ('/process/rerun-analysis', rerun_analysis.RerunAnalysis),
+     update_component_config.UpdateComponentConfig().Handle,
+     ['GET']),
+    ('/process/rerun-analyses', rerun_analyses.RerunAnalyses().Handle,
+     [['GET']),
+     ('/process/rerun-analysis', rerun_analysis.RerunAnalysis().Handle,
+     ['GET']),
     ('/process/update-inverted-index',
-     update_inverted_index.UpdateInvertedIndex),
+     update_inverted_index.UpdateInvertedIndex().Handle, ['GET']),
     ('/process/update-monorail-metrics',
-     update_monorail_metrics.UpdateMonorailMetrics),
+     update_monorail_metrics.UpdateMonorailMetrics().Handle,
+     ['GET']),
     ('/process/update-repo-to-dep-path',
-     update_repo_to_dep_path.UpdateRepoToDepPath),
+     update_repo_to_dep_path.UpdateRepoToDepPath().Handle,
+     ['GET']),
 ]
-backend_app = webapp2.WSGIApplication(backend_handler_mappings, debug=False)
+
+backend_app = Flask(__name__)
+
 # TODO(crbug.com/1322775) Migrate away from the shared prodx-mon-chrome-infra
 # service account and change to gae_ts_mon.initialize_prod()
 gae_ts_mon.initialize_adhoc(backend_app)

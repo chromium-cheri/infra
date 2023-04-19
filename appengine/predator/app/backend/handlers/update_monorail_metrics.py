@@ -6,15 +6,15 @@ import logging
 
 from monorail_api import IssueTrackerAPI
 
+from common.base_handler import BaseHandler, Permission
 from common import monitoring
 from gae_libs import appengine_util
-from gae_libs.handlers.base_handler import BaseHandler, Permission
 
 
 METRIC_TO_CLIENT_TO_QUERY = {
     'wrong_cls': {
-        'clusterfuzz':('Test=Predator-Auto-Components '
-                       'Test=Predator-Wrong-Components opened>today-1'),
+        'clusterfuzz': ('Test=Predator-Auto-Components '
+                        'Test=Predator-Wrong-Components opened>today-1'),
     },
     'wrong_components': {
         'clusterfuzz': ('Test=Predator-Auto-Owner Test=Predator-Wrong-CLs '

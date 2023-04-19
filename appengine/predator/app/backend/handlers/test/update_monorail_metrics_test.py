@@ -2,8 +2,8 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from flask import Flask
 import mock
-import webapp2
 
 from google.appengine.api import users
 
@@ -14,9 +14,11 @@ from gae_libs.testcase import TestCase
 
 class UpdateMonorailMetricsTest(TestCase):
   """Tests utility functions and ``UpdateMonorailMetrics`` handler."""
-  app_module = webapp2.WSGIApplication([
-      ('/process/update-monorail-metrics', UpdateMonorailMetrics),
-  ], debug=True)
+  app_module = Flask(__name__)
+  app_module.add_url_rule(
+      '/process/update-monorail-metrics',
+      view_func=UpdateMonorailMetrics().Handle,
+      methods=['GET'])
 
   @mock.patch('common.monitoring.wrong_components')
   @mock.patch('common.monitoring.wrong_cls')

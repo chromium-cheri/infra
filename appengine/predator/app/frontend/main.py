@@ -2,7 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-import webapp2
+from flask import Flask
 
 import gae_ts_mon
 
@@ -27,12 +27,6 @@ pipeline_status_handler_mappings = [
     ('/_ah/pipeline/rpc/class_paths', pipeline_status_ui._ClassPathListHandler),
     ('/_ah/pipeline/rpc/list', pipeline_status_ui._RootListHandler),
     ('/_ah/pipeline(/.+)', pipeline_status_ui._StatusUiHandler),
-]
-pipeline_status_application = webapp2.WSGIApplication(
-    pipeline_status_handler_mappings, debug=False)
-# TODO(crbug.com/1322775) Migrate away from the shared prodx-mon-chrome-infra
-# service account and change to gae_ts_mon.initialize_prod()
-gae_ts_mon.initialize_adhoc(pipeline_status_application)
 
 
 frontend_web_pages_handler_mappings = [
@@ -62,9 +56,9 @@ frontend_web_pages_handler_mappings = [
     ('/_ah/push-handlers/crash/clusterfuzz', crash_handler.CrashHandler),
     ('/_ah/push-handlers/regression/uma-sampling-profiler',
      crash_handler.CrashHandler),
-]
-frontend_app = webapp2.WSGIApplication(
-    frontend_web_pages_handler_mappings, debug=False)
+
+app = Flask(__name__)
+
 # TODO(crbug.com/1322775) Migrate away from the shared prodx-mon-chrome-infra
 # service account and change to gae_ts_mon.initialize_prod()
-gae_ts_mon.initialize_adhoc(frontend_app)
+gae_ts_mon.initialize_adhoc(app)
