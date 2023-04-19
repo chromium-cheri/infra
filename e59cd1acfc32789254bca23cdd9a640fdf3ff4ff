@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd412abe_83298bc1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-04-19T23:52:17Z",
+      "side": 1,
+      "message": "ok to not showing any progress about them when !ui.IsTerminal, but\nI prefer keeping them when ui.IsTerminal.",
+      "revId": "e59cd1acfc32789254bca23cdd9a640fdf3ff4ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
