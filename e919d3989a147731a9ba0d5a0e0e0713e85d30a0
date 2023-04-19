@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22a60b25_141bb95d",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 3102,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-04-19T18:09:25Z",
+      "side": 1,
+      "message": "nit: `crosid cli`",
+      "range": {
+        "startLine": 3102,
+        "startChar": 15,
+        "endLine": 3102,
+        "endChar": 26
+      },
+      "revId": "e919d3989a147731a9ba0d5a0e0e0713e85d30a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26e8ad9e_994e6809",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 3112,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-04-19T18:09:25Z",
+      "side": 1,
+      "message": "Assuming you forgot to update doc string here?",
+      "range": {
+        "startLine": 3112,
+        "startChar": 5,
+        "endLine": 3112,
+        "endChar": 53
+      },
+      "revId": "e919d3989a147731a9ba0d5a0e0e0713e85d30a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
