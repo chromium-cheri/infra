@@ -33,6 +33,24 @@
       "message": "the dry-run failures look unrelated.. but I could be wrong.",
       "revId": "68c5ab96f690f551aeb9a0a034073c6527b030c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d19f168_48b2407b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-04-19T18:26:01Z",
+      "side": 1,
+      "message": "Your changes in testdata/ affected those tests.\n\nFYI you could run `go test ./...` to test your changes locally",
+      "parentUuid": "35721c02_e680bf8a",
+      "revId": "68c5ab96f690f551aeb9a0a034073c6527b030c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
