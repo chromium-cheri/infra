@@ -54,6 +54,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1719b2c_da668074",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-20T17:28:55Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "9c905c8ea8e294deba350d669ca82511736cd37e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d9d7df0_21d52ce8",
@@ -103,6 +120,24 @@
       "side": 1,
       "message": "Correct, as old PCs and Macs, Flex devices do not have a chromeos EC or firmware so we need to skip provisioning steps that require them.\n\nBased on your explanation, it sounds like we want a condition. Thanks for clarifying.",
       "parentUuid": "aa541e8f_479555fa",
+      "revId": "9c905c8ea8e294deba350d669ca82511736cd37e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "560ceeae_3dab3bc3",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2860,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-20T17:28:55Z",
+      "side": 1,
+      "message": "please put the conditionafter docs. like \n1) docs\n2) conditions\n3) dependencies",
+      "parentUuid": "578062fd_3d6ec909",
       "revId": "9c905c8ea8e294deba350d669ca82511736cd37e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
