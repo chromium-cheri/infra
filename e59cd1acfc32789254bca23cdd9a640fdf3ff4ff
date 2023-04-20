@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "afed667c_a744cd3e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-04-20T00:35:42Z",
+      "side": 1,
+      "message": "To be clear, I wanted to simplify the output for `ui.IsTerminal \u003d true`. \nIf you don\u0027t agree, let\u0027s discuss it later.",
+      "parentUuid": "016aaa4a_79b08625",
+      "revId": "e59cd1acfc32789254bca23cdd9a640fdf3ff4ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c9ea39f2_9c021820",
         "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
         "patchSetId": 4
