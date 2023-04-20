@@ -189,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21bf443d_4a0f5293",
+        "filename": "go/src/infra/build/siso/o11y/trace/exporter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-04-20T01:23:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecf83b3c_8225356c",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 0
+      },
+      "revId": "c63f558eebfad5e8479002b15b0f6875e44b7591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8494523_c1f8ad59",
