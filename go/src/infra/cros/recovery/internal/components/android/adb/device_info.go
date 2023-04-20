@@ -11,7 +11,6 @@ import (
 	"time"
 
 	"go.chromium.org/luci/common/errors"
-
 	"infra/cros/recovery/internal/components"
 	"infra/cros/recovery/logger"
 )
@@ -76,6 +75,34 @@ func GetDevicePath(ctx context.Context, run components.Runner, log logger.Logger
 	}
 	log.Debugf("Attached device path: %q", path)
 	return path, nil
+}
+
+// GetDeviceUsbPath returns device USB path (e.g. usb:1-6.1.1.3.3).
+func GetDeviceUsbPath(ctx context.Context, run components.Runner, log logger.Logger, serialNumber string) (string, error) {
+	const adbGetUsbPathCmd = "adb devices -l | grep %s | awk '{print $3}'"
+	cmd := fmt.Sprintf(adbGetUsbPathCmd, serialNumber)
+	path, err := run(ctx, time.Minute, cmd)
+	if err != nil {
+		return "", errors.Annotate(err, "get attached device usb path").Err()
+	}
+	log.Debugf("Attached device USB path: %q", path)
+	return path, nil
+}
+
+// GetDeviceUsbFilename returns device USB filename (e.g. /dev/bus/usb/001/030).
+func GetDeviceUsbFilename(ctx context.Context, run components.Runner, log logger.Logger, serialNumber string) (string, error) {
+	usbPath, err := GetDeviceUsbPath(ctx, run, log, serialNumber)
+	if !strings.HasPrefix(usbPath, "usb:") {
+		return "", errors.Reason("invalid attached device path: %q", usbPath).Err()
+	}
+	const adbGetDevUsbFilenameCmd = "lsusb -tvv | grep '%s' | head -1 | awk '{print $2}'"
+	cmd := fmt.Sprintf(adbGetDevUsbFilenameCmd, usbPath[4:])
+	fn, err := run(ctx, time.Minute, cmd)
+	if err != nil {
+		return "", errors.Annotate(err, "get attached device USB filename").Err()
+	}
+	log.Debugf("Attached device USB filename: %q", fn)
+	return fn, nil
 }
 
 // IsDeviceAccessible verifies that DUT is accessible through the associated host.
