@@ -11,8 +11,9 @@ import (
 func crosRepairPlan() *Plan {
 	return &Plan{
 		CriticalActions: []string{
-			"Collect logs and crashinfo",
 			"Set state: repair_failed",
+			"Reset DUT-state reason",
+			"Collect logs and crashinfo",
 			"Device is pingable",
 			"Device is SSHable",
 			"Collect logs and crashinfo",
@@ -51,7 +52,6 @@ func crosRepairPlan() *Plan {
 			"Update special device labels",
 			"Collect dmesg logs from DUT",
 			"Record type C status",
-			"Reset DUT-state reason",
 		},
 		Actions: crosRepairActions(),
 	}
@@ -3095,7 +3095,8 @@ func crosRepairActions() map[string]*Action {
 			Docs: []string{
 				"Reset DUT-state-reason for good DUT as it becomes stale.",
 			},
-			ExecName: "dut_reset_state_reason",
+			ExecName:   "dut_reset_state_reason",
+			RunControl: RunControl_RUN_ONCE,
 		},
 		"Is crosid present": {
 			Docs: []string{
