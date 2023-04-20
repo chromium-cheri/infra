@@ -7,11 +7,13 @@ package adb
 import (
 	"context"
 	"fmt"
+	"strings"
 	"time"
 
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cros/recovery/internal/components"
+	"infra/cros/recovery/internal/components/cros/usb"
 	"infra/cros/recovery/logger"
 )
 
@@ -53,11 +55,14 @@ func WaitForDeviceState(ctx context.Context, expectedState State, stateCount int
 				successCount = 0
 				if ds == Unauthorized {
 					failureCount += 1
-					// If device is in unauthorized state for more than 90 seconds, return error.
-					// The device either broken or public key is missing.
-					if failureCount >= 16 {
-						return errors.Reason("dut state is '%s': %s", ds, serialNumber).Err()
-					}
+				} else if ds == Offline {
+					failureCount += 1
+					ResetUsbDevice(ctx, run, log, serialNumber)
+				}
+				// If device is in unauthorized or offline state for more than 90 seconds, return error.
+				// The device either broken or public key is missing.
+				if failureCount >= 16 {
+					return errors.Reason("dut state is '%s': %s", ds, serialNumber).Err()
 				}
 			}
 		}
@@ -98,5 +103,20 @@ func RebootDevice(ctx context.Context, run components.Runner, log logger.Logger,
 		return errors.Annotate(err, "reboot device").Err()
 	}
 	log.Debugf("Device is rebooted: %q", serialNumber)
+	return nil
+}
+
+// ResetUsbDevice resets USB device.
+func ResetUsbDevice(ctx context.Context, run components.Runner, log logger.Logger, serialNumber string) error {
+	fn, err := GetDeviceUsbFilename(ctx, run, log, serialNumber)
+	if err != nil {
+		return errors.Annotate(err, "reset usb device").Err()
+	}
+	if !strings.HasPrefix(fn, "/dev/bus/usb/") {
+		return errors.Reason("invalid attached device USB filename: %s", fn).Err()
+	}
+	if err := usb.UsbReset(ctx, run, log, fn[13:]); err != nil {
+		return errors.Annotate(err, "reset usb device").Err()
+	}
 	return nil
 }
