@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cebbeda0_8f53f09a",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-04-20T01:10:10Z",
+      "side": 0,
+      "message": "I just mean, if \"update filegroups...\" takes more than a second, I think it would be nice to have a spinner, so can we add it here in this CL?",
+      "parentUuid": "1dac9f5d_e40ce494",
+      "revId": "1cbff0f75160968dfa21a83047795b217384163a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af2b80f2_31340caf",
         "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
         "patchSetId": 4
@@ -156,6 +174,24 @@
       "side": 0,
       "message": "Note that this is only for `loading fs state...`, which complete in 89.218μs...",
       "parentUuid": "bdb6beb5_e3b57fd5",
+      "revId": "1cbff0f75160968dfa21a83047795b217384163a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67d23a95_baba26f6",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-04-20T01:10:10Z",
+      "side": 0,
+      "message": "OK, in that case we might not need a spinner for this particular step. ;)",
+      "parentUuid": "ee9fc751_329adb11",
       "revId": "1cbff0f75160968dfa21a83047795b217384163a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
