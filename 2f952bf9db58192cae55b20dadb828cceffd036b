@@ -16,6 +16,23 @@
       "message": "trying to just add new code and see if this placates the cipd build",
       "revId": "2f952bf9db58192cae55b20dadb828cceffd036b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d91ab57b_3239f926",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-20T16:04:06Z",
+      "side": 1,
+      "message": "qq is the plan to have something else under satlab folder?\n\nthe cli tools located in \u0027go/src/infra/cros/cmd\u0027 so probably the path like `go/src/infra/cros/cmd/satlab/` will line with other tools.",
+      "revId": "2f952bf9db58192cae55b20dadb828cceffd036b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
