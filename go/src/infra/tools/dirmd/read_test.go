@@ -51,6 +51,24 @@ func TestRead(t *testing.T) {
 							},
 						},
 					},
+					rootKey + "/subdir_with_files": {
+						Monorail: &dirmdpb.Monorail{
+							Project:   "chromium",
+							Component: "Some>Component",
+						},
+						Overrides: []*dirmdpb.MetadataOverride{
+							{
+								FilePatterns: []string{
+									"*.txt",
+								},
+								Metadata: &dirmdpb.Metadata{
+									Monorail: &dirmdpb.Monorail{
+										Component: "Some>Other>Component",
+									},
+								},
+							},
+						},
+					},
 					rootKey + "/subdir_with_owners": {
 						TeamEmail: "team-email@chromium.org",
 						// OS was not inherited
@@ -61,6 +79,13 @@ func TestRead(t *testing.T) {
 					},
 					// "subdir_with_owners/empty_subdir" is not present because it has
 					// no metadata.
+				},
+				Files: map[string]*dirmdpb.Metadata{
+					rootKey + "/subdir_with_files/dummy.txt": {
+						Monorail: &dirmdpb.Monorail{
+							Component: "Some>Other>Component",
+						},
+					},
 				},
 				Repos: dummyRepos,
 			})
@@ -127,6 +152,26 @@ func TestRead(t *testing.T) {
 							},
 						},
 					},
+					rootKey + "/subdir_with_files": {
+						TeamEmail: "chromium-review@chromium.org",
+						Os:        dirmdpb.OS_LINUX,
+						Monorail: &dirmdpb.Monorail{
+							Project:   "chromium",
+							Component: "Some>Component",
+						},
+						Overrides: []*dirmdpb.MetadataOverride{
+							{
+								FilePatterns: []string{
+									"*.txt",
+								},
+								Metadata: &dirmdpb.Metadata{
+									Monorail: &dirmdpb.Monorail{
+										Component: "Some>Other>Component",
+									},
+								},
+							},
+						},
+					},
 					rootKey + "/subdir_with_owners": {
 						TeamEmail: "team-email@chromium.org",
 						Os:        dirmdpb.OS_LINUX,
@@ -141,6 +186,13 @@ func TestRead(t *testing.T) {
 						Monorail: &dirmdpb.Monorail{
 							Project:   "chromium",
 							Component: "Some>Component",
+						},
+					},
+				},
+				Files: map[string]*dirmdpb.Metadata{
+					rootKey + "/subdir_with_files/dummy.txt": {
+						Monorail: &dirmdpb.Monorail{
+							Component: "Some>Other>Component",
 						},
 					},
 				},
@@ -171,12 +223,39 @@ func TestRead(t *testing.T) {
 							},
 						},
 					},
+					rootKey + "/subdir_with_files": {
+						TeamEmail: "chromium-review@chromium.org",
+						Os:        dirmdpb.OS_LINUX,
+						Monorail: &dirmdpb.Monorail{
+							Project:   "chromium",
+							Component: "Some>Component",
+						},
+						Overrides: []*dirmdpb.MetadataOverride{
+							{
+								FilePatterns: []string{
+									"*.txt",
+								},
+								Metadata: &dirmdpb.Metadata{
+									Monorail: &dirmdpb.Monorail{
+										Component: "Some>Other>Component",
+									},
+								},
+							},
+						},
+					},
 					rootKey + "/subdir_with_owners": {
 						TeamEmail: "team-email@chromium.org",
 						Os:        dirmdpb.OS_LINUX,
 						Monorail: &dirmdpb.Monorail{
 							Project:   "chromium",
 							Component: "Some>Component",
+						},
+					},
+				},
+				Files: map[string]*dirmdpb.Metadata{
+					rootKey + "/subdir_with_files/dummy.txt": {
+						Monorail: &dirmdpb.Monorail{
+							Component: "Some>Other>Component",
 						},
 					},
 				},
@@ -235,6 +314,33 @@ func TestRead(t *testing.T) {
 							},
 						},
 					},
+					rootKey + "/subdir_with_files": {
+						TeamEmail: "chromium-review@chromium.org",
+						Os:        dirmdpb.OS_LINUX,
+						Monorail: &dirmdpb.Monorail{
+							Project:   "chromium",
+							Component: "Some>Component",
+						},
+						Overrides: []*dirmdpb.MetadataOverride{
+							{
+								FilePatterns: []string{
+									"*.txt",
+								},
+								Metadata: &dirmdpb.Metadata{
+									Monorail: &dirmdpb.Monorail{
+										Component: "Some>Other>Component",
+									},
+								},
+							},
+						},
+					},
+				},
+				Files: map[string]*dirmdpb.Metadata{
+					rootKey + "/subdir_with_files/dummy.txt": {
+						Monorail: &dirmdpb.Monorail{
+							Component: "Some>Other>Component",
+						},
+					},
 				},
 				Repos: dummyRepos,
 			})
@@ -266,12 +372,39 @@ func TestRead(t *testing.T) {
 							},
 						},
 					},
+					rootKey + "/subdir_with_files": {
+						TeamEmail: "chromium-review@chromium.org",
+						Os:        dirmdpb.OS_LINUX,
+						Monorail: &dirmdpb.Monorail{
+							Project:   "chromium",
+							Component: "Some>Component",
+						},
+						Overrides: []*dirmdpb.MetadataOverride{
+							{
+								FilePatterns: []string{
+									"*.txt",
+								},
+								Metadata: &dirmdpb.Metadata{
+									Monorail: &dirmdpb.Monorail{
+										Component: "Some>Other>Component",
+									},
+								},
+							},
+						},
+					},
 					rootKey + "/subdir_with_owners": {
 						TeamEmail: "team-email@chromium.org",
 						Os:        dirmdpb.OS_LINUX,
 						Monorail: &dirmdpb.Monorail{
 							Project:   "chromium",
 							Component: "Some>Component",
+						},
+					},
+				},
+				Files: map[string]*dirmdpb.Metadata{
+					rootKey + "/subdir_with_files/dummy.txt": {
+						Monorail: &dirmdpb.Monorail{
+							Component: "Some>Other>Component",
 						},
 					},
 				},
@@ -429,11 +562,36 @@ func TestRead(t *testing.T) {
 							},
 						},
 					},
+					rootKey + "/subdir_with_files": {
+						Monorail: &dirmdpb.Monorail{
+							Project:   "chromium",
+							Component: "Some>Component",
+						},
+						Overrides: []*dirmdpb.MetadataOverride{
+							{
+								FilePatterns: []string{
+									"*.txt",
+								},
+								Metadata: &dirmdpb.Metadata{
+									Monorail: &dirmdpb.Monorail{
+										Component: "Some>Other>Component",
+									},
+								},
+							},
+						},
+					},
 					rootKey + "/subdir_with_owners": {
 						TeamEmail: "team-email@chromium.org",
 						Monorail: &dirmdpb.Monorail{
 							Project:   "chromium",
 							Component: "Some>Component",
+						},
+					},
+				},
+				Files: map[string]*dirmdpb.Metadata{
+					rootKey + "/subdir_with_files/dummy.txt": {
+						Monorail: &dirmdpb.Monorail{
+							Component: "Some>Other>Component",
 						},
 					},
 				},
