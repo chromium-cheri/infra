@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b82df21b_1d1e44de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-04-20T16:41:36Z",
+      "side": 1,
+      "message": "ah, didn\u0027t realize it\u0027d just have the assertions in yellow. I was expecting more red on the console. oops!",
+      "parentUuid": "4d19f168_48b2407b",
+      "revId": "68c5ab96f690f551aeb9a0a034073c6527b030c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e589390_b0cca090",
