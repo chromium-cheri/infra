@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b6aea97_43f0b69f",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb/device_info.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2023-04-20T06:15:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0239fb4_4281d639",
+      "revId": "cc74eb4132ab5ba600d6985d7bcc30095a4bcb77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5bf84b9_6e04b29d",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-04-20T03:54:17Z",
       "side": 1,
       "message": "nit: Use `fn[len(\"usb:\"):]` or leave a comment here so it\u0027s easy for future reader to understand why we slice at index 4.",
+      "range": {
+        "startLine": 102,
+        "startChar": 53,
+        "endLine": 102,
+        "endChar": 54
+      },
+      "revId": "cc74eb4132ab5ba600d6985d7bcc30095a4bcb77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b3b4c43_7c8b4cf1",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb/device_info.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2023-04-20T06:15:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5bf84b9_6e04b29d",
       "range": {
         "startLine": 102,
         "startChar": 53,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f177b687_2e733ef4",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb/harness.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2023-04-20T06:15:21Z",
+      "side": 1,
+      "message": "reset usb is almost instantaneous. It does not take a second. I noticed that during reboot the DUT status might change as follows:\n\nDevice (online) -\u003e \"(off)\" -\u003e Unauthorized (till adbd started) -\u003e Device (online) -\u003e Offline -\u003e \u003cUSB RESET\u003e -\u003e Device (online)\n\nOffline may occur at the end of boot if device is slow and usb has to be reset at this point. It is safe to keep this implementation (for loop). USB reset should happen only once. But we want to continue wait and validate that device is online (\"device\" state) after it.",
+      "parentUuid": "bf59a10b_9ef01e5a",
+      "revId": "cc74eb4132ab5ba600d6985d7bcc30095a4bcb77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4ebe258_3598079c",
@@ -71,6 +131,24 @@
       "writtenOn": "2023-04-20T03:54:17Z",
       "side": 1,
       "message": "Same like above, what do you think about to do this check in `GetDeviceUsbFilename`?",
+      "revId": "cc74eb4132ab5ba600d6985d7bcc30095a4bcb77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c081e793_2472cc77",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb/harness.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2023-04-20T06:15:21Z",
+      "side": 1,
+      "message": "Done. Good idea. Thanks!",
+      "parentUuid": "e4ebe258_3598079c",
       "revId": "cc74eb4132ab5ba600d6985d7bcc30095a4bcb77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -98,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c1f6417_e0d0fb5a",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb/harness.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2023-04-20T06:15:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46cc9356_f720e6b2",
+      "range": {
+        "startLine": 118,
+        "startChar": 42,
+        "endLine": 118,
+        "endChar": 44
+      },
+      "revId": "cc74eb4132ab5ba600d6985d7bcc30095a4bcb77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d970e6b9_f2f188ce",
@@ -111,6 +213,24 @@
       "writtenOn": "2023-04-20T03:54:17Z",
       "side": 1,
       "message": "nit: provide an example usbId here.",
+      "revId": "cc74eb4132ab5ba600d6985d7bcc30095a4bcb77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08d96c4b_12acb083",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/usb/usb.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2023-04-20T06:15:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d970e6b9_f2f188ce",
       "revId": "cc74eb4132ab5ba600d6985d7bcc30095a4bcb77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

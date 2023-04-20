@@ -16,6 +16,24 @@
       "message": "Assuming you\u0027re not intended to remove this line?",
       "revId": "ce4619b14c3649c2f283d7b273c276b663d749d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80c85840_e3de3a79",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb/device_info.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2023-04-20T06:15:21Z",
+      "side": 0,
+      "message": "Fixed. Probably was auto-formatted in Go IDE.",
+      "parentUuid": "2b241efe_866f0647",
+      "revId": "ce4619b14c3649c2f283d7b273c276b663d749d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
