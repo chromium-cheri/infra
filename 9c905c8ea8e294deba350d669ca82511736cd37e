@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d5b0e93_0e9ef6fc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2023-04-20T12:24:46Z",
+      "side": 1,
+      "message": "I _think_ so, though provisioning on reven (Flex) is currently blocked due to b/278871099. I have mallet installed locally: which subcommand should I use to test? I see `recovery` but based on its usage it is not clear to me how I can test changes in a CL.",
+      "parentUuid": "8296b5f9_9e3d766c",
+      "revId": "9c905c8ea8e294deba350d669ca82511736cd37e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9d9d7df0_21d52ce8",
         "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
         "patchSetId": 1
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "On flex devices is it impossible to set dev_boot_usb to enabled?\n\nIf it is, and the action should be skipped entirely under those circumstances, then it should be a condition.\n\nIf we want the overall action to *fail* when the device is a flex device, then not being a flex device should be a dependency.\n\nBeing a condition seems more reasonable to me.",
       "parentUuid": "9d9d7df0_21d52ce8",
+      "revId": "9c905c8ea8e294deba350d669ca82511736cd37e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "578062fd_3d6ec909",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2860,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2023-04-20T12:24:46Z",
+      "side": 1,
+      "message": "Correct, as old PCs and Macs, Flex devices do not have a chromeos EC or firmware so we need to skip provisioning steps that require them.\n\nBased on your explanation, it sounds like we want a condition. Thanks for clarifying.",
+      "parentUuid": "aa541e8f_479555fa",
       "revId": "9c905c8ea8e294deba350d669ca82511736cd37e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
