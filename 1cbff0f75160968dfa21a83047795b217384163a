@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "684abf70_d69d24a5",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-04-20T00:41:12Z",
+      "side": 0,
+      "message": "I personally also like seeing these kind of messages, but could we only print them to the terminal when using `--verbose`? Most users will not care about this information.",
+      "parentUuid": "d4da7bd3_46d709a9",
+      "revId": "1cbff0f75160968dfa21a83047795b217384163a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af2b80f2_31340caf",
         "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
         "patchSetId": 4
