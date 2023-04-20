@@ -16,6 +16,24 @@
       "message": "I\u0027m wondering if it\u0027ll be more maintainable in the future to do the redirect outside of the servlet framework. It may be easier to keep all the redirect code in one place, rather than distributing it across a bunch of servlets, and will be easier to separate from the rest of Monorail when it\u0027s eventually turned down.",
       "revId": "eec14382b185d470df416ae530f9137f068be2fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "168295b3_956d79e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-04-20T17:16:44Z",
+      "side": 1,
+      "message": "i think we still need to use the servlet framework for now as monorail is still in use for now. but I\u0027m planning to keep all the redirect code in one function/file. my imagination for when monorail turndown will be there is only one function to handle all the redirect url. mapping different urls.",
+      "parentUuid": "ff854f70_1cc685d4",
+      "revId": "eec14382b185d470df416ae530f9137f068be2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
