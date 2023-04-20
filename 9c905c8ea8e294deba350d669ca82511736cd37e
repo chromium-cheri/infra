@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8296b5f9_9e3d766c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-04-20T05:19:38Z",
+      "side": 1,
+      "message": "Would it be possible to test this new change via mallet on a DUT?",
+      "revId": "9c905c8ea8e294deba350d669ca82511736cd37e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9d9d7df0_21d52ce8",
         "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
         "patchSetId": 1
@@ -14,6 +31,24 @@
       "writtenOn": "2023-04-19T19:01:37Z",
       "side": 1,
       "message": "I am not clear if this should be a condition or a dependency: I see it being used as both in this file.",
+      "revId": "9c905c8ea8e294deba350d669ca82511736cd37e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa541e8f_479555fa",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2860,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-04-20T05:19:38Z",
+      "side": 1,
+      "message": "On flex devices is it impossible to set dev_boot_usb to enabled?\n\nIf it is, and the action should be skipped entirely under those circumstances, then it should be a condition.\n\nIf we want the overall action to *fail* when the device is a flex device, then not being a flex device should be a dependency.\n\nBeing a condition seems more reasonable to me.",
+      "parentUuid": "9d9d7df0_21d52ce8",
       "revId": "9c905c8ea8e294deba350d669ca82511736cd37e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
