@@ -23,6 +23,7 @@ USING (
       WHERE DATE(partition_time) = @run_date
     ), tests AS (
       SELECT
+        MIN(tr.partition_time) AS first_partition_time,
         DATE(tr.partition_time) AS date,
         test_name,
         test_id,
@@ -74,6 +75,7 @@ USING (
       GROUP BY variant_hash, test_id, date
     )
   SELECT
+    t.first_partition_time,
     t.date,
     t.test_id,
     t.variant_hash,
