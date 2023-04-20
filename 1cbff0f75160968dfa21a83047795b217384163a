@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb753d6f_fc0750ce",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-04-20T00:24:01Z",
+      "side": 0,
+      "message": "may need this to clear last step update?",
+      "revId": "1cbff0f75160968dfa21a83047795b217384163a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4da7bd3_46d709a9",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-04-20T00:24:01Z",
+      "side": 0,
+      "message": "keep this on ui.IsTerminal",
+      "revId": "1cbff0f75160968dfa21a83047795b217384163a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af2b80f2_31340caf",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-04-20T00:24:01Z",
+      "side": 0,
+      "message": "keep this on ui.IsTerminal",
+      "revId": "1cbff0f75160968dfa21a83047795b217384163a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
