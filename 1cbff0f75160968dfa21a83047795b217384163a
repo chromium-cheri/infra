@@ -212,6 +212,24 @@
       "parentUuid": "67d23a95_baba26f6",
       "revId": "1cbff0f75160968dfa21a83047795b217384163a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06849ee8_8e7fd978",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-04-20T01:16:02Z",
+      "side": 0,
+      "message": "Then let\u0027s add the spinner here just to make sure and keep it simple - if it\u0027s short, it will just not rendered anyway.",
+      "parentUuid": "3d38faa1_d9701af9",
+      "revId": "1cbff0f75160968dfa21a83047795b217384163a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
