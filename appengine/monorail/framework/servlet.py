@@ -37,6 +37,8 @@ from framework import monorailrequest
 from framework import permissions
 from framework import ratelimiter
 from framework import template_helpers
+from framework import tracker_redirect_handler
+
 from framework import xsrf
 
 from google.appengine.api import app_identity
@@ -134,6 +136,9 @@ class Servlet(object):
     # GC_COUNT.add(count2, {'generation': 2})
 
     self.mr = monorailrequest.MonorailRequest(self.services)
+    redirect_url = tracker_redirect_handler.get_tracker_redirect_url(self.mr)
+    if redirect_url:
+      self.redirect(redirect_url)
     # TODO: convert it to use self.request.path when we merge all flask together
     self.request_path = self.request.base_url[len(self.request.host_url) - 1:]
     self.response.headers.add(
