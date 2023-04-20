@@ -167,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ecf83b3c_8225356c",
+        "filename": "go/src/infra/build/siso/o11y/trace/exporter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-04-20T01:15:42Z",
+      "side": 1,
+      "message": "Oh, I see. Can you add a comment maybe before L121?",
+      "parentUuid": "80e772fd_a834f910",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 0
+      },
+      "revId": "c63f558eebfad5e8479002b15b0f6875e44b7591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d8494523_c1f8ad59",
         "filename": "go/src/infra/build/siso/o11y/trace/exporter.go",
         "patchSetId": 1
@@ -202,6 +226,30 @@
       "side": 1,
       "message": "want to show actual number of span in the step when dropped in L124?",
       "parentUuid": "d8494523_c1f8ad59",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 39
+      },
+      "revId": "c63f558eebfad5e8479002b15b0f6875e44b7591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b5e4e5a_b514b440",
+        "filename": "go/src/infra/build/siso/o11y/trace/exporter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-04-20T01:15:42Z",
+      "side": 1,
+      "message": "I think you can still count the numbers in a loop. e.g. n_spans, n_dropped etc",
+      "parentUuid": "53facad9_47df1225",
       "range": {
         "startLine": 132,
         "startChar": 0,
@@ -249,6 +297,30 @@
       "side": 1,
       "message": "a batch is one entry in the channel?\n\nwhy do we need to use the same number?",
       "parentUuid": "7f154d86_68fe1076",
+      "range": {
+        "startLine": 141,
+        "startChar": 21,
+        "endLine": 141,
+        "endChar": 25
+      },
+      "revId": "c63f558eebfad5e8479002b15b0f6875e44b7591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d514a46e_6fb9b83b",
+        "filename": "go/src/infra/build/siso/o11y/trace/exporter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-04-20T01:15:42Z",
+      "side": 1,
+      "message": "I see. I misunderstood that.",
+      "parentUuid": "cce958e6_8a69a359",
       "range": {
         "startLine": 141,
         "startChar": 21,
