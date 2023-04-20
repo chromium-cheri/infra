@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "022efcf2_dee07335",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-20T17:54:13Z",
+      "side": 1,
+      "message": "that seems like a condition as if device is not offline then recovery will not work. please move to conditions. \n\nis 1 minutes enough here as internal logic has timeout of 1 minutes + some time for other actions.",
+      "range": {
+        "startLine": 377,
+        "startChar": 5,
+        "endLine": 377,
+        "endChar": 27
+      },
+      "revId": "074e2852635b5af289bec2236794f856236701ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aff1ee7_64f62b1d",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-20T17:54:13Z",
+      "side": 1,
+      "message": "please use it as exec name in this case as it will explain the action and reduce actions to call.\n\nor maybe i am reading it wrong and you need `\"Wait for Online DUT\"` here after trigger the action (like in \"Reboot device if in fastboot mode\")?\n\n\nis 1 minutes enough here as internal logic has a few timeouts with 1 minutes + some time for other actions.",
+      "range": {
+        "startLine": 378,
+        "startChar": 5,
+        "endLine": 378,
+        "endChar": 34
+      },
+      "revId": "074e2852635b5af289bec2236794f856236701ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "612dfdc7_2cd30e95",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb/device_info.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-20T17:54:13Z",
+      "side": 1,
+      "message": "nit: i think it need to be `GetDeviceUSBPath`",
+      "range": {
+        "startLine": 82,
+        "startChar": 5,
+        "endLine": 82,
+        "endChar": 21
+      },
+      "revId": "074e2852635b5af289bec2236794f856236701ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ec184e8_c1f864be",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb/device_info.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-20T17:54:13Z",
+      "side": 1,
+      "message": "is it right timeout? maybe 10-15 seconds is enough? or better pass it as param?",
+      "range": {
+        "startLine": 85,
+        "startChar": 23,
+        "endLine": 85,
+        "endChar": 34
+      },
+      "revId": "074e2852635b5af289bec2236794f856236701ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5b1d6ae_786751ae",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb/device_info.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-20T17:54:13Z",
+      "side": 1,
+      "message": "`get device usb-path` to match the method name?",
+      "range": {
+        "startLine": 87,
+        "startChar": 35,
+        "endLine": 87,
+        "endChar": 63
+      },
+      "revId": "074e2852635b5af289bec2236794f856236701ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0311202_443d1393",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb/device_info.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-20T17:54:13Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 104,
+        "startChar": 21,
+        "endLine": 104,
+        "endChar": 32
+      },
+      "revId": "074e2852635b5af289bec2236794f856236701ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
