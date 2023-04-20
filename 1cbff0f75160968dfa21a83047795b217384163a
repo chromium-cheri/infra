@@ -127,6 +127,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "94f9ca6a_1c1abded",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-04-20T01:21:11Z",
+      "side": 0,
+      "message": "It takes 0.3 sec for me. It also depends on siso config.",
+      "parentUuid": "cebbeda0_8f53f09a",
+      "revId": "1cbff0f75160968dfa21a83047795b217384163a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af2b80f2_31340caf",
         "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
         "patchSetId": 4
@@ -228,6 +246,24 @@
       "side": 0,
       "message": "Then let\u0027s add the spinner here just to make sure and keep it simple - if it\u0027s short, it will just not rendered anyway.",
       "parentUuid": "3d38faa1_d9701af9",
+      "revId": "1cbff0f75160968dfa21a83047795b217384163a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a16da91_53f36995",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-04-20T01:21:11Z",
+      "side": 0,
+      "message": "\u003e if it\u0027s short, it will just not rendered anyway.\n\nI wanted to omit it because it\u0027s printed even when it takes 89μs. \n\n\u003e may take more than 10 seconds depending on .siso_fs_state\n\nI see. I need to try it in a incremental build.",
+      "parentUuid": "06849ee8_8e7fd978",
       "revId": "1cbff0f75160968dfa21a83047795b217384163a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
