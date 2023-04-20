@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a87a50a4_1318a798",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2023-04-20T12:34:59Z",
+      "side": 1,
+      "message": "I created this recovery task by incorporating the change in this CL into a JSON file retrieved using `mallet config`, then ran `mallet recovery --config config.json satlab-0wgtfqin2033833a-carbon12`, which created this task, but it failed the `Load configuration` step:\n\nhttps://ci.chromium.org/ui/p/chromeos/builders/labpack_runner/labpack_builder/b8783295232627669841/overview",
+      "parentUuid": "0d5b0e93_0e9ef6fc",
+      "revId": "9c905c8ea8e294deba350d669ca82511736cd37e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9d9d7df0_21d52ce8",
         "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
         "patchSetId": 1
