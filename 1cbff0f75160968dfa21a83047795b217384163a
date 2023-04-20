@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dc791d5f_5a46e705",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-04-20T00:45:41Z",
+      "side": 0,
+      "message": "I think these may take more than seconds at worst case, I think it would be better to show some progress message when it takes more than second.\n\nmay be ok to add to `--quiet` or `--silent` to suppress these progress message.",
+      "parentUuid": "684abf70_d69d24a5",
+      "revId": "1cbff0f75160968dfa21a83047795b217384163a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af2b80f2_31340caf",
         "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
         "patchSetId": 4
