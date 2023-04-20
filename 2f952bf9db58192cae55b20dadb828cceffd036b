@@ -33,6 +33,24 @@
       "message": "qq is the plan to have something else under satlab folder?\n\nthe cli tools located in \u0027go/src/infra/cros/cmd\u0027 so probably the path like `go/src/infra/cros/cmd/satlab/` will line with other tools.",
       "revId": "2f952bf9db58192cae55b20dadb828cceffd036b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "694ce8d8_0b9bdfcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525454
+      },
+      "writtenOn": "2023-04-20T16:49:12Z",
+      "side": 1,
+      "message": "yes, the plan is to add rpc-server and implementation of other potential components in the satlab folder",
+      "parentUuid": "d91ab57b_3239f926",
+      "revId": "2f952bf9db58192cae55b20dadb828cceffd036b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
