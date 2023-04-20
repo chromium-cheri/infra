@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b75f9724_c59a48be",
+        "filename": "go/src/infra/cros/recovery/config/config_cros.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-20T18:25:44Z",
+      "side": 1,
+      "message": "that is default formatting tool",
+      "parentUuid": "9d59259e_eb1b4808",
+      "revId": "4e3200cb8c1fd4d0d2d1fc08d50cb13ac298e6c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "738ee348_c5f87fee",
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58013feb_73b326c6",
+        "filename": "go/src/infra/cros/recovery/config/config_cros.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-20T18:25:44Z",
+      "side": 1,
+      "message": "if the collection of the metrics of the action is not going to tell us anything, then we skipping.",
+      "parentUuid": "738ee348_c5f87fee",
+      "revId": "4e3200cb8c1fd4d0d2d1fc08d50cb13ac298e6c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9635feb3_55f5bf58",
         "filename": "go/src/infra/cros/recovery/internal/execs/dut/dut_execs.go",
         "patchSetId": 2
@@ -48,6 +84,24 @@
       "writtenOn": "2023-04-20T18:22:15Z",
       "side": 1,
       "message": "This comment is a little confusing, may be re-word along the lines of \"By default allow_override flag is set to true\"",
+      "revId": "4e3200cb8c1fd4d0d2d1fc08d50cb13ac298e6c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9da0fb77_87c1f8aa",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/dut_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-20T18:25:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9635feb3_55f5bf58",
       "revId": "4e3200cb8c1fd4d0d2d1fc08d50cb13ac298e6c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
