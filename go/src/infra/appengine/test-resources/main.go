@@ -6,6 +6,7 @@ package main
 
 import (
 	"context"
+	"errors"
 	"time"
 
 	"cloud.google.com/go/bigquery"
@@ -38,6 +39,8 @@ var (
 type Client interface {
 	UpdateSummary(context.Context, *api.UpdateMetricsTableRequest) (*api.UpdateMetricsTableResponse, error)
 	UpdateDateSummary(context.Context, civil.Date) error
+	ListTeams(ctx context.Context, req *api.ListTeamsRequest) (*api.ListTeamsResponse, error)
+	GetTestMetrics(context.Context, *api.FetchTestMetricsRequest) (*api.FetchTestMetricsResponse, error)
 }
 
 func main() {
@@ -111,6 +114,34 @@ func setupClient(srv *server.Server) (*testmetrics.Client, error) {
 
 type testResourcesServer struct {
 	Client Client
+}
+
+func (s *testResourcesServer) ListTeams(ctx context.Context, req *api.ListTeamsRequest) (*api.ListTeamsResponse, error) {
+	if req.Date == "" {
+		return nil, errors.New("Date is required")
+	}
+	response, err := s.Client.ListTeams(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+	return response, nil
+}
+
+func (s *testResourcesServer) FetchTestMetrics(ctx context.Context, req *api.FetchTestMetricsRequest) (*api.FetchTestMetricsResponse, error) {
+	if req.Period != api.Period_DAY {
+		return nil, errors.New("Request period not supported")
+	}
+	if len(req.Metrics) == 0 {
+		return nil, errors.New("A metric is required")
+	}
+	if len(req.TestIds) == 0 {
+		return nil, errors.New("A test id is required")
+	}
+	response, err := s.Client.GetTestMetrics(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+	return response, nil
 }
 
 func (s *testResourcesServer) UpdateMetricsTable(ctx context.Context, req *api.UpdateMetricsTableRequest) (*api.UpdateMetricsTableResponse, error) {
