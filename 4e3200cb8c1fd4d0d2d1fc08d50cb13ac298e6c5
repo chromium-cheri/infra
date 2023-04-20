@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d59259e_eb1b4808",
+        "filename": "go/src/infra/cros/recovery/config/config_cros.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-04-20T18:22:15Z",
+      "side": 1,
+      "message": "Nit: Extra spaces",
+      "revId": "4e3200cb8c1fd4d0d2d1fc08d50cb13ac298e6c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "738ee348_c5f87fee",
+        "filename": "go/src/infra/cros/recovery/config/config_cros.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-04-20T18:22:15Z",
+      "side": 1,
+      "message": "What is the criteria for skipping metrics upload?",
+      "revId": "4e3200cb8c1fd4d0d2d1fc08d50cb13ac298e6c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9635feb3_55f5bf58",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/dut_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-04-20T18:22:15Z",
+      "side": 1,
+      "message": "This comment is a little confusing, may be re-word along the lines of \"By default allow_override flag is set to true\"",
+      "revId": "4e3200cb8c1fd4d0d2d1fc08d50cb13ac298e6c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
