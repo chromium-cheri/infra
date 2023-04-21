@@ -307,6 +307,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9b81165_f8d173c5",
+        "filename": "go/src/infra/tools/dirmd/read.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-04-21T23:27:47Z",
+      "side": 1,
+      "message": "np. i removed the go routine, but left it as a helper function regardless",
+      "parentUuid": "50a81472_65bf06d9",
+      "range": {
+        "startLine": 415,
+        "startChar": 2,
+        "endLine": 441,
+        "endChar": 3
+      },
+      "revId": "68c5ab96f690f551aeb9a0a034073c6527b030c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2512eecb_27d96138",
