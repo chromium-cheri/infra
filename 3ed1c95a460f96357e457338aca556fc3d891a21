@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bc02784_5b201e5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-04-21T19:43:00Z",
+      "side": 1,
+      "message": "rubber stamp; I am assuming that this code has been reviewed in the origin repo, I didn\u0027t do any deep code review of the Go here.\n\nSince this is moving to infra.git, I highly recommend adding a yaml file for this so that it is automatically built and uploaded to CIPD, e.g. like https://chromium.googlesource.com/infra/infra/+/refs/heads/main/build/packages/cros-tool-runner.yaml",
+      "revId": "3ed1c95a460f96357e457338aca556fc3d891a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bd68012_8d1bbf98",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/client/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-04-21T19:43:00Z",
+      "side": 1,
+      "message": "I think yiwei was fixing the copyright checker",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 13
+      },
+      "revId": "3ed1c95a460f96357e457338aca556fc3d891a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78408568_d811ba70",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/google.golang.org/google/chromeos/moblab/v1beta1/build_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-04-21T19:43:00Z",
+      "side": 1,
+      "message": "this is actually a big one to do; the github flavor of this package is very old and pretty busted in comparison to the golang.org one",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 8
+      },
+      "revId": "3ed1c95a460f96357e457338aca556fc3d891a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
