@@ -6,4 +6,4 @@ create {
   }
 }
 
-upload { pkg_prefix: "build_support" }
+upload { pkg_prefix: "tools" }
