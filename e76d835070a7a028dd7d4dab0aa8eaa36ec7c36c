@@ -34,6 +34,23 @@
       "parentUuid": "b6e20ffc_fa3697d3",
       "revId": "e76d835070a7a028dd7d4dab0aa8eaa36ec7c36c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45e4148e_0bbb42b0",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-04-21T22:20:24Z",
+      "side": 1,
+      "message": "I would take a look at `cproto` (grep inside this repo) which knows how to transform proto -\u003e pb.go without the extra flags.",
+      "revId": "e76d835070a7a028dd7d4dab0aa8eaa36ec7c36c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
