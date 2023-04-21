@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6e20ffc_fa3697d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525454
+      },
+      "writtenOn": "2023-04-21T21:58:05Z",
+      "side": 1,
+      "message": "Hi Robbie, can I get a +1 again. Looks like the convention in golang (or in infra/go) is to check in the protobuf files generated from the proto. \n\nThanks",
+      "revId": "e76d835070a7a028dd7d4dab0aa8eaa36ec7c36c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
