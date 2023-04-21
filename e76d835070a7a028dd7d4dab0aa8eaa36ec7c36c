@@ -36,6 +36,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2b8bae8_731d9142",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-04-21T23:31:40Z",
+      "side": 1,
+      "message": "lgtm (but I am curious how the .pb.go files were being handled in the old repo; were folks always running `go generate` before `go build`? The theory with checking them in is that `go build` and `go test` work straight away after clone without any extra wrappers or steps)",
+      "revId": "e76d835070a7a028dd7d4dab0aa8eaa36ec7c36c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45e4148e_0bbb42b0",
