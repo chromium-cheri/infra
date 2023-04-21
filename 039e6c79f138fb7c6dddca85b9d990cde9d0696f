@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eef2194c_46157a10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-04-21T01:00:20Z",
+      "side": 1,
+      "message": "lgtm w/ nit/question",
+      "revId": "039e6c79f138fb7c6dddca85b9d990cde9d0696f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f14a774_ea79dbdd",
+        "filename": "go/src/infra/tricium/functions/copyright/copyright.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-04-21T01:00:20Z",
+      "side": 1,
+      "message": "I think this also makes the `.` optional?",
+      "revId": "039e6c79f138fb7c6dddca85b9d990cde9d0696f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "102d8d94_b8df3e0c",
+        "filename": "go/src/infra/tricium/functions/copyright/test/src/good_wo_all_rights_reserved.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-04-21T01:00:20Z",
+      "side": 1,
+      "message": "e.g. I think this should end with `.`, no?",
+      "revId": "039e6c79f138fb7c6dddca85b9d990cde9d0696f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
