@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "274e1e19_4168e89a",
+        "filename": "go/src/infra/tricium/functions/copyright/copyright.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-04-21T21:37:29Z",
+      "side": 1,
+      "message": "Commenting as I opened this bug. The [docs](https://chromium.googlesource.com/chromium/src/+/main/styleguide/c++/c++.md#file-headers) seem to prefer no `.`",
+      "parentUuid": "9f14a774_ea79dbdd",
+      "revId": "039e6c79f138fb7c6dddca85b9d990cde9d0696f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "102d8d94_b8df3e0c",
         "filename": "go/src/infra/tricium/functions/copyright/test/src/good_wo_all_rights_reserved.cpp",
         "patchSetId": 2
@@ -48,6 +66,24 @@
       "writtenOn": "2023-04-21T01:00:20Z",
       "side": 1,
       "message": "e.g. I think this should end with `.`, no?",
+      "revId": "039e6c79f138fb7c6dddca85b9d990cde9d0696f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "187f8e37_4143173d",
+        "filename": "go/src/infra/tricium/functions/copyright/test/src/good_wo_all_rights_reserved.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-04-21T21:37:29Z",
+      "side": 1,
+      "message": "It seems like in the [docs](https://chromium.googlesource.com/chromium/src/+/main/styleguide/c++/c++.md#file-headers), this is the preferred format:\n```\n// Copyright $YEAR The Chromium Authors\n// Use of this source code is governed by a BSD-style license that can be\n// found in the LICENSE file.\n```",
+      "parentUuid": "102d8d94_b8df3e0c",
       "revId": "039e6c79f138fb7c6dddca85b9d990cde9d0696f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
