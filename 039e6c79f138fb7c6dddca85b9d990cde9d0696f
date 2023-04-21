@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de293c0d_24bc63d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-04-21T23:30:03Z",
+      "side": 1,
+      "message": "still lgtm; Yiwei should be able to land this monday.",
+      "revId": "039e6c79f138fb7c6dddca85b9d990cde9d0696f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f14a774_ea79dbdd",
@@ -53,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e2a78f3_1abc0ace",
+        "filename": "go/src/infra/tricium/functions/copyright/copyright.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-04-21T23:30:03Z",
+      "side": 1,
+      "message": "nvm me then 😊",
+      "parentUuid": "274e1e19_4168e89a",
+      "revId": "039e6c79f138fb7c6dddca85b9d990cde9d0696f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "102d8d94_b8df3e0c",
@@ -84,6 +119,24 @@
       "side": 1,
       "message": "It seems like in the [docs](https://chromium.googlesource.com/chromium/src/+/main/styleguide/c++/c++.md#file-headers), this is the preferred format:\n```\n// Copyright $YEAR The Chromium Authors\n// Use of this source code is governed by a BSD-style license that can be\n// found in the LICENSE file.\n```",
       "parentUuid": "102d8d94_b8df3e0c",
+      "revId": "039e6c79f138fb7c6dddca85b9d990cde9d0696f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7c283b4_9a0b556c",
+        "filename": "go/src/infra/tricium/functions/copyright/test/src/good_wo_all_rights_reserved.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-04-21T23:30:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "187f8e37_4143173d",
       "revId": "039e6c79f138fb7c6dddca85b9d990cde9d0696f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
