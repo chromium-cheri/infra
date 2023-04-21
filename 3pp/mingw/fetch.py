@@ -9,7 +9,7 @@ import os
 
 
 def do_latest():
-  print('11.2.0-6')
+  print('11.2.0-7')
 
 
 def get_download_url():
@@ -17,6 +17,7 @@ def get_download_url():
   # https://packages.msys2.org/package/mingw-w64-x86_64-gcc?repo=mingw64.
   # Similarly, these could be found by running pacman -S mingw-w64-x86_64-gcc
   # and reading the list of packages being installed.
+  
   packages = [
       "binutils-2.37-4-any.pkg.tar.zst",
       "crt-git-9.0.0.6373.5be8fcd83-1-any.pkg.tar.zst",
@@ -29,6 +30,7 @@ def get_download_url():
       "libiconv-1.16-2-any.pkg.tar.zst",
       "mpc-1.2.1-1-any.pkg.tar.zst",
       "mpfr-4.1.0.p13-1-any.pkg.tar.zst",
+      "sed-4.4-1-any.pkg.tar.zst",
       "zlib-1.2.11-9-any.pkg.tar.zst",
       "zstd-1.5.1-1-any.pkg.tar.zst",
       "windows-default-manifest-6.4-3-any.pkg.tar.xz",
@@ -37,6 +39,9 @@ def get_download_url():
   # Note: windows-arm64 will package the windows-amd64 build.
   url_prefix = "https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-"
   urls = [url_prefix + p for p in packages]
+
+  urls.append("https://mirror.msys2.org/msys/x86_64/bison-3.8.2-4-x86_64.pkg.tar.zst")
+  packages.append("bison-3.8.2-4-x86_64.pkg.tar.zst")
 
   partial_manifest = {
       'url': urls,
