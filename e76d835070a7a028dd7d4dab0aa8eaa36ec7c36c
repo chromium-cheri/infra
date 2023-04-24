@@ -53,6 +53,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f53aba5_3ddf6417",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525454
+      },
+      "writtenOn": "2023-04-24T20:06:14Z",
+      "side": 1,
+      "message": "this is a fairly new component that is few weeks old. We were not building the binary, but triggering with `go generate ./...` and `go run`",
+      "parentUuid": "e45ba74b_872b1d16",
+      "revId": "e76d835070a7a028dd7d4dab0aa8eaa36ec7c36c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cab39678_82d3e0bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525454
+      },
+      "writtenOn": "2023-04-24T20:06:14Z",
+      "side": 1,
+      "message": "This is fairly new piece of code (few weeks old) . Yes, we were running `go generate` before `go build`",
+      "parentUuid": "d2b8bae8_731d9142",
+      "revId": "e76d835070a7a028dd7d4dab0aa8eaa36ec7c36c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45e4148e_0bbb42b0",
@@ -66,6 +102,24 @@
       "writtenOn": "2023-04-21T22:20:24Z",
       "side": 1,
       "message": "I would take a look at `cproto` (grep inside this repo) which knows how to transform proto -\u003e pb.go without the extra flags.",
+      "revId": "e76d835070a7a028dd7d4dab0aa8eaa36ec7c36c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e66afe3c_261053af",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1525454
+      },
+      "writtenOn": "2023-04-24T20:06:14Z",
+      "side": 1,
+      "message": "Hmm, I cproto is not an",
+      "parentUuid": "45e4148e_0bbb42b0",
       "revId": "e76d835070a7a028dd7d4dab0aa8eaa36ec7c36c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
