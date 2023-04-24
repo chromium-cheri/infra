@@ -1,0 +1,579 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8351e1a7_991631d0",
+        "filename": "3pp/httpd/fetch_win.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2023-04-24T23:31:30Z",
+      "side": 1,
+      "message": "Missing \"All rights reserved.\" after this.",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 37
+      },
+      "revId": "f744b831e35d530dae02603df6e47c47988a9655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3ebc503_85c2adb3",
+        "filename": "3pp/httpd/fetch_win.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2023-04-24T23:31:30Z",
+      "side": 1,
+      "message": "Can we use the same patterns as other packages here?",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 28
+      },
+      "revId": "f744b831e35d530dae02603df6e47c47988a9655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3da86a1_df6c1a77",
+        "filename": "3pp/httpd/install_win.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2023-04-24T23:31:30Z",
+      "side": 1,
+      "message": "Same comment as the other file. There is already a Tricium comment on this, which we should fix.",
+      "range": {
+        "startLine": 2,
+        "startChar": 2,
+        "endLine": 2,
+        "endChar": 37
+      },
+      "revId": "f744b831e35d530dae02603df6e47c47988a9655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7df69ee_6837bcd0",
+        "filename": "3pp/httpd/install_win.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2023-04-24T23:31:30Z",
+      "side": 1,
+      "message": "This is not used.",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 7,
+        "endChar": 11
+      },
+      "revId": "f744b831e35d530dae02603df6e47c47988a9655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "630b681a_58a07109",
+        "filename": "3pp/httpd/install_win.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2023-04-24T23:31:30Z",
+      "side": 1,
+      "message": "Is it possible we save this directory, so that we don\u0027t need to call `os.getcwd` repeatedly?",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 15,
+        "endChar": 30
+      },
+      "revId": "f744b831e35d530dae02603df6e47c47988a9655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4699696_4df9cdfa",
+        "filename": "3pp/httpd/install_win.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2023-04-24T23:31:30Z",
+      "side": 1,
+      "message": "This is trying to update libapr.mak? Is this because this is arm specific, so you did not use a patch file?",
+      "range": {
+        "startLine": 131,
+        "startChar": 4,
+        "endLine": 131,
+        "endChar": 21
+      },
+      "revId": "f744b831e35d530dae02603df6e47c47988a9655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18fba5bb_4b296e45",
+        "filename": "3pp/httpd/install_win.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2023-04-24T23:31:30Z",
+      "side": 1,
+      "message": "What are those numbers? Can you make this verbose and explain what it is?",
+      "range": {
+        "startLine": 132,
+        "startChar": 4,
+        "endLine": 132,
+        "endChar": 14
+      },
+      "revId": "f744b831e35d530dae02603df6e47c47988a9655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5dde025_002727aa",
+        "filename": "3pp/httpd/install_win.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2023-04-24T23:31:30Z",
+      "side": 1,
+      "message": "Please check and remove debugging logs.",
+      "range": {
+        "startLine": 140,
+        "startChar": 8,
+        "endLine": 140,
+        "endChar": 38
+      },
+      "revId": "f744b831e35d530dae02603df6e47c47988a9655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1988f74_154e6056",
+        "filename": "3pp/httpd/install_win.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2023-04-24T23:31:30Z",
+      "side": 1,
+      "message": "and this one.",
+      "range": {
+        "startLine": 184,
+        "startChar": 4,
+        "endLine": 184,
+        "endChar": 13
+      },
+      "revId": "f744b831e35d530dae02603df6e47c47988a9655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6747aa79_778ecebc",
+        "filename": "3pp/httpd/install_win.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2023-04-24T23:31:30Z",
+      "side": 1,
+      "message": "Not this one either.",
+      "range": {
+        "startLine": 196,
+        "startChar": 4,
+        "endLine": 196,
+        "endChar": 16
+      },
+      "revId": "f744b831e35d530dae02603df6e47c47988a9655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3815c35a_507db640",
+        "filename": "3pp/httpd/install_win.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2023-04-24T23:31:30Z",
+      "side": 1,
+      "message": "And this one.",
+      "range": {
+        "startLine": 205,
+        "startChar": 4,
+        "endLine": 205,
+        "endChar": 22
+      },
+      "revId": "f744b831e35d530dae02603df6e47c47988a9655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73c9b6c8_5c6c45a6",
+        "filename": "3pp/httpd/install_win.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2023-04-24T23:31:30Z",
+      "side": 1,
+      "message": "This function is not used.",
+      "range": {
+        "startLine": 213,
+        "startChar": 4,
+        "endLine": 213,
+        "endChar": 21
+      },
+      "revId": "f744b831e35d530dae02603df6e47c47988a9655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba49bd12_886618d5",
+        "filename": "3pp/httpd/install_win.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2023-04-24T23:31:30Z",
+      "side": 1,
+      "message": "Isn\u0027t this same to `empty_file`?",
+      "range": {
+        "startLine": 236,
+        "startChar": 4,
+        "endLine": 236,
+        "endChar": 20
+      },
+      "revId": "f744b831e35d530dae02603df6e47c47988a9655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47970f23_fd9ea694",
+        "filename": "3pp/httpd/install_win.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2023-04-24T23:31:30Z",
+      "side": 1,
+      "message": "Can we initialize the array all at once?",
+      "range": {
+        "startLine": 249,
+        "startChar": 0,
+        "endLine": 261,
+        "endChar": 46
+      },
+      "revId": "f744b831e35d530dae02603df6e47c47988a9655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6c4d2d0_7c2b1954",
+        "filename": "3pp/httpd/install_win.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2023-04-24T23:31:30Z",
+      "side": 1,
+      "message": "Can this be done through a patch?",
+      "range": {
+        "startLine": 278,
+        "startChar": 4,
+        "endLine": 278,
+        "endChar": 31
+      },
+      "revId": "f744b831e35d530dae02603df6e47c47988a9655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cef1fca_38819c49",
+        "filename": "3pp/httpd/install_win.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2023-04-24T23:31:30Z",
+      "side": 1,
+      "message": "Trailing spaces, pls remove",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 2
+      },
+      "revId": "f744b831e35d530dae02603df6e47c47988a9655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03da3661_30015896",
+        "filename": "3pp/httpd/install_win.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2023-04-24T23:31:30Z",
+      "side": 1,
+      "message": "The version numbers are hardcoded here. Can we reuse the version numbers defined in fetch_win.py?",
+      "range": {
+        "startLine": 307,
+        "startChar": 27,
+        "endLine": 307,
+        "endChar": 33
+      },
+      "revId": "f744b831e35d530dae02603df6e47c47988a9655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a1a818e_c55d2a9e",
+        "filename": "3pp/httpd/install_win.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2023-04-24T23:31:30Z",
+      "side": 1,
+      "message": "If the purpose of save_awk_to_path is to add path to gawk to the environ variable \"PATH\", what is the reason we need to have line 325 and 329?",
+      "range": {
+        "startLine": 325,
+        "startChar": 2,
+        "endLine": 325,
+        "endChar": 32
+      },
+      "revId": "f744b831e35d530dae02603df6e47c47988a9655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75198c80_e092d81c",
+        "filename": "3pp/httpd/install_win.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2023-04-24T23:31:30Z",
+      "side": 1,
+      "message": "Can you comment how we are using mingw? Is it used for compiling php? Is this function used? (There is also a \"add_mingw_to_path\".)",
+      "range": {
+        "startLine": 332,
+        "startChar": 4,
+        "endLine": 332,
+        "endChar": 22
+      },
+      "revId": "f744b831e35d530dae02603df6e47c47988a9655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "353e9ac2_e5016847",
+        "filename": "3pp/httpd/install_win.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2023-04-24T23:31:30Z",
+      "side": 1,
+      "message": "Is this used for debugging? Please remove if it is.",
+      "range": {
+        "startLine": 353,
+        "startChar": 4,
+        "endLine": 353,
+        "endChar": 15
+      },
+      "revId": "f744b831e35d530dae02603df6e47c47988a9655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eb59827_394d6c47",
+        "filename": "3pp/httpd/install_win.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2023-04-24T23:31:30Z",
+      "side": 1,
+      "message": "Is this still needed? Please clean it up if not needed.",
+      "range": {
+        "startLine": 371,
+        "startChar": 0,
+        "endLine": 373,
+        "endChar": 35
+      },
+      "revId": "f744b831e35d530dae02603df6e47c47988a9655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ff5d5db_65bcf2e1",
+        "filename": "3pp/httpd/install_win.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2023-04-24T23:31:30Z",
+      "side": 1,
+      "message": "Does sys.exit have a return value?",
+      "range": {
+        "startLine": 408,
+        "startChar": 4,
+        "endLine": 408,
+        "endChar": 10
+      },
+      "revId": "f744b831e35d530dae02603df6e47c47988a9655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f483733_f1fb7643",
+        "filename": "3pp/httpd/install_win.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2023-04-24T23:31:30Z",
+      "side": 1,
+      "message": "Call this \"add_awk_to_path\" to be consistent?",
+      "range": {
+        "startLine": 419,
+        "startChar": 2,
+        "endLine": 419,
+        "endChar": 18
+      },
+      "revId": "f744b831e35d530dae02603df6e47c47988a9655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22617b35_c31db805",
+        "filename": "3pp/httpd/install_win.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2023-04-24T23:31:30Z",
+      "side": 1,
+      "message": "Should we replace those with \"remove_base\"?",
+      "range": {
+        "startLine": 423,
+        "startChar": 0,
+        "endLine": 425,
+        "endChar": 25
+      },
+      "revId": "f744b831e35d530dae02603df6e47c47988a9655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db679c75_3af86988",
+        "filename": "3pp/httpd/install_win.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2023-04-24T23:31:30Z",
+      "side": 1,
+      "message": "This is after `build_openssl`, so is it correct?",
+      "range": {
+        "startLine": 447,
+        "startChar": 2,
+        "endLine": 447,
+        "endChar": 22
+      },
+      "revId": "f744b831e35d530dae02603df6e47c47988a9655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
