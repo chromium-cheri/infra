@@ -188,7 +188,6 @@ document.addEventListener('DOMContentLoaded', () => {
 <body>
 <h1>{{.Filename}}</h1>
 Platform: {{.Metadata.Platform}}
-Cmdline: {{.Metadata.Cmdline}}
 Exit:{{.Metadata.Exit}}
 {{if .Metadata.Error}}Error: {{.Metadata.Error}}
 {{.Metadata.Raw}}{{end}}
