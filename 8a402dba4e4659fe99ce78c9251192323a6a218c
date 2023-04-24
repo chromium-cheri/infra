@@ -16,6 +16,24 @@
       "message": "The version number is kind of arbitrary for this package, but it looks like it originally lined up with the gcc package version.\n\nMy suggestion would be something like \u002711.2.0-6-1\u0027 and add a comment that the last component should be incremented when the package set changes.",
       "revId": "8a402dba4e4659fe99ce78c9251192323a6a218c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8e65491_15c2a8f8",
+        "filename": "3pp/mingw/fetch.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1549552
+      },
+      "writtenOn": "2023-04-24T14:54:57Z",
+      "side": 1,
+      "message": "yeah that makes sense, I\u0027ll update to `11.2.0-6-1`. Btw just an additional note, the mingw64/bin isn\u0027t automatically being added to the path, but it is being added as a directory in `tools_prefix`. I\u0027m just manually adding it in the code using the location of `tools_prefix` for now. \nI did at first attempt to create a install.sh file for this 3pp, but it looks like the dlls/lib files need to be sitting in a particular place together with the executable, so I think it\u0027s probably better to instead add the mingw64/bin to path directly, rather than trying to add the executable.",
+      "parentUuid": "dc3ce874_0997e60a",
+      "revId": "8a402dba4e4659fe99ce78c9251192323a6a218c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
