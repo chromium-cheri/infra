@@ -164,16 +164,23 @@ func (r *TastResults) ToProtos(ctx context.Context, testMetadataFile string, pro
 		}
 
 		if len(c.Errors) > 0 {
-			tr.FailureReason = &pb.FailureReason{
-				PrimaryErrorMessage: truncateString(c.Errors[0].Reason, maxPrimaryErrorBytes),
+			size := len(c.Errors)
+			reasons := make([]string, 0, size)
+			stacks := make([]string, 0, size)
+			for _, e := range c.Errors {
+				reasons = append(reasons, e.Reason)
+				stacks = append(stacks, e.Stack)
 			}
-			errLog := ""
-			for _, err := range c.Errors {
-				errLog += err.Stack
-				errLog += "\n"
+			tr.FailureReason = &pb.FailureReason{
+				PrimaryErrorMessage: truncateString(
+					strings.Join(reasons, "\n"),
+					maxPrimaryErrorBytes,
+				),
 			}
 			tr.Artifacts["Test Log"] = &sinkpb.Artifact{
-				Body:        &sinkpb.Artifact_Contents{Contents: []byte(errLog)},
+				Body: &sinkpb.Artifact_Contents{
+					Contents: []byte(strings.Join(stacks, "\n")),
+				},
 				ContentType: "text/plain",
 			}
 			tr.SummaryHtml = "<text-artifact artifact-id=\"Test Log\" />"
