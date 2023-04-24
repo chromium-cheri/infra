@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43cc2b4b_95bba64f",
+        "filename": "go/src/infra/appengine/test-resources/api/service.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-04-24T21:36:34Z",
+      "side": 1,
+      "message": "NIT - \"responsible for\"\n\nThis sounds like a getter, should we just name it GetListComponents to be clearer?",
+      "revId": "960fb7be71796b96e5ff441ab77b94ec893bebb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9823b547_a950553a",
+        "filename": "go/src/infra/appengine/test-resources/api/service.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-04-24T21:36:34Z",
+      "side": 1,
+      "message": "Should this be `SortType metric \u003d 1;`? Also, are we assuming it\u0027s sorted by name by default",
+      "revId": "960fb7be71796b96e5ff441ab77b94ec893bebb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b01e72ba_320ea4f2",
+        "filename": "go/src/infra/appengine/test-resources/api/service.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-04-24T21:36:34Z",
+      "side": 1,
+      "message": "There\u0027s a timestamp data type but I can\u0027t tell if it would be more helpful to us or better to keep this as a string",
+      "revId": "960fb7be71796b96e5ff441ab77b94ec893bebb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
