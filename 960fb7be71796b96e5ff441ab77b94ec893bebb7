@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7686b5b3_65171493",
+        "filename": "go/src/infra/appengine/test-resources/api/service.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-04-24T22:32:20Z",
+      "side": 1,
+      "message": "Fixed. Also I don\u0027t feel strongly about how it\u0027s named but afaik there\u0027s no hard naming convention and the verb list implies a bit more than a simple accessor (since it will need to do some logic to convert user-\u003eteam-\u003ecomponents)",
+      "parentUuid": "43cc2b4b_95bba64f",
+      "revId": "960fb7be71796b96e5ff441ab77b94ec893bebb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9823b547_a950553a",
         "filename": "go/src/infra/appengine/test-resources/api/service.proto",
         "patchSetId": 5
@@ -37,6 +55,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9f0906aa_420ae6a8",
+        "filename": "go/src/infra/appengine/test-resources/api/service.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-04-24T22:32:20Z",
+      "side": 1,
+      "message": "Ah good catch",
+      "parentUuid": "9823b547_a950553a",
+      "revId": "960fb7be71796b96e5ff441ab77b94ec893bebb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b01e72ba_320ea4f2",
         "filename": "go/src/infra/appengine/test-resources/api/service.proto",
         "patchSetId": 5
@@ -48,6 +84,24 @@
       "writtenOn": "2023-04-24T21:36:34Z",
       "side": 1,
       "message": "There\u0027s a timestamp data type but I can\u0027t tell if it would be more helpful to us or better to keep this as a string",
+      "revId": "960fb7be71796b96e5ff441ab77b94ec893bebb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a25e75b7_0637ec21",
+        "filename": "go/src/infra/appengine/test-resources/api/service.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-04-24T22:32:20Z",
+      "side": 1,
+      "message": "I prefer string since we\u0027re rolling things up based on the date. Timezones can only add confusion and cause duplicate/missed tests if someone passes in the wrong timestamp since it needs to be aligned",
+      "parentUuid": "b01e72ba_320ea4f2",
       "revId": "960fb7be71796b96e5ff441ab77b94ec893bebb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
