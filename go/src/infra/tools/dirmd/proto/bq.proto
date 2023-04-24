@@ -46,6 +46,11 @@ message DirBQRow {
   // Partition_time is used to partition the table.
   // It is the time dirmd starts the BigQuery export process.
   google.protobuf.Timestamp partition_time = 9;
+
+  // File path, relative to the root.
+  // Directory metadata can be overridden with path information.
+  // The same rules apply as dir, except should end with a file name.
+  string file = 10;
 }
 
 // Information about where the directory was read from.
