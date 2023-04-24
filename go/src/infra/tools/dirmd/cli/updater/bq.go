@@ -155,6 +155,36 @@ func generateRows(ctx context.Context, mapping *dirmd.Mapping, commit *GitCommit
 			rows = make([]*bq.Row, 0, maxBatchRowCount)
 		}
 	}
+	for file, md := range mapping.Files {
+		row := &dirmdpb.DirBQRow{
+			Source: &dirmdpb.Source{
+				GitHost:  commit.Host,
+				RootRepo: commit.Project,
+				SubRepo:  subRepo(file, mapping),
+				Ref:      commit.Ref,
+				Revision: commit.Revision,
+			},
+			File:            file,
+			Monorail:        md.Monorail,
+			TeamEmail:       md.TeamEmail,
+			Os:              md.Os,
+			Buganizer:       md.Buganizer,
+			BuganizerPublic: md.BuganizerPublic,
+			TeamSpecificMetadata: &dirmdpb.TeamSpecific{
+				Wpt: md.Wpt,
+			},
+			PartitionTime: partitionTime,
+		}
+		rows = append(rows, &bq.Row{Message: row})
+		if len(rows) >= maxBatchRowCount {
+			select {
+			case <-ctx.Done():
+				return ctx.Err()
+			case batchC <- rows:
+			}
+			rows = make([]*bq.Row, 0, maxBatchRowCount)
+		}
+	}
 	if len(rows) > 0 {
 		select {
 		case <-ctx.Done():
