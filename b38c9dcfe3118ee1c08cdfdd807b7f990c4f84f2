@@ -93,6 +93,30 @@
       },
       "revId": "b38c9dcfe3118ee1c08cdfdd807b7f990c4f84f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b10f844e_f8eeed52",
+        "filename": "appengine/monorail/registerpages.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-04-24T19:13:36Z",
+      "side": 1,
+      "message": "It\u0027s not used by the hotlist SPA page per se, but was added as a redirect from an old URL for backwards compatibility. My guess is that /users/ was an intended SPA replacement for /u/.",
+      "parentUuid": "66c053ae_09c74425",
+      "range": {
+        "startLine": 820,
+        "startChar": 0,
+        "endLine": 820,
+        "endChar": 36
+      },
+      "revId": "b38c9dcfe3118ee1c08cdfdd807b7f990c4f84f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

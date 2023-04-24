@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1a67dc3_db2598e9",
+        "filename": "appengine/monorail/registerpages.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-04-24T19:13:36Z",
+      "side": 1,
+      "message": "Technically `\u003cint:hotlist_id\u003e/\u003cpath:subpath\u003e`, but this would work either way since it uses client-side routing.",
+      "range": {
+        "startLine": 814,
+        "startChar": 23,
+        "endLine": 814,
+        "endChar": 37
+      },
+      "revId": "a8bf645d4b6276708e4c1fa1307a1523071be97e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e425158_eb44148b",
+        "filename": "appengine/monorail/registerpages.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-04-24T19:13:36Z",
+      "side": 1,
+      "message": "Technically `\u003cstring:viewed_username\u003e/\u003cpath:subpath\u003e` but this would work either way since it uses client-side routing.",
+      "range": {
+        "startLine": 820,
+        "startChar": 20,
+        "endLine": 820,
+        "endChar": 34
+      },
+      "revId": "a8bf645d4b6276708e4c1fa1307a1523071be97e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
