@@ -10,6 +10,15 @@ option go_package = "infra/appengine/test-resources/api";
 
 service Stats {
   rpc UpdateMetricsTable(UpdateMetricsTableRequest) returns (UpdateMetricsTableResponse);
+  // Gets all the components as well as a list of all the components the user's
+  // team is responsible
+  rpc ListComponents(ListComponentsRequest) returns (ListComponentsResponse);
+
+  // Gets information about a test. This includes all the variants of that test
+  rpc FetchTestMetrics(FetchTestMetricsRequest) returns (FetchTestMetricsResponse);
+
+  // Gets information about a test. This includes all the variants of that test
+  rpc FetchDirectoryMetrics(FetchDirectoryMetricsRequest) returns (FetchDirectoryMetricsResponse);
 }
 
 message UpdateMetricsTableRequest {
@@ -22,4 +31,150 @@ message UpdateMetricsTableRequest {
 }
 
 message UpdateMetricsTableResponse {
+}
+
+
+message ListComponentsRequest {
+}
+
+message ListComponentsResponse {
+  // A list of component names that can be passed into other services to get
+  // test information about
+  repeated string components = 1;
+  // A list of components owned by the signed in user. For public or not
+  // signed in googlers, returns an empty list
+  repeated string owned_components = 2;
+}
+
+// Metrics that can by retrieved for any view
+enum MetricType {
+  NUM_RUNS = 0;
+  NUM_FAILURES = 1;
+  AVG_RUNTIME = 2;
+  TOTAL_RUNTIME = 3;
+  AVG_CORES = 4;
+}
+
+// Sort types includes all metric types as well as the name (ie test name or
+// directory to sort)
+enum SortType {
+  SORT_NUM_RUNS = 0;
+  SORT_NUM_FAILURES = 1;
+  SORT_AVG_RUNTIME = 2;
+  SORT_TOTAL_RUNTIME = 3;
+  SORT_AVG_CORES = 4;
+  SORT_NAME = 5;
+ }
+ 
+// Enumeration to specify the time period to fetch
+enum Period {
+  UNSPECIFIED = 0;
+  DAY = 1;
+  WEEK = 2;
+  MONTH = 3;
+}
+
+message SortBy {
+  // What metric to sort by
+  MetricType metric = 1;
+  // Asc or Desc
+  bool ascending = 2;
+}
+
+message FetchTestMetricsRequest {
+  string component = 1;
+  // Time period to fetch.
+  Period period = 2;
+  // Dates to fetch.  This should align to the period.
+  // Dates should be specified in YYYY-MM-DD format.
+  repeated string dates = 3;
+  // Metrics to fetch.
+  // This is required.  If no metrics are specified an error is returned.
+  repeated MetricType metrics = 4;
+  // A map of filter options to use. E.g. team -> chrome-browser-infra
+  string filter = 5;
+  // The offset to start at for the next request
+  int64 page = 6;
+  // The maximum number of tests to retrieve for this request
+  int64 page_size = 7;
+  // The order in which to return the results
+  SortBy sort = 8;
+}
+
+message FetchTestMetricsResponse {
+  // test_id to more info and metrics
+  repeated TestDateMetricData tests = 1;
+}
+
+message TestDateMetricData {
+  // The test's unique id
+  string test_id = 1;
+  // The test's display name
+  string test_name = 2;
+  // The file in which the test is contained
+  string file_name = 3;
+  // Rollup metrics for the test. This is a map of dates (in YYYY-MM-DD format)
+  // to numbers.
+  map<string, TestMetricsData> metrics = 4;
+  // Breakdown of the variants of this test
+  repeated TestVariantData variants = 5;
+}
+
+message TestVariantData {
+  // The suite which this variant belongs to
+  string suite = 1;
+  // The builder which this variant was run on
+  string builder = 2;
+  // A set of data.  This is a map of dates (in YYYY-MM-DD format) to numbers.
+  map<string, TestMetricsData> metrics = 3;
+}
+
+message TestMetricsArray {
+  // The requested metric mapped to the value of that metric
+  repeated TestMetricsData data = 1;
+}
+
+message TestMetricsData {
+  // The metric being measured
+  MetricType metric_type = 1;
+  // The value of the metric
+  double metric_value = 2;
+}
+
+message FetchDirectoryMetricsRequest {
+  // The component being rolled up for the given metrics
+  string component = 1;
+  // Time period to fetch.
+  Period period = 2;
+  // Dates to fetch.  This should align to the period.
+  // Dates should be specified in YYYY-MM-DD format.
+  repeated string dates = 3;
+  // The optional parent node for this data (i.e. The filename or directory to
+  // get the child metrics for)
+  string parentId = 4;
+  // Filtering
+  string filter = 5;
+  // The order in which to return the results
+  SortBy sort = 6;
+  // Metrics to fetch.  These are specific to the datasource.
+  // This is required.  If no metrics are specified an error is returned.
+  repeated MetricType metrics = 7;
+}
+
+message FetchDirectoryMetricsResponse {
+  repeated TestResourceTreeNode node = 1;
+}
+
+enum NameType {
+  DIRECTORY = 0;
+  FILENAME = 1;
+}
+
+message TestResourceTreeNode {
+  // Unique ID
+  string id = 1;
+  NameType type = 2;
+  string name = 3;
+  // A set of data.  This is a map of dates (in YYYY-MM-DD format) to numbers.
+  map<string, TestMetricsData> metrics = 4;
 }
