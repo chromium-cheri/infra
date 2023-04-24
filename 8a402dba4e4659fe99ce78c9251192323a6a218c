@@ -34,6 +34,24 @@
       "parentUuid": "dc3ce874_0997e60a",
       "revId": "8a402dba4e4659fe99ce78c9251192323a6a218c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e1134f2_77f3ebd2",
+        "filename": "3pp/mingw/fetch.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-04-24T15:16:12Z",
+      "side": 1,
+      "message": "Hm, yeah that\u0027s annoying -- the recipe adds \u0027bin\u0027 to the PATH but as you point out the tools live in \u0027mingw/bin\u0027. @ukai@google.com I think this package is only used in goma, what do you think about reorganizing the file layout to put everything directly into /bin inside the package?",
+      "parentUuid": "d8e65491_15c2a8f8",
+      "revId": "8a402dba4e4659fe99ce78c9251192323a6a218c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
