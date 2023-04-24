@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b50fd39c_dffc7c72",
+        "filename": "go/src/infra/libs/vmlab/api/validate.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-04-24T16:28:34Z",
+      "side": 1,
+      "message": "Shall we move this to the implementation package to keep the api package to only contain interfaces?",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 33
+      },
+      "revId": "32d456bb0b6ef90df1ebc16db4bfae116276edb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
