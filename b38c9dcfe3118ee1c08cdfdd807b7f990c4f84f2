@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb15434e_fd0e58f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-04-24T17:39:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c020998_60f5b4a3",
+      "range": {
+        "startLine": 7,
+        "startChar": 12,
+        "endLine": 7,
+        "endChar": 15
+      },
+      "revId": "b38c9dcfe3118ee1c08cdfdd807b7f990c4f84f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed0f97c0_619a453e",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-24T16:15:42Z",
       "side": 1,
       "message": "Is this used by hotlists SPA page?",
+      "range": {
+        "startLine": 820,
+        "startChar": 0,
+        "endLine": 820,
+        "endChar": 36
+      },
+      "revId": "b38c9dcfe3118ee1c08cdfdd807b7f990c4f84f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66c053ae_09c74425",
+        "filename": "appengine/monorail/registerpages.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-04-24T17:39:18Z",
+      "side": 1,
+      "message": "https://source.chromium.org/chromium/infra/infra/+/main:appengine/monorail/static_src/elements/mr-app/mr-app.js;l\u003d325?q\u003dmr-app.js\n\nthis looks like another way to get into hotlist page for user.",
+      "parentUuid": "ed0f97c0_619a453e",
       "range": {
         "startLine": 820,
         "startChar": 0,
