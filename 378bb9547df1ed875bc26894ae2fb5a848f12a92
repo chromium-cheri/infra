@@ -16,6 +16,24 @@
       "message": "might want to have a separate bug component for build analysis tools like this?",
       "revId": "378bb9547df1ed875bc26894ae2fb5a848f12a92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60ea2806_61250df7",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/ninja_log.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-04-24T06:27:37Z",
+      "side": 1,
+      "message": "Currently, I think we don\u0027t get many bugs for this yet. So let me try this first.\n\nIf we get more bugs, I\u0027ll ask to have a separate component for tools like this.",
+      "parentUuid": "a8b48c2f_93c7fd62",
+      "revId": "378bb9547df1ed875bc26894ae2fb5a848f12a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
