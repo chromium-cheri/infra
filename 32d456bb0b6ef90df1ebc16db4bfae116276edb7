@@ -22,6 +22,30 @@
       },
       "revId": "32d456bb0b6ef90df1ebc16db4bfae116276edb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64a5ec8d_9067a4f4",
+        "filename": "go/src/infra/libs/vmlab/api/validate.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-04-24T23:43:35Z",
+      "side": 1,
+      "message": "It needs to be here if I want to define it as an instance method. Will keep it here for now.",
+      "parentUuid": "b50fd39c_dffc7c72",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 33
+      },
+      "revId": "32d456bb0b6ef90df1ebc16db4bfae116276edb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
