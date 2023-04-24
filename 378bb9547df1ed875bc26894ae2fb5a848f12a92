@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8b48c2f_93c7fd62",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/ninja_log.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-04-24T06:09:24Z",
+      "side": 1,
+      "message": "might want to have a separate bug component for build analysis tools like this?",
+      "revId": "378bb9547df1ed875bc26894ae2fb5a848f12a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
