@@ -22,6 +22,30 @@
       },
       "revId": "df22477ac91259587aca68efcc09b830ab850b43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de13d7a2_14384dd8",
+        "filename": "build/packages/siso.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-04-25T06:45:46Z",
+      "side": 1,
+      "message": "hmm. maybe?\nhttps://github.com/golang/go/issues/16345#issuecomment-1311800094",
+      "parentUuid": "eb26a0fc_432b4fea",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 74
+      },
+      "revId": "df22477ac91259587aca68efcc09b830ab850b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
