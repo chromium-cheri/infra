@@ -121,39 +121,59 @@ func subRepo(dir string, mapping *dirmd.Mapping) string {
 	return ""
 }
 
+func commonDirBQRow(commit *GitCommit, md *dirmdpb.Metadata, partitionTime *timestamppb.Timestamp) *dirmdpb.DirBQRow {
+	row := &dirmdpb.DirBQRow{
+		Source: &dirmdpb.Source{
+			GitHost:  commit.Host,
+			RootRepo: commit.Project,
+			Ref:      commit.Ref,
+			Revision: commit.Revision,
+		},
+		Monorail:        md.Monorail,
+		TeamEmail:       md.TeamEmail,
+		Os:              md.Os,
+		Buganizer:       md.Buganizer,
+		BuganizerPublic: md.BuganizerPublic,
+		TeamSpecificMetadata: &dirmdpb.TeamSpecific{
+			Wpt: md.Wpt,
+		},
+		PartitionTime: partitionTime,
+	}
+	return row
+}
+
+func resetRows(ctx context.Context, rows []*bq.Row, batchC chan []*bq.Row) error {
+	if len(rows) >= maxBatchRowCount {
+		select {
+		case <-ctx.Done():
+			return ctx.Err()
+		case batchC <- rows:
+		}
+		rows = make([]*bq.Row, 0, maxBatchRowCount)
+	}
+	return nil
+}
+
 func generateRows(ctx context.Context, mapping *dirmd.Mapping, commit *GitCommit, batchC chan []*bq.Row) error {
 	partitionTime := timestamppb.New(clock.Now(ctx))
 	rows := make([]*bq.Row, 0, maxBatchRowCount)
 
 	for dir, md := range mapping.Dirs {
-		row := &dirmdpb.DirBQRow{
-			Source: &dirmdpb.Source{
-				GitHost:  commit.Host,
-				RootRepo: commit.Project,
-				SubRepo:  subRepo(dir, mapping),
-				Ref:      commit.Ref,
-				Revision: commit.Revision,
-			},
-			Dir:             dir,
-			Monorail:        md.Monorail,
-			TeamEmail:       md.TeamEmail,
-			Os:              md.Os,
-			Buganizer:       md.Buganizer,
-			BuganizerPublic: md.BuganizerPublic,
-			TeamSpecificMetadata: &dirmdpb.TeamSpecific{
-				Wpt: md.Wpt,
-			},
-			PartitionTime: partitionTime,
-		}
+		row := commonDirBQRow(commit, md, partitionTime)
+		row.Source.SubRepo = subRepo(dir, mapping)
+		row.Dir = dir
+
 		rows = append(rows, &bq.Row{Message: row})
-		if len(rows) >= maxBatchRowCount {
-			select {
-			case <-ctx.Done():
-				return ctx.Err()
-			case batchC <- rows:
-			}
-			rows = make([]*bq.Row, 0, maxBatchRowCount)
-		}
+		resetRows(ctx, rows, batchC)
+
+	}
+	for file, md := range mapping.Files {
+		row := commonDirBQRow(commit, md, partitionTime)
+		row.Source.SubRepo = subRepo(file, mapping)
+		row.File = file
+
+		rows = append(rows, &bq.Row{Message: row})
+		resetRows(ctx, rows, batchC)
 	}
 	if len(rows) > 0 {
 		select {

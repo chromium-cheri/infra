@@ -77,6 +77,16 @@ func TestBqExport(t *testing.T) {
 					},
 				},
 			},
+			Files: map[string]*dirmdpb.Metadata{
+				"a/test.txt": {
+					TeamEmail: "team-email@chromium.org",
+					Os:        dirmdpb.OS_LINUX,
+					Monorail: &dirmdpb.Monorail{
+						Project:   "chromium",
+						Component: "Some>File>Component",
+					},
+				},
+			},
 			Repos: map[string]*dirmdpb.Repo{
 				".": {
 					Mixins: map[string]*dirmdpb.Metadata{
@@ -114,6 +124,24 @@ func TestBqExport(t *testing.T) {
 
 			pt := timestamppb.New(testclock.TestRecentTimeUTC)
 			expected := []*dirmdpb.DirBQRow{
+				{
+					Source: &dirmdpb.Source{
+						GitHost:  commit.Host,
+						RootRepo: commit.Project,
+						SubRepo:  "",
+						Ref:      commit.Ref,
+						Revision: commit.Revision,
+					},
+					File: "a/test.txt",
+					Monorail: &dirmdpb.Monorail{
+						Project:   "chromium",
+						Component: "Some>File>Component",
+					},
+					TeamEmail:            "team-email@chromium.org",
+					Os:                   dirmdpb.OS_LINUX,
+					TeamSpecificMetadata: &dirmdpb.TeamSpecific{},
+					PartitionTime:        pt,
+				},
 				{
 					Source: &dirmdpb.Source{
 						GitHost:  commit.Host,
