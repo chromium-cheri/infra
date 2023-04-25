@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1183939_9fdcfec9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-04-25T14:16:10Z",
+      "side": 1,
+      "message": "please add tests, preferably as a part of this CL (IMO it leads to a better git history)",
+      "revId": "edde214afcb244873859d4cf49367782bc51bb14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bf08c90_09f80650",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-04-25T14:16:10Z",
+      "side": 1,
+      "message": "nit: `dutService`",
+      "revId": "edde214afcb244873859d4cf49367782bc51bb14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c23397b_1c9c2f56",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-04-25T14:16:10Z",
+      "side": 1,
+      "message": "`rpc_services.New` only has three parameters, it needs to be changed as well",
+      "revId": "edde214afcb244873859d4cf49367782bc51bb14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ed9c4ea_88bdbbc3",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-04-25T14:16:10Z",
+      "side": 1,
+      "message": "IMO- this function should return `(*utils.SSHResult, error)\n\nTwo reasons\n- keeps it more consistent with `RunCommandOnIPs`\n- lets user easily distinguish between an error in the process of running the command (cant make ssh client, for example) vs an error in the actual command",
+      "revId": "edde214afcb244873859d4cf49367782bc51bb14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a513bfdb_99b71b58",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-04-25T14:16:10Z",
+      "side": 1,
+      "message": "please rm",
+      "revId": "edde214afcb244873859d4cf49367782bc51bb14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "094932b0_32f02934",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/utils/utils.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-04-25T14:16:10Z",
+      "side": 1,
+      "message": "curious- why do we need to implement this with concurrency data structures? why not just retry in serial?",
+      "revId": "edde214afcb244873859d4cf49367782bc51bb14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
