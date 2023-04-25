@@ -37,7 +37,7 @@ def RunSteps(api, image):
   if api.platform.is_win:
     raise AssertionError('This recipe can only run on linux')
 
-  # this recipe will only execute the online_windows_customization
+# this recipe will only execute the online_windows_customization
   for cust in image.customizations:
     assert (
         cust.WhichOneof('customization') == 'online_windows_customization') or (
