@@ -16,6 +16,24 @@
       "message": "do you not also need windows-amd64?",
       "revId": "d2d43e45894bed4f8e74388c47e63eb1eec6245d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0cfc845_245843b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549552
+      },
+      "writtenOn": "2023-04-25T21:53:39Z",
+      "side": 1,
+      "message": "it\u0027s not needed. We just need the arm64 one, but right now as is it\u0027s working for amd64 so we could leave it in as well if we want.",
+      "parentUuid": "deb81111_a0eb3883",
+      "revId": "d2d43e45894bed4f8e74388c47e63eb1eec6245d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
