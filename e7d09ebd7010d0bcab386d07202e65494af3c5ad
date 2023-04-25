@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba7d9e75_61bbcdce",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-04-25T04:29:08Z",
+      "side": 1,
+      "message": "Does it still make sense to keep this config?",
+      "range": {
+        "startLine": 729,
+        "startChar": 30,
+        "endLine": 729,
+        "endChar": 49
+      },
+      "revId": "e7d09ebd7010d0bcab386d07202e65494af3c5ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
