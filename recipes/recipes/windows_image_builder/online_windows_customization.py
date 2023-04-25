@@ -36,7 +36,6 @@ def RunSteps(api, image):
   """ This recipe executes offline_winpe_customization."""
   if api.platform.is_win:
     raise AssertionError('This recipe can only run on linux')
-
   # this recipe will only execute the online_windows_customization
   for cust in image.customizations:
     assert (
