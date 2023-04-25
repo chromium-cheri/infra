@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aea4264_f882d0f0",
+        "filename": "go/src/infra/cros/cmd/try/try/release.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1549273
+      },
+      "writtenOn": "2023-04-25T21:59:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "653640d2_527947d2",
+      "range": {
+        "startLine": 50,
+        "startChar": 3,
+        "endLine": 50,
+        "endChar": 57
+      },
+      "revId": "d43838ec120efba52caea381e89b3b49075c772a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ec48208_c32c0046",
@@ -60,6 +84,30 @@
       "writtenOn": "2023-04-13T15:58:24Z",
       "side": 1,
       "message": "nit: `patch` or `patchInfo` might be a better struct name -- reading this it\u0027s not clear what is being \"tracked\".",
+      "range": {
+        "startLine": 51,
+        "startChar": 5,
+        "endLine": 51,
+        "endChar": 17
+      },
+      "revId": "d43838ec120efba52caea381e89b3b49075c772a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15dea043_2250c09d",
+        "filename": "go/src/infra/cros/cmd/try/try/release.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1549273
+      },
+      "writtenOn": "2023-04-25T21:59:39Z",
+      "side": 1,
+      "message": "added an explanation of what this is used for which is probably why I named it that way",
+      "parentUuid": "2ec48208_c32c0046",
       "range": {
         "startLine": 51,
         "startChar": 5,
@@ -87,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6beae1ef_4ebede6e",
+        "filename": "go/src/infra/cros/cmd/try/try/release.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1549273
+      },
+      "writtenOn": "2023-04-25T21:59:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bcad133_01b5019a",
+      "revId": "d43838ec120efba52caea381e89b3b49075c772a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f77a489_226fa165",
@@ -100,6 +166,30 @@
       "writtenOn": "2023-04-13T15:58:24Z",
       "side": 1,
       "message": "nit: \"align\" seems to describe how the function is doing what it\u0027s doing. As a caller of this function, we just care what the function is doing, not how it is doing it. So maybe a better function name would be something like `getAllAncestorPatches` or `includeAllAncestors` (you can brainstorm to find something you like)",
+      "range": {
+        "startLine": 56,
+        "startChar": 5,
+        "endLine": 56,
+        "endChar": 17
+      },
+      "revId": "d43838ec120efba52caea381e89b3b49075c772a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f210bc60_9fac807d",
+        "filename": "go/src/infra/cros/cmd/try/try/release.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1549273
+      },
+      "writtenOn": "2023-04-25T21:59:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f77a489_226fa165",
       "range": {
         "startLine": 56,
         "startChar": 5,
@@ -133,6 +223,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce5ab922_af682abb",
+        "filename": "go/src/infra/cros/cmd/try/try/release.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1549273
+      },
+      "writtenOn": "2023-04-25T21:59:39Z",
+      "side": 1,
+      "message": "The original regexp didn\u0027t have the groups to capture, I made them both have the groups now",
+      "parentUuid": "d8824306_19b93edf",
+      "range": {
+        "startLine": 61,
+        "startChar": 34,
+        "endLine": 61,
+        "endChar": 65
+      },
+      "revId": "d43838ec120efba52caea381e89b3b49075c772a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc503cd1_b810b878",
@@ -146,6 +260,30 @@
       "writtenOn": "2023-04-13T15:58:24Z",
       "side": 1,
       "message": "Please add a comment explaining what this map is mapping to and from.",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 64,
+        "endChar": 19
+      },
+      "revId": "d43838ec120efba52caea381e89b3b49075c772a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e99356f2_f8e24cea",
+        "filename": "go/src/infra/cros/cmd/try/try/release.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1549273
+      },
+      "writtenOn": "2023-04-25T21:59:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc503cd1_b810b878",
       "range": {
         "startLine": 64,
         "startChar": 1,
@@ -179,6 +317,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d4d00b1_f2e401fc",
+        "filename": "go/src/infra/cros/cmd/try/try/release.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1549273
+      },
+      "writtenOn": "2023-04-25T21:59:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a43dfb93_5449db37",
+      "range": {
+        "startLine": 69,
+        "startChar": 26,
+        "endLine": 69,
+        "endChar": 44
+      },
+      "revId": "d43838ec120efba52caea381e89b3b49075c772a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30748d04_31757003",
@@ -192,6 +354,30 @@
       "writtenOn": "2023-04-13T15:58:24Z",
       "side": 1,
       "message": "consider annotating this error to provide addl context",
+      "range": {
+        "startLine": 74,
+        "startChar": 22,
+        "endLine": 74,
+        "endChar": 25
+      },
+      "revId": "d43838ec120efba52caea381e89b3b49075c772a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe23e8be_3ee4632f",
+        "filename": "go/src/infra/cros/cmd/try/try/release.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1549273
+      },
+      "writtenOn": "2023-04-25T21:59:39Z",
+      "side": 1,
+      "message": "ah great point. added a simple reason to label the step",
+      "parentUuid": "30748d04_31757003",
       "range": {
         "startLine": 74,
         "startChar": 22,
@@ -225,6 +411,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f9b5d64_8fd4badb",
+        "filename": "go/src/infra/cros/cmd/try/try/release.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1549273
+      },
+      "writtenOn": "2023-04-25T21:59:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98616d5b_d5f2f4de",
+      "range": {
+        "startLine": 78,
+        "startChar": 34,
+        "endLine": 78,
+        "endChar": 47
+      },
+      "revId": "d43838ec120efba52caea381e89b3b49075c772a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a02d19f6_0a01dd02",
@@ -238,6 +448,30 @@
       "writtenOn": "2023-04-13T15:58:24Z",
       "side": 1,
       "message": "You do this in multiple places, let\u0027s create a function (maybe `formatPatchURL` or `getPatchURL`)?",
+      "range": {
+        "startLine": 80,
+        "startChar": 44,
+        "endLine": 80,
+        "endChar": 103
+      },
+      "revId": "d43838ec120efba52caea381e89b3b49075c772a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3162b71_b1aecd11",
+        "filename": "go/src/infra/cros/cmd/try/try/release.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1549273
+      },
+      "writtenOn": "2023-04-25T21:59:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a02d19f6_0a01dd02",
       "range": {
         "startLine": 80,
         "startChar": 44,
@@ -271,6 +505,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "445e7add_debc66f4",
+        "filename": "go/src/infra/cros/cmd/try/try/release.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1549273
+      },
+      "writtenOn": "2023-04-25T21:59:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "08298821_0f42ea21",
+      "range": {
+        "startLine": 83,
+        "startChar": 3,
+        "endLine": 83,
+        "endChar": 15
+      },
+      "revId": "d43838ec120efba52caea381e89b3b49075c772a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6ada605_b8e884b7",
@@ -284,6 +542,30 @@
       "writtenOn": "2023-04-13T15:58:24Z",
       "side": 1,
       "message": "It seems like `parentDependentMap` is mapping changes to their root ancestor, could we call this something like `rootChangeMap` instead?\n\n(With all the variable name suggestions, feel free to come up with your own alternatives).",
+      "range": {
+        "startLine": 84,
+        "startChar": 15,
+        "endLine": 84,
+        "endChar": 33
+      },
+      "revId": "d43838ec120efba52caea381e89b3b49075c772a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "197ff995_23b3c8c6",
+        "filename": "go/src/infra/cros/cmd/try/try/release.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1549273
+      },
+      "writtenOn": "2023-04-25T21:59:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d6ada605_b8e884b7",
       "range": {
         "startLine": 84,
         "startChar": 15,
@@ -317,6 +599,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d7e193f_a0971209",
+        "filename": "go/src/infra/cros/cmd/try/try/release.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1549273
+      },
+      "writtenOn": "2023-04-25T21:59:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "04e19598_7d4da42b",
+      "range": {
+        "startLine": 90,
+        "startChar": 3,
+        "endLine": 90,
+        "endChar": 15
+      },
+      "revId": "d43838ec120efba52caea381e89b3b49075c772a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7333950_4ccfac87",
@@ -330,6 +636,30 @@
       "writtenOn": "2023-04-13T15:58:24Z",
       "side": 1,
       "message": "you can clean up the logic here by checking `if !change.visited` first and then having a single `if change.changeNumber \u003d\u003d ... break` afterwards",
+      "range": {
+        "startLine": 95,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 24
+      },
+      "revId": "d43838ec120efba52caea381e89b3b49075c772a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bc99dda_5d576e9a",
+        "filename": "go/src/infra/cros/cmd/try/try/release.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1549273
+      },
+      "writtenOn": "2023-04-25T21:59:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7333950_4ccfac87",
       "range": {
         "startLine": 95,
         "startChar": 4,
@@ -386,6 +716,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df6bf228_a0a2a21c",
+        "filename": "go/src/infra/cros/cmd/try/try/release.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1549273
+      },
+      "writtenOn": "2023-04-25T21:59:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fa5cb2c_1aa5c849",
+      "range": {
+        "startLine": 177,
+        "startChar": 16,
+        "endLine": 177,
+        "endChar": 26
+      },
+      "revId": "d43838ec120efba52caea381e89b3b49075c772a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bce2618_bd3165d6",
@@ -399,6 +753,30 @@
       "writtenOn": "2023-04-13T15:58:24Z",
       "side": 1,
       "message": "this comment belongs to the `SetProperty` call below. Can you relocate it and add a brief comment explaining why we\u0027re calling `alignPatches`?",
+      "range": {
+        "startLine": 210,
+        "startChar": 2,
+        "endLine": 212,
+        "endChar": 47
+      },
+      "revId": "d43838ec120efba52caea381e89b3b49075c772a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "831ff323_43c927aa",
+        "filename": "go/src/infra/cros/cmd/try/try/release.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1549273
+      },
+      "writtenOn": "2023-04-25T21:59:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bce2618_bd3165d6",
       "range": {
         "startLine": 210,
         "startChar": 2,
@@ -432,6 +810,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "881ddae5_ded9375f",
+        "filename": "go/src/infra/cros/cmd/try/try/run_base.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1549273
+      },
+      "writtenOn": "2023-04-25T21:59:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1726ecb_ba83a589",
+      "range": {
+        "startLine": 124,
+        "startChar": 2,
+        "endLine": 124,
+        "endChar": 16
+      },
+      "revId": "d43838ec120efba52caea381e89b3b49075c772a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "820301f3_43f37623",
@@ -445,6 +847,30 @@
       "writtenOn": "2023-04-13T15:58:24Z",
       "side": 1,
       "message": "what is the purpose of this?",
+      "range": {
+        "startLine": 402,
+        "startChar": 0,
+        "endLine": 407,
+        "endChar": 2
+      },
+      "revId": "d43838ec120efba52caea381e89b3b49075c772a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ea36600_b712a36d",
+        "filename": "go/src/infra/cros/internal/gerrit/client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1549273
+      },
+      "writtenOn": "2023-04-25T21:59:39Z",
+      "side": 1,
+      "message": "Without this, `TestGetRelatedChanges` fails because it uses QueryChanges internally. Admittedly fixing the output for all test wouldn\u0027t work. Adding a fixed check for a query to test GetRelatedChanges",
+      "parentUuid": "820301f3_43f37623",
       "range": {
         "startLine": 402,
         "startChar": 0,
@@ -478,6 +904,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b81e8634_005d7c8f",
+        "filename": "go/src/infra/cros/internal/gerrit/client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1549273
+      },
+      "writtenOn": "2023-04-25T21:59:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b969543_88b21de9",
+      "range": {
+        "startLine": 419,
+        "startChar": 55,
+        "endLine": 419,
+        "endChar": 62
+      },
+      "revId": "d43838ec120efba52caea381e89b3b49075c772a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2009582b_6fad16c9",
@@ -501,6 +951,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7326c85e_b48c5fc9",
+        "filename": "go/src/infra/cros/internal/gerrit/client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1549273
+      },
+      "writtenOn": "2023-04-25T21:59:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2009582b_6fad16c9",
+      "range": {
+        "startLine": 435,
+        "startChar": 40,
+        "endLine": 435,
+        "endChar": 52
+      },
+      "revId": "d43838ec120efba52caea381e89b3b49075c772a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4de2d55d_4613543b",
@@ -514,6 +988,30 @@
       "writtenOn": "2023-04-13T15:58:24Z",
       "side": 1,
       "message": "can you include the function name in the error message like in the other functions?",
+      "range": {
+        "startLine": 191,
+        "startChar": 43,
+        "endLine": 191,
+        "endChar": 44
+      },
+      "revId": "d43838ec120efba52caea381e89b3b49075c772a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bac6778_4d515829",
+        "filename": "go/src/infra/cros/internal/gerrit/client_fake.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1549273
+      },
+      "writtenOn": "2023-04-25T21:59:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4de2d55d_4613543b",
       "range": {
         "startLine": 191,
         "startChar": 43,
