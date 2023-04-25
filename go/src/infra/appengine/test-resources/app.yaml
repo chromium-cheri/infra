@@ -1,9 +1,21 @@
 runtime: go120
 
 handlers:
-- url: /.*
-  script: auto
+- url: /prpc/.*
   secure: always
+  script: auto
+
+- url: /internal/.*
+  secure: always
+  script: auto
+
+- url: /(.*\.(png|css|js|txt))$
+  static_files: static/\1
+  upload: static/(.*)
+
+- url: /(.*)
+  static_files: static/index.html
+  upload: static/index.html
 
 luci_gae_vars:
   chrome-resources-staging:
@@ -18,6 +30,7 @@ luci_gae_vars:
 entrypoint: >
   main
   -auth-service-host ${AUTH_SERVICE_HOST}
+<<<<<<< HEAD
   -encrypted-cookies-client-id ${OAUTH_CLIENT_ID}
   -frontend-client-id ${OAUTH_CLIENT_ID}
   -encrypted-cookies-client-secret ${OAUTH_CLIENT_SECRET}
@@ -25,3 +38,6 @@ entrypoint: >
   -encrypted-cookies-tink-aead-key ${TINK_AEAD_KEY}
   -root-secret ${ROOT_SECRET}
   -ts-mon-account ${TS_MON_ACCOUNT}
+=======
+  -ts-mon-account ${TS_MON_ACCOUNT}
+>>>>>>> 605906663c (Updating config to host the frontend in the backend)
