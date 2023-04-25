@@ -52,6 +52,24 @@
       "parentUuid": "bb6f0cf1_7fd48d9b",
       "revId": "cd02722bef786784a6b101ba1e5482a38b757fe7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29e0141f_9aefb789",
+        "filename": "build/packages/siso.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-04-25T06:10:20Z",
+      "side": 1,
+      "message": "not sure.\nhttps://pantheon.corp.google.com/profiler;timespan\u003d7d/siso;type\u003dCPU/cpu?project\u003drbe-chromium-untrusted takes long time in cgocall, so may be problematic?",
+      "parentUuid": "28a2660f_dc0cd278",
+      "revId": "cd02722bef786784a6b101ba1e5482a38b757fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
