@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb26a0fc_432b4fea",
+        "filename": "build/packages/siso.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-04-25T06:40:57Z",
+      "side": 1,
+      "message": "Maybe it\u0027s OK to try again with \"0\"? The bug wasn\u0027t updated since 2019 and a lot has changed since then.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 74
+      },
+      "revId": "df22477ac91259587aca68efcc09b830ab850b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
