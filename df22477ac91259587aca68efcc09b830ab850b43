@@ -70,6 +70,30 @@
       },
       "revId": "df22477ac91259587aca68efcc09b830ab850b43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db4f5c68_d7ae4284",
+        "filename": "build/packages/siso.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-04-25T06:59:33Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/infra/+/4473192",
+      "parentUuid": "de13d7a2_14384dd8",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 74
+      },
+      "revId": "df22477ac91259587aca68efcc09b830ab850b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
