@@ -34,6 +34,24 @@
       "parentUuid": "9e2e890e_411d1a8d",
       "revId": "1b34defc64f0a3d940540937b789b442a82ccff0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f5235f7_b9045bda",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-04-25T08:44:37Z",
+      "side": 1,
+      "message": "I\u0027m not sure why testing this requires production build.\nWhy we cannot have unit test?",
+      "parentUuid": "d926f4db_182912b3",
+      "revId": "1b34defc64f0a3d940540937b789b442a82ccff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
