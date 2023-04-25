@@ -16,6 +16,24 @@
       "message": "lgtm, but was the misconfiguration that caused the revert fixed?",
       "revId": "2b44f14c6e57c8a6c6178cc2defa9130de85ba6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8424d488_466cd4a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-04-25T23:08:40Z",
+      "side": 1,
+      "message": "Yes. https://crbug.com/1439725#c4",
+      "parentUuid": "bb2fba59_d21df575",
+      "revId": "2b44f14c6e57c8a6c6178cc2defa9130de85ba6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
