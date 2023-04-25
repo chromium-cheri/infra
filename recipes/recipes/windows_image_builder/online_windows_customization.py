@@ -23,6 +23,7 @@ DEPS = [
     'recipe_engine/properties',
     'recipe_engine/raw_io',
     'recipe_engine/json',
+    'recipe_engine/step',
     'windows_adk',
     'windows_scripts_executor',
 ]
@@ -36,7 +37,6 @@ def RunSteps(api, image):
   """ This recipe executes offline_winpe_customization."""
   if api.platform.is_win:
     raise AssertionError('This recipe can only run on linux')
-
   # this recipe will only execute the online_windows_customization
   for cust in image.customizations:
     assert (
