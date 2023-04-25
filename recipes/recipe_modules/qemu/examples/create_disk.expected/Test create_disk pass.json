@@ -1,0 +1,223 @@
+[
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[CLEANUP]/qemu/workdir/disks"
+    ],
+    "infra_step": true,
+    "name": "Ensure [CLEANUP]/qemu/workdir/disks"
+  },
+  {
+    "cmd": [
+      "cipd",
+      "ensure",
+      "-root",
+      "[CACHE]/qemu",
+      "-ensure-file",
+      "infra/3pp/tools/qemu/linux-amd64 latest\ninfra/3pp/tools/parted/linux-amd64 latest",
+      "-max-threads",
+      "0",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "name": "Download qemu",
+    "~followup_annotations": [
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"\": [@@@",
+      "@@@STEP_LOG_LINE@json.output@      {@@@",
+      "@@@STEP_LOG_LINE@json.output@        \"instance_id\": \"resolved-instance_id-of-latest----------\", @@@",
+      "@@@STEP_LOG_LINE@json.output@        \"package\": \"infra/3pp/tools/parted/linux-amd64\"@@@",
+      "@@@STEP_LOG_LINE@json.output@      }, @@@",
+      "@@@STEP_LOG_LINE@json.output@      {@@@",
+      "@@@STEP_LOG_LINE@json.output@        \"instance_id\": \"resolved-instance_id-of-latest----------\", @@@",
+      "@@@STEP_LOG_LINE@json.output@        \"package\": \"infra/3pp/tools/qemu/linux-amd64\"@@@",
+      "@@@STEP_LOG_LINE@json.output@      }@@@",
+      "@@@STEP_LOG_LINE@json.output@    ]@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "df",
+      "--output=avail",
+      "-B",
+      "1024",
+      "[CLEANUP]/qemu/workdir/disks"
+    ],
+    "name": "Check free space on disk for fat_disk",
+    "~followup_annotations": [
+      "@@@STEP_LOG_LINE@stdout@Avail@@@",
+      "@@@STEP_LOG_LINE@stdout@                           41943050@@@",
+      "@@@STEP_LOG_END@stdout@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python3",
+      "RECIPE_MODULE[infra::qemu]/resources/mk_virt_disk.py",
+      "-pt",
+      "gpt",
+      "-ps",
+      " 4MiB",
+      "-p",
+      "type=primary,fs=fat,size=21474836480,name=fat_disk",
+      "-g",
+      "[CACHE]/qemu/sbin/parted",
+      "[CLEANUP]/qemu/workdir/disks/fat_disk"
+    ],
+    "name": "Create blank image [CLEANUP]/qemu/workdir/disks/fat_disk"
+  },
+  {
+    "cmd": [
+      "ls",
+      "-s1RLA",
+      "--block-size=1",
+      "[CACHE]"
+    ],
+    "name": "Estimate size required for ext4_disk",
+    "~followup_annotations": [
+      "@@@STEP_LOG_LINE@stdout@123456   /cache/disk/files/keys/cert.pem@@@",
+      "@@@STEP_LOG_LINE@stdout@                           234565   /cache/disk/files/ap/wpa.conf@@@",
+      "@@@STEP_LOG_LINE@stdout@                           324551   /cache/disk/files/keymaster/km@@@",
+      "@@@STEP_LOG_LINE@stdout@@@@",
+      "@@@STEP_LOG_LINE@stdout@                           /cache/disk/files/ssh:@@@",
+      "@@@STEP_LOG_LINE@stdout@                           total 8@@@",
+      "@@@STEP_LOG_LINE@stdout@                           435623   /cache/disk/files/ssh/authorized_users@@@",
+      "@@@STEP_LOG_LINE@stdout@                           1230     /cache/disk/files/ssh/id_pub@@@",
+      "@@@STEP_LOG_END@stdout@@@",
+      "@@@STEP_LOG_LINE@calculations@/cache/disk/files/keys/cert.pem: 131072@@@",
+      "@@@STEP_LOG_LINE@calculations@/cache/disk/files/ap/wpa.conf: 262144@@@",
+      "@@@STEP_LOG_LINE@calculations@/cache/disk/files/keymaster/km: 327680@@@",
+      "@@@STEP_LOG_LINE@calculations@/cache/disk/files/ssh/authorized_users: 458752@@@",
+      "@@@STEP_LOG_LINE@calculations@/cache/disk/files/ssh/id_pub: 32768@@@",
+      "@@@STEP_LOG_LINE@calculations@Total size for disk: 1515520@@@",
+      "@@@STEP_LOG_END@calculations@@@",
+      "@@@STEP_LOG_LINE@failures@@@@",
+      "@@@STEP_LOG_END@failures@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "df",
+      "--output=avail",
+      "-B",
+      "1024",
+      "[CLEANUP]/qemu/workdir/disks"
+    ],
+    "name": "Check free space on disk for ext4_disk",
+    "~followup_annotations": [
+      "@@@STEP_LOG_LINE@stdout@Avail@@@",
+      "@@@STEP_LOG_LINE@stdout@                           20971530@@@",
+      "@@@STEP_LOG_END@stdout@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python3",
+      "RECIPE_MODULE[infra::qemu]/resources/mk_virt_disk.py",
+      "-pt",
+      "gpt",
+      "-ps",
+      " 4MiB",
+      "-p",
+      "type=primary,fs=ext4,size=21474836480,name=ext4_disk",
+      "-g",
+      "[CACHE]/qemu/sbin/parted",
+      "[CLEANUP]/qemu/workdir/disks/ext4_disk"
+    ],
+    "name": "Create blank image [CLEANUP]/qemu/workdir/disks/ext4_disk"
+  },
+  {
+    "cmd": [],
+    "name": "Copy files to ext4_disk"
+  },
+  {
+    "cmd": [
+      "udisksctl",
+      "loop-setup",
+      "-f",
+      "[CLEANUP]/qemu/workdir/disks/ext4_disk"
+    ],
+    "name": "Copy files to ext4_disk.Setup loop",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "udisksctl",
+      "mount",
+      "-b",
+      "/dev/loop6p1"
+    ],
+    "name": "Copy files to ext4_disk.Mount loop",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copytree",
+      "[CACHE]",
+      "/media/chrome-bot/test/got_cache"
+    ],
+    "infra_step": true,
+    "name": "Copy files to ext4_disk.Copy [CACHE]",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "df",
+      "-h",
+      "/media/chrome-bot/test"
+    ],
+    "name": "Copy files to ext4_disk.Debug mem",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "udisksctl",
+      "unmount",
+      "-b",
+      "/dev/loop6p1"
+    ],
+    "name": "Copy files to ext4_disk.Unmount loop",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "udisksctl",
+      "loop-delete",
+      "-b",
+      "/dev/loop6"
+    ],
+    "name": "Copy files to ext4_disk.Delete loop",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "name": "$result"
+  }
+]
