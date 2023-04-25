@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a85730c_1a50a1a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-04-25T14:35:41Z",
+      "side": 1,
+      "message": "please add unit tests, preferably in this CL. i think this code can be refactored to be unit tested",
+      "revId": "09c8b005c16f7d4460358ec93fa99c68bd40cb85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64d21789_0795ca8f",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-04-25T14:35:41Z",
+      "side": 1,
+      "message": "nit: maybe replace `[]string{\"\"}` with a placeholder function (`GetConnectedDUTIPs`) that for now returns `[]string{\"\"}`. that can also help unit test",
+      "revId": "09c8b005c16f7d4460358ec93fa99c68bd40cb85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
