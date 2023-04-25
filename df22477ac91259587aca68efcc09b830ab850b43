@@ -46,6 +46,30 @@
       },
       "revId": "df22477ac91259587aca68efcc09b830ab850b43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a59b996_69521534",
+        "filename": "build/packages/siso.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-04-25T06:53:56Z",
+      "side": 1,
+      "message": "Nice! I posted that link also on the bug that was mentioned in the comment. Maybe we can disable cgo now on macOS generally again.",
+      "parentUuid": "de13d7a2_14384dd8",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 74
+      },
+      "revId": "df22477ac91259587aca68efcc09b830ab850b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
