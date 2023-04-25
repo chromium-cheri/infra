@@ -15,6 +15,27 @@ import (
 	"infra/cros/satlab/satlabrpcserver/utils/constants"
 )
 
+type ListFirmwareCommandResponse struct {
+	FwId     string                         `json:"fwid"`
+	Model    string                         `json:"model"`
+	FwUpdate map[string]*ListFirmwareResult `json:"fw_update"`
+}
+
+type ListFirmwareResult struct {
+	Host        *Host                  `json:"host"`
+	Ec          map[string]interface{} `json:"ec"`
+	SignatureId string                 `json:"signature_id"`
+}
+
+type Host struct {
+	Versions *HostVersions `json:"versions"`
+}
+
+type HostVersions struct {
+	RO string `json:"ro"`
+	RW string `json:"rw"`
+}
+
 // DUTServicesImpl implement details of IDUTServices
 type DUTServicesImpl struct {
 	// config store the ssh configuration because we don't need
