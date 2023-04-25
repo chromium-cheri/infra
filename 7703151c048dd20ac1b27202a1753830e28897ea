@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb60fa2c_7965fd77",
+        "filename": "go/src/infra/tools/dirmd/cli/updater/bq.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-04-25T20:03:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "227b38e2_d88b347c",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 0
+      },
+      "revId": "7703151c048dd20ac1b27202a1753830e28897ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4e0cf7a_314ac796",
@@ -49,6 +73,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4f483db_a83db433",
+        "filename": "go/src/infra/tools/dirmd/cli/updater/bq.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-04-25T20:03:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4e0cf7a_314ac796",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 0
+      },
+      "revId": "7703151c048dd20ac1b27202a1753830e28897ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64e62cfb_c303bcbb",
@@ -62,6 +110,24 @@
       "writtenOn": "2023-04-25T18:22:23Z",
       "side": 1,
       "message": "Also mention it here that dir and file are mutually exclusive",
+      "revId": "7703151c048dd20ac1b27202a1753830e28897ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f37568f_0a50cb52",
+        "filename": "go/src/infra/tools/dirmd/proto/bq.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-04-25T20:03:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64e62cfb_c303bcbb",
       "revId": "7703151c048dd20ac1b27202a1753830e28897ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
