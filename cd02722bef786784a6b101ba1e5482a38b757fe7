@@ -16,6 +16,24 @@
       "message": "Explain why not enable CGO?",
       "revId": "cd02722bef786784a6b101ba1e5482a38b757fe7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb6f0cf1_7fd48d9b",
+        "filename": "build/packages/siso.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-04-25T06:08:20Z",
+      "side": 1,
+      "message": "no need to use CGO?",
+      "parentUuid": "f3eaf0b0_3e6a632c",
+      "revId": "cd02722bef786784a6b101ba1e5482a38b757fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
