@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00782bcc_6eeefea7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-04-25T00:24:38Z",
+      "side": 1,
+      "message": "Once we have metadata : team_id mappings in a JSON file internally, I do intend on exporting to a separate table the results of dirmd also mapped to those team_id. Whether that be through the JSON files or through BQ doesn\u0027t really matter, but I thought I\u0027d have it for consistency.",
+      "parentUuid": "8e65e3f9_9d8ccf4e",
+      "revId": "21ceaca817d0b433511072004652fd6c3c0c8281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97e8c6f5_53fd62f7",
