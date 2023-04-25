@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06c7a596_f6f82df6",
+        "filename": "go/src/infra/tools/dirmd/cli/updater/bq.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-04-25T02:31:25Z",
+      "side": 1,
+      "message": "Split them into sub helpers and reworked.",
+      "parentUuid": "97e8c6f5_53fd62f7",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 2
+      },
+      "revId": "21ceaca817d0b433511072004652fd6c3c0c8281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f9517ae_c2d40305",
@@ -72,6 +96,24 @@
       "writtenOn": "2023-04-25T00:18:07Z",
       "side": 1,
       "message": "Looks like file and dir are mutual exclusive, could you mention that in the comment?",
+      "revId": "21ceaca817d0b433511072004652fd6c3c0c8281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8906de71_1d7ac7f9",
+        "filename": "go/src/infra/tools/dirmd/proto/bq.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-04-25T02:31:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f9517ae_c2d40305",
       "revId": "21ceaca817d0b433511072004652fd6c3c0c8281",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
