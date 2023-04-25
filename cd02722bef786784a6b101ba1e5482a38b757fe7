@@ -70,6 +70,24 @@
       "parentUuid": "28a2660f_dc0cd278",
       "revId": "cd02722bef786784a6b101ba1e5482a38b757fe7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f16bc97d_d6171016",
+        "filename": "build/packages/siso.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-04-25T06:11:32Z",
+      "side": 1,
+      "message": "Then add such explanation? I was not able to understand why you made this CL.",
+      "parentUuid": "29e0141f_9aefb789",
+      "revId": "cd02722bef786784a6b101ba1e5482a38b757fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
