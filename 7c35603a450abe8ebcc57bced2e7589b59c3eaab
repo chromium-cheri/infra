@@ -22,6 +22,30 @@
       },
       "revId": "7c35603a450abe8ebcc57bced2e7589b59c3eaab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e923fb8_64f475f1",
+        "filename": "go/src/infra/build/siso/build/progress.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-04-25T01:53:09Z",
+      "side": 1,
+      "message": "yes.\n\nif ui.IsTerminal, these status is updated in place, and we usually don\u0027t need to update so often.\n\nif !ui.IsTerminal, these status is streaming, so we want to show all of them.",
+      "parentUuid": "1ce8005d_7824cd3e",
+      "range": {
+        "startLine": 137,
+        "startChar": 4,
+        "endLine": 137,
+        "endChar": 21
+      },
+      "revId": "7c35603a450abe8ebcc57bced2e7589b59c3eaab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
