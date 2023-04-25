@@ -16,6 +16,24 @@
       "message": "Just noticed this. Can we pass a filter to listInstances method to only retrieve the expired instances rather than the whole list of instances? This may be fine for the initial iteration but doesn\u0027t look scalable. My last comment at https://docs.google.com/document/d/19IOV9vcL2ZRgSH5CcCxUwhe6piZO2Ak0t34sh7H2iGA/edit?resourcekey\u003d0-g-6-ddvGuadvHGJJ7kt9Ww\u0026disco\u003dAAAAnNvtivU shows how we can use a filter in \"gcloud compute instances list\".",
       "revId": "60a748ee34a8433b7f4d2f79287e37e89fc059e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "547d178e_981f3ebe",
+        "filename": "go/src/infra/vm_leaser/internal/cron/cron.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-04-25T21:17:04Z",
+      "side": 1,
+      "message": "Discussed offline. Opened b/279230475.",
+      "parentUuid": "4f591623_e95d342a",
+      "revId": "60a748ee34a8433b7f4d2f79287e37e89fc059e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
