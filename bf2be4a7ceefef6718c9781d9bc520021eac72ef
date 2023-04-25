@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d16a5b6_387176d0",
+        "filename": "3pp/httpd/fetch_win.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1549552
+      },
+      "writtenOn": "2023-04-25T20:20:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fb610f03_b5936aae",
+      "range": {
+        "startLine": 41,
+        "startChar": 23,
+        "endLine": 41,
+        "endChar": 24
+      },
+      "revId": "bf2be4a7ceefef6718c9781d9bc520021eac72ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3d242b2_21fc5b4a",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-04-25T17:08:50Z",
       "side": 1,
       "message": "What do we do if it is \"amd64\"?",
+      "range": {
+        "startLine": 32,
+        "startChar": 66,
+        "endLine": 32,
+        "endChar": 77
+      },
+      "revId": "bf2be4a7ceefef6718c9781d9bc520021eac72ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "581f635c_77e55f5f",
+        "filename": "3pp/httpd/install_win.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1549552
+      },
+      "writtenOn": "2023-04-25T20:20:57Z",
+      "side": 1,
+      "message": "actually I don\u0027t think this CPU is used, will remove.",
+      "parentUuid": "b3d242b2_21fc5b4a",
       "range": {
         "startLine": 32,
         "startChar": 66,
