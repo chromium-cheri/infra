@@ -22,6 +22,30 @@
       },
       "revId": "e7d09ebd7010d0bcab386d07202e65494af3c5ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "503bfd86_cf3aeb0d",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-04-25T04:35:22Z",
+      "side": 1,
+      "message": "hmm, maybe not?\nlet\u0027s remove.",
+      "parentUuid": "ba7d9e75_61bbcdce",
+      "range": {
+        "startLine": 729,
+        "startChar": 30,
+        "endLine": 729,
+        "endChar": 49
+      },
+      "revId": "e7d09ebd7010d0bcab386d07202e65494af3c5ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
