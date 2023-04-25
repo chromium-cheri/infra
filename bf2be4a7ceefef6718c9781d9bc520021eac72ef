@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "141051cf_a4f55d9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2023-04-25T17:08:50Z",
+      "side": 1,
+      "message": "I see there are errors from the 3pp builders. Can you fix the errors?",
+      "revId": "bf2be4a7ceefef6718c9781d9bc520021eac72ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb610f03_b5936aae",
+        "filename": "3pp/httpd/fetch_win.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2023-04-25T17:08:50Z",
+      "side": 1,
+      "message": "Trailing space, pls remove.\n\nI would suggest you review your change first before mark it ready for review.",
+      "range": {
+        "startLine": 41,
+        "startChar": 23,
+        "endLine": 41,
+        "endChar": 24
+      },
+      "revId": "bf2be4a7ceefef6718c9781d9bc520021eac72ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3d242b2_21fc5b4a",
+        "filename": "3pp/httpd/install_win.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2023-04-25T17:08:50Z",
+      "side": 1,
+      "message": "What do we do if it is \"amd64\"?",
+      "range": {
+        "startLine": 32,
+        "startChar": 66,
+        "endLine": 32,
+        "endChar": 77
+      },
+      "revId": "bf2be4a7ceefef6718c9781d9bc520021eac72ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

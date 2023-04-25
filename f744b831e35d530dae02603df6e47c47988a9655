@@ -825,6 +825,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa92c4bf_6e1f9598",
+        "filename": "3pp/httpd/install_win.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2023-04-25T17:08:50Z",
+      "side": 1,
+      "message": "can you use `init_dir + \\\\mingw64\\\\bin`, or whatever correct format for windows?",
+      "parentUuid": "1052c0ba_127e4b65",
+      "range": {
+        "startLine": 325,
+        "startChar": 2,
+        "endLine": 325,
+        "endChar": 32
+      },
+      "revId": "f744b831e35d530dae02603df6e47c47988a9655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "75198c80_e092d81c",
         "filename": "3pp/httpd/install_win.py",
         "patchSetId": 20
@@ -1142,6 +1166,30 @@
       "side": 1,
       "message": "yes, so this enables openssl in apr after openssl is built. Openssl is first built independently of apr. This step is same even for x64, not an arm64 specific step.",
       "parentUuid": "db679c75_3af86988",
+      "range": {
+        "startLine": 447,
+        "startChar": 2,
+        "endLine": 447,
+        "endChar": 22
+      },
+      "revId": "f744b831e35d530dae02603df6e47c47988a9655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "496da198_cc54abb2",
+        "filename": "3pp/httpd/install_win.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2023-04-25T17:08:50Z",
+      "side": 1,
+      "message": "In which step did you compiled apr?",
+      "parentUuid": "b48acaf6_11d92b1f",
       "range": {
         "startLine": 447,
         "startChar": 2,
