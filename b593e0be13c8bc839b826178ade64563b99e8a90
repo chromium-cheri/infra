@@ -16,6 +16,24 @@
       "message": "nit: Satlab boxes do not need to be ChromeOS, so I suggest rewriting (also someone will read it in the future, so no need to say as if this is going to happen):\n`description: Satlab RPC Server running in the Satlab box.`",
       "revId": "b593e0be13c8bc839b826178ade64563b99e8a90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "409a15cd_6588018c",
+        "filename": "build/packages/satlabrpcserver.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1525454
+      },
+      "writtenOn": "2023-04-26T20:41:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9afcb4ff_4478028c",
+      "revId": "b593e0be13c8bc839b826178ade64563b99e8a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
