@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6767a856_89db7dcc",
+        "filename": "appengine/PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1560543
+      },
+      "writtenOn": "2023-04-26T17:37:53Z",
+      "side": 1,
+      "message": "error stats:\n\n    331 no-member\n    289 super-with-arguments\n    214 useless-object-inheritance\n    146 no-else-return\n    138 syntax-error\n     67 inconsistent-return-statements\n     54 unnecessary-pass\n     40 raise-missing-from\n     35 import-outside-toplevel\n     32 unnecessary-comprehension\n     25 arguments-differ\n     23 invalid-overridden-method\n     18 trailing-newlines\n     12 no-else-raise\n     10 consider-using-in\n      9 raising-format-tuple\n      7 consider-using-set-comprehension\n      7 assignment-from-none\n      6 use-a-generator\n      4 useless-super-delegation\n      3 subprocess-run-check\n      3 redefined-argument-from-local\n      3 no-else-continue\n      3 len-as-condition\n      3 keyword-arg-before-vararg\n      3 bad-option-value\n      2 no-value-for-parameter\n      2 implicit-str-concat\n      1 useless-return\n      1 useless-import-alias\n      1 simplifiable-if-expression\n      1 no-else-break\n      1 literal-comparison\n      1 consider-iterating-dictionary\n      1 arguments-out-of-order",
+      "revId": "ff8d1f29d54aec993c35db6c6519311491acca6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
