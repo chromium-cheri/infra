@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c786ceec_0ecc3571",
+        "filename": "go/src/infra/build/siso/build/run_remote.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-04-26T08:20:44Z",
+      "side": 1,
+      "message": "The idea is that Siso is free to run everything remotely that we can given our configs, just like in the prototype where we sent the requests directly to RBE. Only this time we send them to reproxy instead, using your code. 😊\n\nFor those actions that are *explicitly* prefixed with \"rewrapper\" in the Ninja file, we extract the additional information in these command-lines from there and include it in the request that we send to reproxy. This can be useful so that C++ actions work correctly even when they use a different reclient config due to cross compilation, etc.",
+      "parentUuid": "3934b1f9_3d871f7d",
+      "range": {
+        "startLine": 18,
+        "startChar": 18,
+        "endLine": 18,
+        "endChar": 27
+      },
+      "revId": "f6fd59bae094f691effd4507e510d8b9475d584f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5beed8ca_5e993303",
         "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
         "patchSetId": 2
