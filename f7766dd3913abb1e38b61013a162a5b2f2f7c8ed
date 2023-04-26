@@ -1,0 +1,453 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ceafc3f_d165d28a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-04-26T15:18:03Z",
+      "side": 1,
+      "message": "great work! almost there...",
+      "revId": "f7766dd3913abb1e38b61013a162a5b2f2f7c8ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f98cb46_119533df",
+        "filename": "go/src/infra/cros/cmd/try/try/release.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-04-26T15:18:03Z",
+      "side": 1,
+      "message": "nit: specify \"merge conflict\"",
+      "range": {
+        "startLine": 66,
+        "startChar": 101,
+        "endLine": 66,
+        "endChar": 109
+      },
+      "revId": "f7766dd3913abb1e38b61013a162a5b2f2f7c8ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3ba52c1_8e6610d4",
+        "filename": "go/src/infra/cros/cmd/try/try/release.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-04-26T15:18:03Z",
+      "side": 1,
+      "message": "spelling?",
+      "range": {
+        "startLine": 66,
+        "startChar": 77,
+        "endLine": 66,
+        "endChar": 82
+      },
+      "revId": "f7766dd3913abb1e38b61013a162a5b2f2f7c8ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ba479f8_7e86cd68",
+        "filename": "go/src/infra/cros/cmd/try/try/release.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-04-26T15:18:03Z",
+      "side": 1,
+      "message": "You use `gerritInstance` in two different scopes below. I would just define them relative to both of those scopes with `:\u003d` -- this variable isn\u0027t being used in a broader context and so I don\u0027t think you need to define it here.",
+      "range": {
+        "startLine": 74,
+        "startChar": 1,
+        "endLine": 76,
+        "endChar": 26
+      },
+      "revId": "f7766dd3913abb1e38b61013a162a5b2f2f7c8ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9792d38_3d83f322",
+        "filename": "go/src/infra/cros/cmd/try/try/release.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-04-26T15:18:03Z",
+      "side": 1,
+      "message": "re the previous thread, this would be `:\u003d`.",
+      "range": {
+        "startLine": 80,
+        "startChar": 20,
+        "endLine": 80,
+        "endChar": 21
+      },
+      "revId": "f7766dd3913abb1e38b61013a162a5b2f2f7c8ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25eae4d5_63154989",
+        "filename": "go/src/infra/cros/cmd/try/try/release.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-04-26T15:18:03Z",
+      "side": 1,
+      "message": "nice.",
+      "range": {
+        "startLine": 84,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 79
+      },
+      "revId": "f7766dd3913abb1e38b61013a162a5b2f2f7c8ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03658f7b_d1fb48f1",
+        "filename": "go/src/infra/cros/cmd/try/try/release.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-04-26T15:18:03Z",
+      "side": 1,
+      "message": "re the previous thread, this would be `:\u003d`.",
+      "range": {
+        "startLine": 86,
+        "startChar": 17,
+        "endLine": 86,
+        "endChar": 18
+      },
+      "revId": "f7766dd3913abb1e38b61013a162a5b2f2f7c8ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6cc3b2d_4be79287",
+        "filename": "go/src/infra/cros/cmd/try/try/release.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-04-26T15:18:03Z",
+      "side": 1,
+      "message": "ditto, just define `host` here -- you don\u0027t need it in a broader scope",
+      "range": {
+        "startLine": 87,
+        "startChar": 2,
+        "endLine": 87,
+        "endChar": 32
+      },
+      "revId": "f7766dd3913abb1e38b61013a162a5b2f2f7c8ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12ea9261_93e11243",
+        "filename": "go/src/infra/cros/cmd/try/try/release.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-04-26T15:18:03Z",
+      "side": 1,
+      "message": "nit: I would add `: ` at the end of your annotation",
+      "revId": "f7766dd3913abb1e38b61013a162a5b2f2f7c8ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92530392_c92d503d",
+        "filename": "go/src/infra/cros/cmd/try/try/release.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-04-26T15:18:03Z",
+      "side": 1,
+      "message": "Could you add a comment explaining this base case?\n\nAlso, what does `GetRelatedChanges` return for a singleton CL? Wouldn\u0027t that still be length 1? Can it ever be length 0?",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 34
+      },
+      "revId": "f7766dd3913abb1e38b61013a162a5b2f2f7c8ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17e08af8_488bc53e",
+        "filename": "go/src/infra/cros/cmd/try/try/release.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-04-26T15:18:03Z",
+      "side": 1,
+      "message": "nit: `i` is fine and a bit less verbose",
+      "range": {
+        "startLine": 108,
+        "startChar": 8,
+        "endLine": 108,
+        "endChar": 13
+      },
+      "revId": "f7766dd3913abb1e38b61013a162a5b2f2f7c8ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f4ca4dc_d52b3d2c",
+        "filename": "go/src/infra/cros/cmd/try/try/release.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-04-26T15:18:03Z",
+      "side": 1,
+      "message": "This might be marginally more clear if the loop went forward (but you still did this subtraction logic), fine with either though.",
+      "range": {
+        "startLine": 109,
+        "startChar": 47,
+        "endLine": 109,
+        "endChar": 77
+      },
+      "revId": "f7766dd3913abb1e38b61013a162a5b2f2f7c8ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40cb29c4_48d64bd4",
+        "filename": "go/src/infra/cros/cmd/try/try/release.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-04-26T15:18:03Z",
+      "side": 1,
+      "message": "ditto, `i` is fine",
+      "range": {
+        "startLine": 112,
+        "startChar": 7,
+        "endLine": 112,
+        "endChar": 12
+      },
+      "revId": "f7766dd3913abb1e38b61013a162a5b2f2f7c8ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "615230f2_3ef73fce",
+        "filename": "go/src/infra/cros/cmd/try/try/release.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-04-26T15:18:03Z",
+      "side": 1,
+      "message": "this is very slick, love it!",
+      "range": {
+        "startLine": 113,
+        "startChar": 4,
+        "endLine": 119,
+        "endChar": 5
+      },
+      "revId": "f7766dd3913abb1e38b61013a162a5b2f2f7c8ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2944f11b_1f494811",
+        "filename": "go/src/infra/cros/cmd/try/try/release.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-04-26T15:18:03Z",
+      "side": 1,
+      "message": "mega nit: from this function\u0027s perspective, we don\u0027t care /how/ you get the ancestors, just that you get the ancestors. So you could just write \"If gerrit patches are set, include any ancestors in order to avoid merge conflicts\".",
+      "range": {
+        "startLine": 225,
+        "startChar": 35,
+        "endLine": 226,
+        "endChar": 8
+      },
+      "revId": "f7766dd3913abb1e38b61013a162a5b2f2f7c8ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f1c3a09_dfaa2751",
+        "filename": "go/src/infra/cros/cmd/try/try/release.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-04-26T15:18:03Z",
+      "side": 1,
+      "message": "Is this necessary if you\u0027re only testing innerRun within the tests?",
+      "range": {
+        "startLine": 299,
+        "startChar": 4,
+        "endLine": 299,
+        "endChar": 67
+      },
+      "revId": "f7766dd3913abb1e38b61013a162a5b2f2f7c8ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35b3f097_49b9a5e8",
+        "filename": "go/src/infra/cros/internal/gerrit/client.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-04-26T15:18:03Z",
+      "side": 1,
+      "message": "Could you add a second line explaining the order that changes are returned in, to save future devs from the work you did figuring it out?",
+      "range": {
+        "startLine": 422,
+        "startChar": 0,
+        "endLine": 422,
+        "endChar": 1
+      },
+      "revId": "f7766dd3913abb1e38b61013a162a5b2f2f7c8ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c194e85_06bb124b",
+        "filename": "go/src/infra/cros/internal/gerrit/client_fake.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-04-26T15:18:03Z",
+      "side": 1,
+      "message": "I would do an earlier check to make sure that there is an entry for `host` (then your error would be just `unexpected GetRelatedChange for host %s`)",
+      "range": {
+        "startLine": 189,
+        "startChar": 25,
+        "endLine": 189,
+        "endChar": 53
+      },
+      "revId": "f7766dd3913abb1e38b61013a162a5b2f2f7c8ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc00d54e_03b2d5fb",
+        "filename": "go/src/infra/cros/internal/gerrit/client_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-04-26T15:18:03Z",
+      "side": 1,
+      "message": "nit: `JSON`",
+      "range": {
+        "startLine": 397,
+        "startChar": 19,
+        "endLine": 397,
+        "endChar": 23
+      },
+      "revId": "f7766dd3913abb1e38b61013a162a5b2f2f7c8ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e530c6fe_fc43394b",
+        "filename": "go/src/infra/cros/internal/gerrit/client_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-04-26T15:18:03Z",
+      "side": 1,
+      "message": "\u003e Error return value of `w.Write` is not checked\n\nPlease fix. (You might use `assert.NilError`)",
+      "parentUuid": "d0023868_06dae9c0",
+      "range": {
+        "startLine": 426,
+        "startChar": 0,
+        "endLine": 426,
+        "endChar": 0
+      },
+      "revId": "f7766dd3913abb1e38b61013a162a5b2f2f7c8ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
