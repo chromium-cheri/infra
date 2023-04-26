@@ -46,6 +46,30 @@
       },
       "revId": "f6fd59bae094f691effd4507e510d8b9475d584f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3934b1f9_3d871f7d",
+        "filename": "go/src/infra/build/siso/build/run_remote.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-04-26T07:54:21Z",
+      "side": 1,
+      "message": "This CL sets up reproxy as a drop-in replacement for remoteexec.\n\nIf we\u0027re looking at extracting from rewrapper info to decide how to perform remote exec, this design could still work if the resulting exec work is still passed to remoteexec. We would use reproxyexec as a drop-in instead.\n\nIf not, it sounds like maybe we need to have design discussion on how exactly reproxy will be integrated with this change, happy to start a doc if so.",
+      "parentUuid": "4d279ac7_e5bc5ee4",
+      "range": {
+        "startLine": 18,
+        "startChar": 18,
+        "endLine": 18,
+        "endChar": 27
+      },
+      "revId": "f6fd59bae094f691effd4507e510d8b9475d584f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
