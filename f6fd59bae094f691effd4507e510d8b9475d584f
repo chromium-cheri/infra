@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "795d6a33_e1386f59",
+        "filename": "go/src/infra/build/siso/build/run_remote.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-04-26T08:21:22Z",
+      "side": 1,
+      "message": "Relevant discussions in the doc.\nhttp://shortn/_4zbw7dUSoe\nhttp://shortn/_lZjXA3YQQl\n\nThat said, it may use this change in any cases, though.",
+      "parentUuid": "3934b1f9_3d871f7d",
+      "range": {
+        "startLine": 18,
+        "startChar": 18,
+        "endLine": 18,
+        "endChar": 27
+      },
+      "revId": "f6fd59bae094f691effd4507e510d8b9475d584f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5beed8ca_5e993303",
         "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
         "patchSetId": 2
