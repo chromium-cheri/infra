@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "673eb630_7316f6b3",
+        "filename": "go/src/infra/appengine/test-resources/api/service.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-04-26T17:41:27Z",
+      "side": 1,
+      "message": "I figured making name the last would align with MetricType to make protect from accidental conversion, but I guess name will make that the more obvious default sorting\n\nThe name needs to be unique to the file unfortunately so it needs to be different from MetricType",
+      "parentUuid": "388b77cc_ca13b012",
+      "revId": "46a00557f3ca80681df97ae58dc62b430b1141e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "459056a2_d41eb8ba",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-04-25T22:48:13Z",
       "side": 1,
       "message": "I\u0027m not sure UNSPECIFIED is a valid value",
+      "revId": "46a00557f3ca80681df97ae58dc62b430b1141e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3709ae61_25809514",
+        "filename": "go/src/infra/appengine/test-resources/api/service.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-04-26T17:41:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "459056a2_d41eb8ba",
       "revId": "46a00557f3ca80681df97ae58dc62b430b1141e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c27ed8bb_579fda72",
+        "filename": "go/src/infra/appengine/test-resources/api/service.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-04-26T17:41:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7eecb768_1626ac18",
+      "revId": "46a00557f3ca80681df97ae58dc62b430b1141e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57bd30b0_ec086ed1",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-04-25T22:48:13Z",
       "side": 1,
       "message": "We should have a field indicating whether there\u0027s another page of results.",
+      "revId": "46a00557f3ca80681df97ae58dc62b430b1141e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "841f579c_1aefc8f3",
+        "filename": "go/src/infra/appengine/test-resources/api/service.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-04-26T17:41:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57bd30b0_ec086ed1",
       "revId": "46a00557f3ca80681df97ae58dc62b430b1141e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91640e94_a351d4e7",
+        "filename": "go/src/infra/appengine/test-resources/api/service.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-04-26T17:41:27Z",
+      "side": 1,
+      "message": "Updated. Also moving the date to this message to help keep aligning the date for the test and it\u0027s variants in order",
+      "parentUuid": "ff683c83_3abe34ff",
+      "revId": "46a00557f3ca80681df97ae58dc62b430b1141e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a084da5_23e3dd87",
@@ -99,6 +189,24 @@
       "writtenOn": "2023-04-25T22:48:13Z",
       "side": 1,
       "message": "Should this be TestMetricsArray?",
+      "revId": "46a00557f3ca80681df97ae58dc62b430b1141e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b80f96c2_2c406b01",
+        "filename": "go/src/infra/appengine/test-resources/api/service.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-04-26T17:41:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a084da5_23e3dd87",
       "revId": "46a00557f3ca80681df97ae58dc62b430b1141e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca271d35_2b29962d",
+        "filename": "go/src/infra/appengine/test-resources/api/service.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-04-26T17:41:27Z",
+      "side": 1,
+      "message": "Enums can\u0027t be used as keys for a map 😞",
+      "parentUuid": "50cc07dc_2079df3a",
+      "revId": "46a00557f3ca80681df97ae58dc62b430b1141e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf2128b2_e8360ff3",
@@ -133,6 +259,24 @@
       "writtenOn": "2023-04-25T22:48:13Z",
       "side": 1,
       "message": "DirectoryNodeType?",
+      "revId": "46a00557f3ca80681df97ae58dc62b430b1141e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27de268e_849feb3e",
+        "filename": "go/src/infra/appengine/test-resources/api/service.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-04-26T17:41:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf2128b2_e8360ff3",
       "revId": "46a00557f3ca80681df97ae58dc62b430b1141e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -154,6 +298,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42d69eca_9b5a3eb8",
+        "filename": "go/src/infra/appengine/test-resources/api/service.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-04-26T17:41:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f84c9d6_56077164",
+      "revId": "46a00557f3ca80681df97ae58dc62b430b1141e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71bc609c_f636174c",
@@ -167,6 +329,24 @@
       "writtenOn": "2023-04-25T22:48:13Z",
       "side": 1,
       "message": "TestMetricsArray?",
+      "revId": "46a00557f3ca80681df97ae58dc62b430b1141e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddadb388_009943a5",
+        "filename": "go/src/infra/appengine/test-resources/api/service.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-04-26T17:41:27Z",
+      "side": 1,
+      "message": "Done. Also noting I moved the date here in the same way as the test results endpoint",
+      "parentUuid": "71bc609c_f636174c",
       "revId": "46a00557f3ca80681df97ae58dc62b430b1141e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
