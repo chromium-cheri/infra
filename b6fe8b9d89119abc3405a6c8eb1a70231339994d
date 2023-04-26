@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3978328d_6750d224",
+        "filename": "go/src/infra/experimental/golangbuild/fetch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1579442
+      },
+      "writtenOn": "2023-04-26T17:18:25Z",
+      "side": 1,
+      "message": "```suggestion\nfunc refFromChange(change *bbpb.GerritChange) string {\n```",
+      "revId": "b6fe8b9d89119abc3405a6c8eb1a70231339994d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97a61e58_ef71977c",
+        "filename": "go/src/infra/experimental/golangbuild/fetch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1579442
+      },
+      "writtenOn": "2023-04-26T17:18:25Z",
+      "side": 1,
+      "message": "```suggestion\n\treturn fmt.Sprintf(\"refs/changes/%02d/%d/%d\", change.Change%100, change.Change, change.Patchset)\n```",
+      "revId": "b6fe8b9d89119abc3405a6c8eb1a70231339994d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38b236d3_1c757850",
+        "filename": "go/src/infra/experimental/golangbuild/fetch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1579442
+      },
+      "writtenOn": "2023-04-26T17:18:25Z",
+      "side": 1,
+      "message": "```suggestion\n\treturn fmt.Sprintf(\"refs/changes/%02d/%d/%d\", change.Change%100, change.Change, change.Patchset)\n```",
+      "revId": "b6fe8b9d89119abc3405a6c8eb1a70231339994d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e574449_32f8ffab",
+        "filename": "go/src/infra/experimental/golangbuild/fetch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1579442
+      },
+      "writtenOn": "2023-04-26T17:18:25Z",
+      "side": 1,
+      "message": "```suggestion\n\treturn fmt.Sprintf(\"refs/changes/%02d/%d/%d\", change.Change%100, change.Change, change.Patchset)\n```",
+      "revId": "b6fe8b9d89119abc3405a6c8eb1a70231339994d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
