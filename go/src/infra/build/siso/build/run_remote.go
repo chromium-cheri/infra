@@ -19,26 +19,31 @@ func (b *Builder) runRemote(ctx context.Context, step *Step) error {
 	ctx, span := trace.NewSpan(ctx, "run-remote")
 	defer span.Close(nil)
 	clog.Infof(ctx, "run remote %s", step.cmd.Desc)
-	err := b.remoteSema.Do(ctx, func(ctx context.Context) error {
-		started := time.Now()
-		ctx = reapi.NewContext(ctx, &rpb.RequestMetadata{
-			ActionId:         step.cmd.ID,
-			ToolInvocationId: b.id,
-			ActionMnemonic:   step.def.ActionName(),
-			TargetId:         step.cmd.Outputs[0],
+	err := error(nil)
+	if experiments.Enabled("use-reproxy", "enable use-reproxy") {
+		panic("use-reproxy not implemented")
+	} else {
+		err = b.remoteSema.Do(ctx, func(ctx context.Context) error {
+			started := time.Now()
+			ctx = reapi.NewContext(ctx, &rpb.RequestMetadata{
+				ActionId:         step.cmd.ID,
+				ToolInvocationId: b.id,
+				ActionMnemonic:   step.def.ActionName(),
+				TargetId:         step.cmd.Outputs[0],
+			})
+			clog.Infof(ctx, "step state: remote exec")
+			step.SetPhase(stepRemoteRun)
+			err := b.remoteExec.Run(ctx, step.cmd)
+			step.SetPhase(stepOutput)
+			b.stats.remoteDone(ctx, err)
+			if err == nil {
+				step.metrics.IsRemote = true
+			}
+			step.metrics.RunTime = IntervalMetric(time.Since(started))
+			step.metrics.done(ctx, step)
+			return err
 		})
-		clog.Infof(ctx, "step state: remote exec")
-		step.SetPhase(stepRemoteRun)
-		err := b.remoteExec.Run(ctx, step.cmd)
-		step.SetPhase(stepOutput)
-		b.stats.remoteDone(ctx, err)
-		if err == nil {
-			step.metrics.IsRemote = true
-		}
-		step.metrics.RunTime = IntervalMetric(time.Since(started))
-		step.metrics.done(ctx, step)
-		return err
-	})
+	}
 	if err != nil {
 		return err
 	}
