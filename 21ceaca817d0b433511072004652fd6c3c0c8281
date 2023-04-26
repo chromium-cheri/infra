@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "19368e9a_4eb9b40e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1358777
+      },
+      "writtenOn": "2023-04-26T00:46:08Z",
+      "side": 1,
+      "message": "Thanks for looping me in @chanli@chromium.org \nYes, this will impact our table, but if we can add that flag for the time being, I\u0027ll aim to update the table logic to work with per-file mappings, where applicable. That said, I don\u0027t think my table is critical enough to block the value from this change so please don\u0027t block on me if this change needs to go in ASAP.\n\n@jeffyoon@google.com could you keep me in the loop for when the per-file change goes live and teams can start using it? That way I can monitor how it\u0027s impacting my table export and dashboards, and adjust as needed.",
+      "parentUuid": "36c60383_47cd2b5f",
+      "revId": "21ceaca817d0b433511072004652fd6c3c0c8281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "97e8c6f5_53fd62f7",
         "filename": "go/src/infra/tools/dirmd/cli/updater/bq.go",
         "patchSetId": 1
