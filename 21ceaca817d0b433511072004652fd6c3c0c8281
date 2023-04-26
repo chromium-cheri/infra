@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf9dbf81_e819ccf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-04-26T00:40:37Z",
+      "side": 1,
+      "message": "Talked with Andrew a bit over chat, how about adding a flag to https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/tools/dirmd/cli/cmd_update.go;l\u003d37;drc\u003d3e982b686970095906058ab7f25483058752e58f to control whether exporting file level metadata to BQ? \n\nIn that way we can:\n1. have a piece of mind that this change will not change the current export behavior thus will not break current usage;\n2. give us the flexibility to control the BQ export feature table by table.",
+      "parentUuid": "36c60383_47cd2b5f",
+      "revId": "21ceaca817d0b433511072004652fd6c3c0c8281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "97e8c6f5_53fd62f7",
         "filename": "go/src/infra/tools/dirmd/cli/updater/bq.go",
         "patchSetId": 1
