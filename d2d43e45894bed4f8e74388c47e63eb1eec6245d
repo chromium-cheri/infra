@@ -52,6 +52,57 @@
       "parentUuid": "a0cfc845_245843b3",
       "revId": "d2d43e45894bed4f8e74388c47e63eb1eec6245d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "977cc0cc_b751d660",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-04-26T15:48:00Z",
+      "side": 1,
+      "message": "This was clearly quite complicated to get working, nice job.",
+      "revId": "d2d43e45894bed4f8e74388c47e63eb1eec6245d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92bad208_84285ed4",
+        "filename": "3pp/httpd/install_win.py",
+        "patchSetId": 29
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-04-26T15:48:00Z",
+      "side": 1,
+      "message": "This is pretty weird and I think deserves a comment at least describing what\u0027s going on.\n\nThe issue is that gen_test_char must be compiled for the host platform, rather than the target platform.\n\nI\u0027d suggested that you could do this by running \"SetEnv /x64\" before building gen_test_char with nmake (and then resetting it afterwards). But, this also works, given that you have the mingw dependency.",
+      "revId": "d2d43e45894bed4f8e74388c47e63eb1eec6245d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69c4a130_1fc5cb54",
+        "filename": "3pp/httpd/install_win.py",
+        "patchSetId": 29
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-04-26T15:48:00Z",
+      "side": 1,
+      "message": "What\u0027s this about? What sort of error (maybe) occurs on the first attempt?",
+      "revId": "d2d43e45894bed4f8e74388c47e63eb1eec6245d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
