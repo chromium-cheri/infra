@@ -19,33 +19,61 @@ func (b *Builder) runRemote(ctx context.Context, step *Step) error {
 	ctx, span := trace.NewSpan(ctx, "run-remote")
 	defer span.Close(nil)
 	clog.Infof(ctx, "run remote %s", step.cmd.Desc)
-	err := b.remoteSema.Do(ctx, func(ctx context.Context) error {
-		started := time.Now()
-		ctx = reapi.NewContext(ctx, &rpb.RequestMetadata{
-			ActionId:         step.cmd.ID,
-			ToolInvocationId: b.id,
-			ActionMnemonic:   step.def.ActionName(),
-			TargetId:         step.cmd.Outputs[0],
+	err := error(nil)
+	if experiments.Enabled("use-reproxy", "enable use-reproxy") {
+		// log.Errorf("about to call b.reproxySema.Do")
+		err = b.reproxySema.Do(ctx, func(ctx context.Context) error {
+			started := time.Now()
+			clog.Infof(ctx, "step state: remote exec")
+			step.SetPhase(stepRemoteRun)
+			// log.Errorf("about to call reproxyExec.run")
+			err := b.reproxyExec.Run(ctx, step.cmd)
+			// log.Errorf("just finished reproxyExec.run with err=%v", err)
+			step.SetPhase(stepOutput)
+			b.stats.remoteDone(ctx, err)
+			if err == nil {
+				step.metrics.IsRemote = true
+			}
+			step.metrics.RunTime = IntervalMetric(time.Since(started))
+			step.metrics.done(ctx, step)
+			return err
 		})
-		clog.Infof(ctx, "step state: remote exec")
-		step.SetPhase(stepRemoteRun)
-		err := b.remoteExec.Run(ctx, step.cmd)
-		step.SetPhase(stepOutput)
-		b.stats.remoteDone(ctx, err)
-		if err == nil {
-			step.metrics.IsRemote = true
+		if err != nil {
+			return err
 		}
-		step.metrics.RunTime = IntervalMetric(time.Since(started))
-		step.metrics.done(ctx, step)
-		return err
-	})
-	if err != nil {
-		return err
-	}
-	// need to update deps for remote exec for deps=gcc with depsfile,
-	// or deps=msvc with showIncludes
-	if err = b.updateDeps(ctx, step); err != nil {
-		clog.Warningf(ctx, "failed to update deps: %v", err)
+	} else {
+		// log.Errorf("about to call b.remoteSema.Do")
+		err = b.remoteSema.Do(ctx, func(ctx context.Context) error {
+			started := time.Now()
+			ctx = reapi.NewContext(ctx, &rpb.RequestMetadata{
+				ActionId:         step.cmd.ID,
+				ToolInvocationId: b.id,
+				ActionMnemonic:   step.def.ActionName(),
+				TargetId:         step.cmd.Outputs[0],
+			})
+			clog.Infof(ctx, "step state: remote exec")
+			step.SetPhase(stepRemoteRun)
+			//clog.Infof(ctx, "about to call remoteExec.run")
+			// log.Errorf("about to call remoteExec.run")
+			err := b.remoteExec.Run(ctx, step.cmd)
+			// log.Errorf("just finished remoteExec.run with err=%v", err)
+			step.SetPhase(stepOutput)
+			b.stats.remoteDone(ctx, err)
+			if err == nil {
+				step.metrics.IsRemote = true
+			}
+			step.metrics.RunTime = IntervalMetric(time.Since(started))
+			step.metrics.done(ctx, step)
+			return err
+		})
+		if err != nil {
+			return err
+		}
+		// need to update deps for remote exec for deps=gcc with depsfile,
+		// or deps=msvc with showIncludes
+		if err = b.updateDeps(ctx, step); err != nil {
+			clog.Warningf(ctx, "failed to update deps: %v", err)
+		}
 	}
 	return err
 }
