@@ -67,6 +67,24 @@
       "message": "```suggestion\n\treturn fmt.Sprintf(\"refs/changes/%02d/%d/%d\", change.Change%100, change.Change, change.Patchset)\n```",
       "revId": "b6fe8b9d89119abc3405a6c8eb1a70231339994d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b270aee_b0b2bf0b",
+        "filename": "go/src/infra/experimental/golangbuild/fetch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-04-26T17:23:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2e574449_32f8ffab",
+      "revId": "b6fe8b9d89119abc3405a6c8eb1a70231339994d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,24 @@
       "message": "```suggestion\n\tref :\u003d refFromChange(change)\n```",
       "revId": "c8cbcd4ad64d0f91021a0da7a1f670cc93ba7313",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51db3540_bd1e2ec7",
+        "filename": "go/src/infra/experimental/golangbuild/fetch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-04-26T17:23:47Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "d5379124_a8f80efe",
+      "revId": "c8cbcd4ad64d0f91021a0da7a1f670cc93ba7313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
