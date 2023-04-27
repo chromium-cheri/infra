@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77eac97b_447dfece",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-04-27T14:06:23Z",
+      "side": 1,
+      "message": "seems like we will never return `error`\n\ni suggest removing that return val (as it could be misleading), and documenting how users can detect errors",
+      "revId": "e301689ae2d6840654ddf67ec268ad05e9646b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
