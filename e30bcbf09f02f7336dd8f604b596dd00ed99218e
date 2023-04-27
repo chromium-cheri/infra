@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bbb43cf_ffbc5cd1",
+        "filename": "appengine/monorail/main.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-04-27T19:22:48Z",
+      "side": 1,
+      "message": "optional nit: Prefer to put declarations/initializations as close as possible to where they\u0027re used. This reduces the scope of the variable.",
+      "revId": "e30bcbf09f02f7336dd8f604b596dd00ed99218e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "548642c5_5fb47d8a",
+        "filename": "appengine/monorail/redirect.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-04-27T19:22:48Z",
+      "side": 1,
+      "message": "style nit: not needed\n```suggestion\n  def PreCheckHandler():\n```",
+      "range": {
+        "startLine": 33,
+        "startChar": 24,
+        "endLine": 33,
+        "endChar": 58
+      },
+      "revId": "e30bcbf09f02f7336dd8f604b596dd00ed99218e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4749a854_446a61e1",
+        "filename": "appengine/monorail/redirect.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-04-27T19:22:48Z",
+      "side": 1,
+      "message": "Function takes routing variable name as a keyword argument. You can use `del project_name` to suppress the pylint warning.\nhttps://flask.palletsprojects.com/en/2.2.x/quickstart/#variable-rules\n```suggestion\n  def issue_list(project_name):\n    del project_name\n```",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 53
+      },
+      "revId": "e30bcbf09f02f7336dd8f604b596dd00ed99218e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
