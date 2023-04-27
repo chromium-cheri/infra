@@ -272,6 +272,30 @@
       },
       "revId": "3fd6c2d41173812429969aeaaeea53d871ca3748",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99a685b9_377a263e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/hwid_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1291807
+      },
+      "writtenOn": "2023-04-27T02:12:43Z",
+      "side": 1,
+      "message": "If there are Fleet DUTs without Servo where this needs to work, then this command cannot be updated in place.\n\nA path forward could be to determine which command to run (old or new) based on either:\n\n[A] DUT Recovery OS version is greater than minimum required OS version where final futility CL for this functionality landed.\n\n-or-\n\n[B] Add a new boolean field to the recovery version config, for indicating whether the specified OS image supports these new futility features.\n\nThere is of course the third option, we keep the wrapper shell scripts around indefinitely in new OS builds, for backwards compatibility here.",
+      "parentUuid": "19905e45_54840541",
+      "range": {
+        "startLine": 57,
+        "startChar": 40,
+        "endLine": 57,
+        "endChar": 84
+      },
+      "revId": "3fd6c2d41173812429969aeaaeea53d871ca3748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
