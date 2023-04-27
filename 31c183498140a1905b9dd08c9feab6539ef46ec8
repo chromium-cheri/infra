@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b8a4579_b4a26a3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-04-27T20:49:10Z",
+      "side": 1,
+      "message": "This mostly looks good. We need to review how your package-lock.json is being generated.",
+      "revId": "31c183498140a1905b9dd08c9feab6539ef46ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0df2ead6_d663180d",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/App.test.tsx",
+        "patchSetId": 20
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-04-27T20:49:10Z",
+      "side": 1,
+      "message": "I\u0027m surprised this test still works.",
+      "revId": "31c183498140a1905b9dd08c9feab6539ef46ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37137b11_ee3e85fc",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/App.tsx",
+        "patchSetId": 20
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-04-27T20:49:10Z",
+      "side": 1,
+      "message": "Interesting. Haven\u0027t seen this before.",
+      "revId": "31c183498140a1905b9dd08c9feab6539ef46ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01110599_c2c5f1d2",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/NavBar.test.tsx",
+        "patchSetId": 20
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-04-27T20:49:10Z",
+      "side": 1,
+      "message": "These tests need to be updated.",
+      "revId": "31c183498140a1905b9dd08c9feab6539ef46ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6bd6479_76f2b322",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/NavBar.tsx",
+        "patchSetId": 20
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-04-27T20:49:10Z",
+      "side": 1,
+      "message": "We should take this out.",
+      "revId": "31c183498140a1905b9dd08c9feab6539ef46ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3e58cb0_74e1ca37",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/Navbar.module.css",
+        "patchSetId": 20
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-04-27T20:49:10Z",
+      "side": 1,
+      "message": "Cool.",
+      "revId": "31c183498140a1905b9dd08c9feab6539ef46ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e47f082_d7ef41fc",
+        "filename": "go/src/infra/appengine/test-resources/frontend/package-lock.json",
+        "patchSetId": 20
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-04-27T20:49:10Z",
+      "side": 0,
+      "message": "What version of NPM are you using? The lockfileVersion shouldn\u0027t be going down like this.",
+      "revId": "40bff92495847e2414356f2ca32a89afb17a8e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81399ec4_1b2865dd",
+        "filename": "go/src/infra/appengine/test-resources/frontend/package.json",
+        "patchSetId": 20
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-04-27T20:49:10Z",
+      "side": 0,
+      "message": "Some of these removals look fishy.",
+      "revId": "40bff92495847e2414356f2ca32a89afb17a8e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
