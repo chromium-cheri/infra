@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1491e180_018c6822",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-04-27T14:10:50Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "69fe6c73c0485b9aa2997104ce0f6f285c880a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a54f85b0_88cc8f53",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_sevices_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-04-27T14:10:50Z",
+      "side": 1,
+      "message": "nit: i suggest using `cmp.Diff` with the expected proto for lines 553-563. this will make the test more clear and less error prone",
+      "revId": "69fe6c73c0485b9aa2997104ce0f6f285c880a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
