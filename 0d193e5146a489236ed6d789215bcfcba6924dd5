@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f66065f6_423f0275",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-04-27T15:50:34Z",
+      "side": 1,
+      "message": "I tried running npm dedupe and npm depcheck on `package-lock.json` and cleared all the unused dependencies. I\u0027m assuming the rest of the added liens here are dependencies on packages we currently are using in package.json",
+      "parentUuid": "f9a1ba4c_f696780b",
+      "revId": "0d193e5146a489236ed6d789215bcfcba6924dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c490732_5eed070d",
         "filename": "go/src/infra/appengine/test-resources/frontend/src/App.tsx",
         "patchSetId": 11
