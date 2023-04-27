@@ -156,3 +156,9 @@ func RetrySSHConnect(ctx context.Context, IP string, config *ssh.ClientConfig, r
 		return nil, ReachMaxRetry
 	}
 }
+
+// GetConnectedDUTIPs get all active DUTs IP
+//TODO we are waiting for the /leases/dnsmasq.leases to find all the connected DUTs
+func GetConnectedDUTIPs() ([]string, error) {
+	return []string{}, nil
+}
