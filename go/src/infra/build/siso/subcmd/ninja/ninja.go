@@ -144,6 +144,15 @@ func (c *ninjaCmdRun) run(ctx context.Context) (err error) {
 	if err != nil {
 		return err
 	}
+	clog.Infof(ctx, "wd: %s", wd)
+	if !filepath.IsAbs(c.configRepoDir) {
+		wd, err = detectExecRoot(ctx, wd, c.configRepoDir)
+		if err != nil {
+			return err
+		}
+		c.configRepoDir = filepath.Join(wd, c.configRepoDir)
+	}
+
 	buildID := uuid.New().String()
 	if c.enableCloudLogging {
 		log.Infof("enable cloud logging project=%s id=%s", projectID, buildID)
@@ -220,10 +229,6 @@ func (c *ninjaCmdRun) run(ctx context.Context) (err error) {
 	}
 	// upload build pprof
 
-	clog.Infof(ctx, "wd: %s", wd)
-	if !filepath.IsAbs(c.configRepoDir) {
-		c.configRepoDir = filepath.Join(wd, c.configRepoDir)
-	}
 	cfgrepos := map[string]fs.FS{
 		"config":           os.DirFS(c.configRepoDir),
 		"config_overrides": os.DirFS(filepath.Join(wd, ".siso_remote")),
@@ -233,6 +238,21 @@ func (c *ninjaCmdRun) run(ctx context.Context) (err error) {
 		return err
 	}
 	clog.Infof(ctx, "change dir to %s", c.dir)
+	cwd, err := os.Getwd()
+	if err != nil {
+		return err
+	}
+	// recalcuate dir as relative to wd (exec_root).
+	// recipe may use absolute path for -C.
+	rdir, err := filepath.Rel(wd, cwd)
+	if err != nil {
+		return err
+	}
+	if rdir == ".." || strings.HasPrefix(filepath.ToSlash(rdir), "../") {
+		return fmt.Errorf("dir %q is out of exec root %q", cwd, wd)
+	}
+	c.dir = rdir
+	clog.Infof(ctx, "working_directory in exec_root: %s", c.dir)
 	logSymlink(ctx)
 
 	if c.configFilename == "" {
@@ -347,17 +367,6 @@ func (c *ninjaCmdRun) run(ctx context.Context) (err error) {
 	var actionSaltBytes []byte
 	if c.actionSalt != "" {
 		actionSaltBytes = []byte(c.actionSalt)
-	}
-	if filepath.IsAbs(c.dir) {
-		// recipe may use absolute path for -C.
-		rdir, err := filepath.Rel(wd, c.dir)
-		if err != nil {
-			return err
-		}
-		if rdir == ".." || strings.HasPrefix(filepath.ToSlash(rdir), "../") {
-			return fmt.Errorf("dir %q is out of exec root %q", c.dir, wd)
-		}
-		c.dir = rdir
 	}
 	buildPath := build.NewPath(wd, c.dir)
 	if c.traceJSON != "" {
@@ -593,6 +602,26 @@ func doBuild(ctx context.Context, graph *ninjabuild.Graph, bopts build.Options, 
 
 	// TODO(b/266518906): wait for completion of uploading manifest
 	return err
+}
+
+func detectExecRoot(ctx context.Context, wd, crdir string) (string, error) {
+	owd := wd
+	for {
+		_, err := os.Stat(filepath.Join(wd, crdir))
+		if err == nil {
+			if wd != owd {
+				clog.Infof(ctx, "detect exec_root: %s", wd)
+			}
+			return wd, nil
+		}
+		dir := filepath.Dir(wd)
+		if dir == wd {
+			// reached to root dir
+			return "", fmt.Errorf("can not detect exec_root: %s not found", crdir)
+		}
+		wd = dir
+	}
+
 }
 
 var histchar = [...]string{"▂", "▃", "▄", "▅", "▆", "▇", "█"}
