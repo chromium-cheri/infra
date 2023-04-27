@@ -1,6 +1,24 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed2ec166_d04384ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1579572
+      },
+      "writtenOn": "2023-04-27T21:38:05Z",
+      "side": 1,
+      "message": "https://chromium.googlesource.com/angle/angle/+/5d17caef2ec5233df44aaf393d09dba272117cefgit clone https://android.googlesource.com/All-Usershttps://www.google.com/accounts/o8/id?g\u003dAI2Pq9oR04BluygtxBHbzQl5Hle8Osx6w8WimAQ8rtnXrXNDYiAIweEAI2Pq9oR04BluygtxBHbzQl5Hle8Osx6w8WimAQ8rtnXrXNDYiAIweEcf2aec64a5665f48c6754d5282a596afafa569b3",
+      "revId": "ef80128bc0746e33229a566a56f805a10a13d7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "8e929d0a_db39c959",
         "filename": "appengine/monorail/static/js/tracker/tracker-fields.js",
@@ -14,8 +32,7 @@
       "side": 1,
       "message": "The old code had logic to handle non-200 responses, even if that was to silently exit out. The prpcClient looks like it throws lots of exceptions if responses aren\u0027t OK (https://cs.chromium.org/chromium/infra/crdx/chopsui/prpc-client.js?q\u003dprpcclient\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d107) but this code doesn\u0027t handle them. I think if a bad response came you wouldn\u0027t get the `fieldNameResponse` object you expect with an `error` field and this code would cause a JS exception.\n\nAm I missing something? I am rusty on my Promises and new to prpc. If not, this code should probably maintain some of the basic error handling.",
       "revId": "ef80128bc0746e33229a566a56f805a10a13d7c6",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
