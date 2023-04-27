@@ -16,6 +16,24 @@
       "message": "Is this just changing *DUT to *BOT? It seems ok, but I would like understand more how/where the bot is assigned to the dut with the refactor.",
       "revId": "00b99befe1a55e59a635150b696c06e91466c671",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7baf84f7_810e44e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-04-27T19:34:47Z",
+      "side": 1,
+      "message": "It\u0027s also moving the code into a separate package.  The rename is to generalize it.  Botman/controller handles restarting bots.  Previously, it was named as if it was ensuring a bot is running for a DUT, now it\u0027s ensuring a bot is running based on an ID/index.  The refactor does not change any logic.  For megadrone, botman will be used in a different way, not assigned to DUTs.",
+      "parentUuid": "88f9c152_a82fca28",
+      "revId": "00b99befe1a55e59a635150b696c06e91466c671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
