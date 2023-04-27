@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43e765a6_a4cea6e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2023-04-27T11:08:03Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "e20414a10b0310969930d603ac42e2d882e98e7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fb43229_c45138dd",
+        "filename": "go/src/infra/cmd/mac_toolchain/package.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2023-04-27T11:08:03Z",
+      "side": 1,
+      "message": "nit: Suggest add a check of .dmg suffix to make sure people are using the correct cmd.",
+      "range": {
+        "startLine": 441,
+        "startChar": 1,
+        "endLine": 441,
+        "endChar": 2
+      },
+      "revId": "e20414a10b0310969930d603ac42e2d882e98e7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
