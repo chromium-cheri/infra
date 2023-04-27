@@ -16,6 +16,24 @@
       "message": "Not working on old OS versions\n\ntested on present coral-release/R90-13816.25.0 in the lab and futility does not know it.\n\n\nWonder if that is ok to update futility always from somewhere to use on the DUT?",
       "revId": "aeb94458675c535f9b9070bcf33d223499de60a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6495a411_641f620e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291807
+      },
+      "writtenOn": "2023-04-27T02:13:01Z",
+      "side": 1,
+      "message": "Updating to new `futility` on top of old OS images isn\u0027t safe or feasible.\n\nWould it be okay to only run this from labstation via Servo, never on the DUT itself?",
+      "parentUuid": "e21fcad8_ea6cab51",
+      "revId": "aeb94458675c535f9b9070bcf33d223499de60a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
