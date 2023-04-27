@@ -124,6 +124,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d53f9e6_f027fd1c",
+        "filename": "3pp/httpd/install_win.py",
+        "patchSetId": 29
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1549552
+      },
+      "writtenOn": "2023-04-27T14:47:03Z",
+      "side": 1,
+      "message": "Just tried this in latest patch, but it rebuilds the gen_test_char.c file and causes same failure, \n\"tempfile.bat \ngen_test_char.c\"\n\nWe could probably do another change within makefile script itself to use the correct compiler or skip the compilation part altogether and only call the executable that we made, but for now I\u0027ll just add that as a TODO to potentially fix this in a patch, or using a file update through python or sed.",
+      "parentUuid": "ef584aa9_2c0d1cc1",
+      "revId": "d2d43e45894bed4f8e74388c47e63eb1eec6245d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69c4a130_1fc5cb54",
