@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a7dfa02_b58e424c",
+        "filename": "go/src/infra/cros/cmd/try/try/run_base.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1549273
+      },
+      "writtenOn": "2023-04-28T04:42:28Z",
+      "side": 1,
+      "message": "\u003e Error return value of `(*go.chromium.org/luci/common/errors.Annotator).Err` is not checked\n\nPlease fix.",
+      "parentUuid": "c5c22b08_c681997e",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 0
+      },
+      "revId": "c8c4afe12142ed6c549c4565a69a42b033586f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
