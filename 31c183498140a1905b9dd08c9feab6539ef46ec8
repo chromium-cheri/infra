@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "74fd0129_9afce4d8",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/App.test.tsx",
+        "patchSetId": 20
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-04-28T17:34:43Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "0df2ead6_d663180d",
+      "revId": "31c183498140a1905b9dd08c9feab6539ef46ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "37137b11_ee3e85fc",
         "filename": "go/src/infra/appengine/test-resources/frontend/src/App.tsx",
         "patchSetId": 20
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0ca0a31_18aa7e9d",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/NavBar.test.tsx",
+        "patchSetId": 20
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-04-28T17:34:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01110599_c2c5f1d2",
+      "revId": "31c183498140a1905b9dd08c9feab6539ef46ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6bd6479_76f2b322",
@@ -82,6 +118,24 @@
       "writtenOn": "2023-04-27T20:49:10Z",
       "side": 1,
       "message": "We should take this out.",
+      "revId": "31c183498140a1905b9dd08c9feab6539ef46ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dec82cd_1532a961",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/NavBar.tsx",
+        "patchSetId": 20
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-04-28T17:34:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6bd6479_76f2b322",
       "revId": "31c183498140a1905b9dd08c9feab6539ef46ec8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

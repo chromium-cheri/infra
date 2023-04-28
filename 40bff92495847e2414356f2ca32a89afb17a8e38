@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59188071_e90e7b33",
+        "filename": "go/src/infra/appengine/test-resources/frontend/package-lock.json",
+        "patchSetId": 20
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-04-28T17:34:43Z",
+      "side": 0,
+      "message": "Worked with Gary offline to fix the package-lock.json file. The issue was that I was running an old NPM Version that used a difference lock file version thus changing the way it handled dependencies.",
+      "parentUuid": "5e47f082_d7ef41fc",
+      "revId": "40bff92495847e2414356f2ca32a89afb17a8e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81399ec4_1b2865dd",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-04-27T20:49:10Z",
       "side": 0,
       "message": "Some of these removals look fishy.",
+      "revId": "40bff92495847e2414356f2ca32a89afb17a8e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "024a010f_dfd71f1a",
+        "filename": "go/src/infra/appengine/test-resources/frontend/package.json",
+        "patchSetId": 20
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-04-28T17:34:43Z",
+      "side": 0,
+      "message": "They were from npm ddp(dedupe) library. I added them back for the time being.",
+      "parentUuid": "81399ec4_1b2865dd",
       "revId": "40bff92495847e2414356f2ca32a89afb17a8e38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
