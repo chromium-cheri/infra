@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1554688_a1ae852e",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1002483
+      },
+      "writtenOn": "2023-04-28T21:00:20Z",
+      "side": 1,
+      "message": "a map is basically a reference type. ex: https://go.dev/blog/maps#:~:text\u003dfunc%20add(m%20map%5Bstring%5Dmap%5Bstring%5Dint%2C%20path%2C%20country%20string)%20%7B%0A%20%20%20%20mm%2C%20ok%20%3A%3D%20m%5Bpath%5D%0A%20%20%20%20if%20!ok%20%7B%0A%20%20%20%20%20%20%20%20mm%20%3D%20make(map%5Bstring%5Dint)%0A%20%20%20%20%20%20%20%20m%5Bpath%5D%20%3D%20mm%0A%20%20%20%20%7D%0A%20%20%20%20mm%5Bcountry%5D%2B%2B%0A%7D%0Aadd(hits%2C%20%22/doc/%22%2C%20%22au%22)",
+      "parentUuid": "1c6a6034_cd4ab7a2",
+      "range": {
+        "startLine": 519,
+        "startChar": 113,
+        "endLine": 519,
+        "endChar": 132
+      },
+      "revId": "2da17c9e427608a0a58fd1cde33799eae00a55d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bea8eb10_1edb041c",
         "filename": "go/src/infra/tricium/functions/metrics/metrics_analyzer.go",
         "patchSetId": 3
@@ -126,6 +150,30 @@
       "side": 1,
       "message": "I think the problem here is, we analyze each histogram file separately, so analyzeHistogramFile() wouldn\u0027t be able to know a histogram was obsoleted but not removed. We\u0027l need to go through all the histogram files before we can be sure those histograms were actually not removed in the CL.\n\nBut I think it\u0027s a good idea to just treat it as a Set. In analyzeHistogramFile(), instead of returning a list of histograms that were obsoleted but not removed, we modify the Set to exclude those removed in the given histogram file.\n\nwdyt about this approach?",
       "parentUuid": "bea8eb10_1edb041c",
+      "range": {
+        "startLine": 158,
+        "startChar": 50,
+        "endLine": 158,
+        "endChar": 65
+      },
+      "revId": "2da17c9e427608a0a58fd1cde33799eae00a55d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8afb2578_4474b6b5",
+        "filename": "go/src/infra/tricium/functions/metrics/metrics_analyzer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1002483
+      },
+      "writtenOn": "2023-04-28T21:00:20Z",
+      "side": 1,
+      "message": "oh yeah, that\u0027s a good idea",
+      "parentUuid": "a1f92ea2_988088f2",
       "range": {
         "startLine": 158,
         "startChar": 50,
