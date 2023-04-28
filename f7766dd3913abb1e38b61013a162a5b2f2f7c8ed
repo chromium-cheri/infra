@@ -447,6 +447,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48e0f59e_18b1d1ef",
+        "filename": "go/src/infra/cros/cmd/try/try/release.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1549273
+      },
+      "writtenOn": "2023-04-28T21:19:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "94d1c9a6_f6025827",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 34
+      },
+      "revId": "f7766dd3913abb1e38b61013a162a5b2f2f7c8ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17e08af8_488bc53e",
