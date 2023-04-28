@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c84ee427_d35bb1a4",
+        "filename": "appengine/monorail/main.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-04-28T16:52:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bbb43cf_ffbc5cd1",
+      "revId": "e30bcbf09f02f7336dd8f604b596dd00ed99218e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "548642c5_5fb47d8a",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-04-27T19:22:48Z",
       "side": 1,
       "message": "style nit: not needed\n```suggestion\n  def PreCheckHandler():\n```",
+      "range": {
+        "startLine": 33,
+        "startChar": 24,
+        "endLine": 33,
+        "endChar": 58
+      },
+      "revId": "e30bcbf09f02f7336dd8f604b596dd00ed99218e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48061e28_5e1edcf3",
+        "filename": "appengine/monorail/redirect.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-04-28T16:52:19Z",
+      "side": 1,
+      "message": "pylint will report error for unused-argument for PreCheckHandler.",
+      "parentUuid": "548642c5_5fb47d8a",
       "range": {
         "startLine": 33,
         "startChar": 24,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bda3f81b_14815772",
+        "filename": "appengine/monorail/redirect.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-04-28T16:52:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4749a854_446a61e1",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 53
+      },
+      "revId": "e30bcbf09f02f7336dd8f604b596dd00ed99218e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f34984a_d7a3d1e3",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-04-27T19:36:04Z",
       "side": 1,
       "message": "One option for pylint `unused-variable` is to call the decorator as a function.\n```suggestion\n  def issue_detail(): # pylint: disable\u003dunused-argument\n    # TODO(yuxuanch): Add issue redirect logic\n    flask.abort(404)\n  redirect_app.route(\u0027/p/\u003cstring:project_name\u003e/issues/detail\u0027)(issue_detail)\n\n```",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 0
+      },
+      "revId": "e30bcbf09f02f7336dd8f604b596dd00ed99218e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f83fb98_d2849c3e",
+        "filename": "appengine/monorail/redirect.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-04-28T16:52:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f34984a_d7a3d1e3",
       "range": {
         "startLine": 46,
         "startChar": 0,
