@@ -263,6 +263,24 @@
       "parentUuid": "b587054b_b3a87449",
       "revId": "edde214afcb244873859d4cf49367782bc51bb14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09c01b7b_bd17af1a",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/utils/utils.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-04-28T08:15:41Z",
+      "side": 1,
+      "message": "Here is an example of what I\u0027m thinking\n\n```\nch :\u003d make(chan int, 1)\nerrCh :\u003d make(chan error, 1)\ndefer close(ch)\ndefer close(errCh)\n\ngo func() {\n  client, err :\u003d RetrySSHConnect(...)\n  if err !\u003d nil {\n    errCh \u003c- err\n  }\n  \n  // As the RetrySSHConnect is blocking\n  // If it takes longer time than the context\n  // it will send data to the closed channel\n  // ch \u003c- ...\n  \n  // Another solution here\n  // But we can\u0027t guarantee the user write the code like this.\n  // select {\n  //   case \u003c- ctx.Done():\n  //     don\u0027t sent the data\n  //   default:\n  //     ch \u003c- ...\n  // }\n}()\n\n\nselect {\n  case \u003c-ctx.Done():\n    // Here will trigger `defer` and close the ch and errCh\n    return\n}\n\n```",
+      "parentUuid": "2dcbe39c_05478654",
+      "revId": "edde214afcb244873859d4cf49367782bc51bb14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
