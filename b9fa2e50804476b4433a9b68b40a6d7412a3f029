@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23bdb1f5_6c0a4ba2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-04-28T19:13:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69f60d33_b5afd7f3",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 38
+      },
+      "revId": "b9fa2e50804476b4433a9b68b40a6d7412a3f029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fe303e8_9abc5685",
@@ -61,6 +85,30 @@
       "writtenOn": "2023-04-28T16:07:43Z",
       "side": 1,
       "message": "Delete?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 26
+      },
+      "revId": "b9fa2e50804476b4433a9b68b40a6d7412a3f029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a5c38be_530fd707",
+        "filename": "appengine/monorail/static_src/utils.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-04-28T19:13:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fe303e8_9abc5685",
       "range": {
         "startLine": 13,
         "startChar": 0,
@@ -136,6 +184,30 @@
         "startChar": 22,
         "endLine": 15,
         "endChar": 39
+      },
+      "revId": "b9fa2e50804476b4433a9b68b40a6d7412a3f029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a244eb0a_0acc55b1",
+        "filename": "appengine/monorail/static_src/utils.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-04-28T19:13:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3538375_e30f7cab",
+      "range": {
+        "startLine": 15,
+        "startChar": 43,
+        "endLine": 15,
+        "endChar": 44
       },
       "revId": "b9fa2e50804476b4433a9b68b40a6d7412a3f029",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
