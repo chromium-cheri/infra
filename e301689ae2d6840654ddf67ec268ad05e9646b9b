@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "beab257e_6ff44274",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-04-28T00:15:39Z",
+      "side": 1,
+      "message": "I submit to another to refactor the interface.",
+      "parentUuid": "77eac97b_447dfece",
+      "revId": "e301689ae2d6840654ddf67ec268ad05e9646b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9fcc214b_74d79b99",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/utils/utils.go",
         "patchSetId": 5
@@ -55,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "72535175_bd1e81db",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/utils/utils.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-04-28T00:15:39Z",
+      "side": 1,
+      "message": "Thanks to catch this bug.",
+      "parentUuid": "ff3de967_a5ea8fc2",
+      "revId": "e301689ae2d6840654ddf67ec268ad05e9646b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2843c26f_bf76690f",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/utils/utils.go",
         "patchSetId": 5
@@ -66,6 +102,24 @@
       "writtenOn": "2023-04-27T14:14:38Z",
       "side": 1,
       "message": "in this case, we should call `client.Close()`",
+      "revId": "e301689ae2d6840654ddf67ec268ad05e9646b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c8b5ede_14f78c98",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/utils/utils.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-04-28T00:15:39Z",
+      "side": 1,
+      "message": "Thanks to catch this bug.",
+      "parentUuid": "2843c26f_bf76690f",
       "revId": "e301689ae2d6840654ddf67ec268ad05e9646b9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
