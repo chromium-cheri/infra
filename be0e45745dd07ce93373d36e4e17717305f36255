@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89654cf3_a4dee92d",
+        "filename": "3pp/httpd/install_win.py",
+        "patchSetId": 35
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-04-28T15:17:10Z",
+      "side": 1,
+      "message": "Is it possible to utilize the existing openssl 3pp package ( https://source.chromium.org/chromium/infra/infra/+/main:3pp/openssl/3pp.pb ) instead of building it again separately for httpd?\n\nWe recently got the openssl package to compile on all platforms including all architectures of Windows.",
+      "revId": "be0e45745dd07ce93373d36e4e17717305f36255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
