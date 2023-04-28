@@ -93,8 +93,14 @@ func (m *mojomTarget) mergeFeatureArgs(gnTargetDict map[string]gnTargetInfo) []s
 // includes way more files than it actually includes.
 func (m *mojomTarget) findMojomImports() ([]string, error) {
 	var importPaths []string
-	args := m.target.Args
 
+	imp, err := filepath.Abs(filepath.Join(m.rootDir, m.outDir))
+	if err != nil {
+		return nil, err
+	}
+	importPaths = append(importPaths, imp)
+
+	args := m.target.Args
 	for i := 0; i < len(args)-1; i++ {
 		if args[i] == "-I" {
 			imp, err := filepath.Abs(filepath.Join(m.rootDir, m.outDir, args[i+1]))
