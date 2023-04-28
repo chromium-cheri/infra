@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55080240_68ca3f1e",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1002483
+      },
+      "writtenOn": "2023-04-28T20:11:08Z",
+      "side": 1,
+      "message": "I think this doesn\u0027t need to be a pointer for this",
+      "range": {
+        "startLine": 519,
+        "startChar": 113,
+        "endLine": 519,
+        "endChar": 132
+      },
+      "revId": "2da17c9e427608a0a58fd1cde33799eae00a55d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bea8eb10_1edb041c",
+        "filename": "go/src/infra/tricium/functions/metrics/metrics_analyzer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1002483
+      },
+      "writtenOn": "2023-04-28T20:11:08Z",
+      "side": 1,
+      "message": "I feel like this is confusing. A map to bool is a common way (or at least it was) to have a Set in go. In that situation everything in the map would map to true.\n\nIf I just saw this function name and return type I\u0027d assume that\u0027s what\u0027s happening.\n\nMaybe it\u0027d make sense to have analyzeHistogramFile() treat its obsoletedHistograms parameter as a set and have a 2nd return value with the histograms that were obsoleted but not removed?",
+      "range": {
+        "startLine": 158,
+        "startChar": 50,
+        "endLine": 158,
+        "endChar": 65
+      },
+      "revId": "2da17c9e427608a0a58fd1cde33799eae00a55d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9cffc19_61ca5aff",
+        "filename": "go/src/infra/tricium/functions/metrics/metrics_analyzer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1002483
+      },
+      "writtenOn": "2023-04-28T20:11:08Z",
+      "side": 1,
+      "message": "I didn\u0027t know about this operator, neat",
+      "range": {
+        "startLine": 159,
+        "startChar": 49,
+        "endLine": 159,
+        "endChar": 51
+      },
+      "revId": "2da17c9e427608a0a58fd1cde33799eae00a55d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
