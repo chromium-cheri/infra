@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa857862_2339b948",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-04-28T04:10:37Z",
+      "side": 1,
+      "message": "This is for the CFT (cros-publish) flow, right?",
+      "revId": "21655c2bf148872e111a2b98b67c3a59d3768019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d69412d_514802cc",
+        "filename": "go/src/infra/tools/result_adapter/skylab_test_runner.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-04-28T04:10:37Z",
+      "side": 1,
+      "message": "is this read only for SKIP and for Testhaus? If so, should it just be set to true or it\u0027s used for other things as well.",
+      "revId": "21655c2bf148872e111a2b98b67c3a59d3768019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
