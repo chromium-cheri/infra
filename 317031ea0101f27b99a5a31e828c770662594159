@@ -16,6 +16,24 @@
       "message": "Would it make sense to use `filepath.IsLocal(rdir)` here?",
       "revId": "317031ea0101f27b99a5a31e828c770662594159",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe5d7a53_86039681",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-04-28T01:02:02Z",
+      "side": 1,
+      "message": "ah, yeah.",
+      "parentUuid": "1006c4a4_df2a65e3",
+      "revId": "317031ea0101f27b99a5a31e828c770662594159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
