@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed2eb2cc_4364427d",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1554177
+      },
+      "writtenOn": "2023-04-28T20:32:11Z",
+      "side": 1,
+      "message": "we are modifying the content of the map (or Set) for the reason stated in the other comment, so we need to pass by reference, and iirc in Go, to achieve that, we\u0027ll need to pass a pointer.",
+      "parentUuid": "55080240_68ca3f1e",
+      "range": {
+        "startLine": 519,
+        "startChar": 113,
+        "endLine": 519,
+        "endChar": 132
+      },
+      "revId": "2da17c9e427608a0a58fd1cde33799eae00a55d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bea8eb10_1edb041c",
         "filename": "go/src/infra/tricium/functions/metrics/metrics_analyzer.go",
         "patchSetId": 3
@@ -84,6 +108,30 @@
       "writtenOn": "2023-04-28T20:11:08Z",
       "side": 1,
       "message": "I didn\u0027t know about this operator, neat",
+      "range": {
+        "startLine": 159,
+        "startChar": 49,
+        "endLine": 159,
+        "endChar": 51
+      },
+      "revId": "2da17c9e427608a0a58fd1cde33799eae00a55d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "263e0555_5a408264",
+        "filename": "go/src/infra/tricium/functions/metrics/metrics_analyzer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1554177
+      },
+      "writtenOn": "2023-04-28T20:32:11Z",
+      "side": 1,
+      "message": "Ehsan told me about it XD",
+      "parentUuid": "a9cffc19_61ca5aff",
       "range": {
         "startLine": 159,
         "startChar": 49,
