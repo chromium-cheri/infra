@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e8d55b4_1b457efa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-04-28T04:38:14Z",
+      "side": 1,
+      "message": "No, `skylab_test_runner.go` is the adapter for Tauto results. The one for CFT (CrosPublish) flow is called `cros_test_result.go` in the same dir.",
+      "parentUuid": "aa857862_2339b948",
+      "revId": "21655c2bf148872e111a2b98b67c3a59d3768019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d69412d_514802cc",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-04-28T04:10:37Z",
       "side": 1,
       "message": "is this read only for SKIP and for Testhaus? If so, should it just be set to true or it\u0027s used for other things as well.",
+      "revId": "21655c2bf148872e111a2b98b67c3a59d3768019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cdbfe9c_02bdb8a0",
+        "filename": "go/src/infra/tools/result_adapter/skylab_test_runner.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-04-28T04:38:14Z",
+      "side": 1,
+      "message": "The `SKIP + expected\u003dTrue` is converted to TEST_NA in Testhaus. In general, Milo also shows the expected field, but we have been using `SKIP + expected` for TEST_NA and NOT_RUN for a while, and no one ever complained about it. This approach was also approved before.\n\nAs we decided to remove the NOT_RUN status from the recipe (https://crrev.com/c/4431713), only the TEST_NA results will be uploaded to RDB from the recipe, so I just set it true if the status is SKIP.",
+      "parentUuid": "6d69412d_514802cc",
       "revId": "21655c2bf148872e111a2b98b67c3a59d3768019",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
