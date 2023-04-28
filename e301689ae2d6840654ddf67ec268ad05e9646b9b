@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fd7b71c_e77a51cb",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-04-28T13:47:40Z",
+      "side": 1,
+      "message": "Ack. My suggestion in the future is to edit the original CL- I find it easier to review since any discussion and improvements is in the same place\n\nNo need to change it for these CLs though",
+      "parentUuid": "beab257e_6ff44274",
+      "revId": "e301689ae2d6840654ddf67ec268ad05e9646b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fcc214b_74d79b99",
@@ -89,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2cb90fa_75f8fe87",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/utils/utils.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-04-28T13:47:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72535175_bd1e81db",
+      "revId": "e301689ae2d6840654ddf67ec268ad05e9646b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2843c26f_bf76690f",
@@ -120,6 +156,24 @@
       "side": 1,
       "message": "Thanks to catch this bug.",
       "parentUuid": "2843c26f_bf76690f",
+      "revId": "e301689ae2d6840654ddf67ec268ad05e9646b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "073c2a35_c76fa8ba",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/utils/utils.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-04-28T13:47:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c8b5ede_14f78c98",
       "revId": "e301689ae2d6840654ddf67ec268ad05e9646b9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
