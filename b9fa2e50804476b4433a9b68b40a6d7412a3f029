@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d633f7d_ad5a8525",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2023-04-28T16:07:43Z",
+      "side": 1,
+      "message": "What bug is this for?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 38
+      },
+      "revId": "b9fa2e50804476b4433a9b68b40a6d7412a3f029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fe303e8_9abc5685",
+        "filename": "appengine/monorail/static_src/utils.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2023-04-28T16:07:43Z",
+      "side": 1,
+      "message": "Delete?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 26
+      },
+      "revId": "b9fa2e50804476b4433a9b68b40a6d7412a3f029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3538375_e30f7cab",
+        "filename": "appengine/monorail/static_src/utils.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2023-04-28T16:07:43Z",
+      "side": 1,
+      "message": "Could we add a space around each of the `+`?",
+      "range": {
+        "startLine": 15,
+        "startChar": 43,
+        "endLine": 15,
+        "endChar": 44
+      },
+      "revId": "b9fa2e50804476b4433a9b68b40a6d7412a3f029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c26d4906_60b72fa1",
+        "filename": "appengine/monorail/static_src/utils.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2023-04-28T16:07:43Z",
+      "side": 1,
+      "message": "I realize now that this might impact the users of custom domains like https://bugs.fuchsia.dev/. Could we use a little JS to get the URL host and make sure it matches one of our allowlisted domains?",
+      "range": {
+        "startLine": 15,
+        "startChar": 22,
+        "endLine": 15,
+        "endChar": 39
+      },
+      "revId": "b9fa2e50804476b4433a9b68b40a6d7412a3f029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
