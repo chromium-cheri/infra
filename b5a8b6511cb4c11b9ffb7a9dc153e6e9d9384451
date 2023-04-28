@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5352e201_fd452840",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291807
+      },
+      "writtenOn": "2023-04-28T22:06:10Z",
+      "side": 1,
+      "message": "Seems safe enough for me.\n\nI see this repo has no CR+1/+2 difference.  Consider this a CR+1 meaning \"LGTM but someone else should review and approve too.\"",
+      "revId": "b5a8b6511cb4c11b9ffb7a9dc153e6e9d9384451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f1df03a_f380a1c6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1291807
+      },
+      "writtenOn": "2023-04-28T22:06:10Z",
+      "side": 1,
+      "message": "From `R111-15306.0.0` I believe, to be exact, with https://crrev.com/c/4075311 being the minimum revision.",
+      "revId": "b5a8b6511cb4c11b9ffb7a9dc153e6e9d9384451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
