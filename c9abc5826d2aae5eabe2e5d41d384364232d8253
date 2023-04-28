@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0d681c8_94190fee",
+        "filename": "go/src/infra/cros/cmd/try/try/release_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-04-28T16:41:08Z",
+      "side": 1,
+      "message": "Can we add a new end-to-end test that has ancestors?",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 1
+      },
+      "revId": "c9abc5826d2aae5eabe2e5d41d384364232d8253",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

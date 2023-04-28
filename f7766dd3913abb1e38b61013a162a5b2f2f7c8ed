@@ -358,6 +358,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d024f9de_d95a9514",
+        "filename": "go/src/infra/cros/cmd/try/try/release.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-04-28T16:41:08Z",
+      "side": 1,
+      "message": "Yep, looks good.",
+      "parentUuid": "1f9720f1_8e26b20d",
+      "revId": "f7766dd3913abb1e38b61013a162a5b2f2f7c8ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92530392_c92d503d",
@@ -395,6 +413,30 @@
       "side": 1,
       "message": "It would return an empty list, so in our output we are adding `[]patchInfo{{changeNumber, true}}` to manually add that singleton CL",
       "parentUuid": "92530392_c92d503d",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 34
+      },
+      "revId": "f7766dd3913abb1e38b61013a162a5b2f2f7c8ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94d1c9a6_f6025827",
+        "filename": "go/src/infra/cros/cmd/try/try/release.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-04-28T16:41:08Z",
+      "side": 1,
+      "message": "Ack, could you explain with a comment?",
+      "parentUuid": "75d57ef3_83379c38",
       "range": {
         "startLine": 96,
         "startChar": 2,
@@ -629,6 +671,54 @@
       "side": 1,
       "message": "I am testing RUN, so if `r.stdoutLog...` is set in innerRUN, r.LogErr won\u0027t be available in RUN to log the error during gerrit client creation. Those log errors are also tested in `release_test.go`. As a result, the `stdoutLog` should be available before innerRun and for r.createGerritClient. I figured the current approach prevents creating additional checks or methods?",
       "parentUuid": "1f1c3a09_dfaa2751",
+      "range": {
+        "startLine": 299,
+        "startChar": 4,
+        "endLine": 299,
+        "endChar": 67
+      },
+      "revId": "f7766dd3913abb1e38b61013a162a5b2f2f7c8ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b017d687_8b18d217",
+        "filename": "go/src/infra/cros/cmd/try/try/release.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-04-28T16:41:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "dd89280f_d1a1d419",
+      "range": {
+        "startLine": 299,
+        "startChar": 4,
+        "endLine": 299,
+        "endChar": 67
+      },
+      "revId": "f7766dd3913abb1e38b61013a162a5b2f2f7c8ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a45895a3_a939c389",
+        "filename": "go/src/infra/cros/cmd/try/try/release.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-04-28T16:41:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "dd89280f_d1a1d419",
       "range": {
         "startLine": 299,
         "startChar": 4,
