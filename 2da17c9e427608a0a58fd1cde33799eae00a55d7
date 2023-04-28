@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3baa8969_3bf85086",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1554177
+      },
+      "writtenOn": "2023-04-28T20:44:36Z",
+      "side": 1,
+      "message": "thank you for your review!! sorry i\u0027m sending replies in batches, I blame my Friday brain :)",
+      "revId": "2da17c9e427608a0a58fd1cde33799eae00a55d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55080240_68ca3f1e",
@@ -38,6 +55,30 @@
       "side": 1,
       "message": "we are modifying the content of the map (or Set) for the reason stated in the other comment, so we need to pass by reference, and iirc in Go, to achieve that, we\u0027ll need to pass a pointer.",
       "parentUuid": "55080240_68ca3f1e",
+      "range": {
+        "startLine": 519,
+        "startChar": 113,
+        "endLine": 519,
+        "endChar": 132
+      },
+      "revId": "2da17c9e427608a0a58fd1cde33799eae00a55d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c6a6034_cd4ab7a2",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1554177
+      },
+      "writtenOn": "2023-04-28T20:44:36Z",
+      "side": 1,
+      "message": "on second thought, we should probably change the function name in this case to make it less confusing",
+      "parentUuid": "ed2eb2cc_4364427d",
       "range": {
         "startLine": 519,
         "startChar": 113,
