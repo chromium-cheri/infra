@@ -51,6 +51,24 @@
       "parentUuid": "a54f85b0_88cc8f53",
       "revId": "69fe6c73c0485b9aa2997104ce0f6f285c880a20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89b1a249_74b1b274",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_sevices_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-04-28T13:32:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32db63d0_d8ffc170",
+      "revId": "69fe6c73c0485b9aa2997104ce0f6f285c880a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
