@@ -50,6 +50,24 @@
       "message": "This wouldn\u0027t work as the the code is executed on server(drone) not the DUT, the only way to access DUT is use `run()`. I think you can run with `readGbbCmd` and if hit any error then fallback to `legacyGBBReadFilename`. Or even better if there is a way to determine futility version on DUT supports `gbb --get --flash --flags` via `run()`, and then decide which path to go.",
       "revId": "b5a8b6511cb4c11b9ffb7a9dc153e6e9d9384451",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50b3f13f_a22892d1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-04-28T23:24:54Z",
+      "side": 1,
+      "message": "oh, Friday. I will do clear diff. to avoid incorrect flows. Also it will be clear for other cases.",
+      "parentUuid": "5edfdee5_b6fbf14a",
+      "revId": "b5a8b6511cb4c11b9ffb7a9dc153e6e9d9384451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
