@@ -1,0 +1,51 @@
+{
+    "values": [
+        {
+            "testCase": {
+                "id": {
+                    "value": "tast.lacros.Basic"
+                },
+                "name": "lacros.Basic"
+            },
+            "testCaseExec": {
+                "testHarness": {
+                    "tast": {}
+                }
+            },
+            "testCaseInfo": {
+                "owners": [
+                    {
+                        "email": "  owner1@test.com "
+                    },
+                    {
+                        "email": "\nowner2@test.com"
+                    }
+                ],
+                "bugComponent": {
+                    "value": "  b:1234\n"
+                },
+                "criteria": {
+                    "value": "a   long multi-line\n criteria  description\n\n"
+                }
+            }
+        },
+        {
+            "testCase": {
+                "id": {
+                    "value": "tast.lacros.Migrate"
+                },
+                "name": "lacros.Migrate"
+            },
+            "testCaseExec": {
+                "testHarness": {
+                    "tast": {}
+                }
+            },
+            "testCaseInfo": {
+                "bugComponent": {
+                    "value": "  crbug:OS>LaCrOS "
+                }
+            }
+        }
+    ]
+}

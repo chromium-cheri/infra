@@ -271,6 +271,122 @@ func TestSkylabTestRunnerConversions(t *testing.T) {
 			So(testResults, ShouldResemble, expected)
 		})
 
+		Convey("test passes: CFT test run with unnormalized CFT metadata", func() {
+			testCases := make([]TestRunnerTestCase, len(tc))
+			copy(testCases, tc)
+
+			// The test_metadata.json file is only available for CFT runs. In
+			// these runs the test name is prefixed with 'tauto.'.
+			for i := range testCases {
+				testCases[i].Name = "tauto." + testCases[i].Name
+			}
+			results := TestRunnerResult{Autotest: TestRunnerAutotest{
+				TestCases: testCases,
+			}}
+			testResults, err := results.ToProtos(
+				ctx,
+				"./test_data/skylab_test_runner/test_metadata_unnormalized.json",
+			)
+			So(err, ShouldBeNil)
+
+			expected := []*sinkpb.TestResult{
+				{
+					TestId:    "tauto.test1",
+					Expected:  true,
+					Status:    pb.TestStatus_PASS,
+					StartTime: timestamppb.New(parseTime("2021-07-26T18:53:33.983328614Z")),
+					Duration:  &duration.Duration{Seconds: 4},
+					Tags: []*pb.StringPair{
+						pbutil.StringPair("owners", "owner1@test.com"),
+						pbutil.StringPair(
+							"requirements",
+							"requirement 1 spanning multiple lines",
+						),
+						pbutil.StringPair("bug_component", "b:1234"),
+						pbutil.StringPair(
+							"criteria",
+							"a long criteria that needs more spacing",
+						),
+						pbutil.StringPair("hw_agnostic", "true"),
+					},
+					TestMetadata: &pb.TestMetadata{
+						BugComponent: &pb.BugComponent{
+							System: &pb.BugComponent_IssueTracker{
+								IssueTracker: &pb.IssueTrackerComponent{
+									ComponentId: 1234,
+								},
+							},
+						},
+					},
+				},
+				{
+					TestId:    "tauto.test2",
+					Expected:  true,
+					Status:    pb.TestStatus_SKIP,
+					StartTime: timestamppb.New(parseTime("2021-07-26T18:53:33.983328614Z")),
+					Tags: []*pb.StringPair{
+						pbutil.StringPair("owners", "owner1@test.com,owner2@test.com"),
+					},
+					TestMetadata: &pb.TestMetadata{},
+				},
+				{
+					TestId:      "tauto.test3",
+					Expected:    false,
+					Status:      pb.TestStatus_FAIL,
+					SummaryHtml: "<pre>test failure</pre>",
+					FailureReason: &pb.FailureReason{
+						PrimaryErrorMessage: "test failure",
+					},
+					Tags: []*pb.StringPair{
+						pbutil.StringPair(
+							"requirements",
+							"requirement a with new lines,"+
+								"requirement b with a bunch of spaces",
+						),
+					},
+					TestMetadata: &pb.TestMetadata{},
+				},
+				{
+					TestId:      "tauto.test4",
+					Expected:    false,
+					Status:      pb.TestStatus_CRASH,
+					SummaryHtml: "<pre>test error</pre>",
+					FailureReason: &pb.FailureReason{
+						PrimaryErrorMessage: "test error",
+					},
+					StartTime: timestamppb.New(parseTime("2021-07-26T18:53:33.983328614Z")),
+					Duration:  &duration.Duration{Seconds: 4},
+					Tags: []*pb.StringPair{
+						pbutil.StringPair("bug_component", "crbug:Blink>JavaScript>WebAssembly"),
+					},
+					TestMetadata: &pb.TestMetadata{
+						BugComponent: &pb.BugComponent{
+							System: &pb.BugComponent_Monorail{
+								Monorail: &pb.MonorailComponent{
+									Project: "chromium",
+									Value:   "Blink>JavaScript>WebAssembly",
+								},
+							},
+						},
+					},
+				},
+				{
+					TestId:      "tauto.test5",
+					Expected:    false,
+					Status:      pb.TestStatus_ABORT,
+					SummaryHtml: "<pre>test abort</pre>",
+					FailureReason: &pb.FailureReason{
+						PrimaryErrorMessage: "test abort",
+					},
+					StartTime:    timestamppb.New(parseTime("2021-07-26T18:53:33.983328614Z")),
+					Duration:     &duration.Duration{Seconds: 4},
+					TestMetadata: &pb.TestMetadata{},
+				},
+			}
+			So(testResults, ShouldHaveLength, 5)
+			So(testResults, ShouldResemble, expected)
+		})
+
 		Convey(`check the oversize failure reason`, func() {
 			// Creates an oversize random failure reason.
 			letterBytes := "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"

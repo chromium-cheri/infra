@@ -1,0 +1,102 @@
+{
+    "values": [
+        {
+            "testCase": {
+                "id": {
+                    "value": "tauto.test1"
+                },
+                "name": "test1"
+            },
+            "testCaseExec": {
+                "testHarness": {
+                    "tauto": {}
+                }
+            },
+            "testCaseInfo": {
+                "owners": [
+                    {
+                        "email": "\nowner1@test.com\n"
+                    }
+                ],
+                "requirements": [
+                    {
+                        "value": "requirement 1\n spanning multiple\n lines  "
+                    }
+                ],
+                "bugComponent": {
+                    "value": "b:1234"
+                },
+                "criteria": {
+                    "value": "a long criteria \n that needs \n more spacing  "
+                },
+                "hwAgnostic": {
+                    "value": true
+                }
+            }
+        },
+        {
+            "testCase": {
+                "id": {
+                    "value": "tauto.test2"
+                },
+                "name": "test2"
+            },
+            "testCaseExec": {
+                "testHarness": {
+                    "tauto": {}
+                }
+            },
+            "testCaseInfo": {
+                "owners": [
+                    {
+                        "email": "owner1@test.com\n"
+                    },
+                    {
+                        "email": "\nowner2@test.com"
+                    }
+                ]
+            }
+        },
+        {
+            "testCase": {
+                "id": {
+                    "value": "tauto.test3"
+                },
+                "name": "test3"
+            },
+            "testCaseExec": {
+                "testHarness": {
+                    "tauto": {}
+                }
+            },
+            "testCaseInfo": {
+                "requirements": [
+                    {
+                        "value": "requirement a with \n new lines\n"
+                    },
+                    {
+                        "value": "requirement  b   with  a  bunch of  spaces   "
+                    }
+                ]
+            }
+        },
+        {
+            "testCase": {
+                "id": {
+                    "value": "tauto.test4"
+                },
+                "name": "test4"
+            },
+            "testCaseExec": {
+                "testHarness": {
+                    "tauto": {}
+                }
+            },
+            "testCaseInfo": {
+                "bugComponent": {
+                    "value": "  crbug:Blink>JavaScript>WebAssembly  "
+                }
+            }
+        }
+    ]
+}

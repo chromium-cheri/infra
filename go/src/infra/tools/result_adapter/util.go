@@ -8,6 +8,7 @@ import (
 	"os"
 	"path"
 	"path/filepath"
+	"regexp"
 	"strconv"
 	"strings"
 	"text/template"
@@ -192,7 +193,7 @@ func metadataToTags(metadata *api.TestCaseMetadata) []*pb.StringPair {
 	if info.Owners != nil {
 		owners := make([]string, 0)
 		for _, o := range info.Owners {
-			owners = append(owners, o.Email)
+			owners = append(owners, normalizeSpaces(o.Email))
 		}
 		tags = AppendTags(tags, "owners", strings.Join(owners, ","))
 	}
@@ -200,17 +201,21 @@ func metadataToTags(metadata *api.TestCaseMetadata) []*pb.StringPair {
 	if info.Requirements != nil {
 		requirements := make([]string, 0)
 		for _, r := range info.Requirements {
-			requirements = append(requirements, r.Value)
+			requirements = append(requirements, normalizeSpaces(r.Value))
 		}
 		tags = AppendTags(tags, "requirements", strings.Join(requirements, ","))
 	}
 
 	if info.BugComponent != nil {
-		tags = AppendTags(tags, "bug_component", info.BugComponent.Value)
+		tags = AppendTags(
+			tags, "bug_component", normalizeSpaces(info.BugComponent.Value),
+		)
 	}
 
 	if info.Criteria != nil {
-		tags = AppendTags(tags, "criteria", info.Criteria.Value)
+		tags = AppendTags(
+			tags, "criteria", normalizeSpaces(info.Criteria.Value),
+		)
 	}
 
 	if info.HwAgnostic != nil {
@@ -218,6 +223,14 @@ func metadataToTags(metadata *api.TestCaseMetadata) []*pb.StringPair {
 	}
 
 	return tags
+}
+
+// normalizeSpaces removes redundant white spaces from the string by replacing
+// consecutive spaces and new lines with a single space character.
+// E.g. normalizes "  hello\n  world " to "hello world".
+func normalizeSpaces(str string) string {
+	re := regexp.MustCompile(`\s+`)
+	return strings.TrimSpace(re.ReplaceAllString(str, " "))
 }
 
 // parseBugComponentMetadata parses the CFT TestCaseInfo.BugComponent metadata to a
@@ -228,7 +241,9 @@ func parseBugComponentMetadata(metadata *api.TestCaseMetadata) (*pb.BugComponent
 		return nil, nil
 	}
 
-	bugComponent := metadata.TestCaseInfo.BugComponent.GetValue()
+	bugComponent := normalizeSpaces(
+		metadata.TestCaseInfo.BugComponent.GetValue(),
+	)
 	lowerCasedBugComponent := strings.ToLower(bugComponent)
 
 	// IssueTracker (aka Buganizer) component.
