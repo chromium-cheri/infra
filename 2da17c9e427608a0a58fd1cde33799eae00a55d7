@@ -113,6 +113,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93f991e3_0d002214",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1554177
+      },
+      "writtenOn": "2023-04-28T21:50:12Z",
+      "side": 1,
+      "message": "thank you for pointing this out \u0026 the link! I didn\u0027t know that :-O",
+      "parentUuid": "a1554688_a1ae852e",
+      "range": {
+        "startLine": 519,
+        "startChar": 113,
+        "endLine": 519,
+        "endChar": 132
+      },
+      "revId": "2da17c9e427608a0a58fd1cde33799eae00a55d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bea8eb10_1edb041c",
