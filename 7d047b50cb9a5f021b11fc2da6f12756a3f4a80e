@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e89244e1_b8a136f5",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/dial_windows.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-04-28T13:35:17Z",
+      "side": 1,
+      "message": "This is also not declared, yet.\nYou can confirm if it\u0027s buildable by cross-compiling on your Linux workstation.\n\n```\n❯ GOOS\u003dwindows go build ./...\n# infra/build/siso/execute/reproxyexec\nexecute/reproxyexec/dial_windows.go:23:5: undefined: strings\nexecute/reproxyexec/dial_windows.go:24:24: undefined: strings\nexecute/reproxyexec/dial_windows.go:35:10: undefined: pipePrefix\nexecute/reproxyexec/dial_windows.go:43:63: undefined: net\n```",
+      "range": {
+        "startLine": 35,
+        "startChar": 9,
+        "endLine": 35,
+        "endChar": 19
+      },
+      "revId": "7d047b50cb9a5f021b11fc2da6f12756a3f4a80e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
