@@ -16,6 +16,24 @@
       "message": "Is this still needed after the multi-line patch?",
       "revId": "117a3258cb19740614f57e9fceafaf335b4699d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afbb64e1_457de3fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-04-29T05:27:56Z",
+      "side": 1,
+      "message": "I think it\u0027s good to have. Else, Testhaus will display the data with some weird indentation, e.g.\n```\nCheck if the values of active, volume, and max supported\n                channels of ALSA loopback input and output nodes are correct\n                by dbus GetNodes API.\n```\ninstead of:\n```\nCheck if the values of active, volume, and max supported channels of ALSA loopback input and output nodes are correct by dbus GetNodes API.\n```\n\nWe can handle this in the UI as well",
+      "parentUuid": "ce4e3f78_bddb8526",
+      "revId": "117a3258cb19740614f57e9fceafaf335b4699d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
