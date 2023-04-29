@@ -50,6 +50,16 @@ const (
 	osxNamespaceDeprecationError = `[ERROR] The namespace "OSX" is deprecated. Prefer adding new Mac histograms to the "Mac" namespace.`
 )
 
+// histogram contains all info about a UMA histogram.
+type histogram struct {
+	Name    string   `xml:"name,attr"`
+	Enum    string   `xml:"enum,attr"`
+	Units   string   `xml:"units,attr"`
+	Expiry  string   `xml:"expires_after,attr"`
+	Owners  []string `xml:"owner"`
+	Summary string   `xml:"summary"`
+}
+
 var (
 	// We need a pattern for matching the histogram start tag because
 	// there are other tags that share the "histogram" prefix like "histogram-suffixes"
@@ -72,17 +82,11 @@ var (
 
 	tags       = []string{ownerEndTag}
 	attributes = []*regexp.Regexp{expiryAttribute, enumAttribute, unitsAttribute}
-)
 
-// histogram contains all info about a UMA histogram.
-type histogram struct {
-	Name    string   `xml:"name,attr"`
-	Enum    string   `xml:"enum,attr"`
-	Units   string   `xml:"units,attr"`
-	Expiry  string   `xml:"expires_after,attr"`
-	Owners  []string `xml:"owner"`
-	Summary string   `xml:"summary"`
-}
+	// The map from histogram name to the histogram struct from the oldFile snapshot.
+	// Note that histograms in this map can be either changed or removed.
+	previousHistogramsMap map[string]*histogram
+)
 
 // metadata contains metadata about histogram tags and required comments.
 type metadata struct {
@@ -128,27 +132,20 @@ const (
 	REMOVED
 )
 
-type expiryDateType int
-
-const (
-	// REGULAR means the expiry date is formatted as YYYY-MM-DD
-	REGULAR expiryDateType = iota
-	// MILESTONE means the expiry date is in milestone format (M*)
-	MILESTONE
-)
-
 func analyzeHistogramFile(f io.Reader, filePath, prevDir string, filesChanged *diffsPerFile, singletonEnums stringset.Set) []*tricium.Data_Comment {
 	log.Printf("ANALYZING File: %s", filePath)
 	var allComments []*tricium.Data_Comment
-	// Analyze added lines in file (if any).
-	comments, newNamespaces, namespaceLineNums := analyzeChangedLines(bufio.NewScanner(f), filePath, filesChanged.addedLines[filePath], singletonEnums, ADDED)
-	allComments = append(allComments, comments...)
-	// Analyze removed lines in file (if any).
+	previousHistogramsMap = make(map[string]*histogram)
+	// Analyze removed lines in file (if any) and populate |previousHistogramsMap|.
 	oldPath := filepath.Join(prevDir, filePath)
 	oldFile := openFileOrDie(oldPath)
 	defer closeFileOrDie(oldFile)
 	var emptySet stringset.Set
 	_, oldNamespaces, _ := analyzeChangedLines(bufio.NewScanner(oldFile), filePath, filesChanged.removedLines[filePath], emptySet, REMOVED)
+	// Analyze added lines in file (if any).
+	comments, newNamespaces, namespaceLineNums := analyzeChangedLines(bufio.NewScanner(f), filePath, filesChanged.addedLines[filePath], singletonEnums, ADDED)
+	allComments = append(allComments, comments...)
+	// Analyze if a new namepsace is added.
 	allComments = append(allComments, generateCommentsForAddedNamespaces(filePath, newNamespaces, oldNamespaces, namespaceLineNums)...)
 	return showAllComments(allComments)
 }
@@ -218,9 +215,12 @@ func analyzeChangedLines(scanner *bufio.Scanner, path string, linesChanged []int
 				namespaceLineNums[namespace] = histogramStart
 			}
 			if histogramChanged {
-				// Only check new (added) histograms are correct.
 				if mode == ADDED {
+					// Only check new (added) histograms are correct.
 					comments = append(comments, checkHistogram(path, hist, meta, singletonEnums)...)
+				} else if mode == REMOVED {
+					// Populate the previousHistogramsMap.
+					previousHistogramsMap[hist.Name] = hist
 				}
 			}
 			currHistogram = nil
@@ -372,7 +372,7 @@ func checkExpiry(path string, hist *histogram, meta *metadata) []*tricium.Data_C
 			if err != nil {
 				log.Panicf("Failed to parse expiry date: %v", err)
 			}
-			processExpiryDateDiff(inputDate, REGULAR, &commentMessage, &logMessage)
+			processExpiryDateDiff(inputDate, &commentMessage, &logMessage)
 		} else if milestoneMatch {
 			milestone, err := strconv.Atoi(expiry[1:])
 			if err != nil {
@@ -383,7 +383,7 @@ func checkExpiry(path string, hist *histogram, meta *metadata) []*tricium.Data_C
 				commentMessage = milestoneFailure
 				logMessage = fmt.Sprintf("[WARNING] Milestone Fetch Failure: %v", err)
 			} else {
-				processExpiryDateDiff(milestoneDate, MILESTONE, &commentMessage, &logMessage)
+				processExpiryDateDiff(milestoneDate, &commentMessage, &logMessage)
 			}
 		} else {
 			commentMessage = badExpiryError
@@ -398,7 +398,7 @@ func checkExpiry(path string, hist *histogram, meta *metadata) []*tricium.Data_C
 	return expiryComments
 }
 
-func processExpiryDateDiff(inputDate time.Time, dateType expiryDateType, commentMessage *string, logMessage *string) {
+func processExpiryDateDiff(inputDate time.Time, commentMessage *string, logMessage *string) {
 	dateDiff := int(inputDate.Sub(now()).Hours()/24) + 1
 	if dateDiff <= 0 {
 		*commentMessage = pastExpiryWarning
