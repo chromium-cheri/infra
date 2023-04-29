@@ -8,10 +8,11 @@ import (
 	"context"
 	"fmt"
 
-	vmlabapi "infra/libs/vmlab/api"
+	"go.chromium.org/luci/luciexe/build"
 
 	"infra/cros/cmd/cros_test_runner/internal/data"
 	"infra/cros/cmd/cros_test_runner/internal/interfaces"
+	vmlabapi "infra/libs/vmlab/api"
 )
 
 // DutVmReleaseCmd defines the step I/O of releasing a DUT VM on GCE.
@@ -19,6 +20,7 @@ type DutVmReleaseCmd struct {
 	*interfaces.SingleCmdByExecutor
 	// Deps
 	DutVm *vmlabapi.VmInstance
+	BuildState *build.State
 
 	// Updates
 	// Only reset DutTopology to nil
@@ -31,6 +33,10 @@ func (cmd *DutVmReleaseCmd) ExtractDependencies(
 
 	switch sk := ski.(type) {
 	case *data.HwTestStateKeeper:
+		if sk.BuildState == nil {
+			return fmt.Errorf("cmd %q missing dependency: BuildState", cmd.GetCommandType())
+		}
+		cmd.BuildState = sk.BuildState
 		if sk.DutVm == nil {
 			return fmt.Errorf("cmd %q missing dependency: DutVm", cmd.GetCommandType())
 		}
