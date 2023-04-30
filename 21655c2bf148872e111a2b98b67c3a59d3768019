@@ -87,6 +87,24 @@
       "parentUuid": "0cdbfe9c_02bdb8a0",
       "revId": "21655c2bf148872e111a2b98b67c3a59d3768019",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8499b52c_ed6728d5",
+        "filename": "go/src/infra/tools/result_adapter/skylab_test_runner.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-04-30T23:43:57Z",
+      "side": 1,
+      "message": "I see what you mean. IIRC, @jlcruz@google.com Jonathan plans to use `SKIP + expected\u003dFalse` to represent `NOSTATUS`, so he might want to re-use the `expected` field as well.\n\nKeep it as is for now and we could modify it later if necessary.",
+      "parentUuid": "1de7460b_d7eeaba2",
+      "revId": "21655c2bf148872e111a2b98b67c3a59d3768019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
