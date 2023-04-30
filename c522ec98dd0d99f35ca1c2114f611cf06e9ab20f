@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b74c0c0_b6b3b351",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-04-30T23:54:48Z",
+      "side": 1,
+      "message": "nit: indicate the `NOSTATUS` is specifically used in Testhaus?",
+      "range": {
+        "startLine": 34,
+        "startChar": 58,
+        "endLine": 34,
+        "endChar": 66
+      },
+      "revId": "c522ec98dd0d99f35ca1c2114f611cf06e9ab20f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8addb048_9ede8b36",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-04-30T23:54:48Z",
+      "side": 1,
+      "message": "nit: indicate this represents the `TEST_NA` status in Testhaus?",
+      "range": {
+        "startLine": 201,
+        "startChar": 2,
+        "endLine": 201,
+        "endChar": 33
+      },
+      "revId": "c522ec98dd0d99f35ca1c2114f611cf06e9ab20f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eed7026c_c6d72634",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-04-30T23:54:48Z",
+      "side": 1,
+      "message": "Is this the entire error message or just a prefix?",
+      "range": {
+        "startLine": 207,
+        "startChar": 19,
+        "endLine": 207,
+        "endChar": 35
+      },
+      "revId": "c522ec98dd0d99f35ca1c2114f611cf06e9ab20f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b033b3e_843003a9",
+        "filename": "go/src/infra/tools/result_adapter/tast_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-04-30T23:54:48Z",
+      "side": 1,
+      "message": "nit: use the const value defined in `tast.go`?",
+      "range": {
+        "startLine": 269,
+        "startChar": 26,
+        "endLine": 269,
+        "endChar": 44
+      },
+      "revId": "c522ec98dd0d99f35ca1c2114f611cf06e9ab20f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
