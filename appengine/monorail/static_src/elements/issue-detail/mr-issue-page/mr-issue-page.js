@@ -13,6 +13,7 @@ import '../mr-issue-details/mr-issue-details.js';
 import '../metadata/mr-metadata/mr-issue-metadata.js';
 import '../mr-launch-overview/mr-launch-overview.js';
 import {store, connectStore} from 'reducers/base.js';
+import {generateProjectIssueURL} from '../../../utils.js;'
 import * as issueV0 from 'reducers/issueV0.js';
 import * as projectV0 from 'reducers/projectV0.js';
 import * as userV0 from 'reducers/userV0.js';
@@ -222,7 +223,7 @@ export class MrIssuePage extends connectStore(LitElement) {
             This issue was moved to ${movedToRef.projectName}.
             <a
               class="new-location"
-              href="/p/${movedToRef.projectName}/issues/detail?id=${movedToRef.localId}"
+              href="${generateProjectIssueURL(movedToRef.projectName)}/detail?id=${movedToRef.localId}"
             >
               Go to issue</a>.
           </p>

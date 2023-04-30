@@ -12,6 +12,7 @@ import 'elements/chops/chops-button/chops-button.js';
 import 'elements/chops/chops-dialog/chops-dialog.js';
 import {SHARED_STYLES} from 'shared/shared-styles.js';
 import {prpcClient} from 'prpc-client-instance.js';
+import {generateProjectIssueURL} from '../../../../utils.js';
 
 export class MrMoveCopyIssue extends connectStore(LitElement) {
   /** @override */
@@ -118,7 +119,7 @@ export class MrMoveCopyIssue extends connectStore(LitElement) {
     }).then((response) => {
       const projectName = response.newIssueRef.projectName;
       const localId = response.newIssueRef.localId;
-      page(`/p/${projectName}/issues/detail?id=${localId}`);
+      page(`${generateProjectIssueURL(projectName)}/detail?id=${localId}`);
       this.cancel();
     }, (error) => {
       this._targetProjectError = error;

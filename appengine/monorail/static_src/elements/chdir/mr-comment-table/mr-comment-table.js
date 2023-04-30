@@ -5,7 +5,7 @@
 import {LitElement, html, css} from 'lit-element';
 import 'elements/framework/mr-comment-content/mr-comment-content.js';
 import 'elements/chops/chops-timestamp/chops-timestamp.js';
-
+import {generateProjectIssueURL} from '../../../utils.js';
 /**
  * `<mr-comment-table>`
  *
@@ -77,7 +77,7 @@ export class MrCommentTable extends LitElement {
                 ></mr-comment-content>
               </td>
               <td class="no-wrap">
-                <a href="/p/${comment.projectName}/issues/detail?id=${comment.localId}">
+                <a href="${generateProjectIssueURL(comment.projectName)}/detail?id=${comment.localId}">
                   Issue ${comment.localId}
                 </a>
               </td>

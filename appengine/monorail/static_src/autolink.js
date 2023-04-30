@@ -4,7 +4,7 @@
 
 'use strict';
 import {prpcClient} from 'prpc-client-instance.js';
-
+import {generateProjectIssueURL} from './utils.js';
 /* eslint-disable max-len */
 // When crbug links don't specify a project, the default project is Chromium.
 const CRBUG_DEFAULT_PROJECT = 'chromium';
@@ -328,7 +328,7 @@ function createIssueRefRun(projectName, localId, summary, isClosed, content,
   return {
     tag: 'a',
     css: isClosed ? 'strike-through' : '',
-    href: `/p/${projectName}/issues/detail?id=${localId}${commentId}`,
+    href: `${generateProjectIssueURL(projectName)}/detail?id=${localId}${commentId}`,
     title: summary || '',
     content: content,
   };

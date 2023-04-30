@@ -148,7 +148,7 @@ export class MrHeader extends connectStore(LitElement) {
         .queryParams=${this.queryParams}
         .issueEntryUrl=${this.issueEntryUrl}
       ></mr-keystrokes>
-      <a href="/p/${this.projectName}/issues/list" class="home-link">
+      <a href="${generateProjectIssueURL(this.projectName)}/list" class="home-link">
         ${this.projectThumbnailUrl ? html`
           <img
             class="project-logo"
@@ -339,9 +339,9 @@ export class MrHeader extends connectStore(LitElement) {
     const mayBeRedirectedToWizard = role === projectRoles.NONE;
     if (!this.userDisplayName || !config || !config.customIssueEntryUrl ||
         !mayBeRedirectedToWizard) {
-      return `/p/${this.projectName}/issues/entry`;
+      return `${generateProjectIssueURL(this.projectName)}/entry`;
     }
-
+    //TODO(monorail/12012) redirec to tracker once new chromium wizard is ready. 
     return `/p/${this.projectName}/issues/wizard`;
   }
 
@@ -366,7 +366,7 @@ export class MrHeader extends connectStore(LitElement) {
       items.push({text: 'My Projects', separator: true});
 
       projects.forEach((project) => {
-        items.push({text: project, url: `/p/${project}/issues/list`});
+        items.push({text: project, url: `${generateProjectIssueURL(project)}/list`});
       });
     }
 

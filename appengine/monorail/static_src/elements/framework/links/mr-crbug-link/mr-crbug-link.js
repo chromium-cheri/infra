@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 
 import {LitElement, html, css} from 'lit-element';
-
+import {generateProjectIssueURL} from '../../../../utils.js';
 /**
  * `<mr-crbug-link>`
  *
@@ -76,7 +76,7 @@ export class MrCrbugLink extends LitElement {
       return `https://crbug.com/${projectPart}${issue.localId}`;
     }
     const issueType = issue.approvalValues ? 'approval' : 'detail';
-    return `/p/${issue.projectName}/issues/${issueType}?id=${issue.localId}`;
+    return `${generateProjectIssueURL(issue.projectName)}/${issueType}?id=${issue.localId}`;
   }
 
   _getHost() {
