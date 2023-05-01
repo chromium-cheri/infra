@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf118064_1e38f276",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-01T00:51:17Z",
+      "side": 1,
+      "message": "Please trigger dry run when you request a review.",
+      "revId": "7d047b50cb9a5f021b11fc2da6f12756a3f4a80e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e89244e1_b8a136f5",
