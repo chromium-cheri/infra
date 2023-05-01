@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff32f6ce_f851ddb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524007
+      },
+      "writtenOn": "2023-05-01T15:58:18Z",
+      "side": 1,
+      "message": "I\u0027m not opposed to this, but is there a way to make build status more reliable instead? I\u0027d think it\u0027s a pretty big issue if our builds report \"started\" when they\u0027re complete and have failed...",
+      "revId": "327e390342f06000bed66e8bbc03092219d4e98c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
