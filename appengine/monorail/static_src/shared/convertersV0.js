@@ -17,6 +17,7 @@ import qs from 'qs';
 import {equalsIgnoreCase, capitalizeFirst} from './helpers.js';
 import {fromShortlink} from 'shared/federated.js';
 import {UserInputError} from 'shared/errors.js';
+import {generateProjectIssueURL} from '../shared/helpers.js';
 import './typedef.js';
 
 /**
@@ -529,7 +530,7 @@ export function issueRefToUrl(ref, queryParams = {}) {
     paramString = `&${qs.stringify(queryParamsCopy)}`;
   }
 
-  return `/p/${ref.projectName}/issues/detail?id=${ref.localId}${paramString}`;
+  return `${generateProjectIssueURL(ref.projectName, '/detail', queryParamsCopy)}`;
 }
 
 /**
