@@ -16,6 +16,24 @@
       "message": "I\u0027m not opposed to this, but is there a way to make build status more reliable instead? I\u0027d think it\u0027s a pretty big issue if our builds report \"started\" when they\u0027re complete and have failed...",
       "revId": "327e390342f06000bed66e8bbc03092219d4e98c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b1b34b8_d407455b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-05-01T16:07:51Z",
+      "side": 1,
+      "message": "This isn\u0027t build status, this is the checkpoint summary set in output properties: https://screenshot.googleplex.com/8puLeb7cFKW5uhF\n\nThere is no way around this if the build exits ungracefully, i.e. during instantaneous bot death",
+      "parentUuid": "ff32f6ce_f851ddb7",
+      "revId": "327e390342f06000bed66e8bbc03092219d4e98c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
