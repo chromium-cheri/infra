@@ -89,7 +89,6 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-	"runtime"
 	"strings"
 
 	bbpb "go.chromium.org/luci/buildbucket/proto"
@@ -129,26 +128,13 @@ func run(ctx context.Context, args []string, st *build.State, inputs *golangbuil
 
 	// Set up environment.
 	ctx = spec.setEnv(ctx)
-
-	// Fetch the main Go repository into goroot.
-	if spec.invokedSrc.project == "go" {
-		if err := fetchRepo(ctx, spec.invokedSrc, spec.goroot); err != nil {
-			return err
-		}
-	} else {
-		// We're fetching the Go repo for a subrepo build against a subrepo CL.
-		if err := fetchRepo(ctx, &sourceSpec{project: "go", branch: inputs.GoBranch}, spec.goroot); err != nil {
-			return err
-		}
+	ctx, err = spec.installDatastoreClient(ctx)
+	if err != nil {
+		return err
 	}
 
-	// Build Go.
-	//
-	// TODO(mknyszek): Support cross-compile-only modes, perhaps by having CompileGOOS
-	// and CompileGOARCH repeated fields in the input proto to identify what to build.
-	// TODO(mknyszek): Grab a prebuilt copy available.
-	// TODO(mknyszek): Upload the result of make.bash somewhere that downstream builders can find.
-	if err := runCommandAsStep(ctx, "make"+scriptExt(), spec.goScriptCmd(ctx, "make"+scriptExt()), false); err != nil {
+	// Get a built Go toolchain.
+	if err := getGo(ctx, spec); err != nil {
 		return err
 	}
 
@@ -175,15 +161,18 @@ func run(ctx context.Context, args []string, st *build.State, inputs *golangbuil
 		}
 	} else {
 		// Fetch the target repository into targetrepo.
+		var src *sourceSpec
 		if spec.invokedSrc.project == "go" {
-			if err := fetchRepo(ctx, &sourceSpec{project: inputs.Project, branch: mainBranch}, spec.subrepoDir); err != nil {
+			src, err = spec.sourceForBranch(ctx, inputs.Project, mainBranch)
+			if err != nil {
 				return err
 			}
 		} else {
 			// We're testing the tip of spec.inputs.Project against a Go commit.
-			if err := fetchRepo(ctx, spec.invokedSrc, spec.subrepoDir); err != nil {
-				return err
-			}
+			src = spec.invokedSrc
+		}
+		if err := fetchRepo(ctx, src, spec.subrepoDir); err != nil {
+			return err
 		}
 
 		// Test this specific subrepo.
@@ -214,6 +203,7 @@ infra/3pp/tools/git/${platform} version:2@2.39.2.chromium.11
 @Subdir bin
 infra/tools/bb/${platform} latest
 infra/tools/rdb/${platform} latest
+infra/tools/luci/cas/${platform} latest
 infra/tools/result_adapter/${platform} latest
 @Subdir go_bootstrap
 infra/3pp/tools/go/${platform} version:2@1.19.3
@@ -251,7 +241,7 @@ func installTools(ctx context.Context) (toolsRoot string, err error) {
 // scriptExt returns the extension to use for
 // GOROOT/src/{make,all} scripts on this GOOS.
 func scriptExt() string {
-	switch runtime.GOOS {
+	switch hostGOOS {
 	case "windows":
 		return ".bat"
 	case "plan9":
@@ -259,6 +249,60 @@ func scriptExt() string {
 	default:
 		return ".bash"
 	}
+}
+
+func getGo(ctx context.Context, spec *buildSpec) (err error) {
+	step, ctx := build.StartStep(ctx, "get go")
+	defer step.End(err)
+
+	// Figure out what Go we want.
+	var goSrc *sourceSpec
+	if spec.invokedSrc.project == "go" {
+		goSrc = spec.invokedSrc
+	} else {
+		// We're fetching the Go repo for a subrepo build against a subrepo CL.
+		goSrc, err = spec.sourceForBranch(ctx, "go", spec.inputs.GoBranch)
+		if err != nil {
+			return err
+		}
+	}
+	shouldUseCache := goSrc.commit != nil
+
+	// Check to see if we might have a prebuilt Go in CAS.
+	if shouldUseCache {
+		digest, err := checkForPrebuiltGo(ctx, goSrc.commit.Id)
+		if err != nil {
+			return err
+		}
+		if digest != "" {
+			// Try to fetch from CAS. Note this might fail if the digest is stale enough.
+			ok, err := fetchGoFromCAS(ctx, spec, digest, spec.goroot)
+			if err != nil {
+				return err
+			}
+			if ok {
+				return nil
+			}
+		}
+	}
+
+	// There was no prebuilt toolchain we could grab. Fetch Go and build it.
+
+	// Fetch the main Go repository into goroot.
+	if err := fetchRepo(ctx, goSrc, spec.goroot); err != nil {
+		return err
+	}
+
+	// Build Go.
+	if err := runCommandAsStep(ctx, "make"+scriptExt(), spec.goScriptCmd(ctx, "make"+scriptExt()), false); err != nil {
+		return err
+	}
+
+	// Upload to CAS.
+	if shouldUseCache {
+		return uploadGoToCAS(ctx, spec, goSrc.commit.Id, spec.goroot)
+	}
+	return nil
 }
 
 func triggerBuilders(ctx context.Context, spec *buildSpec) (err error) {
