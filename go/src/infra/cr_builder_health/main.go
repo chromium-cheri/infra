@@ -40,6 +40,7 @@ func main() {
 	authOpts := chromeinfra.DefaultAuthOptions()
 	authOpts.Scopes = []string{
 		auth.OAuthScopeEmail,
+		"https://www.googleapis.com/auth/bigquery",
 		"https://www.googleapis.com/auth/cloud-platform",
 	}
 
@@ -93,10 +94,11 @@ func main() {
 }
 
 func Run(ctx context.Context, input *healthpb.InputParams) error {
-	var err error
-	step, ctx := build.StartStep(ctx, "Hello world")
-	defer func() { step.End(err) }()
-	logging.Infof(ctx, "date is %+v", input.Date)
+	logging.Infof(ctx, "run (date is %+v)", input.Date)
+
+	if err := generate(ctx); err != nil {
+		return err
+	}
 
 	return nil
 }
@@ -106,7 +108,11 @@ func (r *luciexeGenerateRun) Run(a subcommands.Application, args []string, env s
 	input := healthpb.InputParams{}
 
 	build.Main(&input, nil, nil, func(ctx context.Context, userArgs []string, state *build.State) error {
-		return Run(ctx, &input)
+		input, err := r.generateRun.ParseFlags(ctx)
+		if err != nil {
+			return err
+		}
+		return Run(ctx, input)
 	})
 
 	return 0
@@ -137,7 +143,7 @@ func (r *generateRun) Run(a subcommands.Application, args []string, env subcomma
 	ctx := r.logCfg.Use(cli.GetContext(a, r, env))
 	input, err := r.ParseFlags(ctx)
 	if err != nil {
-		logging.Errorf(ctx, "Error parsing flags: %v", err)
+		logging.Errorf(ctx, "Error parsing flags -> %v", err)
 		return 1
 	}
 
