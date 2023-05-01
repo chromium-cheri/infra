@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1ac82ce_12fa7811",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2023-05-01T21:41:57Z",
+      "side": 1,
+      "message": "Could we replace this with http://b/279782705? Sorry for the churn",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 29
+      },
+      "revId": "4c03c874ba877c30be4855715f5f2d82f2b4898a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b29946e_408ccf97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2023-05-01T21:41:57Z",
+      "side": 1,
+      "message": "How do we test this?",
+      "revId": "4c03c874ba877c30be4855715f5f2d82f2b4898a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61b4fafd_777f0a1d",
+        "filename": "appengine/monorail/static_src/shared/helpers.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2023-05-01T21:41:57Z",
+      "side": 1,
+      "message": "Object?",
+      "range": {
+        "startLine": 222,
+        "startChar": 11,
+        "endLine": 222,
+        "endChar": 17
+      },
+      "revId": "4c03c874ba877c30be4855715f5f2d82f2b4898a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a630e10b_8c8effff",
+        "filename": "appengine/monorail/static_src/shared/helpers.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2023-05-01T21:41:57Z",
+      "side": 1,
+      "message": "Should this be `path`? Looking at https://en.wikipedia.org/wiki/Uniform_Resource_Identifier#Syntax",
+      "range": {
+        "startLine": 225,
+        "startChar": 53,
+        "endLine": 225,
+        "endChar": 59
+      },
+      "revId": "4c03c874ba877c30be4855715f5f2d82f2b4898a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
