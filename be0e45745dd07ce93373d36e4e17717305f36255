@@ -34,6 +34,24 @@
       "parentUuid": "89654cf3_a4dee92d",
       "revId": "be0e45745dd07ce93373d36e4e17717305f36255",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91cedb88_94e9389f",
+        "filename": "3pp/httpd/install_win.py",
+        "patchSetId": 35
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2023-05-01T17:03:59Z",
+      "side": 1,
+      "message": "I think we are behind the schedule now. Many test suites are already running on Win arm, but not blink_web/wpt_tests. I\u0027d prefer we get this in first, and make web tests working for win arm asap.\n\nAs for using standalone openssl, we are not doing this on linux/mac either. I am not sure if we can leave this as an improvement for future, and maybe 3pp team wants to work on that?",
+      "parentUuid": "00895ad1_0a4306c7",
+      "revId": "be0e45745dd07ce93373d36e4e17717305f36255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
