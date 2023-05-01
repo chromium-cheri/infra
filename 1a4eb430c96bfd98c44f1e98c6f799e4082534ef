@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b9f79db_a8306e84",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_update.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-05-01T21:41:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a152d045_b3bde856",
+      "revId": "1a4eb430c96bfd98c44f1e98c6f799e4082534ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61a25312_1410453d",
@@ -49,6 +67,30 @@
       "side": 1,
       "message": "\u003e ineffectual assignment to rows\n\nPlease fix.\n\nI don\u0027t think this will actually reset rows.\n\nI think it\u0027s fine to duplicate this part in generateRows, or make it a nested func inside generateRows (after L159).",
       "parentUuid": "66a44fa0_563e97f6",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 0
+      },
+      "revId": "1a4eb430c96bfd98c44f1e98c6f799e4082534ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d38410d7_e839bccd",
+        "filename": "go/src/infra/tools/dirmd/cli/updater/bq.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-05-01T21:41:32Z",
+      "side": 1,
+      "message": "sgtm, and done. I created a nested func instead.",
+      "parentUuid": "61a25312_1410453d",
       "range": {
         "startLine": 152,
         "startChar": 0,
