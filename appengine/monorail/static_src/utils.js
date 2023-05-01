@@ -10,8 +10,12 @@ const redirectProject = Object.freeze([]);
  * @param {string} projectName Name of the project.
  */
 export function generateProjectIssueURL(projectName) {
-  if (redirectProject.includes(projectName)) {
-      return 'https://bugs.chromium.org/p/' + projectName + '/issues';
+  const queryString = window.location.search
+  const urlParams = new URLSearchParams(queryString);
+  const noRedirect = urlParams.get('no_tracker_redirect') === 1
+  if (!noRedirect && redirectProject.includes(projectName)) {
+      return ('https://bugs.chromium.org/p/' 
+      + projectName + '/issues' + queryString);
   }
-  return '/p/' + projectName + '/issues';
+  return '/p/' + projectName + '/issues' + queryString;
 }
