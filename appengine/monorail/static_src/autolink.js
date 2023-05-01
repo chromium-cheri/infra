@@ -4,7 +4,6 @@
 
 'use strict';
 import {prpcClient} from 'prpc-client-instance.js';
-
 /* eslint-disable max-len */
 // When crbug links don't specify a project, the default project is Chromium.
 const CRBUG_DEFAULT_PROJECT = 'chromium';
@@ -325,6 +324,7 @@ function ReplaceRevisionRef(
 // Create custom textrun functions.
 function createIssueRefRun(projectName, localId, summary, isClosed, content,
     commentId) {
+  
   return {
     tag: 'a',
     css: isClosed ? 'strike-through' : '',
