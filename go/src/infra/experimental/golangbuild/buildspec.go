@@ -14,14 +14,20 @@ import (
 	"runtime"
 	"strings"
 
+	cloudDatastore "cloud.google.com/go/datastore"
+	"google.golang.org/api/option"
+
 	"go.chromium.org/luci/auth"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/api/gerrit"
+	"go.chromium.org/luci/common/errors"
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 	"go.chromium.org/luci/common/system/environ"
+	"go.chromium.org/luci/gae/impl/cloud"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
 	"go.chromium.org/luci/luciexe/build"
 	"go.chromium.org/luci/luciexe/build/cv"
+	sauth "go.chromium.org/luci/server/auth"
 )
 
 type buildSpec struct {
@@ -41,10 +47,10 @@ type buildSpec struct {
 
 func deriveBuildSpec(ctx context.Context, cwd, toolsRoot string, st *build.State, inputs *golangbuildpb.Inputs) (*buildSpec, error) {
 	authOpts := chromeinfra.SetDefaultAuthOptions(auth.Options{
-		Scopes: []string{
+		Scopes: append([]string{
 			"https://www.googleapis.com/auth/userinfo.email",
 			"https://www.googleapis.com/auth/gerritcodereview",
-		},
+		}, sauth.CloudOAuthScopes...),
 	})
 	authenticator := auth.NewAuthenticator(ctx, auth.SilentLogin, authOpts)
 
@@ -143,13 +149,57 @@ func (b *buildSpec) setEnv(ctx context.Context) context.Context {
 	// Use our tools before the system tools. Notably, use raw Git rather than the Chromium wrapper.
 	env.Set("PATH", fmt.Sprintf("%v%c%v", filepath.Join(b.toolsRoot, "bin"), os.PathListSeparator, env.Get("PATH")))
 
-	if runtime.GOOS == "windows" {
+	if b.targetGOOS() != hostGOOS {
+		env.Set("GOHOSTOS", hostGOOS)
+	}
+	if b.targetGOARCH() != hostGOARCH {
+		env.Set("GOHOSTARCH", hostGOARCH)
+	}
+	if hostGOOS == "windows" {
 		env.Set("GOBUILDEXIT", "1") // On Windows, emit exit codes from .bat scripts. See go.dev/issue/9799.
 		// TODO(heschi): select gcc32 for GOARCH=i386
 		env.Set("PATH", fmt.Sprintf("%v%c%v", env.Get("PATH"), os.PathListSeparator, filepath.Join(b.toolsRoot, "cc/windows/gcc64/bin")))
 	}
 	return env.SetInCtx(ctx)
 }
+
+const cloudProject = "golang-ci-luci"
+
+func (b *buildSpec) installDatastoreClient(ctx context.Context) (context.Context, error) {
+	// TODO(mknyszek): Enable auth only when not in a fake build.
+	ts, err := b.auth.TokenSource()
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to initialize the token source").Err()
+	}
+	client, err := cloudDatastore.NewClient(ctx, cloudProject, option.WithTokenSource(ts))
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to instantiate the datastore client").Err()
+	}
+	cfg := &cloud.ConfigLite{
+		ProjectID: cloudProject,
+		DS:        client,
+	}
+	return cfg.Use(ctx), nil
+}
+
+func (b *buildSpec) targetGOOS() string {
+	if goos, ok := b.inputs.Env["GOOS"]; ok {
+		return goos
+	}
+	return hostGOOS
+}
+
+func (b *buildSpec) targetGOARCH() string {
+	if goarch, ok := b.inputs.Env["GOARCH"]; ok {
+		return goarch
+	}
+	return hostGOARCH
+}
+
+const (
+	hostGOOS   = runtime.GOOS
+	hostGOARCH = runtime.GOARCH
+)
 
 func (b *buildSpec) toolPath(tool string) string {
 	return filepath.Join(b.toolsRoot, "bin", tool)
