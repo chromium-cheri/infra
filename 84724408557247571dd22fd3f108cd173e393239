@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29a75a30_f4c01721",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2023-05-01T21:48:08Z",
+      "side": 1,
+      "message": "Can we link to the tracking issue in buganizer?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 25
+      },
+      "revId": "84724408557247571dd22fd3f108cd173e393239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d11d9ee7_a3c72622",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2023-05-01T21:48:08Z",
+      "side": 1,
+      "message": "Given the number of changes across files, do all of our karma tests still pass?",
+      "revId": "84724408557247571dd22fd3f108cd173e393239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
