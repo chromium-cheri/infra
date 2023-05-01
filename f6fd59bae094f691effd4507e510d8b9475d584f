@@ -194,6 +194,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4cb60ae1_469b0715",
+        "filename": "go/src/infra/build/siso/build/run_remote.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-05-01T05:18:37Z",
+      "side": 1,
+      "message": "Could you write that summary in CL description too?",
+      "parentUuid": "69feb3ef_98a32760",
+      "range": {
+        "startLine": 18,
+        "startChar": 18,
+        "endLine": 18,
+        "endChar": 27
+      },
+      "revId": "f6fd59bae094f691effd4507e510d8b9475d584f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5beed8ca_5e993303",
         "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
         "patchSetId": 2
