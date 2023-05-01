@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40f7b4a6_c5e454e4",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-05-01T14:18:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa3e0d09_aedeca05",
+      "revId": "edde214afcb244873859d4cf49367782bc51bb14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c23397b_1c9c2f56",
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "Sorry to mix up the code. I\u0027m trying to separate the CL",
       "parentUuid": "5c23397b_1c9c2f56",
+      "revId": "edde214afcb244873859d4cf49367782bc51bb14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3caed26d_01866d92",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-05-01T14:18:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14f5a305_2a888a35",
       "revId": "edde214afcb244873859d4cf49367782bc51bb14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
