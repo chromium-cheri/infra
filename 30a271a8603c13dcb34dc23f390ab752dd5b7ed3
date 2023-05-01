@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c561536f_13a13588",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/Navbar.module.css",
+        "patchSetId": 23
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-05-01T22:35:31Z",
+      "side": 1,
+      "message": "Spacing issues.",
+      "revId": "30a271a8603c13dcb34dc23f390ab752dd5b7ed3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8c859dde_8f821fa4",
         "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesTable.test.tsx",
         "patchSetId": 23
