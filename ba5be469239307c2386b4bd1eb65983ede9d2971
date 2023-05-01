@@ -33,6 +33,23 @@
       "message": "+chanli@ - try builders failing since resultsink changes need to land first.",
       "revId": "ba5be469239307c2386b4bd1eb65983ede9d2971",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b239ffd2_5224f64d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-05-01T17:24:43Z",
+      "side": 1,
+      "message": "fyi submitted: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4472948",
+      "revId": "ba5be469239307c2386b4bd1eb65983ede9d2971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
