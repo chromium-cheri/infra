@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f994540a_2cc496f2",
+        "filename": "appengine/monorail/redirect.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2023-05-01T21:37:10Z",
+      "side": 1,
+      "message": "```suggestion\nHandles traffic redirection before hitting main monorail app.\n```",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 63
+      },
+      "revId": "b3a66618d72f66195c399a53f7841673ba1d3426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d37ea8e0_2d65fe6d",
+        "filename": "appengine/monorail/redirect.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2023-05-01T21:37:10Z",
+      "side": 1,
+      "message": "Does the parameter have to equal \u00271\u0027 or can it just be present?",
+      "range": {
+        "startLine": 36,
+        "startChar": 18,
+        "endLine": 36,
+        "endChar": 23
+      },
+      "revId": "b3a66618d72f66195c399a53f7841673ba1d3426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "015ff832_59eab79e",
+        "filename": "appengine/monorail/redirect.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2023-05-01T21:37:10Z",
+      "side": 1,
+      "message": "Given that this appears to be a placeholder, could we simplify this with something like:\n```suggestion\n    # TODO(crbug.com/????): Add project redirect logic\n    flask.abort(404)\n\n```",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 0
+      },
+      "revId": "b3a66618d72f66195c399a53f7841673ba1d3426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
