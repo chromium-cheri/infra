@@ -16,6 +16,24 @@
       "message": "Is it possible to utilize the existing openssl 3pp package ( https://source.chromium.org/chromium/infra/infra/+/main:3pp/openssl/3pp.pb ) instead of building it again separately for httpd?\n\nWe recently got the openssl package to compile on all platforms including all architectures of Windows.",
       "revId": "be0e45745dd07ce93373d36e4e17717305f36255",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00895ad1_0a4306c7",
+        "filename": "3pp/httpd/install_win.py",
+        "patchSetId": 35
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1549552
+      },
+      "writtenOn": "2023-05-01T16:15:55Z",
+      "side": 1,
+      "message": "I did try this at first, but the problem with using static_libs for this is that deps_prefix has the following directories\n`bin\ninclude\nlib`\n\nhowever we would need to re-organize the output to have it in a particular way inside httpd/srclib/openssl. So it definitely \"can\" be done, but I think it would be easier to just build it since most of the references to openssl library are hardcoded in the makefile.",
+      "parentUuid": "89654cf3_a4dee92d",
+      "revId": "be0e45745dd07ce93373d36e4e17717305f36255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
