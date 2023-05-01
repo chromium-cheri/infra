@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f16a1939_7c62e2b3",
+        "filename": "go/src/infra/cmd/drone-agent/signal.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-05-01T21:26:44Z",
+      "side": 0,
+      "message": "Old build gate syntax, the autofixer added the new one above when it was introduced.",
+      "revId": "ccc8a94e31a7b5240a6083ca8c5deb7bb5b1237b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
