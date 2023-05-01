@@ -14,6 +14,7 @@ import 'elements/framework/mr-keystrokes/mr-keystrokes.js';
 import '../mr-dropdown/mr-dropdown.js';
 import '../mr-dropdown/mr-account-dropdown.js';
 import './mr-search-bar.js';
+import {generateProjectIssueURL} from '../../../utils.js';
 
 import {SHARED_STYLES} from 'shared/shared-styles.js';
 
@@ -374,7 +375,7 @@ export class MrHeader extends connectStore(LitElement) {
       items.push({text: 'Starred Projects', separator: true});
 
       starredProjects.forEach((project) => {
-        items.push({text: project, url: `/p/${project}/issues/list`});
+        items.push({text: project, url: `${generateProjectIssueURL(project)}/list`});
       });
     }
 
