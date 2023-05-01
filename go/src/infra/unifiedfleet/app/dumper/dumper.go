@@ -105,6 +105,12 @@ var Jobs = []*cron.CronTab{
 		TrigType: cron.EVERY,
 		Job:      syncDeviceConfigs,
 	},
+	{
+		Name:     util.CronJobNames["indexAssets"],
+		Time:     2 * 365 * 24 * time.Hour, // when I'm gone carry on, don't mourn
+		TrigType: cron.EVERY,
+		Job:      indexAssets,
+	},
 }
 
 // InitServer initializes a cron server.
