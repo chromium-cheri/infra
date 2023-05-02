@@ -46,6 +46,30 @@
       },
       "revId": "7dd096d37d59297c584c5f433b23f11d69f16aed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a9599af_d55287fa",
+        "filename": "go/src/infra/libs/skylab/common/heuristics/heuristics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-05-02T23:20:35Z",
+      "side": 1,
+      "message": "Looks good. Could you not make it a repeated field and then add chunks to it?",
+      "parentUuid": "6d1f02fb_0b37b440",
+      "range": {
+        "startLine": 97,
+        "startChar": 15,
+        "endLine": 97,
+        "endChar": 31
+      },
+      "revId": "7dd096d37d59297c584c5f433b23f11d69f16aed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
