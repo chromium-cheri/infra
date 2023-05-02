@@ -16,6 +16,24 @@
       "message": "er... wait that doesn\u0027t sound right. Are you sure? Do you have a link to what you\u0027re seeing?\n\nIt\u0027s fine to add these for running locally (`luci-auth context -- cmd` also works though)",
       "revId": "12dae37f17ae5da0b41d8f5df4e5bb1e5446d5cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc1384d0_cfdb0e57",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-02T23:43:25Z",
+      "side": 1,
+      "message": "(discussed offline).\n\nYou\u0027re right. Let\u0027s add em anyway.",
+      "parentUuid": "8618afd4_3d133a06",
+      "revId": "12dae37f17ae5da0b41d8f5df4e5bb1e5446d5cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
