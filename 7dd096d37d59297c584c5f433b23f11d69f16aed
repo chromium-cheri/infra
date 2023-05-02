@@ -22,6 +22,30 @@
       },
       "revId": "7dd096d37d59297c584c5f433b23f11d69f16aed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d1f02fb_0b37b440",
+        "filename": "go/src/infra/libs/skylab/common/heuristics/heuristics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-05-02T23:18:32Z",
+      "side": 1,
+      "message": "1400 characters is the maximum we can store in datastore reliably. See b:267100941 for details.\n\nI am thinking, I don\u0027t want to take the first 1400-3 (3 for \u0027...\u0027) characters or the last 1400-3 (3 for \u0027...\u0027) characters, but the last few characters tend to be more informative than the first few, so I\u0027m truncating in the middle and allocating 20% of the characters for the prefix.",
+      "parentUuid": "8b20ec11_0d1a3986",
+      "range": {
+        "startLine": 97,
+        "startChar": 15,
+        "endLine": 97,
+        "endChar": 31
+      },
+      "revId": "7dd096d37d59297c584c5f433b23f11d69f16aed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
