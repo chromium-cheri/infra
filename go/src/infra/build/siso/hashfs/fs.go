@@ -150,7 +150,9 @@ func (hfs *HashFS) Stat(ctx context.Context, root, fname string) (*FileInfo, err
 		return nil, err
 	}
 	e.init(ctx, fname, hfs.IOMetrics)
-	clog.Infof(ctx, "stat new entry %s %s", fname, e)
+	if log.V(1) {
+		clog.Infof(ctx, "stat new entry %s %s", fname, e)
+	}
 	if err := e.getError(); err != nil {
 		return nil, err
 	}
@@ -510,7 +512,9 @@ func (hfs *HashFS) Entries(ctx context.Context, root string, inputs []string) ([
 			continue
 		}
 		e = newLocalEntry()
-		clog.Infof(ctx, "tree new entry %s", fname)
+		if log.V(1) {
+			clog.Infof(ctx, "tree new entry %s", fname)
+		}
 		if err := hfs.directory.store(ctx, fname, e); err != nil {
 			return nil, err
 		}
@@ -811,7 +815,9 @@ func (e *entry) init(ctx context.Context, fname string, m *iometrics.IOMetrics) 
 	fi, err := os.Lstat(fname)
 	m.OpsDone(err)
 	if errors.Is(err, fs.ErrNotExist) {
-		clog.Infof(ctx, "not exist %s", fname)
+		if log.V(1) {
+			clog.Infof(ctx, "not exist %s", fname)
+		}
 		e.setError(err)
 		return
 	}
