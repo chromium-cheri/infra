@@ -6,7 +6,9 @@ package heuristics
 
 import (
 	"fmt"
+	"strings"
 	"testing"
+	"testing/quick"
 
 	"github.com/google/go-cmp/cmp"
 )
@@ -235,6 +237,74 @@ func TestNormalizeBotNameToDeviceName(t *testing.T) {
 			gotCorrectedHostname := NormalizeBotNameToDeviceName(tt.startingHostname)
 			if tt.wantCorrectedHostname != gotCorrectedHostname {
 				t.Errorf("unexpected error: wanted '%s', got '%s'", tt.wantCorrectedHostname, gotCorrectedHostname)
+			}
+		})
+	}
+}
+
+func TestRuncateErrorStringSmokeTest(t *testing.T) {
+	t.Parallel()
+
+	const truncatedString = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA...AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+	cases := []struct {
+		name   string
+		input  string
+		output string
+	}{
+		{
+			name:   "empty string",
+			input:  "",
+			output: "",
+		},
+		{
+			name:   "singleton string",
+			input:  "A",
+			output: "A",
+		},
+		{
+			name:   "singleton string",
+			input:  strings.Repeat("A", 1400),
+			output: truncatedString,
+		},
+	}
+
+	for _, tt := range cases {
+		tt := tt
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			expected := tt.output
+			actual := TruncateErrorString(tt.input)
+			if diff := cmp.Diff(expected, actual); diff != "" {
+				t.Errorf("unexpected diff (-want +got): %s", diff)
+			}
+		})
+	}
+}
+
+// TestTruncateErrorStringAlwaysShort tests that the string in question always has a length shorter than 1400 characters.
+func TestTruncateErrorStringAlwaysShort(t *testing.T) {
+	t.Parallel()
+
+	cases := []string{
+		"",
+		"A",
+		strings.Repeat("A", 100),
+		strings.Repeat("A", 1000),
+		strings.Repeat("A", 10000),
+	}
+
+	for _, tt := range cases {
+		tt := tt
+		t.Run(fmt.Sprintf("prefix of length %d", len(tt)), func(t *testing.T) {
+			t.Parallel()
+
+			alwaysUTF8 := func(msg string) bool {
+				return len(TruncateErrorString(msg)) < 1400
+			}
+
+			if err := quick.Check(alwaysUTF8, nil); err != nil {
+				t.Errorf("unexpected error: %s", err)
 			}
 		})
 	}
