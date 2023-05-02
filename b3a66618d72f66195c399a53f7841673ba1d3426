@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ca793ea_e7957227",
+        "filename": "appengine/monorail/redirect.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-05-02T02:02:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f994540a_2cc496f2",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 63
+      },
+      "revId": "b3a66618d72f66195c399a53f7841673ba1d3426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d37ea8e0_2d65fe6d",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d4dec21_b5e90fd1",
+        "filename": "appengine/monorail/redirect.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-05-02T02:02:00Z",
+      "side": 1,
+      "message": "will have a equal \u00271\u0027",
+      "parentUuid": "d37ea8e0_2d65fe6d",
+      "range": {
+        "startLine": 36,
+        "startChar": 18,
+        "endLine": 36,
+        "endChar": 23
+      },
+      "revId": "b3a66618d72f66195c399a53f7841673ba1d3426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "015ff832_59eab79e",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-05-01T21:37:10Z",
       "side": 1,
       "message": "Given that this appears to be a placeholder, could we simplify this with something like:\n```suggestion\n    # TODO(crbug.com/????): Add project redirect logic\n    flask.abort(404)\n\n```",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 0
+      },
+      "revId": "b3a66618d72f66195c399a53f7841673ba1d3426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b26a9e4_06b226d2",
+        "filename": "appengine/monorail/redirect.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-05-02T02:02:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "015ff832_59eab79e",
       "range": {
         "startLine": 41,
         "startChar": 4,
