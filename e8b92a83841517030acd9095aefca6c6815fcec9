@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95be5616_4f5e1945",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-05-02T19:54:34Z",
+      "side": 1,
+      "message": "Thanks. It makes sense and I didn\u0027t see problems from reading the code. I left some minor inline comments.",
+      "revId": "e8b92a83841517030acd9095aefca6c6815fcec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dab472f2_3c81feb7",
+        "filename": "go/src/infra/experimental/golangbuild/fetch.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-05-02T19:54:34Z",
+      "side": 1,
+      "message": "(nit) Since fetching by branch name is no longer supported, update this part of the doc slightly?\n\nOptionally, if you think it\u0027s worth making more changes here now, it seems possible to simplify by combining \u0027rebase bool\u0027 and \u0027branch string\u0027 fields into a single \"rebaseCLOntoBranch string\" whose non-zero value means to rebase the CL onto said branch. That seems to be only way it\u0027s still used.",
+      "range": {
+        "startLine": 36,
+        "startChar": 37,
+        "endLine": 36,
+        "endChar": 45
+      },
+      "revId": "e8b92a83841517030acd9095aefca6c6815fcec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa5dc3b9_784509de",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-05-02T19:54:34Z",
+      "side": 1,
+      "message": "(minor) It might be helpful to add a one-line comment above this line, similar to how how line 171 has \"// We\u0027re testing the tip of ...\", that states a high level description of this path (and how it differs from the else case).",
+      "revId": "e8b92a83841517030acd9095aefca6c6815fcec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed3aa520_104a909b",
+        "filename": "go/src/infra/experimental/golangbuild/prebuilt_go.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-05-02T19:54:34Z",
+      "side": 1,
+      "message": "(nit) This phrasing may be slightly confusing given the file does get closed when the function returns via `defer jsonDump.Close()`. Maybe just drop this part since \"we\u0027ll be able to read from it after\" gives enough of an explanation why defer and not close right away.",
+      "range": {
+        "startLine": 80,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 25
+      },
+      "revId": "e8b92a83841517030acd9095aefca6c6815fcec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5496be44_33eda893",
+        "filename": "go/src/infra/experimental/golangbuild/prebuilt_go.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-05-02T19:54:34Z",
+      "side": 1,
+      "message": "(nit) Might be useful to add a comment here note this is the \"no prebuilt toolchain we could grab\" case, just to give it a bit more visibility.",
+      "revId": "e8b92a83841517030acd9095aefca6c6815fcec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bbf1aee_51de27fc",
+        "filename": "go/src/infra/experimental/golangbuild/prebuilt_go.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-05-02T19:54:34Z",
+      "side": 1,
+      "message": "If this continues to be used only in one place, you could consider just inlining it there.",
+      "revId": "e8b92a83841517030acd9095aefca6c6815fcec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
