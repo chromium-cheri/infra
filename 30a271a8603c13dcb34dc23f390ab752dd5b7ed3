@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "447197f8_aa078d2f",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/Navbar.module.css",
+        "patchSetId": 23
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-02T16:56:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e543bbb8_12a74770",
+      "revId": "30a271a8603c13dcb34dc23f390ab752dd5b7ed3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c561536f_13a13588",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-05-01T22:35:31Z",
       "side": 1,
       "message": "Spacing issues.",
+      "revId": "30a271a8603c13dcb34dc23f390ab752dd5b7ed3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fae193e0_8c32ad03",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/Navbar.module.css",
+        "patchSetId": 23
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-02T16:56:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c561536f_13a13588",
       "revId": "30a271a8603c13dcb34dc23f390ab752dd5b7ed3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a64956d_a981f4c4",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesTable.test.tsx",
+        "patchSetId": 23
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-02T16:56:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c859dde_8f821fa4",
+      "revId": "30a271a8603c13dcb34dc23f390ab752dd5b7ed3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abdd06f4_dbb0140b",
@@ -82,6 +136,24 @@
       "writtenOn": "2023-05-01T22:34:56Z",
       "side": 1,
       "message": "I\u0027m surprised this is needed?",
+      "revId": "30a271a8603c13dcb34dc23f390ab752dd5b7ed3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28158dae_2a1f14f6",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesTable.tsx",
+        "patchSetId": 23
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-02T16:56:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abdd06f4_dbb0140b",
       "revId": "30a271a8603c13dcb34dc23f390ab752dd5b7ed3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
