@@ -81,6 +81,30 @@
       },
       "revId": "c9abc5826d2aae5eabe2e5d41d384364232d8253",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64a8a7ae_26f6d45d",
+        "filename": "go/src/infra/cros/cmd/try/try/release_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1549273
+      },
+      "writtenOn": "2023-05-02T02:53:22Z",
+      "side": 1,
+      "message": "I need two fields, the RelatedChanges to pass to the MockClient and the expected patches that should be generated during the function call. The new change to runTestConfig is cleaner",
+      "parentUuid": "8a904d08_574e0154",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 1
+      },
+      "revId": "c9abc5826d2aae5eabe2e5d41d384364232d8253",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
