@@ -329,6 +329,32 @@ class IssueBulkEdit(servlet.Servlet):
             issue for issue in editable_issues
             if not permissions.GetRestrictions(issue)]
 
+      # Check that we can modify issues we want to block with.
+      if post_data.get('blocked_on') or post_data.get('blocking'):
+        all_block_text = post_data.get('blocked_on') + ',' + post_data.get(
+            'blocking')
+        all_block = list(all_block_text.split(','))
+        for block in all_block:
+          if not block:
+            continue
+          block_project_name, block_iid = tracker_bizobj.ParseIssueRef(block)
+          block_project = self.services.project.GetProjectByName(
+              mr.cnxn, block_project_name)
+          block_project_perms = permissions.GetPermissions(
+              mr.auth.user_pb, mr.auth.effective_ids, block_project)
+          block_issue = self.services.issue.GetIssueByLocalID(
+              mr.cnxn, block_project.project_id, block_iid, use_cache=False)
+          config = self.services.config.GetProjectConfig(
+              mr.cnxn, block_project.project_id)
+          granted_perms = tracker_bizobj.GetGrantedPerms(
+              block_issue, mr.auth.effective_ids, config)
+          if not permissions.CanEditIssue(mr.auth.effective_ids,
+                                          block_project_perms, block_project,
+                                          block_issue, granted_perms):
+            mr.errors.merge_into_id = 'Target issue %s cannot be modified' % (
+                block_iid)
+            break
+
       # If 'Duplicate' status is specified ensure there are no permission issues
       # with the issue we want to merge with.
       if post_data.get('merge_into'):
@@ -337,9 +363,17 @@ class IssueBulkEdit(servlet.Servlet):
               mr.cnxn, self.services, mr.project_name, post_data, parsed.status,
               config, issue, mr.errors)
           if merge_into_issue:
-            merge_allowed = tracker_helpers.IsMergeAllowed(
-                merge_into_issue, mr, self.services)
-            if not merge_allowed:
+            merge_project = self.services.project.GetProjectByName(
+                mr.cnxn, issue.project_name)
+            merge_project_perms = permissions.GetPermissions(
+                mr.auth.user_pb, mr.auth.effective_ids, merge_project)
+            config = self.services.config.GetProjectConfig(
+                mr.cnxn, merge_project.project_id)
+            granted_perms = tracker_bizobj.GetGrantedPerms(
+                merge_into_issue, mr.auth.effective_ids, config)
+            if not permissions.CanEditIssue(mr.auth.effective_ids,
+                                            merge_project_perms, merge_project,
+                                            issue, granted_perms):
               mr.errors.merge_into_id = 'Target issue %s cannot be modified' % (
                                             merge_into_issue.local_id)
               break
