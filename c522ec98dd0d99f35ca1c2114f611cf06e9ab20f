@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69a6e634_ba10d5f5",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-05-02T21:19:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b74c0c0_b6b3b351",
+      "range": {
+        "startLine": 34,
+        "startChar": 58,
+        "endLine": 34,
+        "endChar": 66
+      },
+      "revId": "c522ec98dd0d99f35ca1c2114f611cf06e9ab20f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8addb048_9ede8b36",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-30T23:54:48Z",
       "side": 1,
       "message": "nit: indicate this represents the `TEST_NA` status in Testhaus?",
+      "range": {
+        "startLine": 201,
+        "startChar": 2,
+        "endLine": 201,
+        "endChar": 33
+      },
+      "revId": "c522ec98dd0d99f35ca1c2114f611cf06e9ab20f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bd889d8_7ca0e133",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-05-02T21:19:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8addb048_9ede8b36",
       "range": {
         "startLine": 201,
         "startChar": 2,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc429776_fa91aff2",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-05-02T21:19:41Z",
+      "side": 1,
+      "message": "It could appear in the middle of the string too, thanks!",
+      "parentUuid": "eed7026c_c6d72634",
+      "range": {
+        "startLine": 207,
+        "startChar": 19,
+        "endLine": 207,
+        "endChar": 35
+      },
+      "revId": "c522ec98dd0d99f35ca1c2114f611cf06e9ab20f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b033b3e_843003a9",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-04-30T23:54:48Z",
       "side": 1,
       "message": "nit: use the const value defined in `tast.go`?",
+      "range": {
+        "startLine": 269,
+        "startChar": 26,
+        "endLine": 269,
+        "endChar": 44
+      },
+      "revId": "c522ec98dd0d99f35ca1c2114f611cf06e9ab20f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0e072b5_04089e9e",
+        "filename": "go/src/infra/tools/result_adapter/tast_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-05-02T21:19:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b033b3e_843003a9",
       "range": {
         "startLine": 269,
         "startChar": 26,
