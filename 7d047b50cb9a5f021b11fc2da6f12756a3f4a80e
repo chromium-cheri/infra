@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b8b9072d_0f325573",
+        "filename": "go/src/infra/build/siso/build/run_remote.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-02T06:49:33Z",
+      "side": 1,
+      "message": "var err error",
+      "revId": "7d047b50cb9a5f021b11fc2da6f12756a3f4a80e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "75bd7805_0002768c",
         "filename": "go/src/infra/build/siso/build/run_remote.go",
         "patchSetId": 4
@@ -37,6 +54,57 @@
         "endLine": 24,
         "endChar": 24
       },
+      "revId": "7d047b50cb9a5f021b11fc2da6f12756a3f4a80e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dba335b_58eceab0",
+        "filename": "go/src/infra/build/siso/build/run_remote.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-02T06:49:33Z",
+      "side": 1,
+      "message": "don\u0027t use panic",
+      "revId": "7d047b50cb9a5f021b11fc2da6f12756a3f4a80e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a2a7733_e429af87",
+        "filename": "go/src/infra/build/siso/build/run_remote.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-02T06:49:33Z",
+      "side": 1,
+      "message": "no else?\n\nprefer less indent for normal flow\n\nif experiments.Enabled(..) {\n  ..\n  return err\n}\nerr \u003d",
+      "revId": "7d047b50cb9a5f021b11fc2da6f12756a3f4a80e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fbe11e7_24bbccbd",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/dial_windows.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-02T06:49:33Z",
+      "side": 1,
+      "message": "no need to use MaxCallRecvMsgSize ?",
       "revId": "7d047b50cb9a5f021b11fc2da6f12756a3f4a80e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
