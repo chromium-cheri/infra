@@ -11,8 +11,6 @@ import (
 	"strings"
 
 	"go.chromium.org/luci/common/errors"
-
-	"infra/libs/skylab/common/heuristics"
 )
 
 // SwarmingBotProvider is the host that runs a swarming bot, e.g. GCE or Drone.
@@ -34,6 +32,8 @@ const (
 	BotProviderUnknown SwarmingBotProvider = "Unknown"
 )
 
+var HwSwarmingBotIdPrefixes = []string{"crossk-", "cros-", "chrome-perf-"}
+
 // GetHostIp returns the IP address that is accessible from outside the host
 func GetHostIp() (string, error) {
 	cmd := exec.Command("hostname", "-I")
@@ -50,7 +50,7 @@ func GetHostIp() (string, error) {
 // GetBotProvider detects the SwarmingBotProvider by examining env variable.
 func GetBotProvider() SwarmingBotProvider {
 	if lookup, found := os.LookupEnv(swarmingBotIdEnvName); found {
-		for _, p := range heuristics.HwSwarmingBotIdPrefixes {
+		for _, p := range HwSwarmingBotIdPrefixes {
 			if strings.HasPrefix(lookup, p) {
 				return BotProviderDrone
 			}
