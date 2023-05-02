@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1e94453_4d944f0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-05-02T14:24:58Z",
+      "side": 1,
+      "message": "LGTM but please address comments",
+      "revId": "f7340ba6a69b12e18841d4a3263690b7a0a162c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02d79dd9_4437f376",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-05-02T14:24:58Z",
+      "side": 1,
+      "message": "(no need to make this change, offering suggestion for future work)\n\none improvement that could be made was removing the dependency on `utils.RetrySSHConnect` in this function. this is because we test `RetrySSHConnect` separately, so to unit test `RunCommandOnIP` we could set up a fake SSH connection so that we are only testing the logic in this function\n\nthere are a few ways to do that. one way would be adding another field to `DUTServicesImpl`, `sshClientGenerator`. in the production code, you can pass in `utils.RetrySSHConnect`. in test code, you could pass in `fakeClientGenerator`, which creates a client that does whatever you want it to, which would be helpful for testing all lines of your code.\n\nyou may also need to tweak some code to use interfaces instead of specific types, but that should not be a huge change\n\ni dont think its worth doing for this change, as the tests you added are good and this would be a big reshuffle, but worth keeping the idea in mind in general",
+      "revId": "f7340ba6a69b12e18841d4a3263690b7a0a162c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28ee6429_cead0d66",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-05-02T14:24:58Z",
+      "side": 1,
+      "message": "this function is testing code in `utils.go`. please move it `go/src/infra/cros/satlab/satlabrpcserver/utils/utils_test.go`",
+      "revId": "f7340ba6a69b12e18841d4a3263690b7a0a162c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8f66fc9_8e0635e8",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-05-02T14:24:58Z",
+      "side": 1,
+      "message": "this function is testing code in `utils.go`. please move it `go/src/infra/cros/satlab/satlabrpcserver/utils/utils_test.go`",
+      "revId": "f7340ba6a69b12e18841d4a3263690b7a0a162c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3df116d_f6bf3763",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-05-02T14:24:58Z",
+      "side": 1,
+      "message": "nit- maybe add a comment indicating this is the important line (setting timeout to one millisecond). it took me a bit to understand this test case",
+      "revId": "f7340ba6a69b12e18841d4a3263690b7a0a162c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e65d7db_1cacd69c",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-05-02T14:24:58Z",
+      "side": 1,
+      "message": "lets test `RunCommandOnIPs` as well\n\nin general, try to test every public function (within reason)",
+      "revId": "f7340ba6a69b12e18841d4a3263690b7a0a162c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8daa771_636cc87b",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-05-02T14:24:58Z",
+      "side": 1,
+      "message": "lets compare the entire `SSHResult` object",
+      "revId": "f7340ba6a69b12e18841d4a3263690b7a0a162c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
