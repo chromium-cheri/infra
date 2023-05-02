@@ -70,6 +70,30 @@
       },
       "revId": "7dd096d37d59297c584c5f433b23f11d69f16aed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f00df2e0_c6b76015",
+        "filename": "go/src/infra/libs/skylab/common/heuristics/heuristics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-05-02T23:21:38Z",
+      "side": 1,
+      "message": "I ... could, BUT datastore is the only thing with this limitation. BigQuery does not have this limitation.\n\nAnd for BigQuery, it would be inconvenient to break up the string just to handle a datastore limitation.",
+      "parentUuid": "8a9599af_d55287fa",
+      "range": {
+        "startLine": 97,
+        "startChar": 15,
+        "endLine": 97,
+        "endChar": 31
+      },
+      "revId": "7dd096d37d59297c584c5f433b23f11d69f16aed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
