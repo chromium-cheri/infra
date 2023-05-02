@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e348b1b_0aeb00a4",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-05-02T09:11:43Z",
+      "side": 1,
+      "message": "Sorry about separate the CL",
+      "parentUuid": "7fd7b71c_e77a51cb",
+      "revId": "e301689ae2d6840654ddf67ec268ad05e9646b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fcc214b_74d79b99",
