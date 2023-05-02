@@ -75,10 +75,15 @@ func updatePeripheralWifiStateExec(ctx context.Context, info *execs.ExecInfo) er
 	return nil
 }
 
+func identifyTestAP(ctx context.Context, info *execs.ExecInfo) {
+
+}
+
 func init() {
 	execs.Register("wifirouter_state_broken", setStateBrokenExec)
 	execs.Register("wifirouter_state_working", setStateWorkingExec)
 	execs.Register("is_wifirouter_board_model_matching", matchWifirouterBoardAndModelExec)
 	execs.Register("wifi_router_host_present", wifirouterPresentExec)
 	execs.Register("update_peripheral_wifi_state", updatePeripheralWifiStateExec)
+	//execs.Register("identify_wifirouter", identifyTestAP)
 }
