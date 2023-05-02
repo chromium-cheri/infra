@@ -83,6 +83,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34744399_e328bd3a",
+        "filename": "go/src/infra/experimental/golangbuild/prebuilt_go.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-05-02T21:24:10Z",
+      "side": 1,
+      "message": "FWIW, I don\u0027t understand what this means. Where would the directory get baked in?",
+      "range": {
+        "startLine": 90,
+        "startChar": 4,
+        "endLine": 90,
+        "endChar": 16
+      },
+      "revId": "e8b92a83841517030acd9095aefca6c6815fcec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a401330_54736aac",
+        "filename": "go/src/infra/experimental/golangbuild/prebuilt_go.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-05-02T21:24:10Z",
+      "side": 1,
+      "message": "Hm. There isn\u0027t a way to read this out of the LUCI context?",
+      "range": {
+        "startLine": 99,
+        "startChar": 19,
+        "endLine": 99,
+        "endChar": 35
+      },
+      "revId": "e8b92a83841517030acd9095aefca6c6815fcec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5496be44_33eda893",
         "filename": "go/src/infra/experimental/golangbuild/prebuilt_go.go",
         "patchSetId": 3
@@ -94,6 +140,40 @@
       "writtenOn": "2023-05-02T19:54:34Z",
       "side": 1,
       "message": "(nit) Might be useful to add a comment here note this is the \"no prebuilt toolchain we could grab\" case, just to give it a bit more visibility.",
+      "revId": "e8b92a83841517030acd9095aefca6c6815fcec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26b6c3e4_8ce0ee11",
+        "filename": "go/src/infra/experimental/golangbuild/prebuilt_go.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-05-02T21:24:10Z",
+      "side": 1,
+      "message": ":O\n\nIs this so that it shows up as a subtask? FWIW it doesn\u0027t seem that important to me...",
+      "revId": "e8b92a83841517030acd9095aefca6c6815fcec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "237f4821_ff87df67",
+        "filename": "go/src/infra/experimental/golangbuild/prebuilt_go.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-05-02T21:24:10Z",
+      "side": 1,
+      "message": "This assumes /tmp and the working dir are the same filesystem, which may not be true on all builders?",
       "revId": "e8b92a83841517030acd9095aefca6c6815fcec9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
