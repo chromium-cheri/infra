@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff421aae_e4cdd528",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002092
+      },
+      "writtenOn": "2023-05-02T05:05:37Z",
+      "side": 1,
+      "message": "PTAL - thanks! and let me know if you know of a better way to test the dependencies?  go/infrainfra/+/HEAD/doc/users/vpython.md#no-dependency-resolution suggests it\u0027s just done manually.. - I think I\u0027ve gone as far as I can with the test in https://crrev.com/c/4496286 [i.e. without updating CIPD]. Pretty sure I\u0027ve got everything though!",
+      "revId": "af03bb3a1833ed4caaa5d88afe20c64bbfa30b01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
