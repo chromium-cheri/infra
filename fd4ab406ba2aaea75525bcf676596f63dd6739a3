@@ -70,6 +70,30 @@
       },
       "revId": "fd4ab406ba2aaea75525bcf676596f63dd6739a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c0ee5e8_d20adcfc",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/common/network.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-05-03T21:32:51Z",
+      "side": 1,
+      "message": "Hi Jared,\n\nTurns out I was completely wrong. This variable is in fact being used somewhere.\n\n```\n// NormalizeBotNameToDeviceName takes a bot name or a DUT name and normalizes it to a DUT name.\n// The prefix \"crossk-\" or \"cros-\" is suspicious and should be removed. The suffix \".cros\" is also suspicious and should be removed.\nfunc NormalizeBotNameToDeviceName(hostname string) string {\n        res :\u003d hostname\n        for _, p :\u003d range HwSwarmingBotIdPrefixes {\n                if strings.HasPrefix(hostname, p) {\n                        res \u003d strings.TrimPrefix(hostname, p)\n                        break\n                }\n        }\n        return strings.TrimSuffix(res, \".cros\")\n}\n```\n\n`NormalizeBotNameToDeviceName` is used in many places and it makes sense to keep the implementation of that function and the definition of the prefixes up to date.\n\nMy bad.",
+      "parentUuid": "4c5e1202_c9a835aa",
+      "range": {
+        "startLine": 35,
+        "startChar": 30,
+        "endLine": 35,
+        "endChar": 74
+      },
+      "revId": "fd4ab406ba2aaea75525bcf676596f63dd6739a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
