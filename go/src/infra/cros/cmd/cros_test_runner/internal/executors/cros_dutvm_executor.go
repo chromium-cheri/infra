@@ -123,7 +123,7 @@ func (ex *CrosDutVmExecutor) vmReleaseCommandExecution(
 	return nil
 }
 
-// vmLeaseCommandExecution executes the "Lease Dut VM" step.
+// vmLeaseCommandExecution executes the "Lease Dut VM" step. test2
 func (ex *CrosDutVmExecutor) vmLeaseCommandExecution(
 	ctx context.Context,
 	cmd *commands.DutVmLeaseCmd) error {
