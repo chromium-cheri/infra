@@ -46,6 +46,30 @@
       },
       "revId": "fd4ab406ba2aaea75525bcf676596f63dd6739a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c5e1202_c9a835aa",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/common/network.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-05-03T21:24:36Z",
+      "side": 1,
+      "message": "Ack, makes sense.",
+      "parentUuid": "255371d5_4e90698f",
+      "range": {
+        "startLine": 35,
+        "startChar": 30,
+        "endLine": 35,
+        "endChar": 74
+      },
+      "revId": "fd4ab406ba2aaea75525bcf676596f63dd6739a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
