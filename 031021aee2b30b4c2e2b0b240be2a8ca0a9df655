@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64ba1d56_e53fbc7c",
+        "filename": "appengine/monorail/static_src/autolink.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-05-03T20:05:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84f3cf24_686236d8",
+      "range": {
+        "startLine": 334,
+        "startChar": 10,
+        "endLine": 334,
+        "endChar": 31
+      },
+      "revId": "031021aee2b30b4c2e2b0b240be2a8ca0a9df655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e0b3972_4e53ead5",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77fa635c_a991ff01",
+        "filename": "appengine/monorail/static_src/elements/framework/links/mr-crbug-link/mr-crbug-link.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-05-03T20:05:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e0b3972_4e53ead5",
+      "revId": "031021aee2b30b4c2e2b0b240be2a8ca0a9df655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ac5a26a_d6afa28a",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-05-03T00:28:26Z",
       "side": 1,
       "message": "no longer used",
+      "range": {
+        "startLine": 525,
+        "startChar": 0,
+        "endLine": 525,
+        "endChar": 23
+      },
+      "revId": "031021aee2b30b4c2e2b0b240be2a8ca0a9df655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14342294_e487071d",
+        "filename": "appengine/monorail/static_src/shared/convertersV0.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-05-03T20:05:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ac5a26a_d6afa28a",
       "range": {
         "startLine": 525,
         "startChar": 0,
