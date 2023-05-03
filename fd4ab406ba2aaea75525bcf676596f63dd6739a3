@@ -22,6 +22,30 @@
       },
       "revId": "fd4ab406ba2aaea75525bcf676596f63dd6739a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "255371d5_4e90698f",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/common/network.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-05-03T21:23:28Z",
+      "side": 1,
+      "message": "We don\u0027t. This is an opportunistic improvement.\n\nI noticed that this constant was only used in one place, so I figured I would propose removing it from the heuristics lib. The heuristics lib is itself a design smell.",
+      "parentUuid": "3cc2b137_ed820458",
+      "range": {
+        "startLine": 35,
+        "startChar": 30,
+        "endLine": 35,
+        "endChar": 74
+      },
+      "revId": "fd4ab406ba2aaea75525bcf676596f63dd6739a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
