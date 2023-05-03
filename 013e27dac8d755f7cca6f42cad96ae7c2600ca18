@@ -22,6 +22,30 @@
       },
       "revId": "013e27dac8d755f7cca6f42cad96ae7c2600ca18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42b6269b_411ef7a3",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1565,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2023-05-03T01:13:29Z",
+      "side": 1,
+      "message": "The package is already available https://chrome-infra-packages.appspot.com/p/infra/python/wheels/pytest-py3/+/X0M7NRzCP96GbVptJKYAKEBh7bn4aBD_BheH_sHFG64C\n\nYou\u0027ll need to update the .vpython3 file that\u0027s relevant to your script to use the newer version.",
+      "parentUuid": "dca2b4cc_dbeab0d7",
+      "range": {
+        "startLine": 1565,
+        "startChar": 29,
+        "endLine": 1565,
+        "endChar": 34
+      },
+      "revId": "013e27dac8d755f7cca6f42cad96ae7c2600ca18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
