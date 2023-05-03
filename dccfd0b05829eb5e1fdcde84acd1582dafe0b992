@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22ce8949_ead3052b",
+        "filename": "appengine/monorail/static_src/shared/convertersV0.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-05-03T21:22:28Z",
+      "side": 1,
+      "message": "```suggestion\n  const params \u003d {\u0027id\u0027: ref.localId, ...queryParamsCopy};\n```",
+      "range": {
+        "startLine": 528,
+        "startChar": 0,
+        "endLine": 529,
+        "endChar": 50
+      },
+      "revId": "dccfd0b05829eb5e1fdcde84acd1582dafe0b992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
