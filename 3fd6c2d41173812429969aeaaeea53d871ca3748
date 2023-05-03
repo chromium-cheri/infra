@@ -296,6 +296,30 @@
       },
       "revId": "3fd6c2d41173812429969aeaaeea53d871ca3748",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71786da1_77d0aa02",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/hwid_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-05-03T19:10:04Z",
+      "side": 1,
+      "message": "after testing on another board it fail again with R115, wonder if that is not tested/supported on all models and can cause issues?",
+      "parentUuid": "99a685b9_377a263e",
+      "range": {
+        "startLine": 57,
+        "startChar": 40,
+        "endLine": 57,
+        "endChar": 84
+      },
+      "revId": "3fd6c2d41173812429969aeaaeea53d871ca3748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
