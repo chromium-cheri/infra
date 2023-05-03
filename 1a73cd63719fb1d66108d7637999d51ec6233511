@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0cbeb6a8_6fef46d0",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-05-03T19:57:03Z",
+      "side": 1,
+      "message": "Should\u0027ve said this before: Most of this struct is clear from context, but this one took me a while to remember/figure out. It\u0027s the source for the repository that triggered the build, right? A comment would help me next time.\n\n...Or now that I think about it, maybe we should be resolving a spec for go and a spec for the subrepo (if any) at buildSpec creation time? There\u0027s some duplicated logic in main.go that might collapse if so.",
+      "revId": "1a73cd63719fb1d66108d7637999d51ec6233511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4cca87e5_40a0d165",
         "filename": "go/src/infra/experimental/golangbuild/fetch.go",
         "patchSetId": 4
@@ -77,6 +94,23 @@
       "writtenOn": "2023-05-03T19:52:17Z",
       "side": 1,
       "message": "Similarly here and on line 60 below, consider defaulting to %q over %s.",
+      "revId": "1a73cd63719fb1d66108d7637999d51ec6233511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13d10a64_45c619b1",
+        "filename": "go/src/infra/experimental/golangbuild/prebuilt_go.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-05-03T19:57:03Z",
+      "side": 1,
+      "message": "CutSuffix?",
       "revId": "1a73cd63719fb1d66108d7637999d51ec6233511",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
