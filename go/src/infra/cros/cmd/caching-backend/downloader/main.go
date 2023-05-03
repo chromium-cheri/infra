@@ -715,12 +715,13 @@ func decompressWrite(ctx context.Context, w http.ResponseWriter, mem []byte) (in
 
 // generateTraceID gets the unique id of the request
 func generateTraceID(r *http.Request) string {
-	id := fmt.Sprintf("%s%s", r.Method, r.URL.RequestURI())
-	// Include range in ID if range exists
-	if headerRange := r.Header.Get("Range"); headerRange != "" {
-		id = fmt.Sprintf("%s, %s", id, headerRange)
-	}
-	return id
+	id := []string{fmt.Sprintf("%s%s", r.Method, r.URL.RequestURI())}
+	// The Range header starts with "bytes=", so no need to add a field name.
+	id = append(id, r.Header.Get("Range"))
+
+	id = append(id, fmt.Sprintf("swarming_task_id=%s", r.Header.Get("X-SWARMING-TASK-ID")))
+	id = append(id, fmt.Sprintf("bbid=%s", r.Header.Get("X-BBID")))
+	return strings.Join(id, " ")
 }
 
 type metricData struct {
