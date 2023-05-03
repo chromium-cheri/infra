@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21081070_960eb1d7",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1294186
+      },
+      "writtenOn": "2023-05-03T18:32:36Z",
+      "side": 1,
+      "message": "haha, that\u0027s a good question. I\u0027m honestly not sure why we had the +1. I copied this line from https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/tricium/functions/metrics/histograms_check.go;drc\u003d68bedef7618611bfff58db38ff5cd2699c92831f;l\u003d425. I think we did the +1 there so that we can do the \u003c\u003d 0 below, e.g. when today is the date of expiry, we don\u0027t want to show the warning even when |dateDiff| \u003d\u003d 0. \n\nI changed both logic and hopefully it makes more sense.",
+      "parentUuid": "07922a6c_b68bfcc7",
+      "revId": "b98ecce44e187ad18371caeadbf61a754769a083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2221134_2bad0afb",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef71555c_c47e1dec",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1294186
+      },
+      "writtenOn": "2023-05-03T18:32:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2221134_2bad0afb",
+      "revId": "b98ecce44e187ad18371caeadbf61a754769a083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31b59c32_18e7a348",
@@ -65,6 +101,24 @@
       "writtenOn": "2023-05-03T17:23:59Z",
       "side": 1,
       "message": "never heard the term revitaling. do you mean reviving?",
+      "revId": "b98ecce44e187ad18371caeadbf61a754769a083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f70b9cc_a0025a8a",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1294186
+      },
+      "writtenOn": "2023-05-03T18:32:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31b59c32_18e7a348",
       "revId": "b98ecce44e187ad18371caeadbf61a754769a083",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
