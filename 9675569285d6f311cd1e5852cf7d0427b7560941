@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ebd8a9a9_a8351778",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-header/mr-header.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-05-03T00:25:29Z",
+      "side": 1,
+      "message": "Template string not needed, and optional params argument also not needed (in all places in this file)\n```suggestion\n        items.push({text: project, url: generateProjectIssueURL(project, \u0027/list\u0027)});\n```",
+      "range": {
+        "startLine": 369,
+        "startChar": 40,
+        "endLine": 369,
+        "endChar": 90
+      },
+      "revId": "9675569285d6f311cd1e5852cf7d0427b7560941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b8b0856d_f6c964bc",
         "filename": "appengine/monorail/static_src/shared/helpers.js",
         "patchSetId": 11
@@ -19,6 +42,29 @@
         "startChar": 0,
         "endLine": 228,
         "endChar": 57
+      },
+      "revId": "9675569285d6f311cd1e5852cf7d0427b7560941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f6d91de_18306c72",
+        "filename": "appengine/monorail/static_src/shared/helpers.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-05-03T00:25:29Z",
+      "side": 1,
+      "message": "nit: `let`",
+      "range": {
+        "startLine": 229,
+        "startChar": 2,
+        "endLine": 229,
+        "endChar": 5
       },
       "revId": "9675569285d6f311cd1e5852cf7d0427b7560941",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

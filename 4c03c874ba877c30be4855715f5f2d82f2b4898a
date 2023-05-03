@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cec2e556_67d84c64",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-05-03T00:25:29Z",
+      "side": 1,
+      "message": "Should be okay, the existence of the shortlinks themselves is public",
+      "parentUuid": "f34a2030_ac7c8eea",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 29
+      },
+      "revId": "4c03c874ba877c30be4855715f5f2d82f2b4898a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b29946e_408ccf97",
