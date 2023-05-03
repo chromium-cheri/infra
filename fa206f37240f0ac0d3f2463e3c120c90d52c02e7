@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dfe36f2_a24abe4c",
+        "filename": "go/src/infra/unifiedfleet/app/external/device_config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-05-03T17:15:09Z",
+      "side": 1,
+      "message": "this really stinks, but we already do this in UFS codebase when fetching device configs: https://chromium.googlesource.com/codesearch/infra/infra.git/+/main/go/src/infra/unifiedfleet/app/controller/dut.go#954\n\ni cant think of a way to avoid needing to do this until we are migrated off of inventory completely (but, once that is done, we won\u0027t use this logic anymore)\n\nif there is a safe transform we can do, please do let me know 😊",
+      "revId": "fa206f37240f0ac0d3f2463e3c120c90d52c02e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
