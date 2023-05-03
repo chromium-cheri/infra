@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a186ca57_d47871f3",
+        "filename": "go/src/infra/experimental/golangbuild/fetch.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-05-03T01:39:04Z",
+      "side": 1,
+      "message": "that\u0027s interesting. I think I\u0027d rather keep them separate since it\u0027s a little easier to reason about branch that way. (right now there\u0027s an invariant that \"branch\" is always going to be populated, provided you don\u0027t try to construct a sourceSpec yourself.)\n\nupdated the comment and wrote down that invariant.",
+      "parentUuid": "dab472f2_3c81feb7",
+      "range": {
+        "startLine": 36,
+        "startChar": 37,
+        "endLine": 36,
+        "endChar": 45
+      },
+      "revId": "e8b92a83841517030acd9095aefca6c6815fcec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa5dc3b9_784509de",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1bc62cb_37e6a149",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-05-03T01:39:04Z",
+      "side": 1,
+      "message": "thanks. turns out that comment is also wrong. oops.",
+      "parentUuid": "aa5dc3b9_784509de",
+      "revId": "e8b92a83841517030acd9095aefca6c6815fcec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed3aa520_104a909b",
@@ -71,6 +113,30 @@
       "writtenOn": "2023-05-02T19:54:34Z",
       "side": 1,
       "message": "(nit) This phrasing may be slightly confusing given the file does get closed when the function returns via `defer jsonDump.Close()`. Maybe just drop this part since \"we\u0027ll be able to read from it after\" gives enough of an explanation why defer and not close right away.",
+      "range": {
+        "startLine": 80,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 25
+      },
+      "revId": "e8b92a83841517030acd9095aefca6c6815fcec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30b8b222_395a0c94",
+        "filename": "go/src/infra/experimental/golangbuild/prebuilt_go.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-05-03T01:39:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed3aa520_104a909b",
       "range": {
         "startLine": 80,
         "startChar": 4,
@@ -128,6 +194,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f444186c_93978137",
+        "filename": "go/src/infra/experimental/golangbuild/prebuilt_go.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-05-03T01:39:04Z",
+      "side": 1,
+      "message": "Done, did the latter.\n\nI also looked at the paths going into the archive, and noticed that .git was getting in there! yikes. skipping that explicitly now.",
+      "parentUuid": "5e5fa63c_c2e61b69",
+      "range": {
+        "startLine": 90,
+        "startChar": 4,
+        "endLine": 90,
+        "endChar": 16
+      },
+      "revId": "e8b92a83841517030acd9095aefca6c6815fcec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a401330_54736aac",
@@ -175,6 +265,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e35dfb3_85279e35",
+        "filename": "go/src/infra/experimental/golangbuild/prebuilt_go.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-05-03T01:39:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0a4e795_ef3b3aa4",
+      "range": {
+        "startLine": 99,
+        "startChar": 19,
+        "endLine": 99,
+        "endChar": 35
+      },
+      "revId": "e8b92a83841517030acd9095aefca6c6815fcec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5496be44_33eda893",
@@ -188,6 +302,24 @@
       "writtenOn": "2023-05-02T19:54:34Z",
       "side": 1,
       "message": "(nit) Might be useful to add a comment here note this is the \"no prebuilt toolchain we could grab\" case, just to give it a bit more visibility.",
+      "revId": "e8b92a83841517030acd9095aefca6c6815fcec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e5bb618_1e1e4979",
+        "filename": "go/src/infra/experimental/golangbuild/prebuilt_go.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-05-03T01:39:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5496be44_33eda893",
       "revId": "e8b92a83841517030acd9095aefca6c6815fcec9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -223,6 +355,24 @@
       "side": 1,
       "message": "ha, yeah. I was a bit lazy here but felt that this should show up as its own step. I can just inline it and remove the step.",
       "parentUuid": "26b6c3e4_8ce0ee11",
+      "revId": "e8b92a83841517030acd9095aefca6c6815fcec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6166f3f2_c7780b1b",
+        "filename": "go/src/infra/experimental/golangbuild/prebuilt_go.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-05-03T01:39:04Z",
+      "side": 1,
+      "message": "as a result of cleanup in a previous comment, this is now gone.",
+      "parentUuid": "ac4878d0_b73d00e2",
       "revId": "e8b92a83841517030acd9095aefca6c6815fcec9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -264,6 +414,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "07426870_74b68a02",
+        "filename": "go/src/infra/experimental/golangbuild/prebuilt_go.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-05-03T01:39:04Z",
+      "side": 1,
+      "message": "as a result of cleanup from a previous comment, this is now gone.",
+      "parentUuid": "9f0d082c_9cc5705f",
+      "revId": "e8b92a83841517030acd9095aefca6c6815fcec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4bbf1aee_51de27fc",
         "filename": "go/src/infra/experimental/golangbuild/prebuilt_go.go",
         "patchSetId": 3
@@ -293,6 +461,24 @@
       "side": 1,
       "message": "good call. I don\u0027t expect it to be used elsewhere in the near future. I\u0027ll do that.",
       "parentUuid": "4bbf1aee_51de27fc",
+      "revId": "e8b92a83841517030acd9095aefca6c6815fcec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6bbc239_3343edbf",
+        "filename": "go/src/infra/experimental/golangbuild/prebuilt_go.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-05-03T01:39:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a00a7162_b919d2de",
       "revId": "e8b92a83841517030acd9095aefca6c6815fcec9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
