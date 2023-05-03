@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d8f7bd4_478bf989",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 3134,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-05-03T18:35:06Z",
+      "side": 1,
+      "message": "Since we\u0027re moving them, consider move crosRepairClosingActions() to a separate file like `config_cros_closing.go`? So we can avoid adding actions in wrong category accidentally, e.g. sometimes I just adding action from bottom and assume it\u0027s repair action.",
+      "revId": "27ab773acb045dcd1ae0418691507399484cc3be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
