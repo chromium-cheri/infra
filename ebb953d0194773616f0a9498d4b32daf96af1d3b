@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61aa12d5_6d498032",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-03T00:42:52Z",
+      "side": 1,
+      "message": "lgtm assuming you verified CGO_ENABLED:0 is the default (because I think the default is not setting the env var at all, in which case Go will use cgo if there\u0027s a C toolchain available IIRC).",
+      "revId": "ebb953d0194773616f0a9498d4b32daf96af1d3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
