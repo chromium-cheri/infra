@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8b18778e_bac8214f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-05-04T20:19:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e16f80b2_75cf91ef",
+      "range": {
+        "startLine": 21,
+        "startChar": 26,
+        "endLine": 21,
+        "endChar": 63
+      },
+      "revId": "799ea6084ca6742276a3b32d87bd5251ca381616",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "029c7a07_2192a7df",
         "filename": "/COMMIT_MSG",
         "patchSetId": 6
@@ -37,6 +61,24 @@
       "writtenOn": "2023-05-04T14:41:37Z",
       "side": 1,
       "message": "Question: does this still apply as is? I\u0027m realizing I don\u0027t quite get what \"subrepo trybots that run for main repo CLs\" is referring to.\n\n(If you\u0027re already planning to update this paragraph before submission, I should just wait for that.)",
+      "revId": "799ea6084ca6742276a3b32d87bd5251ca381616",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f753108d_e1987ea8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-05-04T20:19:37Z",
+      "side": 1,
+      "message": "good catch, thanks. it no longer applies.\n\nthe case here I was thinking was like the \"linux/amd64 (x/tools)\" trybots for Go repo CLs. in that case, in the previous version of this CL, there would be no way to share the build result for the main Go repo from e.g. the linux/amd64 trybot, since $revision would always have to be gitiles commit hash.",
+      "parentUuid": "029c7a07_2192a7df",
       "revId": "799ea6084ca6742276a3b32d87bd5251ca381616",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
