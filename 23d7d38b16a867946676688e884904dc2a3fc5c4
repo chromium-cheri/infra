@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc32cf5a_2e5551fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-05-04T20:55:22Z",
+      "side": 1,
+      "message": "1 small change.",
+      "revId": "23d7d38b16a867946676688e884904dc2a3fc5c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50a90c0f_7672a983",
+        "filename": "go/src/infra/appengine/statsui/sql/cq_builder_metrics/cq_builder_metrics_day_total_test_suite_runtime.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-05-04T20:55:22Z",
+      "side": 1,
+      "message": "test_suite?",
+      "revId": "23d7d38b16a867946676688e884904dc2a3fc5c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66c6e6cb_b051d9d7",
+        "filename": "go/src/infra/appengine/statsui/sql/cq_builder_metrics/cq_builder_metrics_day_total_test_suite_runtime.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-05-04T20:55:22Z",
+      "side": 1,
+      "message": "test_suite here too",
+      "revId": "23d7d38b16a867946676688e884904dc2a3fc5c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ae05955_10d08b15",
+        "filename": "go/src/infra/appengine/statsui/sql/cq_builder_metrics/cq_builder_metrics_day_total_test_suite_runtime.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-05-04T20:55:22Z",
+      "side": 1,
+      "message": "test_suite",
+      "revId": "23d7d38b16a867946676688e884904dc2a3fc5c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "937a814b_729ff67d",
+        "filename": "go/src/infra/appengine/statsui/sql/cq_builder_metrics/cq_builder_metrics_day_total_test_suite_runtime.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-05-04T20:55:22Z",
+      "side": 1,
+      "message": "test_suite here and below too",
+      "revId": "23d7d38b16a867946676688e884904dc2a3fc5c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
