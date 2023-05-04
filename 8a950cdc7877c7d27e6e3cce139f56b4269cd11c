@@ -22,6 +22,30 @@
       },
       "revId": "8a950cdc7877c7d27e6e3cce139f56b4269cd11c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c292b69_6ee9bf4c",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2754,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2023-05-04T14:19:24Z",
+      "side": 1,
+      "message": "Done by adding more detail in the commit message.",
+      "parentUuid": "14cd55ce_d69350dc",
+      "range": {
+        "startLine": 2754,
+        "startChar": 11,
+        "endLine": 2754,
+        "endChar": 15
+      },
+      "revId": "8a950cdc7877c7d27e6e3cce139f56b4269cd11c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
