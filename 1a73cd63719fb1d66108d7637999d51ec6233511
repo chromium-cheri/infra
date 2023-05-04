@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "852e3c9b_930ff1cc",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-05-04T01:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cbeb6a8_6fef46d0",
+      "revId": "1a73cd63719fb1d66108d7637999d51ec6233511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cca87e5_40a0d165",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-05-03T19:52:17Z",
       "side": 1,
       "message": "```suggestion\n\t\treturn \"\", fmt.Errorf(\"prebuilt Go ID only applies if project is \u0027go\u0027; project is %q\", s.project)\n```\n\n(minor) Suggestion to short-circuit debugging if this happens to be triggered by whitespace or other unexpected non-visible characters.",
+      "range": {
+        "startLine": 210,
+        "startChar": 84,
+        "endLine": 210,
+        "endChar": 86
+      },
+      "revId": "1a73cd63719fb1d66108d7637999d51ec6233511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64ed47d7_26cb680d",
+        "filename": "go/src/infra/experimental/golangbuild/fetch.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-05-04T01:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cca87e5_40a0d165",
       "range": {
         "startLine": 210,
         "startChar": 84,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9142510d_088b3700",
+        "filename": "go/src/infra/experimental/golangbuild/prebuilt_go.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-05-04T01:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15611667_08132773",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 63
+      },
+      "revId": "1a73cd63719fb1d66108d7637999d51ec6233511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "840c33a3_caff630b",
@@ -94,6 +160,24 @@
       "writtenOn": "2023-05-03T19:52:17Z",
       "side": 1,
       "message": "Similarly here and on line 60 below, consider defaulting to %q over %s.",
+      "revId": "1a73cd63719fb1d66108d7637999d51ec6233511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94f7b561_f8c0ae74",
+        "filename": "go/src/infra/experimental/golangbuild/prebuilt_go.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-05-04T01:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "840c33a3_caff630b",
       "revId": "1a73cd63719fb1d66108d7637999d51ec6233511",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -115,6 +199,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "740e72c9_bffc6a73",
+        "filename": "go/src/infra/experimental/golangbuild/prebuilt_go.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-05-04T01:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13d10a64_45c619b1",
+      "revId": "1a73cd63719fb1d66108d7637999d51ec6233511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50856243_b9a3deb2",
@@ -128,6 +230,30 @@
       "writtenOn": "2023-05-03T19:52:17Z",
       "side": 1,
       "message": "```suggestion\n\t// We\u0027re passing this to a command via filename but don\u0027t\n\t// close it yet; we\u0027ll be able to read from it after that\n\t// command exits.\n```\n\n(mirroring the change you\u0027ve done in `fetchGoFromCAS`)",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 63
+      },
+      "revId": "1a73cd63719fb1d66108d7637999d51ec6233511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4e1ab30_2cb33e58",
+        "filename": "go/src/infra/experimental/golangbuild/prebuilt_go.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-05-04T01:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50856243_b9a3deb2",
       "range": {
         "startLine": 158,
         "startChar": 0,
