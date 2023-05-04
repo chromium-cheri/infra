@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ed6ca666_8dd13719",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-05-04T20:20:41Z",
+      "side": 1,
+      "message": "oh double error, typo in commit message 😐 not sure if there is an easy way to fix that. asking around",
+      "parentUuid": "0bf34141_be722d85",
+      "range": {
+        "startLine": 9,
+        "startChar": 7,
+        "endLine": 9,
+        "endChar": 17
+      },
+      "revId": "fa206f37240f0ac0d3f2463e3c120c90d52c02e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "cb2c591b_43a000fc",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
