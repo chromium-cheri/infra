@@ -9,27 +9,42 @@ import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
-
-
-function createData(
-    testName: string,
-    testSuite: string,
-    numRuns: number,
-    numFailures: number,
-    avgRuntime: number,
-    totalRuntime: number,
-    avgCores: number,
-) {
-  return {
-    testName, testSuite, numRuns, numFailures, avgRuntime, totalRuntime, avgCores,
-  };
-}
-
-const rows = [
-  createData('Fake Test Name', 'Fake test suite', 24, 4.0, 2, 2, 2),
-];
+import { useContext, useEffect } from 'react';
+import MetricContext from '../../context/MetricContext';
+import { TestDateMetricData, fetchTestDateMetricData } from '../../api/resources';
 
 function ResourcesTable() {
+  const metrics = useContext(MetricContext);
+  const renderRows = (metricsArr : TestDateMetricData[]) => {
+    if (metricsArr == null) {
+      return (<p>Loading</p>);
+    } else {
+      return (
+        <TableBody>
+          {metricsArr.map((row) => (
+            <TableRow
+              key={row.test_name}
+            >
+              <TableCell component="th" scope="row">
+                {row.test_name}
+              </TableCell>
+              <TableCell align="right">{row.test_name}</TableCell>
+              <TableCell align="right">{row.test_name}</TableCell>
+              <TableCell align="right">{row.test_name}</TableCell>
+              <TableCell align="right">{row.test_name}</TableCell>
+              <TableCell align="right">{row.test_name}</TableCell>
+              <TableCell align="right">{row.test_name}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      );
+    }
+  };
+  useEffect(() => {
+    fetchTestDateMetricData().then((fetchedMetric) => {
+      metrics?.setMetrics(fetchedMetric);
+    });
+  }, [metrics]);
   return (
     <TableContainer component={Paper}>
       <Table sx={{ minWidth: 650 }} aria-label="simple table">
@@ -44,23 +59,8 @@ function ResourcesTable() {
             <TableCell align="right">Avg Cores</TableCell>
           </TableRow>
         </TableHead>
-        <TableBody>
-          {rows.map((row) => (
-            <TableRow
-              key={row.testName}
-            >
-              <TableCell component="th" scope="row">
-                {row.testName}
-              </TableCell>
-              <TableCell align="right">{row.testSuite}</TableCell>
-              <TableCell align="right">{row.numRuns}</TableCell>
-              <TableCell align="right">{row.numFailures}</TableCell>
-              <TableCell align="right">{row.avgRuntime}</TableCell>
-              <TableCell align="right">{row.numRuns}</TableCell>
-              <TableCell align="right">{row.avgCores}</TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
+        {metrics?.testDateMetricData ?
+        renderRows(metrics.testDateMetricData) : null }
       </Table>
     </TableContainer>
   );
