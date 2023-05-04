@@ -1,33 +1,138 @@
-// Copyright 2021 The Chromium OS Authors. All rights reserved.
+// Copyright 2023 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
 package config
 
 import (
+	"fmt"
+	"strings"
+
 	"google.golang.org/protobuf/types/known/durationpb"
+	"infra/cros/recovery/tlw"
 )
 
 func wifiRouterRepairPlan() *Plan {
 	return &Plan{
 		CriticalActions: []string{
-			"wifirouter_state_broken",
-			"Device is pingable",
-			"cros_ssh",
-			"Device is on stable-version",
-			"is_wifirouter_tools_present",
-			"Device has 50 percent tmp diskspace",
-			"Device has 50 percent stateful partition diskspace",
-			"wifirouter_state_working",
+			// Initial actions to prepare for device-specific actions.
+			"Set WifiRouter state to BROKEN",
+			"Device is ping-able",
+			"Identify Wifi Router Device Type",
+
+			// Actions only executed for specific device types.
+			"Gale device checks",
+			"OpenWrt device checks",
+			"AsusWrt device checks",
+
+			// General final actions done for all device types.
+			"Reboot device",
+			"Set WifiRouter state to WORKING",
 		},
 		Actions: map[string]*Action{
-			"is_wifirouter_tools_present": {
+			// Generic AP actions.
+			"Set WifiRouter state to BROKEN": {
+				ExecName: "wifi_router_set_state",
+				ExecExtraArgs: []string{
+					fmt.Sprintf("state:%d", tlw.WifiRouterHost_BROKEN),
+				},
+			},
+			"Set WifiRouter state to WORKING": {
+				ExecName: "wifi_router_set_state",
+				ExecExtraArgs: []string{
+					fmt.Sprintf("state:%d", tlw.WifiRouterHost_WORKING),
+				},
+			},
+			"Device is ping-able": {
+				ExecName:    "cros_ping",
+				ExecTimeout: &durationpb.Duration{Seconds: 15},
+			},
+			"Identify Wifi Router Device Type": {
 				Docs: []string{
-					"check whether wifirouter critial tools present: ",
+					"Identifies the device type of the test AP by probing the device over ssh.",
+					"APs that fail to be identified as one of the supported device types will be left in a broken state.",
+				},
+				ExecName: "wifi_router_identify_device_type",
+			},
+			"Reboot device": {
+				Dependencies: []string{
+					"Identify Wifi Router Device Type",
+				},
+				ExecName:    "wifi_router_reboot",
+				ExecTimeout: &durationpb.Duration{Seconds: 180},
+			},
+
+			// Device type conditions.
+			"Is ChromeOS Gale": {
+				Dependencies: []string{
+					"Identify Wifi Router Device Type",
+				},
+				ExecName: "wifi_router_device_type_in_list",
+				ExecExtraArgs: []string{
+					buildWifiRouterDeviceTypesArg(tlw.APDeviceType_AP_DEVICE_TYPE_CHROMEOS_GALE),
+				},
+			},
+			"Is OpenWrt": {
+				Dependencies: []string{
+					"Identify Wifi Router Device Type",
+				},
+				ExecName: "wifi_router_device_type_in_list",
+				ExecExtraArgs: []string{
+					buildWifiRouterDeviceTypesArg(tlw.APDeviceType_AP_DEVICE_TYPE_OPENWRT),
+				},
+			},
+			"Is AsusWrt": {
+				Dependencies: []string{
+					"Identify Wifi Router Device Type",
+				},
+				ExecName: "wifi_router_device_type_in_list",
+				ExecExtraArgs: []string{
+					buildWifiRouterDeviceTypesArg(tlw.APDeviceType_AP_DEVICE_TYPE_ASUSWRT),
+				},
+			},
+
+			// ChromeOS Gale actions.
+			"Gale device checks": {
+				Conditions: []string{
+					"Is ChromeOS Gale",
+				},
+				Dependencies: []string{
+					"Device is on stable-version",
+					"Device has required wifi tools",
+					"Device has 50 percent tmp diskspace",
+					"Device has 50 percent stateful partition diskspace",
+					"Set WifiRouter model and features to hardcoded values for Gales",
+				},
+			},
+			"Device is on stable-version": {
+				Conditions: []string{
+					"Is ChromeOS Gale",
+				},
+				ExecName: "cros_is_on_stable_version",
+				ExecExtraArgs: []string{
+					"device_type:wifi_router",
+				},
+				RecoveryActions: []string{
+					"Provision Gale device to stable version",
+				},
+			},
+			"Set WifiRouter model and features to hardcoded values for Gales": {
+				Docs: []string{
+					"All ChromeOS Gale devices are expected to have the same model and ",
+					"features, so we can set these as hardcoded values.",
+				},
+				Conditions: []string{
+					"Is ChromeOS Gale",
+				},
+				ExecName: "wifi_router_update_model_and_features",
+			},
+			"Device has required wifi tools": {
+				Docs: []string{
+					"check whether wifirouter critical tools present: ",
 					"tcpdump, hostapd, dnsmasq, netperf, iperf, iw",
 				},
 				Conditions: []string{
-					"The device: gale/gale",
+					"Is ChromeOS Gale",
 				},
 				Dependencies: []string{
 					"cros_ssh",
@@ -40,45 +145,13 @@ func wifiRouterRepairPlan() *Plan {
 					"Provision WifiRouter to stable version",
 				},
 			},
-			"Device is pingable": {
-				ExecName:    "cros_ping",
-				ExecTimeout: &durationpb.Duration{Seconds: 15},
-			},
-			"Device is on stable-version": {
-				Docs: []string{
-					"TODO(b/216192539): extend stable version to peripheral routers",
-					"This is intermittent solution for wifirouter until bug is resolved",
-					"Currently lab only support one type of router device (board=gale,model=gale)",
-				},
-				Dependencies: []string{
-					"The device: gale/gale",
-				},
-				ExecName: "cros_is_on_stable_version",
-				ExecExtraArgs: []string{
-					"device_type:wifi_router",
-				},
-				RecoveryActions: []string{
-					"Provision WifiRouter to stable version",
-				},
-			},
-			"The device: gale/gale": {
-				Docs: []string{
-					"TODO(b:248631855): hardcoded to only accept model=gale, board=gale routers.",
-					"Remove when stable version is ready",
-				},
-				ExecName: "is_wifirouter_board_model_matching",
-				ExecExtraArgs: []string{
-					"board:gale",
-					"model:gale",
-				},
-			},
-			"Provision WifiRouter to stable version": {
+			"Provision Gale device to stable version": {
 				Docs: []string{
 					"Install wifirouter stable os.",
 					"Currently only has one version",
 				},
 				Conditions: []string{
-					"The device: gale/gale",
+					"Is ChromeOS Gale",
 				},
 				ExecName: "cros_provision",
 				ExecExtraArgs: []string{
@@ -90,6 +163,9 @@ func wifiRouterRepairPlan() *Plan {
 				Docs: []string{
 					"Check if there are more than 50 percent of diskspace in /tmp",
 				},
+				Conditions: []string{
+					"Is ChromeOS Gale",
+				},
 				Dependencies: []string{
 					"Device is on stable-version",
 				},
@@ -100,12 +176,15 @@ func wifiRouterRepairPlan() *Plan {
 				},
 				RecoveryActions: []string{
 					"Clean up tmp space",
-					"Provision WifiRouter to stable version",
+					"Provision Gale device to stable version",
 				},
 			},
 			"Clean up tmp space": {
 				Docs: []string{
 					"Clean up tmp space",
+				},
+				Conditions: []string{
+					"Is ChromeOS Gale",
 				},
 				ExecName: "cros_run_shell_command",
 				ExecExtraArgs: []string{
@@ -115,6 +194,9 @@ func wifiRouterRepairPlan() *Plan {
 			"Device has 50 percent stateful partition diskspace": {
 				Docs: []string{
 					"Check if there are more than 50 percent of diskspace in /mnt/stateful_partition",
+				},
+				Conditions: []string{
+					"Is ChromeOS Gale",
 				},
 				Dependencies: []string{
 					"Device is on stable-version",
@@ -126,18 +208,130 @@ func wifiRouterRepairPlan() *Plan {
 				},
 				RecoveryActions: []string{
 					"Clean up stateful sub space",
-					"Provision WifiRouter to stable version",
+					"Provision Gale device to stable version",
 				},
 			},
 			"Clean up stateful sub space": {
 				Docs: []string{
 					"Clean up  /mnt/stateful_partition/home/.shadow ,/mnt/stateful_partition/dev_image/telemetry space",
 				},
+				Conditions: []string{
+					"Is ChromeOS Gale",
+				},
 				ExecName: "cros_run_shell_command",
 				ExecExtraArgs: []string{
 					"rm -Rf /mnt/stateful_partition/home/.shadow /mnt/stateful_partition/dev_image/telemetry",
 				},
 			},
+
+			// OpenWrt actions.
+			"Check OpenWrt device": {
+				Conditions: []string{
+					"Is OpenWrt",
+				},
+				Dependencies: []string{
+					"Device has expected OpenWrt OS image",
+					"Set WifiRouter model and features based on this OpenWrt device",
+				},
+			},
+			"Device has expected OpenWrt OS image": {
+				Conditions: []string{
+					"Is OpenWrt",
+				},
+				Dependencies: []string{
+					"Identify expected OS image for this OpenWrt device",
+				},
+				RecoveryActions: []string{
+					"Update OpenWrt OS image with expected image",
+				},
+				ExecName: "wifi_router_openwrt_has_expected_image",
+			},
+			"Set WifiRouter model and features based on this OpenWrt device": {
+				Docs: []string{
+					"The model and features are retrieved from the image build info file ",
+					"included on every OpenWrt OS image built for ChromeOS testing.",
+				},
+				Conditions: []string{
+					"Is OpenWrt",
+				},
+				Dependencies: []string{
+					"Device has expected OpenWrt OS image",
+					"Fetch OpenWrt OS image build info from device",
+				},
+				ExecName: "wifi_router_update_model_and_features",
+			},
+			"Identify expected OS image for this OpenWrt device": {
+				Conditions: []string{
+					"Is OpenWrt",
+				},
+				Dependencies: []string{
+					"Fetch OpenWrt OS image build info from device",
+					"Fetch OpenWrt image config from GCS",
+				},
+				ExecName: "wifi_router_openwrt_identify_expected_image",
+			},
+			"Fetch OpenWrt OS image build info from device": {
+				Conditions: []string{
+					"Is OpenWrt",
+				},
+				ExecName: "wifi_router_openwrt_fetch_build_info",
+			},
+			"Fetch OpenWrt image config from GCS": {
+				Conditions: []string{
+					"Is OpenWrt",
+				},
+				Dependencies: []string{
+					"Fetch OpenWrt OS image build info from device",
+				},
+				ExecName: "wifi_router_openwrt_fetch_config",
+			},
+			"Update OpenWrt OS image with expected image": {
+				Conditions: []string{
+					"Is OpenWrt",
+				},
+				Dependencies: []string{
+					"Identify expected OS image for this OpenWrt device",
+				},
+				ExecName:    "wifi_router_openwrt_update_to_expected_image",
+				ExecTimeout: &durationpb.Duration{Seconds: 600},
+			},
+
+			// AsusWrt actions.
+			"Check AsusWrt device": {
+				Conditions: []string{
+					"Is AsusWrt",
+				},
+				Dependencies: []string{
+					"Update model and features based on this AsusWrt device",
+				},
+			},
+			"Update model and features based on this AsusWrt device": {
+				Docs: []string{
+					"Sets model based on data read from the AsusWrt device and sets the ",
+					"features based on known, hardcoded values based on model.",
+				},
+				Conditions: []string{
+					"Is AsusWrt",
+				},
+				Dependencies: []string{
+					"Fetch model from AsusWrt device",
+				},
+				ExecName: "wifi_router_update_model_and_features",
+			},
+			"Fetch model from AsusWrt device": {
+				Conditions: []string{
+					"Is AsusWrt",
+				},
+				ExecName: "wifi_router_asuswrt_fetch_model",
+			},
 		},
 	}
+}
+
+func buildWifiRouterDeviceTypesArg(deviceTypes ...tlw.APDeviceType) string {
+	var argValue []string
+	for _, dt := range deviceTypes {
+		argValue = append(argValue, fmt.Sprintf("%d", dt))
+	}
+	return fmt.Sprintf("device_types:%s", strings.Join(argValue, ","))
 }
