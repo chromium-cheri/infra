@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e16f80b2_75cf91ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-05-04T14:41:37Z",
+      "side": 1,
+      "message": "Just a note here that this sentence is slightly out of date as of PS 4—it can also be a CL-PS now too.",
+      "range": {
+        "startLine": 21,
+        "startChar": 26,
+        "endLine": 21,
+        "endChar": 63
+      },
+      "revId": "799ea6084ca6742276a3b32d87bd5251ca381616",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "029c7a07_2192a7df",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-05-04T14:41:37Z",
+      "side": 1,
+      "message": "Question: does this still apply as is? I\u0027m realizing I don\u0027t quite get what \"subrepo trybots that run for main repo CLs\" is referring to.\n\n(If you\u0027re already planning to update this paragraph before submission, I should just wait for that.)",
+      "revId": "799ea6084ca6742276a3b32d87bd5251ca381616",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
