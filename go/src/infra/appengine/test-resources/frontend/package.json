@@ -62,5 +62,9 @@
     "eslint-plugin-prettier": "^4.2.1",
     "eslint-plugin-react": "^7.32.2",
     "eslint-plugin-react-hooks": "^4.6.0"
-  }
+  },
+  "description": "To start the frontend, run:",
+  "main": ".eslintrc.js",
+  "author": "",
+  "license": "ISC"
 }
