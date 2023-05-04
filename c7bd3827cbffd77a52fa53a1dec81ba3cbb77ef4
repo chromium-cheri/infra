@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0069489a_1f86d701",
+        "filename": "go/src/infra/vm_leaser/client/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-04T19:20:00Z",
+      "side": 1,
+      "message": "int\n\nports are integers",
+      "range": {
+        "startLine": 28,
+        "startChar": 21,
+        "endLine": 28,
+        "endChar": 27
+      },
+      "revId": "c7bd3827cbffd77a52fa53a1dec81ba3cbb77ef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b24c0be3_ddc6ccaa",
+        "filename": "go/src/infra/vm_leaser/client/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-04T19:20:00Z",
+      "side": 1,
+      "message": "I don\u0027t think this is necessary. Aud should always look like \"https://\u003chost\u003e\" (https:// is hardcoded, no matter what protocol is used).",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 17
+      },
+      "revId": "c7bd3827cbffd77a52fa53a1dec81ba3cbb77ef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "584eb84a_25a21dc5",
+        "filename": "go/src/infra/vm_leaser/client/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-04T19:20:00Z",
+      "side": 1,
+      "message": "`\"https://\" + c.vmLeaserServiceEndpoint`",
+      "range": {
+        "startLine": 96,
+        "startChar": 15,
+        "endLine": 96,
+        "endChar": 18
+      },
+      "revId": "c7bd3827cbffd77a52fa53a1dec81ba3cbb77ef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
