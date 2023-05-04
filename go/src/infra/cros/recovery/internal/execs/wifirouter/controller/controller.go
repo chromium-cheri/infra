@@ -1,0 +1,97 @@
+// Copyright 2023 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+// Package controller defines a common router controller class and
+// implementations of this class per router device type.
+package controller
+
+import (
+	"context"
+
+	"go.chromium.org/luci/common/errors"
+	"infra/cros/recovery/tlw"
+)
+
+// AnalyzeDeviceType probes the AP host over ssh to determine its device type.
+func AnalyzeDeviceType(ctx context.Context, hostAccess tlw.Access) (tlw.APDeviceType, error) {
+	if hostAccess == nil {
+		return 0, errors.Reason("hostAccess must not be nil").Err()
+	}
+	isChromeOSGale, err := hostIsChromeOSGaleAP(ctx, hostAccess)
+	if err != nil {
+		return 0, errors.Annotate(err, "failed to check if host has the device type of %s", tlw.APDeviceType_AP_DEVICE_TYPE_CHROMEOS_GALE).Err()
+	}
+	if isChromeOSGale {
+		return tlw.APDeviceType_AP_DEVICE_TYPE_CHROMEOS_GALE, nil
+	}
+
+	isOpenWrt, err := hostIsOpenWrtAP(ctx, hostAccess)
+	if err != nil {
+		return 0, errors.Annotate(err, "failed to check if host has the device type of %s", tlw.APDeviceType_AP_DEVICE_TYPE_OPENWRT).Err()
+	}
+	if isOpenWrt {
+		return tlw.APDeviceType_AP_DEVICE_TYPE_OPENWRT, nil
+	}
+
+	isAsusWrt, err := hostIsAsusWrtAP(ctx, hostAccess)
+	if err != nil {
+		return 0, errors.Annotate(err, "failed to check if host has the device type of %s", tlw.APDeviceType_AP_DEVICE_TYPE_ASUSWRT).Err()
+	}
+	if isAsusWrt {
+		return tlw.APDeviceType_AP_DEVICE_TYPE_ASUSWRT, nil
+	}
+
+	return tlw.APDeviceType_AP_DEVICE_TYPE_INVALID, nil
+}
+
+func NewAPDeviceController(hostAccess tlw.Access, wifiRouter *tlw.WifiRouterHost) (APDeviceController, error) {
+	if hostAccess == nil {
+		return nil, errors.Reason("hostAccess must not be nil").Err()
+	}
+	if wifiRouter == nil {
+		return nil, errors.Reason("wifiRouter must not be nil").Err()
+	}
+	if wifiRouter.DeviceType == tlw.APDeviceType_AP_DEVICE_TYPE_UNKNOWN {
+		return nil, errors.Reason("cannot control unknown AP device; it must be analyzed first").Err()
+	}
+	if wifiRouter.DeviceType == tlw.APDeviceType_AP_DEVICE_TYPE_INVALID {
+		return nil, errors.Reason("cannot control invalid AP device").Err()
+	}
+	switch wifiRouter.DeviceType {
+	case tlw.APDeviceType_AP_DEVICE_TYPE_CHROMEOS_GALE:
+		return newChromeOSGaleAPController(hostAccess)
+	case tlw.APDeviceType_AP_DEVICE_TYPE_OPENWRT:
+		controllerState := wifiRouter.GetOpenwrtApControllerState()
+		if controllerState == nil {
+			if wifiRouter.ApControllerState != nil {
+				return nil, errors.Reason("stored controller state does not match device type %q", wifiRouter.DeviceType.String()).Err()
+			}
+			controllerState = &tlw.OpenWrtAPControllerState{}
+			wifiRouter.ApControllerState = &tlw.WifiRouterHost_OpenwrtApControllerState{
+				OpenwrtApControllerState: controllerState,
+			}
+		}
+		return newOpenWrtAPController(hostAccess, controllerState), nil
+	case tlw.APDeviceType_AP_DEVICE_TYPE_ASUSWRT:
+		controllerState := wifiRouter.GetAsuswrtApControllerState()
+		if controllerState == nil {
+			if wifiRouter.ApControllerState != nil {
+				return nil, errors.Reason("stored controller state does not match device type %q", wifiRouter.DeviceType.String()).Err()
+			}
+			controllerState = &tlw.AsusWrtAPControllerState{}
+			wifiRouter.ApControllerState = &tlw.WifiRouterHost_AsuswrtApControllerState{
+				AsuswrtApControllerState: controllerState,
+			}
+		}
+		return newAsusWrtAPController(hostAccess, controllerState), nil
+	}
+	return nil, errors.Reason("unsupported APDeviceType %q", wifiRouter.DeviceType).Err()
+}
+
+type APDeviceController interface {
+	APDeviceType() tlw.APDeviceType
+	Model() (string, error)
+	Features() ([]tlw.APFeature, error)
+	Reboot(ctx context.Context) error
+}
