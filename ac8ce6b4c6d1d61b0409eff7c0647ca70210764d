@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "949187f8_b873a7aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-05-04T19:55:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc450d09_6ad86f64",
+      "range": {
+        "startLine": 9,
+        "startChar": 15,
+        "endLine": 9,
+        "endChar": 20
+      },
+      "revId": "ac8ce6b4c6d1d61b0409eff7c0647ca70210764d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db53975f_0ecd2193",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-05-04T19:53:03Z",
       "side": 1,
       "message": "Nit: can drop the extra variable and directly use info.NewServod()",
+      "revId": "ac8ce6b4c6d1d61b0409eff7c0647ca70210764d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41850619_3c4a11b9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-05-04T19:55:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db53975f_0ecd2193",
       "revId": "ac8ce6b4c6d1d61b0409eff7c0647ca70210764d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af9ba898_6e50404b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-05-04T19:55:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b621bc4_168b982d",
+      "revId": "ac8ce6b4c6d1d61b0409eff7c0647ca70210764d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d340217c_6460282a",
@@ -71,6 +131,30 @@
       "writtenOn": "2023-05-04T19:53:03Z",
       "side": 1,
       "message": "Typo:match",
+      "range": {
+        "startLine": 880,
+        "startChar": 34,
+        "endLine": 880,
+        "endChar": 38
+      },
+      "revId": "ac8ce6b4c6d1d61b0409eff7c0647ca70210764d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf6bac43_8be31e0e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-05-04T19:55:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d340217c_6460282a",
       "range": {
         "startLine": 880,
         "startChar": 34,
