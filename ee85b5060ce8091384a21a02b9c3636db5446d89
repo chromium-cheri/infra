@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3449673f_f3d05305",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 41
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549552
+      },
+      "writtenOn": "2023-05-04T18:45:52Z",
+      "side": 1,
+      "message": "Recent change: instead of being just httpd, build the httpd + php package.",
+      "revId": "ee85b5060ce8091384a21a02b9c3636db5446d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
