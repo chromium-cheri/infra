@@ -7,6 +7,7 @@ package client
 import (
 	"context"
 	"errors"
+	"fmt"
 	"time"
 
 	"go.chromium.org/luci/auth"
@@ -23,6 +24,10 @@ import (
 type Config struct {
 	// Endpoint of the VM Leaser service.
 	vmLeaserServiceEndpoint string
+	// Port of the VM Leaser service.
+	vmLeaserServicePort string
+	// Endpoint protocol
+	endpointProtocol string
 	// Transport credentials
 	creds credentials.TransportCredentials
 }
@@ -44,6 +49,8 @@ func (c *Client) Close() {
 func LocalConfig() *Config {
 	return &Config{
 		vmLeaserServiceEndpoint: site.LocalVMLeaserServiceEndpoint,
+		vmLeaserServicePort:     site.LocalVMLeaserServicePort,
+		endpointProtocol:        "http",
 		creds:                   insecure.NewCredentials(),
 	}
 }
@@ -54,6 +61,8 @@ func LocalConfig() *Config {
 func StagingConfig() *Config {
 	return &Config{
 		vmLeaserServiceEndpoint: site.StagingVMLeaserServiceEndpoint,
+		vmLeaserServicePort:     site.StagingVMLeaserServicePort,
+		endpointProtocol:        "https",
 		creds:                   credentials.NewTLS(nil),
 	}
 }
@@ -64,6 +73,8 @@ func StagingConfig() *Config {
 func ProdConfig() *Config {
 	return &Config{
 		vmLeaserServiceEndpoint: site.ProdVMLeaserServiceEndpoint,
+		vmLeaserServicePort:     site.ProdVMLeaserServicePort,
+		endpointProtocol:        "https",
 		creds:                   credentials.NewTLS(nil),
 	}
 }
@@ -79,9 +90,10 @@ func NewClient(ctx context.Context, c *Config) (*Client, error) {
 		grpc.WithBlock(),
 	}
 
+	aud := fmt.Sprintf("%s://%s", c.endpointProtocol, c.vmLeaserServiceEndpoint)
 	creds, err := auth.NewAuthenticator(ctx, auth.SilentLogin, chromeinfra.SetDefaultAuthOptions(auth.Options{
 		UseIDTokens: true,
-		Audience:    c.vmLeaserServiceEndpoint,
+		Audience:    aud,
 	})).PerRPCCredentials()
 	if err != nil {
 		return nil, err
@@ -92,7 +104,8 @@ func NewClient(ctx context.Context, c *Config) (*Client, error) {
 	dialCtx, cancel := context.WithTimeout(ctx, 10*time.Second)
 	defer cancel()
 
-	conn, err := grpc.DialContext(dialCtx, c.vmLeaserServiceEndpoint, dialOpts...)
+	target := fmt.Sprintf("%s:%s", c.vmLeaserServiceEndpoint, c.vmLeaserServicePort)
+	conn, err := grpc.DialContext(dialCtx, target, dialOpts...)
 	if err != nil {
 		return nil, err
 	}
