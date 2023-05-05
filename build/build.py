@@ -156,7 +156,7 @@ class PackageDef(collections.namedtuple(
     val = self.pkg_def.get('go_build_environ', {}).get('CGO_ENABLED')
     if isinstance(val, dict):
       val = val.get(target_goos)
-    return None if val is None else bool(val)
+    return False if val is None else bool(val)
 
   @property
   def pkg_root(self):
@@ -360,8 +360,12 @@ class GoEnviron(
         'GoEnviron', ['GOOS', 'GOARCH', 'CGO_ENABLED', 'cwd', 'with_race'])):
 
   @staticmethod
-  def host_native():
-    """Returns GoEnviron that instructs Go to not cross-compile."""
+  def host_native_local():
+    """Returns GoEnviron that instructs Go to target the native environment for
+    local usage (i.e. binaries are expected to only run on this host).
+
+    CGO_ENABLED is None here (i.e. go toolchain)
+    """
     return GoEnviron(
         GOOS=None,
         GOARCH=None,
@@ -374,12 +378,11 @@ class GoEnviron(
   def from_environ():
     """Reads GoEnviron from the current os.environ.
 
-    If CGO_ENABLED is not given, picks the default based on whether we are
-    cross-compiling or not. cgo is disabled by default when cross-compiling.
+    If CGO_ENABLED is not given, defaults to False.
     """
     cgo = os.environ.get('CGO_ENABLED')
     if cgo is None:
-      cgo = not os.environ.get('GOOS')
+      cgo = False
     else:
       cgo = cgo == '1'
     return GoEnviron(
@@ -688,7 +691,7 @@ def bootstrap_go_toolset(go_workspace):
   Used to verify that our platform detection in get_host_package_vars() matches
   the Go toolset being used.
   """
-  with workspace_env(GoEnviron.host_native()):
+  with workspace_env(GoEnviron.host_native_local()):
     print_go_step_title('Making sure Go toolset is installed')
     # env.py does the actual job of bootstrapping if the toolset is missing.
     output = check_output(
