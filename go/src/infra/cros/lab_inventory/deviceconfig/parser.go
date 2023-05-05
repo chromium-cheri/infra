@@ -220,7 +220,7 @@ func parseHardwareFeatures(components []*api.Component, hf *api.HardwareFeatures
 	}
 	// HARDWARE_FEATURE_FINGERPRINT: needs to be present
 	if fp := hf.GetFingerprint(); fp != nil {
-		if fp.GetLocation() != api.HardwareFeatures_Fingerprint_NOT_PRESENT {
+		if fp.GetLocation() != fp.GetPresent() {
 			resMap[device.Config_HARDWARE_FEATURE_FINGERPRINT] = true
 		}
 	}
