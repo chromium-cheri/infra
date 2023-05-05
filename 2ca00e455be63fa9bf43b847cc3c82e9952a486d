@@ -16,6 +16,23 @@
       "message": "latest linux package_index stdout: https://logs.chromium.org/logs/infra/buildbucket/cr-buildbucket/8782194804998358737/+/u/create_kythe_index_pack/stdout\n\nvs. \n\nled: https://logs.chromium.org/logs/infra/led/gavinmak_google.com/676cd1566e5c4c691af8179ceb2d5b11b465857eee0df758522ba7ee18ce65ba/+/u/create_kythe_index_pack/stdout \n\nnotice the `Could not find import [import \"third_party/blink/public/mojom/runtime_feature_state/runtime_feature_state.mojom\"`",
       "revId": "2ca00e455be63fa9bf43b847cc3c82e9952a486d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1708b628_454a086c",
+        "filename": "go/src/infra/cmd/package_index/mojom.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1560543
+      },
+      "writtenOn": "2023-05-05T18:25:16Z",
+      "side": 1,
+      "message": "discussed in person: this needs to be removed first since we ignore all mojom targets that have any //out as source.",
+      "revId": "2ca00e455be63fa9bf43b847cc3c82e9952a486d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
