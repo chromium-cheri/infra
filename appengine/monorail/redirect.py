@@ -7,7 +7,10 @@ Handles traffic redirection before hitting main monorail app.
 """
 
 import flask
-from redirect_utils import GetRedirectURL
+import redirect_utils
+
+from tracker import redirectissue
+
 
 class RedirectMiddleware(object):
 
@@ -39,7 +42,7 @@ def GenerateRedirectApp():
   redirect_app.before_request(PreCheckHandler)
 
   def IssueList(project_name):
-    redirect_url = GetRedirectURL(project_name)
+    redirect_url = redirect_utils.GetRedirectURL(project_name)
     if redirect_url:
       return flask.redirect(redirect_url)
     flask.abort(404)
@@ -47,13 +50,15 @@ def GenerateRedirectApp():
   redirect_app.route('/p/<string:project_name>/issues/list')(IssueList)
 
   def IssueDetail(project_name):
-    del project_name
-    # TODO(crbug.com/monorail/12012): Add issue redirect logic
+    redirect_url = GenerateIssueDetailRedirectURL(flask.request, project_name)
+    if redirect_url:
+      # TODO(crbug.com/monorail/12012): Add redirect logic for comment
+      return flask.redirect(redirect_url)
     flask.abort(404)
   redirect_app.route('/p/<string:project_name>/issues/detail')(IssueDetail)
 
   def IssueCreate(project_name):
-    redirect_url = GetRedirectURL(project_name)
+    redirect_url = redirect_utils.GetRedirectURL(project_name)
     if redirect_url:
       return flask.redirect(redirect_url + '/new')
     flask.abort(404)
@@ -61,3 +66,15 @@ def GenerateRedirectApp():
   redirect_app.route('/p/<string:project_name>/issues/entry_new')(IssueCreate)
 
   return redirect_app
+
+
+def GenerateIssueDetailRedirectURL(request, project_name):
+  redirect_base_url = redirect_utils.GetRedirectURL(project_name)
+  if redirect_base_url:
+    local_id = redirect_utils.GetIntParam(request, 'id')
+    if local_id:
+      tracker_id = redirectissue.RedirectIssue.GetRedirectIssue(
+          project_name, local_id)
+      if tracker_id:
+        return redirect_base_url + '/' + tracker_id
+  return None
