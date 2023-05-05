@@ -33,6 +33,24 @@
       "message": "As Vadim said, seems like CGO will be automaticly enabled if CC is available: https://github.com/golang/go/blob/master/src/cmd/go/testdata/script/autocgo.txt",
       "revId": "ebb953d0194773616f0a9498d4b32daf96af1d3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13e83020_aa714e3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145699
+      },
+      "writtenOn": "2023-05-05T00:02:50Z",
+      "side": 1,
+      "message": "Hm... I\u0027ll double check this.",
+      "parentUuid": "61aa12d5_6d498032",
+      "revId": "ebb953d0194773616f0a9498d4b32daf96af1d3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
