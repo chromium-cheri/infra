@@ -16,6 +16,144 @@
       "message": "Deployed to:\nhttps://56509-fdb30e0-andrewjc-mr-explore-read-only-dot-monorail-dev.appspot.com/p/project-for-archiving/issues/detail?id\u003d1\n\nhttps://56509-fdb30e0-andrewjc-mr-explore-read-only-dot-monorail-dev.uc.r.appspot.com/p/monkeyrail/issues/detail?id\u003d135",
       "revId": "bb726b5472092f2a7de559e99648ed399a2e9bac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ddf97d4_df20d071",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-05-05T23:30:33Z",
+      "side": 1,
+      "message": "if statement not needed?",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 0
+      },
+      "revId": "bb726b5472092f2a7de559e99648ed399a2e9bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cbccd90_ed07ae97",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-05-05T23:30:33Z",
+      "side": 1,
+      "message": "This internally uses `HasPerm()`. Does it have the same problem as `IsMergeAllowed()` that you fixed by using `CanEditIssue() instead?",
+      "range": {
+        "startLine": 228,
+        "startChar": 17,
+        "endLine": 228,
+        "endChar": 35
+      },
+      "revId": "bb726b5472092f2a7de559e99648ed399a2e9bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20b1e569_c33fa99c",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1896,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-05-05T23:30:33Z",
+      "side": 1,
+      "message": "if statement not needed?",
+      "range": {
+        "startLine": 1894,
+        "startChar": 0,
+        "endLine": 1896,
+        "endChar": 0
+      },
+      "revId": "bb726b5472092f2a7de559e99648ed399a2e9bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d316bcd_7cc4a439",
+        "filename": "appengine/monorail/services/api_svc_v1.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-05-05T23:30:33Z",
+      "side": 1,
+      "message": "Do we need the if statement? If they\u0027re all empty list then `all_block` will also be empty list.",
+      "range": {
+        "startLine": 498,
+        "startChar": 0,
+        "endLine": 500,
+        "endChar": 0
+      },
+      "revId": "bb726b5472092f2a7de559e99648ed399a2e9bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9916c6b7_61e748b2",
+        "filename": "appengine/monorail/tracker/issuebulkedit.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-05-05T23:30:33Z",
+      "side": 1,
+      "message": "Future work would be to massage `ParseMergeFields()` into a method that\u0027s reusable across blocking/blockedon as well. Then we wouldn\u0027t need a `_CheckEditIssuePermissions()` method because the entire parsing and validating logic would be shared.",
+      "range": {
+        "startLine": 365,
+        "startChar": 32,
+        "endLine": 365,
+        "endChar": 64
+      },
+      "revId": "bb726b5472092f2a7de559e99648ed399a2e9bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95935399_39c74dc6",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-05-05T23:30:33Z",
+      "side": 1,
+      "message": "nit: doesn\u0027t seem specific to blocking or merging, so maybe call it `CanEditIssue()` lol",
+      "range": {
+        "startLine": 1020,
+        "startChar": 4,
+        "endLine": 1020,
+        "endChar": 25
+      },
+      "revId": "bb726b5472092f2a7de559e99648ed399a2e9bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
