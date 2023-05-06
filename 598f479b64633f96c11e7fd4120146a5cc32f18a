@@ -34,6 +34,57 @@
       "parentUuid": "a97078a2_3b572833",
       "revId": "598f479b64633f96c11e7fd4120146a5cc32f18a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e065dd1f_9df0aa73",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-05-06T04:03:18Z",
+      "side": 1,
+      "message": "@mwarton@google.com Matthew, would you be open to the idea of extending the FailureReason to include an additional repeated field that\u0027d contain all the errors?",
+      "revId": "598f479b64633f96c11e7fd4120146a5cc32f18a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27b37585_fa726386",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-05-06T04:03:18Z",
+      "side": 1,
+      "message": "Since this seems to truncate it, would it still be able to convey enough useful info to users? Say there are 10 multiple errors, if what made it to Testhaus is only 2 of them I think user will reopen the bug again.",
+      "revId": "598f479b64633f96c11e7fd4120146a5cc32f18a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02c0f706_007870e9",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-05-06T04:03:18Z",
+      "side": 1,
+      "message": "I vaguely remember there was an issue related to this max but probably it was unrelated.",
+      "revId": "598f479b64633f96c11e7fd4120146a5cc32f18a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
