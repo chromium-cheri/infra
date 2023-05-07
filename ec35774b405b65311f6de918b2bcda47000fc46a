@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7466017b_d8cb4bb9",
+        "filename": "appengine/monorail/redirect/redirect.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-05-07T23:55:01Z",
+      "side": 1,
+      "message": "use the js trick to do redirect for comment cause flask app is not able to get the hash value in url",
+      "revId": "ec35774b405b65311f6de918b2bcda47000fc46a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
