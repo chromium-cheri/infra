@@ -26,3 +26,4 @@ class RedirectIssue(ndb.Model):
      return None
    return_entity = redirect_issue_entity.to_dict()
    return str(return_entity['TrackerID'])
+ 
