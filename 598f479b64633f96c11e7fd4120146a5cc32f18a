@@ -85,6 +85,42 @@
       "message": "I vaguely remember there was an issue related to this max but probably it was unrelated.",
       "revId": "598f479b64633f96c11e7fd4120146a5cc32f18a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5769e905_b61aa81c",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-05-08T00:17:15Z",
+      "side": 1,
+      "message": "IIRU, that issue was because a field wasn\u0027t truncated but just stored the entire string, which broke the write into spanner db. With the truncation here, it should be good to go.",
+      "parentUuid": "02c0f706_007870e9",
+      "revId": "598f479b64633f96c11e7fd4120146a5cc32f18a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c8aea7e_73694796",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-05-08T00:17:15Z",
+      "side": 1,
+      "message": "This is a good question, though we might not encounter such case that includes many error messages for a result in reality.\n\nIf we want to resolve this issue thoroughly, a repeated reason field needs to be supported in RDB (proto/spanner/BQ), Testhaus (BQ/UI) and `test_case_result.proto` (for future CFT flow).",
+      "parentUuid": "27b37585_fa726386",
+      "revId": "598f479b64633f96c11e7fd4120146a5cc32f18a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
