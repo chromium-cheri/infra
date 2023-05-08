@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd98822a_c0850d36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-05-08T16:12:38Z",
+      "side": 1,
+      "message": "The experiments mechanism seems handy, thanks.",
+      "revId": "e75fee65973e59866ad9080cd5824f34196cd5f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b3dd5b3_05c5de5d",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-05-08T16:12:38Z",
+      "side": 1,
+      "message": "(nit) s/cloudDatastore/clouddatastore/\n\n\u003e When renaming an imported package, the local name should follow the same guidelines as package names (lower case, no under_scores or mixedCaps).\n\n(from https://go.dev/blog/package-names via https://go.dev/s/style#package-names)",
+      "revId": "e75fee65973e59866ad9080cd5824f34196cd5f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49b2c6d0_ba1c39a4",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-05-08T16:12:38Z",
+      "side": 1,
+      "message": "(nit) Remove blank line between the comment and package clause, otherwise it causes the comment to stop being recognized as a package comment.\n\n(Or add \u0027//\u0027 but I think modern gofmt will then remove the line for you anyway.)",
+      "revId": "e75fee65973e59866ad9080cd5824f34196cd5f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
