@@ -6,6 +6,7 @@ package dut
 
 import (
 	"context"
+	"strings"
 
 	"go.chromium.org/luci/common/errors"
 
@@ -31,6 +32,71 @@ func hasNoRepairRequestsExec(ctx context.Context, info *execs.ExecInfo) error {
 	return nil
 }
 
+// hasAnyRepairRequestsExec checks is any specified repair_request is present.
+func hasAnyRepairRequestsExec(ctx context.Context, info *execs.ExecInfo) error {
+	if info.GetDut() == nil {
+		return errors.Reason("has any repair-requirests: dut is not provided").Err()
+	}
+	args := info.GetActionArgs(ctx)
+	requests := args.AsStringSlice(ctx, "requests", nil)
+	if len(requests) == 0 {
+		return nil
+	}
+	requestMap := make(map[tlw.RepairRequest]bool, len(requests))
+	for _, r := range requests {
+		if r == "" {
+			continue
+		}
+		er := tlw.RepairRequest(strings.ToUpper(r))
+		if er == tlw.RepairRequestUnknown {
+			continue
+		}
+		requestMap[er] = true
+	}
+	for _, rr := range info.GetDut().RepairRequests {
+		if _, ok := requestMap[rr]; ok {
+			return errors.Reason("has any repair-requirests: found %v", rr).Err()
+		}
+	}
+	return nil
+}
+
+// removeRepairRequestsExec removes provided repair_requests.
+func removeRepairRequestsExec(ctx context.Context, info *execs.ExecInfo) error {
+	if info.GetDut() == nil {
+		return errors.Reason("has any repair-requirests: dut is not provided").Err()
+	}
+	args := info.GetActionArgs(ctx)
+	requests := args.AsStringSlice(ctx, "requests", nil)
+	if len(requests) == 0 {
+		// Nothing to remove.
+		return nil
+	}
+	requestMap := make(map[tlw.RepairRequest]bool, len(requests))
+	for _, r := range requests {
+		if r == "" {
+			continue
+		}
+		er := tlw.RepairRequest(strings.ToUpper(r))
+		if er == tlw.RepairRequestUnknown {
+			continue
+		}
+		requestMap[er] = true
+	}
+	var newRepairRequests []tlw.RepairRequest
+	for _, rr := range info.GetDut().RepairRequests {
+		if _, ok := requestMap[rr]; ok {
+			log.Debugf(ctx, "Found and removed %q.", rr)
+		} else {
+			newRepairRequests = append(newRepairRequests, rr)
+		}
+	}
+	info.GetDut().RepairRequests = newRepairRequests
+	return nil
+}
+
 func init() {
 	execs.Register("dut_has_no_repair_requests", hasNoRepairRequestsExec)
+	execs.Register("dut_has_any_repair_requests", hasAnyRepairRequestsExec)
+	execs.Register("dut_remove_repair_requests", removeRepairRequestsExec)
 }
