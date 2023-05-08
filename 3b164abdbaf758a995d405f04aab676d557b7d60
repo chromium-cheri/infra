@@ -16,6 +16,24 @@
       "message": "nit: I shouldn\u0027t have submitted this line, it was for debugging and not useful. Could you remove it, or move after line 303?",
       "revId": "3b164abdbaf758a995d405f04aab676d557b7d60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f866598_0392991a",
+        "filename": "go/src/infra/cmd/package_index/mojom.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2023-05-08T17:09:24Z",
+      "side": 1,
+      "message": "deleted",
+      "parentUuid": "87db6680_d220d396",
+      "revId": "3b164abdbaf758a995d405f04aab676d557b7d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
