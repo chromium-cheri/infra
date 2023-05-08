@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aed901d8_db10ed9c",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-05-08T18:12:30Z",
+      "side": 1,
+      "message": "No, but this is a magic error that autotest marks as `NOSTATUS`. It is a case that should be handled on its own since it would normally be considered a `FAIL`ed test:\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/autotest/files/server/site_tests/tast/tast.py;l\u003d1126-1137;drc\u003dbaa38920cf7be6f103471ac752cbe5aa6b9d6453",
+      "parentUuid": "0bcc0508_5f687f64",
+      "revId": "f2d29c35ba726ac96464340935f43091b55efef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b7533d2e_376bf29c",
         "filename": "go/src/infra/tools/result_adapter/tast.go",
         "patchSetId": 2
@@ -48,6 +66,24 @@
       "writtenOn": "2023-05-06T02:31:49Z",
       "side": 1,
       "message": "is `expected` driving anything else?",
+      "revId": "f2d29c35ba726ac96464340935f43091b55efef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7729e8cd_1266cf8e",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-05-08T18:12:30Z",
+      "side": 1,
+      "message": "I think `PASS` and `SKIP` with reason are the only \"expected\" results. All other statuses are \"unexpected\". I think it makes sense for missing tests (aka `NOSTATUS` for tast tests that ran in group) to be assigned \"unexpectedly\" skipped",
+      "parentUuid": "b7533d2e_376bf29c",
       "revId": "f2d29c35ba726ac96464340935f43091b55efef1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
