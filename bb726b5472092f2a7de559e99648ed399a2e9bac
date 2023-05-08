@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37702fb2_19724811",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2023-05-08T16:55:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ddf97d4_df20d071",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 0
+      },
+      "revId": "bb726b5472092f2a7de559e99648ed399a2e9bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cbccd90_ed07ae97",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-05-05T23:30:33Z",
       "side": 1,
       "message": "This internally uses `HasPerm()`. Does it have the same problem as `IsMergeAllowed()` that you fixed by using `CanEditIssue() instead?",
+      "range": {
+        "startLine": 228,
+        "startChar": 17,
+        "endLine": 228,
+        "endChar": 35
+      },
+      "revId": "bb726b5472092f2a7de559e99648ed399a2e9bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7d71479_55c20126",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2023-05-08T16:55:21Z",
+      "side": 1,
+      "message": "`CanEditIssue()` and this method both rely on `HasPerm()`. We now update the PermissionSet prior to calling `CanEditIssue()`. So it does not have the same problem that `IsMergeAllowed()` had where it didn\u0027t check for the user\u0027s permissions in a given project.",
+      "parentUuid": "7cbccd90_ed07ae97",
       "range": {
         "startLine": 228,
         "startChar": 17,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a03460a2_45c76417",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1896,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2023-05-08T16:55:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20b1e569_c33fa99c",
+      "range": {
+        "startLine": 1894,
+        "startChar": 0,
+        "endLine": 1896,
+        "endChar": 0
+      },
+      "revId": "bb726b5472092f2a7de559e99648ed399a2e9bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d316bcd_7cc4a439",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-05-05T23:30:33Z",
       "side": 1,
       "message": "Do we need the if statement? If they\u0027re all empty list then `all_block` will also be empty list.",
+      "range": {
+        "startLine": 498,
+        "startChar": 0,
+        "endLine": 500,
+        "endChar": 0
+      },
+      "revId": "bb726b5472092f2a7de559e99648ed399a2e9bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ef0248c_323a9445",
+        "filename": "appengine/monorail/services/api_svc_v1.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2023-05-08T16:55:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d316bcd_7cc4a439",
       "range": {
         "startLine": 498,
         "startChar": 0,
@@ -146,6 +242,30 @@
       "writtenOn": "2023-05-05T23:30:33Z",
       "side": 1,
       "message": "nit: doesn\u0027t seem specific to blocking or merging, so maybe call it `CanEditIssue()` lol",
+      "range": {
+        "startLine": 1020,
+        "startChar": 4,
+        "endLine": 1020,
+        "endChar": 25
+      },
+      "revId": "bb726b5472092f2a7de559e99648ed399a2e9bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4151d8c8_426454f9",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2023-05-08T16:55:21Z",
+      "side": 1,
+      "message": "Done. Went with CanEditProjectIssue to try and reduce naming collision.",
+      "parentUuid": "95935399_39c74dc6",
       "range": {
         "startLine": 1020,
         "startChar": 4,
