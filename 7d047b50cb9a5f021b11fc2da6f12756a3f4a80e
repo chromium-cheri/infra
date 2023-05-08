@@ -223,6 +223,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16b4edc0_4a988682",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/dial_windows.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-08T08:14:50Z",
+      "side": 1,
+      "message": "Ah, apologies I got confused due to losing context.\n\n`grpc.WithMaxMsgSize(grpcMaxMsgSize)` is deprecated and replaced with `grpc.WithDefaultCallOptions(grpc.MaxCallRecvMsgSize(grpcMaxMsgSize)))`, reproxy still uses the former and not the latter.\n\nThis has been fixed, updated windows to use the latter for both dial calls.",
+      "parentUuid": "3b6e7194_5a03cc30",
+      "revId": "7d047b50cb9a5f021b11fc2da6f12756a3f4a80e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e89244e1_b8a136f5",
