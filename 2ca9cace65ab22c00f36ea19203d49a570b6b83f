@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9fcc772c_89df83e7",
+        "filename": "go/src/infra/appengine/test-resources/sql/create_daily_summary_table.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-05-08T18:18:30Z",
+      "side": 1,
+      "message": "They\u0027re used to escape reserved words",
+      "parentUuid": "d233d038_c5af8ce5",
+      "revId": "2ca9cace65ab22c00f36ea19203d49a570b6b83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ad676fe9_d939dd97",
         "filename": "go/src/infra/appengine/test-resources/sql/update_test_metrics.sql",
         "patchSetId": 3
@@ -54,6 +72,30 @@
       "writtenOn": "2023-05-08T17:43:55Z",
       "side": 1,
       "message": "What\u0027s the point of using ANY_VALUE?",
+      "range": {
+        "startLine": 101,
+        "startChar": 4,
+        "endLine": 106,
+        "endChar": 40
+      },
+      "revId": "2ca9cace65ab22c00f36ea19203d49a570b6b83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "937a250b_9de71e13",
+        "filename": "go/src/infra/appengine/test-resources/sql/update_test_metrics.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-05-08T18:18:30Z",
+      "side": 1,
+      "message": "Since it\u0027s being aggregated there needs to be an aggregate function here. I could also group by these, but I believe any_value at least gives it more options to improve performance. I could be wrong about that",
+      "parentUuid": "f225a02d_cd34b37e",
       "range": {
         "startLine": 101,
         "startChar": 4,
