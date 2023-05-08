@@ -33,6 +33,10 @@ PROPERTIES = {
 
 
 def RunSteps(api, arch_type):
+  # TODO(crbug.com/1433681): Remove this when all builders have been clobbered.
+  api.file.rmtree('clobber cache for infra_superproject migration',
+                  api.path['checkout'])
+
   api.gclient.set_config('infra_superproject')
   api.bot_update.ensure_checkout()
   api.gclient.runhooks()
