@@ -22,6 +22,30 @@
       },
       "revId": "343199a07b30853da388af9a07722291f8824063",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb258ad2_2da607b7",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/schedulingunit/update_scheduling_unit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-05-08T22:00:10Z",
+      "side": 0,
+      "message": "I added a check for `len(mask.Paths) \u003d\u003d 0` in `innerRun` which is simpler and safer. The check here actually problematic, e.g. if `name !\u003d \"\"`, then updating without mask will override everything to default.",
+      "parentUuid": "8727eb5b_8cc14182",
+      "range": {
+        "startLine": 235,
+        "startChar": 1,
+        "endLine": 238,
+        "endChar": 3
+      },
+      "revId": "343199a07b30853da388af9a07722291f8824063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
