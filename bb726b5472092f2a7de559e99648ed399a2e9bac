@@ -130,6 +130,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e07256b6_e6dbf552",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-05-08T21:39:00Z",
+      "side": 1,
+      "message": "Oh, I see that `_AssertPermInIssue()` calls `_AssertUserCanViewIssue()` calls `_UserCanViewIssue()` calls `UpdateIssuePermissions()`, so the PermissionSet is updated implicitly by `_AssertPermInIssue()`. Is that understanding right?",
+      "parentUuid": "a7d71479_55c20126",
+      "range": {
+        "startLine": 228,
+        "startChar": 17,
+        "endLine": 228,
+        "endChar": 35
+      },
+      "revId": "bb726b5472092f2a7de559e99648ed399a2e9bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20b1e569_c33fa99c",
