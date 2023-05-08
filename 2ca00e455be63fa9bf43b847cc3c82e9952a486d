@@ -33,6 +33,24 @@
       "message": "discussed in person: this needs to be removed first since we ignore all mojom targets that have any //out as source.",
       "revId": "2ca00e455be63fa9bf43b847cc3c82e9952a486d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2725646_c80ee1df",
+        "filename": "go/src/infra/cmd/package_index/mojom.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2023-05-08T16:33:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1708b628_454a086c",
+      "revId": "2ca00e455be63fa9bf43b847cc3c82e9952a486d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
