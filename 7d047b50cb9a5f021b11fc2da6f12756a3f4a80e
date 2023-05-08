@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7849cd78_55afdde0",
+        "filename": "go/src/infra/build/siso/build/run_remote.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-08T07:20:59Z",
+      "side": 1,
+      "message": "Obsoleted by other changes, will adopt for followup CL",
+      "parentUuid": "b8b9072d_0f325573",
+      "revId": "7d047b50cb9a5f021b11fc2da6f12756a3f4a80e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75bd7805_0002768c",
@@ -75,6 +93,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be3095f8_1149804b",
+        "filename": "go/src/infra/build/siso/build/run_remote.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-08T07:20:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dba335b_58eceab0",
+      "revId": "7d047b50cb9a5f021b11fc2da6f12756a3f4a80e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9676a4b3_9574f489",
+        "filename": "go/src/infra/build/siso/build/run_remote.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-08T07:20:59Z",
+      "side": 1,
+      "message": "While \"use-reproxy not implemented\" is not a complete grammatically-correct sentence, I believe it\u0027s fine to leave out the linking verb \"is\" in error messages for the purposes of brevity.",
+      "parentUuid": "75bd7805_0002768c",
+      "range": {
+        "startLine": 24,
+        "startChar": 21,
+        "endLine": 24,
+        "endChar": 24
+      },
+      "revId": "7d047b50cb9a5f021b11fc2da6f12756a3f4a80e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a2a7733_e429af87",
@@ -88,6 +148,24 @@
       "writtenOn": "2023-05-02T06:49:33Z",
       "side": 1,
       "message": "no else?\n\nprefer less indent for normal flow\n\nif experiments.Enabled(..) {\n  ..\n  return err\n}\nerr \u003d",
+      "revId": "7d047b50cb9a5f021b11fc2da6f12756a3f4a80e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3497d5f_e2d6c82a",
+        "filename": "go/src/infra/build/siso/build/run_remote.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-08T07:20:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a2a7733_e429af87",
       "revId": "7d047b50cb9a5f021b11fc2da6f12756a3f4a80e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -111,6 +189,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d80f9546_43c6531a",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/dial_windows.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-08T07:20:59Z",
+      "side": 1,
+      "message": "Not used by original rewrapper. Is 4MB too large? https://pkg.go.dev/google.golang.org/grpc#MaxCallRecvMsgSize",
+      "parentUuid": "9fbe11e7_24bbccbd",
+      "revId": "7d047b50cb9a5f021b11fc2da6f12756a3f4a80e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e89244e1_b8a136f5",
         "filename": "go/src/infra/build/siso/execute/reproxyexec/dial_windows.go",
         "patchSetId": 4
@@ -122,6 +218,30 @@
       "writtenOn": "2023-04-28T13:35:17Z",
       "side": 1,
       "message": "This is also not declared, yet.\nYou can confirm if it\u0027s buildable by cross-compiling on your Linux workstation.\n\n```\n❯ GOOS\u003dwindows go build ./...\n# infra/build/siso/execute/reproxyexec\nexecute/reproxyexec/dial_windows.go:23:5: undefined: strings\nexecute/reproxyexec/dial_windows.go:24:24: undefined: strings\nexecute/reproxyexec/dial_windows.go:35:10: undefined: pipePrefix\nexecute/reproxyexec/dial_windows.go:43:63: undefined: net\n```",
+      "range": {
+        "startLine": 35,
+        "startChar": 9,
+        "endLine": 35,
+        "endChar": 19
+      },
+      "revId": "7d047b50cb9a5f021b11fc2da6f12756a3f4a80e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ced7462_60e2d2c2",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/dial_windows.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-08T07:20:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e89244e1_b8a136f5",
       "range": {
         "startLine": 35,
         "startChar": 9,
