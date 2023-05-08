@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<script>
+    var commentId = "";
+    const hashVal = window.location.hash;
+    if (hashVal && hashVal.startsWith("#c")) {
+      commentId = hashVal.substring(2);
+    }
+    const url = {{ base_rul|tojson }}
+    const newHash = commentId == "" ? "" : "#comment" + commentId;
+    window.location = url + newHash;
+</script>
+</html>
