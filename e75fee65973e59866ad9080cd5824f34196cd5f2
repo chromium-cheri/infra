@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f0169fe_b75fe9b0",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-05-08T19:02:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b3dd5b3_05c5de5d",
+      "revId": "e75fee65973e59866ad9080cd5824f34196cd5f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49b2c6d0_ba1c39a4",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-05-08T16:12:38Z",
       "side": 1,
       "message": "(nit) Remove blank line between the comment and package clause, otherwise it causes the comment to stop being recognized as a package comment.\n\n(Or add \u0027//\u0027 but I think modern gofmt will then remove the line for you anyway.)",
+      "revId": "e75fee65973e59866ad9080cd5824f34196cd5f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "772b7ed9_f7eb7800",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-05-08T19:02:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49b2c6d0_ba1c39a4",
       "revId": "e75fee65973e59866ad9080cd5824f34196cd5f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
