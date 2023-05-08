@@ -283,7 +283,7 @@ func (c *Cmd) Digest(ctx context.Context, ds *digest.Store) (digest.Digest, erro
 	if err != nil {
 		return digest.Digest{}, fmt.Errorf("failed to get input root for %s: %w", c, err)
 	}
-	clog.Infof(ctx, "inputRoot: %s digests=%d", inputRootDigest, ds.Size())
+	clog.Infof(ctx, "inputRoot: %s digests=%d entries=%d", inputRootDigest, ds.Size(), len(ents))
 	commandDigest, err := c.commandDigest(ctx, ds)
 	if err != nil {
 		return digest.Digest{}, fmt.Errorf("failed to build command for %s: %w", c, err)
