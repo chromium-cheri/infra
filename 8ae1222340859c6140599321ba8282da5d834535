@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7f0522d_107f2454",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-05-08T03:03:10Z",
+      "side": 1,
+      "message": "quick ly chck if we can reach crosid on all boards or not and found that we not always can read it from the DUT http://screen/9CxUrcbBbTk5eXz\n\nI added more details in b/246576441#comment7",
+      "revId": "8ae1222340859c6140599321ba8282da5d834535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
