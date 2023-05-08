@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6611812_ec28be72",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-05-08T22:15:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "125f6b8f_c7e5f994",
+      "revId": "1cf2927fadf0c602cf245e790ec299d7179e7f6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e6fab10_0e87a472",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-05-08T21:32:43Z",
       "side": 1,
       "message": "Could we add the bug number?",
+      "revId": "1cf2927fadf0c602cf245e790ec299d7179e7f6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fee26408_d035cead",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-05-08T22:15:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e6fab10_0e87a472",
       "revId": "1cf2927fadf0c602cf245e790ec299d7179e7f6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
