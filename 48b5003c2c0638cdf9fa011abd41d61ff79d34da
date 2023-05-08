@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3481dd4_a1929c02",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/dial_windows.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-05-08T07:41:18Z",
+      "side": 1,
+      "message": "better to move this to inside function?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 25
+      },
+      "revId": "48b5003c2c0638cdf9fa011abd41d61ff79d34da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
