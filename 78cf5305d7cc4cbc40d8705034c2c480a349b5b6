@@ -22,6 +22,30 @@
       },
       "revId": "78cf5305d7cc4cbc40d8705034c2c480a349b5b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b3a9827_014acd9e",
+        "filename": "go/src/infra/cros/recovery/config/labstation_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-05-09T00:55:32Z",
+      "side": 1,
+      "message": "This is specifically to address the reboot after update, for chromeOS provision we actually also use 10 minutes timeout, see https://chromium.googlesource.com/infra/infra//+/main/go/src/infra/cros/tlslib/provision.go#36\n\nIn this case, we should update test to wait for up to 10 minutes as well.",
+      "parentUuid": "a72b5610_3f87afbf",
+      "range": {
+        "startLine": 234,
+        "startChar": 49,
+        "endLine": 234,
+        "endChar": 52
+      },
+      "revId": "78cf5305d7cc4cbc40d8705034c2c480a349b5b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
