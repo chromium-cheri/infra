@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bff56b84_eb8f102a",
+        "filename": "3pp/httpd-php/install_win.py",
+        "patchSetId": 42
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-05-09T23:46:44Z",
+      "side": 1,
+      "message": "please remove trailing whitespace (on other lines as well)",
+      "revId": "1ec3b5e2b99a5da649230db7eb95307d61567661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
