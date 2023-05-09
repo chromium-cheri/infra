@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0450e4f_8c220c55",
+        "filename": "go/src/infra/build/siso/build/run_remote.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-09T04:37:08Z",
+      "side": 1,
+      "message": "is it good place to dispatch reproxy?\n\nisn\u0027t it better to dispatch around runCmdWithCache\nif we use exec cache / deps scan in reproxy?",
+      "revId": "23df36fd8e7ab4c647c515106f0d5bdb46de2045",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
