@@ -190,6 +190,9 @@ func (b *buildSpec) setEnv(ctx context.Context) context.Context {
 	env.Set("GOROOT", "") // Clear GOROOT because it's likely someone has one set locally, e.g. for luci-go development.
 	env.Set("GOCACHE", b.gocacheDir)
 	env.Set("GO_BUILDER_NAME", b.builderName)
+	if b.inputs.LongTest {
+		env.Set("GO_TEST_SHORT", "0") // Tell 'dist test' to operate in longtest mode. See go.dev/issue/12508.
+	}
 	// Use our tools before the system tools. Notably, use raw Git rather than the Chromium wrapper.
 	env.Set("PATH", fmt.Sprintf("%v%c%v", filepath.Join(b.toolsRoot, "bin"), os.PathListSeparator, env.Get("PATH")))
 

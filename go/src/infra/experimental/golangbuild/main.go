@@ -171,15 +171,22 @@ func run(ctx context.Context, args []string, st *build.State, inputs *golangbuil
 
 		// Test Go.
 		//
-		// TODO(mknyszek): Support sharding by running `go tool dist test -list` and
+		// To have structured all.bash output sooner, we divide Go tests into two parts:
+		//	- a small set of unstructured tests (this part will continue to shrink and then disappear)
+		//	- the large remaining set with structured output support (uploaded to ResultDB)
+		// While maintaining the property that their union doesn't fall short of all.bash.
+		//
+		// TODO(mknyszek): Support sharding by running `go tool dist test -list` and/or `go list std cmd` and
 		// triggering N test builders with a subset of those tests in their properties.
 		// Pass the newly-built toolchain via CAS.
-		distTestArgs := []string{"tool", "dist", "test", "-no-rebuild"}
-		if spec.inputs.RaceMode {
-			distTestArgs = append(distTestArgs, "-race")
+		const allButStdCmd = "!^go_test:.+$"
+		part1Cmd := spec.goCmd(ctx, spec.goroot, distTestArgs(spec, allButStdCmd)...)
+		if err := runCommandAsStep(ctx, "go tool dist test [-race]", part1Cmd, false); err != nil {
+			return err
 		}
-		testCmd := spec.goCmd(ctx, spec.goroot, distTestArgs...)
-		if err := runCommandAsStep(ctx, "go tool dist test", testCmd, false); err != nil {
+		part2Cmd := spec.goCmd(ctx, spec.goroot, goTestArgs(spec, "std", "cmd")...)
+		spec.wrapTestCmd(part2Cmd)
+		if err := runCommandAsStep(ctx, "go test -json [-short] [-race] std cmd", part2Cmd, false); err != nil {
 			return err
 		}
 	} else {
@@ -189,18 +196,46 @@ func run(ctx context.Context, args []string, st *build.State, inputs *golangbuil
 		}
 
 		// Test this specific subrepo.
-		goArgs := []string{"test", "-json"}
-		if spec.inputs.RaceMode {
-			goArgs = append(goArgs, "-race")
-		}
-		goArgs = append(goArgs, "./...")
-		testCmd := spec.goCmd(ctx, spec.subrepoDir, goArgs...)
+		// TODO: Also test packages in nested modules.
+		testCmd := spec.goCmd(ctx, spec.subrepoDir, goTestArgs(spec, "./...")...)
 		spec.wrapTestCmd(testCmd)
-		if err := runCommandAsStep(ctx, "go test -json [-race] ./...", testCmd, false); err != nil {
+		if err := runCommandAsStep(ctx, "go test -json [-short] [-race] ./...", testCmd, false); err != nil {
 			return err
 		}
 	}
 	return nil
+}
+
+// goTestArgs returns go command arguments that test the specified import path patterns
+// using the provided build specification.
+func goTestArgs(spec *buildSpec, patterns ...string) []string {
+	args := []string{"test", "-json"}
+	if !spec.inputs.LongTest {
+		args = append(args, "-short")
+	}
+	if spec.inputs.RaceMode {
+		args = append(args, "-race")
+	}
+	return append(args, patterns...)
+}
+
+// distTestArgs returns go tool dist arguments that run tests in the main Go repository
+// using the provided build specification. run controls which dist tests are run, using
+// dist test's interface for controlling which tests run:
+//
+//	-run string
+//	  	run only those tests matching the regular expression; empty means to run all.
+//	  	Special exception: if the string begins with '!', the match is inverted.
+func distTestArgs(spec *buildSpec, run string) []string {
+	args := []string{"tool", "dist", "test"}
+	if spec.inputs.LongTest {
+		// dist test doesn't have a flag to control longtest mode,
+		// so this is handled in buildSpec.setEnv instead of here.
+	}
+	if spec.inputs.RaceMode {
+		args = append(args, "-race")
+	}
+	return append(args, "-run="+run)
 }
 
 // cipdDeps is an ensure file that describes all our CIPD dependencies.
