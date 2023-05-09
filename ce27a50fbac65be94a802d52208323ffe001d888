@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a00d6e5_376d46bd",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-05-09T19:24:53Z",
+      "side": 1,
+      "message": "Oh whoops, the new gofmt uses 2 spaces for bullet list items  (https://go.dev/doc/comment#lists). Single tab is for code blocks.\n\nDone.",
+      "parentUuid": "b1e34ff3_f3f887b7",
+      "range": {
+        "startLine": 175,
+        "startChar": 4,
+        "endLine": 175,
+        "endChar": 5
+      },
+      "revId": "ce27a50fbac65be94a802d52208323ffe001d888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e97f4a87_7df8d9ca",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-05-09T18:55:23Z",
       "side": 1,
       "message": "maybe just make this a method on *buildSpec and have it return an *exec.Cmd? same for distTestArgs.",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 1
+      },
+      "revId": "ce27a50fbac65be94a802d52208323ffe001d888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7e439ed_036bff2c",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-05-09T19:24:53Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s way cleaner, and they fit nicely next to setEnv. Thanks.\n\nDone.",
+      "parentUuid": "e97f4a87_7df8d9ca",
       "range": {
         "startLine": 209,
         "startChar": 0,
