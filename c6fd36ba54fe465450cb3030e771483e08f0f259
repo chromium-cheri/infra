@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "695cb086_5753c05b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/dut_repair_requests_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-05-09T23:23:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40b64cb8_38d22644",
+      "range": {
+        "startLine": 20,
+        "startChar": 38,
+        "endLine": 20,
+        "endChar": 48
+      },
+      "revId": "c6fd36ba54fe465450cb3030e771483e08f0f259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd373bdd_f7297131",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f152b3e_c935d387",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/dut_repair_requests_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-05-09T23:23:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd373bdd_f7297131",
+      "range": {
+        "startLine": 23,
+        "startChar": 34,
+        "endLine": 23,
+        "endChar": 43
+      },
+      "revId": "c6fd36ba54fe465450cb3030e771483e08f0f259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10b8a662_b32fb5f1",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-05-09T20:22:12Z",
       "side": 1,
       "message": "Mis-spelt: should be \"requests\"",
+      "range": {
+        "startLine": 28,
+        "startChar": 39,
+        "endLine": 28,
+        "endChar": 49
+      },
+      "revId": "c6fd36ba54fe465450cb3030e771483e08f0f259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d04d05e_3e425083",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/dut_repair_requests_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-05-09T23:23:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10b8a662_b32fb5f1",
       "range": {
         "startLine": 28,
         "startChar": 39,
