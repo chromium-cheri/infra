@@ -1,0 +1,12 @@
+Name: reclient
+URL: https://goto.google.com/reclient-src
+Revision: 2171d0d238171419154716a938118badc72ad20b
+License: Apache v2 License
+
+Description:
+Temporary copy of protos from go/reclient-src until these are published
+elsewhere.
+
+Local Modifications:
+  * Added pre-built .pb.go files
+  * Added doc.go with protoc commands to regenerate .pb.go files
