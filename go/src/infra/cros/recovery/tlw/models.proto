@@ -399,6 +399,16 @@ message Chameleon {
   State state = 2;
   // RPMOutlet of the Chameleon.
   RPMOutlet RPMOutlet = 3;
+  // AudioBoxJackPluggerState describes the state of AudioboxJackplugger
+  enum AudioBoxJackPluggerState {
+    NOT_APPLICABLE = 0;
+    // Device and software on it is working as expected.
+    WORKING = 1;
+    // Device is broken or not working as expected.
+    BROKEN = 2;
+  }
+  // State of the AudioBoxJackPlugger
+  AudioBoxJackPluggerState audioboxjackpluggerstate = 4;
 }
 
 // BluetoothPeer models a Bluetooth peer device and its state as used by
