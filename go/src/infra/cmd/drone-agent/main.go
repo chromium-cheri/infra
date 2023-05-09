@@ -146,10 +146,17 @@ func innerMain() error {
 	log.Printf("version: %v\n", version)
 	ctx = metadata.AppendToOutgoingContext(ctx, "drone-agent-version", version)
 
-	if err := metrics.Setup(ctx, tsmonEndpoint, tsmonCredentialPath); err != nil {
+	// b:/280307034, dkip setting ts-mon metric collection when the credential
+	// path env var is not set.
+	_, err := os.Stat(tsmonCredentialPath)
+	if err != nil {
 		log.Printf("Skipping metrics setup: %s", err)
+	} else {
+		if err := metrics.Setup(ctx, tsmonEndpoint, tsmonCredentialPath); err != nil {
+			log.Printf("Skipping metrics setup: %s", err)
+		}
+		defer metrics.Shutdown(ctx)
 	}
-	defer metrics.Shutdown(ctx)
 
 	if traceBackend != "" && traceBackend != "none" {
 		// Initialize tracing.
@@ -347,4 +354,12 @@ func initSpanExporter(ctx context.Context, traceBackend, target string) (trace.S
 		log.Panicf("unexpected value for trace backend: %v", traceBackend)
 	}
 	return exp, nil
+}
+
+func isSkipTsmon(credsPath string) bool {
+	_, err := os.Stat(credsPath)
+	if err == nil {
+		return false
+	}
+	return true
 }
