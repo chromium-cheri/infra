@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+import "google/protobuf/timestamp.proto";
+
+package auth;
+
+option go_package = "infra/third_party/reclient/api/auth";
+
+message AuthMechanism {
+  enum Value {
+    // Invalid value, should always specify a value.
+    UNSPECIFIED = 0;
+    // Google
+    GOOGLEPROD = 1;
+    // Application default credentials.
+    ADC = 2;
+    // GCloud based authentication.
+    GCLOUD = 3;
+    // GCE based authentication.
+    GCE = 4;
+  }
+}
+
+// Stores information used for authenticating to the remote execution service.
+message Credentials {
+  // Authentication mechanism.
+  AuthMechanism.Value mechanism = 1;
+  // The token string.
+  string token = 2;
+  // Creation time of the token.
+  google.protobuf.Timestamp created_at = 3;
+}
