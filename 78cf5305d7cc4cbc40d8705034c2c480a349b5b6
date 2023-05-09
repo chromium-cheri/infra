@@ -46,6 +46,30 @@
       },
       "revId": "78cf5305d7cc4cbc40d8705034c2c480a349b5b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ae3ee37_8c03a295",
+        "filename": "go/src/infra/cros/recovery/config/labstation_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-05-09T01:35:32Z",
+      "side": 1,
+      "message": "sent email to clarify increase and understand if we need it or not.\n\nnit: If that is applied only for the first reboot then we can focus on that waiting only. If not, then we need also increase time for clients of labstation to address it and for that we need bug to track the effort. Give a day to get the answer from Jae.",
+      "parentUuid": "2b3a9827_014acd9e",
+      "range": {
+        "startLine": 234,
+        "startChar": 49,
+        "endLine": 234,
+        "endChar": 52
+      },
+      "revId": "78cf5305d7cc4cbc40d8705034c2c480a349b5b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
