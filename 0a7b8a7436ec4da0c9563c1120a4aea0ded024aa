@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3567a61_487c880b",
+        "filename": "go/src/infra/libs/vmlab/api/instance.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2023-05-09T17:45:48Z",
+      "side": 1,
+      "message": "Should this have new number like 3 or something?",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 59
+      },
+      "revId": "0a7b8a7436ec4da0c9563c1120a4aea0ded024aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
