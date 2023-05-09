@@ -16,6 +16,87 @@
       "message": "Why a client-side redirect instead of a server-side redirect?",
       "revId": "18c102652e90053b60382140baf0286042df7a9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df12656e_7eb081c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-05-09T23:54:40Z",
+      "side": 1,
+      "message": "Oh, I understand now, it\u0027s because fragment identifiers are not sent to the server.",
+      "parentUuid": "abf53425_cfbe8fa7",
+      "revId": "18c102652e90053b60382140baf0286042df7a9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b42cc8cd_0e467475",
+        "filename": "appengine/monorail/redirect/redirect.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-05-09T23:54:40Z",
+      "side": 1,
+      "message": "`base_url`",
+      "range": {
+        "startLine": 56,
+        "startChar": 52,
+        "endLine": 56,
+        "endChar": 60
+      },
+      "revId": "18c102652e90053b60382140baf0286042df7a9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2889e449_4b1e746d",
+        "filename": "appengine/monorail/redirect/templates/redirect.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-05-09T23:54:40Z",
+      "side": 1,
+      "message": "style nit: omit optional tags",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 6
+      },
+      "revId": "18c102652e90053b60382140baf0286042df7a9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28d21bcf_091cbffa",
+        "filename": "appengine/monorail/redirect/templates/redirect.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-05-09T23:54:40Z",
+      "side": 1,
+      "message": "```suggestion\n    const newHash \u003d window.location.hash.replace(\"#c\", \"#comment\");\n```",
+      "revId": "18c102652e90053b60382140baf0286042df7a9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
