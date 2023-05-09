@@ -22,6 +22,30 @@
       },
       "revId": "b4e267d961b6be2d619411ddca3969f6f03f6064",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "276a0566_f032bf1b",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-05-09T22:12:31Z",
+      "side": 1,
+      "message": "Yeah, I think we went back and forth between naming steps exactly like underlying command (not misleading if you\u0027re familiar with the CLI, but verbose) vs trying to be creative and summarizing or otherwise leaving out some things deemed less-important (shorter but possibly surprising that a step actually does more than its name suggests).\n\nAgree these CLIs aren\u0027t familiar to people and don\u0027t work well here. It will need to change anyway as part of \"keep going\" behavior when we start using dist\u0027s -json flag, but let\u0027s try those for now and adjust if we like.\n\nI\u0027ll pick another word for \"misc\" so people don\u0027t think it refers to the GOROOT/misc directory exactly.",
+      "parentUuid": "f21e2d69_88597018",
+      "range": {
+        "startLine": 184,
+        "startChar": 35,
+        "endLine": 184,
+        "endChar": 60
+      },
+      "revId": "b4e267d961b6be2d619411ddca3969f6f03f6064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
