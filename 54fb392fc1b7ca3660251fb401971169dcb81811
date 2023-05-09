@@ -46,6 +46,30 @@
       },
       "revId": "54fb392fc1b7ca3660251fb401971169dcb81811",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d204d03_a3295b8f",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/common/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-05-09T18:08:14Z",
+      "side": 1,
+      "message": "Not sure how we do it. I guess we need to roll out the recipe side changes first, then do a led test? Can you show me some more details?",
+      "parentUuid": "346b8e21_54543f5c",
+      "range": {
+        "startLine": 83,
+        "startChar": 20,
+        "endLine": 83,
+        "endChar": 24
+      },
+      "revId": "54fb392fc1b7ca3660251fb401971169dcb81811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
