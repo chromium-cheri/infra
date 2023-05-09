@@ -7,6 +7,10 @@ package api
 import (
 	"errors"
 	"fmt"
+
+	api "go.chromium.org/chromiumos/config/go/test/api"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 )
 
 // ValidateVmLeaserBackend validates inputs of CreateVmInstanceRequest to be
@@ -19,8 +23,28 @@ func (r *CreateVmInstanceRequest) ValidateVmLeaserBackend() error {
 	if vmLeaserBackend == nil {
 		return fmt.Errorf("invalid argument: bad backend: want vmleaser, got %v", r.GetConfig())
 	}
-	if err := vmLeaserBackend.GetVmRequirements().Validate(); err != nil {
+	if err := ValidateVMRequirements(vmLeaserBackend.GetVmRequirements()); err != nil {
 		return fmt.Errorf("invalid config argument: %w", err)
+	}
+	return nil
+}
+
+// ValidateVMRequirements validates the VMRequirements.
+func ValidateVMRequirements(r *api.VMRequirements) error {
+	if r.GetGceImage() == "" {
+		return status.Errorf(codes.InvalidArgument, "GCE image must be set.")
+	}
+	if r.GetGceRegion() == "" {
+		return status.Errorf(codes.InvalidArgument, "GCE region (zone) must be set.")
+	}
+	if r.GetGceProject() == "" {
+		return status.Errorf(codes.InvalidArgument, "GCE project must be set.")
+	}
+	if r.GetGceMachineType() == "" {
+		return status.Errorf(codes.InvalidArgument, "GCE machine type must be set.")
+	}
+	if r.GetGceDiskSize() == 0 {
+		return status.Errorf(codes.InvalidArgument, "GCE machine disk size must be set (in GB).")
 	}
 	return nil
 }
