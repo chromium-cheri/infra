@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "499ca2fa_494c98bc",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/proto/doc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-05-09T09:01:40Z",
+      "side": 1,
+      "message": "I think it is better to have this in third_party dir like\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/third_party/govanityurls/",
+      "revId": "8d5df82b20dcb7a0241190ba86c1344cbc74a989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
