@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2155540a_c118ad26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-10T04:57:31Z",
+      "side": 1,
+      "message": "Does it make sense",
+      "revId": "126d5d84dd802cbf34a6acfbda74d5a3c118d87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7de0c35f_a8a08e4d",
@@ -73,6 +90,30 @@
       "side": 1,
       "message": "I don\u0027t think so since this is our custom code, but I\u0027ll loop in  chromium-third-party@google.com to make sure.",
       "parentUuid": "53283bb9_bb06f27e",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 0
+      },
+      "revId": "126d5d84dd802cbf34a6acfbda74d5a3c118d87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ed13642_2082e2f8",
+        "filename": "go/src/infra/third_party/reclient/doc.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-10T04:57:31Z",
+      "side": 1,
+      "message": "Ah, I see.",
+      "parentUuid": "6810a713_44c4b49e",
       "range": {
         "startLine": 1,
         "startChar": 0,
