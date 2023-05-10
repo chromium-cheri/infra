@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0b6856bb_6b1474f9",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-05-10T06:58:13Z",
+      "side": 1,
+      "message": "Can you attach a sample in the CL description where a test case has the bugComponent?\n\nI don\u0027t see there is a bugComponent field in the Tast proto: https://source.corp.google.com/h/chromium/chromiumos/codesearch/+/release-R104-14909.B:src/platform/tast/src/chromiumos/tast/internal/run/resultsjson/resultsjson.go;l\u003d20-36?q\u003dsrc%2Fchromiumos%2Ftast%2Finternal%2Frun%2Fresultsjson%2Fresultsjson.go",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 13
+      },
+      "revId": "875835a523d18d2aa802570b66571994be0fd22c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "314eabda_913f12d2",
         "filename": "go/src/infra/tools/result_adapter/tast.go",
         "patchSetId": 1
