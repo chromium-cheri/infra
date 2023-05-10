@@ -16,6 +16,40 @@
       "message": "FYI. you may setup an IDE which can do automatic import cleanup/optimization for you\nI use IntelliJ: go/cros-intellij but vscode should be able to do the same (may require some extension install)",
       "revId": "abefc82eab683d204cea166d032d27fc2406e383",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbe120aa_db46d600",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-05-10T22:12:16Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "abefc82eab683d204cea166d032d27fc2406e383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0955870d_68cc8bc6",
+        "filename": "go/src/infra/libs/vmlab/internal/instance/vm_leaser/vm_leaser_test.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-05-10T22:12:16Z",
+      "side": 1,
+      "message": "Please move this into second block.",
+      "revId": "abefc82eab683d204cea166d032d27fc2406e383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
