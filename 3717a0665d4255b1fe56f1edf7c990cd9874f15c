@@ -16,6 +16,23 @@
       "message": "assertCountEqual has a silly name https://docs.python.org/3.2/library/unittest.html#unittest.TestCase.assertCountEqual it asserts lists regardless of order",
       "revId": "3717a0665d4255b1fe56f1edf7c990cd9874f15c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0089b38_0383cb29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-05-10T18:36:01Z",
+      "side": 1,
+      "message": "lgtm, but I don\u0027t understand why this would produce a different result",
+      "revId": "3717a0665d4255b1fe56f1edf7c990cd9874f15c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
