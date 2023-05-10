@@ -1722,6 +1722,7 @@ func crosRepairActions() map[string]*Action {
 			},
 			ExecExtraArgs: []string{
 				"string_values:reven",
+				"string_values:aurora-borealis",
 				"invert_result:true",
 			},
 			ExecName: "dut_check_board",
