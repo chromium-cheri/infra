@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ec74daa_b6e16bd5",
+        "filename": "go/src/infra/third_party/reclient/api/auth/auth.pb.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-10T04:55:42Z",
+      "side": 1,
+      "message": "Regenerated and put script inside scripts/",
+      "parentUuid": "7de0c35f_a8a08e4d",
+      "revId": "126d5d84dd802cbf34a6acfbda74d5a3c118d87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53283bb9_bb06f27e",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-05-10T04:10:58Z",
       "side": 1,
       "message": "Should this be Apache v2?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 0
+      },
+      "revId": "126d5d84dd802cbf34a6acfbda74d5a3c118d87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6810a713_44c4b49e",
+        "filename": "go/src/infra/third_party/reclient/doc.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-10T04:55:42Z",
+      "side": 1,
+      "message": "I don\u0027t think so since this is our custom code, but I\u0027ll loop in  chromium-third-party@google.com to make sure.",
+      "parentUuid": "53283bb9_bb06f27e",
       "range": {
         "startLine": 1,
         "startChar": 0,
