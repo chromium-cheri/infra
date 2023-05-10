@@ -9,27 +9,69 @@ import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
-
-
-function createData(
-    testName: string,
-    testSuite: string,
-    numRuns: number,
-    numFailures: number,
-    avgRuntime: number,
-    totalRuntime: number,
-    avgCores: number,
-) {
-  return {
-    testName, testSuite, numRuns, numFailures, avgRuntime, totalRuntime, avgCores,
-  };
-}
-
-const rows = [
-  createData('Fake Test Name', 'Fake test suite', 24, 4.0, 2, 2, 2),
-];
+import { useContext, useEffect } from 'react';
+import MetricContext from '../../context/MetricContext';
+import { MetricType, TestDateMetricData, fetchTestDateMetricData } from '../../api/resources';
 
 function ResourcesTable() {
+  const metrics = useContext(MetricContext);
+  const renderTable = (metricsArr : TestDateMetricData[]) => {
+    return (
+      <TableBody>
+        {metricsArr.map((row) => (
+          renderRow(row)
+        ))}
+      </TableBody>
+    );
+  };
+  const renderRow = (testDateMetricData : TestDateMetricData) => {
+    let numRuns = 0;
+    let numFailures = 0;
+    let avgRuntime = 0;
+    let totalRuntime = 0;
+    let avgCores = 0;
+    testDateMetricData.metrics.forEach((metric) => {
+      metric.data.forEach((data) => {
+        switch (data.metric_type.toString()) {
+          case MetricType[MetricType.NUM_RUNS]:
+            numRuns += data.metric_value;
+            break;
+          case MetricType[MetricType.NUM_FAILURES]:
+            numFailures += data.metric_value;
+            break;
+          case MetricType[MetricType.AVG_RUNTIME]:
+            avgRuntime += data.metric_value;
+            break;
+          case MetricType[MetricType.TOTAL_RUNTIME]:
+            totalRuntime += data.metric_value;
+            break;
+          case MetricType[MetricType.AVG_CORES]:
+            avgCores += data.metric_value;
+            break;
+        }
+      });
+    });
+    return (
+      <TableRow
+        key={testDateMetricData.test_id}
+      >
+        <TableCell component="th" scope="row">
+          {testDateMetricData.test_name}
+        </TableCell>
+        <TableCell align="right"></TableCell>
+        <TableCell align="right">{numRuns}</TableCell>
+        <TableCell align="right">{numFailures}</TableCell>
+        <TableCell align="right">{avgRuntime}</TableCell>
+        <TableCell align="right">{totalRuntime}</TableCell>
+        <TableCell align="right">{avgCores}</TableCell>
+      </TableRow>
+    );
+  };
+  useEffect(() => {
+    fetchTestDateMetricData().then((fetchedMetric) => {
+      metrics?.setMetrics(fetchedMetric);
+    });
+  }, []);
   return (
     <TableContainer component={Paper}>
       <Table sx={{ minWidth: 650 }} aria-label="simple table">
@@ -44,23 +86,8 @@ function ResourcesTable() {
             <TableCell align="right">Avg Cores</TableCell>
           </TableRow>
         </TableHead>
-        <TableBody>
-          {rows.map((row) => (
-            <TableRow
-              key={row.testName}
-            >
-              <TableCell component="th" scope="row">
-                {row.testName}
-              </TableCell>
-              <TableCell align="right">{row.testSuite}</TableCell>
-              <TableCell align="right">{row.numRuns}</TableCell>
-              <TableCell align="right">{row.numFailures}</TableCell>
-              <TableCell align="right">{row.avgRuntime}</TableCell>
-              <TableCell align="right">{row.numRuns}</TableCell>
-              <TableCell align="right">{row.avgCores}</TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
+        {metrics?.testDateMetricData ?
+        renderTable(metrics.testDateMetricData) : null }
       </Table>
     </TableContainer>
   );
