@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f090ca0b_7f13b420",
+        "filename": "appengine/monorail/redirect/redirect.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-05-10T23:52:41Z",
+      "side": 1,
+      "message": "Prefer putting input validation close to the entry point. So the handler itself should call `GetIntParam()`. That also reduces the size of the arguments passed into this method: instead of taking the entire `flask.request` object, it would only need the `local_id`, which is a much smaller object.",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 56
+      },
+      "revId": "f710e5689092353e4ec1f5edf60eb5ed83186391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "240f5be2_4c086950",
+        "filename": "appengine/monorail/redirect/redirect.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-05-10T23:52:41Z",
+      "side": 1,
+      "message": "`MultiDict.get()` has `type` and `default` arguments. You may not need a helper method after all.\nhttps://werkzeug.palletsprojects.com/en/2.3.x/datastructures/#werkzeug.datastructures.MultiDict.get\n```suggestion\n    local_id \u003d request.values.get(\u0027id\u0027, type\u003dint)\n```",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 56
+      },
+      "revId": "f710e5689092353e4ec1f5edf60eb5ed83186391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d4e13aa_57143fe6",
+        "filename": "appengine/monorail/redirect/redirect.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-05-10T23:52:41Z",
+      "side": 1,
+      "message": "Instead of continually nesting if statements, consider using guard clauses to reduce the nesting level and make clearer the cases in which we are returning `None`.\n\nhttps://refactoring.com/catalog/replaceNestedConditionalWithGuardClauses.html",
+      "range": {
+        "startLine": 78,
+        "startChar": 6,
+        "endLine": 78,
+        "endChar": 20
+      },
+      "revId": "f710e5689092353e4ec1f5edf60eb5ed83186391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "983ef96c_4f62853c",
+        "filename": "appengine/monorail/redirect/redirectissue.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-05-10T23:52:41Z",
+      "side": 1,
+      "message": "No effect in Python 3, remove",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 0
+      },
+      "revId": "f710e5689092353e4ec1f5edf60eb5ed83186391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec326da2_09fff002",
+        "filename": "appengine/monorail/redirect/redirectissue.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-05-10T23:52:41Z",
+      "side": 1,
+      "message": "We might consider using the new `google-cloud-ndb` package in the far future, after Monorail is deleted, to avoid using the legacy App Engine APIs. But I think it has the same API surface, so minimal changes needed.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 36
+      },
+      "revId": "f710e5689092353e4ec1f5edf60eb5ed83186391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb18d4dc_ddac8c35",
+        "filename": "appengine/monorail/redirect/redirectissue.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-05-10T23:52:41Z",
+      "side": 1,
+      "message": "style nit: fields are `lowercase_with_underscores`",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 12
+      },
+      "revId": "f710e5689092353e4ec1f5edf60eb5ed83186391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a04e2ad_4c051f87",
+        "filename": "appengine/monorail/redirect/redirectissue.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-05-10T23:52:41Z",
+      "side": 1,
+      "message": "Could we use `\u0027:\u0027` to be consistent with Monorail\u0027s issue naming convention?",
+      "range": {
+        "startLine": 23,
+        "startChar": 20,
+        "endLine": 23,
+        "endChar": 21
+      },
+      "revId": "f710e5689092353e4ec1f5edf60eb5ed83186391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dd6bf34_94ab4c66",
+        "filename": "appengine/monorail/redirect/redirectissue.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-05-10T23:52:41Z",
+      "side": 1,
+      "message": "This method should return an `int` since that\u0027s the canonical type of the data. It\u0027s up to the caller to determine how that data should be formatted for display.",
+      "range": {
+        "startLine": 28,
+        "startChar": 10,
+        "endLine": 28,
+        "endChar": 13
+      },
+      "revId": "f710e5689092353e4ec1f5edf60eb5ed83186391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "320f64d3_6272d8c8",
+        "filename": "appengine/monorail/redirect/redirectissue.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-05-10T23:52:41Z",
+      "side": 1,
+      "message": "nit: Fix indents",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 0
+      },
+      "revId": "f710e5689092353e4ec1f5edf60eb5ed83186391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd945d12_6c024036",
+        "filename": "appengine/monorail/redirect/redirectissue.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-05-10T23:52:41Z",
+      "side": 1,
+      "message": "Can you do `redirect_issue_entity.tracker_id` directly and skip converting it to a dict?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 0
+      },
+      "revId": "f710e5689092353e4ec1f5edf60eb5ed83186391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
