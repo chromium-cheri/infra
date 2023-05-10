@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea377ffe_df7a4e0a",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-05-10T16:29:06Z",
+      "side": 1,
+      "message": "Ah, it looks like the struct I linked is used for other purposes. The one you linked is correct, but it\u0027s a bit out-dated. The current definition contains the bug component: http://cs/chromeos_public/src/platform/tast/src/go.chromium.org/tast/core/internal/run/resultsjson/resultsjson.go;l\u003d38;rcl\u003d28fd9bb17eaab5f593bc595cbfe2a43b95c1759c",
+      "parentUuid": "1de4545d_a4a73381",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 13
+      },
+      "revId": "875835a523d18d2aa802570b66571994be0fd22c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "314eabda_913f12d2",
