@@ -16,6 +16,92 @@
       "message": "Shouldn\u0027t there be some test updates here?",
       "revId": "7ddb159815b8ba8907ec02f0c9ade432fb08efcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "111b5cf5_56b1b475",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-10T01:27:54Z",
+      "side": 1,
+      "message": "Please use semantically correct codes. See https://grpc.github.io/grpc/core/md_doc_statuscodes.html and https://google.aip.dev/193\n\nThis is important to convey \"who is wrong\" and if retrying can help. E.g. InvalidArgument code means the request uses some invalid combination of parameters or has some missing field, and *the client can fix it*. Similarly, DeadlineExceeded is a standard error for timeouts. Internal errors are usually something outside of the control of the client, and usually they can be retried.",
+      "revId": "7ddb159815b8ba8907ec02f0c9ade432fb08efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1920417b_a717aab0",
+        "filename": "go/src/infra/vm_leaser/internal/frontend/frontend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-10T01:27:54Z",
+      "side": 1,
+      "message": "DeadlineExceeded or Canceled",
+      "range": {
+        "startLine": 66,
+        "startChar": 52,
+        "endLine": 66,
+        "endChar": 60
+      },
+      "revId": "7ddb159815b8ba8907ec02f0c9ade432fb08efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53c89b46_2c1e88b5",
+        "filename": "go/src/infra/vm_leaser/internal/frontend/frontend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-10T01:27:54Z",
+      "side": 1,
+      "message": "InvalidArgument",
+      "range": {
+        "startLine": 73,
+        "startChar": 34,
+        "endLine": 73,
+        "endChar": 42
+      },
+      "revId": "7ddb159815b8ba8907ec02f0c9ade432fb08efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51ed680b_30f06620",
+        "filename": "go/src/infra/vm_leaser/internal/frontend/frontend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-10T01:27:54Z",
+      "side": 1,
+      "message": "InvalidArgument",
+      "range": {
+        "startLine": 80,
+        "startChar": 34,
+        "endLine": 80,
+        "endChar": 42
+      },
+      "revId": "7ddb159815b8ba8907ec02f0c9ade432fb08efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
