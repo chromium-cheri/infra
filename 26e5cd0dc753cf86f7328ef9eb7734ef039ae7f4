@@ -22,6 +22,30 @@
       },
       "revId": "26e5cd0dc753cf86f7328ef9eb7734ef039ae7f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c3a44c4_8b0e22bf",
+        "filename": "go/src/infra/third_party/reclient/scripts/run-protoc",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-10T05:10:11Z",
+      "side": 1,
+      "message": "Then, should we also remove siso/scripts/install-protoc-gen-go? @ukai@google.com",
+      "parentUuid": "b46953ef_5ea7345f",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 63
+      },
+      "revId": "26e5cd0dc753cf86f7328ef9eb7734ef039ae7f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
