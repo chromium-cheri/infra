@@ -117,6 +117,30 @@
       },
       "revId": "b04d406b9f0160560891d114d3639f8760def457",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11238001_1c579dfd",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-05-10T16:45:45Z",
+      "side": 1,
+      "message": "The main intention of this CL is to just disable ts-mon related functionality for Partners. For our partners they will be running this on a their own network, and poses security concern, Robbie recommended it is best to skip it so the partner don\u0027t have to deal with ts-mon related libraries.",
+      "parentUuid": "a2469f78_989be130",
+      "range": {
+        "startLine": 155,
+        "startChar": 31,
+        "endLine": 155,
+        "endChar": 44
+      },
+      "revId": "b04d406b9f0160560891d114d3639f8760def457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
