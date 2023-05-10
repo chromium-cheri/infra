@@ -279,3 +279,20 @@ message KarteConfig {
   //  - chrome-fleet-karte-dev.appspot.com
   string host = 1;
 }
+
+// SmartSchedulingConfig controls whether the smart scheduling feature is enabled or disabled and controls its rollout.
+message SmartSchedulingConfig {
+  bool enabled = 1;
+
+  // Patterns is a collection of regular expressions.
+  message Patterns {
+    repeated string patterns = 1;
+  }
+
+  // Control the rollout by including or excluding certain devices
+  // based on a hostname pattern.
+  oneof hostname_selector {
+    Patterns allow_list = 2;
+    Patterns deny_list = 3;
+  }
+}
