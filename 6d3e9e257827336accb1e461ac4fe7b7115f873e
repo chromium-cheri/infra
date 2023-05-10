@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17b75008_4895bad9",
+        "filename": "go/src/infra/libs/vmlab/api/validate.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2023-05-10T07:36:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a94f947_24ac1a6f",
+      "revId": "6d3e9e257827336accb1e461ac4fe7b7115f873e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "402dbdcc_53edff8f",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-05-10T02:20:40Z",
       "side": 1,
       "message": "Remove blank line",
+      "revId": "6d3e9e257827336accb1e461ac4fe7b7115f873e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1886a4be_12491c87",
+        "filename": "go/src/infra/libs/vmlab/api/validate_test.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2023-05-10T07:36:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "402dbdcc_53edff8f",
       "revId": "6d3e9e257827336accb1e461ac4fe7b7115f873e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a92bd22_7a15f7b9",
+        "filename": "go/src/infra/libs/vmlab/internal/instance/vm_leaser/vm_leaser.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2023-05-10T07:36:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18d05ab5_41696a12",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 48
+      },
+      "revId": "6d3e9e257827336accb1e461ac4fe7b7115f873e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f6b665a_bf192742",
@@ -71,6 +131,24 @@
       "writtenOn": "2023-05-10T02:20:40Z",
       "side": 1,
       "message": "Put this as third block.",
+      "revId": "6d3e9e257827336accb1e461ac4fe7b7115f873e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07033b88_ab408af4",
+        "filename": "go/src/infra/vm_leaser/internal/frontend/frontend.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2023-05-10T07:36:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f6b665a_bf192742",
       "revId": "6d3e9e257827336accb1e461ac4fe7b7115f873e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
