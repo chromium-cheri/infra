@@ -1,0 +1,265 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "391cad47_fceca5d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-10T21:22:04Z",
+      "side": 1,
+      "message": "[frontend][test-resources] tag would look good here :)",
+      "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb9ef21e_427a356e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-10T21:22:04Z",
+      "side": 1,
+      "message": "This bug doesn\u0027t appear to exist",
+      "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62136a7c_d8193136",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-10T21:22:04Z",
+      "side": 1,
+      "message": "🔥🔥🔥",
+      "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fa2f4d0_4e3b1f3f",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/api/resources.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-10T21:22:04Z",
+      "side": 1,
+      "message": "What does the \"Date\" refer to here? I see a date in the data, but not in this interface.",
+      "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49515b74_5284d436",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/api/resources.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-10T21:22:04Z",
+      "side": 1,
+      "message": "Why no date here, like there is in the data?",
+      "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4da5946d_0b475322",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/api/resources.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-10T21:22:04Z",
+      "side": 1,
+      "message": "Doesn\u0027t look like we use the return value here, so forEach would be a better fit than map.",
+      "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb95c926_8139216a",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/api/resources.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-10T21:22:04Z",
+      "side": 1,
+      "message": "Using parseInt(key.test_id) as the key here seems to be setting the table row index to the test_id. This works while our test_ids are 0, 1, 2, etc. but it doesn\u0027t seem like the association, unless I\u0027m misunderstanding. So how about just mockDataArray.append({...})?",
+      "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "606eff8a_4f8cbf8f",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/context/MetricContext.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-10T21:22:04Z",
+      "side": 1,
+      "message": "We should explicitly import \"React\" a la\n`import React, { createContext, useState } from \u0027react\u0027;`",
+      "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "297874db_94039888",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesTable.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-10T21:22:04Z",
+      "side": 1,
+      "message": "This being over here seems unnecessary to me, and can probably just be inline around line 89.",
+      "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0885b51b_b791c3a1",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesTable.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-10T21:22:04Z",
+      "side": 1,
+      "message": "This should go in its own component.",
+      "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cd36c17_4de02ee2",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesTable.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-10T21:22:04Z",
+      "side": 1,
+      "message": "So what\u0027s the plan for the time dimension (date field)?",
+      "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3719508a_dea14ca7",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesTable.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-10T21:22:04Z",
+      "side": 1,
+      "message": "Not 100% sure if this is valid TS, but what about \n```\nswitch(data.metric_type) {\n case MetricType.NUM_RUNS:\n   ...\n}\n```",
+      "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e4df1e7_8d3fafcc",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesTable.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-10T21:22:04Z",
+      "side": 1,
+      "message": "It would be nice to see what units the runtime is in (minutes?).",
+      "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f7f116a_9552582c",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesTable.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-10T21:22:04Z",
+      "side": 1,
+      "message": "Should we calculate an average here?",
+      "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67dfd929_544010cc",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesTable.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-10T21:22:04Z",
+      "side": 1,
+      "message": "Why do we disable eslint here instead of passing the dep variables into useEffect?",
+      "range": {
+        "startLine": 74,
+        "startChar": 19,
+        "endLine": 74,
+        "endChar": 20
+      },
+      "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
