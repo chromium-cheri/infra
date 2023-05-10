@@ -969,6 +969,99 @@ func (x *KarteConfig) GetHost() string {
 	return ""
 }
 
+// SmartSchedulingConfig controls whether the smart scheduling feature is enabled or disabled and controls its rollout.
+type SmartSchedulingConfig struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Enabled bool `protobuf:"varint,1,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	// Control the rollout by including or excluding certain devices
+	// based on a hostname pattern.
+	//
+	// Types that are assignable to HostnameSelector:
+	//
+	//	*SmartSchedulingConfig_AllowList
+	//	*SmartSchedulingConfig_DenyList
+	HostnameSelector isSmartSchedulingConfig_HostnameSelector `protobuf_oneof:"hostname_selector"`
+}
+
+func (x *SmartSchedulingConfig) Reset() {
+	*x = SmartSchedulingConfig{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_infra_appengine_crosskylabadmin_internal_app_config_config_proto_msgTypes[10]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *SmartSchedulingConfig) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SmartSchedulingConfig) ProtoMessage() {}
+
+func (x *SmartSchedulingConfig) ProtoReflect() protoreflect.Message {
+	mi := &file_infra_appengine_crosskylabadmin_internal_app_config_config_proto_msgTypes[10]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SmartSchedulingConfig.ProtoReflect.Descriptor instead.
+func (*SmartSchedulingConfig) Descriptor() ([]byte, []int) {
+	return file_infra_appengine_crosskylabadmin_internal_app_config_config_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *SmartSchedulingConfig) GetEnabled() bool {
+	if x != nil {
+		return x.Enabled
+	}
+	return false
+}
+
+func (m *SmartSchedulingConfig) GetHostnameSelector() isSmartSchedulingConfig_HostnameSelector {
+	if m != nil {
+		return m.HostnameSelector
+	}
+	return nil
+}
+
+func (x *SmartSchedulingConfig) GetAllowList() *SmartSchedulingConfig_Patterns {
+	if x, ok := x.GetHostnameSelector().(*SmartSchedulingConfig_AllowList); ok {
+		return x.AllowList
+	}
+	return nil
+}
+
+func (x *SmartSchedulingConfig) GetDenyList() *SmartSchedulingConfig_Patterns {
+	if x, ok := x.GetHostnameSelector().(*SmartSchedulingConfig_DenyList); ok {
+		return x.DenyList
+	}
+	return nil
+}
+
+type isSmartSchedulingConfig_HostnameSelector interface {
+	isSmartSchedulingConfig_HostnameSelector()
+}
+
+type SmartSchedulingConfig_AllowList struct {
+	AllowList *SmartSchedulingConfig_Patterns `protobuf:"bytes,2,opt,name=allow_list,json=allowList,proto3,oneof"`
+}
+
+type SmartSchedulingConfig_DenyList struct {
+	DenyList *SmartSchedulingConfig_Patterns `protobuf:"bytes,3,opt,name=deny_list,json=denyList,proto3,oneof"`
+}
+
+func (*SmartSchedulingConfig_AllowList) isSmartSchedulingConfig_HostnameSelector() {}
+
+func (*SmartSchedulingConfig_DenyList) isSmartSchedulingConfig_HostnameSelector() {}
+
 // A Pattern associates a regex identifier to a prod_permille and
 // latest_permille.
 type RolloutConfig_Pattern struct {
@@ -990,7 +1083,7 @@ type RolloutConfig_Pattern struct {
 func (x *RolloutConfig_Pattern) Reset() {
 	*x = RolloutConfig_Pattern{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_infra_appengine_crosskylabadmin_internal_app_config_config_proto_msgTypes[10]
+		mi := &file_infra_appengine_crosskylabadmin_internal_app_config_config_proto_msgTypes[11]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -1003,7 +1096,7 @@ func (x *RolloutConfig_Pattern) String() string {
 func (*RolloutConfig_Pattern) ProtoMessage() {}
 
 func (x *RolloutConfig_Pattern) ProtoReflect() protoreflect.Message {
-	mi := &file_infra_appengine_crosskylabadmin_internal_app_config_config_proto_msgTypes[10]
+	mi := &file_infra_appengine_crosskylabadmin_internal_app_config_config_proto_msgTypes[11]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1038,6 +1131,54 @@ func (x *RolloutConfig_Pattern) GetLatestPermille() int32 {
 		return x.LatestPermille
 	}
 	return 0
+}
+
+// Patterns is a collection of regular expressions.
+type SmartSchedulingConfig_Patterns struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Patterns []string `protobuf:"bytes,1,rep,name=patterns,proto3" json:"patterns,omitempty"`
+}
+
+func (x *SmartSchedulingConfig_Patterns) Reset() {
+	*x = SmartSchedulingConfig_Patterns{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_infra_appengine_crosskylabadmin_internal_app_config_config_proto_msgTypes[12]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *SmartSchedulingConfig_Patterns) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SmartSchedulingConfig_Patterns) ProtoMessage() {}
+
+func (x *SmartSchedulingConfig_Patterns) ProtoReflect() protoreflect.Message {
+	mi := &file_infra_appengine_crosskylabadmin_internal_app_config_config_proto_msgTypes[12]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SmartSchedulingConfig_Patterns.ProtoReflect.Descriptor instead.
+func (*SmartSchedulingConfig_Patterns) Descriptor() ([]byte, []int) {
+	return file_infra_appengine_crosskylabadmin_internal_app_config_config_proto_rawDescGZIP(), []int{10, 0}
+}
+
+func (x *SmartSchedulingConfig_Patterns) GetPatterns() []string {
+	if x != nil {
+		return x.Patterns
+	}
+	return nil
 }
 
 var File_infra_appengine_crosskylabadmin_internal_app_config_config_proto protoreflect.FileDescriptor
@@ -1276,11 +1417,29 @@ var file_infra_appengine_crosskylabadmin_internal_app_config_config_proto_rawDes
 	0x6f, 0x73, 0x74, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x04, 0x68, 0x6f, 0x73, 0x74, 0x22,
 	0x21, 0x0a, 0x0b, 0x4b, 0x61, 0x72, 0x74, 0x65, 0x43, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x12, 0x12,
 	0x0a, 0x04, 0x68, 0x6f, 0x73, 0x74, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x04, 0x68, 0x6f,
-	0x73, 0x74, 0x42, 0x35, 0x5a, 0x33, 0x69, 0x6e, 0x66, 0x72, 0x61, 0x2f, 0x61, 0x70, 0x70, 0x65,
-	0x6e, 0x67, 0x69, 0x6e, 0x65, 0x2f, 0x63, 0x72, 0x6f, 0x73, 0x73, 0x6b, 0x79, 0x6c, 0x61, 0x62,
-	0x61, 0x64, 0x6d, 0x69, 0x6e, 0x2f, 0x69, 0x6e, 0x74, 0x65, 0x72, 0x6e, 0x61, 0x6c, 0x2f, 0x61,
-	0x70, 0x70, 0x2f, 0x63, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f,
-	0x33,
+	0x73, 0x74, 0x22, 0x9e, 0x02, 0x0a, 0x15, 0x53, 0x6d, 0x61, 0x72, 0x74, 0x53, 0x63, 0x68, 0x65,
+	0x64, 0x75, 0x6c, 0x69, 0x6e, 0x67, 0x43, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x12, 0x18, 0x0a, 0x07,
+	0x65, 0x6e, 0x61, 0x62, 0x6c, 0x65, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x08, 0x52, 0x07, 0x65,
+	0x6e, 0x61, 0x62, 0x6c, 0x65, 0x64, 0x12, 0x57, 0x0a, 0x0a, 0x61, 0x6c, 0x6c, 0x6f, 0x77, 0x5f,
+	0x6c, 0x69, 0x73, 0x74, 0x18, 0x02, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x36, 0x2e, 0x63, 0x72, 0x6f,
+	0x73, 0x73, 0x6b, 0x79, 0x6c, 0x61, 0x62, 0x61, 0x64, 0x6d, 0x69, 0x6e, 0x2e, 0x63, 0x6f, 0x6e,
+	0x66, 0x69, 0x67, 0x2e, 0x53, 0x6d, 0x61, 0x72, 0x74, 0x53, 0x63, 0x68, 0x65, 0x64, 0x75, 0x6c,
+	0x69, 0x6e, 0x67, 0x43, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x2e, 0x50, 0x61, 0x74, 0x74, 0x65, 0x72,
+	0x6e, 0x73, 0x48, 0x00, 0x52, 0x09, 0x61, 0x6c, 0x6c, 0x6f, 0x77, 0x4c, 0x69, 0x73, 0x74, 0x12,
+	0x55, 0x0a, 0x09, 0x64, 0x65, 0x6e, 0x79, 0x5f, 0x6c, 0x69, 0x73, 0x74, 0x18, 0x03, 0x20, 0x01,
+	0x28, 0x0b, 0x32, 0x36, 0x2e, 0x63, 0x72, 0x6f, 0x73, 0x73, 0x6b, 0x79, 0x6c, 0x61, 0x62, 0x61,
+	0x64, 0x6d, 0x69, 0x6e, 0x2e, 0x63, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x2e, 0x53, 0x6d, 0x61, 0x72,
+	0x74, 0x53, 0x63, 0x68, 0x65, 0x64, 0x75, 0x6c, 0x69, 0x6e, 0x67, 0x43, 0x6f, 0x6e, 0x66, 0x69,
+	0x67, 0x2e, 0x50, 0x61, 0x74, 0x74, 0x65, 0x72, 0x6e, 0x73, 0x48, 0x00, 0x52, 0x08, 0x64, 0x65,
+	0x6e, 0x79, 0x4c, 0x69, 0x73, 0x74, 0x1a, 0x26, 0x0a, 0x08, 0x50, 0x61, 0x74, 0x74, 0x65, 0x72,
+	0x6e, 0x73, 0x12, 0x1a, 0x0a, 0x08, 0x70, 0x61, 0x74, 0x74, 0x65, 0x72, 0x6e, 0x73, 0x18, 0x01,
+	0x20, 0x03, 0x28, 0x09, 0x52, 0x08, 0x70, 0x61, 0x74, 0x74, 0x65, 0x72, 0x6e, 0x73, 0x42, 0x13,
+	0x0a, 0x11, 0x68, 0x6f, 0x73, 0x74, 0x6e, 0x61, 0x6d, 0x65, 0x5f, 0x73, 0x65, 0x6c, 0x65, 0x63,
+	0x74, 0x6f, 0x72, 0x42, 0x35, 0x5a, 0x33, 0x69, 0x6e, 0x66, 0x72, 0x61, 0x2f, 0x61, 0x70, 0x70,
+	0x65, 0x6e, 0x67, 0x69, 0x6e, 0x65, 0x2f, 0x63, 0x72, 0x6f, 0x73, 0x73, 0x6b, 0x79, 0x6c, 0x61,
+	0x62, 0x61, 0x64, 0x6d, 0x69, 0x6e, 0x2f, 0x69, 0x6e, 0x74, 0x65, 0x72, 0x6e, 0x61, 0x6c, 0x2f,
+	0x61, 0x70, 0x70, 0x2f, 0x63, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74,
+	0x6f, 0x33,
 }
 
 var (
@@ -1295,20 +1454,22 @@ func file_infra_appengine_crosskylabadmin_internal_app_config_config_proto_rawDe
 	return file_infra_appengine_crosskylabadmin_internal_app_config_config_proto_rawDescData
 }
 
-var file_infra_appengine_crosskylabadmin_internal_app_config_config_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
+var file_infra_appengine_crosskylabadmin_internal_app_config_config_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
 var file_infra_appengine_crosskylabadmin_internal_app_config_config_proto_goTypes = []interface{}{
-	(*Config)(nil),                // 0: crosskylabadmin.config.Config
-	(*Swarming)(nil),              // 1: crosskylabadmin.config.Swarming
-	(*Tasker)(nil),                // 2: crosskylabadmin.config.Tasker
-	(*Cron)(nil),                  // 3: crosskylabadmin.config.Cron
-	(*RPCControl)(nil),            // 4: crosskylabadmin.config.RPCControl
-	(*StableVersionConfig)(nil),   // 5: crosskylabadmin.config.StableVersionConfig
-	(*Paris)(nil),                 // 6: crosskylabadmin.config.Paris
-	(*RolloutConfig)(nil),         // 7: crosskylabadmin.config.RolloutConfig
-	(*UFSConfig)(nil),             // 8: crosskylabadmin.config.UFSConfig
-	(*KarteConfig)(nil),           // 9: crosskylabadmin.config.KarteConfig
-	(*RolloutConfig_Pattern)(nil), // 10: crosskylabadmin.config.RolloutConfig.Pattern
-	(*durationpb.Duration)(nil),   // 11: google.protobuf.Duration
+	(*Config)(nil),                         // 0: crosskylabadmin.config.Config
+	(*Swarming)(nil),                       // 1: crosskylabadmin.config.Swarming
+	(*Tasker)(nil),                         // 2: crosskylabadmin.config.Tasker
+	(*Cron)(nil),                           // 3: crosskylabadmin.config.Cron
+	(*RPCControl)(nil),                     // 4: crosskylabadmin.config.RPCControl
+	(*StableVersionConfig)(nil),            // 5: crosskylabadmin.config.StableVersionConfig
+	(*Paris)(nil),                          // 6: crosskylabadmin.config.Paris
+	(*RolloutConfig)(nil),                  // 7: crosskylabadmin.config.RolloutConfig
+	(*UFSConfig)(nil),                      // 8: crosskylabadmin.config.UFSConfig
+	(*KarteConfig)(nil),                    // 9: crosskylabadmin.config.KarteConfig
+	(*SmartSchedulingConfig)(nil),          // 10: crosskylabadmin.config.SmartSchedulingConfig
+	(*RolloutConfig_Pattern)(nil),          // 11: crosskylabadmin.config.RolloutConfig.Pattern
+	(*SmartSchedulingConfig_Patterns)(nil), // 12: crosskylabadmin.config.SmartSchedulingConfig.Patterns
+	(*durationpb.Duration)(nil),            // 13: google.protobuf.Duration
 }
 var file_infra_appengine_crosskylabadmin_internal_app_config_config_proto_depIdxs = []int32{
 	1,  // 0: crosskylabadmin.config.Config.swarming:type_name -> crosskylabadmin.config.Swarming
@@ -1319,8 +1480,8 @@ var file_infra_appengine_crosskylabadmin_internal_app_config_config_proto_depIdx
 	6,  // 5: crosskylabadmin.config.Config.paris:type_name -> crosskylabadmin.config.Paris
 	8,  // 6: crosskylabadmin.config.Config.UFS:type_name -> crosskylabadmin.config.UFSConfig
 	9,  // 7: crosskylabadmin.config.Config.karte:type_name -> crosskylabadmin.config.KarteConfig
-	11, // 8: crosskylabadmin.config.Cron.repair_idle_duration:type_name -> google.protobuf.Duration
-	11, // 9: crosskylabadmin.config.Cron.repair_attempt_delay_duration:type_name -> google.protobuf.Duration
+	13, // 8: crosskylabadmin.config.Cron.repair_idle_duration:type_name -> google.protobuf.Duration
+	13, // 9: crosskylabadmin.config.Cron.repair_attempt_delay_duration:type_name -> google.protobuf.Duration
 	7,  // 10: crosskylabadmin.config.Paris.dut_repair:type_name -> crosskylabadmin.config.RolloutConfig
 	7,  // 11: crosskylabadmin.config.Paris.dut_repair_on_repair_failed:type_name -> crosskylabadmin.config.RolloutConfig
 	7,  // 12: crosskylabadmin.config.Paris.dut_repair_on_needs_manual_repair:type_name -> crosskylabadmin.config.RolloutConfig
@@ -1329,12 +1490,14 @@ var file_infra_appengine_crosskylabadmin_internal_app_config_config_proto_depIdx
 	7,  // 15: crosskylabadmin.config.Paris.audit_usb:type_name -> crosskylabadmin.config.RolloutConfig
 	7,  // 16: crosskylabadmin.config.Paris.dut_verify:type_name -> crosskylabadmin.config.RolloutConfig
 	7,  // 17: crosskylabadmin.config.Paris.labstation_repair:type_name -> crosskylabadmin.config.RolloutConfig
-	10, // 18: crosskylabadmin.config.RolloutConfig.pattern:type_name -> crosskylabadmin.config.RolloutConfig.Pattern
-	19, // [19:19] is the sub-list for method output_type
-	19, // [19:19] is the sub-list for method input_type
-	19, // [19:19] is the sub-list for extension type_name
-	19, // [19:19] is the sub-list for extension extendee
-	0,  // [0:19] is the sub-list for field type_name
+	11, // 18: crosskylabadmin.config.RolloutConfig.pattern:type_name -> crosskylabadmin.config.RolloutConfig.Pattern
+	12, // 19: crosskylabadmin.config.SmartSchedulingConfig.allow_list:type_name -> crosskylabadmin.config.SmartSchedulingConfig.Patterns
+	12, // 20: crosskylabadmin.config.SmartSchedulingConfig.deny_list:type_name -> crosskylabadmin.config.SmartSchedulingConfig.Patterns
+	21, // [21:21] is the sub-list for method output_type
+	21, // [21:21] is the sub-list for method input_type
+	21, // [21:21] is the sub-list for extension type_name
+	21, // [21:21] is the sub-list for extension extendee
+	0,  // [0:21] is the sub-list for field type_name
 }
 
 func init() { file_infra_appengine_crosskylabadmin_internal_app_config_config_proto_init() }
@@ -1464,6 +1627,18 @@ func file_infra_appengine_crosskylabadmin_internal_app_config_config_proto_init(
 			}
 		}
 		file_infra_appengine_crosskylabadmin_internal_app_config_config_proto_msgTypes[10].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*SmartSchedulingConfig); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_infra_appengine_crosskylabadmin_internal_app_config_config_proto_msgTypes[11].Exporter = func(v interface{}, i int) interface{} {
 			switch v := v.(*RolloutConfig_Pattern); i {
 			case 0:
 				return &v.state
@@ -1475,6 +1650,22 @@ func file_infra_appengine_crosskylabadmin_internal_app_config_config_proto_init(
 				return nil
 			}
 		}
+		file_infra_appengine_crosskylabadmin_internal_app_config_config_proto_msgTypes[12].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*SmartSchedulingConfig_Patterns); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+	}
+	file_infra_appengine_crosskylabadmin_internal_app_config_config_proto_msgTypes[10].OneofWrappers = []interface{}{
+		(*SmartSchedulingConfig_AllowList)(nil),
+		(*SmartSchedulingConfig_DenyList)(nil),
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
@@ -1482,7 +1673,7 @@ func file_infra_appengine_crosskylabadmin_internal_app_config_config_proto_init(
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: file_infra_appengine_crosskylabadmin_internal_app_config_config_proto_rawDesc,
 			NumEnums:      0,
-			NumMessages:   11,
+			NumMessages:   13,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
