@@ -105,6 +105,10 @@ def RunLuciGoTests(api, env):
   cwd = api.path['checkout'].join(luci_go_directory, 'milo', 'ui')
   RunFrontendTests(api, env, cwd, 'milo')
 
+  cwd = api.path['checkout'].join(luci_go_directory, 'examples', 'reactjs',
+                                  'example_app')
+  RunFrontendTests(api, env, cwd, 'example_app')
+
 
 def RunFrontendTests(api, env, cwd, app_name):
   with api.context(env=env, cwd=cwd):
