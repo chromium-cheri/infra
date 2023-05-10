@@ -51,6 +51,42 @@
       "parentUuid": "91d8e524_0dd23f4d",
       "revId": "68b51d8a91529c670b14bf4f9e7376f202d73c89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49f9b7c7_08ee036f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-05-10T20:40:59Z",
+      "side": 1,
+      "message": "Nothing special is needed to rollout AFAIK. I tried to go through all of the use cases of Shivas and did not run into issues. Of course, it\u0027s possible I missed something so if anyone knows of GS access in shivas please let me know 😊\n\nUsers will probably need to relogin to this tool. Otherwise, any permissions errors are probably related to this change",
+      "parentUuid": "2658f7bd_155e8de6",
+      "revId": "68b51d8a91529c670b14bf4f9e7376f202d73c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1984133d_5d5be8b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-05-10T20:40:59Z",
+      "side": 1,
+      "message": "sure. does your team want to own this or should i?\n\ni have no preference, but would only be able to address it as a P2 (which for the next few weeks would be Friday afternoon procrastination work)",
+      "parentUuid": "b149ff2b_5ce98113",
+      "revId": "68b51d8a91529c670b14bf4f9e7376f202d73c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
