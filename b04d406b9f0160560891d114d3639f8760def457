@@ -93,6 +93,30 @@
       },
       "revId": "b04d406b9f0160560891d114d3639f8760def457",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2469f78_989be130",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-05-10T16:05:20Z",
+      "side": 1,
+      "message": "Sorry, I meant we probably don\u0027t need this CL if specifying `file:///dev/null` as the endpoint can silence the annoying logs/error messages.",
+      "parentUuid": "423733f1_894a04e1",
+      "range": {
+        "startLine": 155,
+        "startChar": 31,
+        "endLine": 155,
+        "endChar": 44
+      },
+      "revId": "b04d406b9f0160560891d114d3639f8760def457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
