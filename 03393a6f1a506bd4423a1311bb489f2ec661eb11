@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02930c23_5c0848a2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-05-10T23:03:33Z",
+      "side": 1,
+      "message": "done. go/fleet-recovery-developer#scheduling-task-with-custom-config",
+      "parentUuid": "ba761885_e7e70ec0",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 9
+      },
+      "revId": "03393a6f1a506bd4423a1311bb489f2ec661eb11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "78069e99_11f36905",
         "filename": "go/src/infra/cros/recovery/config/config_cros_closing.go",
         "patchSetId": 1
