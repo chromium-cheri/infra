@@ -22,6 +22,30 @@
       },
       "revId": "0a7b8a7436ec4da0c9563c1120a4aea0ded024aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cff6e679_7bd1cfa9",
+        "filename": "go/src/infra/libs/vmlab/api/instance.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-05-10T00:46:46Z",
+      "side": 1,
+      "message": "I believe this should be fine if it builds and the tests run fine. We also don\u0027t have anything using this at the very moment.",
+      "parentUuid": "a3567a61_487c880b",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 59
+      },
+      "revId": "0a7b8a7436ec4da0c9563c1120a4aea0ded024aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
