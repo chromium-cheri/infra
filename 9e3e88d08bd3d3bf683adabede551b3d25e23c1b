@@ -16,6 +16,24 @@
       "message": "Don\u0027t you need a license header for the protos?",
       "revId": "9e3e88d08bd3d3bf683adabede551b3d25e23c1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62bfa210_bfa2965d",
+        "filename": "go/src/infra/third_party/reclient/api/auth/auth.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-10T03:05:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cb7c800_140c7c7e",
+      "revId": "9e3e88d08bd3d3bf683adabede551b3d25e23c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
