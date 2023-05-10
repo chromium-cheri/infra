@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0e7a0ed_f9d1a825",
+        "filename": "appengine/monorail/redirect/templates/redirect.html",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-05-10T23:39:25Z",
+      "side": 1,
+      "message": "if statement is redundant, since `hashVal.replace()` has no effect on empty string or string that does not start with `\u0027#c\u0027`. You can consolidate all 4 lines onto 1 line.\n```suggestion\n    const newHash \u003d window.location.hash.replace(\"#c\", \"#comment\");\n```",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "70fcbea96e361f0f5c07da93d09ef5adf94166bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
