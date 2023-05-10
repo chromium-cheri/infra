@@ -33,6 +33,24 @@
       "message": "Adding Xixuan And Anushruth as reviewers. Is there anything special we need to do as part of rolling out this change? Is there anything we need to ask our users to watch for?",
       "revId": "68b51d8a91529c670b14bf4f9e7376f202d73c89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b149ff2b_5ce98113",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-05-10T20:37:02Z",
+      "side": 1,
+      "message": "That context is helpful, but I think we remove the now-unused code in chunks that are as small as possible and, ideally, spread them out over releases.",
+      "parentUuid": "91d8e524_0dd23f4d",
+      "revId": "68b51d8a91529c670b14bf4f9e7376f202d73c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
