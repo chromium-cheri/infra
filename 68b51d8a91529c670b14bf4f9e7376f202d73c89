@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91d8e524_0dd23f4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-05-10T20:33:53Z",
+      "side": 1,
+      "message": "looks like this code is added as a part of some lab audit: https://docs.google.com/document/d/1_vxKxtaMZYwCaBncb4X4od47fz1WxcK2L-zMmMb66uc/edit#heading\u003dh.a13pi41nxnu1\n\nthe bucket is not modified since 2019: https://pantheon.corp.google.com/storage/browser/cros-lab-inventory.appspot.com;tab\u003dobjects?forceOnBucketsSortingFiltering\u003dtrue\u0026e\u003d-13802955\u0026mods\u003dcomponent_inspector\u0026project\u003dcros-lab-inventory\u0026prefix\u003d\u0026forceOnObjectsSortingFiltering\u003dfalse\n\ndo you think we should remove that code as well?",
+      "revId": "68b51d8a91529c670b14bf4f9e7376f202d73c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
