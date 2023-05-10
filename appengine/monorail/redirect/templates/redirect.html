@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<script>
+    var newHash = "";
+    const hashVal = window.location.hash;
+    if (hashVal && hashVal.startsWith("#c")) {
+      newHash = hashVal.replace("#c", "#comment");
+    }
+    const url = {{ base_url|tojson }}
+    window.location = url + newHash;
+</script>
