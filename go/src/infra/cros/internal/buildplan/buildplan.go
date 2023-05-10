@@ -22,6 +22,7 @@ import (
 )
 
 var manifestFilePattern = testplans.FilePattern{Pattern: "{manifest,manifest-internal}/*.xml"}
+var kernelUpstreamManifestFilePattern = testplans.FilePattern{Pattern: "manifest-internal/_kernel_upstream.xml"}
 
 // CheckBuildersInput is the input for a CheckBuilders call.
 type CheckBuildersInput struct {
@@ -240,6 +241,17 @@ func stringInSlice(a string, list []string) bool {
 }
 
 func hasManifestXMLChange(files []string) (bool, error) {
+		// TODO(b/187795897): If there is only changes to the _kernel_upstream.xml
+	// do not report it.
+	if len(files) == 1 {
+		match, err := match.FilePatternMatches(&kernelUpstreamManifestFilePattern, files[0])
+		if err != nil {
+			log.Fatalf("Failed to match pattern %s against file %s: %v", &kernelUpstreamManifestFilePattern, files[0], err)
+		}
+		if match {
+			return false, nil
+		}
+	}
 	for _, f := range files {
 		match, err := match.FilePatternMatches(&manifestFilePattern, f)
 		if err != nil {
