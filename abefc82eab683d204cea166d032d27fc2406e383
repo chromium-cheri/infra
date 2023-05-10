@@ -50,6 +50,24 @@
       "message": "Please move this into second block.",
       "revId": "abefc82eab683d204cea166d032d27fc2406e383",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88f6205b_1e404ed4",
+        "filename": "go/src/infra/libs/vmlab/internal/instance/vm_leaser/vm_leaser_test.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2023-05-10T22:55:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0955870d_68cc8bc6",
+      "revId": "abefc82eab683d204cea166d032d27fc2406e383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
