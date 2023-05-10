@@ -22,6 +22,30 @@
       },
       "revId": "a489e24acec3d9f513891eff2db30073334f3096",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d1784e8_46b7f290",
+        "filename": "go/src/infra/appengine/test-resources/api/service.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-10T15:38:12Z",
+      "side": 1,
+      "message": "And we wouldnt need message TestMetricsData it would just be all under\nmessage TestMetricsArray {\n   map\u003cMetricType, double\u003e testMetricsData \u003d 1;\n}",
+      "parentUuid": "50e0f0eb_a51db386",
+      "range": {
+        "startLine": 145,
+        "startChar": 1,
+        "endLine": 150,
+        "endChar": 1
+      },
+      "revId": "a489e24acec3d9f513891eff2db30073334f3096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
