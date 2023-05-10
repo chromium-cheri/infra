@@ -141,6 +141,30 @@
       },
       "revId": "b04d406b9f0160560891d114d3639f8760def457",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0320df3a_4252d85f",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-05-10T17:09:05Z",
+      "side": 1,
+      "message": "I understand that our configuration of key and endpoint won\u0027t work for partners. My point was that, as long as we use `file:///dev/null`, there\u0027s no need to specify the key file, which is the concern of security, right?",
+      "parentUuid": "11238001_1c579dfd",
+      "range": {
+        "startLine": 155,
+        "startChar": 31,
+        "endLine": 155,
+        "endChar": 44
+      },
+      "revId": "b04d406b9f0160560891d114d3639f8760def457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
