@@ -87,6 +87,23 @@
       "parentUuid": "b149ff2b_5ce98113",
       "revId": "68b51d8a91529c670b14bf4f9e7376f202d73c89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50c3b35d_88427119",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-05-10T20:51:00Z",
+      "side": 1,
+      "message": "Was added in https://chromium.googlesource.com/infra/infra/+/2140b5d9d5ee37aeb285b77f96382a4847da8f8f probably not relevant anymore",
+      "revId": "68b51d8a91529c670b14bf4f9e7376f202d73c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
