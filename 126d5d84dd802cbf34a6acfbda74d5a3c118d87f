@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7de0c35f_a8a08e4d",
+        "filename": "go/src/infra/third_party/reclient/api/auth/auth.pb.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-10T04:10:58Z",
+      "side": 1,
+      "message": "If you rengerate the pb.go files, will they have a license header?\nI\u0027m asking because other pb.go files have it.\nhttps://source.chromium.org/search?q\u003df:luci%20f:pb.go%20-file:%5Eout%20-file:%5Egen",
+      "revId": "126d5d84dd802cbf34a6acfbda74d5a3c118d87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53283bb9_bb06f27e",
+        "filename": "go/src/infra/third_party/reclient/doc.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-10T04:10:58Z",
+      "side": 1,
+      "message": "Should this be Apache v2?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 0
+      },
+      "revId": "126d5d84dd802cbf34a6acfbda74d5a3c118d87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
