@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1de4545d_a4a73381",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-05-10T16:18:19Z",
+      "side": 1,
+      "message": "Sure, added to the desciption. Seewai pointed me to this struct: https://source.corp.google.com/chromeos_public/src/platform/tast/src/go.chromium.org/tast/core/internal/testing/test.go;rcl\u003d6acf1a00412289c3de6dfd5a1f195c68ca2f0f0c;l\u003d155\nI think that\u0027s the one used for the results file",
+      "parentUuid": "0b6856bb_6b1474f9",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 13
+      },
+      "revId": "875835a523d18d2aa802570b66571994be0fd22c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "314eabda_913f12d2",
@@ -54,6 +78,24 @@
       "writtenOn": "2023-05-10T00:56:03Z",
       "side": 1,
       "message": "is there any possibility that the bug_component tag gets populated twice with NULL/empty \u0026 with the actual value?",
+      "revId": "875835a523d18d2aa802570b66571994be0fd22c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b3d1f5e_563b7a12",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-05-10T16:18:19Z",
+      "side": 1,
+      "message": "Yes, if the metadata value is empty, no if it\u0027s nil. Added the check for empty",
+      "parentUuid": "314eabda_913f12d2",
       "revId": "875835a523d18d2aa802570b66571994be0fd22c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
