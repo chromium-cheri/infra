@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "321d329b_0db24a78",
+        "filename": "go/src/infra/cros/internal/buildplan/buildplan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2023-05-10T16:56:05Z",
+      "side": 1,
+      "message": "Should be hasTestAllManifestXMLChange (or something like that...)",
+      "range": {
+        "startLine": 243,
+        "startChar": 5,
+        "endLine": 243,
+        "endChar": 25
+      },
+      "revId": "ebcc4d911ec58bcdb63125ab228ef453fd1dba1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68ecd604_22fd93cc",
+        "filename": "go/src/infra/cros/internal/buildplan/buildplan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2023-05-10T16:56:05Z",
+      "side": 1,
+      "message": "-tab",
+      "range": {
+        "startLine": 244,
+        "startChar": 1,
+        "endLine": 244,
+        "endChar": 2
+      },
+      "revId": "ebcc4d911ec58bcdb63125ab228ef453fd1dba1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
