@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a94f947_24ac1a6f",
+        "filename": "go/src/infra/libs/vmlab/api/validate.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-05-10T02:20:40Z",
+      "side": 1,
+      "message": "Import this from `go/src/infra/vm_leaser/api/v1/validation.go`",
+      "revId": "6d3e9e257827336accb1e461ac4fe7b7115f873e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "402dbdcc_53edff8f",
+        "filename": "go/src/infra/libs/vmlab/api/validate_test.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-05-10T02:20:40Z",
+      "side": 1,
+      "message": "Remove blank line",
+      "revId": "6d3e9e257827336accb1e461ac4fe7b7115f873e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18d05ab5_41696a12",
+        "filename": "go/src/infra/libs/vmlab/internal/instance/vm_leaser/vm_leaser.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-05-10T02:20:40Z",
+      "side": 1,
+      "message": "Follow this order: go/go-style/best-practices#import-order. `grpc` and `go.chromium.org` should be the second block. `vmlabpb` and `client` should be in their own block last.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 48
+      },
+      "revId": "6d3e9e257827336accb1e461ac4fe7b7115f873e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f6b665a_bf192742",
+        "filename": "go/src/infra/vm_leaser/internal/frontend/frontend.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-05-10T02:20:40Z",
+      "side": 1,
+      "message": "Put this as third block.",
+      "revId": "6d3e9e257827336accb1e461ac4fe7b7115f873e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
