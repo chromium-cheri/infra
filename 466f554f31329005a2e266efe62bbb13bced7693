@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84d3e3f8_7751b4ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-11T23:14:38Z",
+      "side": 1,
+      "message": "Please update https://chromium.googlesource.com/infra/infra/+/refs/heads/main/build/README.md as well",
+      "revId": "466f554f31329005a2e266efe62bbb13bced7693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4dfe4dd_1e65563c",
+        "filename": "build/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-11T23:14:38Z",
+      "side": 1,
+      "message": "this is just `bool(val)` now.\n\nAlso change the doc string (and caller) to indicate None is no longer possible.",
+      "range": {
+        "startLine": 159,
+        "startChar": 11,
+        "endLine": 159,
+        "endChar": 46
+      },
+      "revId": "466f554f31329005a2e266efe62bbb13bced7693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
