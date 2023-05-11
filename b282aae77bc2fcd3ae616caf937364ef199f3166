@@ -22,6 +22,30 @@
       },
       "revId": "b282aae77bc2fcd3ae616caf937364ef199f3166",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6737b2b5_1a7d18bb",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-05-11T20:08:55Z",
+      "side": 1,
+      "message": "Yeah `Copyright 2018 The Chromium Authors`\ngo/chromium-update-copyright-2022",
+      "parentUuid": "f317eead_cd2eaad7",
+      "range": {
+        "startLine": 1,
+        "startChar": 3,
+        "endLine": 1,
+        "endChar": 60
+      },
+      "revId": "b282aae77bc2fcd3ae616caf937364ef199f3166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
