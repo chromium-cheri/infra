@@ -16,6 +16,24 @@
       "message": "nit: Adding a comment for the field, e.g. \"Capability to support Chromebook X feature\"",
       "revId": "50f1d454746202280fbfab2050cd50b951f56f38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b53583ae_a40d3f67",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/device.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-05-11T20:27:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20c46c71_70e54a2d",
+      "revId": "50f1d454746202280fbfab2050cd50b951f56f38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
