@@ -1,4 +1,4 @@
-// Copyright 2019 The Chromium OS Authors. All rights reserved.
+// Copyright 2019 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -67,6 +67,9 @@ func basicConverter(dims Dimensions, ls *inventory.SchedulableLabels) {
 	if ls.GetStability() {
 		dims["label-device-stable"] = []string{"True"}
 	}
+	if ls.GetCbx() {
+		dims["label-cbx"] = []string{"True"}
+	}
 }
 
 func basicReverter(ls *inventory.SchedulableLabels, d Dimensions) Dimensions {
@@ -105,6 +108,7 @@ func basicReverter(ls *inventory.SchedulableLabels, d Dimensions) Dimensions {
 	delete(d, "label-variant")
 
 	d = assignLastBoolValueAndDropKey(d, ls.Stability, "label-device-stable")
+	d = assignLastBoolValueAndDropKey(d, ls.Cbx, "label-cbx")
 	return d
 }
 
