@@ -189,6 +189,30 @@
       },
       "revId": "b04d406b9f0160560891d114d3639f8760def457",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27e89cf2_b93cfe0b",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-05-11T19:57:52Z",
+      "side": 1,
+      "message": "So, from this I understand that we don\u0027t need this change, tsmon will enable or disable base on the env var that we set.\n\n1. credspath and endpoint env vars are set, then tsmon enabled\n2. if endpoint env var is empty the tsmon is disabled.",
+      "parentUuid": "dbc8fa39_7ada1e6f",
+      "range": {
+        "startLine": 155,
+        "startChar": 31,
+        "endLine": 155,
+        "endChar": 44
+      },
+      "revId": "b04d406b9f0160560891d114d3639f8760def457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
