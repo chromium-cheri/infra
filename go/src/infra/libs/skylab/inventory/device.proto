@@ -143,7 +143,7 @@ message Shard {
 //
 // Keep sorted by field name.
 //
-// NEXT TAG: 40
+// NEXT TAG: 41
 message SchedulableLabels {
   // Whether this device supports ARC execution environment.
   optional bool arc = 20;
@@ -159,6 +159,9 @@ message SchedulableLabels {
   optional bool callbox = 38;
 
   optional HardwareCapabilities capabilities = 5;
+
+  // Whether this device has Chromebook X capabilities
+  optional bool cbx = 40;
 
   // Similar to device phases, but for the cr50 module onboard.
   //
