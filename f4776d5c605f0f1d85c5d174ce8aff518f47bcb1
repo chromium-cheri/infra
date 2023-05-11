@@ -16,6 +16,29 @@
       "message": "🚢 it.",
       "revId": "f4776d5c605f0f1d85c5d174ce8aff518f47bcb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "585a5026_ffefe33c",
+        "filename": "go/src/infra/cros/internal/buildplan/buildplan.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2023-05-11T11:28:20Z",
+      "side": 1,
+      "message": "nit: For maximum clarity we might change this to `testsAllBuilders` (and subsequent print statements and usages).",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 13
+      },
+      "revId": "f4776d5c605f0f1d85c5d174ce8aff518f47bcb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
