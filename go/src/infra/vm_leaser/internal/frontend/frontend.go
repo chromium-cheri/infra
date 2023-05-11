@@ -64,21 +64,21 @@ func NewServer() *Server {
 func (s *Server) LeaseVM(ctx context.Context, r *api.LeaseVMRequest) (*api.LeaseVMResponse, error) {
 	logging.Infof(ctx, "[server:LeaseVM] Started")
 	if ctx.Err() == context.Canceled {
-		return &api.LeaseVMResponse{}, status.Errorf(codes.Internal, "context canceled")
+		return &api.LeaseVMResponse{}, status.Errorf(codes.Canceled, "context canceled")
 	}
 
 	// Set defaults for LeaseVMRequest if needed.
 	r = setDefaultLeaseVMRequest(r)
 
 	if err := vmleaserpb.ValidateLeaseVMRequest(r); err != nil {
-		return nil, status.Errorf(codes.Internal, "failed to validate lease request: %s", err)
+		return nil, status.Errorf(codes.InvalidArgument, "failed to validate lease request: %s", err)
 	}
 
 	// Appending "vm-" to satisfy GCE regex
 	leaseID := fmt.Sprintf("vm-%s", uuid.New().String())
 	expirationTime, err := computeExpirationTime(ctx, r.GetLeaseDuration())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "failed to compute expiration time: %s", err)
+		return nil, status.Errorf(codes.InvalidArgument, "failed to compute expiration time: %s", err)
 	}
 
 	instancesClient, err := compute.NewInstancesRESTClient(ctx)
@@ -164,6 +164,7 @@ func getInstance(ctx context.Context, client computeInstancesClient, leaseID str
 		ctx, cancel := context.WithDeadline(ctx, d)
 		defer cancel()
 
+		logging.Debugf(ctx, "polling for instance")
 		err = poll(ctx, func(ctx context.Context) (bool, error) {
 			ins, err = client.Get(ctx, getReq)
 			if err != nil {
@@ -175,6 +176,7 @@ func getInstance(ctx context.Context, client computeInstancesClient, leaseID str
 			return nil, err
 		}
 	} else {
+		logging.Debugf(ctx, "getting instance without polling")
 		ins, err = client.Get(ctx, getReq)
 		if err != nil {
 			return nil, err
@@ -247,7 +249,7 @@ func createInstance(ctx context.Context, client computeInstancesClient, leaseID 
 		return fmt.Errorf("unable to wait for the operation: %v", err)
 	}
 
-	logging.Infof(ctx, "instance created")
+	logging.Infof(ctx, "instance created: %s", leaseID)
 	return nil
 }
 
@@ -340,12 +342,15 @@ func poll(ctx context.Context, f func(context.Context) (bool, error), interval t
 		case <-ticker.C:
 			success, err := f(ctx)
 			if err != nil {
+				logging.Debugf(ctx, "poll: error")
 				return err
 			}
 			if success {
+				logging.Debugf(ctx, "poll: success")
 				return nil
 			}
 		case <-ctx.Done():
+			logging.Debugf(ctx, "poll: context done")
 			return ctx.Err()
 		}
 	}
