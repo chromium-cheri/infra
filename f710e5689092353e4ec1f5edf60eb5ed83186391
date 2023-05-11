@@ -47,6 +47,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cb55e3a_b691b681",
+        "filename": "appengine/monorail/redirect/redirect.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-05-11T05:42:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "240f5be2_4c086950",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 56
+      },
+      "revId": "f710e5689092353e4ec1f5edf60eb5ed83186391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4a50ad8_79184e9a",
+        "filename": "appengine/monorail/redirect/redirect.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-05-11T05:42:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f090ca0b_7f13b420",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 56
+      },
+      "revId": "f710e5689092353e4ec1f5edf60eb5ed83186391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d4e13aa_57143fe6",
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "922d8a9c_2c7cbb81",
+        "filename": "appengine/monorail/redirect/redirect.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-05-11T05:42:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d4e13aa_57143fe6",
+      "range": {
+        "startLine": 78,
+        "startChar": 6,
+        "endLine": 78,
+        "endChar": 20
+      },
+      "revId": "f710e5689092353e4ec1f5edf60eb5ed83186391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "983ef96c_4f62853c",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-05-10T23:52:41Z",
       "side": 1,
       "message": "No effect in Python 3, remove",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 0
+      },
+      "revId": "f710e5689092353e4ec1f5edf60eb5ed83186391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fab63ed6_1f1294f6",
+        "filename": "appengine/monorail/redirect/redirectissue.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-05-11T05:42:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "983ef96c_4f62853c",
       "range": {
         "startLine": 6,
         "startChar": 0,
@@ -139,6 +235,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bd8bba5_71e24947",
+        "filename": "appengine/monorail/redirect/redirectissue.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-05-11T05:42:50Z",
+      "side": 1,
+      "message": "naming with Uppercase is due to when written to datastore in golang in G3 have the attribute type be lowercase will cause the date be empty \u003d.\u003d....",
+      "parentUuid": "eb18d4dc_ddac8c35",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 12
+      },
+      "revId": "f710e5689092353e4ec1f5edf60eb5ed83186391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a04e2ad_4c051f87",
@@ -162,6 +282,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e26cd1f6_c19efa91",
+        "filename": "appengine/monorail/redirect/redirectissue.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-05-11T05:42:50Z",
+      "side": 1,
+      "message": "lets discuss in the design doc.",
+      "parentUuid": "2a04e2ad_4c051f87",
+      "range": {
+        "startLine": 23,
+        "startChar": 20,
+        "endLine": 23,
+        "endChar": 21
+      },
+      "revId": "f710e5689092353e4ec1f5edf60eb5ed83186391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1dd6bf34_94ab4c66",
@@ -175,6 +319,30 @@
       "writtenOn": "2023-05-10T23:52:41Z",
       "side": 1,
       "message": "This method should return an `int` since that\u0027s the canonical type of the data. It\u0027s up to the caller to determine how that data should be formatted for display.",
+      "range": {
+        "startLine": 28,
+        "startChar": 10,
+        "endLine": 28,
+        "endChar": 13
+      },
+      "revId": "f710e5689092353e4ec1f5edf60eb5ed83186391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "095ebf43_a5d10e8f",
+        "filename": "appengine/monorail/redirect/redirectissue.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-05-11T05:42:50Z",
+      "side": 1,
+      "message": "lets discuss type in the design doc.",
+      "parentUuid": "1dd6bf34_94ab4c66",
       "range": {
         "startLine": 28,
         "startChar": 10,
@@ -223,6 +391,30 @@
       "message": "Can you do `redirect_issue_entity.tracker_id` directly and skip converting it to a dict?",
       "range": {
         "startLine": 27,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 0
+      },
+      "revId": "f710e5689092353e4ec1f5edf60eb5ed83186391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ae3fe5e_b0b542a0",
+        "filename": "appengine/monorail/redirect/redirectissue.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-05-11T05:42:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "320f64d3_6272d8c8",
+      "range": {
+        "startLine": 15,
         "startChar": 0,
         "endLine": 29,
         "endChar": 0
