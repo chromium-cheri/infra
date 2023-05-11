@@ -16,6 +16,24 @@
       "message": "It seems to me that this change should also include OWNERS, LICENSE, and potentially README.chromium (but I guess README.chrome_infra is a sufficient replacement - is it an option to rename it to README.chromium for consistency?) files (as per https://g3doc.corp.google.com/company/thirdparty/chromium.md?cl\u003dhead). Could you please add them?",
       "revId": "662744eb7fd015f83443d3e52f58d198282a3feb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "668d1176_672e5418",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-11T07:59:24Z",
+      "side": 1,
+      "message": "Added OWNERS and LICENSE.\n\nThe only other //third_party package in this repo has README.chrome_infra instead so I used that for consistency.",
+      "parentUuid": "baa39902_92b4c66f",
+      "revId": "662744eb7fd015f83443d3e52f58d198282a3feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

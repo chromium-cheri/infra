@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcf31e79_143b5db1",
+        "filename": "go/src/infra/third_party/reclient/scripts/run-protoc",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-11T07:59:24Z",
+      "side": 1,
+      "message": "Resolving as that CL has been merged",
+      "parentUuid": "5e17d723_b5c1d5b6",
+      "revId": "26e5cd0dc753cf86f7328ef9eb7734ef039ae7f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b46953ef_5ea7345f",
