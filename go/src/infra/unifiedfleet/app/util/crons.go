@@ -17,5 +17,6 @@ var CronJobNames = map[string]string{
 	"SwarmingLabelsDiffCron":     "ufs.swarming_labels_diff",
 	"botConfigSyncCron":          "ufs.sync_bot_config.sync",
 	"deviceConfigSyncCron":       "ufs.device_config.sync",
+	"assetDlmBqSyncCron":         "ufs.asset_dlm_bq.sync",
 	"indexAssets":                "ufs.indexer.asset",
 }
