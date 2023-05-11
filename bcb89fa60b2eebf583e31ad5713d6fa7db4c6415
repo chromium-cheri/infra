@@ -125,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2f171b8_3f707aeb",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/api/resources.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-11T19:05:07Z",
+      "side": 1,
+      "message": "What I\u0027m missing is why doesn\u0027t it match MockMetrics.json?\n\nAlso where\u0027s variants in the data? Or why is it in here?",
+      "parentUuid": "97f5d61d_61276400",
+      "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49515b74_5284d436",
         "filename": "go/src/infra/appengine/test-resources/frontend/src/api/resources.ts",
         "patchSetId": 8
@@ -281,6 +299,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aab5e71_7a6545d1",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/context/MetricContext.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-11T19:05:07Z",
+      "side": 1,
+      "message": "Because we\u0027re using \"React\" here. Importing it shows where it came from.",
+      "parentUuid": "a6237554_1083310d",
+      "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "297874db_94039888",
@@ -423,6 +459,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f6c01a08_7175ef1c",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesTable.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-11T19:05:07Z",
+      "side": 1,
+      "message": "This should work: (note the +)\n```\n        switch (+data.metric_type) {\n          case MetricType.NUM_RUNS:\n```",
+      "parentUuid": "13a65de6_11ee27e4",
+      "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e4df1e7_8d3fafcc",
         "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesTable.tsx",
         "patchSetId": 8
@@ -528,6 +582,30 @@
       "side": 1,
       "message": "If you leave it empty, useEffect is only done during mount if you leave the dep variables blank. If you add the the dependency, it\u0027ll keep loading on every change. This lint check isn\u0027t really good imo.",
       "parentUuid": "67dfd929_544010cc",
+      "range": {
+        "startLine": 74,
+        "startChar": 19,
+        "endLine": 74,
+        "endChar": 20
+      },
+      "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20a1e6c1_e58813ad",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesTable.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-11T19:05:07Z",
+      "side": 1,
+      "message": "Yes but if those variables do change (which they shouldn\u0027t), we\u0027d want to know about it, and adding them here would help.\n\nAlso having eslint-disables is unfavorable because if we do add a dep we want to reload on, eslint-disable makes it a little easier to miss adding it to the dep list.",
+      "parentUuid": "fce62e9b_90f75d83",
       "range": {
         "startLine": 74,
         "startChar": 19,
