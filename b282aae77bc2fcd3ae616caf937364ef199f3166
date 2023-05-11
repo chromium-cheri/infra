@@ -46,6 +46,30 @@
       },
       "revId": "b282aae77bc2fcd3ae616caf937364ef199f3166",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fe1fa85_50306e3c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-05-11T20:09:08Z",
+      "side": 1,
+      "message": "This is what tricium dev said in this CL:\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/4521587",
+      "parentUuid": "f317eead_cd2eaad7",
+      "range": {
+        "startLine": 1,
+        "startChar": 3,
+        "endLine": 1,
+        "endChar": 60
+      },
+      "revId": "b282aae77bc2fcd3ae616caf937364ef199f3166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
