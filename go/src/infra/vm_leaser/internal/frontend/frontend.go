@@ -64,21 +64,21 @@ func NewServer() *Server {
 func (s *Server) LeaseVM(ctx context.Context, r *api.LeaseVMRequest) (*api.LeaseVMResponse, error) {
 	logging.Infof(ctx, "[server:LeaseVM] Started")
 	if ctx.Err() == context.Canceled {
-		return &api.LeaseVMResponse{}, status.Errorf(codes.Internal, "context canceled")
+		return &api.LeaseVMResponse{}, status.Errorf(codes.Canceled, "context canceled")
 	}
 
 	// Set defaults for LeaseVMRequest if needed.
 	r = setDefaultLeaseVMRequest(r)
 
 	if err := vmleaserpb.ValidateLeaseVMRequest(r); err != nil {
-		return nil, status.Errorf(codes.Internal, "failed to validate lease request: %s", err)
+		return nil, status.Errorf(codes.InvalidArgument, "failed to validate lease request: %s", err)
 	}
 
 	// Appending "vm-" to satisfy GCE regex
 	leaseID := fmt.Sprintf("vm-%s", uuid.New().String())
 	expirationTime, err := computeExpirationTime(ctx, r.GetLeaseDuration())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "failed to compute expiration time: %s", err)
+		return nil, status.Errorf(codes.InvalidArgument, "failed to compute expiration time: %s", err)
 	}
 
 	instancesClient, err := compute.NewInstancesRESTClient(ctx)
@@ -247,7 +247,7 @@ func createInstance(ctx context.Context, client computeInstancesClient, leaseID 
 		return fmt.Errorf("unable to wait for the operation: %v", err)
 	}
 
-	logging.Infof(ctx, "instance created")
+	logging.Infof(ctx, "instance created: %s", leaseID)
 	return nil
 }
 
