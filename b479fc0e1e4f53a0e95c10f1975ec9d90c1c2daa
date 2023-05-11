@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94a91ef8_2543bd36",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-05-11T18:59:48Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 7,
+        "startChar": 55,
+        "endLine": 7,
+        "endChar": 58
+      },
+      "revId": "b479fc0e1e4f53a0e95c10f1975ec9d90c1c2daa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3325fd0_d02bcbf8",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-05-11T18:59:48Z",
+      "side": 1,
+      "message": "It\u0027s tsmon not ts-mon",
+      "range": {
+        "startLine": 149,
+        "startChar": 30,
+        "endLine": 149,
+        "endChar": 36
+      },
+      "revId": "b479fc0e1e4f53a0e95c10f1975ec9d90c1c2daa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
