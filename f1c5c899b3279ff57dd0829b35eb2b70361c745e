@@ -34,6 +34,24 @@
       "parentUuid": "5af1e5de_a71194a0",
       "revId": "f1c5c899b3279ff57dd0829b35eb2b70361c745e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2081e957_e0fbefe6",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-05-11T23:43:34Z",
+      "side": 1,
+      "message": "So if the goal here is to limit UFS or Karte query count at each run, then hostname/model may not be a good arguments to use as the task is not distributed evenly based on hostname/model. With ratios, we can say at each run, random select 10% of DUTs that meet condition(repair_failed and bot idle) to proceed, so that you basically get 10% of load that would apply to UFS/Karte if it\u0027s rolled out completed.",
+      "parentUuid": "5ac49335_935a55bd",
+      "revId": "f1c5c899b3279ff57dd0829b35eb2b70361c745e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
