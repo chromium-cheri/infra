@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aa5c74e_8d536a64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-05-11T18:44:02Z",
+      "side": 1,
+      "message": "Made additional changes here based on comments: https://chromium-review.googlesource.com/c/infra/infra/+/4523590",
+      "revId": "7ddb159815b8ba8907ec02f0c9ade432fb08efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1920417b_a717aab0",
@@ -48,6 +65,30 @@
       "writtenOn": "2023-05-10T01:27:54Z",
       "side": 1,
       "message": "DeadlineExceeded or Canceled",
+      "range": {
+        "startLine": 66,
+        "startChar": 52,
+        "endLine": 66,
+        "endChar": 60
+      },
+      "revId": "7ddb159815b8ba8907ec02f0c9ade432fb08efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92855572_488250d6",
+        "filename": "go/src/infra/vm_leaser/internal/frontend/frontend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-05-11T18:44:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1920417b_a717aab0",
       "range": {
         "startLine": 66,
         "startChar": 52,
@@ -81,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e992d2d_cfe3a166",
+        "filename": "go/src/infra/vm_leaser/internal/frontend/frontend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-05-11T18:44:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53c89b46_2c1e88b5",
+      "range": {
+        "startLine": 73,
+        "startChar": 34,
+        "endLine": 73,
+        "endChar": 42
+      },
+      "revId": "7ddb159815b8ba8907ec02f0c9ade432fb08efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51ed680b_30f06620",
@@ -94,6 +159,30 @@
       "writtenOn": "2023-05-10T01:27:54Z",
       "side": 1,
       "message": "InvalidArgument",
+      "range": {
+        "startLine": 80,
+        "startChar": 34,
+        "endLine": 80,
+        "endChar": 42
+      },
+      "revId": "7ddb159815b8ba8907ec02f0c9ade432fb08efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d721e2b6_832013ad",
+        "filename": "go/src/infra/vm_leaser/internal/frontend/frontend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-05-11T18:44:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51ed680b_30f06620",
       "range": {
         "startLine": 80,
         "startChar": 34,
