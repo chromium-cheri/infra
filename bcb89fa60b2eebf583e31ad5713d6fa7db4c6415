@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "755e4a8f_cd542948",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-11T17:02:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "391cad47_fceca5d2",
+      "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb9ef21e_427a356e",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-05-10T21:22:04Z",
       "side": 1,
       "message": "This bug doesn\u0027t appear to exist",
+      "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fd5434e_0c72f5e1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-11T17:02:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb9ef21e_427a356e",
       "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97f5d61d_61276400",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/api/resources.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-11T17:02:55Z",
+      "side": 1,
+      "message": "Hmmm, it\u0027s because the date is actually in the metrics: Map\u003cstring, TetstMetricsArray\u003e. The string portion represents the date and it maps to a bunch of metrics.",
+      "parentUuid": "5fa2f4d0_4e3b1f3f",
+      "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49515b74_5284d436",
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5c3f402_0813e201",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/api/resources.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-11T17:02:55Z",
+      "side": 1,
+      "message": "Previous comment addresses it.",
+      "parentUuid": "49515b74_5284d436",
+      "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4da5946d_0b475322",
@@ -99,6 +171,24 @@
       "writtenOn": "2023-05-10T21:22:04Z",
       "side": 1,
       "message": "Doesn\u0027t look like we use the return value here, so forEach would be a better fit than map.",
+      "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "112d6ecc_9b666dab",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/api/resources.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-11T17:02:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4da5946d_0b475322",
       "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -138,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19efab01_0e2e5a64",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/api/resources.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-11T17:02:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4143d418_49fc996a",
+      "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "606eff8a_4f8cbf8f",
@@ -151,6 +259,24 @@
       "writtenOn": "2023-05-10T21:22:04Z",
       "side": 1,
       "message": "We should explicitly import \"React\" a la\n`import React, { createContext, useState } from \u0027react\u0027;`",
+      "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6237554_1083310d",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/context/MetricContext.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-11T17:02:55Z",
+      "side": 1,
+      "message": "Done, but why is this good practice? o.0",
+      "parentUuid": "606eff8a_4f8cbf8f",
       "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -172,6 +298,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5427ba19_3b1f14f5",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesTable.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-11T17:02:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "297874db_94039888",
+      "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0885b51b_b791c3a1",
@@ -185,6 +329,24 @@
       "writtenOn": "2023-05-10T21:22:04Z",
       "side": 1,
       "message": "This should go in its own component.",
+      "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bde838d8_aef4952b",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesTable.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-11T17:02:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0885b51b_b791c3a1",
       "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -206,6 +368,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "748a5eb9_8bc125e6",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesTable.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-11T17:02:55Z",
+      "side": 1,
+      "message": "Hm, so once we click the view to change from snapshot to timeline, we will use the metrics map \u003cstring, TestDateMetricData\u003e in which the string has the date to correspond to the correct date.",
+      "parentUuid": "0cd36c17_4de02ee2",
+      "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3719508a_dea14ca7",
@@ -219,6 +399,24 @@
       "writtenOn": "2023-05-10T21:22:04Z",
       "side": 1,
       "message": "Not 100% sure if this is valid TS, but what about \n```\nswitch(data.metric_type) {\n case MetricType.NUM_RUNS:\n   ...\n}\n```",
+      "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13a65de6_11ee27e4",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesTable.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-11T17:02:55Z",
+      "side": 1,
+      "message": "data.metric_type returns -\u003e \u0027NUM_RUNS\u0027(amongst other MetricType enums)\nMetricType.NUM_RUNS returns -\u003e {index of enum i.e [0,1,2,3]} \nThat\u0027s why I did toString and then converted the cases to the string value.",
+      "parentUuid": "3719508a_dea14ca7",
       "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -240,6 +438,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7068e8c_e65f4771",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesTable.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-11T17:02:55Z",
+      "side": 1,
+      "message": "Added an s for the two properties that involve time. This might be subject to change though since I don\u0027t know exactly what the backend api will return as of yet. I\u0027ll update it accordingly when it connects to the backend.",
+      "parentUuid": "5e4df1e7_8d3fafcc",
+      "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f7f116a_9552582c",
@@ -257,6 +473,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09a76c34_2fd14990",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesTable.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-11T17:02:55Z",
+      "side": 1,
+      "message": "Ooo good catch.",
+      "parentUuid": "8f7f116a_9552582c",
+      "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67dfd929_544010cc",
@@ -270,6 +504,30 @@
       "writtenOn": "2023-05-10T21:22:04Z",
       "side": 1,
       "message": "Why do we disable eslint here instead of passing the dep variables into useEffect?",
+      "range": {
+        "startLine": 74,
+        "startChar": 19,
+        "endLine": 74,
+        "endChar": 20
+      },
+      "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fce62e9b_90f75d83",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesTable.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-11T17:02:55Z",
+      "side": 1,
+      "message": "If you leave it empty, useEffect is only done during mount if you leave the dep variables blank. If you add the the dependency, it\u0027ll keep loading on every change. This lint check isn\u0027t really good imo.",
+      "parentUuid": "67dfd929_544010cc",
       "range": {
         "startLine": 74,
         "startChar": 19,
