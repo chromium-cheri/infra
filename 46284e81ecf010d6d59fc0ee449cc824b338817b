@@ -16,6 +16,24 @@
       "message": "Do we care about versioning this service? Noticed that originally we used api.v1 and now we don\u0027t have a version.",
       "revId": "46284e81ecf010d6d59fc0ee449cc824b338817b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8bdf413_8790e9cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-05-11T21:17:58Z",
+      "side": 1,
+      "message": "I think it\u0027s ok for now. The proto migration got rid of the v1. I may add it back later.",
+      "parentUuid": "45226809_9db3fca7",
+      "revId": "46284e81ecf010d6d59fc0ee449cc824b338817b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
