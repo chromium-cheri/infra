@@ -33,6 +33,24 @@
       "message": "enums need default value https://google.aip.dev/126, please add AUDIOBOX_JACKPLUGGER_UNSPECIFIED",
       "revId": "c522ed44568760b65cb1d3618eb012baf785fcfe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f0eb533_6826c063",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-05-11T06:48:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df6c2675_6c523032",
+      "revId": "c522ed44568760b65cb1d3618eb012baf785fcfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
