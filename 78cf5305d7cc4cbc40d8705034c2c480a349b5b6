@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6745367d_12748ab7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-05-11T01:18:43Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "78cf5305d7cc4cbc40d8705034c2c480a349b5b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a72b5610_3f87afbf",
@@ -86,6 +103,30 @@
       "side": 1,
       "message": "The purpose is to commentate first reboot right after of a provision/update, I don\u0027t feel we need to add a separate action just for \"first reboot\" as it doesn\u0027t hurt for more timeout in normal reboot in labstation repair.",
       "parentUuid": "9ae3ee37_8c03a295",
+      "range": {
+        "startLine": 234,
+        "startChar": 49,
+        "endLine": 234,
+        "endChar": 52
+      },
+      "revId": "78cf5305d7cc4cbc40d8705034c2c480a349b5b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52649008_e0b192e8",
+        "filename": "go/src/infra/cros/recovery/config/labstation_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-05-11T01:18:43Z",
+      "side": 1,
+      "message": "seem we safe but it is good to have data about boot time of the labstation to see if something strange is happening.",
+      "parentUuid": "2779bc4b_48e0230e",
       "range": {
         "startLine": 234,
         "startChar": 49,
