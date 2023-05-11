@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5e17d723_b5c1d5b6",
+        "filename": "go/src/infra/third_party/reclient/scripts/run-protoc",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-11T05:25:08Z",
+      "side": 1,
+      "message": "https://crrev.com/c/4520467 ?",
+      "parentUuid": "981cfd15_26c4bfa4",
+      "revId": "26e5cd0dc753cf86f7328ef9eb7734ef039ae7f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b46953ef_5ea7345f",
         "filename": "go/src/infra/third_party/reclient/scripts/run-protoc",
         "patchSetId": 7
@@ -79,6 +97,30 @@
       "side": 1,
       "message": "in env.py environment, we could use infra/go/bin/protoc-gen-go-* (installed by bootstrap), and probably these `go install` would be no-op?\n\nsiso may be built without env.py environment, so I prefer keeping them.",
       "parentUuid": "1c3a44c4_8b0e22bf",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 63
+      },
+      "revId": "26e5cd0dc753cf86f7328ef9eb7734ef039ae7f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2fa25d7_e02cb7bf",
+        "filename": "go/src/infra/third_party/reclient/scripts/run-protoc",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-11T05:25:08Z",
+      "side": 1,
+      "message": "I will be adding a dependency on these protos from siso, if that is the case then will these lines be necessary due to building outside of env.py environment?",
+      "parentUuid": "dc0620c6_b9f9ea4d",
       "range": {
         "startLine": 9,
         "startChar": 0,
