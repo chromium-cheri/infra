@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e622fc40_c74c0da7",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/bq_dlm_sync.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-05-11T22:08:36Z",
+      "side": 1,
+      "message": "Move this to third block. go/go-style/best-practices#import-order",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 30
+      },
+      "revId": "188f48367f3c8765da2be3a74341da85d23bbcc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b4cd82b_0e94d1d7",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/bq_dlm_sync.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-05-11T22:08:36Z",
+      "side": 1,
+      "message": "Does this type need to be exported?",
+      "revId": "188f48367f3c8765da2be3a74341da85d23bbcc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37bf6b35_3a592040",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/bq_dlm_sync.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-05-11T22:08:36Z",
+      "side": 1,
+      "message": "Is this for testing/debugging?",
+      "range": {
+        "startLine": 52,
+        "startChar": 13,
+        "endLine": 52,
+        "endChar": 33
+      },
+      "revId": "188f48367f3c8765da2be3a74341da85d23bbcc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e94845f9_323bb610",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/bq_dlm_sync.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-05-11T22:08:36Z",
+      "side": 1,
+      "message": "Is this for testing/debugging?",
+      "range": {
+        "startLine": 86,
+        "startChar": 13,
+        "endLine": 86,
+        "endChar": 38
+      },
+      "revId": "188f48367f3c8765da2be3a74341da85d23bbcc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
