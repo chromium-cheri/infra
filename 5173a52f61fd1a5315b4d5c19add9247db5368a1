@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66e0f6c5_2cacf4fc",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-11T05:56:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dc57aed_e47a0608",
+      "revId": "5173a52f61fd1a5315b4d5c19add9247db5368a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e875f8f_dc43da60",
@@ -49,6 +67,30 @@
       "writtenOn": "2023-05-11T05:32:39Z",
       "side": 1,
       "message": "This is not related to this CL, but does it need to write to disk after every step? \nHow about writing to disk after build?",
+      "range": {
+        "startLine": 324,
+        "startChar": 43,
+        "endLine": 324,
+        "endChar": 67
+      },
+      "revId": "5173a52f61fd1a5315b4d5c19add9247db5368a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8fe7f68_5b29d453",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-11T05:56:00Z",
+      "side": 1,
+      "message": "it may lost data when it crashed during build?",
+      "parentUuid": "0e875f8f_dc43da60",
       "range": {
         "startLine": 324,
         "startChar": 43,
