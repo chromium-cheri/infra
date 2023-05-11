@@ -16,6 +16,24 @@
       "message": "Actually, since the goal is to rate limit DUTs impacted by smart scheduling, do we consider use a ratio instead of particular pattern?",
       "revId": "f1c5c899b3279ff57dd0829b35eb2b70361c745e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ac49335_935a55bd",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-05-11T21:19:14Z",
+      "side": 1,
+      "message": "How would a ratio work? I think we want DUTs to consistently use the old logic or consistently use the new logic.\n\nThis means we\u0027re limited to model by model or by hostname.",
+      "parentUuid": "5af1e5de_a71194a0",
+      "revId": "f1c5c899b3279ff57dd0829b35eb2b70361c745e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
