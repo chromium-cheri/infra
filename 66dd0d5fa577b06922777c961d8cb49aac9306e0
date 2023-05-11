@@ -16,6 +16,23 @@
       "message": "Making the changes specified here: https://chromium-review.googlesource.com/c/infra/infra/+/4519197",
       "revId": "66dd0d5fa577b06922777c961d8cb49aac9306e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0e17830_c251e8dc",
+        "filename": "go/src/infra/vm_leaser/internal/frontend/frontend.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-05-11T19:05:07Z",
+      "side": 1,
+      "message": "Should we also add debug logging for the polling? It could have been useful when we were trying to troubleshoot the issue a few days ago.",
+      "revId": "66dd0d5fa577b06922777c961d8cb49aac9306e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
