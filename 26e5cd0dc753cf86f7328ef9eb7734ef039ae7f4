@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "981cfd15_26c4bfa4",
+        "filename": "go/src/infra/third_party/reclient/scripts/run-protoc",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-11T02:13:23Z",
+      "side": 1,
+      "message": "v1.30.0 is available?\nhttps://pkg.go.dev/google.golang.org/protobuf/cmd/protoc-gen-go",
+      "revId": "26e5cd0dc753cf86f7328ef9eb7734ef039ae7f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b46953ef_5ea7345f",
         "filename": "go/src/infra/third_party/reclient/scripts/run-protoc",
         "patchSetId": 7
@@ -38,6 +55,30 @@
       "side": 1,
       "message": "Then, should we also remove siso/scripts/install-protoc-gen-go? @ukai@google.com",
       "parentUuid": "b46953ef_5ea7345f",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 63
+      },
+      "revId": "26e5cd0dc753cf86f7328ef9eb7734ef039ae7f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc0620c6_b9f9ea4d",
+        "filename": "go/src/infra/third_party/reclient/scripts/run-protoc",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-11T02:13:23Z",
+      "side": 1,
+      "message": "in env.py environment, we could use infra/go/bin/protoc-gen-go-* (installed by bootstrap), and probably these `go install` would be no-op?\n\nsiso may be built without env.py environment, so I prefer keeping them.",
+      "parentUuid": "1c3a44c4_8b0e22bf",
       "range": {
         "startLine": 9,
         "startChar": 0,
