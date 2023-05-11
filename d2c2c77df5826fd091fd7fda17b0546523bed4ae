@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98cd22be_00a2742f",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/api/resources.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-11T21:11:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a544ca67_bb62cf8a",
+      "revId": "d2c2c77df5826fd091fd7fda17b0546523bed4ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca09fa11_713ab2fd",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-05-11T19:05:07Z",
       "side": 1,
       "message": "Nit: this could use fetchTestDateMetricData()[0]",
+      "revId": "d2c2c77df5826fd091fd7fda17b0546523bed4ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53dbdcd1_8f84aa62",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ComponentRow.test.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-11T21:11:55Z",
+      "side": 1,
+      "message": "Running into the same problem as before where I couldn\u0027t exactly create a Map Object with JSON so I\u0027m using the new initialized Map as a placeholder.",
+      "parentUuid": "ca09fa11_713ab2fd",
       "revId": "d2c2c77df5826fd091fd7fda17b0546523bed4ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "221c1a9d_dd4501e7",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ComponentRow.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-11T21:11:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9e89c81_194a22c8",
+      "revId": "d2c2c77df5826fd091fd7fda17b0546523bed4ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99dbf610_51b5eabc",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-05-11T19:05:07Z",
       "side": 1,
       "message": "metrics is a Map, not an object, so this should be ... .metrics.keys()",
+      "revId": "d2c2c77df5826fd091fd7fda17b0546523bed4ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "727bcfea_42ac64a9",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ComponentRow.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-11T21:11:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99dbf610_51b5eabc",
       "revId": "d2c2c77df5826fd091fd7fda17b0546523bed4ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff55695a_6ace0ab0",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ComponentRow.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-11T21:11:55Z",
+      "side": 1,
+      "message": "It\u0027s just for testing, so that we see this pop up as a data-testid property when it gets rendered.",
+      "parentUuid": "36467951_b012afbe",
+      "revId": "d2c2c77df5826fd091fd7fda17b0546523bed4ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e19e004_f38e5d89",
@@ -99,6 +189,24 @@
       "writtenOn": "2023-05-11T19:05:07Z",
       "side": 1,
       "message": "Maybe this can be called metricsCtx for clarity?",
+      "revId": "d2c2c77df5826fd091fd7fda17b0546523bed4ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccadfe91_89066706",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesTable.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-11T21:11:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e19e004_f38e5d89",
       "revId": "d2c2c77df5826fd091fd7fda17b0546523bed4ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

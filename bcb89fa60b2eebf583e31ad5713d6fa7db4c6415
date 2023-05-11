@@ -143,6 +143,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "69f48b68_5f81ec6e",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/api/resources.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-11T21:11:55Z",
+      "side": 1,
+      "message": "We technically don\u0027t need the variants yet, the variants will be used for when the dropdown portion table comes into play. So I was thinking of adding that in the next CL. \n\nCorrect me if I\u0027m wrong, but I wasn\u0027t able to recreate the Map\u003cString, TestMetricsArray\u003e in the \"Map\" form so I did it as an array. I then assumed that this would be what\u0027s passed through the API?",
+      "parentUuid": "a2f171b8_3f707aeb",
+      "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49515b74_5284d436",
         "filename": "go/src/infra/appengine/test-resources/frontend/src/api/resources.ts",
         "patchSetId": 8
@@ -477,6 +495,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5ed5e786_18e67161",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesTable.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-11T21:11:55Z",
+      "side": 1,
+      "message": "Hmm, didnt work. +data.metric_type returns NaN",
+      "parentUuid": "f6c01a08_7175ef1c",
+      "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e4df1e7_8d3fafcc",
         "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesTable.tsx",
         "patchSetId": 8
@@ -606,6 +642,30 @@
       "side": 1,
       "message": "Yes but if those variables do change (which they shouldn\u0027t), we\u0027d want to know about it, and adding them here would help.\n\nAlso having eslint-disables is unfavorable because if we do add a dep we want to reload on, eslint-disable makes it a little easier to miss adding it to the dep list.",
       "parentUuid": "fce62e9b_90f75d83",
+      "range": {
+        "startLine": 74,
+        "startChar": 19,
+        "endLine": 74,
+        "endChar": 20
+      },
+      "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83d61276_1a350e23",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesTable.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-11T21:11:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20a1e6c1_e58813ad",
       "range": {
         "startLine": 74,
         "startChar": 19,
