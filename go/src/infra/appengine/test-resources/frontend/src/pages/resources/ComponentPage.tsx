@@ -3,12 +3,13 @@
 // found in the LICENSE file.
 
 import ResourcesTable from '../../features/resources/ResourcesTable';
+import { MetricContextProvider } from '../../context/MetricContext';
 
 function ComponentPage() {
   return (
-    <div>
-      <ResourcesTable></ResourcesTable>
-    </div>
+    <MetricContextProvider>
+      <ResourcesTable/>
+    </MetricContextProvider>
   );
 }
 
