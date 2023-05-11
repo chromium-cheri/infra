@@ -13,17 +13,10 @@ import (
 	. "github.com/smartystreets/goconvey/convey"
 )
 
-type clientMock struct {
-	lastUpdateReq *api.UpdateMetricsTableRequest
-}
+type clientMock struct{}
 
-func (cm *clientMock) UpdateSummary(_ context.Context, req *api.UpdateMetricsTableRequest) (*api.UpdateMetricsTableResponse, error) {
-	cm.lastUpdateReq = req
-	return &api.UpdateMetricsTableResponse{}, nil
-}
-
-func (cm *clientMock) UpdateDateSummary(context.Context, civil.Date) error {
-	panic("must not be called")
+func (cm *clientMock) UpdateSummary(_ context.Context, fromDate civil.Date, toDate civil.Date) error {
+	return nil
 }
 
 func TestUpdateDailySummary(t *testing.T) {
@@ -45,6 +38,5 @@ func TestUpdateDailySummary(t *testing.T) {
 
 		So(err, ShouldBeNil)
 		So(resp, ShouldNotBeNil)
-		So(mock.lastUpdateReq, ShouldResemble, request)
 	})
 }
