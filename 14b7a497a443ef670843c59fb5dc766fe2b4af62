@@ -16,6 +16,23 @@
       "message": "please run test with Joseph before merge to avoid affect to the Flex devices.",
       "revId": "14b7a497a443ef670843c59fb5dc766fe2b4af62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f86d135_dede941d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1197299
+      },
+      "writtenOn": "2023-05-11T00:01:34Z",
+      "side": 1,
+      "message": "Both victus(aurora-borealis) and raven passed.\n\nhttps://ci.chromium.org/p/chromeos/builders/labpack_runner/labpack_builder-latest/b8781440262608688465\n\nhttps://ci.chromium.org/p/chromeos/builders/labpack_runner/labpack_builder-latest/b8781440261919524449",
+      "revId": "14b7a497a443ef670843c59fb5dc766fe2b4af62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
