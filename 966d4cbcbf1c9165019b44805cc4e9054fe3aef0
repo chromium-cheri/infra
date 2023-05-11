@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3019e8fb_51ff4767",
+        "filename": "go/src/infra/vm_leaser/internal/frontend/frontend.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-11T20:36:55Z",
+      "side": 1,
+      "message": "This check is actually not really useful. I believe grpc server will not call the method if the context has already expired.\n\nInstead it should be done after blocking operations, since the context may expire while they are running (and the blocking operations should unblock when this happens), e.g.:\n\n```\nerr \u003d createInstance(ctx, instancesClient, leaseID, expirationTime, r.GetHostReqs())\nif err !\u003d nil {\n  if ctx.Err() !\u003d nil {\n    return nil, status.Errorf(codes.DeadlineExceeded, \"when creating instance: %s\", ctx.Err())\n  }\n  return nil, status.Errorf(codes.Internal, \"failed to create instance: %s\", err)\n}\n```\n\nThat way clients will correctly see DEADLINE_EXCEEDED error on timeouts (instead INTERNAL).",
+      "range": {
+        "startLine": 66,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 2
+      },
+      "revId": "966d4cbcbf1c9165019b44805cc4e9054fe3aef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1727100_7dfb901d",
+        "filename": "go/src/infra/vm_leaser/internal/frontend/frontend.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-11T20:36:55Z",
+      "side": 1,
+      "message": "Canceled",
+      "range": {
+        "startLine": 118,
+        "startChar": 57,
+        "endLine": 118,
+        "endChar": 65
+      },
+      "revId": "966d4cbcbf1c9165019b44805cc4e9054fe3aef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b29411f_2deb02fb",
+        "filename": "go/src/infra/vm_leaser/internal/frontend/frontend.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-11T20:36:55Z",
+      "side": 1,
+      "message": "Canceled",
+      "range": {
+        "startLine": 128,
+        "startChar": 55,
+        "endLine": 128,
+        "endChar": 63
+      },
+      "revId": "966d4cbcbf1c9165019b44805cc4e9054fe3aef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24e45127_d36d7539",
+        "filename": "go/src/infra/vm_leaser/internal/frontend/frontend.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-11T20:36:55Z",
+      "side": 1,
+      "message": "InvalidArgument",
+      "range": {
+        "startLine": 135,
+        "startChar": 34,
+        "endLine": 135,
+        "endChar": 42
+      },
+      "revId": "966d4cbcbf1c9165019b44805cc4e9054fe3aef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
