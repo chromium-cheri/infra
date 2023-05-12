@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efa45bdd_2ab10033",
+        "filename": "go/src/infra/cmd/shivas/internal/experimental/import_os_nics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-05-12T23:39:27Z",
+      "side": 1,
+      "message": "I noticed a lot of hardcoded content in here, does this cli only needed as a short term solution SFO36?",
+      "revId": "202bb7bfaa48d88234d254dc524c3f37d84f5543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d56b51be_c96c3419",
+        "filename": "go/src/infra/cmd/shivas/internal/experimental/import_os_nics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-05-12T23:39:27Z",
+      "side": 1,
+      "message": "Do we expect user to prepare the file at current directory before shiva run? Should the file path take as CLI args?",
+      "revId": "202bb7bfaa48d88234d254dc524c3f37d84f5543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
