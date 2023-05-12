@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4ed7165c_73c37899",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-12T03:39:48Z",
+      "side": 1,
+      "message": "This screenshot doesn\u0027t show update().\nI took http://screen/53JCDDoDv5yfh9f",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 49
+      },
+      "revId": "a5948fd3b3503114df631b35591156a8dcfc9e96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "69167d5b_9361bb7a",
         "filename": "go/src/infra/build/siso/build/trace.go",
         "patchSetId": 1
