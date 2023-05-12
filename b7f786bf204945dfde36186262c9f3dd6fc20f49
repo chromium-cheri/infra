@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6221ca7_cbdf402c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_boot_exec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-05-12T23:59:22Z",
+      "side": 1,
+      "message": "Nit:reads",
+      "range": {
+        "startLine": 26,
+        "startChar": 18,
+        "endLine": 26,
+        "endChar": 22
+      },
+      "revId": "b7f786bf204945dfde36186262c9f3dd6fc20f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceb642cb_9054709f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_boot_exec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-05-12T23:59:22Z",
+      "side": 1,
+      "message": "Nit:required",
+      "range": {
+        "startLine": 28,
+        "startChar": 37,
+        "endLine": 28,
+        "endChar": 45
+      },
+      "revId": "b7f786bf204945dfde36186262c9f3dd6fc20f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62ca9dcd_b85dfe18",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_boot_exec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-05-12T23:59:22Z",
+      "side": 1,
+      "message": "Nit:required",
+      "range": {
+        "startLine": 29,
+        "startChar": 37,
+        "endLine": 29,
+        "endChar": 45
+      },
+      "revId": "b7f786bf204945dfde36186262c9f3dd6fc20f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c322351_549985e1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_boot_exec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-05-12T23:59:22Z",
+      "side": 1,
+      "message": "can delete this extra variable and pass the format string directly to fmt.sprintf",
+      "revId": "b7f786bf204945dfde36186262c9f3dd6fc20f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "661cd9f3_b4114bc9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_boot_exec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-05-12T23:59:22Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this block be before the publishBootId block? when both flags are set, publishBootId replaces the old boot id and this block becomes a no-op.",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 61,
+        "endChar": 11
+      },
+      "revId": "b7f786bf204945dfde36186262c9f3dd6fc20f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
