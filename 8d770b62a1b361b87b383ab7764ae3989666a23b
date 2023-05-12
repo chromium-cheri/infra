@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "904035f7_ec93e5d7",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/utils/monitor/monitor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-12T01:25:36Z",
+      "side": 1,
+      "message": "It looks like this has a flakey test (https://ci.chromium.org/ui/p/infra/builders/ci/infra-continuous-mac-10.13-64/41245/overview).\n\nYou may want to consider using a timer here instead of a bare time.Sleep; We have a luci library available for this purpose here: https://go.chromium.org/luci/common/clock\n\nThe benefit being that you can make your tests deterministic.",
+      "revId": "8d770b62a1b361b87b383ab7764ae3989666a23b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
