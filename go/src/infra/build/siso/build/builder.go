@@ -10,6 +10,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"hash/maphash"
 	"io"
 	"net/http"
 	"net/url"
@@ -38,6 +39,7 @@ import (
 	"infra/build/siso/o11y/pprof"
 	"infra/build/siso/o11y/trace"
 	"infra/build/siso/reapi"
+	"infra/build/siso/scandeps"
 	"infra/build/siso/sync/semaphore"
 	"infra/build/siso/toolsupport/gccutil"
 	"infra/build/siso/toolsupport/msvcutil"
@@ -148,6 +150,9 @@ type Builder struct {
 
 	preprocSema *semaphore.Semaphore
 
+	scanDepsSema *semaphore.Semaphore
+	scanDeps     *scandeps.ScanDeps
+
 	localSema *semaphore.Semaphore
 	localExec localexec.LocalExec
 
@@ -229,16 +234,26 @@ func New(ctx context.Context, graph Graph, opts Options) (*Builder, error) {
 		numCPU, maxThreads, stepLimit, localLimit, rewrapLimit, remoteLimit)
 	logger.Infof("tool_invocation_id: %s", opts.ID)
 
+	var scanDeps *scandeps.ScanDeps
+	if experiments.Enabled("scandeps", "") {
+		scanDeps = scandeps.New(opts.HashFS, graph.InputDeps(ctx))
+	}
+
 	return &Builder{
 		id:        opts.ID,
 		projectID: opts.ProjectID,
 		metadata:  opts.Metadata,
 
-		path:              opts.Path,
-		hashFS:            opts.HashFS,
+		path:   opts.Path,
+		hashFS: opts.HashFS,
+		argTab: symtab{
+			seed: maphash.MakeSeed(),
+		},
 		graph:             graph,
 		stepSema:          semaphore.New("step", stepLimit),
 		preprocSema:       semaphore.New("preproc", stepLimit),
+		scanDepsSema:      semaphore.New("scandeps", numCPU*4),
+		scanDeps:          scanDeps,
 		localSema:         semaphore.New("localexec", localLimit),
 		localExec:         le,
 		rewrapSema:        semaphore.New("rewrap", rewrapLimit),
