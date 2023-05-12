@@ -33,6 +33,24 @@
       "message": "Do we need the SWARMING_TASK_ID, too?",
       "revId": "1278fcc9c2d2650925fe44e4c61452f2a3beacaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "611bb66e_9298fa51",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/common/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-05-12T23:27:50Z",
+      "side": 1,
+      "message": "This part of code change actually has nothing to do with the caching request. I changed it just because I set the BUILD_BUCKET_ID from a higher level and we can use it here directly.\n\nFor this particular case, we just use bbid.",
+      "parentUuid": "3199834d_24c209a0",
+      "revId": "1278fcc9c2d2650925fe44e4c61452f2a3beacaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
