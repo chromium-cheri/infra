@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3fcf4ebf_265934ad",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_labels_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-05-12T22:50:25Z",
+      "side": 1,
+      "message": "I thin we need to trust to tooling. if we collected from the DUt then we should believe to that.\n\nwe can add comapre check and if that is different then we can collect this cases to be be sure if that is happening. maybe UFS has dat about that changes?",
+      "parentUuid": "f1c93e8e_4b74d9dc",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 2
+      },
+      "revId": "2ebcbdc11392451f381af93681ec7e8d933cb391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5b0b395e_809418d1",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_labels_execs.go",
         "patchSetId": 3
