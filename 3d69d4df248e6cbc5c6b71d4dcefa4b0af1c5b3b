@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d2cd11d_10add908",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-05-12T00:30:11Z",
+      "side": 1,
+      "message": "The impl is fine, but we might also want to get the clarification of the relationship between `errors` and `skipReason` for SKIP results from Seewai first.\n\nIf there is a chance that both fields can be populated for SKIP results, then we will need to consider their priorities.",
+      "range": {
+        "startLine": 155,
+        "startChar": 3,
+        "endLine": 155,
+        "endChar": 40
+      },
+      "revId": "3d69d4df248e6cbc5c6b71d4dcefa4b0af1c5b3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
