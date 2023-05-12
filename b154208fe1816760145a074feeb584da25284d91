@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19f8ad04_067f718f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-05-12T17:29:26Z",
+      "side": 1,
+      "message": "TODO: Manually test once the GPN index changes are in dev.",
+      "revId": "b154208fe1816760145a074feeb584da25284d91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2684f333_552f9b49",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/bq_dlm_sync.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-05-12T17:29:26Z",
+      "side": 1,
+      "message": "This can probably be parallelized, but is that something we should do at all?",
+      "revId": "b154208fe1816760145a074feeb584da25284d91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "650327b2_e478e3bc",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/bq_dlm_sync.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-05-12T17:29:26Z",
+      "side": 1,
+      "message": "Do I need to fetch the entire proto when I perform updates?",
+      "revId": "b154208fe1816760145a074feeb584da25284d91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

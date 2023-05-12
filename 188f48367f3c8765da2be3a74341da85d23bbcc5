@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a383e139_9f5c0a64",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/bq_dlm_sync.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-05-12T17:29:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e622fc40_c74c0da7",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 30
+      },
+      "revId": "188f48367f3c8765da2be3a74341da85d23bbcc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b4cd82b_0e94d1d7",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "032d7efd_1971297b",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/bq_dlm_sync.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-05-12T17:29:26Z",
+      "side": 1,
+      "message": "Nope, lower-cased the struct.",
+      "parentUuid": "4b4cd82b_0e94d1d7",
+      "revId": "188f48367f3c8765da2be3a74341da85d23bbcc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37bf6b35_3a592040",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-05-11T22:08:36Z",
       "side": 1,
       "message": "Is this for testing/debugging?",
+      "range": {
+        "startLine": 52,
+        "startChar": 13,
+        "endLine": 52,
+        "endChar": 33
+      },
+      "revId": "188f48367f3c8765da2be3a74341da85d23bbcc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "526b9b5d_a7cd6509",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/bq_dlm_sync.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-05-12T17:29:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37bf6b35_3a592040",
       "range": {
         "startLine": 52,
         "startChar": 13,
@@ -101,6 +167,30 @@
       "side": 1,
       "message": "Ah, this is still WIP but I accidentally submitted it with a previous CL. I\u0027ll remove these.",
       "parentUuid": "e94845f9_323bb610",
+      "range": {
+        "startLine": 86,
+        "startChar": 13,
+        "endLine": 86,
+        "endChar": 38
+      },
+      "revId": "188f48367f3c8765da2be3a74341da85d23bbcc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23562fe6_480fe94a",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/bq_dlm_sync.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-05-12T17:29:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1034e9f_0064374d",
       "range": {
         "startLine": 86,
         "startChar": 13,
