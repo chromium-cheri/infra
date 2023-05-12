@@ -4,6 +4,7 @@
 package monitor
 
 import (
+	"context"
 	"testing"
 	"time"
 
@@ -32,6 +33,9 @@ func TestMonitorShouldWork(t *testing.T) {
 
 	// Create a monitor
 	m := New()
+	ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
+	defer cancel()
+	m.ctx = ctx
 
 	// Observe the obj every 2 sec
 	m.Register(&r, time.Second*2)
@@ -54,6 +58,9 @@ func TestMonitorObserveMultipleShouldWork(t *testing.T) {
 
 	// Create a monitor
 	m := New()
+	ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
+	defer cancel()
+	m.ctx = ctx
 
 	// Observe the obj every 2 sec
 	m.Register(&r1, time.Second*2)
