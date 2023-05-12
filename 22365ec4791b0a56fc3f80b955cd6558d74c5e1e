@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34ba88c4_a8074289",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-05-12T21:48:36Z",
+      "side": 1,
+      "message": "I +1\u0027ed the CL. But I have some comments/suggestions:\n\n1. the file is long, and it seems it\u0027s not a generated file. Do we have to manually maintain it?\n2. What\u0027s the reason why it\u0027s long? just because we defined many steps? can we break it down, or reorganize them into different levels?\n3. when we make a change, is there a tool that can help to verify the change? like a linter to check if there\u0027s typo in the step name, etc.?",
+      "revId": "22365ec4791b0a56fc3f80b955cd6558d74c5e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
