@@ -1,4 +1,4 @@
-// Copyright 2019 The Chromium OS Authors. All rights reserved.
+// Copyright 2019 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -25,6 +25,11 @@ func boolCapabilitiesConverter(dims Dimensions, ls *inventory.SchedulableLabels)
 	}
 	if c.GetBluetooth() {
 		dims["label-bluetooth"] = []string{"True"}
+	}
+	if c.GetCbx() {
+		dims["label-cbx"] = []string{"True"}
+	} else {
+		dims["label-cbx"] = []string{"False"}
 	}
 	if c.GetDetachablebase() {
 		dims["label-detachablebase"] = []string{"True"}
@@ -59,6 +64,7 @@ func boolCapabilitiesReverter(ls *inventory.SchedulableLabels, d Dimensions) Dim
 	c := ls.Capabilities
 	d = assignLastBoolValueAndDropKey(d, c.Atrus, "label-atrus")
 	d = assignLastBoolValueAndDropKey(d, c.Bluetooth, "label-bluetooth")
+	d = assignLastBoolValueAndDropKey(d, c.Cbx, "label-cbx")
 	d = assignLastBoolValueAndDropKey(d, c.Detachablebase, "label-detachablebase")
 	d = assignLastBoolValueAndDropKey(d, c.Fingerprint, "label-fingerprint")
 	d = assignLastBoolValueAndDropKey(d, c.Flashrom, "label-flashrom")
