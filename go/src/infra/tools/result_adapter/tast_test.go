@@ -249,6 +249,9 @@ func TestTastConversions(t *testing.T) {
 						},
 					},
 				},
+				FailureReason: &pb.FailureReason{
+					PrimaryErrorMessage: "dummy skipped",
+				},
 				StartTime: timestamppb.New(parseTime("2021-07-26T18:53:33.983328614Z")),
 				Duration:  &duration.Duration{Seconds: 1},
 			})
