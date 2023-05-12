@@ -28,7 +28,7 @@ func makeAddShivasFlags(c *addDUT) flagmap {
 		// using a spec file.
 	}
 	if c.zone != "" {
-		// Do not pass the zone.
+		out["zone"] = []string{c.zone}
 	}
 	if c.rack != "" {
 		// Do nothing.
@@ -216,7 +216,7 @@ func registerAddShivasFlags(c *addDUT) {
 	c.Flags.StringVar(&c.newSpecsFile, "f", "", cmdhelp.DUTRegistrationFileText)
 
 	// Asset location fields
-	c.Flags.StringVar(&c.zone, "zone", site.DefaultZone, "Zone that the asset is in. "+cmdhelp.ZoneFilterHelpText)
+	c.Flags.StringVar(&c.zone, "zone", site.GetUFSZone(), "Zone that the asset is in. "+cmdhelp.ZoneFilterHelpText)
 	c.Flags.StringVar(&c.rack, "rack", "", "Rack that the asset is in.")
 
 	// DUT/MachineLSE common fields
