@@ -393,6 +393,9 @@ func RunPreProcessCLI(ctx context.Context, image *build_api.ContainerImageInfo, 
 	volumes := []string{}
 	volumes = append(volumes, fmt.Sprintf("%s:%s", credsFile, credsFile))
 
+	// TODO: fix this being test-finder dir.
+	volumes = append(volumes, fmt.Sprintf("%s:%s", preProcessDir, filepath.Join(CrosTestFinderRootDirInsideDocker, "cros-test-finder")))
+
 	d := &docker.Docker{
 		Name:               fmt.Sprintf(preProcessContainerNameTemplate, os.Getpid(), time.Now().Unix()),
 		RequestedImageName: p,
