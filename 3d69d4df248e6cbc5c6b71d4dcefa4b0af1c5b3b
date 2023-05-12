@@ -22,6 +22,30 @@
       },
       "revId": "3d69d4df248e6cbc5c6b71d4dcefa4b0af1c5b3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57458447_44087e43",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-05-12T00:33:22Z",
+      "side": 1,
+      "message": "I see. Let\u0027s wait for Seewai\u0027s clarification. Thanks",
+      "parentUuid": "8d2cd11d_10add908",
+      "range": {
+        "startLine": 155,
+        "startChar": 3,
+        "endLine": 155,
+        "endChar": 40
+      },
+      "revId": "3d69d4df248e6cbc5c6b71d4dcefa4b0af1c5b3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
