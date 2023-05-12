@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4d2ae55_30d19a2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2023-05-12T23:08:04Z",
+      "side": 1,
+      "message": "Does this CL include passing the environment variables to docker containers? I don\u0027t know any code about it. If it is automatic, please let me know. Thanks.",
+      "revId": "1278fcc9c2d2650925fe44e4c61452f2a3beacaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3199834d_24c209a0",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/common/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2023-05-12T23:08:04Z",
+      "side": 1,
+      "message": "Do we need the SWARMING_TASK_ID, too?",
+      "revId": "1278fcc9c2d2650925fe44e4c61452f2a3beacaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
