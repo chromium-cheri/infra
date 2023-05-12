@@ -25,6 +25,8 @@ message RunRequest {
   google.protobuf.Duration timeout = 4;
   // Run command in background.
   bool in_background = 5;
+  // SSH username to use. Leave unset to use default (root).
+  string ssh_username = 6;
 }
 
 // RunResult represents result of executed command.
@@ -118,14 +120,15 @@ message RPMOutlet {
 
 // Router devices
 message WifiRouterHost {
-  // Name name of router device e.g. "chromeos15-row99-rack33-host105-router".
-  string name = 1;
   // State of the device.
   enum State {
     UNSPECIFIED = 0;
     WORKING = 1;
     BROKEN = 2;
   }
+
+  // Name name of router device e.g. "chromeos15-row99-rack33-host105-router".
+  string name = 1;
   // The state of the wifi router.
   State state = 2;
   // The model of the router.
@@ -134,7 +137,100 @@ message WifiRouterHost {
   string board = 4;
   // RPMOutlet the router power connects to if it exists.
   RPMOutlet RPMOutlet = 5;
+
+  repeated APFeature features = 6;
+  APDeviceType device_type = 7;
+
+  oneof ap_controller_state {
+    OpenWrtAPControllerState openwrt_ap_controller_state = 8;
+    AsusWrtAPControllerState asuswrt_ap_controller_state = 9;
+  }
 }
+
+message OpenWrtAPControllerState {
+  OpenWrtImageBuildInfo device_build_info = 1;
+  OpenWrtTestAPConfig.ImageBuildProfileConfig config = 2;
+  string expected_image_uuid = 3;
+}
+
+message AsusWrtAPControllerState {
+  string asus_model = 1;
+}
+
+// TODO move this to go.chromium.org/chromiumos/config/proto/chromiumos/test/lab/api
+enum APFeature {
+  // AP features are not known.
+  AP_FEATURE_UNKNOWN = 0;
+
+  // AP feature was parsed from AP, but it did not match any known features.
+  AP_FEATURE_INVALID = 1;
+
+  // Wifi 1 (IEEE 802.11a) support.
+  AP_FEATURE_IEEE_802_11_A = 2;
+
+  // Wifi 2 (IEEE 802.11b) support.
+  AP_FEATURE_IEEE_802_11_B = 3;
+
+  // Wifi 3 (IEEE 802.11g) support.
+  AP_FEATURE_IEEE_802_11_G = 4;
+
+  // Wifi 4 (IEEE 802.11n) support.
+  AP_FEATURE_IEEE_802_11_N = 5;
+
+  // Wifi 5 (IEEE 802.11ac) support.
+  AP_FEATURE_IEEE_802_11_AC = 6;
+
+  // Wifi 6 (IEEE 802.11ax, 2.4GHz, 5GHz) support.
+  AP_FEATURE_IEEE_802_11_AX = 7;
+
+  // Wifi 6E (IEEE 802.11ax, 6GHz) support.
+  AP_FEATURE_IEEE_802_11_AX_E = 8;
+
+  // Wifi 7 (IEEE 802.11be) support.
+  AP_FEATURE_IEEE_802_11_BE = 9;
+}
+
+// The type of AP device this WifiRouter is, functionally speaking.
+// TODO move this to go.chromium.org/chromiumos/config/proto/chromiumos/test/lab/api
+enum APDeviceType {
+  // Default. AP type not yet determined.
+  AP_DEVICE_TYPE_UNKNOWN = 0;
+
+  // Attempted to identify device, but automatic identification failed.
+  AP_DEVICE_TYPE_INVALID = 1;
+
+  // Google Gale AP with a customized ChromeOS image specifically for wifi
+  // testing with Gales.
+  AP_DEVICE_TYPE_CHROMEOS_GALE = 2;
+
+  // AP using an OpenWrt OS image that has been customized for ChromeOS testing.
+  AP_DEVICE_TYPE_OPENWRT = 3;
+
+  // Retail ASUS device with AX support.
+  AP_DEVICE_TYPE_ASUSWRT = 4;
+
+  // Ubuntu-based Intel NUC device.
+  AP_DEVICE_TYPE_UBUNTU_INTEL_NUC = 5;
+}
+
+// TODO move this to go.chromium.org/chromiumos/config/proto/chromiumos/test/lab/api
+message OpenWrtImageBuildInfo {
+  string image_uuid = 1;
+  string image_build_profile = 2;
+  repeated APFeature ap_features = 3;
+}
+
+// TODO move this to go.chromium.org/chromiumos/config/proto/chromiumos/test/lab/api
+message OpenWrtTestAPConfig {
+  message ImageBuildProfileConfig {
+    string next_image_uuid = 1;
+    map<string, string> chromeos_release_version_to_image_uuid = 2;
+    repeated string next_image_verification_pool = 3;
+    map<string, string> uuid_to_image_filename = 4;
+  }
+  map<string, ImageBuildProfileConfig>  image_build_profile_to_config = 1;
+}
+
 
 // VersionRequest holds data for version service request.
 message VersionRequest {
