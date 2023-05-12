@@ -576,14 +576,14 @@ func (t *TraceStat) Avg() time.Duration {
 }
 
 func (s *traceStats) update(ctx context.Context, tc *trace.Context) {
-	s.mu.Lock()
-	defer s.mu.Unlock()
 	for _, span := range tc.Spans() {
+		s.mu.Lock()
 		ts, ok := s.s[span.Name]
 		if !ok {
 			ts = &TraceStat{Name: span.Name}
 			s.s[span.Name] = ts
 		}
+		s.mu.Unlock()
 		ts.update(span.Duration())
 	}
 }
