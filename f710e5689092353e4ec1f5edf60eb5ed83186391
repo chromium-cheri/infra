@@ -421,6 +421,30 @@
       },
       "revId": "f710e5689092353e4ec1f5edf60eb5ed83186391",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12224f25_553c7852",
+        "filename": "appengine/monorail/redirect/redirectissue.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-05-12T19:32:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd945d12_6c024036",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 0
+      },
+      "revId": "f710e5689092353e4ec1f5edf60eb5ed83186391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
