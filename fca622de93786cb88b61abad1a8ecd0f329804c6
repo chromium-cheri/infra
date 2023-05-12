@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96fe24fe_90e0caac",
+        "filename": "go/src/infra/cmd/shivas/internal/experimental/import_os_nics.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-05-12T09:30:52Z",
+      "side": 1,
+      "message": "\u003e S1011: should replace loop with `res \u003d append(res, tempRacks...)`\n\nPlease fix.",
+      "parentUuid": "1a28fd5a_20739dd2",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 0
+      },
+      "revId": "fca622de93786cb88b61abad1a8ecd0f329804c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fafc911_e8d381b7",
+        "filename": "go/src/infra/cmd/shivas/internal/experimental/import_os_nics.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-05-12T09:30:52Z",
+      "side": 1,
+      "message": "\u003e SA5001: should check returned error before deferring f.Close()\n\nPlease fix.",
+      "parentUuid": "e79dec43_b5f22805",
+      "range": {
+        "startLine": 315,
+        "startChar": 0,
+        "endLine": 315,
+        "endChar": 0
+      },
+      "revId": "fca622de93786cb88b61abad1a8ecd0f329804c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
