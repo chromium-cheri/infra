@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69167d5b_9361bb7a",
+        "filename": "go/src/infra/build/siso/build/trace.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-12T03:22:24Z",
+      "side": 1,
+      "message": "Safe to update tracestat outside of mutex for tracestats?",
+      "range": {
+        "startLine": 587,
+        "startChar": 2,
+        "endLine": 587,
+        "endChar": 28
+      },
+      "revId": "a5948fd3b3503114df631b35591156a8dcfc9e96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
