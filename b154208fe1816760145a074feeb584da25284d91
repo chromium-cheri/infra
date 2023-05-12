@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ccc4fd1a_af576b64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-05-12T21:22:05Z",
+      "side": 1,
+      "message": "Cannot check until machines table is reindexed. Resolving for now.",
+      "parentUuid": "b2d843fc_ca8a3823",
+      "revId": "b154208fe1816760145a074feeb584da25284d91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2684f333_552f9b49",
         "filename": "go/src/infra/unifiedfleet/app/dumper/bq_dlm_sync.go",
         "patchSetId": 5
