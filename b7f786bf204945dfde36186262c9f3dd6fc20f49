@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "724a6795_4b7f6ce0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_boot_exec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-05-13T00:09:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6221ca7_cbdf402c",
+      "range": {
+        "startLine": 26,
+        "startChar": 18,
+        "endLine": 26,
+        "endChar": 22
+      },
+      "revId": "b7f786bf204945dfde36186262c9f3dd6fc20f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ceb642cb_9054709f",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-12T23:59:22Z",
       "side": 1,
       "message": "Nit:required",
+      "range": {
+        "startLine": 28,
+        "startChar": 37,
+        "endLine": 28,
+        "endChar": 45
+      },
+      "revId": "b7f786bf204945dfde36186262c9f3dd6fc20f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4edf9248_c6e96111",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_boot_exec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-05-13T00:09:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ceb642cb_9054709f",
       "range": {
         "startLine": 28,
         "startChar": 37,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef330613_4e97d637",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_boot_exec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-05-13T00:09:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62ca9dcd_b85dfe18",
+      "range": {
+        "startLine": 29,
+        "startChar": 37,
+        "endLine": 29,
+        "endChar": 45
+      },
+      "revId": "b7f786bf204945dfde36186262c9f3dd6fc20f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c322351_549985e1",
@@ -87,6 +159,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e155e91c_edb44204",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_boot_exec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-05-13T00:09:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c322351_549985e1",
+      "revId": "b7f786bf204945dfde36186262c9f3dd6fc20f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "661cd9f3_b4114bc9",
@@ -100,6 +190,30 @@
       "writtenOn": "2023-05-12T23:59:22Z",
       "side": 1,
       "message": "Shouldn\u0027t this block be before the publishBootId block? when both flags are set, publishBootId replaces the old boot id and this block becomes a no-op.",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 61,
+        "endChar": 11
+      },
+      "revId": "b7f786bf204945dfde36186262c9f3dd6fc20f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "605e7d8b_1ceb346f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_boot_exec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-05-13T00:09:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "661cd9f3_b4114bc9",
       "range": {
         "startLine": 51,
         "startChar": 1,
