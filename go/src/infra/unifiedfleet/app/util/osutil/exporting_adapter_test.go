@@ -436,6 +436,7 @@ common {
 			atrus: true
 			bluetooth: true
 			carrier: CARRIER_ATT
+			cbx: false
 			detachablebase: true
 			fingerprint: true
 			gpu_family: "test_gpu"
