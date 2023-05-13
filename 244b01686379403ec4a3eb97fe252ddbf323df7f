@@ -33,6 +33,24 @@
       "message": "I think this is a special case where we need to specifically give a False label instead of no label when the value from UFS is false, as they mentioned in last meeting there will be some inverted scheduling needs, e.g. run only on non-X DUTs.",
       "revId": "244b01686379403ec4a3eb97fe252ddbf323df7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a321c54_d0d68a83",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/capabilities.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-05-13T00:41:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c0f2b07_caf0d11c",
+      "revId": "244b01686379403ec4a3eb97fe252ddbf323df7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
