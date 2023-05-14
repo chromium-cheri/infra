@@ -32,16 +32,17 @@ var (
 	rpcACL = rpcacl.Map{
 		"/discovery.Discovery/*":                   rpcacl.All,
 		"/test_resources.Stats/UpdateMetricsTable": dataOwnersGroup,
+		"/test_resources.Stats/FetchTestMetrics":   rpcacl.All,
 	}
 )
 
 type Client interface {
 	UpdateSummary(context.Context, *api.UpdateMetricsTableRequest) (*api.UpdateMetricsTableResponse, error)
 	UpdateDateSummary(context.Context, civil.Date) error
+	FetchMetrics(ctx context.Context, req *api.FetchTestMetricsRequest) (*api.FetchTestMetricsResponse, error)
 }
 
 func main() {
-
 	modules := []module.Module{
 		cron.NewModuleFromFlags(),
 	}
@@ -95,14 +96,19 @@ func updateDailySummary(ctx context.Context) error {
 }
 
 func setupClient(srv *server.Server) (*testmetrics.Client, error) {
+	project := srv.Options.CloudProject
+	if project == "" {
+		project = "chrome-resources-staging"
+	}
 	bqClient, err := bigquery.NewClient(srv.Context, srv.Options.CloudProject)
 	if err != nil {
 		return nil, err
 	}
 	var client = &testmetrics.Client{
-		BqClient: bqClient,
+		BqClient:  bqClient,
+		ProjectId: srv.Options.CloudProject,
 	}
-	err = client.Init(srv.Options.CloudProject)
+	err = client.Init()
 	if err != nil {
 		return nil, err
 	}
@@ -130,5 +136,9 @@ func (s *testResourcesServer) FetchDirectoryMetrics(ctx context.Context, req *ap
 }
 
 func (s *testResourcesServer) FetchTestMetrics(ctx context.Context, req *api.FetchTestMetricsRequest) (*api.FetchTestMetricsResponse, error) {
-	panic("Endpoint has not been implemented yet")
+	resp, err := s.Client.FetchMetrics(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+	return resp, nil
 }
