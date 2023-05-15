@@ -5,23 +5,10 @@
 """Sets up and starts a Swarming bot."""
 
 import os
-import re
-import sys
-import time
 
 import requests
 
 from .util import rmtree
-
-
-def is_staging(hostname):
-  return hostname.startswith('swarm-staging-')
-
-
-def is_internal(hostname):
-  return (
-      hostname.startswith('swarm-cros-') or
-      re.match(r'^swarm[0-9]+-c7$', hostname))
 
 
 def get_access_token():
@@ -33,18 +20,11 @@ def get_access_token():
   return r.json()['access_token']
 
 
-def start(hostname, root_dir):
-  while 'docker' in hostname:
-    time.sleep(300)  # docker bots are initialized via puppet
-
+def start(root_dir):
   host_url = 'https://chromium-swarm.appspot.com'
-  if is_staging(hostname):
-    host_url = 'https://chromium-swarm-dev.appspot.com'
-  elif is_internal(hostname):
-    host_url = 'https://chrome-swarming.appspot.com'
 
   # Kill previous known bot location.
-  if sys.platform != 'win32' and os.path.isdir('/b/swarm_slave'):
+  if os.path.isdir('/b/swarm_slave'):
     rmtree('/b/swarm_slave', ignore_errors=True)
 
   bot_root = os.path.join(root_dir, 'swarming')
@@ -67,11 +47,7 @@ def start(hostname, root_dir):
   # with infra_python virtual environment. We don't want this environment
   # leaking into the Swarming. Also it doesn't have win32 packages needed by
   # Swarming (they are present in depot_tools python).
-  python = sys.executable
-  if sys.platform.startswith('linux'):
-    python = '/usr/bin/python'
-  elif sys.platform.startswith('win'):
-    python = 'c:\\setup\\depot_tools\\python.bat'
+  python = '/usr/bin/python'
 
   os.environ['SWARMING_EXTERNAL_BOT_SETUP'] = '1'
   os.execv(python, [python, zip_file])
