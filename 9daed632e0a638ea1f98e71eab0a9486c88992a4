@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "739ae34f_8588251c",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-05-15T23:20:17Z",
+      "side": 1,
+      "message": "The cproto generated code does this already, but we have capitalized names here but lower case in the table so some extra conversion needs to occur. I cleaned this up a bit though and added a comment",
+      "parentUuid": "c9a76794_9c4eed71",
+      "revId": "9daed632e0a638ea1f98e71eab0a9486c88992a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bed7d27c_0b6d97f7",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-05-15T22:47:57Z",
       "side": 1,
       "message": "We still need this even through the query itself has dates, page_size and page?",
+      "range": {
+        "startLine": 91,
+        "startChar": 1,
+        "endLine": 95,
+        "endChar": 2
+      },
+      "revId": "9daed632e0a638ea1f98e71eab0a9486c88992a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10d7ca42_55aad426",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-05-15T23:20:17Z",
+      "side": 1,
+      "message": "The dates/page_size/page in the query above are still parameters so this is where they get set. The metric names however can\u0027t be passed in as parameters since they select a variable number which would normally be sanitized out by use of parameters",
+      "parentUuid": "bed7d27c_0b6d97f7",
       "range": {
         "startLine": 91,
         "startChar": 1,
@@ -66,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "040fc208_0d4611a2",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-05-15T23:20:17Z",
+      "side": 1,
+      "message": "I pulled this from a snippet of weetbix code and had the same thought, but I actually prefer it this way. Since go doesn\u0027t have named parameters it\u0027s easier to read this way and you know what true means (and it compiles to the same thing)",
+      "parentUuid": "af018699_9d09cb27",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 144,
+        "endChar": 18
+      },
+      "revId": "9daed632e0a638ea1f98e71eab0a9486c88992a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "efbc0c3e_6d4a825c",
         "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/client.go",
         "patchSetId": 7
@@ -77,6 +143,30 @@
       "writtenOn": "2023-05-15T22:47:57Z",
       "side": 1,
       "message": "maybe change all the variant related rows/variables to variantRows/variantRowSchema for clarity?",
+      "range": {
+        "startLine": 153,
+        "startChar": 2,
+        "endLine": 154,
+        "endChar": 28
+      },
+      "revId": "9daed632e0a638ea1f98e71eab0a9486c88992a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5896acd_582049e6",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-05-15T23:20:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efbc0c3e_6d4a825c",
       "range": {
         "startLine": 153,
         "startChar": 2,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1c54dc3_8bb3dd9a",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/row_loader.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-05-15T23:20:17Z",
+      "side": 1,
+      "message": "Not quite. Updated to make this more clear. The metric type naming convention doesn\u0027t match with sql naming convention and so need to be converted with .ToLower()",
+      "parentUuid": "92277963_2204a71b",
+      "range": {
+        "startLine": 185,
+        "startChar": 2,
+        "endLine": 185,
+        "endChar": 9
+      },
+      "revId": "9daed632e0a638ea1f98e71eab0a9486c88992a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c52ef732_ebb88a0c",
@@ -133,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5234f94_ebe71c27",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/row_loader.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-05-15T23:20:17Z",
+      "side": 1,
+      "message": "reportError checks if err is set already before setting",
+      "parentUuid": "c52ef732_ebb88a0c",
+      "range": {
+        "startLine": 189,
+        "startChar": 3,
+        "endLine": 189,
+        "endChar": 59
+      },
+      "revId": "9daed632e0a638ea1f98e71eab0a9486c88992a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d12b493_46c1d0b8",
@@ -146,6 +284,30 @@
       "writtenOn": "2023-05-15T22:47:57Z",
       "side": 1,
       "message": "Don\u0027t really understand this, why don\u0027t we just access the err property in rowLoader directly? Why do we need setters and getters.",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 0
+      },
+      "revId": "9daed632e0a638ea1f98e71eab0a9486c88992a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f64ffd1d_b152806e",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/row_loader.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-05-15T23:20:17Z",
+      "side": 1,
+      "message": "I\u0027m largely adapting the design from weetbix: https://crsrc.org/i/go/src/go.chromium.org/luci/analysis/internal/analysis/row_loader.go\nThe main reason to do it this way is to avoid excessive err checking and just do it at the end. Also for me it\u0027s helpful to not end on the first err so I can see what happens when it keeps going",
+      "parentUuid": "6d12b493_46c1d0b8",
       "range": {
         "startLine": 207,
         "startChar": 0,
