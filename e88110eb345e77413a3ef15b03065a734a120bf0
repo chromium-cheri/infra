@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4253272_cfa5bf85",
+        "filename": "appengine/monorail/redirect/templates/redirect.html",
+        "patchSetId": 13
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2023-05-15T20:35:12Z",
+      "side": 1,
+      "message": "I am confused by this line. Where are `base_url` and `tojson` defined?",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 35
+      },
+      "revId": "e88110eb345e77413a3ef15b03065a734a120bf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
