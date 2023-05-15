@@ -22,6 +22,30 @@
       },
       "revId": "4cc2cae17472660cc0c025d060e9d4c9ebe455e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba354edd_448798fe",
+        "filename": "go/src/infra/build/siso/build/run_reproxy.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-15T08:12:22Z",
+      "side": 1,
+      "message": "I think so, reproxy is capable of returning scanned deps (see https://docs.google.com/document/d/13CiMzM4cEzou1n764_9ozIzRiZgcQIy5Tc70QgemwEI/edit?disco\u003dAAAAs9cEO6Y) and so we should also save the returned deps in local cache.\n\nI have updated the comment to something to make this clear, since there is nothing here that actually handles the deps that reproxy returns right now.",
+      "parentUuid": "8579ae19_4001ebdf",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 47
+      },
+      "revId": "4cc2cae17472660cc0c025d060e9d4c9ebe455e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
