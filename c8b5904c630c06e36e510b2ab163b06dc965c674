@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bd452dd_67d125c2",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-05-15T06:21:47Z",
+      "side": 1,
+      "message": "I\u0027m not sure what this error means.\nCould you elaborate more?",
+      "range": {
+        "startLine": 92,
+        "startChar": 15,
+        "endLine": 92,
+        "endChar": 51
+      },
+      "revId": "c8b5904c630c06e36e510b2ab163b06dc965c674",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37153a5c_27107351",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-05-15T06:21:47Z",
+      "side": 1,
+      "message": "t.Parallel?",
+      "revId": "c8b5904c630c06e36e510b2ab163b06dc965c674",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
