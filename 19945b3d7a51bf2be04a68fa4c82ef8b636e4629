@@ -52,6 +52,24 @@
       "parentUuid": "33eb0c66_fdd13278",
       "revId": "19945b3d7a51bf2be04a68fa4c82ef8b636e4629",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ea77bc9_36616e05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-05-15T22:36:44Z",
+      "side": 1,
+      "message": "I called it metrics name in my last response but metric type is what I meant. Pretty sure it\u0027s just that it won\u0027t show default values (0 in this case)",
+      "parentUuid": "5b3613f1_50d5907b",
+      "revId": "19945b3d7a51bf2be04a68fa4c82ef8b636e4629",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
