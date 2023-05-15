@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39b4f9be_ad768bc8",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.test.tsx",
+        "patchSetId": 15
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-15T19:24:55Z",
+      "side": 1,
+      "message": "True. I guess I lost sight of the big picture. Your original way was better.",
+      "parentUuid": "0ffb4080_f1cf8706",
+      "revId": "76af8cf8ca05f63914617c70aef1c9c63eed46f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1ef6ef8_d1743b2d",
