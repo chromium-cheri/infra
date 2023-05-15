@@ -16,6 +16,24 @@
       "message": "@vadimsh when I run this locally with \n`CGO_ENABLED\u003d0 go run . generate_indicators -date\u003d2023-01-01`\n(after doing `luci-auth login -scopes \"https://www.googleapis.com/auth/cloud-platform https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/gerritcodereview\"`)\n\nI get `set status: FAILURE: OAuth client is not configured, can\u0027t use interactive login`\n\nAny advice?",
       "revId": "f59cfb0140a98e5b90ea62d8931df91af5dbd07d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48f35648_c97fa7be",
+        "filename": "go/src/infra/cr_builder_health/generate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-15T18:20:09Z",
+      "side": 1,
+      "message": "Either this https://source.chromium.org/search?q\u003dchromeinfra.SetDefaultAuthOptions%20lang:go\u0026ss\u003dchromium\n\nOr even better, run it as `luci-auth context -- go run ...` (then there\u0027s no need to use SetDefaultAuthOptions, this choice is already done in luci-auth context). \n\n`luci-auth context` creates an environment similar to the one on bots.\n\nNote that if you use the first approach, the list of scopes to `luci-auth login` must be identical to the auth.Options.Scopes list.",
+      "parentUuid": "fcec423f_bc9085aa",
+      "revId": "f59cfb0140a98e5b90ea62d8931df91af5dbd07d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
