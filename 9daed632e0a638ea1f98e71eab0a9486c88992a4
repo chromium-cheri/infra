@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9a76794_9c4eed71",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-15T22:47:57Z",
+      "side": 1,
+      "message": "For our current API with have the MetricType.RUN_NUMS \u003d {INDEX}. would it be better to just have it map MetricType.NUM_RUNS -\u003e \u0027NUM_RUNS\u0027 and same thing for everything else. Then we wouldn\u0027t have to convert from enum_val to the string value",
+      "revId": "9daed632e0a638ea1f98e71eab0a9486c88992a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bed7d27c_0b6d97f7",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-15T22:47:57Z",
+      "side": 1,
+      "message": "We still need this even through the query itself has dates, page_size and page?",
+      "range": {
+        "startLine": 91,
+        "startChar": 1,
+        "endLine": 95,
+        "endChar": 2
+      },
+      "revId": "9daed632e0a638ea1f98e71eab0a9486c88992a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af018699_9d09cb27",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-15T22:47:57Z",
+      "side": 1,
+      "message": "This variable is only used once, I think we can just use true in valueWithType",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 144,
+        "endChar": 18
+      },
+      "revId": "9daed632e0a638ea1f98e71eab0a9486c88992a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efbc0c3e_6d4a825c",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-15T22:47:57Z",
+      "side": 1,
+      "message": "maybe change all the variant related rows/variables to variantRows/variantRowSchema for clarity?",
+      "range": {
+        "startLine": 153,
+        "startChar": 2,
+        "endLine": 154,
+        "endChar": 28
+      },
+      "revId": "9daed632e0a638ea1f98e71eab0a9486c88992a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92277963_2204a71b",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/row_loader.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-15T22:47:57Z",
+      "side": 1,
+      "message": "This is supposed to represent the MetricValue right? I think we should call it something of that sort rather than sqlName",
+      "range": {
+        "startLine": 185,
+        "startChar": 2,
+        "endLine": 185,
+        "endChar": 9
+      },
+      "revId": "9daed632e0a638ea1f98e71eab0a9486c88992a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c52ef732_ebb88a0c",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/row_loader.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-15T22:47:57Z",
+      "side": 1,
+      "message": "If there were other errors that arise, wouldn\u0027t it replace the current error? If the purpose of reportError was to keep the first error this wouldn\u0027t work.",
+      "range": {
+        "startLine": 189,
+        "startChar": 3,
+        "endLine": 189,
+        "endChar": 59
+      },
+      "revId": "9daed632e0a638ea1f98e71eab0a9486c88992a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d12b493_46c1d0b8",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/row_loader.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-15T22:47:57Z",
+      "side": 1,
+      "message": "Don\u0027t really understand this, why don\u0027t we just access the err property in rowLoader directly? Why do we need setters and getters.",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 0
+      },
+      "revId": "9daed632e0a638ea1f98e71eab0a9486c88992a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
