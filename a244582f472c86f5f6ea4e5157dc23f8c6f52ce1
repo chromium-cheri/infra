@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0edf26f_c1fd8c83",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/site/site.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-05-15T20:19:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "973d94e9_48efc6b7",
+      "revId": "a244582f472c86f5f6ea4e5157dc23f8c6f52ce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74b59763_33b45e5c",
@@ -65,6 +83,24 @@
       "writtenOn": "2023-05-15T13:53:10Z",
       "side": 1,
       "message": "nit: go comments should be sentences, please add a period",
+      "revId": "a244582f472c86f5f6ea4e5157dc23f8c6f52ce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "423de1db_c44c2fed",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/site/site.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-05-15T20:19:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74b59763_33b45e5c",
       "revId": "a244582f472c86f5f6ea4e5157dc23f8c6f52ce1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88be1dc5_5e75c4ff",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/site/site.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-05-15T20:19:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ccb1601_1b984670",
+      "revId": "a244582f472c86f5f6ea4e5157dc23f8c6f52ce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d8630cb_d740caa6",
@@ -99,6 +153,24 @@
       "writtenOn": "2023-05-15T13:53:10Z",
       "side": 1,
       "message": "nit- the current consts that tell you \"what env variable to look for\" all end in `Env`, lets rename `ServiceAccountKeyPathEnv` for consistency",
+      "revId": "a244582f472c86f5f6ea4e5157dc23f8c6f52ce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a525a10_3f85827a",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/site/site.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-05-15T20:19:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d8630cb_d740caa6",
       "revId": "a244582f472c86f5f6ea4e5157dc23f8c6f52ce1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
