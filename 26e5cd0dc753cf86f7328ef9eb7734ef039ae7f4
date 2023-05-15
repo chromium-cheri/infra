@@ -147,6 +147,30 @@
       },
       "revId": "26e5cd0dc753cf86f7328ef9eb7734ef039ae7f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2762bab2_be0b609b",
+        "filename": "go/src/infra/third_party/reclient/scripts/run-protoc",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-15T03:13:16Z",
+      "side": 1,
+      "message": "Closing thread due to above reasons.\n\nSiso will be using these protos and may be built outside of env.py environment. Pre-built pb.go files exist both here and in siso https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/build/siso/o11y/pprof/proto/profile.pb.go?q\u003df:pb.go\u0026ss\u003dchromium%2Finfra%2Finfra:go%2Fsrc%2Finfra%2Fbuild%2Fsiso%2F for consistency.",
+      "parentUuid": "c2fa25d7_e02cb7bf",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 63
+      },
+      "revId": "26e5cd0dc753cf86f7328ef9eb7734ef039ae7f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
