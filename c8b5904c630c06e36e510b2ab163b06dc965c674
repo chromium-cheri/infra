@@ -122,6 +122,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "29c82301_53c1b0c3",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-05-15T07:33:22Z",
+      "side": 1,
+      "message": "I think this error is still not understandable.\nI don\u0027t see much similarity between\n```\nErrSubTree indicates to set an entry in subtree.\n```\nand\n```\nsubtree is a precomputed tree, so we can\u0027t change anything under the subtree, but it tried to set an enty in the subtree.\n```\n.",
+      "parentUuid": "7b89d789_c9730263",
+      "range": {
+        "startLine": 92,
+        "startChar": 15,
+        "endLine": 92,
+        "endChar": 51
+      },
+      "revId": "c8b5904c630c06e36e510b2ab163b06dc965c674",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9be3723e_9ec93563",
         "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree.go",
         "patchSetId": 1
