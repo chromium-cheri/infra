@@ -16,6 +16,24 @@
       "message": "Should we write test cases for when the request isnt valid? Like when UpdateSummary fails and when ParseDate fails?",
       "revId": "3207aafee96dcec2af99404beaf2b9e31aecfd85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26f113c1_7f6672a7",
+        "filename": "go/src/infra/appengine/test-resources/main_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-05-15T16:16:23Z",
+      "side": 1,
+      "message": "Yeah good suggestion",
+      "parentUuid": "84b6141b_f05257cd",
+      "revId": "3207aafee96dcec2af99404beaf2b9e31aecfd85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
