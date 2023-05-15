@@ -159,6 +159,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2588d887_3023671c",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/api/resources.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-15T19:03:07Z",
+      "side": 1,
+      "message": "Changed the JSON so that it correctly reflects a map and I removed Variants from this cl.",
+      "parentUuid": "69f48b68_5f81ec6e",
+      "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49515b74_5284d436",
@@ -507,6 +525,24 @@
       "side": 1,
       "message": "Hmm, didnt work. +data.metric_type returns NaN",
       "parentUuid": "f6c01a08_7175ef1c",
+      "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd2ccdc4_8fa320b5",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesTable.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-15T19:03:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ed5e786_18e67161",
       "revId": "bcb89fa60b2eebf583e31ad5713d6fa7db4c6415",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

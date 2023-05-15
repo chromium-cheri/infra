@@ -16,6 +16,24 @@
       "message": "What\u0027s this?",
       "revId": "f43c4284732b3e3817f01a8001dbb5047b9fd11c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0881aab3_d655259c",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-15T19:03:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b235f8f3_d921c4c6",
+      "revId": "f43c4284732b3e3817f01a8001dbb5047b9fd11c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

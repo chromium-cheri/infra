@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb8f8b9f_1dcb170a",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/api/resources.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-15T19:03:07Z",
+      "side": 1,
+      "message": "Removed variants and implemented the changes above. I had to change it up a bit and create an auxiliary map.",
+      "parentUuid": "432fb0c6_27f8f65e",
+      "revId": "b7537accfd15c06b70b64b39c20384220cc281ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05eafa0f_a5bed7d5",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d0e5433_171784df",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.test.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-15T19:03:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05eafa0f_a5bed7d5",
+      "revId": "b7537accfd15c06b70b64b39c20384220cc281ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "193438a8_8e10a03e",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-05-15T17:20:44Z",
       "side": 1,
       "message": "Still named ComponentRow here.",
+      "revId": "b7537accfd15c06b70b64b39c20384220cc281ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d59a621_11166a23",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-15T19:03:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "193438a8_8e10a03e",
       "revId": "b7537accfd15c06b70b64b39c20384220cc281ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
