@@ -16,6 +16,24 @@
       "message": "Is it possible to see the returned response? A sample of it.",
       "revId": "19945b3d7a51bf2be04a68fa4c82ef8b636e4629",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33eb0c66_fdd13278",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-05-15T19:49:46Z",
+      "side": 1,
+      "message": "Request\n```\n{\n    \"component\": \"blink\",\n    \"period\": 0,\n    \"dates\": [\n        \"2023-03-13\"\n    ],\n    \"metrics\": [\n        0\n    ],\n    \"page_size\": 10\n}\n```\nReturns the following. I\u0027m pretty sure the missing pieces are because rpcexplorer doesn\u0027t show default values (metrics name does appear when set to another value)\n```\n{\n    \"tests\": [\n        {\n            \"testId\": \"presubmit:chromium-review.googlesource.com/chromium/src:ash/webui/camera_app_ui/CheckChangeOnCommit\",\n            \"metrics\": {\n                \"2023-03-13\": {\n                    \"data\": [\n                        {},\n                        {\n                            \"metricValue\": 1\n                        }\n                    ]\n                }\n            },\n            \"variants\": [\n                {\n                    \"metrics\": {\n                        \"2023-03-13\": {\n                            \"data\": [\n                                {},\n                                {\n                                    \"metricValue\": 1\n                                }\n                            ]\n                        }\n                    }\n                }\n            ]\n        },\n... removed for brevity...\n        {\n            \"testId\": \"ninja://third_party/blink/renderer/platform:blink_platform_unittests/BidiResolver.BidiCharacterTest_txt\",\n            \"testName\": \"BidiResolver.BidiCharacterTest_txt\",\n            \"metrics\": {\n                \"2023-03-13\": {\n                    \"data\": [\n                        {},\n                        {\n                            \"metricValue\": 5633\n                        }\n                    ]\n                }\n            },\n            \"variants\": [\n                {\n                    \"suite\": \"blink_platform_unittests\",\n                    \"builder\": \"fuchsia-x64-rel\",\n                    \"metrics\": {\n                        \"2023-03-13\": {\n                            \"data\": [\n                                {},\n                                {\n                                    \"metricValue\": 12\n                                }\n                            ]\n                        }\n                    }\n                },\n... removed for brevity ...\n                {\n                    \"suite\": \"blink_platform_unittests\",\n                    \"builder\": \"fuchsia-arm64-rel\",\n                    \"metrics\": {\n                        \"2023-03-13\": {\n                            \"data\": [\n                                {},\n                                {\n                                    \"metricValue\": 490\n                                }\n                            ]\n                        }\n                    }\n                },\n... removed for brevity ...\n    ]\n}\n```",
+      "parentUuid": "052c4d97_4fcf17be",
+      "revId": "19945b3d7a51bf2be04a68fa4c82ef8b636e4629",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
