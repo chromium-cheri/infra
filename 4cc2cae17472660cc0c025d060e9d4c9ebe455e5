@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8579ae19_4001ebdf",
+        "filename": "go/src/infra/build/siso/build/run_reproxy.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-15T04:35:24Z",
+      "side": 1,
+      "message": "Is this path applicable with reproxy? \nIs it ok as long as compile actions produce depsfiles and reproxy downloads them?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 47
+      },
+      "revId": "4cc2cae17472660cc0c025d060e9d4c9ebe455e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
