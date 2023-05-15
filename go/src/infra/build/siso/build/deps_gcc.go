@@ -6,9 +6,12 @@ package build
 
 import (
 	"context"
+	"encoding/json"
+	"errors"
 	"fmt"
 	"path/filepath"
 	"strings"
+	"time"
 
 	log "github.com/golang/glog"
 
@@ -16,6 +19,7 @@ import (
 	"infra/build/siso/o11y/clog"
 	"infra/build/siso/o11y/trace"
 	"infra/build/siso/reapi/merkletree"
+	"infra/build/siso/scandeps"
 	"infra/build/siso/toolsupport/gccutil"
 	"infra/build/siso/toolsupport/makeutil"
 )
@@ -25,10 +29,29 @@ type depsGCC struct{}
 func (gcc depsGCC) DepsFastCmd(ctx context.Context, b *Builder, cmd *execute.Cmd) (*execute.Cmd, error) {
 	newCmd := &execute.Cmd{}
 	*newCmd = *cmd
-	newCmd.Inputs = gcc.sysroot(ctx, b, newCmd)
-	gcc.fixArgsForDeps(ctx, newCmd)
-	gcc.fixForSplitDwarf(ctx, newCmd)
+	inputs, err := gcc.fixCmd(ctx, b, newCmd)
+	if err != nil {
+		return nil, err
+	}
+	newCmd.Inputs = inputs
 	return newCmd, nil
+}
+
+func (gcc depsGCC) fixCmd(ctx context.Context, b *Builder, cmd *execute.Cmd) ([]string, error) {
+	inputs := gcc.sysroot(ctx, b, cmd)
+	_, dirs, sysroots, _, err := gccutil.ScanDepsParams(ctx, cmd.Args, cmd.Env)
+	if err != nil {
+		return nil, err
+	}
+	for i := range dirs {
+		dirs[i] = b.path.MustFromWD(dirs[i])
+	}
+	for i := range sysroots {
+		sysroots[i] = b.path.MustFromWD(sysroots[i])
+	}
+	cmd.TreeInputs = append(cmd.TreeInputs, b.treeInputs(ctx, sysroots, dirs)...)
+	gcc.fixForSplitDwarf(ctx, cmd)
+	return inputs, nil
 }
 
 // TODO: use handler?
@@ -51,16 +74,6 @@ func (depsGCC) sysroot(ctx context.Context, b *Builder, cmd *execute.Cmd) []stri
 		clog.Infof(ctx, "no sysroot")
 	}
 	return nil
-}
-
-func (depsGCC) fixArgsForDeps(ctx context.Context, cmd *execute.Cmd) {
-	// siso fast deps requires full dependency info,
-	// but -MMD only generates user dependency.
-	for i, arg := range cmd.Args {
-		if arg == "-MMD" {
-			cmd.Args[i] = "-MD"
-		}
-	}
 }
 
 // TODO: use handler?
@@ -112,13 +125,68 @@ func (depsGCC) DepsAfterRun(ctx context.Context, b *Builder, step *Step) ([]stri
 
 func (gcc depsGCC) DepsCmd(ctx context.Context, b *Builder, step *Step) ([]string, error) {
 	depsIns, err := gcc.depsInputs(ctx, b, step)
-	depsIns = append(depsIns, gcc.sysroot(ctx, b, step.cmd)...)
-	gcc.fixArgsForDeps(ctx, step.cmd)
-	gcc.fixForSplitDwarf(ctx, step.cmd)
+	if err != nil {
+		return nil, err
+	}
+	inputs, err := gcc.fixCmd(ctx, b, step.cmd)
+	if err != nil {
+		return nil, err
+	}
+	depsIns = append(depsIns, inputs...)
 	return depsIns, err
 }
 
 func (depsGCC) depsInputs(ctx context.Context, b *Builder, step *Step) ([]string, error) {
+	if b.scanDeps != nil {
+		var ins []string
+		err := b.scanDepsSema.Do(ctx, func(ctx context.Context) error {
+			var err error
+			// XXX: need to use DepsArgs?
+			files, dirs, sysroots, defines, err := gccutil.ScanDepsParams(ctx, step.cmd.Args, step.cmd.Env)
+			if err != nil {
+				return err
+			}
+			for i := range files {
+				files[i] = b.path.MustFromWD(files[i])
+			}
+			for i := range dirs {
+				dirs[i] = b.path.MustFromWD(dirs[i])
+			}
+			for i := range sysroots {
+				sysroots[i] = b.path.MustFromWD(sysroots[i])
+			}
+			req := scandeps.Request{
+				Defines:  defines,
+				Sources:  files,
+				Dirs:     dirs,
+				Sysroots: sysroots,
+			}
+			buf, err := json.Marshal(req)
+			started := time.Now()
+
+			if log.V(1) {
+				clog.Infof(ctx, "scandeps.Request %s %v", buf, err)
+			}
+			ins, err = b.scanDeps.Scan(ctx, b.path.ExecRoot, req)
+			if log.V(1) {
+				clog.Infof(ctx, "scandeps %d %s: %v", len(ins), time.Since(started), err)
+			}
+			if err != nil {
+				clog.Warningf(ctx, "scandeps failed Request %s %v", buf, err)
+			}
+			return err
+		})
+		if err == nil {
+			for i := range ins {
+				ins[i] = b.path.Intern(ins[i])
+			}
+			return ins, nil
+		}
+		if errors.Is(err, context.Canceled) {
+			return nil, err
+		}
+		clog.Warningf(ctx, "scandeps failed. fallback to gcc deps: %v", err)
+	}
 	cwd := b.path.AbsFromWD(".")
 	err := b.prepareLocalInputs(ctx, step)
 	if err != nil {
