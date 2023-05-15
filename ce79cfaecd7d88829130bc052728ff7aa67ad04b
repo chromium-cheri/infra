@@ -33,6 +33,24 @@
       "message": "I think this test would be more useful with actual data here.",
       "revId": "ce79cfaecd7d88829130bc052728ff7aa67ad04b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91476ddb_9fc50f3d",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.test.tsx",
+        "patchSetId": 17
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-15T22:11:18Z",
+      "side": 1,
+      "message": "Added an entry here for the table to interate through",
+      "parentUuid": "3faf62dd_d134f1e0",
+      "revId": "ce79cfaecd7d88829130bc052728ff7aa67ad04b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
