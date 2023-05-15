@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d57facf7_4de8d378",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/api/resources.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-15T19:13:46Z",
+      "side": 1,
+      "message": "```suggestion\n  // Note that string represents date in \"XX-XX-XXXX format\"\n```\nAlso your dates don\u0027t have the XX padding in the month.",
+      "revId": "76af8cf8ca05f63914617c70aef1c9c63eed46f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8bef1092_1cb61817",
         "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.test.tsx",
         "patchSetId": 15
