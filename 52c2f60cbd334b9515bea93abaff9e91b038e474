@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4496281_becf646e",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-15T07:57:09Z",
+      "side": 1,
+      "message": "I\u0027m concerned about the code duplication between Set and SetTree. \nSo if possible, please consider avoid the duplication. \nBut, I understand that if this affects performance, it\u0027s better to separate structs.\n\nResolve this thread as this is optional.",
+      "parentUuid": "0581128d_c88c4707",
+      "range": {
+        "startLine": 232,
+        "startChar": 5,
+        "endLine": 232,
+        "endChar": 14
+      },
+      "revId": "52c2f60cbd334b9515bea93abaff9e91b038e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5193ca6_9ccb8d14",
@@ -95,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f70b308_256733db",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-15T07:57:09Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c21f2ef7_9c073c44",
+      "range": {
+        "startLine": 260,
+        "startChar": 21,
+        "endLine": 260,
+        "endChar": 28
+      },
+      "revId": "52c2f60cbd334b9515bea93abaff9e91b038e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26f61215_8658cbdc",
@@ -132,6 +180,30 @@
       "side": 1,
       "message": "this is intermediate dir to the precomputed tree.",
       "parentUuid": "26f61215_8658cbdc",
+      "range": {
+        "startLine": 303,
+        "startChar": 15,
+        "endLine": 303,
+        "endChar": 21
+      },
+      "revId": "52c2f60cbd334b9515bea93abaff9e91b038e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aee1a551_dd7f41b1",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-15T07:57:09Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9c79b7ee_9955d6c9",
       "range": {
         "startLine": 303,
         "startChar": 15,
