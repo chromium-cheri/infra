@@ -1,0 +1,76 @@
+// Copyright 2023 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+option go_package = "infra/libs/cipkg_new/core";
+
+import "google/protobuf/any.proto";
+
+// Action is the building block for build steps. It provides a set of
+// predefined verbs for common build action and will be transformed into
+// derivation for actual execution.
+message Action {
+  Metadata metadata = 1;
+  message Metadata {
+    string name = 1;
+    string version = 2;
+    string cache_key = 3;
+  }
+
+  repeated Dependency deps = 2;
+  message Dependency {
+    Action action = 2;
+    bool runtime = 3;
+  }
+
+  oneof spec {
+    Command command = 3;
+    Reexec reexec = 4;
+    URLFetch url = 5;
+    FilesCopy copy = 6;
+
+    CIPDExport cipd = 7;
+
+    google.protobuf.Any extension = 99;
+  }
+
+  // Command will execute the command directly.
+  message Command {
+    repeated string args = 1;
+    repeated string env = 2;
+  }
+
+  // Reexec self-duplicates the executable binary.
+  message Reexec {}
+
+  // URLFetch downloads from url into output directory with name 'file'.
+  message URLFetch {
+    string url = 1;
+    string hash_algorithm = 3;
+    string hash_value = 4;
+  }
+
+  // FilesCopy copies listed files into the output directory.
+  message FilesCopy {
+    map<string, File> files = 1;
+    bool follow_symlinks = 2;
+
+    message File {
+      oneof content {
+        bytes raw = 1;
+        string local = 2;
+        string embed = 3;
+      }
+      uint32 mode = 3;
+    }
+  }
+
+  // CIPDExport exports cipd packages to the output directory.
+  // TODO(fancl): use a protobuf ensure file instead.
+  message CIPDExport {
+    string ensure_file = 1;
+    repeated string env = 2;
+  }
+}
