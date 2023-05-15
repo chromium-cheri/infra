@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ca5bcf9_d6c97e74",
+        "filename": "appengine/monorail/redirect/redirect.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2023-05-15T20:45:27Z",
+      "side": 1,
+      "message": "Whitespace",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 2
+      },
+      "revId": "50543b84aeaab5fd14caa800e72336e41a41291b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe1e6210_370d4710",
+        "filename": "appengine/monorail/redirect/redirectissue.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2023-05-15T20:45:27Z",
+      "side": 1,
+      "message": "This should match whatever we decide in http://cl/531316975",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 33
+      },
+      "revId": "50543b84aeaab5fd14caa800e72336e41a41291b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
