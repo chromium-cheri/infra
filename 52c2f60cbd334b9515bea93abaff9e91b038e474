@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0581128d_c88c4707",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-15T07:13:52Z",
+      "side": 1,
+      "message": "possible by just adding Digest and Store in Entry,\nbut I think it\u0027s not good idea to require more memory per Entry.",
+      "parentUuid": "67127ec4_9b675e6d",
+      "range": {
+        "startLine": 232,
+        "startChar": 5,
+        "endLine": 232,
+        "endChar": 14
+      },
+      "revId": "52c2f60cbd334b9515bea93abaff9e91b038e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e5193ca6_9ccb8d14",
         "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree.go",
         "patchSetId": 3
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c21f2ef7_9c073c44",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-15T07:13:52Z",
+      "side": 1,
+      "message": "actual error value would be\n\nsetTree dir: merkletree: set in precomputed subtree\n\nso saying \"precomputed subtree is already set\" here would be redundant?\n\nactually, I\u0027ll just record warning for this error for now,\nbut it would be better to fix config not triggering this condition in future?",
+      "parentUuid": "e5193ca6_9ccb8d14",
+      "range": {
+        "startLine": 260,
+        "startChar": 21,
+        "endLine": 260,
+        "endChar": 28
+      },
+      "revId": "52c2f60cbd334b9515bea93abaff9e91b038e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "26f61215_8658cbdc",
         "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree.go",
         "patchSetId": 3
@@ -60,6 +108,30 @@
       "writtenOn": "2023-05-15T07:08:19Z",
       "side": 1,
       "message": "I\u0027m not fully sure. But why is this not setTree()?",
+      "range": {
+        "startLine": 303,
+        "startChar": 15,
+        "endLine": 303,
+        "endChar": 21
+      },
+      "revId": "52c2f60cbd334b9515bea93abaff9e91b038e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c79b7ee_9955d6c9",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-15T07:13:52Z",
+      "side": 1,
+      "message": "this is intermediate dir to the precomputed tree.",
+      "parentUuid": "26f61215_8658cbdc",
       "range": {
         "startLine": 303,
         "startChar": 15,
