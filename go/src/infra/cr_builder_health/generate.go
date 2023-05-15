@@ -6,6 +6,7 @@ package main
 
 import (
 	"context"
+	"fmt"
 
 	"infra/cr_builder_health/healthpb"
 
@@ -20,36 +21,45 @@ import (
 )
 
 type Row struct {
-	Date           civil.Date `bigquery:"date"`
-	Project        string     `bigquery:"project"`
-	Bucket         string     `bigquery:"bucket"`
-	Builder        string     `bigquery:"builder"`
-	Rotation       string     `bigquery:"rotation"`
-	N              int        `bigquery:"n"`
-	FailRate       float32    `bigquery:"fail_rate"`
-	InfraFailRate  float32    `bigquery:"infra_fail_rate"`
-	PendingMinsP50 float32    `bigquery:"pending_mins_p50"`
-	PendingMinsP95 float32    `bigquery:"pending_mins_p95"`
-	BuildMinsP50   float32    `bigquery:"build_mins_p50"`
-	BuildMinsP95   float32    `bigquery:"build_mins_p95"`
+	HealthScore      int        `bigquery:"health_score"`
+	ScoreExplanation string     `bigquery:"score_explanation"`
+	Date             civil.Date `bigquery:"date"`
+	Project          string     `bigquery:"project"`
+	Bucket           string     `bigquery:"bucket"`
+	Builder          string     `bigquery:"builder"`
+	Rotation         string     `bigquery:"rotation"`
+	N                int        `bigquery:"n"`
+	FailRate         float32    `bigquery:"fail_rate"`
+	InfraFailRate    float32    `bigquery:"infra_fail_rate"`
+	PendingMinsP50   float32    `bigquery:"pending_mins_p50"`
+	PendingMinsP95   float32    `bigquery:"pending_mins_p95"`
+	BuildMinsP50     float32    `bigquery:"build_mins_p50"`
+	BuildMinsP95     float32    `bigquery:"build_mins_p95"`
 }
 
 func generate(ctx context.Context, input *healthpb.InputParams) error {
-	bqClient, err := setup(ctx)
+	bqClient, err := setup(ctx, input)
 	if err != nil {
 		return errors.Annotate(err, "Setup").Err()
 	}
 	defer bqClient.Close()
+
+	thresholds, err := getThresholds(ctx)
+	if err != nil {
+		return errors.Annotate(err, "Get Thresholds").Err()
+	}
 
 	rows, err := getMetrics(ctx, bqClient, input)
 	if err != nil {
 		return errors.Annotate(err, "Get metrics").Err()
 	}
 
+	rowsWithIndicators, err := calculateIndicators(ctx, rows, *thresholds)
+
 	// TODO write to Buildbucket
 
 	// Write out to BQ
-	err = writeIndicators(ctx, bqClient, rows)
+	err = writeIndicators(ctx, bqClient, rowsWithIndicators)
 	if err != nil {
 		return errors.Annotate(err, "Write indicators").Err()
 	}
@@ -57,10 +67,12 @@ func generate(ctx context.Context, input *healthpb.InputParams) error {
 	return nil
 }
 
-func setup(buildCtx context.Context) (*bigquery.Client, error) {
+func setup(buildCtx context.Context, input *healthpb.InputParams) (*bigquery.Client, error) {
 	var err error
 	step, _ := build.StartStep(buildCtx, "Setup")
 	defer func() { step.End(err) }()
+
+	step.SetSummaryMarkdown(fmt.Sprintf("Date is %+v", input.Date))
 
 	bqClient, err := bigquery.NewClient(buildCtx, "cr-builder-health-indicators")
 	if err != nil {
@@ -132,6 +144,31 @@ func getMetrics(buildCtx context.Context, bqClient *bigquery.Client, input *heal
 		rows = append(rows, row)
 	}
 
+	step.SetSummaryMarkdown(fmt.Sprintf("Queried %d builders", len(rows)))
+
+	return rows, nil
+}
+
+func calculateIndicators(buildCtx context.Context, rows []Row, thresholds Thresholds) ([]Row, error) {
+	var err error
+	step, ctx := build.StartStep(buildCtx, "Calculate indicators")
+	defer func() { step.End(err) }()
+
+	for _, row := range rows {
+		// Perform some validation
+		if bucketThresholds, ok := thresholds[row.Bucket]; !ok {
+			logging.Errorf(ctx, "Threholds for bucket %s not found.", row.Bucket)
+		} else if builderThresholds, ok := bucketThresholds[row.Builder]; !ok {
+			logging.Errorf(ctx, "Threholds for builder %s not found.", row.Builder)
+		} else if healthy, explanation := belowThresholds(row, builderThresholds); healthy {
+			row.HealthScore = 10
+			row.ScoreExplanation = explanation
+		} else {
+			row.HealthScore = 0
+			row.ScoreExplanation = explanation
+		}
+	}
+
 	return rows, nil
 }
 
@@ -139,6 +176,8 @@ func writeIndicators(buildCtx context.Context, bqClient *bigquery.Client, rows [
 	var err error
 	step, ctx := build.StartStep(buildCtx, "Write indicators")
 	defer func() { step.End(err) }()
+
+	step.SetSummaryMarkdown("Writing to BQ table cr-builder-health-indicators.builder_health_indicators.builder-health-indicators")
 
 	inserter := bqClient.Dataset("builder_health_indicators").Table("builder-health-indicators").Inserter()
 	if err := inserter.Put(ctx, rows); err != nil {
