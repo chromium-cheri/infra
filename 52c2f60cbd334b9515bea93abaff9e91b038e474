@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67127ec4_9b675e6d",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-15T07:08:19Z",
+      "side": 1,
+      "message": "Is it difficult to merge this to `Entry` struct?",
+      "range": {
+        "startLine": 232,
+        "startChar": 5,
+        "endLine": 232,
+        "endChar": 14
+      },
+      "revId": "52c2f60cbd334b9515bea93abaff9e91b038e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5193ca6_9ccb8d14",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-15T07:08:19Z",
+      "side": 1,
+      "message": "Can you elaborate this error message?\ne.g. \"Precomputed subtree is already set\"\n\nBut, why does this need to be an error?",
+      "range": {
+        "startLine": 260,
+        "startChar": 21,
+        "endLine": 260,
+        "endChar": 28
+      },
+      "revId": "52c2f60cbd334b9515bea93abaff9e91b038e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26f61215_8658cbdc",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-15T07:08:19Z",
+      "side": 1,
+      "message": "I\u0027m not fully sure. But why is this not setTree()?",
+      "range": {
+        "startLine": 303,
+        "startChar": 15,
+        "endLine": 303,
+        "endChar": 21
+      },
+      "revId": "52c2f60cbd334b9515bea93abaff9e91b038e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
