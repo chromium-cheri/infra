@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "432fb0c6_27f8f65e",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/api/resources.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-15T17:20:44Z",
+      "side": 1,
+      "message": "This creates an array with 2 empty items, and then the push adds 2 more, which is not what we want. Try this instead:\n`const mockDataArray: TestDateMetricData[] \u003d [];`\n\nAlso I think we can fix the Map thing you mentioned in your other comments.\nFirst, we can instantiate a map from an Object like this:\n`metrics: new Map(Object.entries(metric.metrics))`\nBut that has the issue of the json interpreting metric_types as strings and not MetricType enums, so we must preprocess the metric.metrics to convert them.\nI\u0027d do a series of maps, like\n```\n        metrics: new Map(Object.entries(\n            metric.metrics.map((metric) \u003d\u003e ({\n              date: metric.date,\n              data: metric.data.map((datum) \u003d\u003e ({\n                metric_type: datum.metric_type as MetricType,\n                metric_value: datum.metric_value,\n              })),\n            })),\n        )),\n```\n\nAlso since you\u0027re referring to MetricTypes as strings, you need to make then \"string enums\" like\n```\n  export enum MetricType {\n    NUM_RUNS \u003d \u0027NUM_RUNS\u0027,\n    NUM_FAILURES \u003d \u0027NUM_FAILURES\u0027,\n    ...\n```\n\nAfter that, you\u0027ll still get complaints about some missing keys, so add `fileName: ...` and `variants: []` to the object, and then you\u0027re set!.\n\nMaybe that\u0027ll help clean up the switch/cases thing I was talking about as well.",
+      "revId": "b7537accfd15c06b70b64b39c20384220cc281ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05eafa0f_a5bed7d5",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.test.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-15T17:20:44Z",
+      "side": 1,
+      "message": "Wrap the row in a table/tbody to avoid compile warnings.",
+      "revId": "b7537accfd15c06b70b64b39c20384220cc281ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "193438a8_8e10a03e",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-15T17:20:44Z",
+      "side": 1,
+      "message": "Still named ComponentRow here.",
+      "revId": "b7537accfd15c06b70b64b39c20384220cc281ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
