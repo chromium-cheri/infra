@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8d22f10_69283b42",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/proto/doc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-15T04:24:25Z",
+      "side": 1,
+      "message": "Done in https://crrev.com/c/4514554",
+      "parentUuid": "499ca2fa_494c98bc",
+      "revId": "8d5df82b20dcb7a0241190ba86c1344cbc74a989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2324078_93b470b1",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-05-09T09:20:05Z",
       "side": 1,
       "message": "Please leave TODO to remove these copies after reclient gets open sourced.",
+      "revId": "8d5df82b20dcb7a0241190ba86c1344cbc74a989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "249ba479_e80ca7ea",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/proto/doc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-15T04:24:25Z",
+      "side": 1,
+      "message": "Obsoleted by https://crrev.com/c/4514554",
+      "parentUuid": "e2324078_93b470b1",
       "revId": "8d5df82b20dcb7a0241190ba86c1344cbc74a989",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
