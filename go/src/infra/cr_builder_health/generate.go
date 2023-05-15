@@ -6,12 +6,17 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 
 	"infra/cr_builder_health/healthpb"
 
 	"cloud.google.com/go/bigquery"
 	"cloud.google.com/go/civil"
 
+	"infra/libs/git"
+
+	"go.chromium.org/luci/auth"
+	"go.chromium.org/luci/common/api/gitiles"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/luciexe/build"
@@ -35,21 +40,28 @@ type Row struct {
 }
 
 func generate(ctx context.Context, input *healthpb.InputParams) error {
-	bqClient, err := setup(ctx)
+	bqClient, err := setup(ctx, input)
 	if err != nil {
 		return errors.Annotate(err, "Setup").Err()
 	}
 	defer bqClient.Close()
+
+	thresholds, err := getThresholds(ctx)
+	if err != nil {
+		return errors.Annotate(err, "Get Thresholds").Err()
+	}
 
 	rows, err := getMetrics(ctx, bqClient, input)
 	if err != nil {
 		return errors.Annotate(err, "Get metrics").Err()
 	}
 
+	rowsWithIndicators, err := calculateIndicators(ctx, rows, thresholds)
+
 	// TODO write to Buildbucket
 
 	// Write out to BQ
-	err = writeIndicators(ctx, bqClient, rows)
+	err = writeIndicators(ctx, bqClient, rowsWithIndicators)
 	if err != nil {
 		return errors.Annotate(err, "Write indicators").Err()
 	}
@@ -57,10 +69,12 @@ func generate(ctx context.Context, input *healthpb.InputParams) error {
 	return nil
 }
 
-func setup(buildCtx context.Context) (*bigquery.Client, error) {
+func setup(buildCtx context.Context, input *healthpb.InputParams) (*bigquery.Client, error) {
 	var err error
-	step, _ := build.StartStep(buildCtx, "Setup")
+	step, ctx := build.StartStep(buildCtx, "Setup")
 	defer func() { step.End(err) }()
+
+	logging.Infof(ctx, "Run (date is %+v)", input.Date)
 
 	bqClient, err := bigquery.NewClient(buildCtx, "cr-builder-health-indicators")
 	if err != nil {
@@ -68,6 +82,40 @@ func setup(buildCtx context.Context) (*bigquery.Client, error) {
 	}
 
 	return bqClient, nil
+}
+
+type Thresholds struct {
+	p50 float32
+}
+
+func getThresholds(buildCtx context.Context) (*Thresholds, error) {
+	var err error
+	step, ctx := build.StartStep(buildCtx, "Get thresholds")
+	defer func() { step.End(err) }()
+
+	authenticator := auth.NewAuthenticator(ctx, auth.SilentLogin, auth.Options{Scopes: []string{gitiles.OAuthScope}})
+	httpClient, err := authenticator.Client()
+	if err != nil {
+		return nil, errors.Annotate(err, "Initializing Auth").Err()
+	}
+
+	client, err := git.NewClient(ctx, httpClient, "chromium-review.googlesource.com", "chromium.googlesource.com", "chromium", "main")
+	if err != nil {
+		return nil, errors.Annotate(err, "Initializing Gitiles client").Err()
+	}
+
+	thresholdsString, err := client.GetFile(ctx, " infra/config/generated/health-specs/health-specs.json")
+	if err != nil {
+		return nil, errors.Annotate(err, "Downloading thresholds").Err()
+	}
+
+	var thresholds *Thresholds
+	err = json.Unmarshal([]byte(thresholdsString), thresholds)
+	if err != nil {
+		return nil, errors.Annotate(err, "Unmarshalling thresholds").Err()
+	}
+
+	return thresholds, nil
 }
 
 func getMetrics(buildCtx context.Context, bqClient *bigquery.Client, input *healthpb.InputParams) ([]Row, error) {
@@ -132,6 +180,10 @@ func getMetrics(buildCtx context.Context, bqClient *bigquery.Client, input *heal
 		rows = append(rows, row)
 	}
 
+	return rows, nil
+}
+
+func calculateIndicators(buildCtx context.Context, rows []Row, thresholds *Thresholds) ([]Row, error) {
 	return rows, nil
 }
 
