@@ -46,6 +46,9 @@ type Graph interface {
 	// if err is ErrDuplicateStep, a step that geneartes the target
 	// is already processed.
 	StepDef(context.Context, string, StepDef) (StepDef, []string, error)
+
+	// InputDeps returns input dependencies.
+	InputDeps(context.Context) map[string][]string
 }
 
 // plan maintains which step to execute next.
