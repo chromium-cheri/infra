@@ -81,6 +81,24 @@
       "parentUuid": "37153a5c_27107351",
       "revId": "c8b5904c630c06e36e510b2ab163b06dc965c674",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67c5a8b4_fe95f34d",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-15T06:41:51Z",
+      "side": 1,
+      "message": "oops, nothing wrong with go/go-style/best-practices#t-fatal-goroutine\n\nbut still not sure it\u0027s worth to do parallel test here..",
+      "parentUuid": "5378d07c_e2719bcb",
+      "revId": "c8b5904c630c06e36e510b2ab163b06dc965c674",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
