@@ -34,6 +34,24 @@
       "parentUuid": "052c4d97_4fcf17be",
       "revId": "19945b3d7a51bf2be04a68fa4c82ef8b636e4629",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b3613f1_50d5907b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-15T22:13:37Z",
+      "side": 1,
+      "message": "Curious as to why the data isn\u0027t showing the metricType and what the empty object in the first index of data is? Everything else looks good though!",
+      "parentUuid": "33eb0c66_fdd13278",
+      "revId": "19945b3d7a51bf2be04a68fa4c82ef8b636e4629",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
