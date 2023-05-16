@@ -1,7 +1,6 @@
 // Copyright 2023 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
@@ -38,7 +37,7 @@ function ResourcesTable() {
         {metricsCtx?.testDateMetricData ?
         <TableBody>
           {metricsCtx.testDateMetricData.map((row) => (
-            <ComponentRow key={row.test_id} {...row}/>
+            <ComponentRow key={row.test_id} {...row} />
           ))}
         </TableBody> : null
         }
