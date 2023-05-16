@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cce635d7_b307ce2d",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-16T02:24:48Z",
+      "side": 1,
+      "message": "Why is it ok to skip this error?  \nCan you elaborate comment here or in the function document?",
+      "range": {
+        "startLine": 405,
+        "startChar": 2,
+        "endLine": 407,
+        "endChar": 0
+      },
+      "revId": "40561d03f51db20805a2f18d98aff8f584ca7807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5432275_7f0de15a",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-16T02:24:48Z",
+      "side": 1,
+      "message": "When does Set() return ErrPrecomputedSubTree?",
+      "range": {
+        "startLine": 416,
+        "startChar": 2,
+        "endLine": 417,
+        "endChar": 55
+      },
+      "revId": "40561d03f51db20805a2f18d98aff8f584ca7807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
