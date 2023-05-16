@@ -1,4 +1,4 @@
-// Copyright 2021 The Chromium OS Authors. All rights reserved.
+// Copyright 2021 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -14,6 +14,7 @@ import (
 
 	"infra/cros/recovery/internal/components"
 	"infra/cros/recovery/internal/components/cros"
+	"infra/cros/recovery/internal/components/urlpath"
 	"infra/cros/recovery/internal/execs"
 	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/tlw"
@@ -81,6 +82,9 @@ func downloadImageToUSBExec(ctx context.Context, info *execs.ExecInfo) error {
 	// But we can utilize the address of caching service and apply some string manipulation to construct the URL that can be used for this.
 	// Example: `http://Addr:8082/extract/chromeos-image-archive/board-release/R99-XXXXX.XX.0/chromiumos_test_image.tar.xz?file=chromiumos_test_image.bin`
 	extractPath := strings.Replace(downloadPath, "/download/", "/extract/", 1)
+	if downloadPath, err = urlpath.EnrichWithTrackingIds(ctx, downloadPath); err != nil {
+		return errors.Annotate(err, "download image to usb-drive").Err()
+	}
 	image := fmt.Sprintf("%s/chromiumos_test_image.tar.xz?file=chromiumos_test_image.bin", extractPath)
 	log.Debugf(ctx, "Download image for USB-drive: %s", image)
 	val, err := info.NewServod().Call(ctx, "set", info.GetExecTimeout(), "download_image_to_usb_dev", image)
