@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c333f7fc_774ed10e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-05-16T09:05:19Z",
+      "side": 1,
+      "message": "Hi team, this CL is to update the exec and register a new function to check the audiobox jackplgger status.\n\nThe function will always return nil so that it won\u0027t block or affect chameleon (parent) status. Currently the timeout is set to 1m (and please let me know if there\u0027s better suggestion for it).\n\nPTAL when you\u0027re available 😊",
+      "revId": "94b54f1cc2e0087de7ab898cf81e3a7921accf5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
