@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb253cde_715d3086",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-16T01:16:53Z",
+      "side": 1,
+      "message": "Are you sure it is unused?  https://chrome-internal.googlesource.com/infra/infra_internal/+/refs/heads/main/infra_internal/tools/botmap_updater/botmap_updater.py#37",
+      "revId": "20d107dd39eb593a89015c7b4c688076cbb96d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
