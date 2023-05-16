@@ -50,6 +50,24 @@
       "message": "partner devices are stored in a separate namespace (`os-partner`). Wondering if there is any reason we can\u0027t do this sync in both namespaces?",
       "revId": "c68c2cd7c95c4d8f15496f05ed0e72623b208b72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69c3b010_9698d3a9",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/bq_dlm_sync.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-05-16T20:23:05Z",
+      "side": 1,
+      "message": "These changes are not for partner devices. We plan on setting up DLM sync through HaRT + pubsub now that those have launched. We can work to incorporate partner devices there.\n\nI\u0027ll be working on HaRT + pubsub for some related tickets, and I\u0027ll keep you in the loop.",
+      "parentUuid": "28b96c08_1a7bd4e4",
+      "revId": "c68c2cd7c95c4d8f15496f05ed0e72623b208b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
