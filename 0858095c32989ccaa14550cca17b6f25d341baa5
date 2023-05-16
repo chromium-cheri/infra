@@ -16,6 +16,46 @@
       "message": "Hi team, this is the follow-up CL to update chameleon proto for the UFS system. PTAL when you\u0027re available 😊",
       "revId": "0858095c32989ccaa14550cca17b6f25d341baa5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b13f8645_30889fd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-05-16T06:04:43Z",
+      "side": 1,
+      "message": "LGTM, nit",
+      "revId": "0858095c32989ccaa14550cca17b6f25d341baa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e35b5aa_755fada9",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/chameleon.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-05-16T06:04:43Z",
+      "side": 1,
+      "message": "nit: _UNSPECIFIED is the recommended style. https://protobuf.dev/programming-guides/style/#enums",
+      "range": {
+        "startLine": 29,
+        "startChar": 25,
+        "endLine": 29,
+        "endChar": 32
+      },
+      "revId": "0858095c32989ccaa14550cca17b6f25d341baa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
