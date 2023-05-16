@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9ddec67_68cf3de7",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-16T08:48:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8702f4ad_191649c9",
+      "range": {
+        "startLine": 50,
+        "startChar": 22,
+        "endLine": 50,
+        "endChar": 41
+      },
+      "revId": "ce73aa639fbcedae1f768b7a2abca5919b47b498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93943058_92d661ef",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "465581b3_d3ad25dd",
+        "filename": "go/src/infra/build/siso/build/tree_input.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-16T08:48:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93943058_92d661ef",
+      "range": {
+        "startLine": 22,
+        "startChar": 59,
+        "endLine": 22,
+        "endChar": 67
+      },
+      "revId": "ce73aa639fbcedae1f768b7a2abca5919b47b498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0af140a6_cb4e617e",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-05-16T08:35:30Z",
       "side": 1,
       "message": "Would the file group always be headers? \nIf there are other possibilities, please add TODO.",
+      "range": {
+        "startLine": 47,
+        "startChar": 21,
+        "endLine": 47,
+        "endChar": 29
+      },
+      "revId": "ce73aa639fbcedae1f768b7a2abca5919b47b498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d75004a_72e7312f",
+        "filename": "go/src/infra/build/siso/build/tree_input.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-16T08:48:13Z",
+      "side": 1,
+      "message": "we can use any to define a file group, but scandeps uses a filegroup of \u0027:headers\u0027 label.",
+      "parentUuid": "0af140a6_cb4e617e",
       "range": {
         "startLine": 47,
         "startChar": 21,
