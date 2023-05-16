@@ -34,6 +34,24 @@
       "parentUuid": "448d80ad_cddfa048",
       "revId": "45048bbe498e08652a09fdc8b85e841c1e66f5f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ad03c13_628afc5f",
+        "filename": "recipes/recipes/infra_repo_trybot.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-16T05:21:16Z",
+      "side": 1,
+      "message": "https://source.chromium.org/chromium/infra/infra/+/main:build/build.py;l\u003d1432?q\u003dbuild.py\u0026ss\u003dchromium",
+      "parentUuid": "d9fd1b40_82c9f68e",
+      "revId": "45048bbe498e08652a09fdc8b85e841c1e66f5f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
