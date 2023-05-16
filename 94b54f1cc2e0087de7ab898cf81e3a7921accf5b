@@ -16,6 +16,52 @@
       "message": "Hi team, this CL is to update the exec and register a new function to check the audiobox jackplgger status.\n\nThe function will always return nil so that it won\u0027t block or affect chameleon (parent) status. Currently the timeout is set to 1m (and please let me know if there\u0027s better suggestion for it).\n\nPTAL when you\u0027re available 😊",
       "revId": "94b54f1cc2e0087de7ab898cf81e3a7921accf5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5386075f_fbfe5220",
+        "filename": "go/src/infra/cros/recovery/internal/execs/chameleon/chameleon_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-05-16T17:59:33Z",
+      "side": 1,
+      "message": "nit: probably set as const or use it directly to reduce lines",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 28
+      },
+      "revId": "94b54f1cc2e0087de7ab898cf81e3a7921accf5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d266f89_d0b2c772",
+        "filename": "go/src/infra/cros/recovery/internal/execs/chameleon/chameleon_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-05-16T17:59:33Z",
+      "side": 1,
+      "message": "please use `chameleon_*` as other execs.\n\nexec seems set the status based on response, maybe `chameleon_check_audiobox_jackplugger`?",
+      "range": {
+        "startLine": 69,
+        "startChar": 17,
+        "endLine": 69,
+        "endChar": 22
+      },
+      "revId": "94b54f1cc2e0087de7ab898cf81e3a7921accf5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
