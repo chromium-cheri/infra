@@ -39,6 +39,30 @@
       },
       "revId": "d1ab56b5834ba5112b3c8cf4b09877cdd148ec33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f679822b_4dca24a6",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-16T05:45:47Z",
+      "side": 1,
+      "message": "Switched to use `RBE_server_address`",
+      "parentUuid": "472dbcb0_ad7ea61f",
+      "range": {
+        "startLine": 220,
+        "startChar": 28,
+        "endLine": 220,
+        "endChar": 54
+      },
+      "revId": "d1ab56b5834ba5112b3c8cf4b09877cdd148ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
