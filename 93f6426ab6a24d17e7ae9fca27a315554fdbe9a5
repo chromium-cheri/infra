@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a60502a5_9d102075",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-05-16T03:46:31Z",
+      "side": 1,
+      "message": "All this will do is download the MSI and put it into a CIPD package. It won\u0027t unpack the MSI or anything else. Is that what you want?",
+      "revId": "93f6426ab6a24d17e7ae9fca27a315554fdbe9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e271d6f4_d3218992",
+        "filename": "3pp/win32-openssh/3pp.pb",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-05-16T03:46:31Z",
+      "side": 1,
+      "message": "url sources always need to include the version field, as this cannot be generically parsed from the URL\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:recipes/recipe_modules/support_3pp/spec.proto;l\u003d529;drc\u003d9b376b2fa1ef710d4894b0b45df924843e30190f",
+      "revId": "93f6426ab6a24d17e7ae9fca27a315554fdbe9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
