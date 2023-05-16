@@ -52,4 +52,5 @@ func (c *updateDUT) innerRun(a subcommands.Application, args []string, env subco
 		Name:       qualifiedHostname,
 		ShivasArgs: makeUpdateShivasFlags(c),
 	}).Update()
+
 }
