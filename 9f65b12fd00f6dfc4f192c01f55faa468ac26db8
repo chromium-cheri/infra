@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30537f8d_8bc0aee9",
+        "filename": "go/src/infra/vm_leaser/internal/frontend/frontend.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-05-16T00:55:07Z",
+      "side": 1,
+      "message": "Nit: rename as getInstanceNetworkInterfaces since it returns a collection.",
+      "revId": "9f65b12fd00f6dfc4f192c01f55faa468ac26db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
