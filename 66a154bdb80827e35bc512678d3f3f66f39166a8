@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60caeea1_aea8e233",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-16T17:39:52Z",
+      "side": 1,
+      "message": "PTAL, needs another stamp",
+      "revId": "66a154bdb80827e35bc512678d3f3f66f39166a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc8afb8b_0aa8cedf",
+        "filename": "infra/update_inclusive_language_presubmit_exempt_dirs.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-16T17:39:52Z",
+      "side": 1,
+      "message": "when you tell grep to use Extended POSIX syntax, but then you give it perl regex tokens...",
+      "revId": "66a154bdb80827e35bc512678d3f3f66f39166a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
