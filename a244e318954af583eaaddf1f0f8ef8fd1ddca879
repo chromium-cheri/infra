@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae0068b0_acf69094",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-05-16T20:06:25Z",
+      "side": 1,
+      "message": "tested via:\n- inserting a `Machine` entity with non-empty `SKU` value\n- inserting a `DUT` entity referring to that machine\n\nWithout the DeviceConfigsExists fix, repros the issue in prod. With the DeviceConfigsExists fix, WAI.",
+      "revId": "a244e318954af583eaaddf1f0f8ef8fd1ddca879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
