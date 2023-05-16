@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "73ab3b21_22cbc01e",
+        "filename": "infra/services/git_cookie_daemon/__init__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-05-16T01:53:10Z",
+      "side": 0,
+      "message": "This directory is referenced in infra/PRESUBMIT.py , please remove.",
+      "revId": "5f69db2cc9b0f8ef8c75ef5b8cad6e24d2c6492e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "000d0564_efa88de1",
@@ -14,6 +31,23 @@
       "writtenOn": "2023-05-15T18:49:49Z",
       "side": 0,
       "message": "Note: chromebuild-startup.py has a COPY of this code (and has since 2014). But this specific version of the code I believe to be unused.",
+      "revId": "5f69db2cc9b0f8ef8c75ef5b8cad6e24d2c6492e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24e53efa_27e2b36a",
+        "filename": "infra/tools/bot_setup/__init__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-05-16T01:53:10Z",
+      "side": 0,
+      "message": "Same here.",
       "revId": "5f69db2cc9b0f8ef8c75ef5b8cad6e24d2c6492e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
