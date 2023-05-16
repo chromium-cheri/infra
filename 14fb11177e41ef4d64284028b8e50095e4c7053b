@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6c538d2_c1fa8807",
+        "filename": "go/src/infra/build/siso/o11y/clog/clog.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-05-16T05:43:24Z",
+      "side": 1,
+      "message": "better to leave link to public bug too?\nhttps://github.com/googleapis/google-cloud-go/issues/7944",
+      "revId": "14fb11177e41ef4d64284028b8e50095e4c7053b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
