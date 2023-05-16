@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b4872ad2_c5ead2d5",
+        "filename": "go/src/infra/cmd/shivas/internal/experimental/import_os_nics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-05-16T21:13:34Z",
+      "side": 1,
+      "message": "yep exactly.",
+      "parentUuid": "efa45bdd_2ab10033",
+      "revId": "202bb7bfaa48d88234d254dc524c3f37d84f5543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d56b51be_c96c3419",
         "filename": "go/src/infra/cmd/shivas/internal/experimental/import_os_nics.go",
         "patchSetId": 7
@@ -31,6 +49,24 @@
       "writtenOn": "2023-05-12T23:39:27Z",
       "side": 1,
       "message": "Do we expect user to prepare the file at current directory before shiva run? Should the file path take as CLI args?",
+      "revId": "202bb7bfaa48d88234d254dc524c3f37d84f5543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ed52ffe_a6682db4",
+        "filename": "go/src/infra/cmd/shivas/internal/experimental/import_os_nics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-05-16T21:13:34Z",
+      "side": 1,
+      "message": "sure! modified.",
+      "parentUuid": "d56b51be_c96c3419",
       "revId": "202bb7bfaa48d88234d254dc524c3f37d84f5543",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
