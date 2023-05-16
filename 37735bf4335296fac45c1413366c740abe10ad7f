@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bf89ec3_93b9dae3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/chameleon/chameleon_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-05-16T09:06:04Z",
+      "side": 1,
+      "message": "\u003e \"accroding\" is a possible misspelling of \"according\".\n\nFixed",
+      "parentUuid": "311794f0_0012371a",
+      "range": {
+        "startLine": 46,
+        "startChar": 36,
+        "endLine": 46,
+        "endChar": 45
+      },
+      "revId": "37735bf4335296fac45c1413366c740abe10ad7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
