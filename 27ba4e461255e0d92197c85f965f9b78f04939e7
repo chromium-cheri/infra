@@ -16,6 +16,23 @@
       "message": "Thanks for the quick review 😊",
       "revId": "27ba4e461255e0d92197c85f965f9b78f04939e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b552a05_f6e17ca7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002374
+      },
+      "writtenOn": "2023-05-16T16:58:44Z",
+      "side": 1,
+      "message": "Adding guocb@ and gregorynisbet@ as suggested code owners.",
+      "revId": "27ba4e461255e0d92197c85f965f9b78f04939e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
