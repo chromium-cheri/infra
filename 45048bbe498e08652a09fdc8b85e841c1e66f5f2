@@ -69,6 +69,24 @@
       "parentUuid": "d9fd1b40_82c9f68e",
       "revId": "45048bbe498e08652a09fdc8b85e841c1e66f5f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a7ffee2_bbccc7bd",
+        "filename": "recipes/recipes/infra_repo_trybot.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-05-16T06:52:40Z",
+      "side": 1,
+      "message": "It\u0027s all \u0027and\u0027ed though. If the want_refresh_python is false then should_refresh_python will also be false.",
+      "parentUuid": "2ad03c13_628afc5f",
+      "revId": "45048bbe498e08652a09fdc8b85e841c1e66f5f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
