@@ -237,6 +237,30 @@
       },
       "revId": "b04d406b9f0160560891d114d3639f8760def457",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbd9e697_b8b68f38",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-05-16T18:46:11Z",
+      "side": 1,
+      "message": "I think we don\u0027t need this CL as setting endpoint to empty didn\u0027t trigger tsmon streaming. I\u0027ll test this again, abandon this CL if everything looks fine.",
+      "parentUuid": "a730e913_1ba3f1c4",
+      "range": {
+        "startLine": 155,
+        "startChar": 31,
+        "endLine": 155,
+        "endChar": 44
+      },
+      "revId": "b04d406b9f0160560891d114d3639f8760def457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
