@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f2b91e3d_333b9c4c",
+        "filename": "infra/services/git_cookie_daemon/__init__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-16T17:38:53Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "73ab3b21_22cbc01e",
+      "revId": "5f69db2cc9b0f8ef8c75ef5b8cad6e24d2c6492e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "000d0564_efa88de1",
         "filename": "infra/services/git_cookie_daemon/git_cookie_daemon.py",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "writtenOn": "2023-05-16T01:53:10Z",
       "side": 0,
       "message": "Same here.",
+      "revId": "5f69db2cc9b0f8ef8c75ef5b8cad6e24d2c6492e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27fde3f0_f1b4fab6",
+        "filename": "infra/tools/bot_setup/__init__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-16T17:38:53Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "24e53efa_27e2b36a",
       "revId": "5f69db2cc9b0f8ef8c75ef5b8cad6e24d2c6492e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
