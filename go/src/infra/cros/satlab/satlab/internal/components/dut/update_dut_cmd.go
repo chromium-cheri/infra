@@ -1,7 +1,6 @@
 // Copyright 2023 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-
 package dut
 
 import (
@@ -40,16 +39,14 @@ func (c *updateDUT) Run(a subcommands.Application, args []string, env subcommand
 
 // InnerRun is the implementation of 'satlab update dut'.
 func (c *updateDUT) innerRun(a subcommands.Application, args []string, env subcommands.Env) error {
-
 	dockerHostBoxIdentifier, err := getDockerHostBoxIdentifier(c.commonFlags)
 	if err != nil {
 		return errors.Annotate(err, "update dut").Err()
 	}
-
 	qualifiedHostname := site.MaybePrepend(site.Satlab, dockerHostBoxIdentifier, c.hostname)
-
 	return (&shivas.DUTUpdater{
 		Name:       qualifiedHostname,
 		ShivasArgs: makeUpdateShivasFlags(c),
 	}).Update()
+
 }

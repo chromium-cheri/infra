@@ -1,25 +1,22 @@
 // Copyright 2023 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-
 package dut
 
 import (
+	"infra/cmd/shivas/cmdhelp"
+	"infra/cmd/shivas/utils"
+	"infra/cros/satlab/satlab/internal/site"
 	"strings"
 
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/auth/client/authcli"
-
-	"infra/cmd/shivas/cmdhelp"
-	"infra/cmd/shivas/utils"
-	"infra/cros/satlab/satlab/internal/site"
 )
 
 // MakeUpdateShivasFlags serializes the command line arguments of updateDUT into a flagmap
 // so that it can be used to call shivas directly.
 func makeUpdateShivasFlags(c *updateDUT) flagmap {
 	out := make(flagmap)
-
 	if c.newSpecsFile != "" {
 		// do nothing
 	}
@@ -127,7 +124,6 @@ type shivasUpdateDUT struct {
 	authFlags   authcli.Flags
 	envFlags    site.EnvFlags
 	commonFlags site.CommonFlags
-
 	// DUT specification inputs.
 	newSpecsFile             string
 	hostname                 string
@@ -145,11 +141,9 @@ type shivasUpdateDUT struct {
 	deploymentTicket         string
 	tags                     []string
 	description              string
-
 	// Deploy task inputs.
 	forceDeploy bool
 	deployTags  []string
-
 	// ACS DUT fields
 	chameleons        []string
 	cameras           []string
@@ -168,7 +162,6 @@ type shivasUpdateDUT struct {
 	chaos             bool
 	audioCable        bool
 	smartUSBHub       bool
-
 	// For use in determining if a flag is set
 	flagInputs map[string]bool
 }
@@ -178,9 +171,7 @@ func registerUpdateShivasFlags(c *updateDUT) {
 	c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
 	c.envFlags.Register(&c.Flags)
 	c.commonFlags.Register(&c.Flags)
-
 	c.Flags.StringVar(&c.newSpecsFile, "f", "", cmdhelp.DUTUpdateFileText)
-
 	c.Flags.StringVar(&c.hostname, "name", "", "hostname of the DUT.")
 	c.Flags.StringVar(&c.machine, "asset", "", "asset tag of the DUT.")
 	c.Flags.StringVar(&c.servo, "servo", "", "servo hostname and port as hostname:port. Clearing this field will delete the servo in DUT. "+cmdhelp.ClearFieldHelpText)
@@ -196,10 +187,8 @@ func registerUpdateShivasFlags(c *updateDUT) {
 	c.Flags.StringVar(&c.deploymentTicket, "ticket", "", "the deployment ticket for this machine. "+cmdhelp.ClearFieldHelpText)
 	c.Flags.Var(utils.CSVString(&c.tags), "tags", "comma separated tags. You can only append new tags or delete all of them. "+cmdhelp.ClearFieldHelpText)
 	c.Flags.StringVar(&c.description, "desc", "", "description for the machine. "+cmdhelp.ClearFieldHelpText)
-
 	c.Flags.BoolVar(&c.forceDeploy, "force-deploy", false, "forces a deploy task for all the updates.")
 	c.Flags.Var(utils.CSVString(&c.deployTags), "deploy-tags", "comma seperated tags for deployment task.")
-
 	// ACS DUT fields
 	c.Flags.Var(utils.CSVString(&c.chameleons), "chameleons", cmdhelp.ChameleonTypeHelpText+". "+cmdhelp.ClearFieldHelpText)
 	c.Flags.Var(utils.CSVString(&c.cameras), "cameras", cmdhelp.CameraTypeHelpText+". "+cmdhelp.ClearFieldHelpText)
