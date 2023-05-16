@@ -229,6 +229,9 @@ func New(ctx context.Context, graph Graph, opts Options) (*Builder, error) {
 	localLimit := numCPU
 	rewrapLimit := limitForREWrapper(ctx, numCPU)
 	remoteLimit := remoteLimitFactor * numCPU
+	//stepLimit = 100
+	// localLimit = numCPU
+	// remoteLimit = 3
 	// on many cores machine, it would hit default max thread limit = 10000
 	// usually, it would require 1/3 threads of stepLimit (cache miss case?)
 	maxThreads := stepLimit / 3
@@ -259,6 +262,7 @@ func New(ctx context.Context, graph Graph, opts Options) (*Builder, error) {
 		reCacheEnableRead: opts.RECacheEnableRead,
 		// reCacheEnableWrite: opts.RECacheEnableWrite,
 		reproxyExec: pe,
+		// reproxySema: semaphore.New("reproxyexec", 3),
 		reproxySema: semaphore.New("reproxyexec", remoteLimit),
 		actionSalt:  opts.ActionSalt,
 		reapiclient: opts.REAPIClient,
