@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c775fce_6b59099f",
+        "filename": "go/src/infra/cros/recovery/internal/components/urlpath/urlpath.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-05-16T02:16:16Z",
+      "side": 1,
+      "message": "s//Buildbucket ID/",
+      "range": {
+        "startLine": 17,
+        "startChar": 62,
+        "endLine": 17,
+        "endChar": 72
+      },
+      "revId": "344f1b48994d0ae44c814339f7722d11aa50af01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75cf70b3_4d3db14a",
+        "filename": "go/src/infra/cros/recovery/internal/components/urlpath/urlpath.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-05-16T02:16:16Z",
+      "side": 1,
+      "message": "We should keep comment line shorter than 80 chars.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 88
+      },
+      "revId": "344f1b48994d0ae44c814339f7722d11aa50af01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce2756ad_8749b149",
+        "filename": "go/src/infra/cros/recovery/internal/components/urlpath/urlpath.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-05-16T02:16:16Z",
+      "side": 1,
+      "message": "`var swarmingTaskId, bbId string` ?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 16
+      },
+      "revId": "344f1b48994d0ae44c814339f7722d11aa50af01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec3b8666_3f885462",
+        "filename": "go/src/infra/cros/recovery/internal/components/urlpath/urlpath.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-05-16T02:16:16Z",
+      "side": 1,
+      "message": "Why we cannot \"swarmingTaskId \u003d id\"?",
+      "revId": "344f1b48994d0ae44c814339f7722d11aa50af01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91fa693e_85e25e25",
+        "filename": "go/src/infra/cros/recovery/internal/components/urlpath/urlpath.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-05-16T02:16:16Z",
+      "side": 1,
+      "message": "Please use \"none\" instead.",
+      "range": {
+        "startLine": 38,
+        "startChar": 20,
+        "endLine": 38,
+        "endChar": 41
+      },
+      "revId": "344f1b48994d0ae44c814339f7722d11aa50af01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61929e8c_3ed5633c",
+        "filename": "go/src/infra/cros/recovery/internal/components/urlpath/urlpath.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-05-16T02:16:16Z",
+      "side": 1,
+      "message": "Please use \"none\" instead.",
+      "range": {
+        "startLine": 41,
+        "startChar": 10,
+        "endLine": 41,
+        "endChar": 25
+      },
+      "revId": "344f1b48994d0ae44c814339f7722d11aa50af01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "357be3cd_f2e0cdb5",
+        "filename": "go/src/infra/cros/recovery/internal/components/urlpath/urlpath.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-05-16T02:16:16Z",
+      "side": 1,
+      "message": "Can we simplify the code like this?\n\n```\nif id, ok :\u003d scopes.GetParam(ctx, scopes.ParamKeySwarmingTaskID); ok{\n    swarmingTaskId \u003d id\n} else {\n    swarmingTaskId \u003d \"none\"\n}\n\nif id, ok :\u003d scopes.GetParam(ctx, scopes.ParamKeyBuildbucketID); ok {\n    bbId \u003d id\n} else {\n    bbId \u003d \"none\"\n}\n```",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 2
+      },
+      "revId": "344f1b48994d0ae44c814339f7722d11aa50af01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
