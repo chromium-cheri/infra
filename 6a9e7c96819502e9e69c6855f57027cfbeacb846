@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78750e12_042201d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-17T08:40:03Z",
+      "side": 1,
+      "message": "Does this CL drop \"clang -M\" entirely?\nIf so, you need to cleanup docs/comments.\nhttps://source.chromium.org/search?q\u003df:siso%20%22clang%20-M%22%20-file:%5Eout%20-file:%5Egen\u0026sq\u003d",
+      "revId": "6a9e7c96819502e9e69c6855f57027cfbeacb846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
