@@ -19,4 +19,8 @@ message ChromeOS {
   }
 
   CQ cq = 1;
+
+  // If this project is a mirror without a cros/upstream branch track the latest
+  // revision here.
+  optional string upstream_rev = 2;
 }
