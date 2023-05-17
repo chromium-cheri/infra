@@ -64,6 +64,15 @@ class WebComponentsPage(servlet.Servlet):
   def GetWebComponentsIssueList(self, **kwargs):
     return self.handler(**kwargs)
 
+  def GetWebComponentsIssues(self, **kwargs):
+    return self.handler(**kwargs)
+
+  def GetWebComponentsIssueListNew(self, **kwargs):
+    return self.handler(**kwargs)
+  
+  def GetWebComponentsProjectIssues(self, **kwargs):
+    return self.handler(**kwargs)
+  
   def GetWebComponentsIssueWizard(self, **kwargs):
     return self.handler(**kwargs)
 

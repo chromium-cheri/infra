@@ -398,6 +398,18 @@ class ServletRegistry(object):
             webcomponentspage.WebComponentsPage(
                 services=service).GetWebComponentsIssueList, ['GET']),
         (
+            '/<string:project_name>/issues/',
+            webcomponentspage.WebComponentsPage(
+                services=service).GetWebComponentsIssues, ['GET']),
+        (
+            '/<string:project_name>/issues/list_new',
+            webcomponentspage.WebComponentsPage(
+                services=service).GetWebComponentsIssueListNew, ['GET']),
+        (
+            '/<string:project_name>/',
+            webcomponentspage.WebComponentsPage(
+                services=service).GetWebComponentsProjectIssues, ['GET']),                                                
+        (
             '/<string:project_name>/issues/reindex',
             issuereindex.IssueReindex(services=service).GetIssueReindex,
             ['GET']),
@@ -526,18 +538,6 @@ class ServletRegistry(object):
     def ProjectRedirectToIssueDetail(project_name):
       host_url = flask.request.host_url
       url = host_url + 'p/' + project_name + '/issues/detail'
-      query_string = flask.request.query_string
-      if query_string:
-        url = '%s?%s' % (url, query_string)
-      return flask.redirect(url)
-
-    # pylint: disable=unused-variable
-    @flaskapp_project.route('/p/<string:project_name>/issues/list_new')
-    @flaskapp_project.route('/p/<string:project_name>/')
-    @flaskapp_project.route('/p/<string:project_name>/issues/')
-    def ProjectRedirectToIssueList(project_name):
-      host_url = flask.request.host_url
-      url = host_url + 'p/' + project_name + '/issues/list'
       query_string = flask.request.query_string
       if query_string:
         url = '%s?%s' % (url, query_string)
