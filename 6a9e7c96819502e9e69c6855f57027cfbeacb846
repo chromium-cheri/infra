@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6819c094_dbab7318",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-17T09:30:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d761aa41_bfb7163a",
+      "revId": "6a9e7c96819502e9e69c6855f57027cfbeacb846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2cea33d_6e45f804",
@@ -49,6 +67,24 @@
       "writtenOn": "2023-05-17T08:45:05Z",
       "side": 1,
       "message": "Does it make sense to call the simple scandeps as a new deps processor?\ne.g. gccscan\n\nOr do you want to keep using deps_gcc.go to reuse the existing code?",
+      "revId": "6a9e7c96819502e9e69c6855f57027cfbeacb846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22628046_25dd27e6",
+        "filename": "go/src/infra/build/siso/build/deps_gcc.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-17T09:30:48Z",
+      "side": 1,
+      "message": "(This CL is not replacing \"clang -M\", yet)",
+      "parentUuid": "f2cea33d_6e45f804",
       "revId": "6a9e7c96819502e9e69c6855f57027cfbeacb846",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -90,6 +126,30 @@
       "side": 1,
       "message": "yeah. it just uses pre-computed subtree for sysroots and libc++.",
       "parentUuid": "5cb7cf32_b612ae4a",
+      "range": {
+        "startLine": 144,
+        "startChar": 1,
+        "endLine": 144,
+        "endChar": 47
+      },
+      "revId": "6a9e7c96819502e9e69c6855f57027cfbeacb846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d7e685b_4c9a4f2d",
+        "filename": "go/src/infra/build/siso/build/deps_gcc.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-17T09:30:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "085e81d1_1883fcda",
       "range": {
         "startLine": 144,
         "startChar": 1,
