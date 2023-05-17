@@ -16,6 +16,161 @@
       "message": "First pass. This seems to be working mostly except for one error in the very end. https://luci-milo.appspot.com/raw/build/logs.chromium.org/chromeos/led/justinsuen_google.com/6655a5783be369c262349c7481d151198466a03c02dcb485009bb12eb4278483/+/build.proto?server\u003dchromeos-swarming.appspot.com",
       "revId": "701b213c13151c52eca0c2992365a03a6651501e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69096e8f_a42990b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-05-17T12:03:22Z",
+      "side": 1,
+      "message": "Please add some unit test coverage. 😊",
+      "revId": "701b213c13151c52eca0c2992365a03a6651501e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ef40759_5392df6d",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/dutvm_release_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-05-17T12:03:22Z",
+      "side": 1,
+      "message": "nit: See if this can be simplified by\n`sk.DutVm.Config \u003d\u003d nil`\nand\n`switch sk.DutVm.GetConfig().(type)`\n\nI did something similar to the `template` oneof field in cros-tool-runner. \nhttps://source.chromium.org/chromium/infra/infra//+/main:go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template.go;l\u003d84-102;drc\u003d6c5988366110515854564d55be43ffecebb100ee",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 53
+      },
+      "revId": "701b213c13151c52eca0c2992365a03a6651501e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a1a8f40_06c15f5b",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_dutvm_executor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-05-17T12:03:22Z",
+      "side": 1,
+      "message": "nit: put in the common package? http://cs/chromium_infra/go/src/infra/cros/cmd/cros_test_runner/common/constants.go",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 1
+      },
+      "revId": "701b213c13151c52eca0c2992365a03a6651501e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "101c5493_3ddc4df2",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_dutvm_executor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-05-17T12:03:22Z",
+      "side": 1,
+      "message": "nit: Use the vmlabapi.ProviderId enum instead? change checkVmLeaserExperiment() to return the enum.",
+      "range": {
+        "startLine": 55,
+        "startChar": 44,
+        "endLine": 55,
+        "endChar": 62
+      },
+      "revId": "701b213c13151c52eca0c2992365a03a6651501e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef59ba72_7ce3a84f",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_dutvm_executor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-05-17T12:03:22Z",
+      "side": 1,
+      "message": "Does this mean only lease for 1 hour? If yes, it won\u0027t be enough, some big CTS test takes a few hours to complete. See b/278277789",
+      "range": {
+        "startLine": 159,
+        "startChar": 30,
+        "endLine": 159,
+        "endChar": 33
+      },
+      "revId": "701b213c13151c52eca0c2992365a03a6651501e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f53a43f_f55f52c2",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_dutvm_executor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-05-17T12:03:22Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be hard coded to staging. Please check BuildState; it should have something to indicate the environment. Create a method in common package to return the runtime environment.",
+      "range": {
+        "startLine": 164,
+        "startChar": 20,
+        "endLine": 164,
+        "endChar": 54
+      },
+      "revId": "701b213c13151c52eca0c2992365a03a6651501e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3af5fed3_ce61aa05",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_dutvm_executor_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-05-17T12:03:22Z",
+      "side": 1,
+      "message": "curious: is this change auto-formatted by IDE? But the order is inconsistent from other files...",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "701b213c13151c52eca0c2992365a03a6651501e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
