@@ -54,6 +54,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a9b8c33f_66490015",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-17T21:30:17Z",
+      "side": 1,
+      "message": "The \", _\" can be omitted",
+      "revId": "63556b715acbbe2b10cd14abdeb2562dbbc2cfb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d805fa3_99a27075",
         "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
         "patchSetId": 10
