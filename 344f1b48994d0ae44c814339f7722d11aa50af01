@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abea9556_11ddc2b5",
+        "filename": "go/src/infra/cros/recovery/internal/components/urlpath/urlpath.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-05-17T00:35:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c775fce_6b59099f",
+      "range": {
+        "startLine": 17,
+        "startChar": 62,
+        "endLine": 17,
+        "endChar": 72
+      },
+      "revId": "344f1b48994d0ae44c814339f7722d11aa50af01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75cf70b3_4d3db14a",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-16T02:16:16Z",
       "side": 1,
       "message": "We should keep comment line shorter than 80 chars.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 88
+      },
+      "revId": "344f1b48994d0ae44c814339f7722d11aa50af01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a570bb9_721b40d2",
+        "filename": "go/src/infra/cros/recovery/internal/components/urlpath/urlpath.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-05-17T00:35:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75cf70b3_4d3db14a",
       "range": {
         "startLine": 19,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "526535c4_ac9ef9ad",
+        "filename": "go/src/infra/cros/recovery/internal/components/urlpath/urlpath.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-05-17T00:35:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce2756ad_8749b149",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 16
+      },
+      "revId": "344f1b48994d0ae44c814339f7722d11aa50af01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec3b8666_3f885462",
@@ -87,6 +159,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8ba3d9b_3efcf711",
+        "filename": "go/src/infra/cros/recovery/internal/components/urlpath/urlpath.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-05-17T00:35:57Z",
+      "side": 1,
+      "message": "ID is any and swarmingTaskId is string. that is most common converted and we expect string as value.",
+      "parentUuid": "ec3b8666_3f885462",
+      "revId": "344f1b48994d0ae44c814339f7722d11aa50af01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91fa693e_85e25e25",
@@ -100,6 +190,30 @@
       "writtenOn": "2023-05-16T02:16:16Z",
       "side": 1,
       "message": "Please use \"none\" instead.",
+      "range": {
+        "startLine": 38,
+        "startChar": 20,
+        "endLine": 38,
+        "endChar": 41
+      },
+      "revId": "344f1b48994d0ae44c814339f7722d11aa50af01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a03d5855_279b2d69",
+        "filename": "go/src/infra/cros/recovery/internal/components/urlpath/urlpath.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-05-17T00:35:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91fa693e_85e25e25",
       "range": {
         "startLine": 38,
         "startChar": 20,
@@ -133,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "133fac6f_4ff78974",
+        "filename": "go/src/infra/cros/recovery/internal/components/urlpath/urlpath.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-05-17T00:35:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61929e8c_3ed5633c",
+      "range": {
+        "startLine": 41,
+        "startChar": 10,
+        "endLine": 41,
+        "endChar": 25
+      },
+      "revId": "344f1b48994d0ae44c814339f7722d11aa50af01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "357be3cd_f2e0cdb5",
@@ -146,6 +284,30 @@
       "writtenOn": "2023-05-16T02:16:16Z",
       "side": 1,
       "message": "Can we simplify the code like this?\n\n```\nif id, ok :\u003d scopes.GetParam(ctx, scopes.ParamKeySwarmingTaskID); ok{\n    swarmingTaskId \u003d id\n} else {\n    swarmingTaskId \u003d \"none\"\n}\n\nif id, ok :\u003d scopes.GetParam(ctx, scopes.ParamKeyBuildbucketID); ok {\n    bbId \u003d id\n} else {\n    bbId \u003d \"none\"\n}\n```",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 2
+      },
+      "revId": "344f1b48994d0ae44c814339f7722d11aa50af01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8863730_6c3bd992",
+        "filename": "go/src/infra/cros/recovery/internal/components/urlpath/urlpath.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-05-17T00:35:57Z",
+      "side": 1,
+      "message": "Yes. but keep it separate in case value from param is empty. if value is empty then we will lost fragments of path.",
+      "parentUuid": "357be3cd_f2e0cdb5",
       "range": {
         "startLine": 31,
         "startChar": 0,
