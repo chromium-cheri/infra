@@ -13,7 +13,7 @@ import os
 import re
 import time
 import six
-from six.moves import urllib
+import urllib
 
 import flask
 import ezt
