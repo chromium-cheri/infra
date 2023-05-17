@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c6382c1_ae491d4d",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-17T18:57:03Z",
+      "side": 1,
+      "message": "Moved out the aggregation logic to a different function and reused most of it",
+      "parentUuid": "7711b8e9_bd9e5372",
+      "revId": "1b8ef4f34ecf7d708998668acccd660bee15a0fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb321842_9879a921",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-05-17T17:16:11Z",
       "side": 1,
       "message": "s/Args/Props/",
+      "revId": "1b8ef4f34ecf7d708998668acccd660bee15a0fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62804db1_d1dbf150",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/VariantRow.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-17T18:57:03Z",
+      "side": 1,
+      "message": "Updated",
+      "parentUuid": "eb321842_9879a921",
       "revId": "1b8ef4f34ecf7d708998668acccd660bee15a0fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
