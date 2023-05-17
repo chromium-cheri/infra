@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c93c743b_a804c895",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-17T00:59:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb82f038_08a5b1c0",
+      "range": {
+        "startLine": 54,
+        "startChar": 25,
+        "endLine": 54,
+        "endChar": 33
+      },
+      "revId": "37e7cd13f9a0af21fa447bb01ec76bd39005f165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc170f8f_9864995a",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-16T08:57:55Z",
       "side": 1,
       "message": "better to use read write lock?",
+      "range": {
+        "startLine": 76,
+        "startChar": 9,
+        "endLine": 76,
+        "endChar": 14
+      },
+      "revId": "37e7cd13f9a0af21fa447bb01ec76bd39005f165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ece643e_b725678e",
+        "filename": "go/src/infra/build/siso/build/tree_input.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-17T00:59:45Z",
+      "side": 1,
+      "message": "I don\u0027t think so\nhttps://g3doc.corp.google.com/devtools/library_club/g3doc/totw/197.md?cl\u003dhead#readerlock-is-slow",
+      "parentUuid": "fc170f8f_9864995a",
       "range": {
         "startLine": 76,
         "startChar": 9,
