@@ -61,6 +61,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d040dcfa_2122c3c8",
+        "filename": "go/src/infra/cr_builder_health/generate.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-17T16:16:17Z",
+      "side": 1,
+      "message": "if rows, err :\u003d getMetrics(ctx, bqClient, input); err !\u003d nil {\n        return errors.Annotate(err, \"Get metrics\").Err()\n}\n\nif rowsWithIndicators, err :\u003d calculateIndicators(ctx, rows, *thresholds); err !\u003d nil { // E: undefined: rows\n        return errors.Annotate(err, \"Calculate indicators\").Err()\n}\n\nI\u0027m getting undefined in the subsequent lines when I write it like that.",
+      "parentUuid": "3be0e44b_e375918f",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 0
+      },
+      "revId": "209d37825295b47d2d72bf183fb777ce54f82931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "eabfea5d_ea7119f4",
         "filename": "go/src/infra/cr_builder_health/generate.go",
         "patchSetId": 7
