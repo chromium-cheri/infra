@@ -22,6 +22,30 @@
       },
       "revId": "f4cba293d7d9d673b428f48b47d89c959510364b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea584b72_e0e2b136",
+        "filename": "go/src/infra/build/siso/build/tree_input.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-17T07:03:30Z",
+      "side": 1,
+      "message": "this is data store for digest data in subtree.\nit is set here to collect during merkletree build and until upload to CAS.\nduring uploading, action that uses this precomputed tree may need to upload\ndigest in the subtree, so pass it as st.ds.\n\nonce we uploaded all in this data store, action that uses this precomputed tree may not need to check digest data in this data store, so set to nil.",
+      "parentUuid": "ce3f68fa_2fce52b7",
+      "range": {
+        "startLine": 109,
+        "startChar": 1,
+        "endLine": 109,
+        "endChar": 6
+      },
+      "revId": "f4cba293d7d9d673b428f48b47d89c959510364b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
