@@ -53,7 +53,99 @@
                         }
                     ]
                 }
-            }
+            },
+            "variants" : [
+                {
+                    "suite" : "suite",
+                    "builder" : "builder",
+                    "metrics" : {
+                        "01-02-12" : {
+                            "data" : [
+                                {
+                                    "metric_type" : "NUM_RUNS",
+                                    "metric_value" : 2
+                                },
+                                {
+                                    "metric_type" : "NUM_FAILURES",
+                                    "metric_value" : 2
+                                },
+                                {
+                                    "metric_type" : "AVG_RUNTIME",
+                                    "metric_value" : 2
+                                },
+                                {
+                                    "metric_type" : "TOTAL_RUNTIME",
+                                    "metric_value" : 2
+                                },
+                                {
+                                    "metric_type" : "AVG_CORES",
+                                    "metric_value" : 2
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "suite" : "suite1",
+                    "builder" : "builder1",
+                    "metrics" : {
+                        "01-02-12" : {
+                            "data" : [
+                                {
+                                    "metric_type" : "NUM_RUNS",
+                                    "metric_value" : 2
+                                },
+                                {
+                                    "metric_type" : "NUM_FAILURES",
+                                    "metric_value" : 2
+                                },
+                                {
+                                    "metric_type" : "AVG_RUNTIME",
+                                    "metric_value" : 2
+                                },
+                                {
+                                    "metric_type" : "TOTAL_RUNTIME",
+                                    "metric_value" : 2
+                                },
+                                {
+                                    "metric_type" : "AVG_CORES",
+                                    "metric_value" : 2
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "suite" : "suite3",
+                    "builder" : "builder3",
+                    "metrics" : {
+                        "01-02-12" : {
+                            "data" : [
+                                {
+                                    "metric_type" : "NUM_RUNS",
+                                    "metric_value" : 2
+                                },
+                                {
+                                    "metric_type" : "NUM_FAILURES",
+                                    "metric_value" : 2
+                                },
+                                {
+                                    "metric_type" : "AVG_RUNTIME",
+                                    "metric_value" : 2
+                                },
+                                {
+                                    "metric_type" : "TOTAL_RUNTIME",
+                                    "metric_value" : 2
+                                },
+                                {
+                                    "metric_type" : "AVG_CORES",
+                                    "metric_value" : 2
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
     },
     {
         "test_id" : "1",
@@ -85,6 +177,98 @@
                         }
                     ]
                 }
+            },
+        "variants" : [
+            {
+                "suite" : "suite",
+                "builder" : "builder",
+                "metrics" : {
+                    "01-02-12" : {
+                        "data" : [
+                            {
+                                "metric_type" : "NUM_RUNS",
+                                "metric_value" : 2
+                            },
+                            {
+                                "metric_type" : "NUM_FAILURES",
+                                "metric_value" : 2
+                            },
+                            {
+                                "metric_type" : "AVG_RUNTIME",
+                                "metric_value" : 2
+                            },
+                            {
+                                "metric_type" : "TOTAL_RUNTIME",
+                                "metric_value" : 2
+                            },
+                            {
+                                "metric_type" : "AVG_CORES",
+                                "metric_value" : 2
+                            }
+                        ]
+                    }
+                }
+            },
+            {
+                "suite" : "suite1",
+                "builder" : "builder1",
+                "metrics" : {
+                    "01-02-12" : {
+                        "data" : [
+                            {
+                                "metric_type" : "NUM_RUNS",
+                                "metric_value" : 2
+                            },
+                            {
+                                "metric_type" : "NUM_FAILURES",
+                                "metric_value" : 2
+                            },
+                            {
+                                "metric_type" : "AVG_RUNTIME",
+                                "metric_value" : 2
+                            },
+                            {
+                                "metric_type" : "TOTAL_RUNTIME",
+                                "metric_value" : 2
+                            },
+                            {
+                                "metric_type" : "AVG_CORES",
+                                "metric_value" : 2
+                            }
+                        ]
+                    }
+                }
+            },
+            {
+                "suite" : "suite3",
+                "builder" : "builder3",
+                "metrics" : {
+                    "01-02-12" : {
+                        "data" : [
+                            {
+                                "metric_type" : "NUM_RUNS",
+                                "metric_value" : 2
+                            },
+                            {
+                                "metric_type" : "NUM_FAILURES",
+                                "metric_value" : 2
+                            },
+                            {
+                                "metric_type" : "AVG_RUNTIME",
+                                "metric_value" : 2
+                            },
+                            {
+                                "metric_type" : "TOTAL_RUNTIME",
+                                "metric_value" : 2
+                            },
+                            {
+                                "metric_type" : "AVG_CORES",
+                                "metric_value" : 2
+                            }
+                        ]
+                    }
+                }
             }
+        ]
     }
 ]
