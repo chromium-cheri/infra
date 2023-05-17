@@ -16,6 +16,74 @@
       "message": "LGTM",
       "revId": "b4f4d0565e017a2547b285e34b9cc1b70535cd4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa210eab_c5ed27b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2023-05-17T18:03:35Z",
+      "side": 1,
+      "message": "Haven\u0027t reviewed the logic yet, just code style things.",
+      "revId": "b4f4d0565e017a2547b285e34b9cc1b70535cd4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cacdebc_36ae87f4",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2023-05-17T18:03:35Z",
+      "side": 1,
+      "message": "Godoc: Start with the identifier (get rid of the leading \"A\").",
+      "revId": "b4f4d0565e017a2547b285e34b9cc1b70535cd4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6b492f4_15331d0e",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2023-05-17T18:03:35Z",
+      "side": 1,
+      "message": "Mention `startBotFunc` specifically.",
+      "revId": "b4f4d0565e017a2547b285e34b9cc1b70535cd4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbf66898_5e3ddf50",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2023-05-17T18:03:35Z",
+      "side": 1,
+      "message": "Nit: Rename to something more descriptive than `a`. The original meaning is far away enough that a single letter acronym doesn\u0027t make sense.",
+      "revId": "b4f4d0565e017a2547b285e34b9cc1b70535cd4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
