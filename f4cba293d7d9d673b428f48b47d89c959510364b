@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce3f68fa_2fce52b7",
+        "filename": "go/src/infra/build/siso/build/tree_input.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-17T06:55:38Z",
+      "side": 1,
+      "message": "Why does it set digest store to subtree, and unset it at L132?",
+      "range": {
+        "startLine": 109,
+        "startChar": 1,
+        "endLine": 109,
+        "endChar": 6
+      },
+      "revId": "f4cba293d7d9d673b428f48b47d89c959510364b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
