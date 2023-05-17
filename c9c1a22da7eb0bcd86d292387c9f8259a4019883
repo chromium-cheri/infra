@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03dba107_8d8e4f22",
+        "filename": "appengine/monorail/redirect/redirect.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2023-05-17T18:33:21Z",
+      "side": 1,
+      "message": "If this method isn\u0027t used outside of this class, could we prefix it with `_`?",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 34
+      },
+      "revId": "c9c1a22da7eb0bcd86d292387c9f8259a4019883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
