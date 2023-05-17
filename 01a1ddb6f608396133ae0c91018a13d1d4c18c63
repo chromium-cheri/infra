@@ -22,6 +22,23 @@
       },
       "revId": "01a1ddb6f608396133ae0c91018a13d1d4c18c63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c841cde9_e22a8108",
+        "filename": "appengine/monorail/redirect/test/redirect_test.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-05-17T19:49:02Z",
+      "side": 1,
+      "message": "For 100% coverage, add tests for no id (`\u0027/p/project1/issues/detail\u0027`) and `GetReicrectURL()` returning None",
+      "revId": "01a1ddb6f608396133ae0c91018a13d1d4c18c63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
