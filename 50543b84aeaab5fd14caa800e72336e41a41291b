@@ -26,6 +26,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "158adfab_4055225c",
+        "filename": "appengine/monorail/redirect/redirect.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-05-17T00:55:55Z",
+      "side": 1,
+      "message": "Recommend validating the inputs at the beginning of the handler itself. That ensures that the data is in a canonical format before doing any processing (sort of like having an airlock before entering the cleanroom). That also means that only the handler itself deals with Flask data structures like the Request object, so they\u0027re compartmentalized.",
+      "range": {
+        "startLine": 75,
+        "startChar": 13,
+        "endLine": 75,
+        "endChar": 47
+      },
+      "revId": "50543b84aeaab5fd14caa800e72336e41a41291b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f148290_c55fd285",
+        "filename": "appengine/monorail/redirect/redirect.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-05-17T00:55:55Z",
+      "side": 1,
+      "message": "Would we want to redirect to the issue list in this case? And the case on line 76 as well?",
+      "range": {
+        "startLine": 81,
+        "startChar": 9,
+        "endLine": 81,
+        "endChar": 13
+      },
+      "revId": "50543b84aeaab5fd14caa800e72336e41a41291b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fe1e6210_370d4710",
         "filename": "appengine/monorail/redirect/redirectissue.py",
         "patchSetId": 18
@@ -42,6 +88,46 @@
         "startChar": 0,
         "endLine": 11,
         "endChar": 33
+      },
+      "revId": "50543b84aeaab5fd14caa800e72336e41a41291b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8a58d93_4c6c5efe",
+        "filename": "appengine/monorail/redirect/redirectissue.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-05-17T00:55:55Z",
+      "side": 1,
+      "message": "Indent",
+      "revId": "50543b84aeaab5fd14caa800e72336e41a41291b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d55e378_7c29bcd3",
+        "filename": "appengine/monorail/redirect/redirectissue.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-05-17T00:55:55Z",
+      "side": 1,
+      "message": "nit: Redundant naming, since it\u0027s already in the `RedirectIssue` class, you could just call it `Get`",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 21
       },
       "revId": "50543b84aeaab5fd14caa800e72336e41a41291b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
