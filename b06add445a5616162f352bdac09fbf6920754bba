@@ -158,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eae8b8be_a41dc6bc",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/components/dut/modify_dut_flags.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-05-17T21:39:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81a77df0_2982a9ed",
+      "revId": "b06add445a5616162f352bdac09fbf6920754bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bd87d4b_1a1472e2",
