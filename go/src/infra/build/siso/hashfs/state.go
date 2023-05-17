@@ -167,11 +167,11 @@ func (hfs *HashFS) SetState(ctx context.Context, state *State) error {
 		e.cmdhash = h
 		e.action = ent.Action
 		ftype := "file"
-		if e.d.IsZero() && e.target == "" {
+		if e.data.Digest().IsZero() && e.target == "" {
 			ftype = "dir"
 			clog.Infof(ctx, "ignore %s %s", ftype, ent.Name)
 			continue
-		} else if e.d.IsZero() && e.target != "" {
+		} else if e.data.Digest().IsZero() && e.target != "" {
 			ftype = "symlink"
 		}
 		switch et {
@@ -198,7 +198,7 @@ func (hfs *HashFS) SetState(ctx context.Context, state *State) error {
 			clog.Infof(ctx, "old local %s %s: state:%s disk:%s cmdhash:%s", ftype, ent.Name, e.mtime, fi.ModTime(), hex.EncodeToString(e.cmdhash))
 		}
 		if log.V(1) {
-			clog.Infof(ctx, "set state %s: d:%s %s s:%s m:%s cmdhash:%s action:%s", ent.Name, e.d, e.mode, e.target, e.mtime, hex.EncodeToString(e.cmdhash), e.action)
+			clog.Infof(ctx, "set state %s: d:%s %s s:%s m:%s cmdhash:%s action:%s", ent.Name, e.data, e.mode, e.target, e.mtime, hex.EncodeToString(e.cmdhash), e.action)
 		}
 		if err := hfs.directory.store(ctx, filepath.ToSlash(ent.Name), e); err != nil {
 			return err
@@ -252,7 +252,6 @@ func newStateEntry(ent EntryState, ftime time.Time, dataSource DataSource, m *io
 		mtime:     entTime,
 		mode:      mode,
 		readyq:    readyq,
-		d:         ent.Digest,
 		target:    ent.Target,
 		data:      data,
 		directory: dir,
@@ -353,13 +352,13 @@ func (hfs *HashFS) State(ctx context.Context) *State {
 			} else {
 				// ignore directory
 				// TODO(b/253541407): record mtime for directory?
-				if !e.d.IsZero() || e.target != "" {
+				if !e.data.Digest().IsZero() || e.target != "" {
 					state.Entries = append(state.Entries, EntryState{
 						ID: fileID{
 							ModTime: e.mtime.UnixNano(),
 						},
 						Name:         name,
-						Digest:       e.d,
+						Digest:       e.data.Digest(),
 						IsExecutable: e.mode&0111 != 0,
 						Target:       e.target,
 						CmdHash:      hex.EncodeToString(e.cmdhash),

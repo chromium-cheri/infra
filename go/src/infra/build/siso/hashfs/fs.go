@@ -281,7 +281,6 @@ func (hfs *HashFS) WriteFile(ctx context.Context, root, fname string, b []byte, 
 		mtime:   mtime,
 		mode:    mode,
 		readyq:  readyq,
-		d:       data.Digest(),
 		data:    data,
 		buf:     b,
 		cmdhash: cmdhash,
@@ -363,7 +362,6 @@ func (hfs *HashFS) Copy(ctx context.Context, root, src, dst string, mtime time.T
 		mode:    e.mode,
 		cmdhash: cmdhash,
 		readyq:  readyq,
-		d:       e.d,
 		target:  e.target,
 		// use the same data source as src if any.
 		data: e.data,
@@ -629,7 +627,6 @@ func (hfs *HashFS) Update(ctx context.Context, execRoot string, entries []merkle
 				cmdhash: cmdhash,
 				action:  action,
 				readyq:  readyq,
-				d:       ent.Data.Digest(),
 				data:    ent.Data,
 			}
 			e.ready.Store(true)
@@ -784,10 +781,9 @@ type entry struct {
 	// true - ready. readyq was closed.
 	// false - not ready. need to wait on readyq.
 	ready  atomic.Bool
-	d      digest.Digest
 	target string // symlink.
 
-	data digest.Data // from local.
+	data digest.Data // from local, or Update, WriteFile.
 	buf  []byte      // from WriteFile.
 
 	mu        sync.RWMutex
@@ -867,9 +863,8 @@ func (e *entry) init(ctx context.Context, fname string, m *iometrics.IOMetrics) 
 			e.setError(err)
 			return
 		}
-		e.d = e.data.Digest()
 		if log.V(1) {
-			clog.Infof(ctx, "tree entry %s: file %s %s", fname, e.d, e.mode)
+			clog.Infof(ctx, "tree entry %s: file %s %s", fname, e.data, e.mode)
 		}
 	default:
 		e.setError(fmt.Errorf("unexpected filetype not regular %s: %s", fi.Mode(), fname))
@@ -952,7 +947,6 @@ func (e *entry) setError(err error) {
 		e.err = err
 	}
 	if e.err != nil {
-		e.d = digest.Digest{}
 		e.data = digest.Data{}
 		e.buf = nil
 		e.target = ""
@@ -983,7 +977,7 @@ func (e *entry) flush(ctx context.Context, fname string, m *iometrics.IOMetrics)
 		clog.Infof(ctx, "flush dir %s: %v", fname, err)
 		e.setError(err)
 		return err
-	case e.d.IsZero() && e.target != "":
+	case e.data.IsZero() && e.target != "":
 		err := os.Symlink(e.target, fname)
 		m.OpsDone(err)
 		if errors.Is(err, fs.ErrExist) {
@@ -1001,7 +995,7 @@ func (e *entry) flush(ctx context.Context, fname string, m *iometrics.IOMetrics)
 	fi, err := os.Lstat(fname)
 	m.OpsDone(err)
 	if err == nil {
-		if fi.Size() == e.d.SizeBytes && fi.ModTime().Equal(e.mtime) {
+		if fi.Size() == e.data.Digest().SizeBytes && fi.ModTime().Equal(e.mtime) {
 			// TODO: check hash, mode?
 			clog.Infof(ctx, "flush %s: already exist", fname)
 			return nil
@@ -1010,7 +1004,7 @@ func (e *entry) flush(ctx context.Context, fname string, m *iometrics.IOMetrics)
 		d, err := localDigest(ctx, fname, m)
 		if err == nil {
 			fileDigest = d.Digest()
-			if fileDigest == e.d {
+			if fileDigest == e.data.Digest() {
 				clog.Infof(ctx, "flush %s: already exist - hash match", fname)
 				if !fi.ModTime().Equal(e.mtime) {
 					err = os.Chtimes(fname, time.Now(), e.mtime)
@@ -1019,7 +1013,7 @@ func (e *entry) flush(ctx context.Context, fname string, m *iometrics.IOMetrics)
 				return err
 			}
 		}
-		clog.Warningf(ctx, "flush %s: exists but mismatch size:%d!=%d mtime:%s!=%s d:%v!=%v", fname, fi.Size(), e.d.SizeBytes, fi.ModTime(), e.mtime, fileDigest, e.d)
+		clog.Warningf(ctx, "flush %s: exists but mismatch size:%d!=%d mtime:%s!=%s d:%v!=%v", fname, fi.Size(), e.data.Digest().SizeBytes, fi.ModTime(), e.mtime, fileDigest, e.data)
 		if fi.Mode()&0200 == 0 {
 			// need to be writable. otherwise os.WriteFile fails with permission denied.
 			err = os.Chmod(fname, fi.Mode()|0200)
@@ -1034,7 +1028,7 @@ func (e *entry) flush(ctx context.Context, fname string, m *iometrics.IOMetrics)
 		clog.Warningf(ctx, "flush %s: mkdir: %v", fname, err)
 		return fmt.Errorf("failed to create directory for %s: %w", fname, err)
 	}
-	if e.d.SizeBytes == 0 {
+	if e.data.Digest().SizeBytes == 0 {
 		clog.Infof(ctx, "flush %s: empty file", fname)
 		err := os.WriteFile(fname, nil, 0644)
 		m.WriteDone(0, err)
@@ -1056,10 +1050,10 @@ func (e *entry) flush(ctx context.Context, fname string, m *iometrics.IOMetrics)
 			return fmt.Errorf("no data: retrieve %s: ", fname)
 		}
 		buf, err = digest.DataToBytes(ctx, e.data)
-		clog.Infof(ctx, "flush %s %s from source: %v", fname, e.d, err)
+		clog.Infof(ctx, "flush %s %s from source: %v", fname, e.data, err)
 		if err != nil {
 			e.setError(err)
-			return fmt.Errorf("flush %s size=%d: %w", fname, e.d.SizeBytes, err)
+			return fmt.Errorf("flush %s size=%d: %w", fname, e.data.Digest().SizeBytes, err)
 		}
 	} else {
 		clog.Infof(ctx, "flush %s from embedded buf", fname)
@@ -1152,9 +1146,9 @@ func (d *directory) store(ctx context.Context, fname string, e *entry) error {
 					cmdchanged := !bytes.Equal(ee.cmdhash, e.cmdhash)
 					if e.target != "" && ee.target != e.target {
 						clog.Infof(ctx, "store %s: cmdchagne:%t s:%q to %q", origFname, cmdchanged, ee.target, e.target)
-					} else if !e.d.IsZero() && ee.d != e.d && ee.d.SizeBytes != 0 && e.d.SizeBytes != 0 {
+					} else if !e.data.IsZero() && ee.data.Digest() != e.data.Digest() && ee.data.Digest().SizeBytes != 0 && e.data.Digest().SizeBytes != 0 {
 						// don't log nil to digest of empty file (size=0)
-						clog.Infof(ctx, "store %s: cmdchange:%t d:%v to %v", origFname, cmdchanged, ee.d, e.d)
+						clog.Infof(ctx, "store %s: cmdchange:%t d:%v to %v", origFname, cmdchanged, ee.data, e.data)
 					}
 				}
 				d.m.Store(fname, e)
