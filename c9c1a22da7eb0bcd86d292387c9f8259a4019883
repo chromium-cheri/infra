@@ -22,6 +22,30 @@
       },
       "revId": "c9c1a22da7eb0bcd86d292387c9f8259a4019883",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a76b7d33_c4c71756",
+        "filename": "appengine/monorail/redirect/redirect.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-05-17T19:17:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03dba107_8d8e4f22",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 34
+      },
+      "revId": "c9c1a22da7eb0bcd86d292387c9f8259a4019883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
