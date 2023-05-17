@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e054c6a_e81e6304",
+        "filename": "appengine/monorail/redirect/redirect.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-05-17T19:55:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a635eace_7f291d4a",
+      "range": {
+        "startLine": 59,
+        "startChar": 51,
+        "endLine": 59,
+        "endChar": 64
+      },
+      "revId": "01a1ddb6f608396133ae0c91018a13d1d4c18c63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c841cde9_e22a8108",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-05-17T19:49:02Z",
       "side": 1,
       "message": "For 100% coverage, add tests for no id (`\u0027/p/project1/issues/detail\u0027`) and `GetReicrectURL()` returning None",
+      "revId": "01a1ddb6f608396133ae0c91018a13d1d4c18c63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbe2e5e7_52ec0cbb",
+        "filename": "appengine/monorail/redirect/test/redirect_test.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-05-17T19:55:28Z",
+      "side": 1,
+      "message": "add i other cls",
+      "parentUuid": "c841cde9_e22a8108",
       "revId": "01a1ddb6f608396133ae0c91018a13d1d4c18c63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
