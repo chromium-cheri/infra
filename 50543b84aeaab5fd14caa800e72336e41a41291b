@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "414ec6ec_00f6ca77",
+        "filename": "appengine/monorail/redirect/redirect.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-05-17T18:53:51Z",
+      "side": 1,
+      "message": "The idea is that handling the user input happens as close as possible to where we receive it. In this case, handling/parsing/validation is fairly straightforward (convert to int), so it may not seem like a big difference, but it\u0027s better to maintain the principle, since often times handling user input can get very extensive.",
+      "parentUuid": "8eec25b4_96a8b189",
+      "range": {
+        "startLine": 75,
+        "startChar": 13,
+        "endLine": 75,
+        "endChar": 47
+      },
+      "revId": "50543b84aeaab5fd14caa800e72336e41a41291b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f148290_c55fd285",
         "filename": "appengine/monorail/redirect/redirect.py",
         "patchSetId": 18
