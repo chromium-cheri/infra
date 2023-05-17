@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db27e543_0a21db3c",
+        "filename": "appengine/monorail/redirect/redirect.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-05-17T15:35:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ca5bcf9_d6c97e74",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 2
+      },
+      "revId": "50543b84aeaab5fd14caa800e72336e41a41291b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "158adfab_4055225c",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "be574985_3b5fcdd1",
+        "filename": "appengine/monorail/redirect/redirect.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-05-17T15:35:03Z",
+      "side": 1,
+      "message": "I\u0027m not sure i get the idea here. why do we need to validating the dat is in a caononical format?",
+      "parentUuid": "158adfab_4055225c",
+      "range": {
+        "startLine": 75,
+        "startChar": 13,
+        "endLine": 75,
+        "endChar": 47
+      },
+      "revId": "50543b84aeaab5fd14caa800e72336e41a41291b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f148290_c55fd285",
         "filename": "appengine/monorail/redirect/redirect.py",
         "patchSetId": 18
@@ -60,6 +108,30 @@
       "writtenOn": "2023-05-17T00:55:55Z",
       "side": 1,
       "message": "Would we want to redirect to the issue list in this case? And the case on line 76 as well?",
+      "range": {
+        "startLine": 81,
+        "startChar": 9,
+        "endLine": 81,
+        "endChar": 13
+      },
+      "revId": "50543b84aeaab5fd14caa800e72336e41a41291b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0bbb4f4_63967642",
+        "filename": "appengine/monorail/redirect/redirect.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-05-17T15:35:03Z",
+      "side": 1,
+      "message": "Not all issue is migrated. in that case we should still show the monorail issue.",
+      "parentUuid": "6f148290_c55fd285",
       "range": {
         "startLine": 81,
         "startChar": 9,
@@ -110,6 +182,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "998dbcca_cebbdb0f",
+        "filename": "appengine/monorail/redirect/redirectissue.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-05-17T15:35:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8a58d93_4c6c5efe",
+      "revId": "50543b84aeaab5fd14caa800e72336e41a41291b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1c04a84_9b4944bf",
+        "filename": "appengine/monorail/redirect/redirectissue.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-05-17T15:35:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe1e6210_370d4710",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 33
+      },
+      "revId": "50543b84aeaab5fd14caa800e72336e41a41291b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d55e378_7c29bcd3",
@@ -123,6 +237,30 @@
       "writtenOn": "2023-05-17T00:55:55Z",
       "side": 1,
       "message": "nit: Redundant naming, since it\u0027s already in the `RedirectIssue` class, you could just call it `Get`",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 21
+      },
+      "revId": "50543b84aeaab5fd14caa800e72336e41a41291b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca77caf7_e42886db",
+        "filename": "appengine/monorail/redirect/redirectissue.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-05-17T15:35:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d55e378_7c29bcd3",
       "range": {
         "startLine": 14,
         "startChar": 5,
