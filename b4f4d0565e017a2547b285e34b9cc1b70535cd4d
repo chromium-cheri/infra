@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27b36318_df016a9e",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2023-05-17T22:56:56Z",
+      "side": 1,
+      "message": "​",
+      "parentUuid": "057df116_f6b7ef99",
+      "revId": "b4f4d0565e017a2547b285e34b9cc1b70535cd4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6b492f4_15331d0e",
