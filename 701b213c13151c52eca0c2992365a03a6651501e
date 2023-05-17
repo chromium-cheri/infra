@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "530f5246_0c325b18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-05-17T23:41:24Z",
+      "side": 1,
+      "message": "I am approving this now so you can submit today.\n\nAfter submission, you can verify the existing test flow by retry a build in test_runner_gce-dev, which uses the `latest` cipd label.",
+      "revId": "701b213c13151c52eca0c2992365a03a6651501e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ef40759_5392df6d",
