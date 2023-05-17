@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd78821b_d64de113",
+        "filename": "go/src/infra/cros/recovery/internal/components/urlpath/urlpath_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-05-17T15:52:38Z",
+      "side": 1,
+      "message": "nit: can just as simple as \"funcName(param) \u003d \u003cgot\u003e, want \u003cwant\u003e\" http://go/go-style/decisions#got-before-want",
+      "range": {
+        "startLine": 75,
+        "startChar": 14,
+        "endLine": 75,
+        "endChar": 52
+      },
+      "revId": "5753e3a0a3783e1e83c989d60ee9d34d3d9338f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

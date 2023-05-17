@@ -316,6 +316,30 @@
       },
       "revId": "344f1b48994d0ae44c814339f7722d11aa50af01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2275182a_f8417d98",
+        "filename": "go/src/infra/cros/recovery/internal/components/urlpath/urlpath.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-05-17T15:52:38Z",
+      "side": 1,
+      "message": "I think we can still do it in a similar way, e.g.\n\n```\nif id, ok :\u003d scopes.GetParam(...); ok \u0026\u0026 id !\u003d \"\" {\n    swarmingTaskId \u003d id\n} else {\n    swarmingTaskId \u003d \"none\"\n}\n```",
+      "parentUuid": "a8863730_6c3bd992",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 2
+      },
+      "revId": "344f1b48994d0ae44c814339f7722d11aa50af01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
