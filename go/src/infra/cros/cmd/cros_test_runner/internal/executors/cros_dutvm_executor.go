@@ -8,18 +8,24 @@ import (
 	"context"
 	"fmt"
 	"os"
+	"time"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
 	testapi "go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/luciexe/build"
+	"google.golang.org/protobuf/types/known/durationpb"
 
 	"infra/cros/cmd/cros_test_runner/common"
 	"infra/cros/cmd/cros_test_runner/internal/commands"
 	"infra/cros/cmd/cros_test_runner/internal/interfaces"
 	"infra/libs/vmlab"
 	vmlabapi "infra/libs/vmlab/api"
+)
+
+const (
+	vmLeaserExperimentStr string = "chromeos.cros_infra_config.vmleaser.launch"
 )
 
 // CrosDutVmExecutor implements the execution of the steps defined in supported
@@ -46,10 +52,14 @@ func (ex *CrosDutVmExecutor) getImageApi() (vmlabapi.ImageApi, error) {
 	return ex.ImageApi, err
 }
 
-func (ex *CrosDutVmExecutor) getInstanceApi() (vmlabapi.InstanceApi, error) {
+func (ex *CrosDutVmExecutor) getInstanceApi(hasExperiment bool) (vmlabapi.InstanceApi, error) {
 	var err error
 	if ex.InstanceApi == nil {
-		ex.InstanceApi, err = vmlab.NewInstanceApi(vmlabapi.ProviderId_GCLOUD)
+		if hasExperiment {
+			ex.InstanceApi, err = vmlab.NewInstanceApi(vmlabapi.ProviderId_VM_LEASER)
+		} else {
+			ex.InstanceApi, err = vmlab.NewInstanceApi(vmlabapi.ProviderId_GCLOUD)
+		}
 	}
 	return ex.InstanceApi, err
 }
@@ -109,11 +119,13 @@ func (ex *CrosDutVmExecutor) vmReleaseCommandExecution(
 	step, ctx := build.StartStep(ctx, "Release Dut VM")
 	defer func() { step.End(err) }()
 
-	instanceApi, err := ex.getInstanceApi()
+	hasExperiment := checkVmLeaserExperiment(ctx, cmd.BuildState.Build().GetInput().GetExperiments())
+	instanceApi, err := ex.getInstanceApi(hasExperiment)
 	if err != nil {
 		logging.Warningf(ctx, "failed to get instance API from vmlab: %v", err)
 		return nil
 	}
+	logging.Infof(ctx, "got instance api: %v", instanceApi)
 
 	err = instanceApi.Delete(ctx, cmd.DutVm)
 	if err == nil {
@@ -132,31 +144,58 @@ func (ex *CrosDutVmExecutor) vmLeaseCommandExecution(
 	step, ctx := build.StartStep(ctx, "Lease Dut VM")
 	defer func() { step.End(err) }()
 
-	instanceApi, err := ex.getInstanceApi()
+	hasExperiment := checkVmLeaserExperiment(ctx, cmd.BuildState.Build().GetInput().GetExperiments())
+	instanceApi, err := ex.getInstanceApi(hasExperiment)
 	if err != nil {
+		logging.Warningf(ctx, "failed to get instance API from vmlab: %v", err)
 		return err
 	}
+	logging.Infof(ctx, "got instance api: %v", instanceApi)
 
 	// TODO(b/274006123): remove hard coded configs
-	tags := make(map[string]string, 0)
-	tags["swarming-bot-name"] = os.Getenv("SWARMING_BOT_ID")
-	request := &vmlabapi.CreateVmInstanceRequest{
-		Config: &vmlabapi.Config{
-			Backend: &vmlabapi.Config_GcloudBackend{
-				GcloudBackend: &vmlabapi.Config_GCloudBackend{
-					Project:             "chromeos-gce-tests",
-					Zone:                "us-central1-a",
-					MachineType:         "n2-standard-4",
-					InstancePrefix:      "ctsprototype-",
-					PublicIp:            true,
-					AlwaysSshInternalIp: true,
-					Image:               cmd.DutVmGceImage,
-					Network:             "chromeos-gce-tests",
-					Subnet:              "us-central1",
+	var request *vmlabapi.CreateVmInstanceRequest
+	if hasExperiment {
+		img := fmt.Sprintf("projects/%v/global/images/%v", cmd.DutVmGceImage.GetProject(), cmd.DutVmGceImage.GetName())
+		d, _ := time.ParseDuration("60m")
+		request = &vmlabapi.CreateVmInstanceRequest{
+			Config: &vmlabapi.Config{
+				Backend: &vmlabapi.Config_VmLeaserBackend_{
+					VmLeaserBackend: &vmlabapi.Config_VmLeaserBackend{
+						Env: vmlabapi.Config_VmLeaserBackend_ENV_STAGING,
+						VmRequirements: &api.VMRequirements{
+							GceImage:       img,
+							GceRegion:      "us-central1-a",
+							GceProject:     "chromeos-gce-tests",
+							GceMachineType: "n2-standard-4",
+							GceNetwork:     "global/networks/chromeos-gce-tests",
+							GceSubnet:      "regions/us-central1/subnetworks/us-central1",
+							GceDiskSize:    20,
+						},
+						LeaseDuration: durationpb.New(d),
+					},
 				},
 			},
-		},
-		Tags: tags,
+		}
+	} else {
+		tags := make(map[string]string, 0)
+		tags["swarming-bot-name"] = os.Getenv("SWARMING_BOT_ID")
+		request = &vmlabapi.CreateVmInstanceRequest{
+			Config: &vmlabapi.Config{
+				Backend: &vmlabapi.Config_GcloudBackend{
+					GcloudBackend: &vmlabapi.Config_GCloudBackend{
+						Project:        "chromeos-gce-tests",
+						Zone:           "us-central1-a",
+						MachineType:    "n2-standard-4",
+						InstancePrefix: "ctsprototype-",
+						PublicIp:       false,
+						Image:          cmd.DutVmGceImage,
+						Network:        "chromeos-gce-tests",
+						Subnet:         "us-central1",
+					},
+				},
+			},
+			Tags: tags,
+		}
 	}
 
 	logging.Infof(ctx, "call VmLab to lease an instance with request %v", request)
@@ -207,4 +246,15 @@ func (ex *CrosDutVmExecutor) dutStartCommandExecution(
 	logging.Infof(ctx, "Cros-dut started at address: %v", dutServerAddress)
 	cmd.DutServerAddress = dutServerAddress
 	return err
+}
+
+// checkVmLeaserExperiment checks if there is an experiment running for VM
+// Leaser launch.
+func checkVmLeaserExperiment(ctx context.Context, experiments []string) bool {
+	for _, v := range experiments {
+		if v == vmLeaserExperimentStr {
+			return true
+		}
+	}
+	return false
 }
