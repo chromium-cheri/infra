@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "438a8ae3_d712346c",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-17T07:15:44Z",
+      "side": 1,
+      "message": "Can you define a constant?",
+      "range": {
+        "startLine": 75,
+        "startChar": 41,
+        "endLine": 75,
+        "endChar": 54
+      },
+      "revId": "654e5305e3987be9178e3c396a75f85e91a2d25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76c73d50_13654742",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-17T07:15:44Z",
+      "side": 1,
+      "message": "It\u0027s fine to create a connection per action. \nBut, please leave a TODO to reuse gRPC connections to avoid the connection issue on Windows.",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 84,
+        "endChar": 0
+      },
+      "revId": "654e5305e3987be9178e3c396a75f85e91a2d25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e35d699b_02bb49b8",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-17T07:15:44Z",
+      "side": 1,
+      "message": "Do you need a new context?",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 27
+      },
+      "revId": "654e5305e3987be9178e3c396a75f85e91a2d25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aa0f07e_767f3fe2",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-17T07:15:44Z",
+      "side": 1,
+      "message": "Labels can be different. \nFor example, Linux compiles have `type\u003dcompile,compiler\u003dclang,lang\u003dcpp` labels.\n\nSiso needs to somehow retrieve labels from rewrapper cfgs, and propagate them to reproxy.",
+      "range": {
+        "startLine": 117,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 44
+      },
+      "revId": "654e5305e3987be9178e3c396a75f85e91a2d25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4752f64a_814e3bfd",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-17T07:15:44Z",
+      "side": 1,
+      "message": "It also needs to retrieve strategy from rewrapper cfg.\ne.g. remote_local_fallback",
+      "range": {
+        "startLine": 134,
+        "startChar": 1,
+        "endLine": 134,
+        "endChar": 46
+      },
+      "revId": "654e5305e3987be9178e3c396a75f85e91a2d25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1fa9ef5_54233158",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-17T07:15:44Z",
+      "side": 1,
+      "message": "It\u0027s ok to always download for now. But, we will want to control downloads. \nSiso has download strategy config. So you can respect that.",
+      "range": {
+        "startLine": 153,
+        "startChar": 34,
+        "endLine": 153,
+        "endChar": 38
+      },
+      "revId": "654e5305e3987be9178e3c396a75f85e91a2d25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
