@@ -33,6 +33,24 @@
       "message": "Is there a best practice to organize the field order?",
       "revId": "3e1e65f57490c1e05020ef788597f25c64bee948",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35c53c60_2f4597d4",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-05-17T21:46:15Z",
+      "side": 1,
+      "message": "case by case basis, but generally keep public and private fields grouped.",
+      "parentUuid": "f95a4d12_23304e82",
+      "revId": "3e1e65f57490c1e05020ef788597f25c64bee948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
