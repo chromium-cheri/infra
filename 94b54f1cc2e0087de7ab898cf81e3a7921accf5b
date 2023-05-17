@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e6348740_83336371",
+        "filename": "go/src/infra/cros/recovery/internal/execs/chameleon/chameleon_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-05-17T04:26:42Z",
+      "side": 1,
+      "message": "Updated to use directly.",
+      "parentUuid": "5386075f_fbfe5220",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 28
+      },
+      "revId": "94b54f1cc2e0087de7ab898cf81e3a7921accf5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d266f89_d0b2c772",
         "filename": "go/src/infra/cros/recovery/internal/execs/chameleon/chameleon_execs.go",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2023-05-16T17:59:33Z",
       "side": 1,
       "message": "please use `chameleon_*` as other execs.\n\nexec seems set the status based on response, maybe `chameleon_check_audiobox_jackplugger`?",
+      "range": {
+        "startLine": 69,
+        "startChar": 17,
+        "endLine": 69,
+        "endChar": 22
+      },
+      "revId": "94b54f1cc2e0087de7ab898cf81e3a7921accf5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38013bab_4a8c6a4f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/chameleon/chameleon_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-05-17T04:26:42Z",
+      "side": 1,
+      "message": "Thanks for the suggestion, both function name and registration are updated 😊",
+      "parentUuid": "0d266f89_d0b2c772",
       "range": {
         "startLine": 69,
         "startChar": 17,
