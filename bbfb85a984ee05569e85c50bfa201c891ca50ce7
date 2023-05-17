@@ -22,6 +22,30 @@
       },
       "revId": "bbfb85a984ee05569e85c50bfa201c891ca50ce7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78cb6b32_ba7db639",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-05-17T18:55:43Z",
+      "side": 1,
+      "message": "Yeah good suggestion, done.",
+      "parentUuid": "226216ae_c89a1dab",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 1
+      },
+      "revId": "bbfb85a984ee05569e85c50bfa201c891ca50ce7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
