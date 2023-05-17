@@ -137,6 +137,75 @@
       },
       "revId": "654e5305e3987be9178e3c396a75f85e91a2d25d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "790cf112_da88e8eb",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-17T07:32:52Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be checked at the beginning?",
+      "range": {
+        "startLine": 174,
+        "startChar": 1,
+        "endLine": 177,
+        "endChar": 0
+      },
+      "revId": "654e5305e3987be9178e3c396a75f85e91a2d25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a782e9c2_4562ae9f",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-17T07:32:52Z",
+      "side": 1,
+      "message": "Do you need to retrieve more info from LogRecord?\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/third_party/reclient/api/log/log.proto;l\u003d56",
+      "range": {
+        "startLine": 178,
+        "startChar": 16,
+        "endLine": 178,
+        "endChar": 28
+      },
+      "revId": "654e5305e3987be9178e3c396a75f85e91a2d25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0f42772_66e7a64a",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-17T07:32:52Z",
+      "side": 1,
+      "message": "Doesn\u0027t `response` have other metadata?\nhttps://github.com/bazelbuild/remote-apis/blob/main/build/bazel/remote/execution/v2/remote_execution.proto#L958",
+      "range": {
+        "startLine": 182,
+        "startChar": 26,
+        "endLine": 182,
+        "endChar": 48
+      },
+      "revId": "654e5305e3987be9178e3c396a75f85e91a2d25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
