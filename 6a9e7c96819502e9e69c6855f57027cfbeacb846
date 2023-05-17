@@ -16,6 +16,23 @@
       "message": "Does this CL drop \"clang -M\" entirely?\nIf so, you need to cleanup docs/comments.\nhttps://source.chromium.org/search?q\u003df:siso%20%22clang%20-M%22%20-file:%5Eout%20-file:%5Egen\u0026sq\u003d",
       "revId": "6a9e7c96819502e9e69c6855f57027cfbeacb846",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2cea33d_6e45f804",
+        "filename": "go/src/infra/build/siso/build/deps_gcc.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-17T08:45:05Z",
+      "side": 1,
+      "message": "Does it make sense to call the simple scandeps as a new deps processor?\ne.g. gccscan\n\nOr do you want to keep using deps_gcc.go to reuse the existing code?",
+      "revId": "6a9e7c96819502e9e69c6855f57027cfbeacb846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
