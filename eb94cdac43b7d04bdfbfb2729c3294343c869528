@@ -33,6 +33,24 @@
       "message": "Can you explain a bit more on how the data dependency improved?",
       "revId": "eb94cdac43b7d04bdfbfb2729c3294343c869528",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4180794_3eb623de",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-05-17T21:50:00Z",
+      "side": 1,
+      "message": "This uses a.BotResources so it belongs better on a.  https://en.wikipedia.org/wiki/Law_of_Demeter",
+      "parentUuid": "edb4a6c0_e5c2af9e",
+      "revId": "eb94cdac43b7d04bdfbfb2729c3294343c869528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
