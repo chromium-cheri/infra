@@ -16,6 +16,74 @@
       "message": "I\u0027ll send out a separate CL that handles url routing so that the dropdowns can be shared between people.",
       "revId": "63556b715acbbe2b10cd14abdeb2562dbbc2cfb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c10bbc1_4cfe3292",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-17T20:56:19Z",
+      "side": 1,
+      "message": "Let\u0027s add a return type to the function\u0027s signature.",
+      "revId": "63556b715acbbe2b10cd14abdeb2562dbbc2cfb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfaf1495_10c77761",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-17T20:56:19Z",
+      "side": 1,
+      "message": "Also can you write a unit test to check at least one aggregation?",
+      "revId": "63556b715acbbe2b10cd14abdeb2562dbbc2cfb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d805fa3_99a27075",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-17T20:56:19Z",
+      "side": 1,
+      "message": "I don\u0027t think we need this function. All the logic inside it can still happen, just not inside another function.",
+      "revId": "63556b715acbbe2b10cd14abdeb2562dbbc2cfb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b751cdd0_c99a553c",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-17T20:56:19Z",
+      "side": 1,
+      "message": "Can\u0027t we just do \u003cVariantRow {...variant}} /\u003e  here?",
+      "revId": "63556b715acbbe2b10cd14abdeb2562dbbc2cfb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
