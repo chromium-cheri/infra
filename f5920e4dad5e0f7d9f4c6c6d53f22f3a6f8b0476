@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2631bc66_85065f85",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1654,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-05-17T01:01:55Z",
+      "side": 1,
+      "message": "I\u0027ve been putting pyversions\u003d[\u0027py3\u0027] on these where the universal wheel on pypi.org has only \"py3\" in the name (rather than py2-py3)\n\nIf this passes tryjobs, maybe it doesn\u0027t matter, do you have any thoughts on this?",
+      "revId": "f5920e4dad5e0f7d9f4c6c6d53f22f3a6f8b0476",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
