@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d761aa41_bfb7163a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-17T08:56:16Z",
+      "side": 1,
+      "message": "no.",
+      "parentUuid": "78750e12_042201d4",
+      "revId": "6a9e7c96819502e9e69c6855f57027cfbeacb846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f2cea33d_6e45f804",
         "filename": "go/src/infra/build/siso/build/deps_gcc.go",
         "patchSetId": 13
@@ -48,6 +66,30 @@
       "writtenOn": "2023-05-17T08:51:33Z",
       "side": 1,
       "message": "Oh, this CL still uses \"clang -M\", but adapts pre-computed subtrees?",
+      "range": {
+        "startLine": 144,
+        "startChar": 1,
+        "endLine": 144,
+        "endChar": 47
+      },
+      "revId": "6a9e7c96819502e9e69c6855f57027cfbeacb846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "085e81d1_1883fcda",
+        "filename": "go/src/infra/build/siso/build/deps_gcc.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-17T08:56:16Z",
+      "side": 1,
+      "message": "yeah. it just uses pre-computed subtree for sysroots and libc++.",
+      "parentUuid": "5cb7cf32_b612ae4a",
       "range": {
         "startLine": 144,
         "startChar": 1,
