@@ -2,10 +2,31 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import { render } from '@testing-library/react';
-import MockMetrics from '../../utils/MockMetrics.json';
-import { MetricType, TestMetricsArray } from '../../api/resources';
+import { fireEvent, render } from '@testing-library/react';
+import { MetricType, TestMetricsArray, TestVariantData } from '../../api/resources';
 import ResourcesRow from './ResourcesRow';
+import MockMetrics from '../../utils/MockMetrics.json';
+
+const mockVariant: TestVariantData[] = [
+  {
+    suite: 'suite',
+    builder: 'builder',
+    metrics: new Map<string, TestMetricsArray>(
+      Object.entries(
+          {
+            '01-02-2012': {
+              'data': [
+                {
+                  metric_type: MetricType.NUM_RUNS,
+                  metric_value: 2,
+                },
+              ],
+            },
+          },
+      ),
+  ),
+  }
+]
 
 const testDateMetricData = {
   test_id: MockMetrics[0].test_id,
@@ -25,11 +46,11 @@ const testDateMetricData = {
           },
       ),
   ),
-  variants: Array(1),
+  variants: mockVariant,
 };
 
 describe('when rendering the ResourcesRow', () => {
-  it('should render the TableRow', () => {
+  it('should render the TableRow and VariantRow', () => {
     const { getByTestId } = render(
         <table>
           <tbody>
@@ -37,7 +58,11 @@ describe('when rendering the ResourcesRow', () => {
           </tbody>
         </table>,
     );
+    const button = getByTestId('clickButton');
+    fireEvent.click(button);
     const tableRow = getByTestId('tableRowTest');
+    const variantRow = getByTestId('variantRowTest');
+    expect(variantRow).toBeInTheDocument();
     expect(tableRow).toBeInTheDocument();
   });
 });
