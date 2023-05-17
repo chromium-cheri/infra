@@ -105,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29674b7c_dc15c7f3",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-05-17T23:34:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6b492f4_15331d0e",
+      "revId": "b4f4d0565e017a2547b285e34b9cc1b70535cd4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbf66898_5e3ddf50",
@@ -136,6 +154,24 @@
       "side": 1,
       "message": "yeah, it\u0027s a bad name, I\u0027ll try to get to a better refactor \"checkpoint\".",
       "parentUuid": "cbf66898_5e3ddf50",
+      "revId": "b4f4d0565e017a2547b285e34b9cc1b70535cd4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edaeaa3e_2d9e1ec0",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-05-17T23:34:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37ecd5af_671b6e17",
       "revId": "b4f4d0565e017a2547b285e34b9cc1b70535cd4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
