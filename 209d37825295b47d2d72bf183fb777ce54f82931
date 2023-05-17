@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb61efb5_2f1ff257",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-05-17T14:56:42Z",
+      "side": 1,
+      "message": "no unit tests? these functions seem like really good candidates for unit tests. Especially for things like checking if the thresholds work and if default threshold is set or not.",
+      "revId": "209d37825295b47d2d72bf183fb777ce54f82931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3be0e44b_e375918f",
+        "filename": "go/src/infra/cr_builder_health/generate.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-05-17T14:56:42Z",
+      "side": 1,
+      "message": "nit:\n```\nif thresholds, err :\u003d getThresholds(ctx); err !\u003d nil {\n    return errors.Annotate(err, \"Get Thresholds\").Err()\n}\n```\n\nand same for others",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 0
+      },
+      "revId": "209d37825295b47d2d72bf183fb777ce54f82931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eabfea5d_ea7119f4",
+        "filename": "go/src/infra/cr_builder_health/generate.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-05-17T14:56:42Z",
+      "side": 1,
+      "message": "nit: Might be cleaner in the long run (especially if you plan on expanding metrics at some point) to pull this out to a proper SQL file in the same directory then just read the file in and use that in `bqClient.Query`",
+      "range": {
+        "startLine": 93,
+        "startChar": 1,
+        "endLine": 121,
+        "endChar": 3
+      },
+      "revId": "209d37825295b47d2d72bf183fb777ce54f82931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
