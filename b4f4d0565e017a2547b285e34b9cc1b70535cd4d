@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "057df116_f6b7ef99",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-05-17T20:10:38Z",
+      "side": 1,
+      "message": "See https://go.dev/doc/comment#type",
+      "parentUuid": "1cacdebc_36ae87f4",
+      "revId": "b4f4d0565e017a2547b285e34b9cc1b70535cd4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a6b492f4_15331d0e",
         "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
         "patchSetId": 1
