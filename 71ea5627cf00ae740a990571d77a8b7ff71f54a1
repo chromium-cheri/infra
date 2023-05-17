@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e12db51a_9397e4d4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-17T17:09:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb1d6708_826f7b81",
+      "revId": "71ea5627cf00ae740a990571d77a8b7ff71f54a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2227370_2abed1b2",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a123b18e_f55d3125",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.test.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-17T17:09:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2227370_2abed1b2",
+      "revId": "71ea5627cf00ae740a990571d77a8b7ff71f54a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c1edce5_3a9c477e",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-05-16T22:36:09Z",
       "side": 1,
       "message": "I think we can clean this up by making a VariantRow component. Should help reduce the confusing ternary stuff.",
+      "revId": "71ea5627cf00ae740a990571d77a8b7ff71f54a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce7caf7a_2d126d51",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-17T17:09:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c1edce5_3a9c477e",
       "revId": "71ea5627cf00ae740a990571d77a8b7ff71f54a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
