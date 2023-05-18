@@ -6,62 +6,59 @@
 package ui
 
 import (
-	"bytes"
-	"fmt"
 	"os"
-	"strings"
 
+	"go.chromium.org/luci/common/cli"
 	"golang.org/x/term"
 )
+
+type Subcommand func() int
+
+type Ui interface {
+	Run(app *cli.Application) int
+	PrintLines(msgs ...string)
+	StartSpinner(format string, args ...any)
+	StopSpinner(err error)
+}
 
 var (
 	// IsTerminal indicates the stdout is terminal or not.
 	IsTerminal = term.IsTerminal(int(os.Stdout.Fd()))
-	width      int
+	ui         Ui
 )
 
 func init() {
 	if !IsTerminal {
 		return
 	}
-	width, _, _ = term.GetSize(int(os.Stdout.Fd()))
+	if os.Getenv("SISO_UI") == "declui" {
+		ui = &declui{}
+	} else {
+		ui = &impui{}
+	}
 }
 
 // PrintLines prints message lines.
 // If msgs starts with \n, it will print from the current line.
 // Otherwise, it will replaces the last N lines, where N is len(msgs).
 func PrintLines(msgs ...string) {
-	if !IsTerminal {
-		os.Stdout.Write([]byte(strings.Join(msgs, "\t") + "\n"))
-		return
-	}
-	var buf bytes.Buffer
-	if len(msgs) > 0 && msgs[0] == "\n" {
-		msgs = msgs[1:]
-	} else {
-		// Clear the last N lines, where N is len(msgs).
-		for i := 0; i < len(msgs)-1; i++ {
-			fmt.Fprintf(&buf, "\r\033[K\033[A")
-		}
-		fmt.Fprintf(&buf, "\r\033[K")
+	ui.PrintLines(msgs...)
+}
 
-	}
-	for i, msg := range msgs {
-		if msg == "" {
-			continue
-		}
-		// Truncate in middle if too long, unless terminated with newline.
-		// If printing last message, don't truncate if any newline.
-		if width > 4 && len(msg)+3 > width-1 && ((width-4)/2) < len(msg) &&
-			((i < len(msgs)-1 && !strings.Contains(msg[:len(msg)-1], "\n")) ||
-				(i == len(msgs)-1 && !strings.Contains(msg, "\n"))) {
-			n := (width - 4) / 2
-			msg = msg[:n] + "..." + msg[len(msg)-n:]
-		}
-		if i > 0 {
-			fmt.Fprintln(&buf)
-		}
-		fmt.Fprint(&buf, msg)
-	}
-	os.Stdout.Write(buf.Bytes())
+// Run will execute the given application with the current ui.
+func Run(app *cli.Application) int {
+	return ui.Run(app)
+}
+
+// Spinner is a legacy shim for spinner operations.
+type Spinner struct{}
+
+// Start starts the spinner.
+func (s *Spinner) Start(format string, args ...any) {
+	ui.StartSpinner(format, args...)
+}
+
+// Stop stops the spinner.
+func (s *Spinner) Stop(err error) {
+	ui.StopSpinner(err)
 }
