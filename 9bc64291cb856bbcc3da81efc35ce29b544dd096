@@ -1,0 +1,242 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "661ce24e_641ae40f",
+        "filename": "go/src/infra/build/siso/ui/logui.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-18T08:50:22Z",
+      "side": 1,
+      "message": "Ui -\u003e UI\ngo/go-style/decisions#initialisms\n\nbut may want to drop UI suffix\nas ui.LogUI seems stutter?\ngo/go-style/decisions#repetition",
+      "revId": "9bc64291cb856bbcc3da81efc35ce29b544dd096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3663625a_324e6099",
+        "filename": "go/src/infra/build/siso/ui/logui.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-18T08:50:22Z",
+      "side": 1,
+      "message": "doc comment on exported API",
+      "revId": "9bc64291cb856bbcc3da81efc35ce29b544dd096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a319ba43_9d26687c",
+        "filename": "go/src/infra/build/siso/ui/logui.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-18T08:50:22Z",
+      "side": 1,
+      "message": "doc comment on exported API",
+      "revId": "9bc64291cb856bbcc3da81efc35ce29b544dd096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "653dc63a_ea1ece65",
+        "filename": "go/src/infra/build/siso/ui/logui.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-18T08:50:22Z",
+      "side": 1,
+      "message": "doc comment on exported API",
+      "revId": "9bc64291cb856bbcc3da81efc35ce29b544dd096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f6382e6_cfcdc3bf",
+        "filename": "go/src/infra/build/siso/ui/logui.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-18T08:50:22Z",
+      "side": 1,
+      "message": "doc comment on exported API",
+      "revId": "9bc64291cb856bbcc3da81efc35ce29b544dd096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dc06bdc_0301144f",
+        "filename": "go/src/infra/build/siso/ui/termui.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-18T08:50:22Z",
+      "side": 1,
+      "message": "Ui -\u003e UI\n\nor drop UI suffix?",
+      "revId": "9bc64291cb856bbcc3da81efc35ce29b544dd096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "354ecab6_c8a5d3c3",
+        "filename": "go/src/infra/build/siso/ui/termui.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-18T08:50:22Z",
+      "side": 1,
+      "message": "doc comment on exported API",
+      "revId": "9bc64291cb856bbcc3da81efc35ce29b544dd096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e263226_c30169f4",
+        "filename": "go/src/infra/build/siso/ui/termui.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-18T08:50:22Z",
+      "side": 1,
+      "message": "doc comment on exported API",
+      "revId": "9bc64291cb856bbcc3da81efc35ce29b544dd096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60cde5ad_01110473",
+        "filename": "go/src/infra/build/siso/ui/termui.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-18T08:50:22Z",
+      "side": 1,
+      "message": "doc comment on exported API",
+      "revId": "9bc64291cb856bbcc3da81efc35ce29b544dd096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32a9775d_ae925972",
+        "filename": "go/src/infra/build/siso/ui/termui.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-18T08:50:22Z",
+      "side": 1,
+      "message": "doc comment on exported API",
+      "revId": "9bc64291cb856bbcc3da81efc35ce29b544dd096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fb6fa34_01fcf3d3",
+        "filename": "go/src/infra/build/siso/ui/ui.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-18T08:50:22Z",
+      "side": 1,
+      "message": "need to use exported method name\nif this type is unexported?",
+      "revId": "9bc64291cb856bbcc3da81efc35ce29b544dd096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0a02172_f8b14042",
+        "filename": "go/src/infra/build/siso/ui/ui.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-18T08:50:22Z",
+      "side": 1,
+      "message": "Ui -\u003e UI\n\nor drop UI suffix?",
+      "revId": "9bc64291cb856bbcc3da81efc35ce29b544dd096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "210bfd61_74084ec5",
+        "filename": "go/src/infra/build/siso/ui/ui.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-18T08:50:22Z",
+      "side": 1,
+      "message": "no need to use pointer for empty struct\nand no receiver name is needed if it is not used.\n\nfunc (Spinner)",
+      "revId": "9bc64291cb856bbcc3da81efc35ce29b544dd096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21339c35_d014fb0f",
+        "filename": "go/src/infra/build/siso/ui/ui.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-18T08:50:22Z",
+      "side": 1,
+      "message": "func (Spinner)",
+      "revId": "9bc64291cb856bbcc3da81efc35ce29b544dd096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
