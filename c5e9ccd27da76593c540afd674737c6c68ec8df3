@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f78244b_2dadaff9",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/components/dut/update_dut_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-05-18T14:18:41Z",
+      "side": 1,
+      "message": "`GetNamespace` should already make this check (c.ufs_namespace \u003d\u003d \"\"), so this is redundant",
+      "revId": "c5e9ccd27da76593c540afd674737c6c68ec8df3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9995a23_85008d81",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/subcmds/update.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-05-18T14:18:41Z",
+      "side": 1,
+      "message": "i think this should be a new command (`satlab update dutstate`) rather than removing the code to update a DUT in general. we dont currently use the update DUT code but i dont think we want to kill the code",
+      "revId": "c5e9ccd27da76593c540afd674737c6c68ec8df3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
