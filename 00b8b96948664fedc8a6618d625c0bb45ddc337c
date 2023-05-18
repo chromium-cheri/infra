@@ -16,6 +16,63 @@
       "message": "No idea what these pkgs are for. Assuming not used?",
       "revId": "00b8b96948664fedc8a6618d625c0bb45ddc337c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04f8d95c_14be8983",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-18T22:28:50Z",
+      "side": 1,
+      "message": "I suspect that the pins just need to be moved forward, but this is a more topical suggestion, if you can do this and add a `todo: remove os/arch pinning when rolling these forward` or such.",
+      "revId": "00b8b96948664fedc8a6618d625c0bb45ddc337c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9965508d_de2efa9d",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-18T22:28:50Z",
+      "side": 1,
+      "message": "can you make this `${{os}}-${{arch\u003damd64}}`",
+      "range": {
+        "startLine": 151,
+        "startChar": 54,
+        "endLine": 151,
+        "endChar": 62
+      },
+      "revId": "00b8b96948664fedc8a6618d625c0bb45ddc337c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0dd8acc_2ec81079",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-18T22:28:50Z",
+      "side": 1,
+      "message": "can you make this `arch\u003damd64`",
+      "revId": "00b8b96948664fedc8a6618d625c0bb45ddc337c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
