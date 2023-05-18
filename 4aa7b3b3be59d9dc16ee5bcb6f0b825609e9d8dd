@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54c23efd_9c43ab63",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2023-05-18T04:12:58Z",
+      "side": 1,
+      "message": "Wasn\u0027t there another place that used this logic? Wonder if it makes sense to make this a func.",
+      "revId": "4aa7b3b3be59d9dc16ee5bcb6f0b825609e9d8dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
