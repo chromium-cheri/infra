@@ -33,6 +33,24 @@
       "message": "So we\u0027re summing here, but averaging in avgRuntime? Seems sus.",
       "revId": "adecc86320825f6314c5f09826fb5396e53d00fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9de7b021_cfac64be",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.test.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-18T17:23:46Z",
+      "side": 1,
+      "message": "Super sus. Updated so it\u0027s not sus anymore.",
+      "parentUuid": "9541dc40_904d7e09",
+      "revId": "adecc86320825f6314c5f09826fb5396e53d00fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
