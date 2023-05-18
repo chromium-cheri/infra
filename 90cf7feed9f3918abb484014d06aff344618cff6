@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9512b0b1_affc1cfc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-05-18T02:22:16Z",
+      "side": 1,
+      "message": "we should fix the vpython2.7 tests to pull in py2 from cipd, probably?\n\nthe others should be fixed to not require py2",
+      "revId": "90cf7feed9f3918abb484014d06aff344618cff6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
