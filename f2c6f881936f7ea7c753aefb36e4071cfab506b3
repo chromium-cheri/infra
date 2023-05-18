@@ -81,6 +81,30 @@
       },
       "revId": "f2c6f881936f7ea7c753aefb36e4071cfab506b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc60926d_0760a5e2",
+        "filename": "go/src/infra/cmd/drone-agent/internal/bot/drone.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2023-05-18T04:16:46Z",
+      "side": 1,
+      "message": "This seems well tested in unit tests and you _are_ cleaning up things.",
+      "parentUuid": "072d3b69_ccf60b2f",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 18
+      },
+      "revId": "f2c6f881936f7ea7c753aefb36e4071cfab506b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
