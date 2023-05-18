@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a78c99d0_e1b63467",
+        "filename": "recipes/recipe_modules/infra_checkout/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-05-18T19:53:26Z",
+      "side": 1,
+      "message": "I think that rather than allowing empty commits, the cwd here should be modified to append \u0027infra_internal\u0027 or \u0027infra\u0027 as appropriate.",
+      "range": {
+        "startLine": 169,
+        "startChar": 28,
+        "endLine": 169,
+        "endChar": 41
+      },
+      "revId": "7faa7bfd3600a9369535396e2754bae6cc9d53f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
