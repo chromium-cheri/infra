@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3836202f_a47285f8",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-05-18T16:55:53Z",
+      "side": 1,
+      "message": "I need to level up my golang skill. I feel using interface here is harder for me to understand or come up with.",
+      "range": {
+        "startLine": 339,
+        "startChar": 1,
+        "endLine": 339,
+        "endChar": 11
+      },
+      "revId": "b60b7bbdac5ed6cd1da0ea158f2d8e0a3aef9ca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
