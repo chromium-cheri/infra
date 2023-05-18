@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebb771cd_a476558a",
+        "filename": "go/src/infra/cmd/drone-agent/internal/bot/drone.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2023-05-18T00:34:49Z",
+      "side": 1,
+      "message": "Seems like a prefix not suffix?",
+      "revId": "f2c6f881936f7ea7c753aefb36e4071cfab506b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15148518_0f185e99",
+        "filename": "go/src/infra/cmd/drone-agent/internal/bot/drone.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2023-05-18T00:34:49Z",
+      "side": 1,
+      "message": "I find this much simpler to follow.\n\n```suggestion\n\tif len(str) \u003c n {\n\t\treturn str\n\t}\n\treturn str[:n]\n```",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 18
+      },
+      "revId": "f2c6f881936f7ea7c753aefb36e4071cfab506b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
