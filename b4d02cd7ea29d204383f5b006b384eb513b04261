@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3358e51a_5029d276",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2023-05-18T08:52:16Z",
+      "side": 1,
+      "message": "Hello Team,\n\nI have updated the peripherals.go in autotest and swarming to translate the audiobox jackplugger state from UFS to other platforms, PTAL.",
+      "revId": "b4d02cd7ea29d204383f5b006b384eb513b04261",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
