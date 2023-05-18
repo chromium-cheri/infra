@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a89d974e_36316a1d",
+        "filename": "go/src/infra/cmd/drone-agent/internal/bot/drone.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-05-18T00:59:01Z",
+      "side": 1,
+      "message": "dunno, I\u0027m not touching (or reading) this code/logic at all for this refactor.  If it ain\u0027t broke, at the very least don\u0027t break it",
+      "parentUuid": "ebb771cd_a476558a",
+      "revId": "f2c6f881936f7ea7c753aefb36e4071cfab506b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15148518_0f185e99",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-05-18T00:34:49Z",
       "side": 1,
       "message": "I find this much simpler to follow.\n\n```suggestion\n\tif len(str) \u003c n {\n\t\treturn str\n\t}\n\treturn str[:n]\n```",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 18
+      },
+      "revId": "f2c6f881936f7ea7c753aefb36e4071cfab506b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "072d3b69_ccf60b2f",
+        "filename": "go/src/infra/cmd/drone-agent/internal/bot/drone.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-05-18T00:59:01Z",
+      "side": 1,
+      "message": "ack, I\u0027m not touching (or reading) this code/logic at all for this refactor. If it ain\u0027t broke, at the very least don\u0027t break it",
+      "parentUuid": "15148518_0f185e99",
       "range": {
         "startLine": 137,
         "startChar": 0,
