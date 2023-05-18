@@ -889,7 +889,7 @@ class ConfigService(object):
     self.labeldef_tbl.Update(
         cnxn, {'rank': None}, project_id=config.project_id, commit=False)
     self.labeldef_tbl.InsertRows(
-        cnxn, LABELDEF_COLS, update_labeldef_rows, replace=True, commit=False)
+        cnxn, LABELDEF_COLS, update_labeldef_rows, replace=True, commit=False, ignore=True)
     self.labeldef_tbl.InsertRows(
         cnxn, LABELDEF_COLS[1:], new_labeldef_rows, commit=False)
     self.label_row_2lc.InvalidateKeys(cnxn, [config.project_id])
