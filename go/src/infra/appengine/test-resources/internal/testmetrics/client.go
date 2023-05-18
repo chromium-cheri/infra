@@ -18,6 +18,17 @@ import (
 	"infra/appengine/test-resources/api"
 )
 
+var (
+	periodToTestMetricTable = map[api.Period]string{
+		api.Period_DAY:  "test_metrics",
+		api.Period_WEEK: "weekly_test_metrics",
+	}
+	periodToFileMetricTable = map[api.Period]string{
+		api.Period_DAY:  "file_metrics",
+		api.Period_WEEK: "weekly_file_metrics",
+	}
+)
+
 // Client is used to fetch metrics from a given data source.
 type Client struct {
 	BqClient               *bigquery.Client
@@ -69,6 +80,11 @@ func (c *Client) FetchMetrics(ctx context.Context, req *api.FetchTestMetricsRequ
 		metricNames[i] = MetricSqlName(req.Metrics[i])
 	}
 
+	table, ok := periodToTestMetricTable[req.Period]
+	if !ok {
+		return nil, errors.Reason("Received unsupported period request: '%s'", req.Period).Err()
+	}
+
 	query := `
 	SELECT
 		m.date,
@@ -84,7 +100,7 @@ func (c *Client) FetchMetrics(ctx context.Context, req *api.FetchTestMetricsRequ
 			` + strings.Join(metricNames, ",\n") + `
 		)) FROM m.variant_summaries v)) AS variants
 	FROM
-		` + c.ProjectId + `.test_results.test_metrics AS m
+		` + c.ProjectId + `.test_results.` + table + `AS m
 	WHERE
 		DATE(date) IN UNNEST(@dates)
 	LIMIT @page_size OFFSET @page`
@@ -190,6 +206,137 @@ func (c *Client) FetchMetrics(ctx context.Context, req *api.FetchTestMetricsRequ
 				return nil, err
 			}
 		}
+		if err := rowVals.Error(); err != nil {
+			return nil, err
+		}
+	}
+
+	return response, nil
+}
+
+// Fetches requested metrics for the provided days and filters for a given
+// directory node. A directory node represents a directory or file and the
+// metrics are the combined metrics of the tests in these locations
+func (c *Client) FetchDirectoryMetrics(ctx context.Context, req *api.FetchDirectoryMetricsRequest) (*api.FetchDirectoryMetricsResponse, error) {
+	dates, err := bqToDateArray(req.GetDates())
+	if err != nil {
+		return nil, err
+	}
+
+	metricNames := make([]string, len(req.Metrics))
+	for i := 0; i < len(req.Metrics); i++ {
+		// Our column names aren't quite the metric type string
+		metricNames[i] = MetricSqlName(req.Metrics[i])
+	}
+
+	sumMetricNames := make([]string, len(metricNames))
+	for i := 0; i < len(metricNames); i++ {
+		sumMetricNames[i] = fmt.Sprintf("SUM(%s) AS %s,", metricNames[i], metricNames[i])
+	}
+
+	table, ok := periodToFileMetricTable[req.Period]
+	if !ok {
+		return nil, errors.Reason("Received unsupported period request: '%s'", req.Period).Err()
+	}
+
+	query := `
+	CREATE TEMP FUNCTION directories(filename STRING)
+	RETURNS ARRAY<STRING>
+	LANGUAGE js
+	AS r"""
+	  var dirs = [];
+	  var path = "//"
+	  var parts = filename.split("/")
+	  for (let i = 0; i < parts.length; i++) {
+		if (parts[i] == "")
+		  continue
+		path += parts[i]
+		dirs.push(path)
+		path += "/"
+	  }
+
+	  return dirs;
+	""";
+
+	WITH files AS (
+	  SELECT
+		m.date,
+		node_name,
+		` + strings.Join(metricNames, ",\n") + `,
+		node_name = m.file_name as is_file,
+	  FROM ` + c.ProjectId + `.test_results. ` + table + ` AS m, UNNEST(directories(m.file_name)) AS node_name
+	  WHERE
+		m.component = @component
+		AND DATE(date) IN UNNEST(@dates)
+	)
+
+	SELECT
+	  date,
+	  node_name,
+	  ARRAY_REVERSE(SPLIT(node_name, '/'))[SAFE_OFFSET(0)] AS display_name,
+	  ANY_VALUE(n.is_file) AS is_file,
+	  ` + strings.Join(sumMetricNames, ",\n") + `
+	FROM files n
+	WHERE STARTS_WITH(node_name, @parent || "/") AND
+		REGEXP_CONTAINS(SUBSTR(node_name, LENGTH(@parent) + 2), "^[^/]*$")
+	GROUP BY node_name, date`
+
+	q := c.BqClient.Query(query)
+
+	q.Parameters = []bigquery.QueryParameter{
+		{Name: "dates", Value: dates},
+		{Name: "component", Value: req.Component},
+		{Name: "parent", Value: req.ParentId},
+	}
+
+	job, err := q.Run(ctx)
+	if err != nil {
+		return nil, err
+	}
+	it, err := job.Read(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	// maps for quick lookup of the node id
+	filenameToTestDateMetricData := make(map[string]*api.DirectoryNode)
+
+	response := &api.FetchDirectoryMetricsResponse{}
+	for {
+		var rowVals rowLoader
+		err = it.Next(&rowVals)
+		if err == iterator.Done {
+			break
+		}
+		if err != nil {
+			return nil, errors.Annotate(err, "obtain next test summary row").Err()
+		}
+		nodeName := rowVals.String("node_name")
+		dirNode, ok := filenameToTestDateMetricData[nodeName]
+		if !ok {
+			nodeType := api.DirectoryNodeType_DIRECTORY
+			if rowVals.Bool("is_file") {
+				nodeType = api.DirectoryNodeType_FILENAME
+			}
+			dirNode = &api.DirectoryNode{
+				Id:      nodeName,
+				Metrics: make(map[string]*api.TestMetricsArray),
+				Name:    rowVals.String("display_name"),
+				Type:    nodeType,
+			}
+			filenameToTestDateMetricData[nodeName] = dirNode
+			// Add to the actual struct being returned
+			response.Node = append(response.Node, dirNode)
+		}
+
+		// Each row is the summary of a node for a day
+		date := rowVals.Date("date").String()
+
+		// Handle the metric rollup metrics
+		dirNode.Metrics[date] = &api.TestMetricsArray{
+			Data: rowVals.Metrics(req.Metrics),
+		}
+
 		if err := rowVals.Error(); err != nil {
 			return nil, err
 		}
