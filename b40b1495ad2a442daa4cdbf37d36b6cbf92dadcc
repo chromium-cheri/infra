@@ -16,6 +16,24 @@
       "message": "lgtm with question: Have we considered changing the \"required\" bit if it\u0027s actually not required?",
       "revId": "b40b1495ad2a442daa4cdbf37d36b6cbf92dadcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "088df193_02218156",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2023-05-18T16:08:18Z",
+      "side": 1,
+      "message": "I think we need require revision in manifest while fetching file content from gitiles while serving coverage",
+      "parentUuid": "5af1c973_d28f7cf0",
+      "revId": "b40b1495ad2a442daa4cdbf37d36b6cbf92dadcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
