@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95ff1e05_52b1719f",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-05-18T01:05:15Z",
+      "side": 1,
+      "message": "btw this is an example of the \"better data dependency\" from the earlier CL @bniche",
+      "revId": "55bc0d2befd1da48e066614b032b8624c967e22d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
