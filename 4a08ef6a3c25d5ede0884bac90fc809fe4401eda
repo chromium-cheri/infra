@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b562af64_5616af6f",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-05-18T19:05:02Z",
+      "side": 1,
+      "message": "Done. ok in this case isn\u0027t an err just a bool",
+      "parentUuid": "0118d6a8_fd20f5a5",
+      "range": {
+        "startLine": 85,
+        "startChar": 2,
+        "endLine": 85,
+        "endChar": 63
+      },
+      "revId": "4a08ef6a3c25d5ede0884bac90fc809fe4401eda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46efb864_090db2be",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-18T16:41:04Z",
       "side": 1,
       "message": "I think we should add a brief description of what Directory means here since this has the same description as the function FetchMetrics at the moment",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 62
+      },
+      "revId": "4a08ef6a3c25d5ede0884bac90fc809fe4401eda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ee8e73c_f5daab0e",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-05-18T19:05:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46efb864_090db2be",
       "range": {
         "startLine": 217,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a203439_03b4161e",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-05-18T19:05:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3f6f9e5_eb1c2465",
+      "range": {
+        "startLine": 237,
+        "startChar": 2,
+        "endLine": 237,
+        "endChar": 63
+      },
+      "revId": "4a08ef6a3c25d5ede0884bac90fc809fe4401eda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84af87a9_b4baefa1",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-05-18T16:41:04Z",
       "side": 1,
       "message": "is the OFFSET(0) required? Seems like it doesn\u0027t do anything just from the look of it",
+      "range": {
+        "startLine": 274,
+        "startChar": 40,
+        "endLine": 274,
+        "endChar": 49
+      },
+      "revId": "4a08ef6a3c25d5ede0884bac90fc809fe4401eda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d6acdc1_7db14cc0",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-05-18T19:05:02Z",
+      "side": 1,
+      "message": "I\u0027m taking the last element by splitting and reversing the full file name and taking the first array element. The offset is necessary, but I\u0027m going to update it to SAFE_OFFSET so we end up with an empty string if it doesn\u0027t work",
+      "parentUuid": "84af87a9_b4baefa1",
       "range": {
         "startLine": 274,
         "startChar": 40,
