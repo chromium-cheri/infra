@@ -16,6 +16,24 @@
       "message": "tested via:\n- inserting a `Machine` entity with non-empty `SKU` value\n- inserting a `DUT` entity referring to that machine\n\nWithout the DeviceConfigsExists fix, repros the issue in prod. With the DeviceConfigsExists fix, WAI.",
       "revId": "a244e318954af583eaaddf1f0f8ef8fd1ddca879",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33b3475b_c3dbb28c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-05-18T18:30:33Z",
+      "side": 1,
+      "message": "What does WAI mean?",
+      "parentUuid": "ae0068b0_acf69094",
+      "revId": "a244e318954af583eaaddf1f0f8ef8fd1ddca879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
