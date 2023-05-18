@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23758813_3fbc692e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-05-18T07:09:59Z",
+      "side": 1,
+      "message": "This is to prevent failure like\nhttps://ci.chromium.org/ui/p/infra/builders/try/infra-try-bionic-64/b8781341927663238769/overview",
+      "revId": "3da19972017becdd4e1fea2b3c65e30e9cbd1738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
