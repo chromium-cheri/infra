@@ -9,6 +9,9 @@ import (
 	"os"
 	"strings"
 	"time"
+
+	"github.com/maruel/subcommands"
+	"go.chromium.org/luci/common/cli"
 )
 
 // LogUi is a log-based UI.
@@ -17,6 +20,10 @@ type LogUi struct {
 }
 
 func (l *LogUi) Init() {}
+
+func (l *LogUi) Run(app *cli.Application) int {
+	return subcommands.Run(app, nil)
+}
 
 func (l *LogUi) PrintLines(msgs ...string) {
 	os.Stdout.Write([]byte(strings.Join(msgs, "\t") + "\n"))

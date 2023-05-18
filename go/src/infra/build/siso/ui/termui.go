@@ -10,18 +10,20 @@ import (
 	"os"
 	"time"
 
+	"github.com/maruel/subcommands"
+	"go.chromium.org/luci/common/cli"
 	"golang.org/x/term"
 )
 
-// spinner manages a spinner for long operation.
-type spinner struct {
+// termSpinner manages a spinner for long operation.
+type termSpinner struct {
 	quit, done chan struct{}
 	started    time.Time
 	n          int
 }
 
 // Start starts the spinner.
-func (s *spinner) Start(format string, args ...any) {
+func (s *termSpinner) Start(format string, args ...any) {
 	s.started = time.Now()
 	fmt.Printf(format, args...)
 	s.quit = make(chan struct{})
@@ -46,7 +48,7 @@ func (s *spinner) Start(format string, args ...any) {
 }
 
 // Stop stops the spinner.
-func (s *spinner) Stop(err error) {
+func (s *termSpinner) Stop(err error) {
 	close(s.quit)
 	<-s.done
 	if err != nil {
@@ -59,11 +61,15 @@ func (s *spinner) Stop(err error) {
 // TermUi is a terminal-based UI.
 type TermUi struct {
 	width   int
-	spinner spinner
+	spinner termSpinner
 }
 
 func (t *TermUi) Init() {
 	t.width, _, _ = term.GetSize(int(os.Stdout.Fd()))
+}
+
+func (t *TermUi) Run(app *cli.Application) int {
+	return subcommands.Run(app, nil)
 }
 
 func (t *TermUi) PrintLines(msgs ...string) {

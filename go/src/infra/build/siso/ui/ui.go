@@ -11,12 +11,15 @@ import (
 	"os"
 	"strings"
 
+	"go.chromium.org/luci/common/cli"
 	"golang.org/x/term"
 )
 
 type ui interface {
 	// Init inits the UI.
 	Init()
+	// Run will execute the given application with the current ui.
+	Run(app *cli.Application) int
 	// PrintLines prints message lines.
 	// If msgs starts with \n, it will print from the current line.
 	// Otherwise, it will replaces the last N lines, where N is len(msgs).
@@ -34,7 +37,11 @@ var CurrentUi ui
 
 func init() {
 	if term.IsTerminal(int(os.Stdout.Fd())) {
-		CurrentUi = &TermUi{}
+		if os.Getenv("SISO_UI") == "declui" {
+			CurrentUi = &declui{}
+		} else {
+			CurrentUi = &TermUi{}
+		}
 	} else {
 		CurrentUi = &LogUi{}
 	}
@@ -52,6 +59,11 @@ func IsTerminal() bool {
 // Otherwise, it will replaces the last N lines, where N is len(msgs).
 func PrintLines(msgs ...string) {
 	CurrentUi.PrintLines(msgs...)
+}
+
+// Run will execute the given application with the current ui.
+func Run(app *cli.Application) int {
+	return CurrentUi.Run(app)
 }
 
 // Spinner is a legacy shim for spinner operations.
