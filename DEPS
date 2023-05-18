@@ -171,6 +171,8 @@ deps = {
 
     ],
     'dep_type': 'cipd',
+    # Some of the above packages aren't available on linux-arm64.
+    'condition': 'host_os != "linux" or host_cpu != "arm64"',
   },
 
   # Hosts legacy packages needed by the infra environment
