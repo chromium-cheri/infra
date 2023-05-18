@@ -521,6 +521,16 @@ func (s *StepDef) ExpandLabels(ctx context.Context, inputs []string) []string {
 	if s.rule.Debug {
 		clog.Infof(ctx, "expands labels")
 	}
+	hasLabels := false
+	for _, path := range inputs {
+		if strings.Contains(path, ":") {
+			hasLabels = true
+			break
+		}
+	}
+	if !hasLabels {
+		return inputs
+	}
 	p := s.globals.path
 	seen := make(map[string]bool)
 	var expanded []string
@@ -549,7 +559,9 @@ func (s *StepDef) ExpandLabels(ctx context.Context, inputs []string) []string {
 			inputs = append(inputs, dep)
 		}
 	}
-	return expanded
+	inputs = make([]string, len(expanded))
+	copy(inputs, expanded)
+	return inputs
 }
 
 // ExpandedInputs returns expanded inputs, i.e. may include indirect inputs.
@@ -656,7 +668,9 @@ func (s *StepDef) ExpandedInputs(ctx context.Context) []string {
 		inputs = make([]string, len(newInputs))
 		copy(inputs, newInputs)
 	}
-	clog.Infof(ctx, "expanded inputs -> %d", len(inputs))
+	if s.rule.Debug {
+		clog.Infof(ctx, "expanded inputs -> %d", len(inputs))
+	}
 	return inputs
 }
 
