@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f74527a_d9d15e69",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/components/dut/update_dut_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-05-18T21:03:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f78244b_2dadaff9",
+      "revId": "c5e9ccd27da76593c540afd674737c6c68ec8df3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9995a23_85008d81",
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "+1 yes, please create a new command as `satlab update dutstate` or `satlab update state`",
       "parentUuid": "d9995a23_85008d81",
+      "revId": "c5e9ccd27da76593c540afd674737c6c68ec8df3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62c8bce7_8cf6d17d",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/subcmds/update.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-05-18T21:03:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c58278d5_5a960de4",
       "revId": "c5e9ccd27da76593c540afd674737c6c68ec8df3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
