@@ -6,7 +6,9 @@ package build
 
 import (
 	"fmt"
+	"hash/maphash"
 	"path/filepath"
+	"strings"
 	"sync"
 
 	log "github.com/golang/glog"
@@ -28,6 +30,9 @@ func NewPath(execRoot, dir string) *Path {
 	return &Path{
 		ExecRoot: execRoot,
 		Dir:      dir,
+		intern: symtab{
+			seed: maphash.MakeSeed(),
+		},
 	}
 }
 
@@ -44,7 +49,7 @@ func (p *Path) Check() error {
 
 // Intern interns the path.
 func (p *Path) Intern(path string) string {
-	return p.intern.Intern(path)
+	return p.intern.Intern(strings.Clone(path))
 }
 
 // MustFromWD converts cwd relative to exec root relative.
