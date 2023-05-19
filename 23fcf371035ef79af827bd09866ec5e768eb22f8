@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23f6532f_b619e83b",
+        "filename": "go/src/infra/build/siso/scandeps/cpp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-19T02:38:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12353d8e_56ccd43c",
+      "range": {
+        "startLine": 41,
+        "startChar": 3,
+        "endLine": 41,
+        "endChar": 11
+      },
+      "revId": "23fcf371035ef79af827bd09866ec5e768eb22f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "764aa4a7_e1f4580a",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-05-19T02:29:20Z",
       "side": 1,
       "message": "nit:\nYou may want to remove this log after implementing this feature.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 4
+      },
+      "revId": "23fcf371035ef79af827bd09866ec5e768eb22f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de051fa6_0fc2fe1f",
+        "filename": "go/src/infra/build/siso/scandeps/cpp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-19T02:38:37Z",
+      "side": 1,
+      "message": "I\u0027d like to keep it behind log.V(3)",
+      "parentUuid": "764aa4a7_e1f4580a",
       "range": {
         "startLine": 45,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21c4dba1_97c646d3",
+        "filename": "go/src/infra/build/siso/scandeps/cpp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-19T02:38:37Z",
+      "side": 1,
+      "message": "need to distinguish\n\n#include xx\nvs\n#includexx",
+      "parentUuid": "3d7da5e5_ddfef52a",
+      "range": {
+        "startLine": 64,
+        "startChar": 3,
+        "endLine": 66,
+        "endChar": 0
+      },
+      "revId": "23fcf371035ef79af827bd09866ec5e768eb22f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43565d08_9abb1734",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-05-19T02:29:20Z",
       "side": 1,
       "message": "Warning?",
+      "range": {
+        "startLine": 70,
+        "startChar": 10,
+        "endLine": 70,
+        "endChar": 15
+      },
+      "revId": "23fcf371035ef79af827bd09866ec5e768eb22f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e991551a_0d4f0589",
+        "filename": "go/src/infra/build/siso/scandeps/cpp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-19T02:38:37Z",
+      "side": 1,
+      "message": "it\u0027s behind log.V(2)",
+      "parentUuid": "43565d08_9abb1734",
       "range": {
         "startLine": 70,
         "startChar": 10,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8e78af9_f8c17814",
+        "filename": "go/src/infra/build/siso/scandeps/cpp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-19T02:38:37Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "eed765c3_41fad327",
+      "range": {
+        "startLine": 80,
+        "startChar": 3,
+        "endLine": 80,
+        "endChar": 18
+      },
+      "revId": "23fcf371035ef79af827bd09866ec5e768eb22f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "466d412e_526456f7",
@@ -146,6 +266,30 @@
       "writtenOn": "2023-05-19T02:29:20Z",
       "side": 1,
       "message": "Warning?",
+      "range": {
+        "startLine": 85,
+        "startChar": 10,
+        "endLine": 85,
+        "endChar": 15
+      },
+      "revId": "23fcf371035ef79af827bd09866ec5e768eb22f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92f2a2a8_04f306d4",
+        "filename": "go/src/infra/build/siso/scandeps/cpp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-19T02:38:37Z",
+      "side": 1,
+      "message": "behind log.V(2)",
+      "parentUuid": "466d412e_526456f7",
       "range": {
         "startLine": 85,
         "startChar": 10,
@@ -179,6 +323,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d286ee11_e314121b",
+        "filename": "go/src/infra/build/siso/scandeps/cpp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-19T02:38:37Z",
+      "side": 1,
+      "message": "behind log.V(2)",
+      "parentUuid": "e42805bf_60f4e4de",
+      "range": {
+        "startLine": 108,
+        "startChar": 9,
+        "endLine": 108,
+        "endChar": 14
+      },
+      "revId": "23fcf371035ef79af827bd09866ec5e768eb22f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba11c337_9e727741",
@@ -192,6 +360,30 @@
       "writtenOn": "2023-05-19T02:29:20Z",
       "side": 1,
       "message": "nit: this is already checked at L104.",
+      "range": {
+        "startLine": 148,
+        "startChar": 1,
+        "endLine": 148,
+        "endChar": 23
+      },
+      "revId": "23fcf371035ef79af827bd09866ec5e768eb22f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4117a726_9d49f497",
+        "filename": "go/src/infra/build/siso/scandeps/cpp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-19T02:38:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba11c337_9e727741",
       "range": {
         "startLine": 148,
         "startChar": 1,
@@ -225,6 +417,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd600dec_ff5cc53c",
+        "filename": "go/src/infra/build/siso/scandeps/cpp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-19T02:38:37Z",
+      "side": 1,
+      "message": "behind log.V(1)",
+      "parentUuid": "6167a349_0ed0e4d5",
+      "range": {
+        "startLine": 165,
+        "startChar": 9,
+        "endLine": 165,
+        "endChar": 14
+      },
+      "revId": "23fcf371035ef79af827bd09866ec5e768eb22f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09c6fd43_1898084d",
@@ -238,6 +454,30 @@
       "writtenOn": "2023-05-19T02:29:20Z",
       "side": 1,
       "message": "Warning?",
+      "range": {
+        "startLine": 191,
+        "startChar": 8,
+        "endLine": 191,
+        "endChar": 13
+      },
+      "revId": "23fcf371035ef79af827bd09866ec5e768eb22f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0be01368_bfe14a05",
+        "filename": "go/src/infra/build/siso/scandeps/cpp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-19T02:38:37Z",
+      "side": 1,
+      "message": "behind log.V(1)",
+      "parentUuid": "09c6fd43_1898084d",
       "range": {
         "startLine": 191,
         "startChar": 8,
@@ -271,6 +511,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4bfe5cf_d34951e5",
+        "filename": "go/src/infra/build/siso/scandeps/cpp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-19T02:38:37Z",
+      "side": 1,
+      "message": "behind log.V(1)",
+      "parentUuid": "6ad50008_5c4f0407",
+      "range": {
+        "startLine": 207,
+        "startChar": 8,
+        "endLine": 207,
+        "endChar": 13
+      },
+      "revId": "23fcf371035ef79af827bd09866ec5e768eb22f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6abc73a_9a378fd0",
@@ -284,6 +548,30 @@
       "writtenOn": "2023-05-19T02:29:20Z",
       "side": 1,
       "message": "Warning?",
+      "range": {
+        "startLine": 225,
+        "startChar": 9,
+        "endLine": 225,
+        "endChar": 14
+      },
+      "revId": "23fcf371035ef79af827bd09866ec5e768eb22f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f4866f9_cf0b226c",
+        "filename": "go/src/infra/build/siso/scandeps/cpp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-19T02:38:37Z",
+      "side": 1,
+      "message": "behind log.V(1)",
+      "parentUuid": "b6abc73a_9a378fd0",
       "range": {
         "startLine": 225,
         "startChar": 9,
