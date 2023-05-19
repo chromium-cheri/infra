@@ -114,6 +114,13 @@ def _step_run_py_tests(api, cwd, python3=False, timeout=None):
     else:
       venv = luci_dir.join('.vpython')
       py = 'python2'
+
+      # Install cpython to run these tests.
+      cpython_path = api.path['cache'].join('builder', 'cpython')
+      esnure_cpython = api.cipd.EnsureFile().add_package(
+          'infra/3pp/tools/cpython/${platform}', 'latest')
+      api.cipd.ensure(cpython_path, esnure_cpython)
+
       # Install vpython2.7 to run these tests.
       vpython_path = api.path['cache'].join('builder', 'vpython2.7')
       ensure_file = api.cipd.EnsureFile().add_package(
