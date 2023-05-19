@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3709ad69_6da83cbf",
+        "filename": "go/src/infra/build/siso/scandeps/cpp_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-19T02:40:39Z",
+      "side": 1,
+      "message": "Is there any other skipping cases?",
+      "range": {
+        "startLine": 147,
+        "startChar": 2,
+        "endLine": 147,
+        "endChar": 4
+      },
+      "revId": "9f133550403803f02fcb31da05bae4c2ef013e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1a6aad4_ab4e0623",
+        "filename": "go/src/infra/build/siso/scandeps/cpp_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-19T02:40:39Z",
+      "side": 1,
+      "message": "It\u0027s better to add function macro case and other invalid cases?",
+      "range": {
+        "startLine": 190,
+        "startChar": 3,
+        "endLine": 190,
+        "endChar": 4
+      },
+      "revId": "9f133550403803f02fcb31da05bae4c2ef013e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04b32118_3da22ad4",
+        "filename": "go/src/infra/build/siso/scandeps/doc.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-19T02:40:39Z",
+      "side": 1,
+      "message": "Shall we add a test case for this?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 0
+      },
+      "revId": "9f133550403803f02fcb31da05bae4c2ef013e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
