@@ -159,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b0a4fa4_9a7acc10",
+        "filename": "go/src/infra/build/siso/scandeps/cpp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-19T02:43:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "21c4dba1_97c646d3",
+      "range": {
+        "startLine": 64,
+        "startChar": 3,
+        "endLine": 66,
+        "endChar": 0
+      },
+      "revId": "23fcf371035ef79af827bd09866ec5e768eb22f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43565d08_9abb1734",
@@ -654,6 +678,30 @@
       "side": 1,
       "message": "ah, not \"like Forge\" :-)\n\nhttps://www.merriam-webster.com/thesaurus/forged",
       "parentUuid": "f753935e_24d0c702",
+      "range": {
+        "startLine": 5,
+        "startChar": 29,
+        "endLine": 5,
+        "endChar": 35
+      },
+      "revId": "23fcf371035ef79af827bd09866ec5e768eb22f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "494d0984_904e6210",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-19T02:43:05Z",
+      "side": 1,
+      "message": "Oh, I see!",
+      "parentUuid": "8a7f41e1_b55b2bbb",
       "range": {
         "startLine": 5,
         "startChar": 29,
