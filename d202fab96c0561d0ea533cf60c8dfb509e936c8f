@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f15e7088_e33bd090",
+        "filename": "go/src/infra/build/siso/build/progress_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-19T05:26:05Z",
+      "side": 1,
+      "message": "might be better have ui.UI in *Builder ?",
+      "revId": "d202fab96c0561d0ea533cf60c8dfb509e936c8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c49d037_9ee3f7ac",
+        "filename": "go/src/infra/build/siso/ui/ui.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-19T05:26:05Z",
+      "side": 1,
+      "message": "exported type?",
+      "revId": "d202fab96c0561d0ea533cf60c8dfb509e936c8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "463221a4_5a4dd4fc",
+        "filename": "go/src/infra/build/siso/ui/ui.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-19T05:26:05Z",
+      "side": 1,
+      "message": "no need to have init method?\nit\u0027s only needed for TermUI?",
+      "revId": "d202fab96c0561d0ea533cf60c8dfb509e936c8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c24120b_f5e206f5",
+        "filename": "go/src/infra/build/siso/ui/ui.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-19T05:26:05Z",
+      "side": 1,
+      "message": "Default is more common in go?\n\ne.g.\nhttps://pkg.go.dev/net/http#pkg-variables",
+      "revId": "d202fab96c0561d0ea533cf60c8dfb509e936c8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
