@@ -1088,14 +1088,18 @@ func (d *directory) store(ctx context.Context, fname string, e *entry) (*entry, 
 		v, ok := d.m.Load(elem)
 		if ok {
 			dent := v.(*entry)
-			d = dent.getDir()
-			if log.V(9) {
-				clog.Infof(ctx, "store %s subdir0 %s %s -> %s (%v)", origFname, elem, fname, d, dent)
+			if dent != nil && dent.err == nil {
+				subdir := dent.getDir()
+				if log.V(9) {
+					clog.Infof(ctx, "store %s subdir0 %s %s -> %s (%v)", origFname, elem, fname, d, dent)
+				}
+				if subdir == nil {
+					return nil, fmt.Errorf("failed to set entry: %s not dir %#v", elem, dent)
+				}
+				d = subdir
+				continue
 			}
-			if d == nil {
-				return nil, fmt.Errorf("failed to set entry: %s not dir %#v", elem, dent)
-			}
-			continue
+			d.m.Delete(elem)
 		}
 		// create intermediate dir of elem.
 		lready := make(chan bool, 1)
