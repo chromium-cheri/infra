@@ -22,6 +22,30 @@
       },
       "revId": "7faa7bfd3600a9369535396e2754bae6cc9d53f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5972bc4d_af3aa56f",
+        "filename": "recipes/recipe_modules/infra_checkout/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-05-19T07:36:32Z",
+      "side": 1,
+      "message": "is there a reason this comment is on this specific cwd?\n\nin this case afaict, commit_change()\nis called here: https://source.chromium.org/chromium/infra/infra/+/main:recipes/recipes/infra_repo_trybot.py;l\u003d47-58?q\u003d%22.commit_change(%22\n\n`patch_root` has \u0027infra_internal\u0027 or \u0027infra\u0027 appended\n\nhttps://logs.chromium.org/logs/infra/buildbucket/cr-buildbucket/8780691793072811105/+/u/commit_git_patch/execution_details\n\nshows\n`escaped for shell: \u0027C:\\b\\s\\w\\ir\\cipd_bin_packages\\git.exe\u0027 -c \u0027user.email\u003dcommit-bot@chromium.org\u0027 -c \u0027user.name\u003dThe Commit Bot\u0027 commit --allow-empty -a -m \u0027Committed patch\u0027\nin dir C:\\b\\s\\w\\ir\\cache\\builder\\infra`\n\nam i missing something?",
+      "parentUuid": "a78c99d0_e1b63467",
+      "range": {
+        "startLine": 169,
+        "startChar": 28,
+        "endLine": 169,
+        "endChar": 41
+      },
+      "revId": "7faa7bfd3600a9369535396e2754bae6cc9d53f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
