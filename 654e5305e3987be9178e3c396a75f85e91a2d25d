@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2ebc289_b46f955f",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-19T07:09:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "438a8ae3_d712346c",
+      "range": {
+        "startLine": 75,
+        "startChar": 41,
+        "endLine": 75,
+        "endChar": 54
+      },
+      "revId": "654e5305e3987be9178e3c396a75f85e91a2d25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76c73d50_13654742",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-17T07:15:44Z",
       "side": 1,
       "message": "It\u0027s fine to create a connection per action. \nBut, please leave a TODO to reuse gRPC connections to avoid the connection issue on Windows.",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 84,
+        "endChar": 0
+      },
+      "revId": "654e5305e3987be9178e3c396a75f85e91a2d25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17c5a727_dbfddd97",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-19T07:09:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76c73d50_13654742",
       "range": {
         "startLine": 78,
         "startChar": 1,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1efd99c4_350d0593",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-19T07:09:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e35d699b_02bb49b8",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 27
+      },
+      "revId": "654e5305e3987be9178e3c396a75f85e91a2d25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1aa0f07e_767f3fe2",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-05-17T07:15:44Z",
       "side": 1,
       "message": "Labels can be different. \nFor example, Linux compiles have `type\u003dcompile,compiler\u003dclang,lang\u003dcpp` labels.\n\nSiso needs to somehow retrieve labels from rewrapper cfgs, and propagate them to reproxy.",
+      "range": {
+        "startLine": 117,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 44
+      },
+      "revId": "654e5305e3987be9178e3c396a75f85e91a2d25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89115847_410959c3",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-19T07:09:24Z",
+      "side": 1,
+      "message": "Added a TODO",
+      "parentUuid": "1aa0f07e_767f3fe2",
       "range": {
         "startLine": 117,
         "startChar": 1,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41817508_1225f767",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-19T07:09:24Z",
+      "side": 1,
+      "message": "Added a TODO",
+      "parentUuid": "4752f64a_814e3bfd",
+      "range": {
+        "startLine": 134,
+        "startChar": 1,
+        "endLine": 134,
+        "endChar": 46
+      },
+      "revId": "654e5305e3987be9178e3c396a75f85e91a2d25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1fa9ef5_54233158",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-05-17T07:15:44Z",
       "side": 1,
       "message": "It\u0027s ok to always download for now. But, we will want to control downloads. \nSiso has download strategy config. So you can respect that.",
+      "range": {
+        "startLine": 153,
+        "startChar": 34,
+        "endLine": 153,
+        "endChar": 38
+      },
+      "revId": "654e5305e3987be9178e3c396a75f85e91a2d25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aae72b59_30f76c36",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-19T07:09:24Z",
+      "side": 1,
+      "message": "Added a TODO",
+      "parentUuid": "a1fa9ef5_54233158",
       "range": {
         "startLine": 153,
         "startChar": 34,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "963487fd_216933bb",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-19T07:09:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "790cf112_da88e8eb",
+      "range": {
+        "startLine": 174,
+        "startChar": 1,
+        "endLine": 177,
+        "endChar": 0
+      },
+      "revId": "654e5305e3987be9178e3c396a75f85e91a2d25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a782e9c2_4562ae9f",
@@ -185,6 +353,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e5a37a5_e0560c1d",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-19T07:09:24Z",
+      "side": 1,
+      "message": "Added a TODO",
+      "parentUuid": "a782e9c2_4562ae9f",
+      "range": {
+        "startLine": 178,
+        "startChar": 16,
+        "endLine": 178,
+        "endChar": 28
+      },
+      "revId": "654e5305e3987be9178e3c396a75f85e91a2d25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0f42772_66e7a64a",
@@ -198,6 +390,30 @@
       "writtenOn": "2023-05-17T07:32:52Z",
       "side": 1,
       "message": "Doesn\u0027t `response` have other metadata?\nhttps://github.com/bazelbuild/remote-apis/blob/main/build/bazel/remote/execution/v2/remote_execution.proto#L958",
+      "range": {
+        "startLine": 182,
+        "startChar": 26,
+        "endLine": 182,
+        "endChar": 48
+      },
+      "revId": "654e5305e3987be9178e3c396a75f85e91a2d25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2091546_23d467ae",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-19T07:09:24Z",
+      "side": 1,
+      "message": "Added a TODO",
+      "parentUuid": "f0f42772_66e7a64a",
       "range": {
         "startLine": 182,
         "startChar": 26,
