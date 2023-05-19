@@ -1625,6 +1625,30 @@ func crosRepairActions() map[string]*Action {
 			},
 			ExecName: "sample_fail",
 		},
+		"Validate chromebook X label": {
+			Docs: []string{
+				"Verify if DUT chromebook X state matches UFS data.",
+			},
+			Conditions: []string{
+				"Is Chromebook X supported",
+			},
+			Dependencies: []string{
+				"cros_verify_cbx_matches_ufs",
+			},
+			ExecName: "sample_pass",
+		},
+		"Is Chromebook X supported": {
+			Docs: []string{
+				"Chromebook X features are available starting from R115 version of ChromeOS on the DUT.",
+			},
+			Conditions: []string{
+				"Device is SSHable",
+			},
+			ExecName: "cros_is_on_expected_version",
+			ExecExtraArgs: []string{
+				"min_version:115",
+			},
+		},
 		"Servo USB-Key needs to be reflashed": {
 			Docs: []string{
 				"Check if it is time to download image to servo usbkey.",
