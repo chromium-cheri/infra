@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "322477f3_723de27b",
+        "filename": "go/src/infra/build/siso/build/progress_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-19T05:38:56Z",
+      "side": 1,
+      "message": "Will need further refactors e.g. progress.report does not have access to *Builder currently, not sure if ideal. Best to perform refactor in separate CL",
+      "parentUuid": "f15e7088_e33bd090",
+      "revId": "d202fab96c0561d0ea533cf60c8dfb509e936c8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c49d037_9ee3f7ac",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-05-19T05:26:05Z",
       "side": 1,
       "message": "exported type?",
+      "revId": "d202fab96c0561d0ea533cf60c8dfb509e936c8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa2adae2_eb90981d",
+        "filename": "go/src/infra/build/siso/ui/ui.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-19T05:38:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c49d037_9ee3f7ac",
       "revId": "d202fab96c0561d0ea533cf60c8dfb509e936c8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "743f89d1_b9f38fab",
+        "filename": "go/src/infra/build/siso/ui/ui.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-19T05:38:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "463221a4_5a4dd4fc",
+      "revId": "d202fab96c0561d0ea533cf60c8dfb509e936c8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c24120b_f5e206f5",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-05-19T05:26:05Z",
       "side": 1,
       "message": "Default is more common in go?\n\ne.g.\nhttps://pkg.go.dev/net/http#pkg-variables",
+      "revId": "d202fab96c0561d0ea533cf60c8dfb509e936c8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f924d12b_8aaf2944",
+        "filename": "go/src/infra/build/siso/ui/ui.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-19T05:38:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c24120b_f5e206f5",
       "revId": "d202fab96c0561d0ea533cf60c8dfb509e936c8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
