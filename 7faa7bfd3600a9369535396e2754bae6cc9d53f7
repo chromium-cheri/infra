@@ -46,6 +46,30 @@
       },
       "revId": "7faa7bfd3600a9369535396e2754bae6cc9d53f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc781661_f0266c88",
+        "filename": "recipes/recipe_modules/infra_checkout/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-05-19T17:11:17Z",
+      "side": 1,
+      "message": "Sorry, the reformatting of those lines threw me and I thought the logic in this function had been modified. You\u0027re right that the paths for this recipe are lined up correctly, I mistakenly assumed it was a similar problem that infra-internal-presubmit had.\n\nHowever, the only reason that the commit should be empty after applying the patch is if the checked out version of the code already contains all of the changes in the patch. That\u0027s the case in the build you linked[1]. bot_update checks out f1452c7f64f817fcb1147d3ade1a1aad7c04cfc0 and at that revision go/src/infra/unifiedfleet/OWNERS[2] doesn\u0027t contain the line that was removed by the patch[3]. In such a case, failure seems like the correct outcome, though it might make sense to surface that there are no changes rather than just \"Infra Failure: Step(\u0027commit git patch\u0027) (retcode: 1)\"\n\n[1] https://ci.chromium.org/ui/p/infra/builders/try/infra-try-bionic-64/b8783553882795953553/overview\n[2] https://chromium.googlesource.com/infra/infra/+/f1452c7f64f817fcb1147d3ade1a1aad7c04cfc0/go/src/infra/unifiedfleet/OWNERS\n[3] https://crrev.com/c/4374823/2",
+      "parentUuid": "5972bc4d_af3aa56f",
+      "range": {
+        "startLine": 169,
+        "startChar": 28,
+        "endLine": 169,
+        "endChar": 41
+      },
+      "revId": "7faa7bfd3600a9369535396e2754bae6cc9d53f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
