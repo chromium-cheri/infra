@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "336199b0_3e03f340",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-19T20:40:35Z",
+      "side": 1,
+      "message": "Actually this CL might be unneeded and something else is broken.\n\nvpython2.7 is supposed to have its own cpython inside already https://source.chromium.org/chromium/infra/infra/+/main:build/packages/vpython2.7.yaml;l\u003d18?q\u003d%22infra%2Ftools%2Fluci%2Fvpython2.7%22\u0026ss\u003dchromium",
+      "revId": "e9711b31aab7579ce3815abcf1c5b4afdc64e60d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4694f6e4_5d59049c",
