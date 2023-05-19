@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f4a2c15_939ed2c2",
+        "filename": "go/src/infra/build/siso/scandeps/fs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-19T08:38:51Z",
+      "side": 1,
+      "message": "without this, hashfs would have lots of negative caches for non-existing header files for every include directory.\ne.g. \u003cstdint.h\u003e, \"string\" or popular C/C++ headers",
+      "parentUuid": "0047a7e8_cca2072d",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "d40e8eb9f546b7a03eaf68826da400fe5f058fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "23959102_06895fcd",
         "filename": "go/src/infra/build/siso/scandeps/fsview.go",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-19T08:21:11Z",
       "side": 1,
       "message": "Is this for reducing the scope of the file systems to optimize the speed?",
+      "range": {
+        "startLine": 17,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 9
+      },
+      "revId": "d40e8eb9f546b7a03eaf68826da400fe5f058fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40760e26_0abd500d",
+        "filename": "go/src/infra/build/siso/scandeps/fsview.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-19T08:38:51Z",
+      "side": 1,
+      "message": "yeah, it\u0027s for per scandeps process/request, so reduce unnecessary contention to filesystem.",
+      "parentUuid": "23959102_06895fcd",
       "range": {
         "startLine": 17,
         "startChar": 3,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c3ccd44c_ef606a32",
+        "filename": "go/src/infra/build/siso/scandeps/scan.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-19T08:38:51Z",
+      "side": 1,
+      "message": "yes",
+      "parentUuid": "14b58cb9_7055648a",
+      "range": {
+        "startLine": 129,
+        "startChar": 9,
+        "endLine": 129,
+        "endChar": 16
+      },
+      "revId": "d40e8eb9f546b7a03eaf68826da400fe5f058fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d1e1d04_80c601a7",
         "filename": "go/src/infra/build/siso/scandeps/scandeps.go",
         "patchSetId": 2
@@ -83,6 +155,30 @@
       "writtenOn": "2023-05-19T08:21:11Z",
       "side": 1,
       "message": "Why do you need a struct for the arguments of Scan()? \nAlso, why not including execRoot? It doesn\u0027t look like Request is propagated to other functions.",
+      "range": {
+        "startLine": 41,
+        "startChar": 5,
+        "endLine": 41,
+        "endChar": 12
+      },
+      "revId": "d40e8eb9f546b7a03eaf68826da400fe5f058fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c5201d7_b28d1787",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-19T08:38:51Z",
+      "side": 1,
+      "message": "it is useful for debugging.\n\nI logged this as json, and have `tool scandeps` to run scandeps to debug the issue just copy-and-paste request json to the tool (in gomax).",
+      "parentUuid": "0d1e1d04_80c601a7",
       "range": {
         "startLine": 41,
         "startChar": 5,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "53652bdc_36872db9",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-19T08:38:51Z",
+      "side": 1,
+      "message": "span may not have convenient method to get current duration?",
+      "parentUuid": "fd600cf2_ee578533",
+      "range": {
+        "startLine": 76,
+        "startChar": 1,
+        "endLine": 80,
+        "endChar": 0
+      },
+      "revId": "d40e8eb9f546b7a03eaf68826da400fe5f058fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1fcca0be_b58161a2",
         "filename": "go/src/infra/build/siso/scandeps/scandeps.go",
         "patchSetId": 2
@@ -129,6 +249,30 @@
       "writtenOn": "2023-05-19T08:21:11Z",
       "side": 1,
       "message": "Please define a constant. e.g. scanTimeout",
+      "range": {
+        "startLine": 87,
+        "startChar": 11,
+        "endLine": 87,
+        "endChar": 32
+      },
+      "revId": "d40e8eb9f546b7a03eaf68826da400fe5f058fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af61f62b_2714c32e",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-19T08:38:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fcca0be_b58161a2",
       "range": {
         "startLine": 87,
         "startChar": 11,
@@ -164,6 +308,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a13dc4ab_4ff91165",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-19T08:38:51Z",
+      "side": 1,
+      "message": "unnecessary?\n\nfor _, name :\u003d range names { .. } will work for nil slice.",
+      "parentUuid": "30fc8e3d_4e5ac863",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 90,
+        "endChar": 7
+      },
+      "revId": "d40e8eb9f546b7a03eaf68826da400fe5f058fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f24b09d_ac4f81a5",
         "filename": "go/src/infra/build/siso/scandeps/scandeps.go",
         "patchSetId": 2
@@ -175,6 +343,30 @@
       "writtenOn": "2023-05-19T08:21:11Z",
       "side": 1,
       "message": "Don\u0027t you need to leave a log here?",
+      "range": {
+        "startLine": 102,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 17
+      },
+      "revId": "d40e8eb9f546b7a03eaf68826da400fe5f058fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f981eed9_df86d69a",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-19T08:38:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f24b09d_ac4f81a5",
       "range": {
         "startLine": 102,
         "startChar": 4,
@@ -198,6 +390,30 @@
       "writtenOn": "2023-05-19T08:21:11Z",
       "side": 1,
       "message": "Do you need to append inside scanner?",
+      "range": {
+        "startLine": 117,
+        "startChar": 4,
+        "endLine": 117,
+        "endChar": 21
+      },
+      "revId": "d40e8eb9f546b7a03eaf68826da400fe5f058fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b05984b_6b6cd2dd",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-19T08:38:51Z",
+      "side": 1,
+      "message": "yeah, so it can scan from deps ?",
+      "parentUuid": "3f2ae977_de914c89",
       "range": {
         "startLine": 117,
         "startChar": 4,
