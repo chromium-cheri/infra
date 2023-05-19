@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20f80b59_4792e389",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-05-19T22:44:57Z",
+      "side": 1,
+      "message": "Comment line too long http://go/go-style/decisions#comment-line-length",
+      "revId": "c2fa81bb8c6ce813ed0e207f4f18ba38c27c83fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db15c0f1_0c9d3648",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-05-19T22:44:57Z",
+      "side": 1,
+      "message": "Comment should be a complete sentence (i.e. you need punctuation) http://go/go-style/decisions#comment-sentences",
+      "revId": "c2fa81bb8c6ce813ed0e207f4f18ba38c27c83fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70eb8a9b_b8f75e4f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-05-19T22:44:57Z",
+      "side": 1,
+      "message": "```\nif !existsInList(...) {\n    ...\n}\n```",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 16
+      },
+      "revId": "c2fa81bb8c6ce813ed0e207f4f18ba38c27c83fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3efa4eb_e50a531a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-05-19T22:44:57Z",
+      "side": 1,
+      "message": "`ownershipData` is a pointer to a struct, and we set it for hosts. That means actually there\u0027s only one copy of the struct. If we modify the Pools field of it, it is changed for all hosts. Is that what you want? (IIUC, you want a copy for each host?)",
+      "range": {
+        "startLine": 146,
+        "startChar": 20,
+        "endLine": 146,
+        "endChar": 33
+      },
+      "revId": "c2fa81bb8c6ce813ed0e207f4f18ba38c27c83fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc5ebf5f_c38cc5c2",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-05-19T22:44:57Z",
+      "side": 1,
+      "message": "```\nif !existsInList(...) {\n    ...\n}\n```",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 16
+      },
+      "revId": "c2fa81bb8c6ce813ed0e207f4f18ba38c27c83fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f90136c_bde0bd56",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-05-19T22:44:57Z",
+      "side": 1,
+      "message": "nit: use\n\n    if err:\u003d foo(); err!\u003d nil{\n        logging.Debugf(...)\n    }",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 2
+      },
+      "revId": "c2fa81bb8c6ce813ed0e207f4f18ba38c27c83fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c077d45_895eea0a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-05-19T22:44:57Z",
+      "side": 1,
+      "message": "Same. Merge line 171 and 172.",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 2
+      },
+      "revId": "c2fa81bb8c6ce813ed0e207f4f18ba38c27c83fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
