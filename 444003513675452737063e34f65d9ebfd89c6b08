@@ -16,6 +16,24 @@
       "message": "doc comment on exported API",
       "revId": "444003513675452737063e34f65d9ebfd89c6b08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e443b40a_3defba65",
+        "filename": "go/src/infra/build/siso/ui/ui.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-19T05:54:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75e667db_2f700bc2",
+      "revId": "444003513675452737063e34f65d9ebfd89c6b08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
