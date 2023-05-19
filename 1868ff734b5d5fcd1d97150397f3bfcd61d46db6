@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fcb9f8d_7481297a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-05-19T23:45:39Z",
+      "side": 1,
+      "message": "nit: \n```\nbotsMap[host] \u003d \u0026ufspb.OwnershipData {\n    ...\n}\n```",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 33
+      },
+      "revId": "1868ff734b5d5fcd1d97150397f3bfcd61d46db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52f0aed7_53c07c3f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-05-19T23:45:39Z",
+      "side": 1,
+      "message": "nit: same with the above that merge them as one statement.",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 42
+      },
+      "revId": "1868ff734b5d5fcd1d97150397f3bfcd61d46db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08946f26_4ac82510",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-05-19T23:45:39Z",
+      "side": 1,
+      "message": "This is a similar case that we set the pointer to each machine in the `entities`, and then we `updateBot...` it. From this function, I cannot tell what kind of updating we do to the `ownershipData`. Can you confirm that this what you want?",
+      "range": {
+        "startLine": 428,
+        "startChar": 31,
+        "endLine": 428,
+        "endChar": 44
+      },
+      "revId": "1868ff734b5d5fcd1d97150397f3bfcd61d46db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18c30f5d_6328a08b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-05-19T23:45:39Z",
+      "side": 1,
+      "message": "I saw some similar code here and below, and not sure how easy to make a helper function to simplify them. If it\u0027s easy, please do. But if it\u0027s not that trivial, e.g. need to define a new interface, then ignore this comment.",
+      "range": {
+        "startLine": 426,
+        "startChar": 0,
+        "endLine": 430,
+        "endChar": 45
+      },
+      "revId": "1868ff734b5d5fcd1d97150397f3bfcd61d46db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
