@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0047a7e8_cca2072d",
+        "filename": "go/src/infra/build/siso/scandeps/fs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-19T08:21:11Z",
+      "side": 1,
+      "message": "Just curious what overhead you observe during your experiments.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "d40e8eb9f546b7a03eaf68826da400fe5f058fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23959102_06895fcd",
+        "filename": "go/src/infra/build/siso/scandeps/fsview.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-19T08:21:11Z",
+      "side": 1,
+      "message": "Is this for reducing the scope of the file systems to optimize the speed?",
+      "range": {
+        "startLine": 17,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 9
+      },
+      "revId": "d40e8eb9f546b7a03eaf68826da400fe5f058fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14b58cb9_7055648a",
+        "filename": "go/src/infra/build/siso/scandeps/scan.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-19T08:21:11Z",
+      "side": 1,
+      "message": "Is this to avoid memory allocation for every nextInputs?",
+      "range": {
+        "startLine": 129,
+        "startChar": 9,
+        "endLine": 129,
+        "endChar": 16
+      },
+      "revId": "d40e8eb9f546b7a03eaf68826da400fe5f058fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d1e1d04_80c601a7",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-19T08:21:11Z",
+      "side": 1,
+      "message": "Why do you need a struct for the arguments of Scan()? \nAlso, why not including execRoot? It doesn\u0027t look like Request is propagated to other functions.",
+      "range": {
+        "startLine": 41,
+        "startChar": 5,
+        "endLine": 41,
+        "endChar": 12
+      },
+      "revId": "d40e8eb9f546b7a03eaf68826da400fe5f058fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd600cf2_ee578533",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-19T08:21:11Z",
+      "side": 1,
+      "message": "Why don\u0027t you just use a span to measure this?",
+      "range": {
+        "startLine": 76,
+        "startChar": 1,
+        "endLine": 80,
+        "endChar": 0
+      },
+      "revId": "d40e8eb9f546b7a03eaf68826da400fe5f058fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fcca0be_b58161a2",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-19T08:21:11Z",
+      "side": 1,
+      "message": "Please define a constant. e.g. scanTimeout",
+      "range": {
+        "startLine": 87,
+        "startChar": 11,
+        "endLine": 87,
+        "endChar": 32
+      },
+      "revId": "d40e8eb9f546b7a03eaf68826da400fe5f058fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30fc8e3d_4e5ac863",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-19T08:21:11Z",
+      "side": 1,
+      "message": "Do you need to check if this is nil?",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 90,
+        "endChar": 7
+      },
+      "revId": "d40e8eb9f546b7a03eaf68826da400fe5f058fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f24b09d_ac4f81a5",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-19T08:21:11Z",
+      "side": 1,
+      "message": "Don\u0027t you need to leave a log here?",
+      "range": {
+        "startLine": 102,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 17
+      },
+      "revId": "d40e8eb9f546b7a03eaf68826da400fe5f058fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f2ae977_de914c89",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-19T08:21:11Z",
+      "side": 1,
+      "message": "Do you need to append inside scanner?",
+      "range": {
+        "startLine": 117,
+        "startChar": 4,
+        "endLine": 117,
+        "endChar": 21
+      },
+      "revId": "d40e8eb9f546b7a03eaf68826da400fe5f058fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
