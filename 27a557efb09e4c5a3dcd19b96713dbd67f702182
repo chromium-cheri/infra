@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97aef11f_e3eeae06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-19T01:20:09Z",
+      "side": 1,
+      "message": "Blocked on:\nhttps://chromium-review.googlesource.com/c/infra/infra/+/4548578\nhttps://chrome-internal-review.googlesource.com/c/infra/infra_internal/+/5949611\n(and luci-go already has https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/build/NODEJS_VERSION)",
+      "revId": "27a557efb09e4c5a3dcd19b96713dbd67f702182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
