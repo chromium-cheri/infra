@@ -58,6 +58,7 @@ func crosRepairPlan() *Plan {
 			"Collect dmesg logs from DUT",
 			"Verify bootId and compare",
 			"Record type C status",
+			"Collect ChromeOS release version",
 			"All repair-requests resolved",
 			"Reset DUT-state reason",
 		},
@@ -3305,6 +3306,12 @@ func crosRepairActions() map[string]*Action {
 			},
 			// TODO(b/270760403): Make action critical and apply recovery actions.
 			AllowFailAfterRecovery: true,
+		},
+		"Collect ChromeOS release version": {
+			Docs: []string{
+				"Reads the ChromeOS release version from the DUT and stores it for reference in later repair steps.",
+			},
+			ExecName: "cros_update_os_release_version",
 		},
 	}
 }
