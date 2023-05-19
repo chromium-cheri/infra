@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b9f264a_8b139048",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-05-19T22:44:31Z",
+      "side": 1,
+      "message": "This won\u0027t work. This config is only for local testing",
+      "revId": "33492f6961bb865d45bb270b8d0d7c135bd1f679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f58428fb_c2361247",
+        "filename": "go/src/infra/unifiedfleet/app/config/config.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-05-19T22:44:31Z",
+      "side": 1,
+      "message": "Missing trailing \u0027,\u0027",
+      "range": {
+        "startLine": 507,
+        "startChar": 6,
+        "endLine": 507,
+        "endChar": 52
+      },
+      "revId": "33492f6961bb865d45bb270b8d0d7c135bd1f679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
