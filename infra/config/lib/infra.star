@@ -78,6 +78,7 @@ def builder(
         properties = None,
         schedule = None,
         extra_dimensions = None,
+        caches = None,
 
         # Triggering relations.
         triggered_by = None,
@@ -126,7 +127,7 @@ def builder(
     else:
         fail("unknown bucket")
 
-    caches = []
+    caches = list(caches or [])
     if os.startswith("Mac"):
         caches.append(infra.cache_osx_sdk)
 
