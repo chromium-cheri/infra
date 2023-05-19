@@ -25,6 +25,7 @@ var knownExperiments = map[string]string{
 	"gvisor":                      "",
 	"ignore-missing-local-inputs": "",
 	"use-reproxy":                 "",
+	"scandeps":                    "",
 }
 
 type experimentFeature struct {
