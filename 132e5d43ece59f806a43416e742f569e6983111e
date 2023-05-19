@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adda91d0_eafa01ec",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-05-19T21:15:48Z",
+      "side": 1,
+      "message": "should be `s *SatlabRpcServiceServer`",
+      "revId": "132e5d43ece59f806a43416e742f569e6983111e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
