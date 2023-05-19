@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37710266_4dc21271",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1639,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-05-19T21:45:21Z",
+      "side": 1,
+      "message": "This use pattern is usually for when \"main action\" is multi-steps(multiple actions), but in this case you can just put \"cros_verify_cbx_matches_ufs\" as ExecName, you\u0027ll need \"Device is SSHable\" in Dependencies though. Also you want to add `AllowFailAfterRecovery: true` in here so even it fails we don\u0027t say the DUT is broken.\n\n```\n\"Validate chromebook X label\": {\n    .....\n    Dependencies: []string{\n\t    \"Device is SSHable\",\n    },\n    ExecName: \"cros_verify_cbx_matches_ufs\",\n    AllowFailAfterRecovery: true,\n}\n```",
+      "range": {
+        "startLine": 1636,
+        "startChar": 3,
+        "endLine": 1639,
+        "endChar": 27
+      },
+      "revId": "2c6994f096fb8e4ecec21d7081d0937641259e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3100d12_eb7aed67",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1645,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-05-19T21:45:21Z",
+      "side": 1,
+      "message": "This should be dependency, note that when the condition fails, the action will be skipped but end status is success, and since this action will be used as condition of another action then it will trigger that action unexpectedly.",
+      "range": {
+        "startLine": 1645,
+        "startChar": 3,
+        "endLine": 1645,
+        "endChar": 13
+      },
+      "revId": "2c6994f096fb8e4ecec21d7081d0937641259e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f2188b2_fdec1328",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cbx.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-05-19T21:45:21Z",
+      "side": 1,
+      "message": "This info can be logging only, for observation we want to have model and sku info which is the end result our customer wants.",
+      "revId": "2c6994f096fb8e4ecec21d7081d0937641259e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
