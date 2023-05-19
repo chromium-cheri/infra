@@ -16,6 +16,23 @@
       "message": "PTAL.\n\nPatchset 1 is original CL.\nPatchset 2- contains the fix for reland.",
       "revId": "c10cd15e00f1ec76ebecf0177d196dca955f3a3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8bdd626_7e7750ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-05-19T07:02:58Z",
+      "side": 1,
+      "message": "Better to have test for the error?",
+      "revId": "c10cd15e00f1ec76ebecf0177d196dca955f3a3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
