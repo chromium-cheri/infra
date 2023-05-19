@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "e9711b31aab7579ce3815abcf1c5b4afdc64e60d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91e67735_f3d53ded",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-19T20:39:14Z",
+      "side": 1,
+      "message": "Its `bin` needs to be added to PATH, otherwise vpython will not be able to find it. See",
+      "revId": "e9711b31aab7579ce3815abcf1c5b4afdc64e60d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4694f6e4_5d59049c",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-19T20:39:14Z",
+      "side": 1,
+      "message": "`cpython_path.join(\u0027bin\u0027)` needs to be added to PATH, otherwise vpython will not be able to find Python (how does it know cache/builder/cpython exists?).\n\nSomething like:\n\n```\nenv_prefixes \u003d {}\nif vpython3:\n   ...\nelse:\n   ...\n   env_prefixes \u003d {\u0027PATH\u0027: cpython_path.join(\u0027bin\u0027)}\n   ...\n\nwith api.context(env_prefixes\u003denv_prefixes):\n  api.step(\u0027run tests %s\u0027 ...)\n```",
+      "range": {
+        "startLine": 119,
+        "startChar": 6,
+        "endLine": 119,
+        "endChar": 18
+      },
+      "revId": "e9711b31aab7579ce3815abcf1c5b4afdc64e60d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be372579_4142162d",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-19T20:39:14Z",
+      "side": 1,
+      "message": "I\u0027d prefer if we pin to a concrete version. Easier to debug breakages that way, less moving parts: `version:2@2.7.18.chromium.44` (taken from https://chrome-internal.googlesource.com/infradata/config/+/refs/heads/main/configs/cr-buildbucket/settings.cfg#49).\n\nThis is OK because it is unlikely we\u0027ll be moving it often.",
+      "range": {
+        "startLine": 121,
+        "startChar": 50,
+        "endLine": 121,
+        "endChar": 56
+      },
+      "revId": "e9711b31aab7579ce3815abcf1c5b4afdc64e60d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
