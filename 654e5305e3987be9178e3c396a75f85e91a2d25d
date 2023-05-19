@@ -189,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbb812a8_96e33aa1",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-19T07:59:17Z",
+      "side": 1,
+      "message": "Note that this needs to be fixed before rolling out this integration.\nOtherwise Reclient metrics will be mixed up.",
+      "parentUuid": "89115847_410959c3",
+      "range": {
+        "startLine": 117,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 44
+      },
+      "revId": "654e5305e3987be9178e3c396a75f85e91a2d25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4752f64a_814e3bfd",
