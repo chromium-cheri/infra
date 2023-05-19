@@ -16,6 +16,92 @@
       "message": "Wow, that\u0027s nice! The implementation is really simple and easy to understand. :)",
       "revId": "23fcf371035ef79af827bd09866ec5e768eb22f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aef5a2a1_54ab8c1d",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-19T01:59:48Z",
+      "side": 1,
+      "message": "nit:\nShould this file name be doc.go?",
+      "revId": "23fcf371035ef79af827bd09866ec5e768eb22f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f753935e_24d0c702",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-19T01:59:48Z",
+      "side": 1,
+      "message": "nit:\n`simple C/C++ dependency scanner like Forge.`",
+      "range": {
+        "startLine": 5,
+        "startChar": 29,
+        "endLine": 5,
+        "endChar": 35
+      },
+      "revId": "23fcf371035ef79af827bd09866ec5e768eb22f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fc1550f_1ade266a",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-19T01:59:48Z",
+      "side": 1,
+      "message": "Please elaborate a bit more about including redundant files to remote executions is fine.\n\nAs discussed offilne, we will potentially have a cache miss issue.\nSo please add a TODO with http://b/283341125.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "23fcf371035ef79af827bd09866ec5e768eb22f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b90c6ec8_d73a5958",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-19T01:59:48Z",
+      "side": 1,
+      "message": "Please add a motivation about avoiding digest calculation for performance.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 13
+      },
+      "revId": "23fcf371035ef79af827bd09866ec5e768eb22f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
