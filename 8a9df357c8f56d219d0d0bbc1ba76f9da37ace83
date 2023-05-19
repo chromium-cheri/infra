@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d91d0867_3421a14e",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-19T10:36:26Z",
+      "side": 1,
+      "message": "Will change this in a followup CL per the TODO.",
+      "parentUuid": "7f5110f7_092b9a93",
+      "revId": "8a9df357c8f56d219d0d0bbc1ba76f9da37ace83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de93cdef_e33468a3",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-05-19T08:37:23Z",
       "side": 1,
       "message": "Why not set ExecutionStrategy_REMOTE here?",
+      "range": {
+        "startLine": 138,
+        "startChar": 17,
+        "endLine": 138,
+        "endChar": 46
+      },
+      "revId": "8a9df357c8f56d219d0d0bbc1ba76f9da37ace83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "258c5fc1_f1ff1c5d",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-19T10:36:26Z",
+      "side": 1,
+      "message": "We want to support a configurable execution strategy, this supports configurability however is temporarily hardcoded to remote. Updated the TODO to clarify this.",
+      "parentUuid": "de93cdef_e33468a3",
       "range": {
         "startLine": 138,
         "startChar": 17,
