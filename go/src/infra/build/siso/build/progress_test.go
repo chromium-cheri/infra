@@ -14,9 +14,9 @@ import (
 )
 
 func TestProgress_NotIsTerminal(t *testing.T) {
-	currentUi := ui.CurrentUi
-	defer func() { ui.CurrentUi = currentUi }()
-	ui.CurrentUi = &ui.LogUi{}
+	currentUI := ui.Current
+	defer func() { ui.Current = currentUI }()
+	ui.Current = &ui.LogUI{}
 	var p progress
 	b := &Builder{
 		plan:  &plan{},
