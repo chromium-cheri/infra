@@ -51,6 +51,29 @@
       "parentUuid": "b8bdd626_7e7750ee",
       "revId": "c10cd15e00f1ec76ebecf0177d196dca955f3a3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5b45cf7_4db315bd",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1102,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-19T07:54:45Z",
+      "side": 1,
+      "message": "nit: Do we need a log for this case?",
+      "range": {
+        "startLine": 1102,
+        "startChar": 3,
+        "endLine": 1102,
+        "endChar": 19
+      },
+      "revId": "c10cd15e00f1ec76ebecf0177d196dca955f3a3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
