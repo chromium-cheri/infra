@@ -1,4 +1,4 @@
-// Copyright 2021 The Chromium OS Authors. All rights reserved.
+// Copyright 2021 The Chromium Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -15,6 +15,7 @@ import (
 	"fmt"
 	"io"
 	"io/ioutil"
+	"log"
 	"net/http"
 	"os"
 	"path"
@@ -435,6 +436,7 @@ func (c *ProdClient) GetRelatedChanges(ctx context.Context, host string, changeN
 	opt.Options = []string{"CURRENT_REVISION"}
 	changes, err := c.QueryChanges(ctx, host, opt)
 	if err != nil {
+		log.Printf(fmt.Sprintf("Error querying changes: %s", err))
 		return nil, err
 	}
 	var log changeLog
