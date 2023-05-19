@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92ec444d_962706de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-19T19:35:00Z",
+      "side": 1,
+      "message": "lgtm w/ suggestion",
+      "revId": "ed21e7fea877c9ef6236e5a2df980a4af1cfafe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9b30d49_f508ebc9",
+        "filename": "go/src/infra/tools/result_adapter/go.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-19T19:35:00Z",
+      "side": 1,
+      "message": "nit: I would consider doing this a bit more like:\n\n```\n// comment about why we need to escape things\nfunc maybeEscape(s string) string {\n  for pos, r :\u003d range s {\n    if r \u003e\u003d utf8.RuneSelf {\n      var ret strings.Builder\n      // we already know everything up to `pos` is single bytes, no need\n      // to iterate again.\n      ret.WriteString(s[:pos])\n      for _, r :\u003d range te.Test[pos:] {\n        if r \u003c utf8.RuneSelf {\n          ret.WriteRune(r)\n        } else {\n          ret.WriteString(fmt.Sprintf(\"(%U)\", r))\n        }\n      }\n      return ret.String()\n    }\n  }\n  return s\n}\n\n// then in here\nreturn fmt.Sprintf(\"%s.%s\", te.Package, maybeEscape(te.Test))\n```",
+      "revId": "ed21e7fea877c9ef6236e5a2df980a4af1cfafe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
