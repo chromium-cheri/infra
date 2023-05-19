@@ -16,6 +16,24 @@
       "message": "WIP: I still need to figure out the correct device command. In the meanwhile, could you please check everything else for correctness?",
       "revId": "0b188c4840e0b9432f05f781a7072dee16fffc7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d348d50_56e674ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-05-19T21:20:33Z",
+      "side": 1,
+      "message": "I got the correct device command and tested it out. Does the karte metric look correct? And do you have a doc handy for how I might query the data?",
+      "parentUuid": "c6fda1f3_2b8e9ebf",
+      "revId": "0b188c4840e0b9432f05f781a7072dee16fffc7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
