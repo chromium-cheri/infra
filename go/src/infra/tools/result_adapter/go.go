@@ -13,6 +13,7 @@ import (
 	"io"
 	"strings"
 	"time"
+	"unicode/utf8"
 
 	"google.golang.org/protobuf/types/known/durationpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
@@ -168,7 +169,31 @@ func (te *TestEvent) id() string {
 	if te.Test == "" {
 		return te.Package
 	}
-	return fmt.Sprintf("%s.%s", te.Package, te.Test)
+	// Test names in Go may contain Unicode printable runes,
+	// but ResultDB currently doesn't allow such runes. See crbug.com/1446084.
+	// Work around that by escaping the test IDs we produce to ASCII.
+	// Each non-ASCII character gets written in its Unicode format in brackets.
+	// For example, "TestSeeሴ" is escaped to "TestSee(U+1234)".
+	var needsEscaping bool
+	for _, r := range te.Test {
+		if r >= utf8.RuneSelf {
+			needsEscaping = true
+			break
+		}
+	}
+	if !needsEscaping {
+		// Common case.
+		return fmt.Sprintf("%s.%s", te.Package, te.Test)
+	}
+	var escapedTest strings.Builder
+	for _, r := range te.Test {
+		if r < utf8.RuneSelf {
+			escapedTest.WriteRune(r)
+		} else {
+			escapedTest.WriteString(fmt.Sprintf("(%U)", r))
+		}
+	}
+	return fmt.Sprintf("%s.%s", te.Package, escapedTest.String())
 }
 
 // TestRecord represents the results of a single test or package.
