@@ -16,6 +16,24 @@
       "message": "According to your other CL (https://crrev.com/c/4518992), you might need to move the `expected` check inside the if condition, and then use it to set the failure reason either by the skipReason or the errors.",
       "revId": "2e47236c1b9192dc3b1071e984f8e8b9be7032d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dce61a3e_a2a48090",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-05-19T00:47:09Z",
+      "side": 1,
+      "message": "Only if Seewai confirms we can have both skipReason and errors, right?\nOtherwise I think it would be a bit redundant, currently `expected` implies `SkipReason !\u003d \"\"`",
+      "parentUuid": "c499b4e0_38b3edc3",
+      "revId": "2e47236c1b9192dc3b1071e984f8e8b9be7032d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
