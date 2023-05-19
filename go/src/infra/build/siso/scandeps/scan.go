@@ -72,11 +72,15 @@ type scanResult struct {
 func (fsys *filesystem) scanner(ctx context.Context, execRoot string, inputDeps map[string][]string, sysroots []string) *scanner {
 	s := &scanner{
 		fsview: &fsview{
-			fs:        fsys,
-			execRoot:  execRoot,
-			inputDeps: inputDeps,
-			sysroots:  sysroots,
-			// TODO(b/282888305) implement this
+			fs:          fsys,
+			execRoot:    execRoot,
+			inputDeps:   inputDeps,
+			sysroots:    sysroots,
+			visited:     make(map[string]bool),
+			visitedDirs: make(map[string]bool),
+			dirs:        make(map[string]bool),
+			files:       make(map[string]*scanResult),
+			topEnts:     make(map[string]map[string]bool),
 		},
 		macros:       make(map[string][]string),
 		included:     make(map[string]map[string]bool),
