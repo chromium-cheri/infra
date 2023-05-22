@@ -6,6 +6,7 @@ package build
 
 import (
 	"fmt"
+	"infra/build/siso/ui"
 	"os"
 	"sort"
 	"strings"
@@ -25,6 +26,7 @@ var knownExperiments = map[string]string{
 	"gvisor":                      "",
 	"ignore-missing-local-inputs": "",
 	"use-reproxy":                 "",
+	"scandeps":                    "",
 }
 
 type experimentFeature struct {
@@ -92,7 +94,7 @@ func (e *Experiments) Enabled(k, format string, args ...any) bool {
 		return false
 	}
 	ex.once.Do(func() {
-		log.Errorf(format+" %s\n", append(args, e.Hint(k))...)
+		ui.Default.PrintLines(fmt.Sprintf(format+" %s\n", append(args, e.Hint(k))...))
 	})
 	return true
 }
