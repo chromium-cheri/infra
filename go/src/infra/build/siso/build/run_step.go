@@ -16,6 +16,7 @@ import (
 	"infra/build/siso/o11y/clog"
 	"infra/build/siso/o11y/trace"
 	"infra/build/siso/reapi"
+	"infra/build/siso/ui"
 )
 
 // runStep runs a step.
@@ -64,7 +65,7 @@ func (b *Builder) runStep(ctx context.Context, step *Step) (err error) {
 			return ctx.Err()
 		default:
 		}
-		fmt.Printf("%s\n", step.cmd.Command())
+		ui.Default.PrintLines("\n" + step.cmd.Command())
 		return b.done(ctx, step)
 	}
 
