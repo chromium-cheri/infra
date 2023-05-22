@@ -456,7 +456,6 @@ func servoRepairPlan() *Plan {
 				},
 				Conditions: []string{
 					"Is servo_v4(p1) used with type-c connector",
-					"has_rpm_info",
 					"Has ppchg5_mv control",
 				},
 				Dependencies: []string{
@@ -487,11 +486,13 @@ func servoRepairPlan() *Plan {
 				},
 				Conditions: []string{
 					"Is servo_v4(p1) used with type-c connector",
+					"Has ppchg5_mv control",
 				},
 				Dependencies: []string{
 					"Set state:SERVOD_ISSUE",
 					"Read ppdut5_mv value",
 					"Read ppchg5_mv value",
+					"Charger connected",
 				},
 				ExecName: "servo_check_servod_control",
 				ExecExtraArgs: []string{
