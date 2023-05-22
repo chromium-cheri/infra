@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9223c226_9c675ac4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-05-22T16:22:25Z",
+      "side": 1,
+      "message": "SGTM, note you probably want land this after DLM BQ data populated to UFS, to avoid false Negative data been sent to Karte.",
+      "revId": "a9a0c9ccd3a1e7d3240d03680834ec529e524937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

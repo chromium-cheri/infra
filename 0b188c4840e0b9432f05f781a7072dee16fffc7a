@@ -34,6 +34,24 @@
       "parentUuid": "c6fda1f3_2b8e9ebf",
       "revId": "0b188c4840e0b9432f05f781a7072dee16fffc7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe13706a_197db7a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-05-22T16:22:25Z",
+      "side": 1,
+      "message": "Looks like we don\u0027t have a g3doc for Karte yet, you may check with Gregory for query details, as well as test this with mallet on Karte dev.",
+      "parentUuid": "3d348d50_56e674ed",
+      "revId": "0b188c4840e0b9432f05f781a7072dee16fffc7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
