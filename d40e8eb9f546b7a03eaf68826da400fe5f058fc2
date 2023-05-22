@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9fbcf216_23faf4bc",
+        "filename": "go/src/infra/build/siso/scandeps/fs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-22T00:49:19Z",
+      "side": 1,
+      "message": "I see. Please leave a comment about the motivation.",
+      "parentUuid": "0f4a2c15_939ed2c2",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "d40e8eb9f546b7a03eaf68826da400fe5f058fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "23959102_06895fcd",
         "filename": "go/src/infra/build/siso/scandeps/fsview.go",
         "patchSetId": 2
@@ -97,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "536ab75b_c6d47f3d",
+        "filename": "go/src/infra/build/siso/scandeps/fsview.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-22T00:49:19Z",
+      "side": 1,
+      "message": "Ok, sounds good. \nPlease add more comment why we need this.",
+      "parentUuid": "40760e26_0abd500d",
+      "range": {
+        "startLine": 17,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 9
+      },
+      "revId": "d40e8eb9f546b7a03eaf68826da400fe5f058fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "14b58cb9_7055648a",
         "filename": "go/src/infra/build/siso/scandeps/scan.go",
         "patchSetId": 2
@@ -132,6 +180,30 @@
       "side": 1,
       "message": "yes",
       "parentUuid": "14b58cb9_7055648a",
+      "range": {
+        "startLine": 129,
+        "startChar": 9,
+        "endLine": 129,
+        "endChar": 16
+      },
+      "revId": "d40e8eb9f546b7a03eaf68826da400fe5f058fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15cedd63_39b6ae81",
+        "filename": "go/src/infra/build/siso/scandeps/scan.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-22T00:49:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c3ccd44c_ef606a32",
       "range": {
         "startLine": 129,
         "startChar": 9,
@@ -191,6 +263,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b6027c0d_639760dd",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-22T00:49:19Z",
+      "side": 1,
+      "message": "I see. I understand the reason. \nBut, the struct sounds like an user interface, which can be in the scandeps subcommand package, though.",
+      "parentUuid": "6c5201d7_b28d1787",
+      "range": {
+        "startLine": 41,
+        "startChar": 5,
+        "endLine": 41,
+        "endChar": 12
+      },
+      "revId": "d40e8eb9f546b7a03eaf68826da400fe5f058fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd600cf2_ee578533",
         "filename": "go/src/infra/build/siso/scandeps/scandeps.go",
         "patchSetId": 2
@@ -226,6 +322,30 @@
       "side": 1,
       "message": "span may not have convenient method to get current duration?",
       "parentUuid": "fd600cf2_ee578533",
+      "range": {
+        "startLine": 76,
+        "startChar": 1,
+        "endLine": 80,
+        "endChar": 0
+      },
+      "revId": "d40e8eb9f546b7a03eaf68826da400fe5f058fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7426baad_3dbc119d",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-22T00:49:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "53652bdc_36872db9",
       "range": {
         "startLine": 76,
         "startChar": 1,
@@ -330,6 +450,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6528543d_2ed0dd52",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-22T00:49:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a13dc4ab_4ff91165",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 90,
+        "endChar": 7
+      },
+      "revId": "d40e8eb9f546b7a03eaf68826da400fe5f058fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f24b09d_ac4f81a5",
@@ -414,6 +558,30 @@
       "side": 1,
       "message": "yeah, so it can scan from deps ?",
       "parentUuid": "3f2ae977_de914c89",
+      "range": {
+        "startLine": 117,
+        "startChar": 4,
+        "endLine": 117,
+        "endChar": 21
+      },
+      "revId": "d40e8eb9f546b7a03eaf68826da400fe5f058fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf31fc3c_11f82f80",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-22T00:49:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1b05984b_6b6cd2dd",
       "range": {
         "startLine": 117,
         "startChar": 4,
