@@ -39,6 +39,30 @@
       },
       "revId": "94d9eb6804628459bf3016ac794326cf23cf6a03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d1cf572_ed54be8f",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/ufs_converters.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-05-22T03:06:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d49d6103_157c7feb",
+      "range": {
+        "startLine": 123,
+        "startChar": 1,
+        "endLine": 123,
+        "endChar": 102
+      },
+      "revId": "94d9eb6804628459bf3016ac794326cf23cf6a03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
