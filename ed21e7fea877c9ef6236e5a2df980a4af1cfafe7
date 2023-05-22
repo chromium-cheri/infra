@@ -18,6 +18,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9ef98d8_186ed01f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-05-22T13:07:10Z",
+      "side": 1,
+      "message": "For the record, a quick check of the diff between old and new on the main Go repo tests is as expected, with only (and all) 8 test names being modified by maybeEscape:\n\n```diff\n$ go run checkstdcmdjson.go\n-os.TestVariousDeadlines/1µs-1\n+os.TestVariousDeadlines/1(U+00B5)s-1\n\n-os.TestVariousDeadlines/5µs-1\n+os.TestVariousDeadlines/5(U+00B5)s-1\n\n-os.TestVariousDeadlines/25µs-1\n+os.TestVariousDeadlines/25(U+00B5)s-1\n\n-os.TestVariousDeadlines/250µs-1\n+os.TestVariousDeadlines/250(U+00B5)s-1\n\n-os.TestVariousDeadlines/500µs-1\n+os.TestVariousDeadlines/500(U+00B5)s-1\n\n-testing.TestTempDir/äöüéè\n+testing.TestTempDir/(U+00E4)(U+00F6)(U+00FC)(U+00E9)(U+00E8)\n\n-runtime.TestPreemptionAfterSyscall/10µs\n+runtime.TestPreemptionAfterSyscall/10(U+00B5)s\n\n-runtime.TestPreemptionAfterSyscall/100µs\n+runtime.TestPreemptionAfterSyscall/100(U+00B5)s\n\nsame: 27144\ndiff: 8\ntotal: 27152\n```",
+      "revId": "ed21e7fea877c9ef6236e5a2df980a4af1cfafe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a9ce8f5_83aa594f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-05-22T13:07:10Z",
+      "side": 1,
+      "message": "Thanks. I\u0027ll submit on Tuesday when I\u0027m back, so I can follow-up if needed.",
+      "parentUuid": "92ec444d_962706de",
+      "revId": "ed21e7fea877c9ef6236e5a2df980a4af1cfafe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9b30d49_f508ebc9",
@@ -31,6 +66,24 @@
       "writtenOn": "2023-05-19T19:35:00Z",
       "side": 1,
       "message": "nit: I would consider doing this a bit more like:\n\n```\n// comment about why we need to escape things\nfunc maybeEscape(s string) string {\n  for pos, r :\u003d range s {\n    if r \u003e\u003d utf8.RuneSelf {\n      var ret strings.Builder\n      // we already know everything up to `pos` is single bytes, no need\n      // to iterate again.\n      ret.WriteString(s[:pos])\n      for _, r :\u003d range te.Test[pos:] {\n        if r \u003c utf8.RuneSelf {\n          ret.WriteRune(r)\n        } else {\n          ret.WriteString(fmt.Sprintf(\"(%U)\", r))\n        }\n      }\n      return ret.String()\n    }\n  }\n  return s\n}\n\n// then in here\nreturn fmt.Sprintf(\"%s.%s\", te.Package, maybeEscape(te.Test))\n```",
+      "revId": "ed21e7fea877c9ef6236e5a2df980a4af1cfafe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a920b717_4a10026d",
+        "filename": "go/src/infra/tools/result_adapter/go.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-05-22T13:07:10Z",
+      "side": 1,
+      "message": "Sounds good, done.",
+      "parentUuid": "d9b30d49_f508ebc9",
       "revId": "ed21e7fea877c9ef6236e5a2df980a4af1cfafe7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
