@@ -23,6 +23,7 @@ func crosDeployPlan() *Plan {
 			"Switch to secure-mode and reboot",
 			"Deployment checks",
 			"Collect DUT labels",
+			"Collect ChromeOS release version",
 			"DUT verify",
 		},
 		Actions: crosDeployAndRepairActions(),

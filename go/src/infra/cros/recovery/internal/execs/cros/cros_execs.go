@@ -144,13 +144,25 @@ func notOnStableVersionExec(ctx context.Context, info *execs.ExecInfo) error {
 	return nil
 }
 
-// readOSVersionExec read devices OS version.
 func readOSVersionExec(ctx context.Context, info *execs.ExecInfo) error {
 	fromDevice, err := cros.ReleaseBuildPath(ctx, info.DefaultRunner(), info.NewLogger())
 	if err != nil {
 		return errors.Annotate(err, "read os version").Err()
 	}
 	log.Debugf(ctx, "OS version on device: %s", fromDevice)
+	return nil
+}
+
+func updateOSReleaseVersionExec(ctx context.Context, info *execs.ExecInfo) error {
+	releaseVersion, err := cros.ReleaseVersion(ctx, info.DefaultRunner(), info.NewLogger())
+	if err != nil {
+		return errors.Annotate(err, "failed to read release version").Err()
+	}
+	chromeos := info.GetChromeos()
+	if chromeos == nil {
+		return errors.Reason("chromeos not present").Err()
+	}
+	chromeos.ReleaseVersion = releaseVersion
 	return nil
 }
 
@@ -453,6 +465,7 @@ func init() {
 	execs.Register("cros_is_on_stable_version", isOnStableVersionExec)
 	execs.Register("cros_not_on_stable_version", notOnStableVersionExec)
 	execs.Register("cros_read_os_version", readOSVersionExec)
+	execs.Register("cros_update_os_release_version", updateOSReleaseVersionExec)
 	execs.Register("cros_is_default_boot_from_disk", isDefaultBootFromDiskExec)
 	execs.Register("cros_is_not_in_dev_mode", isNotInDevModeExec)
 	execs.Register("cros_is_on_expected_version", isOnExpectedVersionExec)
