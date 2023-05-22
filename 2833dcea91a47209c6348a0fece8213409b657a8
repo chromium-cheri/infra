@@ -22,6 +22,30 @@
       },
       "revId": "2833dcea91a47209c6348a0fece8213409b657a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0736b9e1_c9018d42",
+        "filename": "go/src/infra/build/siso/build/deps_gcc.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-22T08:33:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c548646a_6045e64f",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 3
+      },
+      "revId": "2833dcea91a47209c6348a0fece8213409b657a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
