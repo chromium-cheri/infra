@@ -39,6 +39,30 @@
       },
       "revId": "a9690e1517735ee4901cbc1ccdb5553bc60bed8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e3e8d95_a3482c5a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servod_read_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-05-22T23:52:28Z",
+      "side": 1,
+      "message": "I keep them inside as only uses for this function and set as const to show that they are unchangeable",
+      "parentUuid": "f5bbfe12_851570ea",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 46
+      },
+      "revId": "a9690e1517735ee4901cbc1ccdb5553bc60bed8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
