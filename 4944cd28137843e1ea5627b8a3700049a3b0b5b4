@@ -33,6 +33,24 @@
       "message": "Btw this same mechanism should be used for building LUCI Config server image as well. I\u0027d also suggest to use it for development phase as well instead of calling Docker directly and hosting the image in some random registry. See https://chromium.googlesource.com/infra/infra/+/refs/heads/main/build/images#testing-changes-locally\n\nIn particular `cloudbuildhelper build something.yaml` would build the image using a development instance of Cloud Run and store it in development instance of Container Registry (gcr.io/chops-public-images-dev). No docker is necessary, no access to luci-config is necessary. But gcr.io/chops-public-images-dev is only for development builds, for production builds we\u0027ll need to use images built by the CI.\n\nBtw here\u0027s a script I used for testing Cloud Run stuff myself. It builds an image (if necessary! this is what `-canonical-tag :inputs-hash` magic is for) and then passes its digest to Cloud Run: https://paste.googleplex.com/6241394359271424 I suggest you to write some similar adhoc script for LUCI Config (until there\u0027s a proper workflow based on configs checked in into infradata/cloudrun).",
       "revId": "4944cd28137843e1ea5627b8a3700049a3b0b5b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8075bc39_88540467",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-22T23:30:08Z",
+      "side": 1,
+      "message": "Thanks for the info 😊",
+      "parentUuid": "b42b36f7_0fd8234f",
+      "revId": "4944cd28137843e1ea5627b8a3700049a3b0b5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
