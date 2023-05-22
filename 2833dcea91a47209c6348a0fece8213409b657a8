@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c548646a_6045e64f",
+        "filename": "go/src/infra/build/siso/build/deps_gcc.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-22T08:28:41Z",
+      "side": 1,
+      "message": "Shall we extract a method? e.g. depsInputsWithScandeps",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 3
+      },
+      "revId": "2833dcea91a47209c6348a0fece8213409b657a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
