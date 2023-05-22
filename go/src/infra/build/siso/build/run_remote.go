@@ -19,6 +19,7 @@ func (b *Builder) runRemote(ctx context.Context, step *Step) error {
 	ctx, span := trace.NewSpan(ctx, "run-remote")
 	defer span.Close(nil)
 	clog.Infof(ctx, "run remote %s", step.cmd.Desc)
+	// log.Errorf("about to call b.remoteSema.Do")
 	err := b.remoteSema.Do(ctx, func(ctx context.Context) error {
 		started := time.Now()
 		ctx = reapi.NewContext(ctx, &rpb.RequestMetadata{
@@ -29,7 +30,10 @@ func (b *Builder) runRemote(ctx context.Context, step *Step) error {
 		})
 		clog.Infof(ctx, "step state: remote exec")
 		step.setPhase(stepRemoteRun)
+		//clog.Infof(ctx, "about to call remoteExec.run")
+		// log.Errorf("about to call remoteExec.run")
 		err := b.remoteExec.Run(ctx, step.cmd)
+		// log.Errorf("just finished remoteExec.run with err=%v", err)
 		step.setPhase(stepOutput)
 		b.stats.remoteDone(ctx, err)
 		if err == nil {
