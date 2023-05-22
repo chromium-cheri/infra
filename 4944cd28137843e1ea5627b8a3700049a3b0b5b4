@@ -51,6 +51,41 @@
       "parentUuid": "b42b36f7_0fd8234f",
       "revId": "4944cd28137843e1ea5627b8a3700049a3b0b5b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9082e2f_452654cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-22T23:45:15Z",
+      "side": 1,
+      "message": "@yuanjunh@google.com should we just set up CI for building LUCI Config Server and deploy the container built by CI to LUCI Config manually unless there is something locally we want to quickly test in LUCI Config?",
+      "parentUuid": "8075bc39_88540467",
+      "revId": "4944cd28137843e1ea5627b8a3700049a3b0b5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ebb7f95_da470e5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-22T23:45:15Z",
+      "side": 1,
+      "message": "Thank you Vadim!",
+      "revId": "4944cd28137843e1ea5627b8a3700049a3b0b5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
