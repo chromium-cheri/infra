@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f6cf26f_ae1dc2c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-22T23:05:16Z",
+      "side": 1,
+      "message": "Once this lands, the image will be built by https://ci.chromium.org/p/infra-internal/builders/prod/infra-docker-images-continuous and it will have a full name like \"gcr.io/chops-public-images-prod/luci/utils/envoy-cloudrun:ci-2023.05.12-56699-427e093\". Eventually this builder can also push built images into infradata/cloudrun, same way it does now for infradata/k8s (see https://chromium.googlesource.com/infra/infra/+/refs/heads/main/build/images/base.yaml#163).",
+      "revId": "4944cd28137843e1ea5627b8a3700049a3b0b5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
