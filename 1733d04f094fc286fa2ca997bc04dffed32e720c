@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "026a2e2c_e72d69e6",
+        "filename": "go/src/infra/build/siso/scandeps/fsview.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-22T06:44:07Z",
+      "side": 1,
+      "message": "fsview\u0027s results.",
+      "parentUuid": "015517de_e8bc2e45",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 10
+      },
+      "revId": "1733d04f094fc286fa2ca997bc04dffed32e720c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "948fb8a9_640697a5",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ca41217_44137b15",
+        "filename": "go/src/infra/build/siso/scandeps/fsview.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-22T06:44:07Z",
+      "side": 1,
+      "message": "maybe, but not sure it\u0027s worth to add new dependencies.",
+      "parentUuid": "948fb8a9_640697a5",
+      "revId": "1733d04f094fc286fa2ca997bc04dffed32e720c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "909c07bc_dc11064f",
@@ -54,6 +96,24 @@
       "writtenOn": "2023-05-22T06:31:21Z",
       "side": 1,
       "message": "empty line below?",
+      "revId": "1733d04f094fc286fa2ca997bc04dffed32e720c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afbf903d_668fb2b5",
+        "filename": "go/src/infra/build/siso/scandeps/fsview.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-22T06:44:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "909c07bc_dc11064f",
       "revId": "1733d04f094fc286fa2ca997bc04dffed32e720c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
