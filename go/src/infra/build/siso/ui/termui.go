@@ -10,6 +10,8 @@ import (
 	"os"
 	"time"
 
+	"github.com/maruel/subcommands"
+	"go.chromium.org/luci/common/cli"
 	"golang.org/x/term"
 )
 
@@ -62,6 +64,10 @@ type TermUI struct {
 
 func (t *TermUI) init() {
 	t.width, _, _ = term.GetSize(int(os.Stdout.Fd()))
+}
+
+func (t *TermUI) Run(app *cli.Application) int {
+	return subcommands.Run(app, nil)
 }
 
 // PrintLines implements the ui.ui interface.

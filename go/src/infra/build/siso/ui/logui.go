@@ -9,6 +9,9 @@ import (
 	"os"
 	"strings"
 	"time"
+
+	"github.com/maruel/subcommands"
+	"go.chromium.org/luci/common/cli"
 )
 
 type logSpinner struct {
@@ -34,6 +37,10 @@ func (l *logSpinner) Stop(err error) {
 
 // LogUI is a log-based UI.
 type LogUI struct{}
+
+func (l *LogUI) Run(app *cli.Application) int {
+	return subcommands.Run(app, nil)
+}
 
 // PrintLines implements the ui.ui interface.
 // Because a log-based UI cannot support erasing previous lines, msgs will be printed as-is.
