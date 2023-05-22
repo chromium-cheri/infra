@@ -110,6 +110,24 @@
       "message": "This info can be logging only, for observation we want to have model and sku info which is the end result our customer wants.",
       "revId": "2c6994f096fb8e4ecec21d7081d0937641259e1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20515b4a_33790f19",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cbx.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-05-22T15:07:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f2188b2_fdec1328",
+      "revId": "2c6994f096fb8e4ecec21d7081d0937641259e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
