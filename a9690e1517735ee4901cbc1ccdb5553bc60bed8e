@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78437ba5_46372900",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-05-22T23:44:39Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "a9690e1517735ee4901cbc1ccdb5553bc60bed8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5bbfe12_851570ea",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servod_read_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-05-22T23:44:39Z",
+      "side": 1,
+      "message": "Should these be defined outside?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 46
+      },
+      "revId": "a9690e1517735ee4901cbc1ccdb5553bc60bed8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
