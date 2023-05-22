@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "666f33af_d1d7e1a1",
+        "filename": "go/src/infra/build/siso/scandeps/fsview.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-22T06:06:54Z",
+      "side": 1,
+      "message": "shared",
+      "range": {
+        "startLine": 124,
+        "startChar": 26,
+        "endLine": 124,
+        "endChar": 33
+      },
+      "revId": "db7e5bf754c96d89d23094dc598d8a88852798f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e897435_fc013124",
+        "filename": "go/src/infra/build/siso/scandeps/fsview.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-22T06:06:54Z",
+      "side": 1,
+      "message": "Why is scanResult passed as an argument instead of returning it?",
+      "range": {
+        "startLine": 134,
+        "startChar": 62,
+        "endLine": 134,
+        "endChar": 76
+      },
+      "revId": "db7e5bf754c96d89d23094dc598d8a88852798f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "497bd691_8b7ac139",
+        "filename": "go/src/infra/build/siso/scandeps/fsview.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-22T06:06:54Z",
+      "side": 1,
+      "message": "Is this a pre-computed subtree?",
+      "range": {
+        "startLine": 180,
+        "startChar": 2,
+        "endLine": 180,
+        "endChar": 31
+      },
+      "revId": "db7e5bf754c96d89d23094dc598d8a88852798f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
