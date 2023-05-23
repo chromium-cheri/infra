@@ -16,11 +16,14 @@ func (b *Builder) runReproxy(ctx context.Context, step *Step) error {
 	ctx, span := trace.NewSpan(ctx, "run-reproxy")
 	defer span.Close(nil)
 	clog.Infof(ctx, "run reproxy %s", step.cmd.Desc)
+	// log.Errorf("about to call b.reproxySema.Do")
 	err := b.reproxySema.Do(ctx, func(ctx context.Context) error {
 		started := time.Now()
-		clog.Infof(ctx, "step state: remote exec (via reproxy)")
+		clog.Infof(ctx, "step state: remote exec")
 		step.setPhase(stepRemoteRun)
+		// log.Errorf("about to call reproxyExec.run")
 		err := b.reproxyExec.Run(ctx, step.cmd)
+		// log.Errorf("just finished reproxyExec.run with err=%v", err)
 		step.setPhase(stepOutput)
 		b.stats.remoteDone(ctx, err)
 		if err == nil {
