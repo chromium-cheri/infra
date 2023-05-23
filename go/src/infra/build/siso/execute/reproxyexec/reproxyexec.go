@@ -8,7 +8,9 @@ package reproxyexec
 import (
 	"context"
 	"errors"
+	"fmt"
 	"os"
+	"runtime"
 	"strings"
 	"time"
 
@@ -17,6 +19,7 @@ import (
 	"github.com/bazelbuild/remote-apis-sdks/go/pkg/retry"
 	rpb "github.com/bazelbuild/remote-apis/build/bazel/remote/execution/v2"
 	log "github.com/golang/glog"
+	"github.com/golang/protobuf/proto"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
@@ -25,8 +28,12 @@ import (
 	"infra/build/siso/o11y/clog"
 	"infra/build/siso/o11y/trace"
 	"infra/build/siso/reapi/digest"
+	"infra/build/siso/sync/semaphore"
 	ppb "infra/third_party/reclient/api/proxy"
 )
+
+// Semaphore enforces a limit on parallel digest calculations to prevent an OOM.
+var Semaphore = semaphore.New("reproxyexec-digest", runtime.NumCPU()*10)
 
 const (
 	// dialTimeout defines the timeout we'd like to use to dial reproxy.
@@ -71,6 +78,7 @@ func New(ctx context.Context, serverAddr string) *ReproxyExec {
 
 // Run runs a cmd.
 func (re *ReproxyExec) Run(ctx context.Context, cmd *execute.Cmd) error {
+	// log.Errorf("enter reproxyexec")
 	ctx, span := trace.NewSpan(ctx, "reproxy-exec")
 	defer span.Close(nil)
 
@@ -78,19 +86,33 @@ func (re *ReproxyExec) Run(ctx context.Context, cmd *execute.Cmd) error {
 	defer cancel()
 
 	// Create gRPC connection with the provided address.
-	// TODO(b/273407069): this will be problematic on windows, reuse connections instead.
+	// (Apart from HTTP this can also be a Unix socket or Windows named pipe.)
+	//log.Errorf("about to dial %s\n", re.serverAddr)
 	conn, err := DialContext(ctx, re.serverAddr)
 	if err != nil {
+		fmt.Printf("Fail to dial %s: %v %v\n", re.serverAddr, err, context.Cause(ctx))
 		log.Fatalf("Fail to dial %s: %v", re.serverAddr, err)
 	}
 	defer conn.Close()
 
 	// Create reproxy client over this connection.
 	proxy := ppb.NewCommandsClient(conn)
+	//ctx = context.Background()
 
 	resp, err := runCommand(ctx, proxy, cmd)
+	// if cOpts.ActionLog != "" && resp.ActionLog != nil {
+	// 	if err := os.WriteFile(cOpts.ActionLog, []byte(protoencoding.TextWithIndent.Format(resp.ActionLog)), 0644); err != nil {
+	// 		log.Errorf("Failed to write reproxy action log %v", cOpts.ActionLog)
+	// 	}
+	// }
+
+	// TODO: handle issues eg resp was stderr:"reclient[ff178aec-0486-490f-a58a-21ac4128e1b8]: RemoteErrorResultStatus: checking the action cache: rpc error: code = Unauthenticated desc = rpc error: code = Unauthenticated desc = transport: expired / unavailable prod creds\n" result:{status:REMOTE_ERROR exit_code:45 msg:"checking the action cache: rpc error: code = Unauthenticated desc = rpc error: code
+
+	blah := proto.MarshalTextString(resp)
+	fmt.Printf("** resp was\n%s", blah)
 	err = re.processResponse(ctx, cmd, resp, err)
 	if err != nil {
+		//log.Fatalf("Command failed: %v", err)
 		log.Errorf("Command failed for cmd \"%s\": %v", cmd.Desc, err)
 	}
 	return err
@@ -107,15 +129,58 @@ func runCommand(ctx context.Context, proxy Proxy, cmd *execute.Cmd) (*ppb.RunRes
 	if err != nil {
 		return nil, err
 	}
+	blah := proto.MarshalTextString(req)
 	var resp *ppb.RunResponse
 	err = retry.WithPolicy(ctx, shouldRetry, backoff, func() error {
 		resp, err = proxy.RunCommand(ctx, req)
 		return err
 	})
+	if cmd.Desc == "CC obj/third_party/wayland/wayland_private/wayland-os.o" || resp.GetResult().ExitCode == 35 {
+		fmt.Println(blah)
+	}
 	return resp, err
 }
 
+// plpb "infra/build/siso/execute/reproxyexec/proto/api/log"
+//
+// func entriesFromRemoteMetadata(ctx context.Context, ds hashfs.DataSource, cmd *execute.Cmd, result *plpb.RemoteMetadata) []merkletree.Entry {
+// 	var entries []merkletree.Entry
+// 	// TODO: somehow handle symlinks?
+// 	for f, digest := range result.OutputFileDigests {
+// 		if digest == "" {
+// 			continue
+// 		}
+// 		fname := filepath.Join(cmd.Dir, f)
+// 		entries = append(entries, merkletree.Entry{
+// 			Name:         fname,
+// 			Data:         ds.DigestData(digest.FromProto(f.Digest), fname),
+// 			// IsExecutable: f.IsExecutable,
+// 		})
+// 	}
+// 	for d, _ := range result.OutputDirectoryDigests {
+// 		// It just needs to add the directories here because it assumes that they have already been expanded by ninja State.
+// 		dname := filepath.Join(c.Dir, d.Path)
+// 		entries = append(entries, merkletree.Entry{
+// 			Name: dname,
+// 		})
+// 	}
+// 	return entries
+// }
+
 func createRequest(cmd *execute.Cmd) (*ppb.RunRequest, error) {
+	filteredInputs := make([]string, len(cmd.Inputs))
+	for _, input := range cmd.Inputs {
+		if input != "." {
+			filteredInputs = append(filteredInputs, input)
+		}
+	}
+	filteredToolInputs := make([]string, len(cmd.ToolInputs))
+	for _, input := range cmd.ToolInputs {
+		if input != "." {
+			filteredToolInputs = append(filteredToolInputs, input)
+		}
+	}
+
 	// TODO(b/273407069): not everything is a tool. use the current label for input from rewrapper cfg or elsewhere.
 	labels := map[string]string{"type": "tool"}
 	c := &cpb.Command{
@@ -124,7 +189,7 @@ func createRequest(cmd *execute.Cmd) (*ppb.RunRequest, error) {
 		},
 		ExecRoot: cmd.ExecRoot,
 		Input: &cpb.InputSpec{
-			Inputs: cmd.Inputs,
+			Inputs: filteredInputs,
 		},
 		Output: &cpb.OutputSpec{
 			OutputFiles: cmd.Outputs,
@@ -164,7 +229,7 @@ func createRequest(cmd *execute.Cmd) (*ppb.RunRequest, error) {
 			// Necessary for metadata such as digests to be returned.
 			IncludeActionLog: true,
 		},
-		ToolchainInputs: cmd.ToolInputs,
+		ToolchainInputs: filteredToolInputs,
 		Metadata:        md,
 	}, nil
 }
@@ -189,8 +254,33 @@ func (re *ReproxyExec) processResponse(ctx context.Context, cmd *execute.Cmd, re
 		// TODO(b/273407069): this is nowhere near a complete ExecutedActionMetadata. add extra info where siso needs it.
 		ExecutionMetadata: &rpb.ExecutedActionMetadata{
 			Worker: response.GetExecutionId(),
+			// ExecutionStartTimestamp:     timestamppb.New(s),
+			// ExecutionCompletedTimestamp: timestamppb.New(e),
 		},
 	}
+
+	// now := time.Now()
+	// files := cmd.Outputs
+	// symlinks := result.GetOutputSymlinks()
+
+	// // Unlike reapi, reproxy does not provide the list of outputs.
+	// // reproxy handles checking of digest equivalence etc.
+	// for _, x := range cmd.Outputs {
+	// 	result.OutputFiles = append(result.OutputFiles, &rpb.OutputFile{})
+	// }
+
+	// result.OutputSymlinks = symlinks
+	// result.OutputDirectories = dirs
+	// if err != nil {
+	// 	// Even when err was not nil, the outputs were populated to ActionResult for investigation.
+	// 	return err
+	// }
+	// entries := cmd.EntriesFromResult(ctx, cmd.HashFS.DataSource(), result)
+	// clog.Infof(ctx, "output entries %d", len(entries))
+	// err = cmd.HashFS.Update(ctx, cmd.ExecRoot, entries, now, cmd.CmdHash, action)
+	// if err != nil {
+	// 	return err
+	// }
 
 	// for now, update hashfs as if this was local exec.
 	// https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/build/siso/execute/localexec/localexec.go;l=58-76;drc=f9a8d895ee9b5d51a5d5da0131de75c021b4a212
