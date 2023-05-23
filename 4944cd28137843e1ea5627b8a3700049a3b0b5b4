@@ -86,6 +86,24 @@
       "message": "Thank you Vadim!",
       "revId": "4944cd28137843e1ea5627b8a3700049a3b0b5b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4175f2b0_a7e60592",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-23T00:16:16Z",
+      "side": 1,
+      "message": "\u003e set up CI for building LUCI Config Server\n\nSounds good. I\u0027ll add into this repo.",
+      "parentUuid": "d9082e2f_452654cd",
+      "revId": "4944cd28137843e1ea5627b8a3700049a3b0b5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
