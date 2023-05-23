@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b92bdd47_fb2fe0cf",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-05-23T16:06:22Z",
+      "side": 1,
+      "message": "If we want parity with Stainless yes, otherwise no",
+      "parentUuid": "8b8de68b_7651930f",
+      "revId": "f2d29c35ba726ac96464340935f43091b55efef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b7533d2e_376bf29c",
         "filename": "go/src/infra/tools/result_adapter/tast.go",
         "patchSetId": 2
