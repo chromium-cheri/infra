@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9ff28af_233dd4e3",
+        "filename": "3pp/zephyr_sdk/3pp.pb",
+        "patchSetId": 9
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-05-23T23:35:46Z",
+      "side": 1,
+      "message": "nit: trailing space",
+      "revId": "5170cb604ec962f54caf326f806da8f8248b9971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "997e9da1_05d10ad1",
+        "filename": "3pp/zephyr_sdk/fetch.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-05-23T23:35:46Z",
+      "side": 1,
+      "message": "Fetching latest version from github can be modified from e.g. https://source.chromium.org/chromium/infra/infra/+/main:3pp/protoc/fetch.py;l\u003d23?q\u003dfetch.py%20github\u0026ss\u003dchromium which includes using updated root certs.",
+      "revId": "5170cb604ec962f54caf326f806da8f8248b9971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
