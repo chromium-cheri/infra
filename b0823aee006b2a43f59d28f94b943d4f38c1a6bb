@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a3429fa_5feec724",
+        "filename": "appengine/monorail/redirect/redirect.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2023-05-23T18:13:25Z",
+      "side": 1,
+      "message": "On line 58 we\u0027re using `values`. Should we be using `args` or `values`?",
+      "range": {
+        "startLine": 71,
+        "startChar": 68,
+        "endLine": 71,
+        "endChar": 72
+      },
+      "revId": "b0823aee006b2a43f59d28f94b943d4f38c1a6bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "192e7ef0_f6f34e33",
+        "filename": "appengine/monorail/redirect/redirect_utils.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2023-05-23T18:13:25Z",
+      "side": 1,
+      "message": "```suggestion\n  # TODO(b/283983843): redirect when custom field settled. (components)\n```",
+      "range": {
+        "startLine": 33,
+        "startChar": 44,
+        "endLine": 33,
+        "endChar": 56
+      },
+      "revId": "b0823aee006b2a43f59d28f94b943d4f38c1a6bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
