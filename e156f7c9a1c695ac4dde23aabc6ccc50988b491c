@@ -39,6 +39,30 @@
       },
       "revId": "e156f7c9a1c695ac4dde23aabc6ccc50988b491c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "987e8039_32dd2dc1",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-05-23T18:19:25Z",
+      "side": 1,
+      "message": "On line 32: `string starfish_slot_mapping \u003d 17;`\n\nSpeculating, I think that was added on line 32 because it\u0027s related to the carrier.",
+      "parentUuid": "bb0ca150_1e16f70a",
+      "range": {
+        "startLine": 51,
+        "startChar": 40,
+        "endLine": 51,
+        "endChar": 42
+      },
+      "revId": "e156f7c9a1c695ac4dde23aabc6ccc50988b491c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
