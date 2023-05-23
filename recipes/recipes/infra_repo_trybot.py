@@ -40,10 +40,12 @@ PROPERTIES = {
 def RunSteps(api, go_version_variant, run_lint):
   cl = api.buildbucket.build.input.gerrit_changes[0]
   project = cl.project
+  if project == 'infra/infra_superproject':
+    project = 'infra/infra'
   assert project in ('infra/infra',
-                     'infra/infra_internal'), ('unknown project: "%s"' %
+                     'infra/infra_internal', 'infra/infra_superproject'), ('unknown project: "%s"' %
                                                project)
-
+    
   patch_root = project.split('/')[-1]
   internal = (patch_root == 'infra_internal')
 
