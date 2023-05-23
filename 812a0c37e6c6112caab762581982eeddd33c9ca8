@@ -33,6 +33,24 @@
       "message": "```suggestion\n  # For builds scheduled for infra/infra_superproject, the cl\n```",
       "revId": "812a0c37e6c6112caab762581982eeddd33c9ca8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b092508d_1922a8ff",
+        "filename": "recipes/recipes/infra_repo_trybot.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-05-23T19:57:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f60a7fcc_26014392",
+      "revId": "812a0c37e6c6112caab762581982eeddd33c9ca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
