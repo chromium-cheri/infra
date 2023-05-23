@@ -34,6 +34,24 @@
       "parentUuid": "e4567401_574cc177",
       "revId": "4a7a3650013f4ca93caaff25b304b8997fe91e79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "030717c4_3baaa8b8",
+        "filename": "recipes/recipes/build_from_tarball.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1111977
+      },
+      "writtenOn": "2023-05-23T20:44:14Z",
+      "side": 1,
+      "message": "Yes, there\u0027s https://source.chromium.org/chromium/chromium/tools/build/+/main:recipes/recipes/publish_tarball.py which creates the tarballs used by Linux distros and by the Build From Tarball bot that was red.\n\nThe tarballs also don\u0027t ship with Chromium\u0027s clang/libc++ toolchain although the Build From Tarball bot uses Chromium\u0027s scripts to build clang on its own, so I guess packagers would need to bring their own Rust toolchain as well?",
+      "parentUuid": "3db8b541_2ea20fb8",
+      "revId": "4a7a3650013f4ca93caaff25b304b8997fe91e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
