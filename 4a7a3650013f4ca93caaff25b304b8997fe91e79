@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4567401_574cc177",
+        "filename": "recipes/recipes/build_from_tarball.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000887
+      },
+      "writtenOn": "2023-05-23T18:32:52Z",
+      "side": 1,
+      "message": "This is going to break as we launch https://launch.corp.google.com/launch/4245286 in the next few weeks right?\n\nWhat\u0027s stopping this from pulling in the Rust toolchain? It\u0027s also the default to bring it down in gclient sync for the same platforms where it\u0027s on in GN.",
+      "revId": "4a7a3650013f4ca93caaff25b304b8997fe91e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
