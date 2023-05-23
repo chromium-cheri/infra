@@ -70,6 +70,24 @@
       "parentUuid": "030717c4_3baaa8b8",
       "revId": "4a7a3650013f4ca93caaff25b304b8997fe91e79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "442ee962_3ed858bf",
+        "filename": "recipes/recipes/build_from_tarball.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1111977
+      },
+      "writtenOn": "2023-05-23T22:36:02Z",
+      "side": 1,
+      "message": "\u003e Packagers will need to yes. The easiest way is to run tools/rust/update_rust.py, just like for Clang to run tools/clang/scripts/update.py\n\u003e \n\u003e The toolchain includes also the stdlib sources, how it\u0027s built is in tools/rust/package_rust.py.\n\nThanks, we (myself, thestig and thomasanderson) will need to take a look at this and update the bot recipe as well. It\u0027d be great if the chromium-packagers@ mailing list is informed about these upcoming changes as well, otherwise the distro packagers will be taken by surprise by the need to have a Rust toolchain in their builds.\n\n\u003e When you say \"the Build From Tarball bot uses Chromium\u0027s scripts to build clang on its own\" do you mean to fetch Clang? Building clang takes some hours of time on a bot and seems a bit unnecessary\n\nThe bot runs tools/clang/scripts/build.py. It takes about 20min according to e.g. https://ci.chromium.org/ui/p/infra/builders/cron/Build%20From%20Tarball/b8780299158339354561/overview\n\nThe idea is to try to have a workflow similar to that of a regular distro package build, which normally uses a distro\u0027s own compiler toolchain rather than Chromium\u0027s bundled one.",
+      "parentUuid": "d499cec5_e2dd653c",
+      "revId": "4a7a3650013f4ca93caaff25b304b8997fe91e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
