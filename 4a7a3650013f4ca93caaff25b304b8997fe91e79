@@ -52,6 +52,24 @@
       "parentUuid": "3db8b541_2ea20fb8",
       "revId": "4a7a3650013f4ca93caaff25b304b8997fe91e79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d499cec5_e2dd653c",
+        "filename": "recipes/recipes/build_from_tarball.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000887
+      },
+      "writtenOn": "2023-05-23T20:48:22Z",
+      "side": 1,
+      "message": "Packagers will need to yes. The easiest way is to run tools/rust/update_rust.py, just like for Clang to run tools/clang/scripts/update.py\n\nThe toolchain includes also the stdlib sources, how it\u0027s built is in tools/rust/package_rust.py.\n\nWhen you say \"the Build From Tarball bot uses Chromium\u0027s scripts to build clang on its own\" do you mean to fetch Clang? Building clang takes some hours of time on a bot and seems a bit unnecessary",
+      "parentUuid": "030717c4_3baaa8b8",
+      "revId": "4a7a3650013f4ca93caaff25b304b8997fe91e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
