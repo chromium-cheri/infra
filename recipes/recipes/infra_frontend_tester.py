@@ -103,6 +103,9 @@ def RunLuciGoTests(api, root_path):
   cwd = root_path.join('milo', 'ui')
   RunFrontendTests(api, cwd, 'milo')
 
+  cwd = root_path.join('examples', 'reactjs', 'example_app')
+  RunFrontendTests(api, cwd, 'example_app')
+
 
 def RunFrontendTests(api, cwd, app_name):
   with api.context(cwd=cwd):
