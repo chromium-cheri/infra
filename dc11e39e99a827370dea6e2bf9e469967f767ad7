@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df695aba_39883325",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2023-05-23T05:18:56Z",
+      "side": 1,
+      "message": "Non-blocking nit: add an example of rejecting a pure revert when the regexp doesn\u0027t match to catch potential future bugs that might bypass the regex?",
+      "revId": "dc11e39e99a827370dea6e2bf9e469967f767ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce626175_647d8f94",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/reviewer/clean_revert_cl_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2023-05-23T05:18:56Z",
+      "side": 1,
+      "message": "s/levle/level",
+      "range": {
+        "startLine": 226,
+        "startChar": 16,
+        "endLine": 226,
+        "endChar": 21
+      },
+      "revId": "dc11e39e99a827370dea6e2bf9e469967f767ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
