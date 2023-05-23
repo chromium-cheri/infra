@@ -63,6 +63,30 @@
       },
       "revId": "e156f7c9a1c695ac4dde23aabc6ccc50988b491c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51fb3704_ea60f639",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002374
+      },
+      "writtenOn": "2023-05-23T18:38:09Z",
+      "side": 1,
+      "message": "Ohh yes, thanks. Did not  see it up there.",
+      "parentUuid": "987e8039_32dd2dc1",
+      "range": {
+        "startLine": 51,
+        "startChar": 40,
+        "endLine": 51,
+        "endChar": 42
+      },
+      "revId": "e156f7c9a1c695ac4dde23aabc6ccc50988b491c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
