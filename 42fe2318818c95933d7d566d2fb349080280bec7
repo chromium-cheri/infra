@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "16e53c6d_059930d6",
+        "filename": "3pp/swig/3pp.pb",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-05-23T22:46:33Z",
+      "side": 1,
+      "message": "I\u0027m bumping the patch version for the fix in the second part of the CL description: \"Also fix the linux/mac packages to not have work/out prepended to\nall of the paths inside the package.\" -- that is removing the extra DESTDIR in \u0027make install\u0027",
+      "parentUuid": "cabd2042_562f3a5e",
+      "range": {
+        "startLine": 3,
+        "startChar": 30,
+        "endLine": 3,
+        "endChar": 31
+      },
+      "revId": "42fe2318818c95933d7d566d2fb349080280bec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4ba288fe_b81c3c81",
         "filename": "3pp/swig/fetch_win.py",
         "patchSetId": 4
