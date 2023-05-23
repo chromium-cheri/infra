@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c1065a83_ad2f8094",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-23T00:22:36Z",
+      "side": 1,
+      "message": "seems no improvement on P920?\n\non e2-standard-8\n\n~/go/bin/siso ninja --project rbe-chrome-untrusted -C out/siso chrome\n\n44:47.30\n\nSISO_EXPERIMENTS\u003dscandeps ~/go/bin/siso ninja --project rbe-chrome-untrusted -C out/siso chrome\n\n28:34.13",
+      "parentUuid": "654ace98_7b7ce356",
+      "revId": "81e1043feb6a1490af218ba3510972070852585a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8b3a9f48_02f4978d",
         "filename": "go/src/infra/build/siso/build/experiments.go",
         "patchSetId": 1
