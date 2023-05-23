@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cae54558_3479c212",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/location.pb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-05-23T22:57:46Z",
+      "side": 1,
+      "message": "Nit: Is this comment manually added? I wonder why the indentation changed for this block.",
+      "revId": "8ddc5866f8b4fcd3524680c6b40514446058533c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
