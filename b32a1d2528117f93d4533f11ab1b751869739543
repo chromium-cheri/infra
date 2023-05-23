@@ -16,6 +16,24 @@
       "message": "make this assigned?",
       "revId": "b32a1d2528117f93d4533f11ab1b751869739543",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4722c228_cd5b57bb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-23T09:01:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f57d494_9205176d",
+      "revId": "b32a1d2528117f93d4533f11ab1b751869739543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
