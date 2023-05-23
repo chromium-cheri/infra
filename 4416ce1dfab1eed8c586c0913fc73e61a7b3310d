@@ -16,6 +16,23 @@
       "message": "will test and CQ after \nhttps://chromium-review.googlesource.com/c/infra/infra/+/4558785 is merged\n\nbut the led tested this with scheduling this recipe:\nhttps://chromium-review.googlesource.com/c/infra/infra/+/4557209\n\nand things looked good",
       "revId": "4416ce1dfab1eed8c586c0913fc73e61a7b3310d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7937cf1_5d703004",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-23T21:52:37Z",
+      "side": 1,
+      "message": "Step back a little bit, I assume this recipe will be used in an infra builder (likely) to test an infra_superproject change. Since this recipe just do pure tirggering, can we just ask configure LUCI CV/CQ to trigger all the builders here for infra_superproject change instead?",
+      "revId": "4416ce1dfab1eed8c586c0913fc73e61a7b3310d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
