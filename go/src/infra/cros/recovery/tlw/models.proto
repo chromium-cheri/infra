@@ -12,6 +12,7 @@ import "google/protobuf/duration.proto";
 import "go.chromium.org/chromiumos/config/proto/chromiumos/config/api/test/xmlrpc/xmlrpc.proto";
 import "go.chromium.org/chromiumos/config/proto/chromiumos/test/lab/api/usb_drive.proto";
 import "go.chromium.org/chromiumos/config/proto/chromiumos/test/lab/api/cbi.proto";
+import "go.chromium.org/chromiumos/config/proto/chromiumos/test/lab/api/wifi_router.proto";
 
 // RunRequest represents result of executed command.
 message RunRequest {
@@ -25,6 +26,8 @@ message RunRequest {
   google.protobuf.Duration timeout = 4;
   // Run command in background.
   bool in_background = 5;
+  // SSH username to use. Leave unset to use default (root).
+  string ssh_username = 6;
 }
 
 // RunResult represents result of executed command.
@@ -118,22 +121,41 @@ message RPMOutlet {
 
 // Router devices
 message WifiRouterHost {
-  // Name name of router device e.g. "chromeos15-row99-rack33-host105-router".
-  string name = 1;
   // State of the device.
   enum State {
     UNSPECIFIED = 0;
     WORKING = 1;
     BROKEN = 2;
   }
+
+  // Name name of router device e.g. "chromeos15-row99-rack33-host105-router".
+  string name = 1;
   // The state of the wifi router.
   State state = 2;
   // The model of the router.
   string model = 3;
-  // The board of the router.
-  string board = 4;
+  // The board of the router. Deprecated as it is not used by anything anymore.
+  string board = 4 [deprecated = true];
   // RPMOutlet the router power connects to if it exists.
   RPMOutlet RPMOutlet = 5;
+
+  repeated chromiumos.test.lab.api.WifiRouterFeature features = 6;
+  chromiumos.test.lab.api.WifiRouterDeviceType device_type = 7;
+
+  oneof router_controller_state {
+    AsusWrtRouterControllerState asuswrt_router_controller_state = 8;
+    OpenWrtRouterControllerState openwrt_router_controller_state = 9;
+  }
+}
+
+message AsusWrtRouterControllerState {
+  string asus_model = 1;
+}
+
+message OpenWrtRouterControllerState {
+  chromiumos.test.lab.api.CrosOpenWrtImageBuildInfo device_build_info = 1;
+  chromiumos.test.lab.api.OpenWrtWifiRouterDeviceConfig config = 2;
+  string expected_image_uuid = 3;
 }
 
 // VersionRequest holds data for version service request.
@@ -459,6 +481,7 @@ message Battery {
 }
 
 // Chrome OS specific DUT details
+// Next ID: 26
 message ChromeOS {
   reserved 1;
   // Board name of the DUT.
@@ -471,6 +494,8 @@ message ChromeOS {
   string phase = 5;
   // Serial number of the DUT.
   string serial_number = 6;
+  // Release version of current installed image.
+  string release_version = 25;
 
   // PowerSupplyType describes different power supply types for a DUT.
   enum PowerSupplyType {
