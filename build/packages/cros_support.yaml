@@ -11,6 +11,7 @@ go_packages:
   - infra/cros/support/publish-message
   - infra/cros/support/repo-log-trace
   - infra/cros/support/repo-manifest-diff-projects
+  - infra/cros/support/gerrit-related-changes
 root: ../../go/bin
 data:
   - file: bq-insert${exe_suffix}
@@ -21,3 +22,4 @@ data:
   - file: publish-message${exe_suffix}
   - file: repo-log-trace${exe_suffix}
   - file: repo-manifest-diff-projects${exe_suffix}
+  - file: gerrit-related-changes${exe_suffix}
