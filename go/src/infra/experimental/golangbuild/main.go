@@ -179,7 +179,7 @@ func run(ctx context.Context, args []string, st *build.State, inputs *golangbuil
 		// triggering N test builders with a subset of those tests in their properties.
 		// Pass the newly-built toolchain via CAS.
 		go121 := spec.inputs.GoBranch != "release-branch.go1.20" && spec.inputs.GoBranch != "release-branch.go1.19"
-		if go121 && spec.experiment("golang.structured_allbash_tests") {
+		if go121 {
 			testCmd := spec.goCmd(ctx, spec.subrepoDir, spec.distTestArgs()...)
 			spec.wrapTestCmd(testCmd)
 			if err := runCommandAsStep(ctx, "all"+scriptExt()+" -json", testCmd, false); err != nil {
@@ -191,14 +191,9 @@ func run(ctx context.Context, args []string, st *build.State, inputs *golangbuil
 			//   - the large remaining set with structured output support (uploaded to ResultDB)
 			//   - a small set of unstructured tests (this part is fully eliminated in Go 1.21!)
 			// While maintaining the property that their union doesn't fall short of all.bash.
-			var jsonMaybePart *exec.Cmd
-			if spec.experiment("golang.structured_std_cmd_tests") {
-				jsonMaybePart = spec.goCmd(ctx, spec.goroot, spec.goTestArgs("std", "cmd")...)
-				spec.wrapTestCmd(jsonMaybePart)
-			} else {
-				jsonMaybePart = spec.goCmd(ctx, spec.goroot, spec.goTestNoJSONArgs("std", "cmd")...)
-			}
-			if err := runCommandAsStep(ctx, "run std and cmd tests", jsonMaybePart, false); err != nil {
+			jsonOnPart := spec.goCmd(ctx, spec.goroot, spec.goTestArgs("std", "cmd")...)
+			spec.wrapTestCmd(jsonOnPart)
+			if err := runCommandAsStep(ctx, "run std and cmd tests", jsonOnPart, false); err != nil {
 				return err
 			}
 			allButStdCmd := ":" // Pattern for Go 1.21+ (go.dev/cl/496181).
