@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1a70a4e_51585905",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-05-23T20:56:45Z",
+      "side": 1,
+      "message": "tested previous changes https://chromium-review.googlesource.com/c/infra/infra/+/4557209\nwith infra_superproject and they worked, so pretty confident these same changes for the frontend recipe will also work\n\nled to test infra/infra project builds aren\u0027t impacted:\nhttps://chromium-review.googlesource.com/c/infra/infra/+/4557209",
+      "revId": "88822d1f61bc5727455357f96bf8f7bd38a3df44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
