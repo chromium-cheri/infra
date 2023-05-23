@@ -16,6 +16,24 @@
       "message": "What if multiple match?",
       "revId": "5dddbdc1c80087944b0b7cffe81da02c7485e910",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0db5580a_3d756998",
+        "filename": "go/src/infra/appengine/rubber-stamper/config/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2023-05-23T05:36:27Z",
+      "side": 1,
+      "message": "Also: what is the desired validation behavior when for a particular repo, you retrieve both an exact match config and match one or more regexes? Are they merged? Do you just not guarantee which gets picked?\n\nIMO, some sort of \"merging and error on conflict\" would be the \"right\" thing to do, but might be more confusing?",
+      "parentUuid": "6ef30d6b_d5d09008",
+      "revId": "5dddbdc1c80087944b0b7cffe81da02c7485e910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
