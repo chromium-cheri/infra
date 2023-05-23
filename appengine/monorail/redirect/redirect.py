@@ -68,7 +68,8 @@ def GenerateRedirectApp():
   def IssueCreate(project_name):
     redirect_url = redirect_utils.GetRedirectURL(project_name)
     if redirect_url:
-      return flask.redirect(redirect_url + '/new')
+      query_string = redirect_utils.GetNewIssueParams(flask.request.args)
+      return flask.redirect(redirect_url + '/new?' + query_string)
     flask.abort(404)
   redirect_app.route('/p/<string:project_name>/issues/entry')(IssueCreate)
   redirect_app.route('/p/<string:project_name>/issues/entry_new')(IssueCreate)
