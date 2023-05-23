@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cabd2042_562f3a5e",
+        "filename": "3pp/swig/3pp.pb",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-23T17:16:44Z",
+      "side": 1,
+      "message": "I don\u0027t think you need to evolve the patch version - you\u0027re just adding another platform which could come up as chromium.1, I think?",
+      "range": {
+        "startLine": 3,
+        "startChar": 30,
+        "endLine": 3,
+        "endChar": 31
+      },
+      "revId": "42fe2318818c95933d7d566d2fb349080280bec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ba288fe_b81c3c81",
+        "filename": "3pp/swig/fetch_win.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-23T17:16:44Z",
+      "side": 1,
+      "message": "nit: we should really have a `github release` pre-cooked pipeline for stuff to use :/",
+      "range": {
+        "startLine": 23,
+        "startChar": 15,
+        "endLine": 23,
+        "endChar": 21
+      },
+      "revId": "42fe2318818c95933d7d566d2fb349080280bec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
