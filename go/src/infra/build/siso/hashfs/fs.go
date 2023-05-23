@@ -46,10 +46,14 @@ func isExecutable(fi fs.FileInfo, fname string) bool {
 	return err == nil
 }
 
+type NotifyFunc func(context.Context, *FileInfo)
+
 // HashFS is a filesystem for digest hash.
 type HashFS struct {
 	opt       Option
 	directory *directory
+
+	notifies []NotifyFunc
 
 	// IOMetrics stores the metrics of I/O operations on the HashFS.
 	IOMetrics *iometrics.IOMetrics
@@ -88,6 +92,10 @@ func New(ctx context.Context, opt Option) (*HashFS, error) {
 	return fsys, nil
 }
 
+func (hfs *HashFS) Notify(f NotifyFunc) {
+	hfs.notifies = append(hfs.notifies, f)
+}
+
 // Close closes the HashFS.
 // Persists current state in opt.StateFile.
 func (hfs *HashFS) Close(ctx context.Context) error {
@@ -122,7 +130,9 @@ func (hfs *HashFS) DataSource() DataSource {
 // Stat returns a FileInfo at root/fname.
 func (hfs *HashFS) Stat(ctx context.Context, root, fname string) (*FileInfo, error) {
 	if log.V(1) {
-		clog.Infof(ctx, "stat @%s %s", root, fname)
+		logRoot := root
+		logFname := fname
+		clog.Infof(ctx, "stat @%s %s", logRoot, logFname)
 	}
 	fname = filepath.Join(root, fname)
 	fname = filepath.ToSlash(fname)
@@ -137,7 +147,13 @@ func (hfs *HashFS) Stat(ctx context.Context, root, fname string) (*FileInfo, err
 	e.init(ctx, fname, hfs.IOMetrics)
 	clog.Infof(ctx, "stat new entry %s %s", fname, e)
 	if log.V(9) {
-		clog.Infof(ctx, "store %s %s in %s", fname, e, dir)
+		logFname := fname
+		clog.Infof(ctx, "store %s %s in %s", logFname, e, dir)
+	}
+	e.init(ctx, fname, hfs.IOMetrics)
+	if log.V(1) {
+		logFname := fname
+		clog.Infof(ctx, "stat new entry %s %s", logFname, e)
 	}
 	var err error
 	if dir != nil {
@@ -207,6 +223,9 @@ func (hfs *HashFS) ReadDir(ctx context.Context, root, name string) (dents []DirE
 		})
 		return true
 	})
+	if len(names) > len(ents) {
+		clog.Warningf(ctx, "readdir %s names=%d -> ents=%d?", dirname, len(names), len(ents))
+	}
 	return ents, nil
 }
 
@@ -242,6 +261,23 @@ func (hfs *HashFS) ReadFile(ctx context.Context, root, fname string) ([]byte, er
 	hfs.digester.compute(ctx, fname, e)
 	if e.d.IsZero() {
 		return nil, fmt.Errorf("read file %s: no data", fname)
+	}
+	// prefer local file if it already exists.
+	select {
+	case need := <-e.lready:
+		if !need {
+			buf, err := os.ReadFile(filepath.FromSlash(fname))
+			hfs.IOMetrics.ReadDone(len(buf), err)
+			if log.V(1) {
+				clog.Infof(ctx, "readfile(local) %s: %v", fname, err)
+			}
+			if err == nil {
+				return buf, err
+			}
+		} else {
+			e.lready <- true
+		}
+	default:
 	}
 	buf, err := digest.DataToBytes(ctx, digest.NewData(e.src, e.d))
 	if log.V(1) {
@@ -279,6 +315,9 @@ func (hfs *HashFS) WriteFile(ctx context.Context, root, fname string, b []byte, 
 	}
 	_, err := hfs.directory.store(ctx, fname, e)
 	clog.Infof(ctx, "writefile %s x:%t mtime:%s: %v", fname, isExecutable, mtime, err)
+	for _, f := range hfs.notifies {
+		f(ctx, &FileInfo{fname: fname, e: e})
+	}
 	return err
 }
 
@@ -300,6 +339,9 @@ func (hfs *HashFS) Symlink(ctx context.Context, root, target, linkpath string, m
 	}
 	_, err := hfs.directory.store(ctx, linkfname, e)
 	clog.Infof(ctx, "symlink @%s %s -> %s: %v", root, linkpath, target, err)
+	for _, f := range hfs.notifies {
+		f(ctx, &FileInfo{fname: linkfname, e: e})
+	}
 	return err
 }
 
@@ -354,6 +396,9 @@ func (hfs *HashFS) Copy(ctx context.Context, root, src, dst string, mtime time.T
 		return err
 	}
 	clog.Infof(ctx, "copy %s to %s", srcfname, dstfname)
+	for _, f := range hfs.notifies {
+		f(ctx, &FileInfo{fname: dstfname, e: newEnt})
+	}
 	return nil
 }
 
@@ -380,6 +425,9 @@ func (hfs *HashFS) Mkdir(ctx context.Context, root, dirname string) error {
 	}
 	_, err = hfs.directory.store(ctx, dirname, e)
 	clog.Infof(ctx, "mkdir %s: %v", dirname, err)
+	for _, f := range hfs.notifies {
+		f(ctx, &FileInfo{fname: dirname, e: e})
+	}
 	return err
 }
 
@@ -495,7 +543,9 @@ func (hfs *HashFS) Entries(ctx context.Context, root string, inputs []string) ([
 		}
 		e = newLocalEntry()
 		e.init(ctx, fname, hfs.IOMetrics)
-		clog.Infof(ctx, "tree new entry %s", fname)
+		if log.V(1) {
+			clog.Infof(ctx, "tree new entry %s", fname)
+		}
 		e, err := hfs.directory.store(ctx, fname, e)
 		if err != nil {
 			return nil, err
@@ -613,6 +663,9 @@ func (hfs *HashFS) Update(ctx context.Context, execRoot string, entries []merkle
 			if err != nil {
 				return err
 			}
+			for _, f := range hfs.notifies {
+				f(ctx, &FileInfo{fname: fname, e: e})
+			}
 		case ent.Target != "":
 			lready := make(chan bool, 1)
 			lready <- true
@@ -628,6 +681,9 @@ func (hfs *HashFS) Update(ctx context.Context, execRoot string, entries []merkle
 			if err != nil {
 				return err
 			}
+			for _, f := range hfs.notifies {
+				f(ctx, &FileInfo{fname: fname, e: e})
+			}
 		default: // directory
 			lready := make(chan bool, 1)
 			lready <- true
@@ -640,6 +696,9 @@ func (hfs *HashFS) Update(ctx context.Context, execRoot string, entries []merkle
 			_, err := hfs.directory.store(ctx, fname, e)
 			if err != nil {
 				return err
+			}
+			for _, f := range hfs.notifies {
+				f(ctx, &FileInfo{fname: fname, e: e})
 			}
 			err = os.Chtimes(fname, time.Now(), mtime)
 			hfs.IOMetrics.OpsDone(err)
@@ -769,7 +828,9 @@ func (e *entry) init(ctx context.Context, fname string, m *iometrics.IOMetrics) 
 	fi, err := os.Lstat(fname)
 	m.OpsDone(err)
 	if errors.Is(err, fs.ErrNotExist) {
-		clog.Infof(ctx, "not exist %s", fname)
+		if log.V(1) {
+			clog.Infof(ctx, "not exist %s", fname)
+		}
 		e.err = err
 		return
 	}
@@ -1036,12 +1097,18 @@ func (d *directory) lookup(ctx context.Context, fname string) (*entry, *director
 			subdir = e.getDir()
 		}
 		if subdir == nil {
-			log.V(1).Infof("lookup %s subdir %s %s -> %s", origFname, elem, fname, subdir)
+			if log.V(1) {
+				logElem := elem
+				logFname := fname
+				clog.Infof(ctx, "lookup %s subdir %s %s -> %s", origFname, logElem, logFname, subdir)
+			}
 			return nil, nil, false
 		}
 		d = subdir
 	}
-	log.V(1).Infof("lookup %s fname empty", origFname)
+	if log.V(1) {
+		clog.Infof(ctx, "lookup %s fname empty", origFname)
+	}
 	return nil, nil, false
 }
 
@@ -1156,6 +1223,10 @@ type FileInfo struct {
 	// fname is full path of file.
 	fname string
 	e     *entry
+}
+
+func (fi *FileInfo) Path() string {
+	return fi.fname
 }
 
 // Name is a base name of the file.
