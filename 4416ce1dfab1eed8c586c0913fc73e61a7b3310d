@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69b3a102_d13cb4e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-05-23T21:13:53Z",
+      "side": 1,
+      "message": "will test and CQ after \nhttps://chromium-review.googlesource.com/c/infra/infra/+/4558785 is merged\n\nbut the led tested this with scheduling this recipe:\nhttps://chromium-review.googlesource.com/c/infra/infra/+/4557209\n\nand things looked good",
+      "revId": "4416ce1dfab1eed8c586c0913fc73e61a7b3310d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
