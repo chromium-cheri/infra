@@ -47,3 +47,15 @@ func activeHostAsusWrtAPController(ctx context.Context, info *execs.ExecInfo) (*
 	}
 	return asusWrtController, nil
 }
+
+func activeHostOpenWrtAPController(ctx context.Context, info *execs.ExecInfo) (*controller.OpenWrtRouterController, error) {
+	genericController, err := activeHostAPController(ctx, info)
+	if err != nil {
+		return nil, err
+	}
+	openWrtController, ok := genericController.(*controller.OpenWrtRouterController)
+	if !ok {
+		return nil, errors.Reason("active host is not an OpenWrt test AP").Err()
+	}
+	return openWrtController, nil
+}
