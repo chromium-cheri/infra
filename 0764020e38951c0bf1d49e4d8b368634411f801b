@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ccbeec0_d30c521c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-05-23T19:47:40Z",
+      "side": 1,
+      "message": "LGTM, just a small suggestion that would\u0027ve made it a bit easier to follow for me (I saw \"goTestNoJSONArgs\" twice in the non-go121 branch and got briefly confused). however, no need to wait on me. I do not feel strongly about it. resolve it as you see fit.",
+      "revId": "0764020e38951c0bf1d49e4d8b368634411f801b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04592f9e_59f46d9b",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-05-23T19:47:40Z",
+      "side": 1,
+      "message": "this would be a little clearer for me if you moved the definition of jsonOnPart down into this branch. e.g.\n\n```\nvar jsonOnPart *exec.Cmd\nif spec.experiment(...) {\n    jsonOnPart \u003d spec.wrapTestCmd(spec.goCmd(ctx, spec.goroot, spec.goTestArgs(\"std\", \"cmd\")...))\n} else {\n    jsonOnPart \u003d spec.goCmd(ctx, spec.goroot, spec.goTestNoJSONArgs(\"std\", \"cmd\")...)\n}\n```",
+      "range": {
+        "startLine": 195,
+        "startChar": 3,
+        "endLine": 195,
+        "endChar": 58
+      },
+      "revId": "0764020e38951c0bf1d49e4d8b368634411f801b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
