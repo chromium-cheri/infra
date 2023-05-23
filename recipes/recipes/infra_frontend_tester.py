@@ -22,10 +22,24 @@ def RunSteps(api):
   assert api.platform.is_linux, 'Unsupported platform, only Linux is supported.'
   cl = api.buildbucket.build.input.gerrit_changes[0]
   project_name = cl.project
-  assert project_name in ('infra/infra', 'infra/infra_internal',
-                          'infra/luci/luci-go'), ('unknown project: "%s"' %
-                                                  project_name)
-  patch_root = project_name.split('/')[-1]
+  # For builds scheduled for an infra/infra_superproject change,
+  # the cl project is infra_superproject, but the builder project
+  # should be one of 'infra' or 'infra_internal'.
+  if project_name == 'infra/infra_superproject':
+    builder_project = api.buildbucket.build.builder.project
+    assert builder_project in ('infra', 'infra-internal'), (
+        'unknown builder "%s" project for infra_superproject change' %
+        builder_project)
+    if builder_project == 'infra':
+      patch_root = 'infra'
+    else:
+      patch_root = 'infra_internal'
+  else:
+    assert project_name in ('infra/infra', 'infra/infra_internal',
+                            'infra/luci/luci-go'), ('unknown project: "%s"' %
+                                                    project_name)
+    patch_root = project_name.split('/')[-1]
+
   config_name = patch_root.replace("-", "_")
   # TODO(crbug.com/1415507): Remove '_superproject' suffix when
   # migration is complete and configs have been renamed.
