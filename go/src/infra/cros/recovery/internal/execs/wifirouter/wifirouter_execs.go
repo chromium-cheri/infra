@@ -142,11 +142,25 @@ func updateModelAndFeaturesExec(ctx context.Context, info *execs.ExecInfo) error
 	return nil
 }
 
+func asusWrtFetchModelExec(ctx context.Context, info *execs.ExecInfo) error {
+	c, err := activeHostAsusWrtAPController(info)
+	if err != nil {
+		return err
+	}
+	if err := c.FetchAsusModel(ctx); err != nil {
+		return errors.Annotate(err, "failed to fetch Asus model from device").Err()
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("update_peripheral_wifi_state", updatePeripheralWifiStateExec)
+
 	execs.Register("wifi_router_set_state", setStateExec)
 	execs.Register("wifi_router_identify_device_type", identifyDeviceTypeExec)
 	execs.Register("wifi_router_device_type_in_list", deviceTypeInListExec)
 	execs.Register("wifi_router_update_model_and_features", updateModelAndFeaturesExec)
 	execs.Register("wifi_router_reboot", rebootDeviceExec)
+
+	execs.Register("wifi_router_asuswrt_fetch_model", asusWrtFetchModelExec)
 }
