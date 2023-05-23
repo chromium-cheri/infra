@@ -16,6 +16,29 @@
       "message": "Hi team, this CL adds the HMR and its state into UFS system. PTAL when you\u0027re available 😊",
       "revId": "e156f7c9a1c695ac4dde23aabc6ccc50988b491c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb0ca150_1e16f70a",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002374
+      },
+      "writtenOn": "2023-05-23T16:27:16Z",
+      "side": 1,
+      "message": "Not sure why is this not 17. Should it be 17?\nSame for the \u0027Next Tag\u0027 comment on top(18).",
+      "range": {
+        "startLine": 51,
+        "startChar": 40,
+        "endLine": 51,
+        "endChar": 42
+      },
+      "revId": "e156f7c9a1c695ac4dde23aabc6ccc50988b491c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
