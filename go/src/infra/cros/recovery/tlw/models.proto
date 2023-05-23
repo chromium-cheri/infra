@@ -25,6 +25,8 @@ message RunRequest {
   google.protobuf.Duration timeout = 4;
   // Run command in background.
   bool in_background = 5;
+  // SSH username to use. Leave unset to use default (root).
+  string ssh_username = 6;
 }
 
 // RunResult represents result of executed command.
@@ -459,6 +461,7 @@ message Battery {
 }
 
 // Chrome OS specific DUT details
+// Next ID: 26
 message ChromeOS {
   reserved 1;
   // Board name of the DUT.
@@ -471,6 +474,8 @@ message ChromeOS {
   string phase = 5;
   // Serial number of the DUT.
   string serial_number = 6;
+  // Release version of current installed image.
+  string release_version = 25;
 
   // PowerSupplyType describes different power supply types for a DUT.
   enum PowerSupplyType {
