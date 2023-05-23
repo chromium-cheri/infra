@@ -1,6 +1,92 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "df4a8b67_308e98ef",
+        "filename": "go/src/infra/cros/cmd/gerrit_related_changes/gerrit_related_changes.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-05-23T15:03:44Z",
+      "side": 1,
+      "message": "nit: I believe these docstrings should start with the fn name (e.g. `GetOAuthGerritClient reeturns the OAuth scope...`)",
+      "range": {
+        "startLine": 70,
+        "startChar": 3,
+        "endLine": 70,
+        "endChar": 8
+      },
+      "revId": "4a5393aed6db92c8e56abf1c5e43cccae9a78e54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd81f908_a7fffd60",
+        "filename": "go/src/infra/cros/cmd/gerrit_related_changes/gerrit_related_changes.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-05-23T15:03:44Z",
+      "side": 1,
+      "message": "Should this be the actual filename instead of `input_json`?",
+      "range": {
+        "startLine": 142,
+        "startChar": 39,
+        "endLine": 142,
+        "endChar": 49
+      },
+      "revId": "4a5393aed6db92c8e56abf1c5e43cccae9a78e54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee4b53d1_d773735a",
+        "filename": "go/src/infra/cros/cmd/gerrit_related_changes/gerrit_related_changes.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-05-23T15:03:44Z",
+      "side": 1,
+      "message": "Does a singleton CL return 0 or 1? L163 suggests 0 but this seems to suggest 1.",
+      "range": {
+        "startLine": 173,
+        "startChar": 37,
+        "endLine": 173,
+        "endChar": 68
+      },
+      "revId": "4a5393aed6db92c8e56abf1c5e43cccae9a78e54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d5ba73b_489cf117",
+        "filename": "go/src/infra/cros/cmd/gerrit_related_changes/gerrit_related_changes.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-05-23T15:03:44Z",
+      "side": 1,
+      "message": "Can you add a `Title` field?",
+      "revId": "4a5393aed6db92c8e56abf1c5e43cccae9a78e54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c71f188a_7528145a",
