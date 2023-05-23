@@ -1,5 +1,7 @@
 # appengine/
 
+testing
+
 This directory contains appengine applications, one per subdirectory (the
 testing framework relies on this assumption to list all tests). To be consistent
 with appengine principles, each of these directories must contain everything it
