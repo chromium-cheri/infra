@@ -1,4 +1,4 @@
-// Copyright 2021 The Chromium Authors
+// Copyright 2023 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -6,52 +6,31 @@ package wifirouter
 
 import (
 	"context"
+	"strconv"
+	"strings"
 
+	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 	"go.chromium.org/luci/common/errors"
+	"infra/cros/recovery/internal/execs/wifirouter/controller"
 
 	"infra/cros/recovery/internal/execs"
 	"infra/cros/recovery/tlw"
 )
 
-// setStateBrokenExec sets state as BROKEN.
-func setStateBrokenExec(ctx context.Context, info *execs.ExecInfo) error {
-	if h, err := activeHost(info.GetActiveResource(), info.GetChromeos()); err != nil {
-		return errors.Annotate(err, "set state broken").Err()
-	} else {
-		h.State = tlw.WifiRouterHost_BROKEN
+func setStateExec(ctx context.Context, info *execs.ExecInfo) error {
+	const stateArgName = "state"
+	stateArgValue := info.GetActionArgs(ctx).AsInt(ctx, stateArgName, -1)
+	if stateArgValue == -1 {
+		return errors.Reason("missing required action argument %q", stateArgName).Err()
 	}
-	return nil
-}
-
-// setStateWorkingExec sets state as WORKING.
-func setStateWorkingExec(ctx context.Context, info *execs.ExecInfo) error {
-	if h, err := activeHost(info.GetActiveResource(), info.GetChromeos()); err != nil {
-		return errors.Annotate(err, "set state working").Err()
-	} else {
-		h.State = tlw.WifiRouterHost_WORKING
+	if _, ok := tlw.WifiRouterHost_State_name[int32(stateArgValue)]; !ok {
+		return errors.Reason("action argument %q (%d) does not match a known state", stateArgName, stateArgValue).Err()
 	}
-	return nil
-}
-
-func matchWifirouterBoardAndModelExec(ctx context.Context, info *execs.ExecInfo) error {
-	if wifiRouterHost, err := activeHost(info.GetActiveResource(), info.GetChromeos()); err != nil {
-		return errors.Annotate(err, "match wifirouter board and model").Err()
-	} else {
-		argsMap := info.GetActionArgs(ctx)
-		board := argsMap.AsString(ctx, "board", "")
-		model := argsMap.AsString(ctx, "model", "")
-		if (board == "" || board == wifiRouterHost.GetBoard()) && (model == "" || model == wifiRouterHost.GetModel()) {
-			return nil
-		}
+	wifiRouterHost, err := activeHost(info)
+	if err != nil {
+		return err
 	}
-	return errors.Reason("wifirouter %q board model not matching %q", info.GetActiveResource(), info.GetExecArgs()).Err()
-}
-
-// wifirouterPresentExec check if wifi router hosts exists
-func wifirouterPresentExec(ctx context.Context, info *execs.ExecInfo) error {
-	if len(info.GetChromeos().GetWifiRouters()) == 0 {
-		return errors.Reason("wifirouter host present: data is not present").Err()
-	}
+	wifiRouterHost.State = tlw.WifiRouterHost_State(stateArgValue)
 	return nil
 }
 
@@ -75,10 +54,99 @@ func updatePeripheralWifiStateExec(ctx context.Context, info *execs.ExecInfo) er
 	return nil
 }
 
+func identifyDeviceTypeExec(ctx context.Context, info *execs.ExecInfo) error {
+	host, err := activeHost(info)
+	if err != nil {
+		return errors.Annotate(err, "failed to get active wifi router host").Err()
+	}
+	log := info.NewLogger()
+	deviceType, err := controller.AnalyzeDeviceType(ctx, log, info.GetAccess(), info.GetActiveResource())
+	if err != nil {
+		return errors.Annotate(err, "failed to analyze device type of wifirouter").Err()
+	}
+	host.DeviceType = deviceType
+	if host.DeviceType == labapi.WifiRouterDeviceType_WIFI_ROUTER_DEVICE_TYPE_INVALID {
+		return errors.Annotate(err, "router not identified as a valid device type").Err()
+	}
+	log.Debugf("WifiRouter %q device type identified as $q", host.Name, host.DeviceType.String())
+	return nil
+}
+
+func deviceTypeInListExec(ctx context.Context, info *execs.ExecInfo) error {
+	// Parse action arg.
+	const deviceTypesArgName = "device_types"
+	deviceTypesArgValue := info.GetActionArgs(ctx).AsStringSlice(ctx, deviceTypesArgName, nil)
+	if deviceTypesArgValue == nil {
+		return errors.Reason("missing required action argument %q", deviceTypesArgName).Err()
+	}
+	var deviceTypes []labapi.WifiRouterDeviceType
+	for i, deviceTypeIntStr := range deviceTypesArgValue {
+		deviceTypeInt, err := strconv.Atoi(deviceTypeIntStr)
+		if err != nil {
+			errors.Annotate(err, "failed to parse action argument %q", deviceTypes)
+		}
+		if _, ok := labapi.WifiRouterDeviceType_name[int32(deviceTypeInt)]; !ok {
+			return errors.Reason("action argument %q[%d] (%s) does not match a known device type", deviceTypesArgName, i, deviceTypeIntStr).Err()
+		}
+		deviceTypes = append(deviceTypes, labapi.WifiRouterDeviceType(deviceTypeInt))
+	}
+
+	// Check if host is one of the desired device types.
+	host, err := activeHost(info)
+	if err != nil {
+		return errors.Annotate(err, "failed to get active wifi router host").Err()
+	}
+	for _, deviceType := range deviceTypes {
+		if host.DeviceType == deviceType {
+			return nil
+		}
+	}
+	var deviceTypeNames []string
+	for _, deviceType := range deviceTypes {
+		deviceTypeNames = append(deviceTypeNames, deviceType.String())
+	}
+	return errors.Reason("wifi router type %q does match any of the desired device types [%s]", host.DeviceType.String(), strings.Join(deviceTypeNames, ",")).Err()
+}
+
+func rebootDeviceExec(ctx context.Context, info *execs.ExecInfo) error {
+	c, err := activeHostAPController(info)
+	if err != nil {
+		return err
+	}
+	if err := c.Reboot(ctx); err != nil {
+		return errors.Annotate(err, "failed to reboot device").Err()
+	}
+	return nil
+}
+
+func updateModelAndFeaturesExec(ctx context.Context, info *execs.ExecInfo) error {
+	c, err := activeHostAPController(info)
+	if err != nil {
+		return err
+	}
+
+	model, err := c.Model()
+	if err != nil {
+		return errors.Annotate(err, "failed to get device model").Err()
+	}
+	features, err := c.Features()
+	if err != nil {
+		return errors.Annotate(err, "failed to get device features").Err()
+	}
+	features = controller.CleanWifiRouterFeatures(features)
+
+	wifiRouterHost := c.WifiRouterHost()
+	wifiRouterHost.Model = model
+	wifiRouterHost.Features = features
+
+	return nil
+}
+
 func init() {
-	execs.Register("wifirouter_state_broken", setStateBrokenExec)
-	execs.Register("wifirouter_state_working", setStateWorkingExec)
-	execs.Register("is_wifirouter_board_model_matching", matchWifirouterBoardAndModelExec)
-	execs.Register("wifi_router_host_present", wifirouterPresentExec)
 	execs.Register("update_peripheral_wifi_state", updatePeripheralWifiStateExec)
+	execs.Register("wifi_router_set_state", setStateExec)
+	execs.Register("wifi_router_identify_device_type", identifyDeviceTypeExec)
+	execs.Register("wifi_router_device_type_in_list", deviceTypeInListExec)
+	execs.Register("wifi_router_update_model_and_features", updateModelAndFeaturesExec)
+	execs.Register("wifi_router_reboot", rebootDeviceExec)
 }
