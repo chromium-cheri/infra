@@ -39,6 +39,30 @@
       },
       "revId": "0764020e38951c0bf1d49e4d8b368634411f801b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecfe3a1f_28b61365",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-05-23T20:59:28Z",
+      "side": 1,
+      "message": "Indeed. This optimized too much for what it\u0027ll look like after it works (see [here](https://chromium-review.googlesource.com/q/I9b6d967ab1a786cb902d55e32975362dff1895e4)). Done.",
+      "parentUuid": "04592f9e_59f46d9b",
+      "range": {
+        "startLine": 195,
+        "startChar": 3,
+        "endLine": 195,
+        "endChar": 58
+      },
+      "revId": "0764020e38951c0bf1d49e4d8b368634411f801b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
