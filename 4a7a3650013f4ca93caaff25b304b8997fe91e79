@@ -142,6 +142,24 @@
       "parentUuid": "d16b617a_6c22fe80",
       "revId": "4a7a3650013f4ca93caaff25b304b8997fe91e79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea973f1c_e73900fe",
+        "filename": "recipes/recipes/build_from_tarball.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1166470
+      },
+      "writtenOn": "2023-05-24T15:52:54Z",
+      "side": 1,
+      "message": "The llvm git revision is embedded in tools/clang/scripts/update.py:\nhttps://source.chromium.org/chromium/chromium/src/+/main:tools/clang/scripts/update.py;l\u003d38\n\nIt looks like the rust toolchain does something similar, and even gets updated in the same CL.  eg:\nhttps://chromium-review.googlesource.com/c/chromium/src/+/4505870",
+      "parentUuid": "afd6c087_ccad8f69",
+      "revId": "4a7a3650013f4ca93caaff25b304b8997fe91e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
