@@ -477,27 +477,15 @@ func (te *traceEvents) Close(ctx context.Context) {
 		clog.Warningf(ctx, "Failed to read %s: %v", tmpname, err)
 		return
 	}
+
 	var b bytes.Buffer
-	fmt.Fprintf(&b, `{
- "traceEvents": %s,
- "displayTimeUnit": "ms",
-`,
-		buf)
-	var keys []string
-	for key := range te.metadata.KV {
-		keys = append(keys, key)
+	traceData := map[string]string{
+		"traceEvents":     string(buf),
+		"displayTimeUnit": "ms",
 	}
-	sort.Strings(keys)
-	for _, key := range keys {
-		fmt.Fprintf(&b, " %q: %q,\n", key, te.metadata.KV[key])
+	for key, value := range te.metadata.AsSortedMap() {
+		traceData[key] = value
 	}
-	fmt.Fprintf(&b, ` "numCPUs": %d,
- "goos": %q,
- "goarch": %q
-}`,
-		te.metadata.NumCPU,
-		te.metadata.GOOS,
-		te.metadata.GOARCH)
 	err = os.WriteFile(te.fname, b.Bytes(), 0644)
 	if err != nil {
 		clog.Warningf(ctx, "Failed to write %s: %v", te.fname, err)

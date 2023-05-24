@@ -106,28 +106,6 @@ type Options struct {
 
 var experiments Experiments
 
-// Metadata is a metadata of the build process.
-type Metadata struct {
-	// KV is an arbitrary key-value pair in the metadata.
-	KV     map[string]string
-	NumCPU int
-	GOOS   string
-	GOARCH string
-	// want to include hostname?
-}
-
-// Get returns a map of the metadata.
-func (md Metadata) Get() map[string]string {
-	m := make(map[string]string)
-	for k, v := range md.KV {
-		m[k] = v
-	}
-	m["numcpu"] = fmt.Sprintf("%d", md.NumCPU)
-	m["goos"] = md.GOOS
-	m["goarch"] = md.GOARCH
-	return m
-}
-
 // Builder is a builder.
 type Builder struct {
 	// build session id, tool invocation id.
@@ -465,7 +443,7 @@ func (b *Builder) Build(ctx context.Context, name string, args ...string) (err e
 	})
 	defer b.traceEvents.Close(ctx)
 	b.tracePprof.SetMetadata(b.metadata)
-	b.pprofUploader.SetMetadata(ctx, b.metadata.Get())
+	b.pprofUploader.SetMetadata(ctx, b.metadata.AsSortedMap())
 	defer func(ctx context.Context) {
 		perr := b.tracePprof.Close(ctx)
 		if perr != nil {
