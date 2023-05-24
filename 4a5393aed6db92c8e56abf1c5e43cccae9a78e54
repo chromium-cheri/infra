@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f987ee60_cdf70466",
+        "filename": "go/src/infra/cros/cmd/gerrit_related_changes/gerrit_related_changes.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2023-05-24T18:33:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df4a8b67_308e98ef",
+      "range": {
+        "startLine": 70,
+        "startChar": 3,
+        "endLine": 70,
+        "endChar": 8
+      },
+      "revId": "4a5393aed6db92c8e56abf1c5e43cccae9a78e54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd81f908_a7fffd60",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-23T15:03:44Z",
       "side": 1,
       "message": "Should this be the actual filename instead of `input_json`?",
+      "range": {
+        "startLine": 142,
+        "startChar": 39,
+        "endLine": 142,
+        "endChar": 49
+      },
+      "revId": "4a5393aed6db92c8e56abf1c5e43cccae9a78e54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "324303e1_5e8a7fae",
+        "filename": "go/src/infra/cros/cmd/gerrit_related_changes/gerrit_related_changes.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2023-05-24T18:33:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd81f908_a7fffd60",
       "range": {
         "startLine": 142,
         "startChar": 39,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1875fa8c_f399fd4c",
+        "filename": "go/src/infra/cros/cmd/gerrit_related_changes/gerrit_related_changes.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2023-05-24T18:33:19Z",
+      "side": 1,
+      "message": "it\u0027s 0. Clarified comments to say that self is included iff there are related changes. Also added more the README examples to hopefully make this clearer.",
+      "parentUuid": "ee4b53d1_d773735a",
+      "range": {
+        "startLine": 173,
+        "startChar": 37,
+        "endLine": 173,
+        "endChar": 68
+      },
+      "revId": "4a5393aed6db92c8e56abf1c5e43cccae9a78e54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d5ba73b_489cf117",
@@ -83,6 +155,24 @@
       "writtenOn": "2023-05-23T15:03:44Z",
       "side": 1,
       "message": "Can you add a `Title` field?",
+      "revId": "4a5393aed6db92c8e56abf1c5e43cccae9a78e54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54ed2818_eccfa2a3",
+        "filename": "go/src/infra/cros/cmd/gerrit_related_changes/gerrit_related_changes.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2023-05-24T18:33:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d5ba73b_489cf117",
       "revId": "4a5393aed6db92c8e56abf1c5e43cccae9a78e54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
