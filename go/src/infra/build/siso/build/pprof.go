@@ -83,10 +83,7 @@ func (tp *tracePprof) SetMetadata(metadata Metadata) {
 	if tp.fname == "" {
 		return
 	}
-	for k, v := range metadata.KV {
+	for k, v := range metadata.AsSortedMap() {
 		tp.p.AddComment(fmt.Sprintf("%s=%q", k, v))
 	}
-	tp.p.AddComment(fmt.Sprintf("num_cpu=%d", metadata.NumCPU))
-	tp.p.AddComment(fmt.Sprintf("goos=%s", metadata.GOOS))
-	tp.p.AddComment(fmt.Sprintf("goarch=%s", metadata.GOARCH))
 }
