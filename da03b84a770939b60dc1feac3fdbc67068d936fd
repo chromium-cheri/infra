@@ -103,6 +103,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7256091b_110e1210",
+        "filename": "go/src/infra/build/siso/hashfs/fs_bench_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-24T01:54:06Z",
+      "side": 1,
+      "message": "and fs_test.go is external test, so can\u0027t access *directory.",
+      "parentUuid": "0298112f_46e74ee0",
+      "range": {
+        "startLine": 41,
+        "startChar": 5,
+        "endLine": 41,
+        "endChar": 24
+      },
+      "revId": "da03b84a770939b60dc1feac3fdbc67068d936fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ec18a951_be365070",
         "filename": "go/src/infra/build/siso/hashfs/fs_bench_test.go",
         "patchSetId": 1
