@@ -4,6 +4,7 @@
 
 import collections
 import contextlib
+import re
 
 from recipe_engine import recipe_api
 
@@ -219,6 +220,20 @@ class InfraCheckoutApi(recipe_api.RecipeApi):
               ])
 
     return Checkout(self.m)
+
+  def get_footer_deps_overrides(self, gerrit_change):
+    """Returns the revision overrides from the given gerrit change footer. """
+    overrides = {}
+    description = self.m.gerrit.get_change_description(
+        'https://%s' % gerrit_change.host, gerrit_change.change,
+        gerrit_change.patchset)
+    for line in description.splitlines():
+      override_match = re.match(r'deps-(?P<dep>.+)\:(?P<revision>.+)', line,
+                                re.IGNORECASE)
+      if override_match:
+        overrides[override_match.group('dep')] = override_match.group(
+            'revision')
+    return overrides
 
   def apply_golangci_lint(self, co, path_to_go_modules=''):
     """Apply goalngci-lint to existing diffs and emit lint warnings via tricium.
