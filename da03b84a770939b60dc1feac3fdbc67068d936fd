@@ -242,6 +242,30 @@
       },
       "revId": "da03b84a770939b60dc1feac3fdbc67068d936fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43de85d8_598d12eb",
+        "filename": "go/src/infra/build/siso/hashfs/fs_bench_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-24T01:58:50Z",
+      "side": 1,
+      "message": "there is no different by entry\u0027s value to lookup,\nso no worth to have other test?",
+      "parentUuid": "cdd86450_d800e855",
+      "range": {
+        "startLine": 58,
+        "startChar": 13,
+        "endLine": 58,
+        "endChar": 32
+      },
+      "revId": "da03b84a770939b60dc1feac3fdbc67068d936fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
