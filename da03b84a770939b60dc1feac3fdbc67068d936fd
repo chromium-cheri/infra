@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a07b017_4621f5d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-24T01:43:20Z",
+      "side": 1,
+      "message": "hmm, different issue?",
+      "parentUuid": "2eb81b21_71879625",
+      "revId": "da03b84a770939b60dc1feac3fdbc67068d936fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec18a951_be365070",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-05-24T01:40:01Z",
       "side": 1,
       "message": "Why does this entry need this err?",
+      "range": {
+        "startLine": 58,
+        "startChar": 13,
+        "endLine": 58,
+        "endChar": 32
+      },
+      "revId": "da03b84a770939b60dc1feac3fdbc67068d936fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "509ae433_ea6f79c7",
+        "filename": "go/src/infra/build/siso/hashfs/fs_bench_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-24T01:43:20Z",
+      "side": 1,
+      "message": "it doens\u0027t matter.\n\nany value for *entry is ok, but it is used value in real case.",
+      "parentUuid": "ec18a951_be365070",
       "range": {
         "startLine": 58,
         "startChar": 13,
