@@ -8,12 +8,14 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"os/user"
 	"path"
+
+	"infra/cros/cmd/cros-tool-runner/internal/v2/commands"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
-	"infra/cros/cmd/cros-tool-runner/internal/v2/commands"
 )
 
 type crosTestProcessor struct {
@@ -61,6 +63,11 @@ func (p *crosTestProcessor) Process(request *api.StartTemplatedContainerRequest)
 	if _, err := os.Stat(autotestResultsFolder); err == nil {
 		volumes = append(volumes, fmt.Sprintf("%s:%s", autotestResultsFolder, autotestResultsFolder))
 	}
+	// Mount docker socket file if it exists this allows tests to orchestrate servod containers if needed
+	const dockerSock = "/var/run/docker.sock"
+	if _, err := os.Stat(dockerSock); err == nil {
+		volumes = append(volumes, fmt.Sprintf("%s:%s", dockerSock, dockerSock))
+	}
 	additionalOptions := &api.StartContainerRequest_Options{
 		Network: request.Network,
 		Expose:  expose,
@@ -70,7 +77,13 @@ func (p *crosTestProcessor) Process(request *api.StartTemplatedContainerRequest)
 	// when docker mount /tmp/test. However, the user that is running cros-test is
 	// chromeos-test inside docker. Hence, the user chromeos-test does not have write
 	// permission in /tmp/test. Therefore, we need to change the owner of the directory.
+
 	cmd := fmt.Sprintf("sudo --non-interactive chown -R chromeos-test:chromeos-test %s && cros-test server -port %s", "/tmp/test", port)
+	if localDockerGID, err := user.LookupGroupId("docker"); err != nil {
+		// modify the docker group GID to match inside the container
+		// this allows chromeos-test to have permissions on dockerSock
+		cmd = fmt.Sprintf("sudo --non-interactive groupmod -g %s docker", localDockerGID.Gid) + cmd
+	}
 	startCommand := []string{"bash", "-c", cmd}
 	return &api.StartContainerRequest{Name: request.Name, ContainerImage: request.ContainerImage, AdditionalOptions: additionalOptions, StartCommand: startCommand}, nil
 }
