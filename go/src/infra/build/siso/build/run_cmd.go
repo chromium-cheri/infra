@@ -11,6 +11,7 @@ import (
 	"time"
 
 	log "github.com/golang/glog"
+	"golang.org/x/exp/slices"
 
 	"infra/build/siso/o11y/clog"
 	"infra/build/siso/o11y/trace"
@@ -51,6 +52,9 @@ func (b *Builder) runCmdWithCache(ctx context.Context, step *Step, allowLocalFal
 		}
 		clog.Infof(ctx, "cmd cache miss: %v", err)
 	}
+	// if step.cmd.ActionName == "alink" || step.cmd.ActionName == "asm" || slices.Contains(step.cmd.Args, "python3") || (step.cmd.ActionName == "gn" && slices.Contains(step.cmd.Args, "gen")) || len(step.cmd.Platform) == 0 {
+	// 	allowLocalFallback = true
+	// }
 	err := b.runCmd(ctx, step, allowLocalFallback)
 	if err != nil {
 		if !allowLocalFallback {
@@ -71,7 +75,17 @@ func (b *Builder) runCmd(ctx context.Context, step *Step, allowLocalFallback boo
 	if log.V(1) {
 		clog.Infof(ctx, "run %s [allow-localfallback=%t]", step.cmd.Desc, allowLocalFallback)
 	}
+	if step.cmd.ActionName == "alink" || step.cmd.ActionName == "asm" || slices.Contains(step.cmd.Args, "python3") || (step.cmd.ActionName == "gn" && slices.Contains(step.cmd.Args, "gen")) || len(step.cmd.Platform) == 0 {
+		// allowLocalFallback = true
+		return b.runLocal(ctx, step)
+	}
+	if step.cmd.Desc == "CC obj/third_party/wayland/wayland_private/wayland-os.o" || step.cmd.Desc == "CC obj/ui/qt/qt_interface/qt_interface.o" {
+		// allowLocalFallback = true
+		return b.runLocal(ctx, step)
+	}
 	if step.cmd.Pure && len(step.cmd.Platform) > 0 && step.cmd.Platform["container-image"] != "" && b.remoteExec != nil {
+		// clog.Infof(ctx, "about to call b.runRemote")
+		// fmt.Println("about to call b.runRemote")
 		var err error
 		if experiments.Enabled("use-reproxy", "enable use-reproxy") {
 			err = b.runReproxy(ctx, step)
@@ -101,6 +115,7 @@ func (b *Builder) runCmd(ctx context.Context, step *Step, allowLocalFallback boo
 		}
 		step.metrics.Fallback = true
 	}
+	//fmt.Println("runLocal")
 	if !allowLocalFallback {
 		return errors.New("no allow-localfallback")
 	}
