@@ -88,6 +88,24 @@
       "parentUuid": "d499cec5_e2dd653c",
       "revId": "4a7a3650013f4ca93caaff25b304b8997fe91e79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1dff985_3a7aa0f3",
+        "filename": "recipes/recipes/build_from_tarball.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000887
+      },
+      "writtenOn": "2023-05-24T14:45:35Z",
+      "side": 1,
+      "message": "I see, thanks.\n\n```\n Executing command [\n   \u0027/b/s/w/ir/x/w/build_dir/chromium-113.0.5672.163/tools/clang/scripts/build.py\u0027,\n   \u0027--skip-checkout\u0027,\n   \u0027--without-android\u0027,\n   \u0027--without-fuchsia\u0027,\n ]```\n\nFWIW This is producing a slower, less optimized Clang than the one we build and distribute through update.py.\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:tools/clang/scripts/package.py;l\u003d243-253?ss\u003dchromium%2Fchromium%2Fsrc\u0026q\u003dpackage.py\n\nBut that\u0027s why it takes less time to build it too.\n\nTo build the Rust toolchain there is tools/rust/build_rust.py, which installs its artifacts to //third_party/rust-toolchain. It involves building LLVM again for itself, unfortunately, with different flags.\n\nAside:\n\nI don\u0027t really see why building clang/rustc here is making things closer to a distro though. You\u0027re building the compiler with the same scripts Chromium uses, at the same git revision that Chromium uses. I think this is really just making things harder/slower for you without changing anything meaningful.\n\nIf you wanted to be closer to a distro I could see using prebuilt clang/rustc builds provided by the projects themselves, but that\u0027s explicitly not something we support either. And you\u0027d end up picking up compiler bugs that we\u0027ve avoided through our choice of git revisions.\n\nI will email chromium-packagers@ to let them know, thanks for the heads up on that.",
+      "parentUuid": "442ee962_3ed858bf",
+      "revId": "4a7a3650013f4ca93caaff25b304b8997fe91e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
