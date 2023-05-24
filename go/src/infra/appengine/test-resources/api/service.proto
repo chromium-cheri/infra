@@ -98,7 +98,8 @@ message FetchTestMetricsRequest {
   // This is required.  If no metrics are specified an error is returned.
   repeated MetricType metrics = 4 [ (google.api.field_behavior) = REQUIRED ];
   // A filter to use (e.g. builder = linux-rel)
-  // TODO(sshrimp): determine filter format
+  // Supported comparison operators are '=' for exactly equivalent or '~' for
+  // a regex match. 
   string filter = 5;
   // The offset to start at for the next request
   int64 page = 6;
