@@ -16,6 +16,24 @@
       "message": "Will this look like:\n\n    deps-infra:{sha1} / deps-infra:{branch name}\n\n? As an alternative, we could use `Try-DEPS-ToT: True` instead.\n\nIn any case, it\u0027s good to add in description (commit and comment in L225)",
       "revId": "9923c753345a8a9243f492f5ae40986b1c646d18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db89f8d4_4e1ef321",
+        "filename": "recipes/recipe_modules/infra_checkout/api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-05-24T20:44:17Z",
+      "side": 1,
+      "message": "\"Try-DEPS-ToT: True\" where we assume this is always referring to the `infra` deps?\nor did you mean \"Try-\u003cdeps\u003e-ToT: True\"\n\nand i thought only letting folks do infra@HEAD would be enough for a bare minimum, but the implementation to allow for any \u003cdeps\u003e@\u003crev\u003e was not actually extra code/work.",
+      "parentUuid": "f3ceec12_782c7f9c",
+      "revId": "9923c753345a8a9243f492f5ae40986b1c646d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
