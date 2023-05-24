@@ -6,6 +6,7 @@ package hashfs_test
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"io/fs"
 	"os"
@@ -87,18 +88,19 @@ func TestStamp(t *testing.T) {
 	}
 }
 
-func setupFiles(t *testing.T, dir string, files map[string]string) {
-	t.Helper()
+func setupFiles(tb testing.TB, dir string, files map[string]string) {
+	tb.Helper()
 	for k, v := range files {
 		fname := filepath.Join(dir, k)
 		err := os.MkdirAll(filepath.Dir(fname), 0755)
 		if err != nil {
-			t.Fatal(err)
+			tb.Fatal(err)
 		}
 		err = os.WriteFile(fname, []byte(v), 0644)
 		if err != nil {
-			t.Fatal(err)
+			tb.Fatal(err)
 		}
+		tb.Logf("writefile(%q, %q)", fname, v)
 	}
 }
 
@@ -232,4 +234,93 @@ func TestMkdir(t *testing.T) {
 	if err != nil || !fi.IsDir() {
 		t.Errorf("hashfs.Stat(ctx, %q, %q)=%v, %v; want dir, nil err", dir, "out/siso/gen/v8/include/inspector", fi, err)
 	}
+}
+
+func BenchmarkStat(b *testing.B) {
+	ctx := context.Background()
+	dir := b.TempDir()
+	opt := hashfs.Option{}
+	hfs, err := hashfs.New(ctx, opt)
+	if err != nil {
+		b.Fatalf("New=%v", err)
+	}
+	defer func() {
+		err := hfs.Close(ctx)
+		if err != nil {
+			b.Fatalf("hfs.Close=%v", err)
+		}
+	}()
+	fname := "out/siso/gen/base/base/base.o.d"
+	b.Run("not_exist", func(b *testing.B) {
+		b.ReportAllocs()
+		b.ResetTimer()
+		for i := 0; i < b.N; i++ {
+			_, err := hfs.Stat(ctx, dir, fname)
+			if !errors.Is(err, fs.ErrNotExist) {
+				b.Fatalf("hfs.Stat(ctx,%q,%q)=%v; want %v", dir, fname, err, fs.ErrNotExist)
+			}
+		}
+	})
+
+	setupFiles(b, dir, map[string]string{
+		fname: "",
+	})
+	hfs.Forget(ctx, dir, []string{fname})
+
+	b.Run("emptyfile", func(b *testing.B) {
+		b.ReportAllocs()
+		b.ResetTimer()
+		for i := 0; i < b.N; i++ {
+			_, err := hfs.Stat(ctx, dir, fname)
+			if err != nil {
+				b.Fatalf("hfs.Stat(ctx,%q,%q)=%v; want nil", dir, fname, err)
+			}
+		}
+	})
+
+}
+
+func TestStatAllocs(t *testing.T) {
+	ctx := context.Background()
+	dir := t.TempDir()
+	opt := hashfs.Option{}
+	hfs, err := hashfs.New(ctx, opt)
+	if err != nil {
+		t.Fatalf("New=%v", err)
+	}
+	defer func() {
+		err := hfs.Close(ctx)
+		if err != nil {
+			t.Fatalf("hfs.Close=%v", err)
+		}
+	}()
+	fname := "out/siso/gen/base/base/base.o.d"
+	t.Run("not_exist", func(t *testing.T) {
+		avg := testing.AllocsPerRun(1000, func() {
+			_, err := hfs.Stat(ctx, dir, fname)
+			if !errors.Is(err, fs.ErrNotExist) {
+				t.Fatalf("hfs.Stat(ctx,%q,%q)=%v; want %v", dir, fname, err, fs.ErrNotExist)
+			}
+		})
+		if avg != 0 {
+			t.Errorf("alloc=%f; want 0", avg)
+		}
+	})
+
+	setupFiles(t, dir, map[string]string{
+		fname: "",
+	})
+	hfs.Forget(ctx, dir, []string{fname})
+
+	t.Run("emptyfile", func(t *testing.T) {
+		avg := testing.AllocsPerRun(1000, func() {
+			_, err := hfs.Stat(ctx, dir, fname)
+			if err != nil {
+				t.Fatalf("hfs.Stat(ctx,%q,%q)=%v; want nil", dir, fname, err)
+			}
+		})
+		if avg > 1 {
+			t.Errorf("alloc=%f; want <= 1", avg)
+		}
+	})
 }
