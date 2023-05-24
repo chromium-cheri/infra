@@ -160,6 +160,24 @@
       "parentUuid": "afd6c087_ccad8f69",
       "revId": "4a7a3650013f4ca93caaff25b304b8997fe91e79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98711903_8f706491",
+        "filename": "recipes/recipes/build_from_tarball.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000887
+      },
+      "writtenOn": "2023-05-24T15:55:04Z",
+      "side": 1,
+      "message": "yes that\u0027s right, though there are git submodules and vendoring that must be done as well to get everything.\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:tools/rust/build_rust.py;l\u003d257-326?ss\u003dchromium%2Fchromium%2Fsrc\u0026q\u003dbuild_rust.py\n\n(Some of that is being removed soon https://chromium-review.googlesource.com/c/chromium/src/+/4509979)\n\nAnd to do the `cargo vendor` you need to have cargo (which we pull here https://source.chromium.org/chromium/chromium/src/+/main:tools/rust/build_rust.py;l\u003d747-752?ss\u003dchromium%2Fchromium%2Fsrc\u0026q\u003dbuild_rust.py)",
+      "parentUuid": "ea973f1c_e73900fe",
+      "revId": "4a7a3650013f4ca93caaff25b304b8997fe91e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
