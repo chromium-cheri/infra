@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3027523d_9f97157d",
+        "filename": "go/src/infra/build/siso/build/deps.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-24T01:39:22Z",
+      "side": 1,
+      "message": "better to have a `func(*step) bool` or field in *step\nto represent this condition?",
+      "revId": "842a47f974df6ec95229c7b75c8d771c01914c8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
