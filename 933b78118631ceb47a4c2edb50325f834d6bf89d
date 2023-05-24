@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f195214b_4bcf429c",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1112,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-24T06:36:49Z",
+      "side": 1,
+      "message": "Do we want to update mtime in this case? Is it better to return `ee` as is?",
+      "range": {
+        "startLine": 1110,
+        "startChar": 4,
+        "endLine": 1112,
+        "endChar": 0
+      },
+      "revId": "933b78118631ceb47a4c2edb50325f834d6bf89d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
