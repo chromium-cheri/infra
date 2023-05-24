@@ -22,6 +22,30 @@
       },
       "revId": "933b78118631ceb47a4c2edb50325f834d6bf89d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f3a02dd_47582c0d",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1112,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-24T06:54:48Z",
+      "side": 1,
+      "message": "if we don\u0027t update mtime here, it would not update mtime for same command outputs.\n\nthen next incremental build may need to run more steps, because output\u0027s mtime is older than its inputs.",
+      "parentUuid": "f195214b_4bcf429c",
+      "range": {
+        "startLine": 1110,
+        "startChar": 4,
+        "endLine": 1112,
+        "endChar": 0
+      },
+      "revId": "933b78118631ceb47a4c2edb50325f834d6bf89d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
