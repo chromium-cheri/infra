@@ -46,10 +46,14 @@ func isExecutable(fi fs.FileInfo, fname string) bool {
 	return err == nil
 }
 
+type NotifyFunc func(context.Context, *FileInfo)
+
 // HashFS is a filesystem for digest hash.
 type HashFS struct {
 	opt       Option
 	directory *directory
+
+	notifies []NotifyFunc
 
 	// IOMetrics stores the metrics of I/O operations on the HashFS.
 	IOMetrics *iometrics.IOMetrics
@@ -86,6 +90,10 @@ func New(ctx context.Context, opt Option) (*HashFS, error) {
 	}
 	go fsys.digester.start()
 	return fsys, nil
+}
+
+func (hfs *HashFS) Notify(f NotifyFunc) {
+	hfs.notifies = append(hfs.notifies, f)
 }
 
 // Close closes the HashFS.
@@ -243,6 +251,9 @@ func (hfs *HashFS) ReadDir(ctx context.Context, root, name string) (dents []DirE
 		})
 		return true
 	})
+	if len(names) > len(ents) {
+		clog.Warningf(ctx, "readdir %s names=%d -> ents=%d?", dirname, len(names), len(ents))
+	}
 	return ents, nil
 }
 
@@ -278,6 +289,23 @@ func (hfs *HashFS) ReadFile(ctx context.Context, root, fname string) ([]byte, er
 	hfs.digester.compute(ctx, fname, e)
 	if e.d.IsZero() {
 		return nil, fmt.Errorf("read file %s: no data", fname)
+	}
+	// prefer local file if it already exists.
+	select {
+	case need := <-e.lready:
+		if !need {
+			buf, err := os.ReadFile(filepath.FromSlash(fname))
+			hfs.IOMetrics.ReadDone(len(buf), err)
+			if log.V(1) {
+				clog.Infof(ctx, "readfile(local) %s: %v", fname, err)
+			}
+			if err == nil {
+				return buf, err
+			}
+		} else {
+			e.lready <- true
+		}
+	default:
 	}
 	buf, err := digest.DataToBytes(ctx, digest.NewData(e.src, e.d))
 	if log.V(1) {
@@ -315,6 +343,9 @@ func (hfs *HashFS) WriteFile(ctx context.Context, root, fname string, b []byte, 
 	}
 	_, err := hfs.directory.store(ctx, fname, e)
 	clog.Infof(ctx, "writefile %s x:%t mtime:%s: %v", fname, isExecutable, mtime, err)
+	for _, f := range hfs.notifies {
+		f(ctx, &FileInfo{fname: fname, e: e})
+	}
 	return err
 }
 
@@ -336,6 +367,9 @@ func (hfs *HashFS) Symlink(ctx context.Context, root, target, linkpath string, m
 	}
 	_, err := hfs.directory.store(ctx, linkfname, e)
 	clog.Infof(ctx, "symlink @%s %s -> %s: %v", root, linkpath, target, err)
+	for _, f := range hfs.notifies {
+		f(ctx, &FileInfo{fname: linkfname, e: e})
+	}
 	return err
 }
 
@@ -390,6 +424,9 @@ func (hfs *HashFS) Copy(ctx context.Context, root, src, dst string, mtime time.T
 		return err
 	}
 	clog.Infof(ctx, "copy %s to %s", srcfname, dstfname)
+	for _, f := range hfs.notifies {
+		f(ctx, &FileInfo{fname: dstfname, e: newEnt})
+	}
 	return nil
 }
 
@@ -416,6 +453,9 @@ func (hfs *HashFS) Mkdir(ctx context.Context, root, dirname string) error {
 	}
 	_, err = hfs.directory.store(ctx, dirname, e)
 	clog.Infof(ctx, "mkdir %s: %v", dirname, err)
+	for _, f := range hfs.notifies {
+		f(ctx, &FileInfo{fname: dirname, e: e})
+	}
 	return err
 }
 
@@ -653,6 +693,9 @@ func (hfs *HashFS) Update(ctx context.Context, execRoot string, entries []merkle
 			if err != nil {
 				return err
 			}
+			for _, f := range hfs.notifies {
+				f(ctx, &FileInfo{fname: fname, e: e})
+			}
 		case ent.Target != "":
 			lready := make(chan bool, 1)
 			lready <- true
@@ -668,6 +711,9 @@ func (hfs *HashFS) Update(ctx context.Context, execRoot string, entries []merkle
 			if err != nil {
 				return err
 			}
+			for _, f := range hfs.notifies {
+				f(ctx, &FileInfo{fname: fname, e: e})
+			}
 		default: // directory
 			lready := make(chan bool, 1)
 			lready <- true
@@ -680,6 +726,9 @@ func (hfs *HashFS) Update(ctx context.Context, execRoot string, entries []merkle
 			_, err := hfs.directory.store(ctx, fname, e)
 			if err != nil {
 				return err
+			}
+			for _, f := range hfs.notifies {
+				f(ctx, &FileInfo{fname: fname, e: e})
 			}
 			err = os.Chtimes(fname, time.Now(), mtime)
 			hfs.IOMetrics.OpsDone(err)
@@ -1265,6 +1314,10 @@ type FileInfo struct {
 	e     *entry
 }
 
+func (fi *FileInfo) Path() string {
+	return filepath.ToSlash(filepath.Join(fi.root, fi.fname))
+}
+
 // Name is a base name of the file.
 func (fi FileInfo) Name() string {
 	return filepath.Base(fi.fname)
@@ -1296,7 +1349,7 @@ func (fi FileInfo) IsDir() bool {
 func (fi FileInfo) Sys() any {
 	d := fi.e.digest()
 	return merkletree.Entry{
-		Name:         filepath.ToSlash(filepath.Join(fi.root, fi.fname)),
+		Name:         fi.Path(),
 		Data:         digest.NewData(fi.e.src, d),
 		IsExecutable: fi.e.mode&0111 != 0,
 		Target:       fi.e.target,
