@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adf9a1c8_6742f0d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-05-24T13:37:25Z",
+      "side": 1,
+      "message": "thanks for documenting, have a couple suggestions",
+      "revId": "31b7c5e9248627f871906b71ca70adb7dfac0b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "195b04be_b10c5a93",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-05-24T13:37:25Z",
+      "side": 1,
+      "message": "maybe add some detail about how to get this, and where it needs to go",
+      "revId": "31b7c5e9248627f871906b71ca70adb7dfac0b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edd06cda_1d616056",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-05-24T13:37:25Z",
+      "side": 1,
+      "message": "nit: maybe reword as \"SSH rsa_key needs to be on the path set in `utils/constants/constants.go`\"",
+      "revId": "31b7c5e9248627f871906b71ca70adb7dfac0b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
