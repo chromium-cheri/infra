@@ -34,6 +34,24 @@
       "parentUuid": "f3ceec12_782c7f9c",
       "revId": "9923c753345a8a9243f492f5ae40986b1c646d18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1781297a_d7beb574",
+        "filename": "recipes/recipe_modules/infra_checkout/api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1560543
+      },
+      "writtenOn": "2023-05-24T20:49:11Z",
+      "side": 1,
+      "message": "Since this is infra specific functionality, it would always use tot for infra and infra_internal. I\u0027d be okay if we hardcode those.\n\nI\u0027m also okay with this change, but please update commit message and get_footer_deps_overrides comment to include examples",
+      "parentUuid": "db89f8d4_4e1ef321",
+      "revId": "9923c753345a8a9243f492f5ae40986b1c646d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
