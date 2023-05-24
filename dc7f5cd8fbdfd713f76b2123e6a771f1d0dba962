@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88965827_95bef6b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-24T03:15:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe8c0308_885a2964",
+      "range": {
+        "startLine": 11,
+        "startChar": 47,
+        "endLine": 11,
+        "endChar": 51
+      },
+      "revId": "dc7f5cd8fbdfd713f76b2123e6a771f1d0dba962",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93b9a87b_9cc58c64",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-24T02:51:01Z",
       "side": 1,
       "message": "This is not related to this CL.\nBut, is it ok not sore the updated `ee` here?",
+      "range": {
+        "startLine": 1112,
+        "startChar": 5,
+        "endLine": 1112,
+        "endChar": 23
+      },
+      "revId": "dc7f5cd8fbdfd713f76b2123e6a771f1d0dba962",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc322d96_e889d3a5",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1112,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-24T03:15:43Z",
+      "side": 1,
+      "message": "yeah, directory mtime is used to check it needs to call Readdirnames or not\nso it must be the mtime of actual directory, not last updated time in hashfs.",
+      "parentUuid": "93b9a87b_9cc58c64",
       "range": {
         "startLine": 1112,
         "startChar": 5,
