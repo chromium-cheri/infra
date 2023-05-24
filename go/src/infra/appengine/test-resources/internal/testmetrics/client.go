@@ -76,6 +76,17 @@ func bqToDateArray(dates []string) ([]civil.Date, error) {
 	return ret, nil
 }
 
+func mapToParameters(mapParameters map[string]interface{}) []bigquery.QueryParameter {
+	ret := []bigquery.QueryParameter{}
+	for key, value := range mapParameters {
+		ret = append(ret, bigquery.QueryParameter{
+			Name:  key,
+			Value: value,
+		})
+	}
+	return ret
+}
+
 // Fetches requested metrics for the provided days and filters
 func (c *Client) FetchMetrics(ctx context.Context, req *api.FetchTestMetricsRequest) (*api.FetchTestMetricsResponse, error) {
 	dates, err := bqToDateArray(req.GetDates())
@@ -94,6 +105,31 @@ func (c *Client) FetchMetrics(ctx context.Context, req *api.FetchTestMetricsRequ
 		return nil, errors.Reason("Received unsupported period request: '%s'", req.Period).Err()
 	}
 
+	parameters := map[string]interface{}{
+		"dates":            dates,
+		"page_size":        req.PageSize,
+		"page":             req.Page,
+		"component":        req.Component,
+		"name":             "",
+		"name_regex":       "",
+		"builder":          "",
+		"builder_regex":    "",
+		"test_suite":       "",
+		"test_suite_regex": "",
+		"repo":             "",
+		"repo_regex":       "",
+		"file_name":        "",
+		"file_name_regex":  "",
+		"project":          "",
+		"project_regex":    "",
+		"bucket":           "",
+		"bucket_regex":     "",
+	}
+	err = AddFilterStringParameters(req.Filter, parameters)
+	if err != nil {
+		return nil, err
+	}
+
 	query := `
 	SELECT
 		m.date,
@@ -109,18 +145,28 @@ func (c *Client) FetchMetrics(ctx context.Context, req *api.FetchTestMetricsRequ
 			` + strings.Join(metricNames, ",\n") + `
 		)) FROM m.variant_summaries v)) AS variants
 	FROM
-		` + c.ProjectId + `.test_results.` + table + `AS m
+		` + c.ProjectId + `.test_results.` + table + ` AS m
 	WHERE
 		DATE(date) IN UNNEST(@dates)
+		AND component = @component
+		AND (@name = "" OR @name = test_name)
+		AND (@name_regex = "" OR REGEX_CONTAINS(test_name, @name_regex))
+		AND (@builder = "" OR @builder = builder)
+		AND (@builder_regex = "" OR REGEX_CONTAINS(builder, @builder_regex))
+		AND (@test_suite = "" OR @test_suite = test_suite)
+		AND (@test_suite_regex = "" OR REGEX_CONTAINS(builder, @test_suite_regex))
+		AND (@repo = "" OR @repo = repo)
+		AND (@repo_regex = "" OR REGEX_CONTAINS(repo, @repo_regex))
+		AND (@file_name = "" OR @file_name = repo)
+		AND (@file_name_regex = "" OR REGEX_CONTAINS(repo, @file_name_regex))
+		AND (@project = "" OR @project = repo)
+		AND (@project_regex = "" OR REGEX_CONTAINS(repo, @project_regex))
+		AND (@bucket = "" OR @bucket = repo)
+		AND (@bucket_regex = "" OR REGEX_CONTAINS(repo, @bucket_regex))
 	LIMIT @page_size OFFSET @page`
 
 	q := c.BqClient.Query(query)
-
-	q.Parameters = []bigquery.QueryParameter{
-		{Name: "dates", Value: dates},
-		{Name: "page_size", Value: req.PageSize},
-		{Name: "page", Value: req.Page},
-	}
+	q.Parameters = mapToParameters(parameters)
 
 	job, err := q.Run(ctx)
 	if err != nil {
@@ -243,6 +289,19 @@ func (c *Client) FetchDirectoryMetrics(ctx context.Context, req *api.FetchDirect
 		return nil, errors.Reason("Received unsupported period request: '%s'", req.Period).Err()
 	}
 
+	// The defaults for filter options
+	parameters := map[string]interface{}{
+		"dates":      dates,
+		"component":  req.Component,
+		"parent":     req.ParentId,
+		"name":       "",
+		"name_regex": "",
+	}
+	err = AddFilterStringParameters(req.Filter, parameters)
+	if err != nil {
+		return nil, err
+	}
+
 	query := `
 	SELECT
 		date,
@@ -256,15 +315,12 @@ func (c *Client) FetchDirectoryMetrics(ctx context.Context, req *api.FetchDirect
 		-- The child folders and files can't have a / after the parent's name
 		REGEXP_CONTAINS(SUBSTR(node_name, LENGTH(@parent) + 2), "^[^/]*$")
 		AND DATE(date) IN UNNEST(@dates)
-		AND component = @component`
+		AND component = @component
+		AND (@name = "" OR @name = node_nam	e)
+		AND (@name_regex = "" OR REGEX_CONTAINS(node_name, @name_regex))`
 
 	q := c.BqClient.Query(query)
-
-	q.Parameters = []bigquery.QueryParameter{
-		{Name: "dates", Value: dates},
-		{Name: "component", Value: req.Component},
-		{Name: "parent", Value: req.ParentId},
-	}
+	q.Parameters = mapToParameters(parameters)
 
 	job, err := q.Run(ctx)
 	if err != nil {
