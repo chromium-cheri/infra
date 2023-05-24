@@ -6,7 +6,6 @@ package build
 
 import (
 	"bufio"
-	"bytes"
 	"context"
 	"encoding/json"
 	"fmt"
@@ -477,32 +476,25 @@ func (te *traceEvents) Close(ctx context.Context) {
 		clog.Warningf(ctx, "Failed to read %s: %v", tmpname, err)
 		return
 	}
-	var b bytes.Buffer
-	fmt.Fprintf(&b, `{
- "traceEvents": %s,
- "displayTimeUnit": "ms",
-`,
-		buf)
-	var keys []string
-	for key := range te.metadata.KV {
-		keys = append(keys, key)
+	defer os.Remove(tmpname)
+
+	traceData := map[string]string{
+		"traceEvents":     string(buf),
+		"displayTimeUnit": "ms",
 	}
-	sort.Strings(keys)
-	for _, key := range keys {
-		fmt.Fprintf(&b, " %q: %q,\n", key, te.metadata.KV[key])
+	for key, value := range te.metadata.AsSortedMap() {
+		traceData[key] = value
 	}
-	fmt.Fprintf(&b, ` "numCPUs": %d,
- "goos": %q,
- "goarch": %q
-}`,
-		te.metadata.NumCPU,
-		te.metadata.GOOS,
-		te.metadata.GOARCH)
-	err = os.WriteFile(te.fname, b.Bytes(), 0644)
+	traceDataJson, err := json.Marshal(traceData)
+	if err != nil {
+		clog.Warningf(ctx, "Failed to marshal trace data: %v", err)
+		return
+	}
+
+	err = os.WriteFile(te.fname, traceDataJson, 0644)
 	if err != nil {
 		clog.Warningf(ctx, "Failed to write %s: %v", te.fname, err)
 	}
-	os.Remove(tmpname)
 }
 
 type traceStats struct {

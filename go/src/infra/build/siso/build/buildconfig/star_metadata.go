@@ -7,12 +7,13 @@ package buildconfig
 import (
 	"errors"
 	"fmt"
+	"infra/build/siso/build"
 
 	"go.starlark.net/starlark"
 )
 
 type starMDReceiver struct {
-	KV map[string]string
+	Metadata build.Metadata
 }
 
 func (r starMDReceiver) String() string {
@@ -25,7 +26,8 @@ func (starMDReceiver) Truth() starlark.Bool  { return starlark.True }
 func (starMDReceiver) Hash() (uint32, error) { return 0, errors.New("metadata is not hashable") }
 
 // Starlark value to access metadata.
-func starMetadata(kv map[string]string) starlark.Value {
+func starMetadata(metadata build.Metadata) starlark.Value {
+	kv := metadata.AsSortedMap()
 	dict := starlark.NewDict(len(kv))
 	for k, v := range kv {
 		dict.SetKey(starlark.String(k), starlark.String(v))
@@ -53,6 +55,6 @@ func starActionsMetadata(thread *starlark.Thread, fn *starlark.Builtin, args sta
 	if err != nil {
 		return starlark.None, err
 	}
-	c.KV[key] = value
+	c.Metadata.Set(key, value)
 	return starlark.None, nil
 }

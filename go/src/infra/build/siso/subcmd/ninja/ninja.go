@@ -259,10 +259,6 @@ func (c *ninjaCmdRun) run(ctx context.Context) (err error) {
 	if c.configFilename == "" {
 		return err
 	}
-	gnargs, err := os.ReadFile("args.gn")
-	if err != nil {
-		clog.Warningf(ctx, "no args.gn: %v", err)
-	}
 	flags := make(map[string]string)
 	c.Flags.Visit(func(f *flag.Flag) {
 		name := f.Name
@@ -277,7 +273,12 @@ func (c *ninjaCmdRun) run(ctx context.Context) (err error) {
 	if err != nil {
 		return err
 	}
-	config.Metadata.KV["args.gn"] = string(gnargs)
+
+	gnArgs, err := os.ReadFile("args.gn")
+	if err != nil {
+		clog.Warningf(ctx, "no args.gn: %v", err)
+	}
+	config.Metadata.Set("args.gn", string(gnArgs))
 
 	spin := ui.Default.NewSpinner()
 	// depsLogBucket
