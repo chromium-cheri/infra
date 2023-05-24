@@ -16,6 +16,24 @@
       "message": "The unit tests made me put more thought into the design, so I added a few things.\n\nIf you agree, and we do go through with this, we\u0027ll need to change the BB side code to allow for health score sentinel values for \"threshold config errors\" and \"threshold config unset\", or another field that has the same effect.\n\nThe errors piece is self explanatory. \"Unset\" is more interesting. It\u0027s useful in our case so we know what the aggregate metrics are (as the query is querying ALL builder in cr-buildbucket), before the thresholds for the builders are set (aka this feature hasn\u0027t been turned on for those builders).\n\nIf we query for these \"unset\" scores, we could look at their aggregated metrics to help decide when to turn on their indicator and what thresholds to set them to.\n\nWDYT?",
       "revId": "7d3c9563787fc0df51775a2ea0327f7918225889",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4c32afd_3dfbead8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-05-24T01:07:28Z",
+      "side": 1,
+      "message": "I think that UNSET will be helpful as you described, however we can simply use 0 as described in the doc https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto/common.proto;l\u003d337.\n\nI think error should result in the health not being reported and an error being added to the entire error so that the builder can emit it at the end.\n\ni.e. if there is an error with the calculation or the thresholdConfig, then add the error to err and skip that builder. Then fail the entire step if there is an error.",
+      "parentUuid": "c046e3b7_fde143ac",
+      "revId": "7d3c9563787fc0df51775a2ea0327f7918225889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

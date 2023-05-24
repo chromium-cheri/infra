@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c0df7d8_4f02f654",
+        "filename": "go/src/infra/cr_builder_health/generate.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-05-24T01:07:28Z",
+      "side": 1,
+      "message": "if using the nested step idea in my comment below, then rename to \"calcIndicatorsStep\" or something more meaningful.",
+      "range": {
+        "startLine": 159,
+        "startChar": 1,
+        "endLine": 159,
+        "endChar": 5
+      },
+      "revId": "df684abdb2304b5d881856bfbcecaf5653cbc93e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76530546_79c19c4e",
+        "filename": "go/src/infra/cr_builder_health/generate.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-05-24T01:07:28Z",
+      "side": 1,
+      "message": "I think it might be helpful on milo side to throw each builder calculation (each row) into a nested step under `step`. If there is an issue, \"soft fail the step\" and continue on with the rest, and eventually fail the `build.StartStep(buildCtx, \"Calculate indicators\")` step.",
+      "range": {
+        "startLine": 162,
+        "startChar": 1,
+        "endLine": 163,
+        "endChar": 69
+      },
+      "revId": "df684abdb2304b5d881856bfbcecaf5653cbc93e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2be1d18b_21fcd015",
+        "filename": "go/src/infra/cr_builder_health/thresholds.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-05-24T01:07:28Z",
+      "side": 1,
+      "message": "in a later CL, but make this a CLI input",
+      "range": {
+        "startLine": 61,
+        "startChar": 26,
+        "endLine": 61,
+        "endChar": 102
+      },
+      "revId": "df684abdb2304b5d881856bfbcecaf5653cbc93e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9274055e_dd95b7cc",
+        "filename": "go/src/infra/cr_builder_health/thresholds_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-05-24T01:07:28Z",
+      "side": 1,
+      "message": "sorry, this is super nit but import ordering. you do it well in thresholds.go",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 1
+      },
+      "revId": "df684abdb2304b5d881856bfbcecaf5653cbc93e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
