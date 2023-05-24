@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fae7dc8_fbbe0446",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-05-24T16:22:09Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b92bdd47_fb2fe0cf",
+      "revId": "f2d29c35ba726ac96464340935f43091b55efef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7533d2e_376bf29c",
@@ -120,6 +138,24 @@
       "side": 1,
       "message": "I think `PASS` and `SKIP` with reason are the only \"expected\" results. All other statuses are \"unexpected\". I think it makes sense for missing tests (aka `NOSTATUS` for tast tests that ran in group) to be assigned \"unexpectedly\" skipped",
       "parentUuid": "b7533d2e_376bf29c",
+      "revId": "f2d29c35ba726ac96464340935f43091b55efef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb21879c_8eb2ace1",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-05-24T16:22:09Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7729e8cd_1266cf8e",
       "revId": "f2d29c35ba726ac96464340935f43091b55efef1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
