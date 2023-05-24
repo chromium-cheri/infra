@@ -266,6 +266,30 @@
       },
       "revId": "da03b84a770939b60dc1feac3fdbc67068d936fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8aa780f_c26569fa",
+        "filename": "go/src/infra/build/siso/hashfs/fs_bench_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-24T02:03:25Z",
+      "side": 1,
+      "message": "It sounds like an implementation detail. But, looking at the function, it doesn\u0027t need to have another one. So ack.",
+      "parentUuid": "43de85d8_598d12eb",
+      "range": {
+        "startLine": 58,
+        "startChar": 13,
+        "endLine": 58,
+        "endChar": 32
+      },
+      "revId": "da03b84a770939b60dc1feac3fdbc67068d936fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
