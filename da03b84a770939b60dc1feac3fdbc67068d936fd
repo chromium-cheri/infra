@@ -218,6 +218,30 @@
       },
       "revId": "da03b84a770939b60dc1feac3fdbc67068d936fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdd86450_d800e855",
+        "filename": "go/src/infra/build/siso/hashfs/fs_bench_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-24T01:57:34Z",
+      "side": 1,
+      "message": "Oh, I see. That\u0027s intended. \nCan the test name be clearer? e.g. \"ok-non-existing\"\n\nYou also want to have a case for existing file, too?",
+      "parentUuid": "ac841672_4d75744c",
+      "range": {
+        "startLine": 58,
+        "startChar": 13,
+        "endLine": 58,
+        "endChar": 32
+      },
+      "revId": "da03b84a770939b60dc1feac3fdbc67068d936fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
