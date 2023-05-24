@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d8eafde3_5ee4ba8e",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-05-24T07:17:59Z",
+      "side": 1,
+      "message": "yes definitely, that is one of the reasons we defined it as a proto rather than a string.\n\nPlease ensure that the primary_error_message continues to be filled in though, as it receives special UI and clustering treatment.",
+      "parentUuid": "e065dd1f_9df0aa73",
+      "revId": "598f479b64633f96c11e7fd4120146a5cc32f18a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "27b37585_fa726386",
         "filename": "go/src/infra/tools/result_adapter/tast.go",
         "patchSetId": 1
