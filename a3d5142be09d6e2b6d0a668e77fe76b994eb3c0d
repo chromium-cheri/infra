@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "498d2323_a9d046fe",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-05-24T16:54:43Z",
+      "side": 1,
+      "message": "i think we can always get new provider to avoid confusions \n```\nsshConfig :\u003d ssh.GetSSHConfig(req.SshUsername)\nsshProvider \u003d ssh.NewProvider(customSshConfig)\n```\n\nor we can hide it in side provider if logic will grow.\n```\nsshProvider :\u003d sshProvider.WithUser(req.SshUsername)\n```",
+      "range": {
+        "startLine": 219,
+        "startChar": 2,
+        "endLine": 224,
+        "endChar": 3
+      },
+      "revId": "a3d5142be09d6e2b6d0a668e77fe76b994eb3c0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
