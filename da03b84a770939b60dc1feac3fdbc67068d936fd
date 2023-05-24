@@ -99,6 +99,30 @@
       },
       "revId": "da03b84a770939b60dc1feac3fdbc67068d936fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f35a30ed_29811d6e",
+        "filename": "go/src/infra/build/siso/hashfs/fs_bench_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-24T01:50:47Z",
+      "side": 1,
+      "message": "It was just confusing because a file should exist in this test case...\nCan\u0027t the err be nil? or some other dummy *entry?",
+      "parentUuid": "509ae433_ea6f79c7",
+      "range": {
+        "startLine": 58,
+        "startChar": 13,
+        "endLine": 58,
+        "endChar": 32
+      },
+      "revId": "da03b84a770939b60dc1feac3fdbc67068d936fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
