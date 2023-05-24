@@ -16,6 +16,24 @@
       "message": "better to have a `func(*step) bool` or field in *step\nto represent this condition?",
       "revId": "842a47f974df6ec95229c7b75c8d771c01914c8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25396bc1_85394df0",
+        "filename": "go/src/infra/build/siso/build/deps.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-24T01:48:19Z",
+      "side": 1,
+      "message": "made https://crrev.com/c/4560529",
+      "parentUuid": "3027523d_9f97157d",
+      "revId": "842a47f974df6ec95229c7b75c8d771c01914c8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
