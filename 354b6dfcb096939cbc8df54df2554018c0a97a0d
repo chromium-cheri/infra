@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a94dc75e_c706c95c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-05-24T20:15:46Z",
+      "side": 1,
+      "message": "need to retrain recipes after \nhttps://chromium-review.googlesource.com/c/chromium/tools/depot_tools/+/4561776 lands\n\nTested with:\nhttps://chromium-review.googlesource.com/c/infra/infra/+/4543878/12?tab\u003dchecks\ncurrent build fails: https://ci.chromium.org/ui/p/infra/builders/try/infra-try-bionic-64/b8780207798281093953/overview\n\nbecause this infra/infra change is dependent on an infra/infra_superproject change:\nhttps://chromium-review.googlesource.com/c/infra/infra_superproject/+/4544501\n\nled run with these recipe changes is successful:\nhttps://ci.chromium.org/raw/build/logs.chromium.org/infra/led/jojwang_google.com/f7700906ba6742f64e6cb11da63eae6f913846e8f19ebf8e8b43830b4ff6518c/+/build.proto?server\u003dchromium-swarm.appspot.com",
+      "revId": "354b6dfcb096939cbc8df54df2554018c0a97a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
