@@ -16,3 +16,17 @@ class TestRedirectUtils(unittest.TestCase):
 
     get = redirect_utils.GetNewIssueParams(params)
     self.assertEqual(expected, get)
+  
+  def testGetSearchQuery(self):
+    params = MultiDict([('q', 'reporter%3Ame%20has%3ARollout-Type')])
+    expected = 'q=assignee%3A%28me%29'
+
+    get = redirect_utils.GetSearchQuery(params)
+    self.assertEqual(expected, get)
+
+  def testGetSearchQueryWithCanValue(self):
+    params = MultiDict([('can', 4)])
+    expected = 'q=reporter%3A%28me%29'
+
+    get = redirect_utils.GetSearchQuery(params)
+    self.assertEqual(expected, get)
