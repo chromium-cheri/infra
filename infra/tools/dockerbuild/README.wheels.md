@@ -1,25 +1,67 @@
 # Adding a new wheel for vpython
 
-For this example, we'll be adding 'scandir' at version 1.7.
+Adding a new vpython wheel is often just a single line of code, but
+in some cases may be more complicated. This doc provides a step-by-step
+flow for common and less-common situations.
 
-1. Go to pypi and find the wheel at the appropriate version in question.
-   1. Project: https://pypi.org/project/scandir
-   1. Versions: https://pypi.org/project/scandir/#history
-   1. Version 1.7: https://pypi.org/project/scandir/1.7/
-   1. Files for 1.7: https://pypi.org/project/scandir/1.7/#files
-
-1. Determine what type of wheel it is (in order of preference):
-   1. Universal
+1. First, go to pypi.org and find the wheel at the version you will be adding.
+   Click "Download files" to see how the wheel is distributed.
+   
+1. Determine what type of wheel it is:
+   1. Universal (prebuilt)
       1. Pure-python libraries already packaged as wheels.
       1. These will have a `*-py2.py3-none-any.whl` file (may be just py3)
       1. Example: https://pypi.org/project/requests/#files
-   1. UniversalSource
-      1. Pure-python libraries distributed as a tarball.
-      1. These will have a `*.tar.gz` file. You'll have to fetch this tarball
-         and look to see if it contains any .c or .cc files. If it does, then
-         this is either `Prebuilt` or `SourceOrPrebuilt`.
-      1. Example: https://pypi.org/project/httplib2/#files
-   1. SourceOrPrebuilt
+      1. See instructions in
+      [Adding A Universal Wheel](#Adding A Universal Wheel).
+   1. Source archives
+      1. These will have a `*.tar.gz` file or rarely another type of archive.
+         You'll have to fetch this tarball and look to see if it contains any
+         .c or .cc files. If it does not, then follow the instructions
+         in
+         [Adding A Universal Source Wheel](#Adding A Univeral Source Wheel).
+      1. If there are .c or .cc files, instead follow the instructions
+         in [Adding A SourceOrPrebuilt Wheel](#Adding A SourceOrPrebuilt Wheel).
+
+1. Once you are done adding the wheel, run `vpython3 -m infra.tools.dockerbuild wheel-dump` to update `wheels.md` before creating your CL.
+
+# Adding A Univeral Wheel
+
+For Universal wheels, add a line like the following to the appropriate
+section of [wheels.py](./wheels.py) (for the `attrs` wheel):
+
+        Universal('attrs', '21.4.0'),
+
+If the wheel file is named with `-py3-none-any` (rather than
+`py2.py3-none-any`), include a `pyversions` attribute:
+
+        Universal('cachetools', '4.2.2', pyversions=['py3']),
+
+In the uncommon case that we need to patch the wheel source, the wheel
+must be added as a [UniversalSource](#Adding A UniversalSource Wheel)
+wheel instead.
+
+# Adding A UniversalSource Wheel
+
+UniversalSource wheels can typically be added to the appropriate
+section of [wheels.py](./wheels.py) as follows, using the `httplib2`
+wheel as an example:
+
+        UniversalSource('httplib2', '0.13.1'),
+
+In the common case that we need to patch the wheel source, patch names
+can be listed after the wheel version:
+
+        UniversalSource(
+            'clusterfuzz',
+            '2.5.6',
+            patches=('no-deps-install',),
+        ),
+
+See the footnotes on [Local Patches](#Local Patches) for more information.
+
+# Adding A SourceOrPrebuilt Wheel
+1. SourceOrPrebuilt
       1. Python libs with c extensions. We prefer to build from source, but
          if it's too complicated (lots of build-time dependencies, etc) then
          we may use prebuilt wheels.
