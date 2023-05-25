@@ -52,6 +52,24 @@
       "parentUuid": "23fbe415_3103661b",
       "revId": "844c007e7b37a234604ec6cd7c9c0cf133801571",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26b54e81_b941c4d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-05-25T02:09:27Z",
+      "side": 1,
+      "message": "I\u0027m not against this change, but in general it would be good if the actual test start time and duration can be recorded.  This lets us do more advanced things in the future, like charts showing parallel execution of tests.",
+      "parentUuid": "2166eddd_eb17c8fd",
+      "revId": "844c007e7b37a234604ec6cd7c9c0cf133801571",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
