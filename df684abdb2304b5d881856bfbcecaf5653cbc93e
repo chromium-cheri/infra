@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae2f1cc3_dad815f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-25T00:03:46Z",
+      "side": 1,
+      "message": "New patch with redux of error logging, unset health score, and fixed nits.",
+      "revId": "df684abdb2304b5d881856bfbcecaf5653cbc93e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c0df7d8_4f02f654",
@@ -26,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b3f9420_a89c6533",
+        "filename": "go/src/infra/cr_builder_health/generate.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-25T00:03:46Z",
+      "side": 1,
+      "message": "Sorry, I don\u0027t think I get your idea. More meaningful in what way?",
+      "parentUuid": "6c0df7d8_4f02f654",
+      "range": {
+        "startLine": 159,
+        "startChar": 1,
+        "endLine": 159,
+        "endChar": 5
+      },
+      "revId": "df684abdb2304b5d881856bfbcecaf5653cbc93e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76530546_79c19c4e",
         "filename": "go/src/infra/cr_builder_health/generate.go",
         "patchSetId": 11
@@ -37,6 +78,30 @@
       "writtenOn": "2023-05-24T01:07:28Z",
       "side": 1,
       "message": "I think it might be helpful on milo side to throw each builder calculation (each row) into a nested step under `step`. If there is an issue, \"soft fail the step\" and continue on with the rest, and eventually fail the `build.StartStep(buildCtx, \"Calculate indicators\")` step.",
+      "range": {
+        "startLine": 162,
+        "startChar": 1,
+        "endLine": 163,
+        "endChar": 69
+      },
+      "revId": "df684abdb2304b5d881856bfbcecaf5653cbc93e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20bb22d4_25173a00",
+        "filename": "go/src/infra/cr_builder_health/generate.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-25T00:03:46Z",
+      "side": 1,
+      "message": "I don\u0027t think popping out 400 substeps would be a good UX in Milo. How about if I error log the error details in this calculate indicators step, and have the step summary be \"Indicator calculation failed for N builders\".",
+      "parentUuid": "76530546_79c19c4e",
       "range": {
         "startLine": 162,
         "startChar": 1,
