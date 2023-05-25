@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a27ddc3_ed37831f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-05-25T19:20:56Z",
+      "side": 1,
+      "message": "I did not understand this description. Does this mean that the time load of making boot compare action critical is not high? And what does the second part of merging if recovery actions are working mean?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 27
+      },
+      "revId": "3e7ddfac1aa69016820375c22e6b10ab93afa968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
