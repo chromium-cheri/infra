@@ -52,7 +52,7 @@ var defaultPools = []string{"DUT_POOL_QUOTA"}
 // Labstation(with new Servo info from DUT)
 func CreateDUT(ctx context.Context, machinelse *ufspb.MachineLSE) (*ufspb.MachineLSE, error) {
 	f := func(ctx context.Context) error {
-		hc := getHostHistoryClient(machinelse)
+		hc := GetHostHistoryClient(machinelse)
 		machinelses := []*ufspb.MachineLSE{machinelse}
 
 		// Get machine to get zone and rack info for machinelse table indexing
@@ -82,7 +82,7 @@ func CreateDUT(ctx context.Context, machinelse *ufspb.MachineLSE) (*ufspb.Machin
 			// Clone a copy for logging.
 			oldLabstationMachineLseCopy := proto.Clone(labstationMachinelse).(*ufspb.MachineLSE)
 			// Client to log labstation changes.
-			hcLabstation := getHostHistoryClient(labstationMachinelse)
+			hcLabstation := GetHostHistoryClient(labstationMachinelse)
 			// Check if the servo port is assigned, If missing assign a new one.
 			if err := assignServoPortIfMissing(labstationMachinelse, newServo); err != nil {
 				return err
@@ -147,7 +147,7 @@ func UpdateDUT(ctx context.Context, machinelse *ufspb.MachineLSE, mask *field_ma
 		}
 	}
 	f := func(ctx context.Context) error {
-		hc := getHostHistoryClient(machinelse)
+		hc := GetHostHistoryClient(machinelse)
 
 		// Get the existing MachineLSE(DUT).
 		oldMachinelse, err := inventory.GetMachineLSE(ctx, machinelse.GetName())
@@ -245,7 +245,7 @@ func UpdateDUT(ctx context.Context, machinelse *ufspb.MachineLSE, mask *field_ma
 			if oldLabstationMachinelse != nil {
 				// Copy for logging history
 				oldLabstationMachineLseCopy := proto.Clone(oldLabstationMachinelse).(*ufspb.MachineLSE)
-				hcOldLabstation := getHostHistoryClient(oldLabstationMachinelse)
+				hcOldLabstation := GetHostHistoryClient(oldLabstationMachinelse)
 
 				// Remove servo from labstation
 				if err := removeServoEntryFromLabstation(ctx, oldServo, oldLabstationMachineLseCopy); err != nil {
@@ -279,7 +279,7 @@ func UpdateDUT(ctx context.Context, machinelse *ufspb.MachineLSE, mask *field_ma
 					return err
 				}
 				// For logging new Labstation changes.
-				hcNewLabstation = getHostHistoryClient(newLabstationMachinelse)
+				hcNewLabstation = GetHostHistoryClient(newLabstationMachinelse)
 			}
 
 			// Check if a servo port is assigned. Assign one if its not.
@@ -1034,7 +1034,7 @@ func renameDUT(ctx context.Context, oldName, newName string, lse *ufspb.MachineL
 	if err := validateRenameDUT(ctx, oldName, newName, lse); err != nil {
 		return nil, err
 	}
-	hc := getHostHistoryClient(lse)
+	hc := GetHostHistoryClient(lse)
 	newLse := proto.Clone(lse).(*ufspb.MachineLSE)
 	// Delete the old host record
 	if err := inventory.DeleteMachineLSE(ctx, oldName); err != nil {
