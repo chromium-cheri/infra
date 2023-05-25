@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e83274d9_7c22ef6c",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-25T07:40:04Z",
+      "side": 1,
+      "message": "using reproxy?",
+      "revId": "752f6f3a09e8c97fef7053712ed1490eb8cfdf31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8c60d7a6_b6103027",
         "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
         "patchSetId": 2
@@ -26,6 +43,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "88d235ea_fd9d80bb",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-25T07:40:04Z",
+      "side": 1,
+      "message": "using reproxy?",
+      "revId": "752f6f3a09e8c97fef7053712ed1490eb8cfdf31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbe38c58_e9a6bb5a",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-25T07:40:04Z",
+      "side": 1,
+      "message": "using reproxy?",
+      "revId": "752f6f3a09e8c97fef7053712ed1490eb8cfdf31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af3c75d2_35b4b4ce",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-25T07:40:04Z",
+      "side": 1,
+      "message": "using reproxy?",
+      "revId": "752f6f3a09e8c97fef7053712ed1490eb8cfdf31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a9657769_9876b756",
         "filename": "go/src/infra/build/siso/execute/cmd.go",
         "patchSetId": 2
@@ -43,6 +111,23 @@
         "endLine": 155,
         "endChar": 8
       },
+      "revId": "752f6f3a09e8c97fef7053712ed1490eb8cfdf31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e385bab9_2be7c589",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-25T07:40:04Z",
+      "side": 1,
+      "message": "return error if reproxy config is not set in cmd?",
       "revId": "752f6f3a09e8c97fef7053712ed1490eb8cfdf31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
