@@ -114,27 +114,39 @@ func (c *Client) FetchMetrics(ctx context.Context, req *api.FetchTestMetricsRequ
 		sortDirection = "DESC"
 	}
 
+	string_filter := strings.Join(strings.Split(req.Filter, " "), "|")
+
 	query := `
 	SELECT
 		m.date,
 		m.test_id,
 		m.test_name,
 		m.file_name,
-		` + strings.Join(metricNames, ",\n") + `,
+		` + strings.Join(metricNames, ",\n\t\t") + `,
 		((
 			SELECT ARRAY_AGG(STRUCT(
 				v.variant_hash AS variant_hash,
 				v.target_platform AS target_platform,
 				v.builder AS builder,
 				v.test_suite AS test_suite,
-				` + strings.Join(metricNames, ",\n") + `
+				` + strings.Join(metricNames, ",\n\t\t\t\t") + `
 			)
 			ORDER BY @sortType ` + sortDirection + `
-		) FROM m.variant_summaries v)) AS variants
+		)
+		FROM m.variant_summaries v
+		WHERE (@string_filter = "" OR
+			# If it matches the parent ID display everything
+			REGEXP_CONTAINS(test_name, @string_filter) OR
+			REGEXP_CONTAINS(file_name, @string_filter) OR
+			# Only display variant matches if the variant is what matches
+			REGEXP_CONTAINS(target_platform, @string_filter) OR
+			REGEXP_CONTAINS(builder, @string_filter) OR
+			REGEXP_CONTAINS(test_suite, @string_filter)))) AS variants
 	FROM
 		` + c.ProjectId + `.test_results.` + table + ` AS m
 	WHERE
 		DATE(date) IN UNNEST(@dates)
+		AND component = @component
 	ORDER BY @sortType ` + sortDirection + `
 	LIMIT @page_size OFFSET @page`
 
@@ -142,9 +154,11 @@ func (c *Client) FetchMetrics(ctx context.Context, req *api.FetchTestMetricsRequ
 
 	q.Parameters = []bigquery.QueryParameter{
 		{Name: "dates", Value: dates},
-		{Name: "page_size", Value: req.PageSize},
+		{Name: "page_size", Value: req.PageSize + 1},
 		{Name: "page", Value: req.Page},
 		{Name: "sortType", Value: sortMetric},
+		{Name: "component", Value: req.Component},
+		{Name: "string_filter", Value: string_filter},
 	}
 
 	job, err := q.Run(ctx)
@@ -160,7 +174,9 @@ func (c *Client) FetchMetrics(ctx context.Context, req *api.FetchTestMetricsRequ
 	testIdToTestDateMetricData := make(map[string]*api.TestDateMetricData)
 	variantHashToTestDateMetricData := make(map[string]map[string]*api.TestVariantData)
 
-	response := &api.FetchTestMetricsResponse{}
+	response := &api.FetchTestMetricsResponse{
+		LastPage: int64(it.TotalRows) != req.PageSize + 1,
+	}
 	for {
 		var rowVals rowLoader
 		err = it.Next(&rowVals)
