@@ -33,6 +33,24 @@
       "message": "Any idea why infra/cros/satlab/satlabrpcserver/utils/connector.TestSSHConnectionShouldFailWhenReachContextTimeout seems to be failing (twice now) on this CL?",
       "revId": "70b240e966071eef6cd1c36ea6991c8a9e750555",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b03e1097_3a90e82b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-05-25T20:39:46Z",
+      "side": 1,
+      "message": "seems like a flake. i reran it",
+      "parentUuid": "62c41167_136db97c",
+      "revId": "70b240e966071eef6cd1c36ea6991c8a9e750555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
