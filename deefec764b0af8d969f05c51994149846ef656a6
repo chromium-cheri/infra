@@ -69,6 +69,24 @@
       "parentUuid": "87fa43e9_d0974b39",
       "revId": "deefec764b0af8d969f05c51994149846ef656a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50a00cec_cc127762",
+        "filename": "go/src/infra/build/siso/build/metadata.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-05-25T03:36:19Z",
+      "side": 1,
+      "message": "I see.. Thank you for pointing it out! I will rework this CL tomorrow.",
+      "parentUuid": "0c4f3958_b0ab4d21",
+      "revId": "deefec764b0af8d969f05c51994149846ef656a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
