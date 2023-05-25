@@ -88,6 +88,24 @@
       "parentUuid": "26b54e81_b941c4d6",
       "revId": "844c007e7b37a234604ec6cd7c9c0cf133801571",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0c78512_42dfd585",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-05-25T02:50:41Z",
+      "side": 1,
+      "message": "My guess is that it would require the autotest parser change to fetch the timestamps from `status.log` file and dump them to the autotest test proto. After that, we would need to update the test_runner recipe as well\n\nI am not sure about the actual difficulty. Perhaps we would need Derek to confirm from the test execution side and see if he could help with the support.",
+      "parentUuid": "4a9c59ad_b4573322",
+      "revId": "844c007e7b37a234604ec6cd7c9c0cf133801571",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
