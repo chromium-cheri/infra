@@ -1,0 +1,106 @@
+// Copyright 2023 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+option go_package = "infra/libs/cipkg_new/core";
+
+import "google/protobuf/any.proto";
+
+// Action is the building block for build steps. It provides a set of
+// predefined verbs for common build action and will be transformed into
+// derivation for actual execution.
+message Action {
+  Metadata metadata = 1;
+  message Metadata {
+    string name = 1;
+    string version = 2;
+    string cache_key = 3;
+  }
+
+  repeated Dependency deps = 2;
+  message Dependency {
+    Action action = 2;
+    bool runtime = 3;
+  }
+
+  oneof spec {
+    Command command = 3;
+    Reexec reexec = 4;
+    URLFetch url = 5;
+    FilesCopy copy = 6;
+
+    CIPDExport cipd = 7;
+
+    google.protobuf.Any extension = 99;
+  }
+
+  // Command will execute the command directly.
+  message Command {
+    repeated string args = 1;
+    repeated string env = 2;
+  }
+
+  // Reexec self-duplicates the executable binary.
+  message Reexec {}
+
+  // URLFetch downloads from url into output directory with name 'file'.
+  message URLFetch {
+    string url = 1;
+    string hash_algorithm = 2;
+    string hash_value = 3;
+  }
+
+  // FilesCopy copies listed files into the output directory.
+  message FilesCopy {
+    // files is the path-file pair which defines the relative path files should
+    // be copied to.
+    map<string, File> files = 1;
+
+    message File {
+      uint32 mode = 1;
+      oneof content {
+        // Raw contains the literal content of the file.
+        bytes raw = 2;
+        // Local refers to the local file.
+        Local local = 3;
+        // Embed refers to the embedded file in the go binary.
+        Embed embed = 4;
+        // Output referes to the output file from other derivations.
+        Output output = 5;
+      }
+
+      message Local {
+        // Path is the local filesystem absolute path to the file.
+        string path = 1;
+        // Version is the version string for the file.
+        string version = 2;
+        // Follow_symlinks, if set to true, will follow all the symlinks in the
+        // directories while copying.
+        bool follow_symlinks = 3;
+      }
+      message Embed {
+        // Ref is the reference to the embed.FS.
+        string ref = 1;
+        // Path is the relative path to the file inside the embedded filesystem.
+        string path = 2;
+      }
+      message Output {
+        // Name is the output action's Metadata.Name
+        string name = 1;
+        // Path is the relative path to the file inside the output.
+        string path = 2;
+      }
+    }
+  }
+
+  // CIPDExport exports cipd packages to the output directory.
+  // TODO(fancl): use a protobuf ensure file instead.
+  message CIPDExport {
+    // Ensure_file is the serialized text ensure file for cipd.
+    string ensure_file = 1;
+    // Env is the extra environment variables passed to the cipd process.
+    repeated string env = 2;
+  }
+}
