@@ -1,4 +1,4 @@
-// Copyright 2020 The Chromium OS Authors. All rights reserved.
+// Copyright 2020 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -60,7 +60,7 @@ func UpdateState(ctx context.Context, stateRecord *ufspb.StateRecord) (*ufspb.St
 			if _, err := inventory.BatchUpdateMachineLSEs(ctx, []*ufspb.MachineLSE{lse}); err != nil {
 				logging.Errorf(ctx, "Failed to update ResourceState: BatchUpdateMachineLSEs %s : %s", lse.GetName(), err)
 			} else {
-				hclse := getHostHistoryClient(lse)
+				hclse := GetHostHistoryClient(lse)
 				hclse.LogMachineLSEChanges(oldMachinelseCopy, lse)
 				hclse.SaveChangeEvents(ctx)
 			}

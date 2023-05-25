@@ -34,7 +34,7 @@ var deployLabstationMaskPaths = []string{
 // CreateLabstation creates a new labstation entry in UFS.
 func CreateLabstation(ctx context.Context, lse *ufspb.MachineLSE) (*ufspb.MachineLSE, error) {
 	f := func(ctx context.Context) error {
-		hc := getHostHistoryClient(lse)
+		hc := GetHostHistoryClient(lse)
 
 		// Get machine to get zone and rack info for machinelse table indexing
 		machine, err := GetMachine(ctx, lse.GetMachines()[0])
@@ -81,7 +81,7 @@ func CreateLabstation(ctx context.Context, lse *ufspb.MachineLSE) (*ufspb.Machin
 func UpdateLabstation(ctx context.Context, machinelse *ufspb.MachineLSE, mask *field_mask.FieldMask) (*ufspb.MachineLSE, error) {
 	f := func(ctx context.Context) error {
 
-		hc := getHostHistoryClient(machinelse)
+		hc := GetHostHistoryClient(machinelse)
 
 		// Get the existing MachineLSE(Labstation).
 		oldMachinelse, err := inventory.GetMachineLSE(ctx, machinelse.GetName())
@@ -337,7 +337,7 @@ func renameLabstation(ctx context.Context, oldName, newName string, lse *ufspb.M
 		return nil, err
 	}
 	oldLse := proto.Clone(lse).(*ufspb.MachineLSE)
-	hc := getHostHistoryClient(lse)
+	hc := GetHostHistoryClient(lse)
 	// Delete the old host record
 	if err := inventory.DeleteMachineLSE(ctx, oldName); err != nil {
 		return nil, err
@@ -417,7 +417,7 @@ func updateServoHostForDUTs(ctx context.Context, labstation *ufspb.MachineLSE, d
 	var hcs []*HistoryClient
 	// Update the servo hostname for connected duts
 	for _, dut := range duts {
-		dutHc := getHostHistoryClient(dut)
+		dutHc := GetHostHistoryClient(dut)
 		// Make a copy of the dut for logging
 		dutCpy := proto.Clone(dut).(*ufspb.MachineLSE)
 		// Update the servo host for the connected hosts.

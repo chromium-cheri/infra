@@ -93,7 +93,7 @@ func CreateMachineLSE(ctx context.Context, machinelse *ufspb.MachineLSE, nwOpt *
 func createBrowserServer(ctx context.Context, lse *ufspb.MachineLSE, nwOpt *ufsAPI.NetworkOption) (*ufspb.MachineLSE, error) {
 	vms := lse.GetChromeBrowserMachineLse().GetVms()
 	f := func(ctx context.Context) error {
-		hc := getHostHistoryClient(lse)
+		hc := GetHostHistoryClient(lse)
 
 		// Get machine to get zone and rack info for machinelse table indexing
 		machine, err := GetMachine(ctx, lse.GetMachines()[0])
@@ -220,7 +220,7 @@ func UpdateMachineLSE(ctx context.Context, machinelse *ufspb.MachineLSE, mask *f
 	// If its a Chrome browser host, ChromeOS server or a ChormeOS labstation
 	// ChromeBrowserMachineLSE, ChromeOSMachineLSE for a Server and Labstation
 	f := func(ctx context.Context) error {
-		hc := getHostHistoryClient(machinelse)
+		hc := GetHostHistoryClient(machinelse)
 
 		// Get the old machinelse
 		// getting oldmachinelse for change history logging
@@ -590,7 +590,7 @@ func DeleteMachineLSE(ctx context.Context, id string) error {
 	// Used for logging the deletion of a MachineLSE
 	existingMachinelse, _ := inventory.GetMachineLSE(ctx, id)
 	f := func(ctx context.Context) error {
-		hc := getHostHistoryClient(&ufspb.MachineLSE{
+		hc := GetHostHistoryClient(&ufspb.MachineLSE{
 			Name: id,
 		})
 
@@ -632,7 +632,7 @@ func DeleteMachineLSE(ctx context.Context, id string) error {
 					}
 
 					// log events for labstation
-					hcLabstation := getHostHistoryClient(existingLabstationMachinelse)
+					hcLabstation := GetHostHistoryClient(existingLabstationMachinelse)
 					hcLabstation.LogMachineLSEChanges(oldLabstation, existingLabstationMachinelse)
 					hcLabstation.SaveChangeEvents(ctx)
 				}
@@ -1246,7 +1246,7 @@ func UpdateMachineLSEHost(ctx context.Context, machinelseName string, nwOpt *ufs
 	var machinelse *ufspb.MachineLSE
 	var err error
 	f := func(ctx context.Context) error {
-		hc := getHostHistoryClient(&ufspb.MachineLSE{Name: machinelseName})
+		hc := GetHostHistoryClient(&ufspb.MachineLSE{Name: machinelseName})
 
 		// Since we update the nic, we have to get machinelse within the transaction
 		machinelse, err = GetMachineLSE(ctx, machinelseName)
@@ -1345,7 +1345,7 @@ func validateUpdateMachineLSEPoolNames(ctx context.Context, machinelse *ufspb.Ma
 // DeleteMachineLSEHost deletes the dhcp/ip of a machinelse in datastore.
 func DeleteMachineLSEHost(ctx context.Context, machinelseName string) error {
 	f := func(ctx context.Context) error {
-		hc := getHostHistoryClient(&ufspb.MachineLSE{Name: machinelseName})
+		hc := GetHostHistoryClient(&ufspb.MachineLSE{Name: machinelseName})
 
 		lse, err := inventory.GetMachineLSE(ctx, machinelseName)
 		if err != nil {
@@ -1660,7 +1660,7 @@ func setVMsToLSE(lse *ufspb.MachineLSE, vms []*ufspb.VM) {
 	}
 }
 
-func getHostHistoryClient(m *ufspb.MachineLSE) *HistoryClient {
+func GetHostHistoryClient(m *ufspb.MachineLSE) *HistoryClient {
 	return &HistoryClient{
 		stUdt: &stateUpdater{
 			ResourceName: util.AddPrefix(util.HostCollection, m.Name),
@@ -1761,7 +1761,7 @@ func UpdateLabMeta(ctx context.Context, meta *ufspb.LabMeta) error {
 		if err != nil {
 			return err
 		}
-		hc := getHostHistoryClient(lse)
+		hc := GetHostHistoryClient(lse)
 
 		dut := lse.GetChromeosMachineLse().GetDeviceLse().GetDut()
 		if dut == nil {
@@ -1801,7 +1801,7 @@ func updateRecoveryResourceState(ctx context.Context, hostname string, resourceS
 		if err != nil {
 			return err
 		}
-		hc := getHostHistoryClient(lse)
+		hc := GetHostHistoryClient(lse)
 		oldLSE := proto.Clone(lse).(*ufspb.MachineLSE)
 		lse.ResourceState = resourceState
 		if _, err = inventory.BatchUpdateMachineLSEs(ctx, []*ufspb.MachineLSE{lse}); err != nil {
@@ -1824,7 +1824,7 @@ func updateRecoveryLabData(ctx context.Context, hostname string, resourceState u
 		if err != nil {
 			return err
 		}
-		hc := getHostHistoryClient(lse)
+		hc := GetHostHistoryClient(lse)
 		oldLSE := proto.Clone(lse).(*ufspb.MachineLSE)
 		// Apply resource_state edits
 		lse.ResourceState = resourceState
@@ -2040,7 +2040,7 @@ func GetAttachedDeviceData(ctx context.Context, lse *ufspb.MachineLSE) (*ufsAPI.
 func updateDevboard(ctx context.Context, machinelse *ufspb.MachineLSE, mask *field_mask.FieldMask) (*ufspb.MachineLSE, error) {
 
 	f := func(ctx context.Context) error {
-		hc := getHostHistoryClient(machinelse)
+		hc := GetHostHistoryClient(machinelse)
 
 		// Get the existing MachineLSE(Devboard).
 		oldMachinelse, err := inventory.GetMachineLSE(ctx, machinelse.GetName())
