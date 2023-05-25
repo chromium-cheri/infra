@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ece2be7d_517907f0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-05-25T00:26:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "818714b4_746215cd",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 32
+      },
+      "revId": "b0823aee006b2a43f59d28f94b943d4f38c1a6bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a3429fa_5feec724",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12800ee9_808cab74",
+        "filename": "appengine/monorail/redirect/redirect.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-05-25T00:26:18Z",
+      "side": 1,
+      "message": "switch all to use args. we should only use `args` since we only consider params in url",
+      "parentUuid": "3a3429fa_5feec724",
+      "range": {
+        "startLine": 71,
+        "startChar": 68,
+        "endLine": 71,
+        "endChar": 72
+      },
+      "revId": "b0823aee006b2a43f59d28f94b943d4f38c1a6bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "192e7ef0_f6f34e33",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-05-23T18:13:25Z",
       "side": 1,
       "message": "```suggestion\n  # TODO(b/283983843): redirect when custom field settled. (components)\n```",
+      "range": {
+        "startLine": 33,
+        "startChar": 44,
+        "endLine": 33,
+        "endChar": 56
+      },
+      "revId": "b0823aee006b2a43f59d28f94b943d4f38c1a6bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1e8db7a_76656a57",
+        "filename": "appengine/monorail/redirect/redirect_utils.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-05-25T00:26:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "192e7ef0_f6f34e33",
       "range": {
         "startLine": 33,
         "startChar": 44,
