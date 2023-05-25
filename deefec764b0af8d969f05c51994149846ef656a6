@@ -51,6 +51,24 @@
       "parentUuid": "252641ad_3404974d",
       "revId": "deefec764b0af8d969f05c51994149846ef656a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c4f3958_b0ab4d21",
+        "filename": "go/src/infra/build/siso/build/metadata.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-25T02:06:21Z",
+      "side": 1,
+      "message": "no. it doesn\u0027t preserve insertion order.\n\nhttps://go.dev/blog/maps\n\u003e Iteration order\nWhen iterating over a map with a range loop, the iteration order is not specified and is not guaranteed to be the same from one iteration to the next",
+      "parentUuid": "87fa43e9_d0974b39",
+      "revId": "deefec764b0af8d969f05c51994149846ef656a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
