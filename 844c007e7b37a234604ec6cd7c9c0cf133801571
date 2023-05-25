@@ -34,6 +34,24 @@
       "parentUuid": "903e58c4_d7a66a31",
       "revId": "844c007e7b37a234604ec6cd7c9c0cf133801571",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2166eddd_eb17c8fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-05-25T01:39:46Z",
+      "side": 1,
+      "message": "Continued above.\n\nThe example above is for Tauto. However, Tast test cases do keep track of their individual start/end time in the output file.\n\nMy initial purpose to add the execution_order tag for both is to keep them aligned. I could remove the tag from Tast if it\u0027s not needed at all.",
+      "parentUuid": "23fbe415_3103661b",
+      "revId": "844c007e7b37a234604ec6cd7c9c0cf133801571",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
