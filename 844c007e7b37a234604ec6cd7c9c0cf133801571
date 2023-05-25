@@ -16,6 +16,24 @@
       "message": "seems ok, but wouldn\u0027t sorting by test start time be better?",
       "revId": "844c007e7b37a234604ec6cd7c9c0cf133801571",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23fbe415_3103661b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-05-25T01:33:36Z",
+      "side": 1,
+      "message": "We considered the test start time at the beginning, but then we found out that all the test cases kept track of the identical start/end time in the output file, e.g. https://logs.chromium.org/logs/chromeos/buildbucket/cr-buildbucket/8785468313089497185/+/u/execution_steps/original_test/Phosphorus:_upload_to_resultdb/read_test_results_from_test_runner_result.json/test_runner_result.json\n\nThat\u0027s because the Autotest keyval file only stores 1 job_started and 1 job_finished for all the test case execution, e.g. https://logs.chromium.org/logs/chromeos/buildbucket/cr-buildbucket/8785468313089497185/+/u/execution_steps/original_test/Phosphorus:_upload_to_resultdb/read_autotest_keyval_file/keyval",
+      "parentUuid": "903e58c4_d7a66a31",
+      "revId": "844c007e7b37a234604ec6cd7c9c0cf133801571",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
