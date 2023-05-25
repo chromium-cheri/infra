@@ -34,6 +34,24 @@
       "parentUuid": "6c8efb1c_5ce20831",
       "revId": "e1a7329484deda691779ff69ca8b54c844c9260a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dec1ced4_e6516f0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-25T03:54:26Z",
+      "side": 1,
+      "message": "\u003e Thus, \"creds\" is not good but \"credentials\" is good due to rule 3.\n\nI agree. \n\n\u003e One can make the case that au, rc, ts are fine, because it\u0027s obvious what they mean and the function is short. \n\nYeah, I meant these variables.\n\nThere is a naming convention in Golang that it uses a very short name for a receiver of a method. e.g. (c Cred)\nThis makes it difficult for me to remember variables, especially when the function is long.\n\nSo the problem is that some scopes are really long in the logics. \nIn that case, we should use long descriptive names or make the long functions short.",
+      "parentUuid": "c36bb9da_bd8eaddd",
+      "revId": "e1a7329484deda691779ff69ca8b54c844c9260a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
