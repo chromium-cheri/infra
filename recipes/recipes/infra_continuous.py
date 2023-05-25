@@ -178,8 +178,10 @@ def RunSteps(api):
       go_version_variant = 'legacy'
       break
 
+  # TODO(crbug.com/1415507): Remove '_superproject' suffix when
+  # migration is complete and configs have been renamed.
   co = api.infra_checkout.checkout(
-      gclient_config_name=project_name,
+      gclient_config_name=project_name + '_superproject',
       internal=(project_name == 'infra_internal'),
       generate_env_with_system_python=True,
       go_version_variant=go_version_variant)
@@ -200,7 +202,7 @@ def build_main(api, checkout, buildername, project_name, repo_url, rev):
   # from api.infra_cipd.test() below, when testing packages that pack python
   # code.
   if api.platform.arch != 'arm' and not is_packager:
-    run_python_tests(api, project_name)
+    run_python_tests(api, checkout, project_name)
 
   # Some third_party go packages on OSX rely on cgo and thus a configured
   # clang toolchain.
@@ -212,7 +214,7 @@ def build_main(api, checkout, buildername, project_name, repo_url, rev):
         api.step(
             'infra go tests',
             api.resultdb.wrap(
-                ['python3', '-u', api.path['checkout'].join('go', 'test.py')]))
+                ['python3', '-u', checkout.path.join(project_name, 'go', 'test.py')]))
 
     fails = []
     for plat in CIPD_PACKAGE_BUILDERS.get(buildername, []):
@@ -236,7 +238,7 @@ def build_main(api, checkout, buildername, project_name, repo_url, rev):
         goos, goarch = plat.split('-', 1)
 
       try:
-        with api.infra_cipd.context(api.path['checkout'], goos, goarch):
+        with api.infra_cipd.context(checkout.path.join(project_name), goos, goarch):
           if api.platform.is_mac:
             api.infra_cipd.build_without_env_refresh(
                 api.properties.get('signing_identity'))
@@ -261,23 +263,23 @@ def build_main(api, checkout, buildername, project_name, repo_url, rev):
   return RawResult(status=status, summary_markdown='\n'.join(summary))
 
 
-def run_python_tests(api, project_name):
+def run_python_tests(api, checkout, project_name):
   with api.step.defer_results():
-    with api.context(cwd=api.path['checkout']):
+    with api.context(cwd=checkout.path.join(project_name)):
       # Run Linux tests everywhere, Windows tests only on public CI.
       if api.platform.is_linux or project_name == 'infra':
         api.step('infra python tests', ['python3', 'test.py', 'test'])
 
       if ((api.platform.is_linux or api.platform.is_mac) and
           project_name == 'infra'):
-        cwd = api.path['checkout'].join('appengine', 'monorail')
+        cwd = checkout.path.join(project_name, 'appengine', 'monorail')
         with api.context(cwd=cwd):
           api.step('monorail python tests', ['vpython3', 'test.py'])
 
       # Validate ccompute configs.
       if api.platform.is_linux and project_name == 'infra_internal':
-        ccompute_config = api.path['checkout'].join(
-            'ccompute', 'scripts', 'ccompute_config.py')
+        ccompute_config = checkout.path.join(
+          project_name, 'ccompute', 'scripts', 'ccompute_config.py')
         api.step('ccompute config test', ['python3', ccompute_config, 'test'])
 
 
