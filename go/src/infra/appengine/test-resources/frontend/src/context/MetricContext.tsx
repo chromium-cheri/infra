@@ -3,24 +3,24 @@
 // found in the LICENSE file.
 
 import React, { createContext, useState } from 'react';
-import { TestDateMetricData } from '@/api/resources';
+import { FetchTestMetricsResponse } from '../api/resources';
 
 type MetricContextProviderProps = {
   children: React.ReactNode
 }
 
 interface MetricContextValue {
-  testDateMetricData: TestDateMetricData[] | null;
-  setMetrics: React.Dispatch<React.SetStateAction<TestDateMetricData[] | null>>;
+  testMetricsResponse: FetchTestMetricsResponse | null;
+  setMetrics: React.Dispatch<React.SetStateAction<FetchTestMetricsResponse | null>>;
 }
 
 const MetricContext = createContext<MetricContextValue
 | null>(null);
 
 export const MetricContextProvider = ({ children } : MetricContextProviderProps) => {
-  const [testDateMetricData, setMetrics] = useState<TestDateMetricData[] | null>(null);
+  const [testMetricsResponse, setMetrics] = useState<FetchTestMetricsResponse | null>(null);
   return (
-    <MetricContext.Provider value={{ testDateMetricData, setMetrics }}>
+    <MetricContext.Provider value={{ testMetricsResponse, setMetrics }}>
       { children }
     </MetricContext.Provider>
   );
