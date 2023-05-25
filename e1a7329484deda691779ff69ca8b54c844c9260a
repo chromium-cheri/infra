@@ -16,6 +16,24 @@
       "message": "I think it\u0027s fine to use short names for the variables live in a short scope.\nhttp://go/go-style/decisions#variable-names",
       "revId": "e1a7329484deda691779ff69ca8b54c844c9260a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c36bb9da_bd8eaddd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-05-25T03:08:23Z",
+      "side": 1,
+      "message": "Thank you for the comment! The linked document says:\n\n\"In general:\n1. Single-word names like count or options are a good starting point.\n2. Additional words can be added to disambiguate similar names, for example userCount and projectCount.\n3. Do not simply drop letters to save typing. For example Sandbox is preferred over Sbx, particularly for exported names.\n4. Omit types and type-like words from most variable names.\"\n\nThus, \"creds\" is not good but \"credentials\" is good due to rule 3.\n\n\"sdict\" is not good, because of rule 3 and 4, in addition to not saying anything about what this variable actually is.\n\nOne can make the case that au, rc, ts are fine, because it\u0027s obvious what they mean and the function is short. However, while it might be fine in this particular case, we are not demonstrating good judgment in this regard in general:\n\nWe very much over-use abbreviated and single-letter variable names in Siso\u0027s code. As soon as you have 7 or 8 of these \"short lifetimes\" in one function, it becomes very hard to track what wg, wspan, i, fname, e, d, data, target, tname, name, elink, j, ... mean.\n\nI would like us to use more descriptive variable names in the code, because that makes it easier for the reader to understand what the code does without always having to map from acronyms to meaning. Currently it is hard for me to understand what the code does when reading it.\n\nI find this advice from the same docs useful: go/go-style/guide#clarity-purpose",
+      "parentUuid": "6c8efb1c_5ce20831",
+      "revId": "e1a7329484deda691779ff69ca8b54c844c9260a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
