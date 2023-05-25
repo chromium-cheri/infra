@@ -1,25 +1,140 @@
 # Adding a new wheel for vpython
 
-For this example, we'll be adding 'scandir' at version 1.7.
+Adding a new vpython wheel is often just a single line of code, but
+in some cases may be more complicated. This doc provides a step-by-step
+flow for common and less-common situations.
 
-1. Go to pypi and find the wheel at the appropriate version in question.
-   1. Project: https://pypi.org/project/scandir
-   1. Versions: https://pypi.org/project/scandir/#history
-   1. Version 1.7: https://pypi.org/project/scandir/1.7/
-   1. Files for 1.7: https://pypi.org/project/scandir/1.7/#files
-
-1. Determine what type of wheel it is (in order of preference):
-   1. Universal
+1. First, go to pypi.org and find the wheel at the version you will be adding.
+   Click "Download files" to see how the wheel is distributed.
+   
+1. Determine what type of wheel it is:
+   1. Universal (prebuilt)
       1. Pure-python libraries already packaged as wheels.
       1. These will have a `*-py2.py3-none-any.whl` file (may be just py3)
       1. Example: https://pypi.org/project/requests/#files
-   1. UniversalSource
-      1. Pure-python libraries distributed as a tarball.
-      1. These will have a `*.tar.gz` file. You'll have to fetch this tarball
-         and look to see if it contains any .c or .cc files. If it does, then
-         this is either `Prebuilt` or `SourceOrPrebuilt`.
-      1. Example: https://pypi.org/project/httplib2/#files
-   1. SourceOrPrebuilt
+      1. See instructions in
+      [Adding A Universal Wheel](#adding-a-univeral-wheel).
+   1. Source archives
+      1. These will have a `*.tar.gz` file or rarely another type of archive.
+         You'll have to fetch this tarball and look to see if it contains any
+         .c or .cc files. If it does not, then follow the instructions
+         in
+         [Adding A Universal Source Wheel](#adding-a-universalsource-wheel).
+      1. If there are .c or .cc files, instead follow the instructions
+         in [Adding A SourceOrPrebuilt Wheel](#adding-a-sourceorprebuilt-wheel).
+
+1. Once you are done adding the wheel, run `vpython3 -m infra.tools.dockerbuild wheel-dump` to update `wheels.md` before creating your CL.
+
+# Adding A Univeral Wheel
+
+For Universal wheels, add a line like the following to the appropriate
+section of [wheels.py](./wheels.py) (for the `attrs` wheel):
+
+        Universal('attrs', '21.4.0'),
+
+If the wheel file is named with `-py3-none-any` (rather than
+`py2.py3-none-any`), include a `pyversions` attribute:
+
+        Universal('cachetools', '4.2.2', pyversions=['py3']),
+
+dockerbuild will simply download and package the prebuilt universal wheel.
+
+In the uncommon case that we need to patch the wheel source, the wheel
+must be added as a [UniversalSource](#adding-a-universalsource-wheel)
+wheel instead.
+
+# Adding A UniversalSource Wheel
+
+UniversalSource wheels can typically be added to the appropriate
+section of [wheels.py](./wheels.py) as follows, using the `httplib2`
+wheel as an example:
+
+        UniversalSource('httplib2', '0.13.1'),
+
+In the uncommon case that we need to patch the wheel source, patch names
+can be listed after the wheel version:
+
+        UniversalSource(
+            'clusterfuzz',
+            '2.5.6',
+            patches=('no-deps-install',),
+        ),
+
+See the footnotes on [Local Patches](#local-patches) for more information.
+
+# Adding A SourceOrPrebuilt Wheel
+
+SourceOrPrebuilt is used for wheels with compiled code, which we can either
+build from source (preferably), or use a prebuilt wheel from pypi.org.
+
+The simplest example looks like this:
+
+        SourceOrPrebuilt(
+            'zstandard', '0.16.0', packaged=(), pyversions=['py3']),
+    )
+
+The `packaged` attribute is a list of wheel platforms for which a prebuilt
+wheel should be used. Prefer to set it to empty, to build from source on all
+platforms. If a given platform is too difficult to build from source, it can
+be specified as follows, using the platform names from
+[build_platform.py](./build_platform.py):
+
+            packaged=(
+                'windows-x86-py3.8',
+                'windows-x86-py3.11',
+                'windows-x64-py3.8',
+                'windows-x64-py3.11',
+            ),
+
+This would use prebuilt wheels for all of the Windows platforms.
+
+`pyversions` should typically be set to ['py3'] for newly-added wheels.
+It contains 'py2' for some older wheels so as to keep the naming consistent.
+
+Other useful attributes include:
+
+1. `only_plat` specifies that the wheel should only be built on the given
+platforms.
+1. `skip_plat` is the reverse of only_plat: the given platforms will not
+have the wheel built.
+1. `patches` gives a list of patches to be applied, see
+[Local Patches](#local-patches).
+1. `patch_version` is a patch version to be appended to the wheel version.
+It should be incremented whenever patches are changed, or if the build
+environment is changed and we want to trigger the wheel to rebuild.
+1. `tpp_libs` (3pp-libs) is a list of prebuilt library packages to install
+from CIPD into the wheel build environment. For example:
+
+            tpp_libs=[('infra/3pp/static_libs/re2',
+                       'version:2@2022-12-01.chromium.1')],
+
+When cross-compiling, `tpp_libs` packages are installed for the target
+platform.
+
+1. `tpp_tools` (3pp-tools) is a list of prebuilt build-time tool packages
+to install from CIPD into the wheel build environment. For example:
+
+            tpp_tools=[
+                ('infra/3pp/tools/cmake', 'version:2@3.26.0.chromium.7'),
+            ],
+
+When cross-compiling, `tpp_tools` packages are installed for the host
+platform.
+
+1. `arch_map` can be used if the prebuilt wheels do not precisely match
+our usual wheel ABI. For example:
+
+            arch_map={'mac-x64-py3.8': ['macosx_10_14_x86_64']},
+
+allows the prebuilt wheel to use the macOS 10.14 ABI, whereas we typically
+target 10.13. You'll know that you need to use this if the build fails
+because pip is unable to find the prebuilt wheel. Be cautious when overriding
+the ABI to a newer OS version, as it means the packaged wheel may not work on
+all of the machines in our fleet.
+
+1. TODO: describe build_deps
+
+1. SourceOrPrebuilt
       1. Python libs with c extensions. We prefer to build from source, but
          if it's too complicated (lots of build-time dependencies, etc) then
          we may use prebuilt wheels.
