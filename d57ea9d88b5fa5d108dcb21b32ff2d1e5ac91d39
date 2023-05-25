@@ -16,6 +16,29 @@
       "message": "Tagging you just to make sure I understand your proposal for using the HaRT data.",
       "revId": "d57ea9d88b5fa5d108dcb21b32ff2d1e5ac91d39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6d37376_2659a1dd",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-05-25T21:11:43Z",
+      "side": 1,
+      "message": "do you actually update hwfeature in devconfig finally?",
+      "range": {
+        "startLine": 977,
+        "startChar": 3,
+        "endLine": 977,
+        "endChar": 11
+      },
+      "revId": "d57ea9d88b5fa5d108dcb21b32ff2d1e5ac91d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
