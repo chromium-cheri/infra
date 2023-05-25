@@ -16,6 +16,125 @@
       "message": "Note - AVG cores is currently not supported",
       "revId": "5b2910d3bf41958c560456d64580c2ddabeecd4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf6d347a_991f3716",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-25T21:23:27Z",
+      "side": 1,
+      "message": "Here\u0027s some initial feedback.",
+      "revId": "5b2910d3bf41958c560456d64580c2ddabeecd4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8ff3428_fcadc0d1",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/api/resources.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-25T21:23:27Z",
+      "side": 1,
+      "message": "We shouldn\u0027t rewrite out own data structures since they\u0027re already implemented in proto.\n\nWrite a generate-proto.sh next to deploy.sh (together with Struan). Have it call protoc, outputting golang to the existing dir AND ts (make sure it includes the grpc service bindings) generated code to a new ts proto dir. Then you can deduplicate these away.",
+      "revId": "5b2910d3bf41958c560456d64580c2ddabeecd4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "848411c1_86d159dc",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/api/resources.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-25T21:23:27Z",
+      "side": 1,
+      "message": "This will also change with a proper grpc client provided by a TS grpc proto plugin.\n\nIt\u0027ll generate functions you can call for each api endpoint.",
+      "revId": "5b2910d3bf41958c560456d64580c2ddabeecd4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e9cacdb_5c082b39",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-25T21:23:27Z",
+      "side": 1,
+      "message": "This and the next seem like errors we should make more noise about and should eventually be filtered/fixed on the back end.\n\nIn case they aren\u0027t caught on the backend though, let\u0027s add an error viewer \nmodel somewhere in like the bottom right corner out of view, to make errors easier to spot. E.g. kinda like this what\u0027s new modal in monitoring/ http://screen/34mKGC4MzTGFQZn",
+      "revId": "5b2910d3bf41958c560456d64580c2ddabeecd4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b05e7e65_a69596ef",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-25T21:23:27Z",
+      "side": 1,
+      "message": "We shouldn\u0027t have to change this, right?",
+      "revId": "5b2910d3bf41958c560456d64580c2ddabeecd4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6397f9ac_dc3dd1bc",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-25T21:23:27Z",
+      "side": 1,
+      "message": "In the demo, this seems like it\u0027s a sum, not an average. Most of the inner rows are seconds long, and this aggregate value is much bigger at .25h, which seems off. It should probably be an average.",
+      "revId": "5b2910d3bf41958c560456d64580c2ddabeecd4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a421dfa3_46bf3303",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-25T21:23:27Z",
+      "side": 1,
+      "message": "We should say it in minutes if hours \u003c 1, and hours otherwise. And then ~1 decimal of precision. Easier on the eyes.",
+      "revId": "5b2910d3bf41958c560456d64580c2ddabeecd4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
