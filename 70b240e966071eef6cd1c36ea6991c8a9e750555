@@ -16,6 +16,23 @@
       "message": "LGTM",
       "revId": "70b240e966071eef6cd1c36ea6991c8a9e750555",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62c41167_136db97c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-25T20:37:58Z",
+      "side": 1,
+      "message": "Any idea why infra/cros/satlab/satlabrpcserver/utils/connector.TestSSHConnectionShouldFailWhenReachContextTimeout seems to be failing (twice now) on this CL?",
+      "revId": "70b240e966071eef6cd1c36ea6991c8a9e750555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
