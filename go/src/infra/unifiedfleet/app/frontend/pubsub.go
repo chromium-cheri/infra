@@ -16,6 +16,7 @@ import (
 
 	ufspb "infra/unifiedfleet/api/v1/models"
 	"infra/unifiedfleet/app/controller"
+	"infra/unifiedfleet/app/model/inventory"
 	"infra/unifiedfleet/app/model/registration"
 	"infra/unifiedfleet/app/util"
 )
@@ -147,6 +148,40 @@ func updateMachineHelper(ctx context.Context, asset *ufspb.Asset) error {
 		}
 	}
 	// If it's not a DUT or Labstation there is no machine to update
+	return nil
+}
+
+// updateMachineLSEHelper is a helper function to update machineLSEs based on asset infos.
+func updateMachineLSEHelper(ctx context.Context, asset *ufspb.Asset) error {
+	if t := asset.GetType(); t == ufspb.AssetType_DUT {
+		logging.Debugf(ctx, "updateMachineLSEHelper - Updating %v", asset.GetName())
+		// For DUT and labstation assets update the machine
+		lses, err := inventory.QueryMachineLSEByPropertyName(ctx, "machine_ids", asset.GetName(), false)
+		if err != nil {
+			return errors.Annotate(err, "updateMachineLSEHelper - Cannot update LSEs for machine %s", asset.GetName()).Err()
+		}
+		hcs := make([]*controller.HistoryClient, len(lses))
+		for i, lse := range lses {
+			hc := controller.GetHostHistoryClient(lse)
+			hcs[i] = hc
+			oldLSECopy := proto.Clone(lse).(*ufspb.MachineLSE)
+			lse.GetChromeosMachineLse().GetDeviceLse().GetDut().Cbx = (asset.GetInfo().GetHwXComplianceVersion() != 0)
+			hc.LogMachineLSEChanges(oldLSECopy, lse)
+		}
+		if _, err := inventory.BatchUpdateMachineLSEs(ctx, lses); err != nil {
+			return errors.Annotate(err, "updateMachineHelper - Failed to update machinelses for machine %s", asset.GetName()).Err()
+		}
+		var errs errors.MultiError
+		for _, hc := range hcs {
+			if err := hc.SaveChangeEvents(ctx); err != nil {
+				errs = append(errs, err)
+			}
+		}
+		if len(errs) > 0 {
+			return errs
+		}
+	}
+	// If it's not a DUT there is no machine to update
 	return nil
 }
 
