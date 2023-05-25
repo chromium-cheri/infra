@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c8efb1c_5ce20831",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-25T02:16:31Z",
+      "side": 1,
+      "message": "I think it\u0027s fine to use short names for the variables live in a short scope.\nhttp://go/go-style/decisions#variable-names",
+      "revId": "e1a7329484deda691779ff69ca8b54c844c9260a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
