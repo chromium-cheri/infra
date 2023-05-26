@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bec27be6_b2502e41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2023-05-26T16:00:13Z",
+      "side": 1,
+      "message": "I like the flag, idea as the template would duplicate a lot of boilerplate.\n\nAnyone else you want to consult for an opinion before I make the changes?",
+      "parentUuid": "00f63440_ec84239f",
+      "revId": "37e45d20c75488dc071db0b4b5bc5fb9e79c2ba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58fd25cd_e79c607c",
         "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template_cros_testexec.go",
         "patchSetId": 5
@@ -91,6 +109,30 @@
       "side": 1,
       "message": "I am fine doing it here. Especially in that this won\u0027t have version skew issue between the image and cros-tool-runner.\ncc dbeckett@google.com",
       "parentUuid": "58fd25cd_e79c607c",
+      "range": {
+        "startLine": 87,
+        "startChar": 25,
+        "endLine": 87,
+        "endChar": 60
+      },
+      "revId": "37e45d20c75488dc071db0b4b5bc5fb9e79c2ba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b384f12_4a87faba",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template_cros_testexec.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2023-05-26T16:00:13Z",
+      "side": 1,
+      "message": "Acknowledged, I\u0027ll move it to here.",
+      "parentUuid": "b7438ee6_0ae904f4",
       "range": {
         "startLine": 87,
         "startChar": 25,
