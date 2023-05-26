@@ -8,6 +8,7 @@ CREATE OR REPLACE TABLE %s.test_results.weekly_file_metrics (
   num_flake INTEGER,
   avg_runtime FLOAT64,
   total_runtime FLOAT64,
+  file_names ARRAY<STRING>,
   )
 PARTITION BY `date`
 CLUSTER BY component
