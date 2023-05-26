@@ -16,6 +16,29 @@
       "message": "PTAL approvals outdated due to markdown change",
       "revId": "59bfc8763efe69a2fa30c551cb03e46afa7630c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06ad1338_c23191d3",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-05-26T06:20:20Z",
+      "side": 1,
+      "message": "REProxyConfig?",
+      "range": {
+        "startLine": 154,
+        "startChar": 4,
+        "endLine": 154,
+        "endChar": 11
+      },
+      "revId": "59bfc8763efe69a2fa30c551cb03e46afa7630c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
