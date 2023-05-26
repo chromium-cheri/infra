@@ -68,6 +68,52 @@
       },
       "revId": "8904e8a589606bdcb10e3fee2fba2a9f86389021",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09ba1d30_3f885a2c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-26T03:49:11Z",
+      "side": 1,
+      "message": "This is great!",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 0
+      },
+      "revId": "8904e8a589606bdcb10e3fee2fba2a9f86389021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4a7977c_f7a4e46f",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-26T03:49:11Z",
+      "side": 1,
+      "message": "Shall we extract `hfs.directory.store()` as a method, and send notifications inside it?",
+      "range": {
+        "startLine": 324,
+        "startChar": 1,
+        "endLine": 324,
+        "endChar": 45
+      },
+      "revId": "8904e8a589606bdcb10e3fee2fba2a9f86389021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
