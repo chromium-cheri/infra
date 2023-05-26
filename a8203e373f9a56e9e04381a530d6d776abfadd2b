@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b1592c9_2b60b9a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1477897
+      },
+      "writtenOn": "2023-05-26T21:10:42Z",
+      "side": 1,
+      "message": "I added all the commands I used to get it running for me.\n\nI do not usually use go, so maybe some of the go stuff could be redundant/covered elsewhere in the infra docs? I wouldn\u0027t mind just linking to that.",
+      "revId": "a8203e373f9a56e9e04381a530d6d776abfadd2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
