@@ -280,3 +280,14 @@ func BQTransientErrorRetries() retry.Factory {
 	}
 	return transient.Only(next)
 }
+
+// Contains checks whether a string s is in an array a.
+func Contains(s string, a []string) bool {
+	for _, v := range a {
+		if s == v {
+			return true
+		}
+	}
+
+	return false
+}

@@ -6,6 +6,7 @@ package registration
 
 import (
 	"context"
+	"math/rand"
 	"strings"
 
 	"github.com/golang/protobuf/proto"
@@ -18,6 +19,7 @@ import (
 	"google.golang.org/grpc/status"
 
 	ufspb "infra/unifiedfleet/api/v1/models"
+	"infra/unifiedfleet/app/config"
 	ufsds "infra/unifiedfleet/app/model/datastore"
 	"infra/unifiedfleet/app/util"
 )
@@ -181,6 +183,49 @@ func GetMachine(ctx context.Context, id string) (*ufspb.Machine, error) {
 	pm, err := ufsds.Get(ctx, &ufspb.Machine{Name: id}, newMachineEntity)
 	if err == nil {
 		return pm.(*ufspb.Machine), err
+	}
+	return nil, err
+}
+
+// GetMachineACL routes the request to either the ACLed or
+// unACLed method depending on the rollout status.
+func GetMachineACL(ctx context.Context, id string) (*ufspb.Machine, error) {
+	cutoff := config.Get(ctx).GetExperimentalAPI().GetGetMachineACL()
+	// If cutoff is set attempt to divert the traffic to new API
+	if cutoff != 0 {
+		// Roll the dice to determine which one to use
+		roll := rand.Uint32() % 100
+		cutoff := cutoff % 100
+		if roll <= cutoff {
+			logging.Infof(ctx, "GetMachine --- Running in experimental API")
+			return getMachineACL(ctx, id)
+		}
+	}
+
+	return GetMachine(ctx, id)
+}
+
+// checkMachineACLs verifies whether the user in the context has permission
+// to view a given machine.
+func checkMachineACLs(ctx context.Context, m *ufspb.Machine) (*ufspb.Machine, error) {
+	userRealms, err := auth.QueryRealms(ctx, util.RegistrationsList, "", nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if !util.Contains(m.Realm, userRealms) {
+		return nil, status.Errorf(codes.NotFound, "machine %s not found", getMachineID(m))
+	}
+
+	return m, nil
+}
+
+// GetMachineACL returns a machine for the given ID after verifying the user
+// has permission.
+func getMachineACL(ctx context.Context, id string) (*ufspb.Machine, error) {
+	pm, err := ufsds.Get(ctx, &ufspb.Machine{Name: id}, newMachineEntity)
+	if err == nil {
+		return checkMachineACLs(ctx, pm.(*ufspb.Machine))
 	}
 	return nil, err
 }
