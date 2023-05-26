@@ -16,6 +16,23 @@
       "message": "infra-try-win is failing\n\n\u003e\u003d\u003d\u003d RUN   TestShellEscape\n    shell_escape_windows_test.go:31: shellEscape(\"foo bar\\\\\\\"\u0027$@d!st!c\u0027\\\\path\u0027\\\\\")\u003d\"\\\"\\\"\\\\\\\\\\\"\u0027$@d!st!c\u0027\\\\path\u0027\\\\\\\\\\\"\"; want\u003d\"\\\"foo bar\\\\\\\\\\\\\\\"\u0027$@d!st!c\u0027\\\\path\u0027\\\\\\\\\\\"\"\n--- FAIL: TestShellEscape (0.00s)",
       "revId": "eb8b398e4cd6386db5040f1a3a70c28213bc3308",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5511d5a_ebc50580",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/shell_escape_windows.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-26T06:53:37Z",
+      "side": 1,
+      "message": "sb.WriteByte(ch) here?",
+      "revId": "eb8b398e4cd6386db5040f1a3a70c28213bc3308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
