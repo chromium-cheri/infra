@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "268ca4b9_1bb65bae",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-05-26T06:36:22Z",
+      "side": 1,
+      "message": "Confirmed with Matthew and he agreed us to expand the FailureReason proto with a repeated `error_message` field.\n\nIn this case, we will need to add the support to RDB\u0027s proto and RPC first and then make changes in this CL accordingly.\n\nI will set this CL as WIP for now until the upstream support is ready in place.",
+      "parentUuid": "846f878c_60dc3670",
+      "revId": "598f479b64633f96c11e7fd4120146a5cc32f18a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27b37585_fa726386",
@@ -172,6 +190,24 @@
       "side": 1,
       "message": "This is a good question, though we might not encounter such case that includes many error messages for a result in reality.\n\nIf we want to resolve this issue thoroughly, a repeated reason field needs to be supported in RDB (proto/spanner/BQ), Testhaus (BQ/UI) and `test_case_result.proto` (for future CFT flow).",
       "parentUuid": "27b37585_fa726386",
+      "revId": "598f479b64633f96c11e7fd4120146a5cc32f18a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e277a43_4706df52",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-05-26T06:36:22Z",
+      "side": 1,
+      "message": "This is not needed once RDB supports a repeated error messages field in FailureReason proto.",
+      "parentUuid": "7c8aea7e_73694796",
       "revId": "598f479b64633f96c11e7fd4120146a5cc32f18a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
