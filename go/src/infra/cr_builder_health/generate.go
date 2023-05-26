@@ -13,8 +13,11 @@ import (
 	"cloud.google.com/go/bigquery"
 	"cloud.google.com/go/civil"
 
+	"go.chromium.org/luci/auth"
+	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/luciexe/build"
 
 	"google.golang.org/api/iterator"
@@ -59,7 +62,10 @@ func generate(ctx context.Context, input *healthpb.InputParams) error {
 		return errors.Annotate(err, "Calculate indicators").Err()
 	}
 
-	// TODO write to Buildbucket
+	err = rpcBuildbucket(ctx, rows)
+	if err != nil {
+		return errors.Annotate(err, "RPC buildbucket").Err()
+	}
 
 	// Write out to BQ
 	if err = writeIndicators(ctx, bqClient, rowsWithIndicators); err != nil {
@@ -200,6 +206,70 @@ func calculateIndicators(buildCtx context.Context, rows []Row, thresholds Thresh
 	}
 
 	return rows, err
+}
+
+func rpcBuildbucket(buildCtx context.Context, rows []Row) error {
+	var err error
+	step, ctx := build.StartStep(buildCtx, "RPC Buildbucket")
+	defer func() { step.End(err) }()
+
+	authenticator := auth.NewAuthenticator(ctx, auth.SilentLogin, auth.Options{})
+	httpClient, err := authenticator.Client()
+	if err != nil {
+		return errors.Annotate(err, "Initializing Auth").Err()
+	}
+
+	client := buildbucketpb.NewBuildersPRPCClient(&prpc.Client{
+		C:    httpClient,
+		Host: "cr-buildbucket.appspot.com",
+	})
+
+
+	healthProtos := make([]*buildbucketpb.SetBuilderHealthRequest_BuilderHealth, len(rows), len(rows))
+	for i, row := range rows {
+		constituentMetrics := map[string]float32{
+			"FailRate": row.FailRate,
+			"InfraFailRate": row.InfraFailRate,
+			"PendingMinsP50": row.PendingMinsP50,
+			"PendingMinsP95": row.PendingMinsP95,
+			"BuildMinsP50": row.BuildMinsP50,
+			"BuildMinsP95": row.BuildMinsP95,
+		}
+
+		healthProtos[i] = &buildbucketpb.SetBuilderHealthRequest_BuilderHealth{
+			Id: &buildbucketpb.BuilderID{Project: row.Project, Bucket: row.Bucket, Builder: row.Builder},
+			Health: &buildbucketpb.HealthStatus{
+				HealthScore: int64(row.HealthScore),
+				HealthMetrics: constituentMetrics,
+				Description: row.ScoreExplanation,
+				DocLinks: map[string]string{"google.com": "go/builder-health-metrics-design"},
+				DataLinks: nil,  // TODO add dashboard link for historical data
+			},
+		}
+	}
+	req := &buildbucketpb.SetBuilderHealthRequest{
+		Health: healthProtos,
+	}
+	res, err := client.SetBuilderHealth(ctx, req)
+	if err != nil {
+		return errors.Annotate(err, "Set builder health").Err()
+	}
+
+	nErrors := 0
+	for _, resp := range res.Responses {
+		if resp.GetError() == nil {
+			continue
+		}
+
+		nErrors += 1
+		logging.Errorf(ctx, resp.String())
+	}
+
+	if nErrors > 0 {
+		return fmt.Errorf("%d set builder health requests failed", nErrors)
+	}
+
+	return nil
 }
 
 func writeIndicators(buildCtx context.Context, bqClient *bigquery.Client, rows []Row) error {
