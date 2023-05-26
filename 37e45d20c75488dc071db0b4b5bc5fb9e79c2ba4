@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94e932dd_76f94fe0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-05-26T13:52:57Z",
+      "side": 1,
+      "message": "Does PVS also use test_runner to start this templated container?\nIf PVS can decide which template to use, we may consider creating a separate template for this use case -- make each template more single purposed for easier maintenance.\nFor example, main lab drones use podman with `docker` as an alias. Our logic here will be totally irrelevant for that use case.",
+      "revId": "37e45d20c75488dc071db0b4b5bc5fb9e79c2ba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
