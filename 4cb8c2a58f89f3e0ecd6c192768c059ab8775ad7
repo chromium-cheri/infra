@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0381e95f_d4285091",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/shell_escape_windows.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-05-26T07:20:49Z",
+      "side": 1,
+      "message": "Do we need this when we have _windows suffix?",
+      "revId": "4cb8c2a58f89f3e0ecd6c192768c059ab8775ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
