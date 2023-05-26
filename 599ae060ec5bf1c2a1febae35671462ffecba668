@@ -16,6 +16,24 @@
       "message": "I\u0027ll test this tomorrow once pubsub gets to update AssetInfo once and the data is in UFS.",
       "revId": "599ae060ec5bf1c2a1febae35671462ffecba668",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9475263_39c28aa8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-05-26T21:33:20Z",
+      "side": 1,
+      "message": "I tested this with one of the hosts mentioned here: b/273801900\nand I confirmed that the touchscreen label is correctly omitted.",
+      "parentUuid": "7047d96c_d988c4b9",
+      "revId": "599ae060ec5bf1c2a1febae35671462ffecba668",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
