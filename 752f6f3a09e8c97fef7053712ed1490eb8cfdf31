@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f1d09c2_14006311",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-26T06:03:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e83274d9_7c22ef6c",
+      "revId": "752f6f3a09e8c97fef7053712ed1490eb8cfdf31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4420982a_a20ecf40",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-05-25T08:08:46Z",
       "side": 1,
       "message": "update this in\nhttps://chromium.googlesource.com/infra/infra/+/refs/heads/main/go/src/infra/build/siso/docs/starlark_config.md\n?",
+      "revId": "752f6f3a09e8c97fef7053712ed1490eb8cfdf31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74d2122d_cf39c167",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-26T06:03:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4420982a_a20ecf40",
       "revId": "752f6f3a09e8c97fef7053712ed1490eb8cfdf31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "634f86b4_d65583f2",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-26T06:03:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c60d7a6_b6103027",
+      "range": {
+        "startLine": 831,
+        "startChar": 57,
+        "endLine": 831,
+        "endChar": 66
+      },
+      "revId": "752f6f3a09e8c97fef7053712ed1490eb8cfdf31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88d235ea_fd9d80bb",
@@ -71,6 +131,24 @@
       "writtenOn": "2023-05-25T07:40:04Z",
       "side": 1,
       "message": "using reproxy?",
+      "revId": "752f6f3a09e8c97fef7053712ed1490eb8cfdf31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "def3d2a2_c814b26f",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-26T06:03:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88d235ea_fd9d80bb",
       "revId": "752f6f3a09e8c97fef7053712ed1490eb8cfdf31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +170,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2197d580_bb7d12ce",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-26T06:03:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbe38c58_e9a6bb5a",
+      "revId": "752f6f3a09e8c97fef7053712ed1490eb8cfdf31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af3c75d2_35b4b4ce",
@@ -105,6 +201,24 @@
       "writtenOn": "2023-05-25T07:40:04Z",
       "side": 1,
       "message": "using reproxy?",
+      "revId": "752f6f3a09e8c97fef7053712ed1490eb8cfdf31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1df02dfd_ffd597f6",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-26T06:03:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af3c75d2_35b4b4ce",
       "revId": "752f6f3a09e8c97fef7053712ed1490eb8cfdf31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -132,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3de0a2e0_3c194741",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-26T06:03:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9657769_9876b756",
+      "range": {
+        "startLine": 155,
+        "startChar": 1,
+        "endLine": 155,
+        "endChar": 8
+      },
+      "revId": "752f6f3a09e8c97fef7053712ed1490eb8cfdf31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e385bab9_2be7c589",
@@ -145,6 +283,24 @@
       "writtenOn": "2023-05-25T07:40:04Z",
       "side": 1,
       "message": "return error if reproxy config is not set in cmd?",
+      "revId": "752f6f3a09e8c97fef7053712ed1490eb8cfdf31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07426e03_da900cca",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-26T06:03:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e385bab9_2be7c589",
       "revId": "752f6f3a09e8c97fef7053712ed1490eb8cfdf31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
