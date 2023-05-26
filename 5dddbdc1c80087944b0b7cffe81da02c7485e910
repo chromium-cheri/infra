@@ -34,6 +34,24 @@
       "parentUuid": "6ef30d6b_d5d09008",
       "revId": "5dddbdc1c80087944b0b7cffe81da02c7485e910",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11b04b10_beb94bf2",
+        "filename": "go/src/infra/appengine/rubber-stamper/config/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2023-05-26T23:23:54Z",
+      "side": 1,
+      "message": "I\u0027ve added a few comments in the proto to clarify this. Basically,\n\n1) When a repository can be matched by both the exact match and regular expression, Rubber Stamper will use the result from the exact match.\n2) When there are multiple regular experssion matches, the first match, which is decided by their locations in the config, will be selected.\n\nDoes it make sense?",
+      "parentUuid": "0db5580a_3d756998",
+      "revId": "5dddbdc1c80087944b0b7cffe81da02c7485e910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
