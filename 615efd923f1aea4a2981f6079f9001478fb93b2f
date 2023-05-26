@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "542b36d7_cb15cf56",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/shell_escape_unix_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-26T06:47:14Z",
+      "side": 1,
+      "message": "yeah, but it is exactly same as https://github.com/ninja-build/ninja/blob/9a460a9e9b083fc32db7aa6697c8bc3366c524b8/src/util_test.cc#L371",
+      "parentUuid": "76e0b7a7_3d6a8081",
+      "range": {
+        "startLine": 22,
+        "startChar": 10,
+        "endLine": 22,
+        "endChar": 50
+      },
+      "revId": "615efd923f1aea4a2981f6079f9001478fb93b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87ddb2e1_f683f745",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b104e101_70f1bd1f",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/shell_escape_windows.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-26T06:47:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87ddb2e1_f683f745",
+      "range": {
+        "startLine": 11,
+        "startChar": 5,
+        "endLine": 11,
+        "endChar": 20
+      },
+      "revId": "615efd923f1aea4a2981f6079f9001478fb93b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b12f884_c61bdcef",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-05-26T06:45:26Z",
       "side": 1,
       "message": "same here",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 52
+      },
+      "revId": "615efd923f1aea4a2981f6079f9001478fb93b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e136b4b4_8b3a937a",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/shell_escape_windows_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-26T06:47:14Z",
+      "side": 1,
+      "message": "https://github.com/ninja-build/ninja/blob/9a460a9e9b083fc32db7aa6697c8bc3366c524b8/src/util_test.cc#L367",
+      "parentUuid": "8b12f884_c61bdcef",
       "range": {
         "startLine": 25,
         "startChar": 0,
