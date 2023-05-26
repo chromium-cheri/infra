@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b8d31fe_1716edb2",
+        "filename": "infra/tools/dockerbuild/README.wheels.md",
+        "patchSetId": 12
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-05-26T05:12:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9ee15a4_c6273c1e",
+      "revId": "1a60d88a7c88eea85bad848db7f5b52f59deba1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2b86e8f_d08f8693",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-05-26T05:04:13Z",
       "side": 1,
       "message": "Maybe emphasize the \"empty\" here need to be iterable, not \"None\". My understanding is the behaviour is totally different if it\u0027s set to None.",
+      "range": {
+        "startLine": 87,
+        "startChar": 22,
+        "endLine": 87,
+        "endChar": 47
+      },
+      "revId": "1a60d88a7c88eea85bad848db7f5b52f59deba1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e29e8f2_fa255ddc",
+        "filename": "infra/tools/dockerbuild/README.wheels.md",
+        "patchSetId": 12
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-05-26T05:12:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2b86e8f_d08f8693",
       "range": {
         "startLine": 87,
         "startChar": 22,
