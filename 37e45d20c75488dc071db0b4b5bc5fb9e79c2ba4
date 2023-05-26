@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "00f63440_ec84239f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-05-26T14:42:43Z",
+      "side": 1,
+      "message": "Design-wise, I would prefer to have a separate template: the contract is clear and we don\u0027t need to worry about regression when this runs on a drone (using podman) or VMLab (using docker). But I believe this means more boiler plate code in cros_test_runner, unfortunately.\n\nBehind a flag or env var sounds like a good compromise if we can make the contract clear.\n\nFor adding flags to this template, or adding a new template, you will need to change the proto first (example: https://crrev.com/c/4337987). And then use the flag/template after the dependency is resolved.\n\nIf we decide to do neither, please make sure this change won\u0027t cause issues to the VMLab flow: https://luci-milo.appspot.com/ui/search?q\u003dtest+runner+gce",
+      "parentUuid": "4e7455b1_a5dd6add",
+      "revId": "37e45d20c75488dc071db0b4b5bc5fb9e79c2ba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58fd25cd_e79c607c",
         "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template_cros_testexec.go",
         "patchSetId": 5
@@ -49,6 +67,30 @@
       "writtenOn": "2023-05-26T14:03:10Z",
       "side": 1,
       "message": "Ming I want to get your opinion, I created crrev.com/c/4559317 to modify the docker file but maybe it\u0027s better to just create the group directly and add chromeos test here in the startup command....originally I thought I could just change the group ID but it turns out even when the group is created and assigned to the user you still need to use newgrp or su to spawn a new shell for the changes to take effect so the benefit is not as big of moving some of the logic to the docker file.\n\nWDTY?",
+      "range": {
+        "startLine": 87,
+        "startChar": 25,
+        "endLine": 87,
+        "endChar": 60
+      },
+      "revId": "37e45d20c75488dc071db0b4b5bc5fb9e79c2ba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7438ee6_0ae904f4",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template_cros_testexec.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2023-05-26T14:42:43Z",
+      "side": 1,
+      "message": "I am fine doing it here. Especially in that this won\u0027t have version skew issue between the image and cros-tool-runner.\ncc dbeckett@google.com",
+      "parentUuid": "58fd25cd_e79c607c",
       "range": {
         "startLine": 87,
         "startChar": 25,
