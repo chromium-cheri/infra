@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "846f878c_60dc3670",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-05-26T02:25:52Z",
+      "side": 1,
+      "message": "Allen, can we modify this CL to extend the proto?",
+      "parentUuid": "d8eafde3_5ee4ba8e",
+      "revId": "598f479b64633f96c11e7fd4120146a5cc32f18a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "27b37585_fa726386",
         "filename": "go/src/infra/tools/result_adapter/tast.go",
         "patchSetId": 1
