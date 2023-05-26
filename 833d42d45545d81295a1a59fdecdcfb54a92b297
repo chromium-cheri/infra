@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "387d40e8_106df17b",
+        "filename": "go/src/infra/cmd/mallet/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-05-26T21:40:24Z",
+      "side": 1,
+      "message": "i think after you in env you do not need to clean just build as it will pick eveything and replace the build",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 3
+      },
+      "revId": "833d42d45545d81295a1a59fdecdcfb54a92b297",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4828f8d4_0097fb8d",
+        "filename": "go/src/infra/cmd/mallet/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-05-26T21:40:24Z",
+      "side": 1,
+      "message": "that is task specific\n\n\nMaybe something like `Running auto-repair from local code`",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 22,
+        "endChar": 17
+      },
+      "revId": "833d42d45545d81295a1a59fdecdcfb54a92b297",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "616e840c_ee8ea4ba",
+        "filename": "go/src/infra/cmd/mallet/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-05-26T21:40:24Z",
+      "side": 1,
+      "message": "That is change of receiving data as local data read is not supported yet.",
+      "range": {
+        "startLine": 25,
+        "startChar": 3,
+        "endLine": 25,
+        "endChar": 29
+      },
+      "revId": "833d42d45545d81295a1a59fdecdcfb54a92b297",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
