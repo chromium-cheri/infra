@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "eae4152b_480d9cf9",
+        "filename": "go/src/infra/appengine/test-resources/api/service.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-05-26T16:15:35Z",
+      "side": 1,
+      "message": "It\u0027s not though. I transform it into a regex to tokenize it on line client.go:117",
+      "parentUuid": "e972c60c_c1701650",
+      "range": {
+        "startLine": 100,
+        "startChar": 4,
+        "endLine": 101,
+        "endChar": 28
+      },
+      "revId": "82f8488a701f8d88b07245f2637d3c5e576b5326",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "eac8d1af_3ff7934f",
         "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/client.go",
         "patchSetId": 11
@@ -77,6 +101,30 @@
       "writtenOn": "2023-05-26T14:27:01Z",
       "side": 1,
       "message": "I get that we\u0027re trying to determine if we\u0027re at the last page, but why is the comparison between totalRows and PageSize + 1?",
+      "range": {
+        "startLine": 181,
+        "startChar": 2,
+        "endLine": 181,
+        "endChar": 50
+      },
+      "revId": "82f8488a701f8d88b07245f2637d3c5e576b5326",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12022ea7_0ea66dd2",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/client.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-05-26T16:15:35Z",
+      "side": 1,
+      "message": "TotalRows is how many rows we got back from bigquery and req.PageSize is how many the request asked for so I request that many plus 1. If that plus 1 comes back then we know there will be at least 1 more for the next request but if any less than that come back then we\u0027re at the end of the list",
+      "parentUuid": "cebbf681_abec646b",
       "range": {
         "startLine": 181,
         "startChar": 2,
