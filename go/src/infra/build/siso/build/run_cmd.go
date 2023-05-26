@@ -71,7 +71,9 @@ func (b *Builder) runCmd(ctx context.Context, step *Step, allowLocalFallback boo
 	if log.V(1) {
 		clog.Infof(ctx, "run %s [allow-localfallback=%t]", step.cmd.Desc, allowLocalFallback)
 	}
-	if step.cmd.Pure && len(step.cmd.Platform) > 0 && step.cmd.Platform["container-image"] != "" && b.remoteExec != nil {
+	isRemoteEligible := len(step.cmd.Platform) > 0 && step.cmd.Platform["container-image"] != ""
+	isREProxyEligible := len(step.cmd.REProxyConfig.Labels) > 0 && experiments.Enabled("use-reproxy", "enable use-reproxy")
+	if step.cmd.Pure && (isRemoteEligible || isREProxyEligible) && b.remoteExec != nil {
 		var err error
 		if experiments.Enabled("use-reproxy", "enable use-reproxy") {
 			err = b.runReproxy(ctx, step)
