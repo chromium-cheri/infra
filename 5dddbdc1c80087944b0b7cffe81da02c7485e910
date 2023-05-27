@@ -52,6 +52,24 @@
       "parentUuid": "0db5580a_3d756998",
       "revId": "5dddbdc1c80087944b0b7cffe81da02c7485e910",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a32a5a83_28366afe",
+        "filename": "go/src/infra/appengine/rubber-stamper/config/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2023-05-27T00:43:15Z",
+      "side": 1,
+      "message": "Yep - that makes sense!",
+      "parentUuid": "11b04b10_beb94bf2",
+      "revId": "5dddbdc1c80087944b0b7cffe81da02c7485e910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
