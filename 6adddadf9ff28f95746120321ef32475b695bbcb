@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3683e1e8_13cab437",
+        "filename": "go/src/infra/build/siso/build/buildconfig/star_cmd_actions.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-29T03:46:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b87ea2e_8a8c2f5f",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 83,
+        "endChar": 31
+      },
+      "revId": "6adddadf9ff28f95746120321ef32475b695bbcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29c859fd_2a3f2170",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-29T02:19:44Z",
       "side": 1,
       "message": "I wonder why this is not in L84-L89 block... \nIs it intended? e.g. make sure all processes didn\u0027t have error.",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 115,
+        "endChar": 35
+      },
+      "revId": "6adddadf9ff28f95746120321ef32475b695bbcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aba2667c_7b980e32",
+        "filename": "go/src/infra/build/siso/build/buildconfig/star_cmd_actions.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-05-29T03:46:05Z",
+      "side": 1,
+      "message": "Will defer to @ukai@google.com",
+      "parentUuid": "29c859fd_2a3f2170",
       "range": {
         "startLine": 115,
         "startChar": 2,
