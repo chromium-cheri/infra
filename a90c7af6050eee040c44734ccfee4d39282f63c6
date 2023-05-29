@@ -16,6 +16,23 @@
       "message": "Hi Brian,\n\nThis is the first 3pp package I\u0027m trying to build so I\u0027m not entirely sure I\u0027ve done this correctly. I looked at existing 3pp packages and did my best to create this. The end result is I want to have an MSI for each platform (renamed to openssh.msi), and has some type of version tag in CIPD we can reference from our puppet server.\n\nFrom CIPD it would look something like:\ninfra/3pp/tools/win32-openssh/windows-386 - openssh.msi\ninfra/3pp/tools/win32-openssh/windows-amd64 - openssh.msi\ninfra/3pp/tools/win32-openssh/windows-arm64 - openssh.msi\n\nFor the renaming of the file is that something I need to do in an install.sh?\n\nThanks, much appreciated.",
       "revId": "a90c7af6050eee040c44734ccfee4d39282f63c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c9483b9_d087c39f",
+        "filename": "3pp/win32-openssh/3pp.pb",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-05-29T03:12:51Z",
+      "side": 1,
+      "message": "An empty build {} field is shorthand for telling the recipe to run \u0027install.sh\u0027. However, I don\u0027t see install.sh in your CL, did you mean to include one?\n\nIn general, is it your goal to create a CIPD package with just the msi file inside, or to extract the msi file and create a CIPD package from the contents?",
+      "revId": "a90c7af6050eee040c44734ccfee4d39282f63c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
