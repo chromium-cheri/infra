@@ -52,6 +52,7 @@ const (
 	osxNamespaceDeprecationError = `[ERROR] The namespace "OSX" is deprecated. Prefer adding new Mac histograms to the "Mac" namespace.`
 	removedHistogramInfo         = `[INFO] The following histograms were removed without an obsoletion message: %s. You can add obsoletion messages by adding "OBSOLETE_HISTOGRAM[histogram name]=obsoletion message" tags in the CL description.`
 	obsoletionMessageError       = `[ERROR] An obsoletion message has been added to following histograms: %s, but they are not removed. Please double check if there're typos.`
+	allRemovedHistogramInfo      = `[INFO] The following histograms have been removed and obsoleted in this CL: %s.`
 )
 
 var (
@@ -104,7 +105,6 @@ type token struct {
 	VariantsName string `xml:"variants,attr"`
 }
 
-// variants contains info about a <variants>.
 type variants struct {
 	Name     string    `xml:"name,attr"`
 	Variants []variant `xml:"variant"`
@@ -154,7 +154,15 @@ const (
 	REMOVED
 )
 
-func analyzeHistogramFile(f io.Reader, filePath, prevDir string, filesChanged *diffsPerFile, singletonEnums stringset.Set, obsoletedHistograms map[string]bool) []*tricium.Data_Comment {
+type histogramStatus int
+
+const (
+	ADD histogramStatus = iota
+	UNCHANGE
+	REMOVE
+)
+
+func analyzeHistogramFile(f io.Reader, filePath, prevDir string, filesChanged *diffsPerFile, singletonEnums stringset.Set, obsoletedHistograms map[string]bool, histogramStatus map[string]histogramStatus, globalMessage bool) []*tricium.Data_Comment {
 	log.Printf("ANALYZING File: %s", filePath)
 	var allComments []*tricium.Data_Comment
 	// Analyze removed lines in file (if any).
@@ -168,7 +176,7 @@ func analyzeHistogramFile(f io.Reader, filePath, prevDir string, filesChanged *d
 	comments, newHistograms, newNamespaces, namespaceLineNums, newVariants := analyzeChangedLines(bufio.NewScanner(f), filePath, filesChanged.addedLines[filePath], singletonEnums, oldHistograms, ADDED)
 	allComments = append(allComments, comments...)
 	// Identify if any histograms were removed.
-	allComments = append(allComments, generateCommentsForRemovedHistograms(filePath, newHistograms, oldHistograms, newVariants, oldVariants, obsoletedHistograms)...)
+	allComments = append(allComments, generateCommentsForRemovedHistograms(filePath, newHistograms, oldHistograms, newVariants, oldVariants, obsoletedHistograms, histogramStatus, globalMessage)...)
 	// Identify if any new namespaces were added.
 	allComments = append(allComments, generateCommentsForAddedNamespaces(filePath, newNamespaces, oldNamespaces, namespaceLineNums)...)
 	return showAllComments(allComments)
@@ -577,12 +585,18 @@ func checkEnums(path string, hist *histogram, meta *metadata, singletonEnums str
 	return nil
 }
 
-func generateCommentsForRemovedHistograms(path string, newHistograms map[string]*histogram, oldHistograms map[string]*histogram, newVariants map[string]*variants, oldVariants map[string]*variants, obsoletedHistograms map[string]bool) []*tricium.Data_Comment {
+func generateCommentsForRemovedHistograms(path string, newHistograms map[string]*histogram, oldHistograms map[string]*histogram, newVariants map[string]*variants, oldVariants map[string]*variants, obsoletedHistograms map[string]bool, histogramStatus map[string]histogramStatus, globalMessage bool) []*tricium.Data_Comment {
 	var comments []*tricium.Data_Comment
 	var removedWithoutMessageHistograms []string
 	newHistogramNames := expandHistograms(newHistograms, newVariants)
 	oldHistogramNames := expandHistograms(oldHistograms, oldVariants)
 	allRemovedHistograms := oldHistogramNames.Difference(newHistogramNames).ToSlice()
+	allAddedHistograms := newHistogramNames.Difference(oldHistogramNames).ToSlice()
+	updateHistogramStatus(histogramStatus, allRemovedHistograms, REMOVE)
+	updateHistogramStatus(histogramStatus, allAddedHistograms, ADD)
+	if globalMessage {
+		return comments
+	}
 	for _, removedHistogram := range allRemovedHistograms {
 		if _, present := obsoletedHistograms[removedHistogram]; present {
 			delete(obsoletedHistograms, removedHistogram)
@@ -690,4 +704,14 @@ func checkDiscontinuity(hist *histogram) bool {
 		}
 	}
 	return false
+}
+
+func updateHistogramStatus(histogramStatus map[string]histogramStatus, hists []string, status histogramStatus) {
+	for _, hist := range hists {
+		if _, present := histogramStatus[hist]; present {
+			histogramStatus[hist] += (status - UNCHANGE)
+		} else {
+			histogramStatus[hist] = status
+		}
+	}
 }
