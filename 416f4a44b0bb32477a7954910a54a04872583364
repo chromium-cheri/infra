@@ -33,6 +33,23 @@
       "message": "Thanks YJ.",
       "revId": "416f4a44b0bb32477a7954910a54a04872583364",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62e951ed_7b563116",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-05-29T02:33:25Z",
+      "side": 1,
+      "message": "Hi suggested owners, this CL is to onboard human-motion-robot to infra. You can get more context from go/fleet-infra-hmr-support, and please feel free to ping me, @kalin, @echoyang 😊\n\n(Updated a patch rebased against latest change.)",
+      "revId": "416f4a44b0bb32477a7954910a54a04872583364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
