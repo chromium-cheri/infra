@@ -119,13 +119,12 @@ func TestSSHConnectionShouldFailWhenReachContextTimeout(t *testing.T) {
 		}
 	})
 
-	// Wait for ssh server bring up
-	time.Sleep(time.Second * 2)
-
-	// We set the context to Nanosecond for testing the context deadline
-	// We need a shorter context timeout to prevent the connection's success.
+	// We use expired context for testing the context deadline
 	ctx, cancel := context.WithTimeout(context.Background(), time.Nanosecond)
 	defer cancel()
+
+	// Wait for ssh server bring up
+	time.Sleep(time.Second * 2)
 
 	config := cssh.ClientConfig{
 		User: "fake_user",
