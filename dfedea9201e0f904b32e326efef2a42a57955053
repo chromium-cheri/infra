@@ -104,6 +104,24 @@
       "message": "This test seems flaky?\nhttps://logs.chromium.org/logs/infra/buildbucket/cr-buildbucket/8779805345077660193/+/u/infra_go_tests/stdout\n\nhttp://b/284783673",
       "revId": "dfedea9201e0f904b32e326efef2a42a57955053",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6202a1d_1f74cfaf",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/utils/connector/ssh_connector_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-05-29T03:28:47Z",
+      "side": 1,
+      "message": "Thank you, I made a CL for this\nhttps://chromium-review.googlesource.com/c/infra/infra/+/4569834",
+      "parentUuid": "ad40104d_28636f5a",
+      "revId": "dfedea9201e0f904b32e326efef2a42a57955053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
