@@ -33,6 +33,24 @@
       "message": "An empty build {} field is shorthand for telling the recipe to run \u0027install.sh\u0027. However, I don\u0027t see install.sh in your CL, did you mean to include one?\n\nIn general, is it your goal to create a CIPD package with just the msi file inside, or to extract the msi file and create a CIPD package from the contents?",
       "revId": "a90c7af6050eee040c44734ccfee4d39282f63c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6491b6e_8e60b88b",
+        "filename": "3pp/win32-openssh/3pp.pb",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1546477
+      },
+      "writtenOn": "2023-05-29T14:30:04Z",
+      "side": 1,
+      "message": "My goal is to create a CIPD package with just the MSI file inside, however I want to rename the MSI before it gets packaged up in CIPD. Is renaming the file something I can do with install.sh? My other comment has some more details of what I\u0027m trying to do. Thanks",
+      "parentUuid": "0c9483b9_d087c39f",
+      "revId": "a90c7af6050eee040c44734ccfee4d39282f63c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
