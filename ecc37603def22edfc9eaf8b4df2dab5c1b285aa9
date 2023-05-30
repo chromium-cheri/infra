@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d6df10e_fa916189",
+        "filename": "go/src/infra/appengine/rubber-stamper/config/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2023-05-30T18:20:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae324f31_89018879",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 5
+      },
+      "revId": "ecc37603def22edfc9eaf8b4df2dab5c1b285aa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0804ca2d_e781a843",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-27T00:43:15Z",
       "side": 1,
       "message": "nit: \"expression\"",
+      "range": {
+        "startLine": 46,
+        "startChar": 37,
+        "endLine": 46,
+        "endChar": 47
+      },
+      "revId": "ecc37603def22edfc9eaf8b4df2dab5c1b285aa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cad442c3_9275ec7e",
+        "filename": "go/src/infra/appengine/rubber-stamper/config/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2023-05-30T18:20:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0804ca2d_e781a843",
       "range": {
         "startLine": 46,
         "startChar": 37,
