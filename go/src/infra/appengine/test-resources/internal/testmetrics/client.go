@@ -149,16 +149,15 @@ WITH raw AS (
 		DATE(date) IN UNNEST(@dates)
 		AND component = @component
 	ORDER BY @sortType ` + sortDirection + `
-	LIMIT @page_size OFFSET @page
 )
-SELECT * FROM raw WHERE ARRAY_LENGTH(raw.variants) > 0 LIMIT @page_size OFFSET @page`
+SELECT * FROM raw WHERE ARRAY_LENGTH(raw.variants) > 0 LIMIT @page_size OFFSET @page_offset`
 
 	q := c.BqClient.Query(query)
 
 	q.Parameters = []bigquery.QueryParameter{
 		{Name: "dates", Value: dates},
 		{Name: "page_size", Value: req.PageSize + 1},
-		{Name: "page", Value: req.Page},
+		{Name: "page_offset", Value: req.PageOffset},
 		{Name: "sortType", Value: sortMetric},
 		{Name: "component", Value: req.Component},
 		{Name: "string_filter", Value: string_filter},

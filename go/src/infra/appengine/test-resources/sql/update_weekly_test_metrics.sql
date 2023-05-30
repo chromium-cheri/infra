@@ -5,10 +5,8 @@ USING (
       DATE_TRUNC(m.date, WEEK(SUNDAY)) date,
       m.test_id,
       ANY_VALUE(m.test_name) AS test_name,
-      ANY_VALUE(m.repo) AS repo,
+      m.repo AS repo,
       ANY_VALUE(m.file_name) AS file_name,
-      ANY_VALUE(m.`project`) AS `project`,
-      ANY_VALUE(m.bucket) AS bucket,
       ANY_VALUE(m.component) AS component,
       # Test level metrics
       SUM(m.num_runs) AS num_runs,
@@ -22,7 +20,7 @@ USING (
       -- The date range is inclusive so only go up to the Saturday
       DATE_TRUNC(DATE(@from_date), WEEK) AND
       DATE_ADD(DATE_TRUNC(DATE(@to_date), WEEK), INTERVAL 6 DAY)
-    GROUP BY DATE_TRUNC(m.date, WEEK(SUNDAY)), test_id
+    GROUP BY DATE_TRUNC(m.date, WEEK(SUNDAY)), test_id, repo
   )
 
   SELECT a.* EXCEPT (aggregate_variants),
