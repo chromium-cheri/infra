@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f78a2e9d_4a42d78c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-05-30T17:28:58Z",
+      "side": 1,
+      "message": "The cron job will be triggered only after notifying the ufs-announce group?",
+      "revId": "354e9775ca41b9be44fc774c99bebe6f4fa0a475",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
