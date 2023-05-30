@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "213f513b_2f4ac0b3",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/api/resources.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-30T21:30:37Z",
+      "side": 1,
+      "message": "It\u0027ll save us a lot of headache, because matching up and converting all these data structures is very error prone, as we\u0027re finding with the enums.",
+      "parentUuid": "ad52f90b_36aae868",
+      "revId": "5b2910d3bf41958c560456d64580c2ddabeecd4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "848411c1_86d159dc",
@@ -140,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4de1443a_e1fe0b2c",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-30T21:30:37Z",
+      "side": 1,
+      "message": "Yes, that\u0027s the idea. But it doesn\u0027t need to block this prototype from rolling out.",
+      "parentUuid": "ab3c7e9c_743128bc",
+      "revId": "5b2910d3bf41958c560456d64580c2ddabeecd4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b05e7e65_a69596ef",
@@ -171,6 +207,24 @@
       "side": 1,
       "message": "I think we do! Because the ENUMS are being sent back as ENUM \u003d {number} I think converting everything to string is the way to do the comparison.",
       "parentUuid": "b05e7e65_a69596ef",
+      "revId": "5b2910d3bf41958c560456d64580c2ddabeecd4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77fdc600_1f2dfdf6",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-30T21:30:37Z",
+      "side": 1,
+      "message": "Whether they\u0027re getting sent over as numbers or strings, should get cast to the enum type on receipt. And all logic after that should use the enum type.\n\nAlso not 100% sure what you mean by ENUM \u003d {number}",
+      "parentUuid": "c136716d_31f74de5",
       "revId": "5b2910d3bf41958c560456d64580c2ddabeecd4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

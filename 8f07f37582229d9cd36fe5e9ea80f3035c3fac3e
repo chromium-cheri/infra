@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c645146_4878691d",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-30T21:30:37Z",
+      "side": 1,
+      "message": "```suggestion\n      const metricType: MetricType \u003d metric.metricType\n      switch (metricType) {\n```\nAnd then we can undo all the changes to the types in this switch.\n\nWe should also add a default case and error loudly if it\u0027s none of these.",
+      "revId": "8f07f37582229d9cd36fe5e9ea80f3035c3fac3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d79157fb_78c7910c",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-30T21:30:37Z",
+      "side": 1,
+      "message": "Why was this added? Maybe you mean `if coresCount !\u003d\u003d 0` to avoid a division by 0?",
+      "revId": "8f07f37582229d9cd36fe5e9ea80f3035c3fac3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3053d82_8ac45cd9",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-30T21:30:37Z",
+      "side": 1,
+      "message": "Same as above.",
+      "revId": "8f07f37582229d9cd36fe5e9ea80f3035c3fac3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8e31497_5039c74b",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/utils/formatUtils.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-30T21:30:37Z",
+      "side": 1,
+      "message": "s/time/seconds/\nStandard format is `time: number`",
+      "revId": "8f07f37582229d9cd36fe5e9ea80f3035c3fac3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "903e7ae0_02759b8e",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/utils/formatUtils.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-30T21:30:37Z",
+      "side": 1,
+      "message": "This function would be simpler and easier to read if we did\n```\nconst seconds \u003d ...\nconst minutes \u003d ...\nconst hours \u003d ...\n```\nat the top. Then add in some template literals to construct the final strings and :chefskiss:",
+      "revId": "8f07f37582229d9cd36fe5e9ea80f3035c3fac3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
