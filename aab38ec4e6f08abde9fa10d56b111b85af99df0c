@@ -16,6 +16,24 @@
       "message": "taking again with the latest patchset",
       "revId": "aab38ec4e6f08abde9fa10d56b111b85af99df0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b14d9b99_5edcde26",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-30T13:58:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "744f4f2b_2cae15bf",
+      "revId": "aab38ec4e6f08abde9fa10d56b111b85af99df0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
