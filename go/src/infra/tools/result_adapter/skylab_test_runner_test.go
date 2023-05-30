@@ -142,6 +142,7 @@ func TestSkylabTestRunnerConversions(t *testing.T) {
 					SummaryHtml: "<pre>test failure</pre>",
 					FailureReason: &pb.FailureReason{
 						PrimaryErrorMessage: "test failure",
+						ErrorMessages:       []string{"test failure"},
 					},
 					Tags: []*pb.StringPair{
 						pbutil.StringPair(executionOrderTag, "3"),
@@ -155,6 +156,7 @@ func TestSkylabTestRunnerConversions(t *testing.T) {
 					SummaryHtml: "<pre>test error</pre>",
 					FailureReason: &pb.FailureReason{
 						PrimaryErrorMessage: "test error",
+						ErrorMessages:       []string{"test error"},
 					},
 					StartTime: timestamppb.New(parseTime("2021-07-26T18:53:33.983328614Z")),
 					Duration:  &duration.Duration{Seconds: 4},
@@ -170,6 +172,7 @@ func TestSkylabTestRunnerConversions(t *testing.T) {
 					SummaryHtml: "<pre>test abort</pre>",
 					FailureReason: &pb.FailureReason{
 						PrimaryErrorMessage: "test abort",
+						ErrorMessages:       []string{"test abort"},
 					},
 					StartTime: timestamppb.New(parseTime("2021-07-26T18:53:33.983328614Z")),
 					Duration:  &duration.Duration{Seconds: 4},
@@ -241,6 +244,7 @@ func TestSkylabTestRunnerConversions(t *testing.T) {
 					SummaryHtml: "<pre>test failure</pre>",
 					FailureReason: &pb.FailureReason{
 						PrimaryErrorMessage: "test failure",
+						ErrorMessages:       []string{"test failure"},
 					},
 					Tags: []*pb.StringPair{
 						pbutil.StringPair(executionOrderTag, "3"),
@@ -255,6 +259,7 @@ func TestSkylabTestRunnerConversions(t *testing.T) {
 					SummaryHtml: "<pre>test error</pre>",
 					FailureReason: &pb.FailureReason{
 						PrimaryErrorMessage: "test error",
+						ErrorMessages:       []string{"test error"},
 					},
 					StartTime: timestamppb.New(parseTime("2021-07-26T18:53:33.983328614Z")),
 					Duration:  &duration.Duration{Seconds: 4},
@@ -280,6 +285,7 @@ func TestSkylabTestRunnerConversions(t *testing.T) {
 					SummaryHtml: "<pre>test abort</pre>",
 					FailureReason: &pb.FailureReason{
 						PrimaryErrorMessage: "test abort",
+						ErrorMessages:       []string{"test abort"},
 					},
 					StartTime: timestamppb.New(parseTime("2021-07-26T18:53:33.983328614Z")),
 					Duration:  &duration.Duration{Seconds: 4},

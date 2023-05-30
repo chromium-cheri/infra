@@ -107,7 +107,10 @@ func fromGTestJsonStatus(s string, failed bool) (status pb.TestStatus, expected 
 func (r *GTestJsonResults) convertTestResult(ctx context.Context, buf *bytes.Buffer, testID string, result *GTestJsonTestSuite) (*sinkpb.TestResult, error) {
 	var failure *pb.FailureReason
 	if len(result.Failures) > 0 {
-		failure = &pb.FailureReason{PrimaryErrorMessage: result.Failures[0].Failure}
+		failure = &pb.FailureReason{
+			PrimaryErrorMessage: result.Failures[0].Failure,
+			ErrorMessages:       []string{result.Failures[0].Failure},
+		}
 	}
 	status, expected, err := fromGTestJsonStatus(result.Result, failure != nil)
 	if err != nil {

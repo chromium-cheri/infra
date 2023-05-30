@@ -68,8 +68,11 @@ func (r *CrosTestResult) ToProtos(ctx context.Context) ([]*sinkpb.TestResult, er
 		}
 
 		if testCaseResult.GetReason() != "" {
+			reason := truncateString(
+				testCaseResult.GetReason(), maxPrimaryErrorBytes)
 			tr.FailureReason = &pb.FailureReason{
-				PrimaryErrorMessage: truncateString(testCaseResult.GetReason(), maxPrimaryErrorBytes),
+				PrimaryErrorMessage: reason,
+				ErrorMessages:       []string{reason},
 			}
 		}
 

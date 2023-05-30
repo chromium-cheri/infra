@@ -167,6 +167,7 @@ func TestCrosTestResultConversions(t *testing.T) {
 					Status:   pb.TestStatus_FAIL,
 					FailureReason: &pb.FailureReason{
 						PrimaryErrorMessage: "Test failed",
+						ErrorMessages:       []string{"Test failed"},
 					},
 					StartTime: timestamppb.New(parseTime("2022-09-07T18:53:34.983328614Z")),
 					Duration:  &duration.Duration{Seconds: 120, Nanos: 100000000},
@@ -207,6 +208,8 @@ func TestCrosTestResultConversions(t *testing.T) {
 					Status:   pb.TestStatus_SKIP,
 					FailureReason: &pb.FailureReason{
 						PrimaryErrorMessage: "Test was skipped expectedly",
+						ErrorMessages: []string{
+							"Test was skipped expectedly"},
 					},
 					StartTime: timestamppb.New(parseTime("2022-09-07T18:53:33.983328614Z")),
 					Duration:  &duration.Duration{Seconds: 60},
@@ -217,6 +220,7 @@ func TestCrosTestResultConversions(t *testing.T) {
 					Status:   pb.TestStatus_SKIP,
 					FailureReason: &pb.FailureReason{
 						PrimaryErrorMessage: "Test has not run yet",
+						ErrorMessages:       []string{"Test has not run yet"},
 					},
 					StartTime: timestamppb.New(parseTime("2022-09-07T18:53:34.983328614Z")),
 					Duration:  &duration.Duration{Seconds: 120, Nanos: 100000000},
