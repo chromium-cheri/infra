@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2597654_7feb7c0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2023-05-30T23:58:13Z",
+      "side": 1,
+      "message": "Currently blocked due to no builder capacity for `Mac ARM64 wheel builder` and `Mac wheel builder`. Filed b/285045982 for that.",
+      "revId": "cc814add753dc959d6c1404c02cd35b89a36be15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
