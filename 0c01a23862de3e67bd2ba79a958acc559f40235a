@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "459cfb6a_60d73808",
+        "filename": "go/src/infra/build/siso/scandeps/fsview.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-30T08:35:36Z",
+      "side": 1,
+      "message": "directory entries.",
+      "parentUuid": "ad9cdfcd_8b646214",
+      "range": {
+        "startLine": 45,
+        "startChar": 11,
+        "endLine": 45,
+        "endChar": 18
+      },
+      "revId": "0c01a23862de3e67bd2ba79a958acc559f40235a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30eab8c2_67aa0d91",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-30T08:31:36Z",
       "side": 1,
       "message": "Could you elaborate more?",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 15
+      },
+      "revId": "0c01a23862de3e67bd2ba79a958acc559f40235a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6bf1e05_f75e0b77",
+        "filename": "go/src/infra/build/siso/scandeps/fsview.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-30T08:35:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30eab8c2_67aa0d91",
       "range": {
         "startLine": 51,
         "startChar": 4,
