@@ -61,7 +61,7 @@ func (ex *CtrExecutor) startAsyncCommandExecution(
 	cmd *commands.CtrServiceStartAsyncCmd) error {
 
 	var err error
-	step, ctx := build.StartStep(ctx, "Ctr service start")
+	step, _ := build.StartStep(ctx, "Ctr service start")
 	defer func() { step.End(err) }()
 
 	err = ex.StartAsync(ctx)
