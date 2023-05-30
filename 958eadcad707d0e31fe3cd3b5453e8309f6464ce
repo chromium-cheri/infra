@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "64ff396a_1edfa8e6",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/ctr_executor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1551423
+      },
+      "writtenOn": "2023-05-30T17:49:58Z",
+      "side": 1,
+      "message": "Is there a better alternative you have in mind?",
+      "parentUuid": "6bcb24b7_eeb69459",
+      "range": {
+        "startLine": 64,
+        "startChar": 7,
+        "endLine": 64,
+        "endChar": 9
+      },
+      "revId": "958eadcad707d0e31fe3cd3b5453e8309f6464ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "16c120f6_86f925c5",
         "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/tools/crostoolrunner/cros_tool_runner.go",
         "patchSetId": 1
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "Correct, per my previous comment, since it didn\u0027t seem important and it was a somewhat experimental/specific change I just spec\u0027d it an environment variable, but we can switch.",
       "parentUuid": "3916ea46_0d6a254f",
+      "range": {
+        "startLine": 361,
+        "startChar": 0,
+        "endLine": 361,
+        "endChar": 37
+      },
+      "revId": "958eadcad707d0e31fe3cd3b5453e8309f6464ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eddb0b0_dc548bfa",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/tools/crostoolrunner/cros_tool_runner.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1551423
+      },
+      "writtenOn": "2023-05-30T17:49:58Z",
+      "side": 1,
+      "message": "Ok can update this",
+      "parentUuid": "4944bc2f_1b2b897f",
       "range": {
         "startLine": 361,
         "startChar": 0,
