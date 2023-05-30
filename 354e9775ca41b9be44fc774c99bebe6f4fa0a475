@@ -16,6 +16,24 @@
       "message": "The cron job will be triggered only after notifying the ufs-announce group?",
       "revId": "354e9775ca41b9be44fc774c99bebe6f4fa0a475",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45d09285_e35d5611",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-05-30T17:33:55Z",
+      "side": 1,
+      "message": "yes, we plan to send a notification to ufs-announce group for every indexer we run. here is the notification for Machine: https://groups.google.com/a/google.com/g/ufs-announce/c/28qzs2OsI-c",
+      "parentUuid": "f78a2e9d_4a42d78c",
+      "revId": "354e9775ca41b9be44fc774c99bebe6f4fa0a475",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
