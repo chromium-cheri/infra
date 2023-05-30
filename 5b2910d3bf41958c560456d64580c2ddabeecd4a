@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "564c1a39_63db000f",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/api/resources.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-05-30T21:32:02Z",
+      "side": 1,
+      "message": "It\u0027ll also help back end changes not break the front end, as the tests can be based on the proto types. Of course, I don\u0027t want to delay the prototype release though.",
+      "parentUuid": "213f513b_2f4ac0b3",
+      "revId": "5b2910d3bf41958c560456d64580c2ddabeecd4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "848411c1_86d159dc",
