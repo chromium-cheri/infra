@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 
 import { fireEvent, render } from '@testing-library/react';
-import { MetricType, TestMetricsArray, TestVariantData } from '../../api/resources';
+import { TestMetricsArray, TestVariantData } from '../../api/resources';
 import MockMetrics from '../../utils/MockMetrics.json';
 import ResourcesRow, { AggregatedMetrics, aggregateMetrics } from './ResourcesRow';
 
@@ -11,51 +11,51 @@ const mockMetricsWithData: Map<string, TestMetricsArray> =
   new Map<string, TestMetricsArray>(
       Object.entries(
           {
-            '01-02-2012': {
+            '2012-01-02': {
               'data': [
                 {
-                  metric_type: MetricType.NUM_RUNS,
-                  metric_value: 2,
+                  metricType: 'NUM_RUNS',
+                  metricValue: 2,
                 },
                 {
-                  metric_type: MetricType.AVG_CORES,
-                  metric_value: 2,
+                  metricType: 'NUM_FAILURES',
+                  metricValue: 2,
                 },
                 {
-                  metric_type: MetricType.AVG_RUNTIME,
-                  metric_value: 2,
+                  metricType: 'AVG_RUNTIME',
+                  metricValue: 2,
                 },
                 {
-                  metric_type: MetricType.NUM_FAILURES,
-                  metric_value: 2,
+                  metricType: 'TOTAL_RUNTIME',
+                  metricValue: 2,
                 },
                 {
-                  metric_type: MetricType.TOTAL_RUNTIME,
-                  metric_value: 2,
+                  metricType: 'AVG_CORES',
+                  metricValue: 2,
                 },
               ],
             },
-            '01-03-2012': {
+            '2012-01-03': {
               'data': [
                 {
-                  metric_type: MetricType.NUM_RUNS,
-                  metric_value: 4,
+                  metricType: 'NUM_RUNS',
+                  metricValue: 4,
                 },
                 {
-                  metric_type: MetricType.AVG_CORES,
-                  metric_value: 4,
+                  metricType: 'NUM_FAILURES',
+                  metricValue: 4,
                 },
                 {
-                  metric_type: MetricType.AVG_RUNTIME,
-                  metric_value: 20,
+                  metricType: 'AVG_RUNTIME',
+                  metricValue: 20,
                 },
                 {
-                  metric_type: MetricType.NUM_FAILURES,
-                  metric_value: 2,
+                  metricType: 'TOTAL_RUNTIME',
+                  metricValue: 2,
                 },
                 {
-                  metric_type: MetricType.TOTAL_RUNTIME,
-                  metric_value: 2,
+                  metricType: 'AVG_CORES',
+                  metricValue: 2,
                 },
               ],
             },
@@ -64,9 +64,9 @@ const mockMetricsWithData: Map<string, TestMetricsArray> =
   );
 
 const aggregatedResults: AggregatedMetrics = {
-  avgCores: 3,
+  avgCores: 2,
   avgRuntime: 11,
-  numFailures: 4,
+  numFailures: 6,
   numRuns: 6,
   totalRuntime: 4,
 };
@@ -80,9 +80,9 @@ const mockVariant: TestVariantData[] = [
 ];
 
 const testDateMetricData = {
-  test_id: MockMetrics[0].test_id,
-  test_name: MockMetrics[0].test_name,
-  file_name: MockMetrics[0].file_name,
+  testId: MockMetrics[0].test_id,
+  testName: MockMetrics[0].test_name,
+  fileName: MockMetrics[0].file_name,
   metrics: mockMetricsWithData,
   variants: mockVariant,
 };
