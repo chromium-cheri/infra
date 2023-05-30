@@ -98,6 +98,8 @@ USING (
   SELECT
     v.date,
     v.test_id,
+    v.project,
+    v.bucket,
     ANY_VALUE(v.test_name) AS test_name,
     IFNULL(ANY_VALUE(v.repo), "Unknown") AS repo,
     IFNULL(ANY_VALUE(v.file_name), "Unknown") AS file_name,
@@ -112,6 +114,8 @@ USING (
     SUM(total_runtime) AS total_runtime,
     ARRAY_AGG(STRUCT(
       v.variant_hash AS variant_hash,
+      v.project AS project,
+      v.bucket AS bucket,
       v.target_platform AS target_platform,
       v.builder AS builder,
       v.test_suite AS test_suite,
