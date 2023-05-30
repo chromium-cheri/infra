@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cf96971_7a2609c4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-30T04:18:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76f05780_f07c5a35",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 2
+      },
+      "revId": "8904e8a589606bdcb10e3fee2fba2a9f86389021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "accf4825_90163eb4",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f37c7bf_b335294d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-30T04:18:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "accf4825_90163eb4",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 4
+      },
+      "revId": "8904e8a589606bdcb10e3fee2fba2a9f86389021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56e4e606_47de92d6",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-05-26T02:52:15Z",
       "side": 1,
       "message": "To?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 2
+      },
+      "revId": "8904e8a589606bdcb10e3fee2fba2a9f86389021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e6c1fab_1f7e0330",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-30T04:18:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56e4e606_47de92d6",
       "range": {
         "startLine": 13,
         "startChar": 0,
@@ -163,6 +235,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4919e501_326459fa",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-30T04:18:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b65b9201_0007c1fc",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 41
+      },
+      "revId": "8904e8a589606bdcb10e3fee2fba2a9f86389021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b6eebf9_ab2a7cc6",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-30T04:18:28Z",
+      "side": 1,
+      "message": "I feel like it\u0027s something like signal.Nofity or fsnotify, so prefer Nofity here.",
+      "parentUuid": "c8f5a77a_10be6f64",
+      "range": {
+        "startLine": 95,
+        "startChar": 19,
+        "endLine": 95,
+        "endChar": 25
+      },
+      "revId": "8904e8a589606bdcb10e3fee2fba2a9f86389021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4a7977c_f7a4e46f",
@@ -176,6 +296,30 @@
       "writtenOn": "2023-05-26T03:49:11Z",
       "side": 1,
       "message": "Shall we extract `hfs.directory.store()` as a method, and send notifications inside it?",
+      "range": {
+        "startLine": 324,
+        "startChar": 1,
+        "endLine": 324,
+        "endChar": 45
+      },
+      "revId": "8904e8a589606bdcb10e3fee2fba2a9f86389021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "477b8a0d_c04e240b",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-30T04:18:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4a7977c_f7a4e46f",
       "range": {
         "startLine": 324,
         "startChar": 1,
@@ -209,6 +353,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "189ec31d_0688610e",
+        "filename": "go/src/infra/build/siso/scandeps/fs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-30T04:18:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c8cc4dd_63317c8c",
+      "range": {
+        "startLine": 46,
+        "startChar": 24,
+        "endLine": 46,
+        "endChar": 30
+      },
+      "revId": "8904e8a589606bdcb10e3fee2fba2a9f86389021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fb57899_09d9461d",
@@ -222,6 +390,30 @@
       "writtenOn": "2023-05-26T04:03:43Z",
       "side": 1,
       "message": "Why does this look up by base filename, rather than fname? \nBut, Delete is done by fname?",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 0
+      },
+      "revId": "8904e8a589606bdcb10e3fee2fba2a9f86389021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f58786c_8bf00ee3",
+        "filename": "go/src/infra/build/siso/scandeps/fs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-30T04:18:28Z",
+      "side": 1,
+      "message": "fsys.files is map of basename to map of fullname to *scanresult.\n\nso lookup fsys.files by basename and get sync.Map and delete fullname in the sync.Map.",
+      "parentUuid": "5fb57899_09d9461d",
       "range": {
         "startLine": 54,
         "startChar": 2,
