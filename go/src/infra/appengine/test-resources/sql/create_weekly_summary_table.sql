@@ -16,6 +16,8 @@ CREATE OR REPLACE TABLE %s.test_results.weekly_test_metrics (
   # Variants breakdown
   variant_summaries ARRAY<STRUCT<
     variant_hash STRING,
+    project STRING,
+    bucket STRING,
     target_platform STRING,
     builder STRING,
     test_suite STRING,
