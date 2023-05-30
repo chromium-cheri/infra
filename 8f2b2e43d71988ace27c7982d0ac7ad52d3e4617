@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bed59b16_28bdadad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-05-30T16:41:42Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "8f2b2e43d71988ace27c7982d0ac7ad52d3e4617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dfef739_81d4d874",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-05-30T16:41:42Z",
+      "side": 1,
+      "message": "nit: please add description.",
+      "revId": "8f2b2e43d71988ace27c7982d0ac7ad52d3e4617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
