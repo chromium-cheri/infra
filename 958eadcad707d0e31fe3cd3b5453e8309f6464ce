@@ -213,6 +213,30 @@
       },
       "revId": "958eadcad707d0e31fe3cd3b5453e8309f6464ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2986b8f_8bfa7aeb",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/tools/crostoolrunner/cros_tool_runner.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1551423
+      },
+      "writtenOn": "2023-05-30T22:43:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5eddb0b0_dc548bfa",
+      "range": {
+        "startLine": 361,
+        "startChar": 0,
+        "endLine": 361,
+        "endChar": 37
+      },
+      "revId": "958eadcad707d0e31fe3cd3b5453e8309f6464ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
