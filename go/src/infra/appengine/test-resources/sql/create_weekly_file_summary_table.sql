@@ -1,5 +1,6 @@
 CREATE OR REPLACE TABLE %s.test_results.weekly_file_metrics (
-  date DATE,
+  `date` DATE,
+  repo STRING,
   component STRING,
   node_name STRING,
   is_file BOOL,

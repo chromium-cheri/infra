@@ -9,8 +9,9 @@ AS r"""
 MERGE INTO %s.test_results.weekly_file_metrics AS T
 USING (
   SELECT
-    DATE_TRUNC(date, WEEK(SUNDAY)) AS date,
+    DATE_TRUNC(date, WEEK(SUNDAY)) AS `date`,
     component,
+    repo,
     node_name,
     ANY_VALUE(is_file) AS is_file,
     SUM(num_runs) AS num_runs,
@@ -20,7 +21,7 @@ USING (
     SUM(total_runtime) AS total_runtime,
     dedupe(ARRAY_CONCAT_AGG(file_names)) AS file_names,
   FROM %s.test_results.file_metrics
-  WHERE date BETWEEN
+  WHERE `date` BETWEEN
     -- The date range is inclusive so only go up to the Saturday
     DATE_TRUNC(DATE(@from_date), WEEK) AND
     DATE_ADD(DATE_TRUNC(DATE(@to_date), WEEK), INTERVAL 6 DAY)
@@ -30,6 +31,7 @@ ON
   T.date = S.date
   AND T.component = S.component
   AND T.node_name = S.node_name
+  AND T.repo = S.repo
 WHEN MATCHED THEN
   UPDATE SET
     num_runs = S.num_runs,
