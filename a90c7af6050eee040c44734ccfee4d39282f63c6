@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1605d26f_565ac729",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-05-30T03:16:37Z",
+      "side": 1,
+      "message": "Whoops, I missed these questions.\n\nYes, you can write a very simple install.sh to do the rename. It would look something like this:\n\n```\nset -e\nset -x\nset -o pipefail\n\nPREFIX\u003d\"$1\"\n\ncp *.msi $PREFIX/openssh.msi\n```",
+      "parentUuid": "b9e63a7b_0ef26e60",
+      "revId": "a90c7af6050eee040c44734ccfee4d39282f63c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0c9483b9_d087c39f",
         "filename": "3pp/win32-openssh/3pp.pb",
         "patchSetId": 2
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "My goal is to create a CIPD package with just the MSI file inside, however I want to rename the MSI before it gets packaged up in CIPD. Is renaming the file something I can do with install.sh? My other comment has some more details of what I\u0027m trying to do. Thanks",
       "parentUuid": "0c9483b9_d087c39f",
+      "revId": "a90c7af6050eee040c44734ccfee4d39282f63c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7197caa6_fae95acb",
+        "filename": "3pp/win32-openssh/3pp.pb",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-05-30T03:16:37Z",
+      "side": 1,
+      "message": "(resolved)",
+      "parentUuid": "e6491b6e_8e60b88b",
       "revId": "a90c7af6050eee040c44734ccfee4d39282f63c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
