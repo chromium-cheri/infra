@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8380b24_a6f0f36a",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-05-30T06:48:51Z",
+      "side": 1,
+      "message": "hashfs?",
+      "range": {
+        "startLine": 96,
+        "startChar": 21,
+        "endLine": 96,
+        "endChar": 26
+      },
+      "revId": "77deffb4017d5e6d5e7f97d99a67690bcad7007c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fa58181_9bb1ebc1",
+        "filename": "go/src/infra/build/siso/scandeps/fs.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-05-30T06:48:51Z",
+      "side": 1,
+      "message": "import this in second block?",
+      "revId": "77deffb4017d5e6d5e7f97d99a67690bcad7007c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
