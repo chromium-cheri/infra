@@ -16,6 +16,23 @@
       "message": "Waiting for release new cache to Satlab.",
       "revId": "946e3ca2f52d02270f3f03bde6eead6963efc7ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65b47bc6_249297ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-05-30T22:03:22Z",
+      "side": 1,
+      "message": "Satlab cache server landed and we can merge the change.",
+      "revId": "946e3ca2f52d02270f3f03bde6eead6963efc7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
