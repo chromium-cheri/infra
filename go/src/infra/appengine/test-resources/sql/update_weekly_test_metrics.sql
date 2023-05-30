@@ -31,6 +31,8 @@ USING (
         SELECT
           STRUCT(
             v.variant_hash AS variant_hash,
+            ANY_VALUE(v.project) AS project,
+            ANY_VALUE(v.bucket) AS bucket,
             ANY_VALUE(v.target_platform) AS target_platform,
             ANY_VALUE(v.builder) AS builder,
             ANY_VALUE(v.test_suite) AS test_suite,
