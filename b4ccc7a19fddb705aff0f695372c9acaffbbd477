@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1583f122_e59c009e",
+        "filename": "go/src/infra/cros/cmd/try/try/chromiumos_sdk.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-05-30T19:20:29Z",
+      "side": 1,
+      "message": "a mouthful!",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 21
+      },
+      "revId": "b4ccc7a19fddb705aff0f695372c9acaffbbd477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6582df18_344df047",
+        "filename": "go/src/infra/cros/cmd/try/try/chromiumos_sdk_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-05-30T19:20:29Z",
+      "side": 1,
+      "message": "do we care to add an end-to-end test as we do for the other endpoints (I think firmware didn\u0027t have one originally, got broke, and now has one)?",
+      "revId": "b4ccc7a19fddb705aff0f695372c9acaffbbd477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
