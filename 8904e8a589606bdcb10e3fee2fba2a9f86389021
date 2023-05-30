@@ -422,6 +422,54 @@
       },
       "revId": "8904e8a589606bdcb10e3fee2fba2a9f86389021",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "038939bd_40c4fe66",
+        "filename": "go/src/infra/build/siso/scandeps/fs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-30T06:51:41Z",
+      "side": 1,
+      "message": "Oh, I see!",
+      "parentUuid": "5f58786c_8bf00ee3",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 0
+      },
+      "revId": "8904e8a589606bdcb10e3fee2fba2a9f86389021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c4d0add_374ba512",
+        "filename": "go/src/infra/build/siso/scandeps/fs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-05-30T06:51:41Z",
+      "side": 1,
+      "message": "Oh, I see! \nThen, can `fsys` have a method something like `fsys.deleteFile` to encapsulate the sharding logic?\n\nSame comment for `fsys.dirs`.",
+      "parentUuid": "5f58786c_8bf00ee3",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 0
+      },
+      "revId": "8904e8a589606bdcb10e3fee2fba2a9f86389021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
