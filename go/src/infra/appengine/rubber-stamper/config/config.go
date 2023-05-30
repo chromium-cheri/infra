@@ -45,9 +45,12 @@ func SetTestConfig(ctx context.Context, cfg *Config) error {
 // RepoRegexpConfig lists, where the given repository's name should be matched
 // with the RepoRegexpConfig's Key.
 //
+<<<<<<< HEAD
 // When there are multiple matches, the first match, which is decided by their
 // locations in the config, will be selected.
 //
+=======
+>>>>>>> 4524965fdb ([rubber-stamper] Add RepoRegexpConfig field in config.)
 // Returns a RepoConfig (the RepoRegexpConfig's Value) when a match is found.
 // Otherwise, return nil.
 func RetrieveRepoRegexpConfig(ctx context.Context, repo string, rrcfgs []*HostConfig_RepoRegexpConfigPair) *RepoConfig {
