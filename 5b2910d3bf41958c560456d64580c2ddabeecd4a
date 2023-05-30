@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad52f90b_36aae868",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/api/resources.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-30T18:42:35Z",
+      "side": 1,
+      "message": "Ah dang generating gRPC with protoc is such a good idea haha. We should\u0027ve probably done this from the beginning. I think I want to pop out all the features first but I\u0027ll talk to Gary and Struan to see if we want to make this change first.",
+      "parentUuid": "a8ff3428_fcadc0d1",
+      "revId": "5b2910d3bf41958c560456d64580c2ddabeecd4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "848411c1_86d159dc",
         "filename": "go/src/infra/appengine/test-resources/frontend/src/api/resources.ts",
         "patchSetId": 5
@@ -65,6 +83,24 @@
       "writtenOn": "2023-05-25T21:23:27Z",
       "side": 1,
       "message": "This will also change with a proper grpc client provided by a TS grpc proto plugin.\n\nIt\u0027ll generate functions you can call for each api endpoint.",
+      "revId": "5b2910d3bf41958c560456d64580c2ddabeecd4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b31e58a9_bcd90921",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/api/resources.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-30T18:42:35Z",
+      "side": 1,
+      "message": "Same comment as above.",
+      "parentUuid": "848411c1_86d159dc",
       "revId": "5b2910d3bf41958c560456d64580c2ddabeecd4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +124,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab3c7e9c_743128bc",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-30T18:42:35Z",
+      "side": 1,
+      "message": "I wasn\u0027t too clear on what that screen shot means. Do you mean to have a debug console on the front end showcasing all the errors?",
+      "parentUuid": "3e9cacdb_5c082b39",
+      "revId": "5b2910d3bf41958c560456d64580c2ddabeecd4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b05e7e65_a69596ef",
         "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
         "patchSetId": 5
@@ -99,6 +153,24 @@
       "writtenOn": "2023-05-25T21:23:27Z",
       "side": 1,
       "message": "We shouldn\u0027t have to change this, right?",
+      "revId": "5b2910d3bf41958c560456d64580c2ddabeecd4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c136716d_31f74de5",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-30T18:42:35Z",
+      "side": 1,
+      "message": "I think we do! Because the ENUMS are being sent back as ENUM \u003d {number} I think converting everything to string is the way to do the comparison.",
+      "parentUuid": "b05e7e65_a69596ef",
       "revId": "5b2910d3bf41958c560456d64580c2ddabeecd4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +192,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b5d8eb5_d3b8cfdf",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-30T18:42:35Z",
+      "side": 1,
+      "message": "Good catch! I checked this and it looks like the front end aggregation of date periods and taking the average is correct. The backend is using a SUM call rather than an AVG call in the SQL and a change was posted so this should be updated on the next revision",
+      "parentUuid": "6397f9ac_dc3dd1bc",
+      "revId": "5b2910d3bf41958c560456d64580c2ddabeecd4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a421dfa3_46bf3303",
@@ -133,6 +223,24 @@
       "writtenOn": "2023-05-25T21:23:27Z",
       "side": 1,
       "message": "We should say it in minutes if hours \u003c 1, and hours otherwise. And then ~1 decimal of precision. Easier on the eyes.",
+      "revId": "5b2910d3bf41958c560456d64580c2ddabeecd4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a8d976a_5cbfadd4",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-05-30T18:42:35Z",
+      "side": 1,
+      "message": "Updated this to be easier on the eyes. Anything below a min will surface as seconds and anything less than an hr will show mins + secs and then finally, an hours + mins display will be added for anything above an hr.",
+      "parentUuid": "a421dfa3_46bf3303",
       "revId": "5b2910d3bf41958c560456d64580c2ddabeecd4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
