@@ -8,8 +8,12 @@ import (
 	"io"
 	"io/fs"
 	"path"
+	"path/filepath"
 	"regexp"
 
+	"infra/libs/cipkg_new/base/generators"
+
+	"github.com/spf13/afero"
 	"google.golang.org/protobuf/encoding/prototext"
 )
 
@@ -23,8 +27,9 @@ type PackageDef struct {
 	// 2. We should always use a package's full name for referencing.
 	packageName string
 
-	Spec *Spec
-	Dir  fs.FS
+	Spec      *Spec
+	Dir       string
+	Generator generators.Generator
 }
 
 var validDerivationNameChar = regexp.MustCompile("^([0-9])|[^a-zA-Z0-9_]")
@@ -69,8 +74,8 @@ func (p *PackageDef) CIPDPath(prefix, host string) string {
 	return u
 }
 
-func LoadPackageDef(name string, dir fs.FS) (*PackageDef, error) {
-	f, err := dir.Open("3pp.pb")
+func LoadPackageDef(afs afero.Fs, dir, name string) (*PackageDef, error) {
+	f, err := afs.Open(filepath.Join(dir, "3pp.pb"))
 	if err != nil {
 		return nil, fmt.Errorf("failed to open 3pp spec: %w", err)
 	}
@@ -91,8 +96,8 @@ func LoadPackageDef(name string, dir fs.FS) (*PackageDef, error) {
 	}, nil
 }
 
-func FindPackageDefs(dir fs.FS) (defs []*PackageDef, err error) {
-	err = fs.WalkDir(dir, ".", func(fpath string, d fs.DirEntry, err error) error {
+func FindPackageDefs(afs afero.Fs, root string) (defs []*PackageDef, err error) {
+	err = fs.WalkDir(afero.NewIOFS(afs), filepath.ToSlash(root), func(fpath string, d fs.DirEntry, err error) error {
 		if err != nil {
 			return err
 		}
@@ -114,11 +119,7 @@ func FindPackageDefs(dir fs.FS) (defs []*PackageDef, err error) {
 			return fmt.Errorf("invalid package: %s", fpath)
 		}
 
-		pkgDir, err := fs.Sub(dir, pkgPath)
-		if err != nil {
-			return err
-		}
-		def, err := LoadPackageDef(name, pkgDir)
+		def, err := LoadPackageDef(afs, filepath.FromSlash(pkgPath), name)
 		if err != nil {
 			return fmt.Errorf("failed to load %s: %w", fpath, err)
 		}
