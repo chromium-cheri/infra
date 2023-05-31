@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f147809_6c977d90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-05-31T22:55:01Z",
+      "side": 1,
+      "message": "led for an infra: https://ci.chromium.org/ui/p/infra-internal/builders/prod.shadow/infra-packager-linux-64/3/overview\nfor an internal: https://ci.chromium.org/ui/p/infra-internal/builders/prod.shadow/infra-internal-packager-linux-64/2/overview\n\nIIUC, should continue to work as is when triggered by infra_superproject. nothing in this recipe is based on some change\u0027s repo or the LUCI project of the build. Just parsing builder names which we will not change.\n\nimpact of merging this before merging a change to poll infra_superproject is packages will be triggered when there are new commits in infra or internal, but the resulting build will still be using w/e is merged in infra_superproject. \nmight result in building packages tagged with the same infra_superproject revision. Assuming this is fine?\nplanning to merge closely with this anyways:\nhttps://chrome-internal-review.googlesource.com/c/infra/infra_internal/+/5997417",
+      "revId": "08eb401e00ef5960c6917384fa47998e803c6eda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
