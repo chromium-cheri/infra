@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c46339c9_3b73c9fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-05-31T06:02:49Z",
+      "side": 1,
+      "message": "Mac try-job is blocked by the revert https://chrome-internal-review.googlesource.com/c/infra/puppet/+/5978398\n\nSkip try-job since this is a high priority request and it has passed the try-jobn on universal wheel builder.",
+      "revId": "7e70d854e96eaf5cd5cd8b3c8655f7ec3eb95006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
