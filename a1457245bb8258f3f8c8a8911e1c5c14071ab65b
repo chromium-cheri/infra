@@ -33,6 +33,24 @@
       "message": "`go test convert_test.go` shows:\n\n```\n...\n          \"hangout_app\",\n        - \"hotwording\",\n          \"hmr_state:WORKING\",\n        + \"hotwording\",\n          \"huddly\",\n...\n```\n\nI think line 234 and 235 need to swap, seems that they are alphabetically sorted.\n\nWhile this one fails the `TestRevertSpecial` test actually passed, but may consider sorting them too!",
       "revId": "a1457245bb8258f3f8c8a8911e1c5c14071ab65b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8608ecb_a1a4b082",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/convert_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-05-31T09:14:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb828e62_348d2c36",
+      "revId": "a1457245bb8258f3f8c8a8911e1c5c14071ab65b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
