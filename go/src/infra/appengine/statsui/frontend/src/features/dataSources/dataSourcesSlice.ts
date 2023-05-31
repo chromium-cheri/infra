@@ -256,6 +256,27 @@ const initialState: DataSourcesState = populateMaps({
           color: colorGradient(MetricOptionColorType.DeltaAbsolute, 10 * 60, {
             emptyValue: 0,
           }),
+          {
+            name: 'P50 Total Suite Runtime',
+            unit: Unit.Duration,
+            hasSubsections: true,
+            description: `P50 total runtime test suites. This is the total
+            swarming time used on a builder suite combination including
+            overhead`,
+            color: colorGradient(MetricOptionColorType.DeltaAbsolute, 5 * 60, {
+              emptyValue: 0,
+            }),
+          },
+          {
+            name: 'P90 Total Suite Runtime',
+            unit: Unit.Duration,
+            hasSubsections: true,
+            description: `P90 total runtime test suites. This is the total
+            swarming time used on a builder suite combination including
+            overhead`,
+            color: colorGradient(MetricOptionColorType.DeltaAbsolute, 10 * 60, {
+              emptyValue: 0,
+            }),
         },
       ],
       periods: [
