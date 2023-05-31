@@ -561,7 +561,7 @@ func UpdateAssetMeta(ctx context.Context, meta *ufspb.DutMeta) error {
 		return nil
 	}
 	f := func(ctx context.Context) error {
-		machine, err := registration.GetMachine(ctx, meta.GetChromeosDeviceId())
+		machine, err := registration.GetMachineACL(ctx, meta.GetChromeosDeviceId())
 		if err != nil {
 			return err
 		}
