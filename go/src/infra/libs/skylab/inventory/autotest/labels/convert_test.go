@@ -91,6 +91,7 @@ peripherals: {
   audio_cable: true
   router_802_11ax: true
   working_bluetooth_btpeer: 3
+  hmr_state: 1
 }
 os_type: 2
 model: "modelval"
@@ -231,6 +232,7 @@ var fullLabels = []string{
 	"graphics:graphicsval",
 	"hangout_app",
 	"hotwording",
+	"hmr_state:WORKING",
 	"huddly",
 	"hw_video_acc_enc_vp9",
 	"hw_video_acc_enc_vp9_2",
@@ -693,6 +695,7 @@ peripherals: {
   audio_cable: true
   router_802_11ax: true
   working_bluetooth_btpeer: 3
+  hmr_state: 1
 }
 os_type: 2
 model: "modelval"
@@ -833,6 +836,7 @@ var fullLabelsSpecial = []string{
 	"graphics:graphicsval",
 	"hangout_app",
 	"hotwording",
+	"hmr_state:WORKING",
 	"huddly",
 	"hw_video_acc_enc_vp9",
 	"hw_video_acc_enc_vp9_2",
