@@ -283,7 +283,8 @@ func addMachineHelper(ctx context.Context, asset *ufspb.Asset) error {
 //
 // This should be run inside a transaction.
 func updateMachineHelper(ctx context.Context, asset *ufspb.Asset) error {
-	// Get the existing machine.
+	// Get the existing machine. Intentially dont use GetMachineACL here to
+	// avoid creating new machines/assets erroneously.
 	machine, err := registration.GetMachine(ctx, asset.GetName())
 	if err != nil {
 		if util.IsNotFoundError(err) {
@@ -324,6 +325,8 @@ func updateMachineHelper(ctx context.Context, asset *ufspb.Asset) error {
 // This should be run inside a transaction.
 func deleteMachineHelper(ctx context.Context, id string) error {
 	hc := GetMachineHistoryClient(&ufspb.Machine{Name: id})
+	// intentially dont use GetMachineACL here to avoid silently failing to
+	// delete machines.
 	machine, err := registration.GetMachine(ctx, id)
 	if err != nil {
 		if status.Code(err) == codes.NotFound {
@@ -561,7 +564,7 @@ func UpdateAssetMeta(ctx context.Context, meta *ufspb.DutMeta) error {
 		return nil
 	}
 	f := func(ctx context.Context) error {
-		machine, err := registration.GetMachine(ctx, meta.GetChromeosDeviceId())
+		machine, err := registration.GetMachineACL(ctx, meta.GetChromeosDeviceId())
 		if err != nil {
 			return err
 		}
