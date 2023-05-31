@@ -33,6 +33,24 @@
       "message": "nit: please add description.",
       "revId": "8f2b2e43d71988ace27c7982d0ac7ad52d3e4617",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2789252_e0b4665c",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-05-31T04:31:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dfef739_81d4d874",
+      "revId": "8f2b2e43d71988ace27c7982d0ac7ad52d3e4617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
