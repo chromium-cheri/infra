@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00c17199_f69bf1c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-05-31T23:16:05Z",
+      "side": 1,
+      "message": "+anhdle, there will be some drone images changes later for this, but all backward compatible wrt satlab",
+      "revId": "d62af408279abc72705d5c6a23d98a2238dc129c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7df5d89b_5905c2f0",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-05-31T23:16:05Z",
+      "side": 1,
+      "message": "Not migrated because GOOGLE_APPLICATION_CREDENTIALS is standard.",
+      "revId": "d62af408279abc72705d5c6a23d98a2238dc129c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1417d98e_541214ca",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-05-31T23:16:05Z",
+      "side": 1,
+      "message": "Other options to be migrated in separate CLs for ease of review, this CL sets up the template for how this is going to work.",
+      "revId": "d62af408279abc72705d5c6a23d98a2238dc129c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
