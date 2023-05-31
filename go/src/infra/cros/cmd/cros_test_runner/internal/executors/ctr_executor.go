@@ -61,7 +61,10 @@ func (ex *CtrExecutor) startAsyncCommandExecution(
 	cmd *commands.CtrServiceStartAsyncCmd) error {
 
 	var err error
-	step, ctx := build.StartStep(ctx, "Ctr service start")
+	// We don't use the context returned by StartStep when calling StartAsync below because
+	// when this function returns step.End will be called which cancels that context, causing
+	// the async operation to be killed before it is complete
+	step, _ := build.StartStep(ctx, "Ctr service start")
 	defer func() { step.End(err) }()
 
 	err = ex.StartAsync(ctx)
