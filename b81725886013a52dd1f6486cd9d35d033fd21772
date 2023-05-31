@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b319aeed_18573846",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-05-31T21:00:50Z",
+      "side": 1,
+      "message": "LGTM % one comment about documentation",
+      "revId": "b81725886013a52dd1f6486cd9d35d033fd21772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57a916b6_6811106b",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-05-31T21:00:50Z",
+      "side": 1,
+      "message": "originally I wanted to do this, but I wanted to clone the exec.Cmd to prevent unexpected mutation. unfortunately, it\u0027s somewhat annoying to clone an exec.Cmd. could have a builder type, I guess? anyway for now I think this is fine, we should just document that this mutates cmd.",
+      "range": {
+        "startLine": 308,
+        "startChar": 20,
+        "endLine": 308,
+        "endChar": 31
+      },
+      "revId": "b81725886013a52dd1f6486cd9d35d033fd21772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
