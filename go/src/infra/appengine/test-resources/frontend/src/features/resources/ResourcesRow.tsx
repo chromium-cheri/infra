@@ -4,6 +4,7 @@
 import { useState } from 'react';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import { Button, TableCell, TableRow } from '@mui/material';
+import { formatTime } from '../../utils/formatUtils';
 import { TestDateMetricData, MetricType, TestMetricsArray } from '../../api/resources';
 import styles from './ResourcesRow.module.css';
 import VariantRow from './VariantRow';
@@ -22,33 +23,47 @@ export function aggregateMetrics(metric : Map<string, TestMetricsArray>) : Aggre
   let avgRuntime = 0;
   let totalRuntime = 0;
   let avgCores = 0;
-  let runTimeCount = 0;
   let coresCount = 0;
+  let runTimeCount = 0;
   metric.forEach((data) => {
     data.data.forEach((metric) => {
-      switch (metric.metric_type) {
-        case MetricType.NUM_RUNS:
-          numRuns += metric.metric_value;
-          break;
+      // Skip if there is no data present or if there is no value returned
+      if (Object.keys(metric).length === 0 || metric.metricValue === undefined) {
+        return;
+      }
+      const metricType: MetricType = metric.metricType;
+      // The data returns the an object with no metricType but metricValue
+      // So we have to add this weird check here.
+      if (metric.metricType === undefined || metricType === MetricType.NUM_RUNS) {
+        numRuns += metric.metricValue;
+        return;
+      }
+      switch (metricType) {
         case MetricType.NUM_FAILURES:
-          numFailures += metric.metric_value;
+          numFailures += metric.metricValue;
           break;
         case MetricType.AVG_RUNTIME:
-          avgRuntime += metric.metric_value;
+          avgRuntime += metric.metricValue;
           runTimeCount ++;
           break;
         case MetricType.TOTAL_RUNTIME:
-          totalRuntime += metric.metric_value;
+          totalRuntime += metric.metricValue;
           break;
         case MetricType.AVG_CORES:
-          avgCores += metric.metric_value;
+          avgCores += metric.metricValue;
           coresCount ++;
           break;
+        default:
+          throw new Error('No metric type found for data - ' + String(metricType));
       }
     });
   });
-  avgRuntime = avgRuntime / runTimeCount;
-  avgCores = avgCores / coresCount;
+  if (coresCount !== 0) {
+    avgCores = avgCores / coresCount;
+  }
+  if (runTimeCount !== 0) {
+    avgRuntime = avgRuntime / runTimeCount;
+  }
   return {
     numRuns: numRuns,
     numFailures: numFailures,
@@ -60,48 +75,44 @@ export function aggregateMetrics(metric : Map<string, TestMetricsArray>) : Aggre
 
 function ResourcesRow(testDateMetricData : TestDateMetricData) {
   const [isOpen, setIsOpen] = useState(false);
-  const aggregatedMetrics: AggregatedMetrics = aggregateMetrics(testDateMetricData.metrics);
+  const aggregatedMetrics: AggregatedMetrics = aggregateMetrics(new Map(Object.entries(testDateMetricData.metrics)));
   const rotate = isOpen ? 'rotate(0deg)' : 'rotate(270deg)';
   return (
     <>
       <TableRow
-        className={styles.slimRows}
         data-testid="tableRowTest"
-        key={testDateMetricData.test_id}
+        key={testDateMetricData.testId}
+        className={styles.tableRow}
       >
         <>
-          <TableCell component="th" scope="row" className={styles.noPadding}>
+          <TableCell component="th" scope="row" className={styles.titleCell}>
             {
             testDateMetricData.variants.length != 0 ? (
               <Button
                 data-testid="clickButton"
                 onClick={() => setIsOpen(!isOpen)}
-                className={styles.noPadding}
                 style={{ transform: rotate }}
+                className={styles.btn}
               >
                 <ArrowDropDownIcon></ArrowDropDownIcon>
               </Button>
             ) : null
             }
-            {testDateMetricData.test_name}
+            {testDateMetricData.testName}
           </TableCell>
           <TableCell align="right"></TableCell>
           <TableCell align="right">{aggregatedMetrics.numRuns}</TableCell>
           <TableCell align="right">{aggregatedMetrics.numFailures}</TableCell>
-          <TableCell align="right">{aggregatedMetrics.avgRuntime}s</TableCell>
-          <TableCell align="right">{aggregatedMetrics.totalRuntime}s</TableCell>
-          <TableCell align="right">{aggregatedMetrics.avgCores}</TableCell>
+          <TableCell align="right">{formatTime(aggregatedMetrics.avgRuntime)}</TableCell>
+          <TableCell align="right">{formatTime(aggregatedMetrics.totalRuntime)}</TableCell>
+          <TableCell align="right">{aggregatedMetrics.avgCores.toFixed(1)}</TableCell>
         </>
       </TableRow>
       {
         isOpen ? (
         testDateMetricData.variants.map((variant, idx) =>
-          <TableRow
-            key={idx}
-            data-testid="variantRowTest"
-          >
-            <VariantRow {...variant}/>
-          </TableRow>) ) : null
+          <VariantRow {...{ variant: variant, tableKey: idx }} key={idx}/>,
+        ) ) : null
       }
     </>
   );
