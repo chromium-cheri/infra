@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3337d33_18c73aba",
+        "filename": "appengine/monorail/redirect/redirect_utils.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-06-01T18:08:01Z",
+      "side": 1,
+      "message": "I think right now we can just want to support the builtIn query. (which probably be the most used one). For customized one, let add later if needed and it will be base on each project probably.",
+      "parentUuid": "842f527c_e0c0313a",
+      "range": {
+        "startLine": 56,
+        "startChar": 26,
+        "endLine": 56,
+        "endChar": 41
+      },
+      "revId": "c3bc25a45b42af2461369a1278ad9df8d7ae64f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b987df2_53dd7dd8",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-01T08:29:57Z",
       "side": 1,
       "message": "optional: don\u0027t abbreviate Condition\n\nhttps://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/CodingGuidelines/Articles/APIAbbreviations.html",
+      "range": {
+        "startLine": 68,
+        "startChar": 11,
+        "endLine": 68,
+        "endChar": 27
+      },
+      "revId": "c3bc25a45b42af2461369a1278ad9df8d7ae64f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8735d79_a6c66526",
+        "filename": "appengine/monorail/redirect/redirect_utils.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-06-01T18:08:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b987df2_53dd7dd8",
       "range": {
         "startLine": 68,
         "startChar": 11,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef7d65bc_9b2f952d",
+        "filename": "appengine/monorail/redirect/redirect_utils.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-06-01T18:08:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e638b92_14f726bf",
+      "range": {
+        "startLine": 75,
+        "startChar": 5,
+        "endLine": 75,
+        "endChar": 10
+      },
+      "revId": "c3bc25a45b42af2461369a1278ad9df8d7ae64f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a2676dd_be853cd3",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-06-01T08:29:57Z",
       "side": 1,
       "message": "optional: A return type of `Optional[Tuple[str, str]]` is slightly more correct than `Tuple[Optional[str], Optional[str]]`, since there\u0027s no case in which `key` or `value` is `None` but other is not `None`.",
+      "range": {
+        "startLine": 84,
+        "startChar": 11,
+        "endLine": 84,
+        "endChar": 21
+      },
+      "revId": "c3bc25a45b42af2461369a1278ad9df8d7ae64f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "943a893d_5f69024b",
+        "filename": "appengine/monorail/redirect/redirect_utils.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-06-01T18:08:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a2676dd_be853cd3",
       "range": {
         "startLine": 84,
         "startChar": 11,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aadfb693_2506cebb",
+        "filename": "appengine/monorail/redirect/redirect_utils.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-06-01T18:08:01Z",
+      "side": 1,
+      "message": "prefer to put all the condition value check together since there will be the case where key is not either in the DB or in the valid set. so there will always be Optional[str] for key.",
+      "parentUuid": "c8feb04a_783971e7",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 0
+      },
+      "revId": "c3bc25a45b42af2461369a1278ad9df8d7ae64f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42ef764c_58326abe",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-06-01T08:29:57Z",
       "side": 1,
       "message": "`None, None` to match the other return statements",
+      "range": {
+        "startLine": 109,
+        "startChar": 65,
+        "endLine": 109,
+        "endChar": 69
+      },
+      "revId": "c3bc25a45b42af2461369a1278ad9df8d7ae64f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b2e4825_0914a8c2",
+        "filename": "appengine/monorail/redirect/redirect_utils.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-06-01T18:08:01Z",
+      "side": 1,
+      "message": "this `None` is for value only...the return will be `new_key, None`.",
+      "parentUuid": "42ef764c_58326abe",
       "range": {
         "startLine": 109,
         "startChar": 65,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b829c145_7a4aca52",
+        "filename": "appengine/monorail/redirect/redirect_utils.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-06-01T18:08:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3210d2b_a9246e60",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 7
+      },
+      "revId": "c3bc25a45b42af2461369a1278ad9df8d7ae64f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f16ca63_07a0265c",
@@ -179,6 +347,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f4fea3e_cbc092a2",
+        "filename": "appengine/monorail/redirect/redirectcustomevalue.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-06-01T18:08:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f16ca63_07a0265c",
+      "revId": "c3bc25a45b42af2461369a1278ad9df8d7ae64f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "262a6d98_9e926fa7",
@@ -192,6 +378,30 @@
       "writtenOn": "2023-06-01T08:29:57Z",
       "side": 1,
       "message": "Custom",
+      "range": {
+        "startLine": 8,
+        "startChar": 14,
+        "endLine": 8,
+        "endChar": 21
+      },
+      "revId": "c3bc25a45b42af2461369a1278ad9df8d7ae64f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7dc9162_c61166d4",
+        "filename": "appengine/monorail/redirect/redirectcustomevalue.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-06-01T18:08:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "262a6d98_9e926fa7",
       "range": {
         "startLine": 8,
         "startChar": 14,
@@ -225,6 +435,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7103113e_581fcc27",
+        "filename": "appengine/monorail/redirect/redirectcustomevalue.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-06-01T18:08:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edc070f6_99d57763",
+      "range": {
+        "startLine": 17,
+        "startChar": 24,
+        "endLine": 17,
+        "endChar": 28
+      },
+      "revId": "c3bc25a45b42af2461369a1278ad9df8d7ae64f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0a57fb0_0518abba",
@@ -238,6 +472,30 @@
       "writtenOn": "2023-06-01T08:29:57Z",
       "side": 1,
       "message": "multiple",
+      "range": {
+        "startLine": 18,
+        "startChar": 48,
+        "endLine": 18,
+        "endChar": 53
+      },
+      "revId": "c3bc25a45b42af2461369a1278ad9df8d7ae64f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "778702f4_7854cd7d",
+        "filename": "appengine/monorail/redirect/redirectcustomevalue.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-06-01T18:08:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0a57fb0_0518abba",
       "range": {
         "startLine": 18,
         "startChar": 48,
