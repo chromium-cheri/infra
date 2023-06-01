@@ -6,14 +6,13 @@ package build
 
 import (
 	"fmt"
+	"infra/build/siso/ui"
 	"os"
 	"sort"
 	"strings"
 	"sync"
 
 	log "github.com/golang/glog"
-
-	"infra/build/siso/ui"
 )
 
 // experiment id -> hint for the experiment (to check more details).
