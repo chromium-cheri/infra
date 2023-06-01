@@ -46,6 +46,30 @@
       },
       "revId": "f7ed32bc704b723d3dc4b30c53b7f2bd8be412f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cb02223_dfc3279f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-01T06:45:06Z",
+      "side": 1,
+      "message": "Ah, I see.",
+      "parentUuid": "a9264ef0_b925e79b",
+      "range": {
+        "startLine": 9,
+        "startChar": 25,
+        "endLine": 9,
+        "endChar": 38
+      },
+      "revId": "f7ed32bc704b723d3dc4b30c53b7f2bd8be412f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
