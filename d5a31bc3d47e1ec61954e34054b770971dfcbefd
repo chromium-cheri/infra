@@ -16,6 +16,23 @@
       "message": "Just holding off the review of this one until we settle the schema in https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4573485",
       "revId": "d5a31bc3d47e1ec61954e34054b770971dfcbefd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65d0ed21_58754497",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-06-01T07:13:08Z",
+      "side": 1,
+      "message": "Defer this CL until the dependent CL is reviewed and approved: https://crrev.com/c/4573485",
+      "revId": "d5a31bc3d47e1ec61954e34054b770971dfcbefd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
