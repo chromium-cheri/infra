@@ -22,6 +22,30 @@
       },
       "revId": "3887e9599d8abf45bd346e58b088d76ff7bce56c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e61aa69_c9ea4108",
+        "filename": "go/src/infra/cmd/drone-agent/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2023-06-01T17:26:36Z",
+      "side": 1,
+      "message": "I guess in this case default values will be used. I agree with Bryan. Malformed or missing configs should be critical errors preserving service from start. Such errors should be easily discoverable. Otherwise, we can end up with running misconfigured services (who reads logs on daily basis).",
+      "parentUuid": "ba0bb625_d4891679",
+      "range": {
+        "startLine": 44,
+        "startChar": 3,
+        "endLine": 45,
+        "endChar": 21
+      },
+      "revId": "3887e9599d8abf45bd346e58b088d76ff7bce56c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
