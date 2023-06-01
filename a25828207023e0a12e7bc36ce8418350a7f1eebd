@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe646bb1_444c615e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-01T07:18:20Z",
+      "side": 1,
+      "message": "lgtm with minor things",
+      "revId": "a25828207023e0a12e7bc36ce8418350a7f1eebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc32b93b_c3b8dea5",
+        "filename": "appengine/monorail/redirect/redirect_utils.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-01T07:18:20Z",
+      "side": 1,
+      "message": "type annotations",
+      "revId": "a25828207023e0a12e7bc36ce8418350a7f1eebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cda489f_aebd1c1e",
+        "filename": "appengine/monorail/redirect/redirect_utils.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-01T07:18:20Z",
+      "side": 1,
+      "message": "optional: maybe a loop to reduce redundancy",
+      "revId": "a25828207023e0a12e7bc36ce8418350a7f1eebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dff39c0_49bd0383",
+        "filename": "appengine/monorail/redirect/test/redirect_utils_test.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-01T07:18:20Z",
+      "side": 1,
+      "message": "style guide: \"Use import statements for packages and modules only, not for individual classes or functions.\"",
+      "revId": "a25828207023e0a12e7bc36ce8418350a7f1eebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08073124_0dbd4e19",
+        "filename": "appengine/monorail/redirect/test/redirect_utils_test.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-01T07:18:20Z",
+      "side": 1,
+      "message": "To get 100% line coverage, we need to cover the contents of every if statement. Maybe the easiest way is to have a test with no params and a test with every param.",
+      "revId": "a25828207023e0a12e7bc36ce8418350a7f1eebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
