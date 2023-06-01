@@ -247,6 +247,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72ddb96b_0370ade4",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-06-01T17:02:17Z",
+      "side": 1,
+      "message": "Fixed. I had to add a fix where I do `as unknown as MetricType`.",
+      "parentUuid": "77fdc600_1f2dfdf6",
+      "revId": "5b2910d3bf41958c560456d64580c2ddabeecd4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6397f9ac_dc3dd1bc",
