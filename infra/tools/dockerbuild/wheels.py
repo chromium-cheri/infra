@@ -752,6 +752,12 @@ SPECS.update({
             pyversions=['py2', 'py3'],
         ),
         SourceOrPrebuilt(
+            'ptvsd',
+            '4.3.2',
+            packaged=(),
+            pyversions=['py3'],
+        ),
+        SourceOrPrebuilt(
             'pyahocorasick',
             '1.4.1',
             packaged=(),
@@ -785,6 +791,12 @@ SPECS.update({
             '3.10.1',
             packaged=(),
             only_plat=['manylinux-x64-py3.8', 'manylinux-x64-py3.11'],
+            pyversions=['py3'],
+        ),
+        SourceOrPrebuilt(
+            'pydevd-pycharm',
+            '232.6734.4',
+            packaged=(),
             pyversions=['py3'],
         ),
         SourceOrPrebuilt(
