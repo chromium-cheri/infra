@@ -11,19 +11,36 @@ import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
 import { useContext, useEffect } from 'react';
 import MetricContext from '../../context/MetricContext';
-import { fetchTestDateMetricData } from '../../api/resources';
-import ComponentRow from './ResourcesRow';
+import { MetricType, Period, SortType, fetchTestMetrics } from '../../api/resources';
+import ResourceRow from './ResourcesRow';
 
 function ResourcesTable() {
   const metricsCtx = useContext(MetricContext);
+  // todo(rgw) This will be updated to use dynamic variables once we
+  // implement filters, pagination and component changes
   useEffect(() => {
-    fetchTestDateMetricData().then((fetchedMetric) => {
-      metricsCtx?.setMetrics(fetchedMetric);
+    fetchTestMetrics({
+      'component': 'Blink',
+      'period': Period.DAY,
+      'dates': ['2023-05-30'],
+      'metrics': [
+        MetricType.NUM_RUNS,
+        MetricType.AVG_RUNTIME,
+        MetricType.TOTAL_RUNTIME,
+        MetricType.NUM_FAILURES,
+        // MetricType.AVG_CORES,
+      ],
+      'page_offset': 1,
+      'page_size': 5,
+      'sort': { metric: SortType.SORT_NAME, ascending: true },
+    }).then((resp) => {
+      metricsCtx?.setMetrics(resp);
+      console.error(resp);
     });
   }, [JSON.stringify(metricsCtx)]);
   return (
     <TableContainer component={Paper}>
-      <Table sx={{ minWidth: 650 }} aria-label="simple table">
+      <Table sx={{ minWidth: 650 }} size="small" aria-label="simple table">
         <TableHead>
           <TableRow>
             <TableCell>Test</TableCell>
@@ -35,10 +52,10 @@ function ResourcesTable() {
             <TableCell align="right">Avg Cores</TableCell>
           </TableRow>
         </TableHead>
-        {metricsCtx?.testDateMetricData ?
+        {metricsCtx?.testMetricsResponse?.tests ?
         <TableBody>
-          {metricsCtx.testDateMetricData.map((row) => (
-            <ComponentRow key={row.test_id} {...row}/>
+          {metricsCtx.testMetricsResponse.tests.map((row) => (
+            <ResourceRow key={row.testId} {...row}/>
           ))}
         </TableBody> : null
         }
