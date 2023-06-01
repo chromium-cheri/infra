@@ -22,6 +22,30 @@
       },
       "revId": "f7ed32bc704b723d3dc4b30c53b7f2bd8be412f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9264ef0_b925e79b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-01T06:42:58Z",
+      "side": 1,
+      "message": "no?\n\nby calling filepath.Dir again and again, it will end with \"/\" on linux, but not on windows.",
+      "parentUuid": "5452397c_6cdc54b9",
+      "range": {
+        "startLine": 9,
+        "startChar": 25,
+        "endLine": 9,
+        "endChar": 38
+      },
+      "revId": "f7ed32bc704b723d3dc4b30c53b7f2bd8be412f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
