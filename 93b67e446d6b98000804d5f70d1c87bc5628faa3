@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c07da746_0f7176a1",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/test_state_change.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-01T20:35:20Z",
+      "side": 1,
+      "message": "made it private so no need to description.",
+      "parentUuid": "a89016e2_3691ed40",
+      "revId": "93b67e446d6b98000804d5f70d1c87bc5628faa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79bc651c_b8566f06",
@@ -71,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5007325c_84e89bad",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/test_state_change.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-01T20:35:20Z",
+      "side": 1,
+      "message": "resolved offline.",
+      "parentUuid": "79bc651c_b8566f06",
+      "revId": "93b67e446d6b98000804d5f70d1c87bc5628faa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d416b295_f21b0552",
@@ -84,6 +120,30 @@
       "writtenOn": "2023-06-01T20:28:23Z",
       "side": 1,
       "message": "Consider: \"state does not match any known state\".",
+      "range": {
+        "startLine": 74,
+        "startChar": 24,
+        "endLine": 74,
+        "endChar": 74
+      },
+      "revId": "93b67e446d6b98000804d5f70d1c87bc5628faa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55d8944c_80a8f349",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/test_state_change.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-01T20:35:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d416b295_f21b0552",
       "range": {
         "startLine": 74,
         "startChar": 24,
