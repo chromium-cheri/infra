@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56e3b665_a2c4a4c1",
+        "filename": "go/src/infra/cros/cmd/try/try/chromiumos_sdk.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2023-06-01T22:47:57Z",
+      "side": 1,
+      "message": "Agreed! It\u0027s a lot. I avoided calling it bare \"sdkRun\", because it looks like we might have other SDKs in the future (ex. firmwareSDK). We could\u0027ve done crosSDKRun, but I preferred consistency over concision.",
+      "parentUuid": "1583f122_e59c009e",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 21
+      },
+      "revId": "b4ccc7a19fddb705aff0f695372c9acaffbbd477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6582df18_344df047",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-05-30T19:20:29Z",
       "side": 1,
       "message": "do we care to add an end-to-end test as we do for the other endpoints (I think firmware didn\u0027t have one originally, got broke, and now has one)?",
+      "revId": "b4ccc7a19fddb705aff0f695372c9acaffbbd477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10e00c0e_055918dc",
+        "filename": "go/src/infra/cros/cmd/try/try/chromiumos_sdk_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2023-06-01T22:47:57Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "6582df18_344df047",
       "revId": "b4ccc7a19fddb705aff0f695372c9acaffbbd477",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
