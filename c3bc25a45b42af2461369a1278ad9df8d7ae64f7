@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "842f527c_e0c0313a",
+        "filename": "appengine/monorail/redirect/redirect_utils.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-01T08:29:57Z",
+      "side": 1,
+      "message": "Two warnings here:\n\n1. In Monorail, each project can customize the canned queries. (For example, in the monorail project, `can\u003d41013401` is the Triage Queue.) `GetBuiltInQuery()` only covers the default canned queries, not the customized ones. Maybe add a comment to note this.\n\n2. Calls to `tracker` module may be more difficult to remove later when we turn down Monorail. But maybe a problem for future us.",
+      "range": {
+        "startLine": 56,
+        "startChar": 26,
+        "endLine": 56,
+        "endChar": 41
+      },
+      "revId": "c3bc25a45b42af2461369a1278ad9df8d7ae64f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b987df2_53dd7dd8",
+        "filename": "appengine/monorail/redirect/redirect_utils.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-01T08:29:57Z",
+      "side": 1,
+      "message": "optional: don\u0027t abbreviate Condition\n\nhttps://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/CodingGuidelines/Articles/APIAbbreviations.html",
+      "range": {
+        "startLine": 68,
+        "startChar": 11,
+        "endLine": 68,
+        "endChar": 27
+      },
+      "revId": "c3bc25a45b42af2461369a1278ad9df8d7ae64f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e638b92_14f726bf",
+        "filename": "appengine/monorail/redirect/redirect_utils.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-01T08:29:57Z",
+      "side": 1,
+      "message": "nit: Does more than just Parse, maybe \"Convert\"?",
+      "range": {
+        "startLine": 75,
+        "startChar": 5,
+        "endLine": 75,
+        "endChar": 10
+      },
+      "revId": "c3bc25a45b42af2461369a1278ad9df8d7ae64f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a2676dd_be853cd3",
+        "filename": "appengine/monorail/redirect/redirect_utils.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-01T08:29:57Z",
+      "side": 1,
+      "message": "optional: A return type of `Optional[Tuple[str, str]]` is slightly more correct than `Tuple[Optional[str], Optional[str]]`, since there\u0027s no case in which `key` or `value` is `None` but other is not `None`.",
+      "range": {
+        "startLine": 84,
+        "startChar": 11,
+        "endLine": 84,
+        "endChar": 21
+      },
+      "revId": "c3bc25a45b42af2461369a1278ad9df8d7ae64f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8feb04a_783971e7",
+        "filename": "appengine/monorail/redirect/redirect_utils.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-01T08:29:57Z",
+      "side": 1,
+      "message": "optional: Moving this check outside will simplify this function\u0027s type annotation (`Tuple[str, str]` instead of `Tuple[Optional[str], Optional[str]]`)",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 0
+      },
+      "revId": "c3bc25a45b42af2461369a1278ad9df8d7ae64f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42ef764c_58326abe",
+        "filename": "appengine/monorail/redirect/redirect_utils.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-01T08:29:57Z",
+      "side": 1,
+      "message": "`None, None` to match the other return statements",
+      "range": {
+        "startLine": 109,
+        "startChar": 65,
+        "endLine": 109,
+        "endChar": 69
+      },
+      "revId": "c3bc25a45b42af2461369a1278ad9df8d7ae64f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3210d2b_a9246e60",
+        "filename": "appengine/monorail/redirect/redirect_utils.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-01T08:29:57Z",
+      "side": 1,
+      "message": "nit: `else` is not needed since the `if` case returns",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 7
+      },
+      "revId": "c3bc25a45b42af2461369a1278ad9df8d7ae64f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f16ca63_07a0265c",
+        "filename": "appengine/monorail/redirect/redirectcustomevalue.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-01T08:29:57Z",
+      "side": 1,
+      "message": "redirect_custom_value.py",
+      "revId": "c3bc25a45b42af2461369a1278ad9df8d7ae64f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "262a6d98_9e926fa7",
+        "filename": "appengine/monorail/redirect/redirectcustomevalue.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-01T08:29:57Z",
+      "side": 1,
+      "message": "Custom",
+      "range": {
+        "startLine": 8,
+        "startChar": 14,
+        "endLine": 8,
+        "endChar": 21
+      },
+      "revId": "c3bc25a45b42af2461369a1278ad9df8d7ae64f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edc070f6_99d57763",
+        "filename": "appengine/monorail/redirect/redirectcustomevalue.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-01T08:29:57Z",
+      "side": 1,
+      "message": "`type` is the name of a built-in function, so recommend not using it as a variable name, as it will mask the built-in function.",
+      "range": {
+        "startLine": 17,
+        "startChar": 24,
+        "endLine": 17,
+        "endChar": 28
+      },
+      "revId": "c3bc25a45b42af2461369a1278ad9df8d7ae64f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0a57fb0_0518abba",
+        "filename": "appengine/monorail/redirect/redirectcustomevalue.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-01T08:29:57Z",
+      "side": 1,
+      "message": "multiple",
+      "range": {
+        "startLine": 18,
+        "startChar": 48,
+        "endLine": 18,
+        "endChar": 53
+      },
+      "revId": "c3bc25a45b42af2461369a1278ad9df8d7ae64f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
