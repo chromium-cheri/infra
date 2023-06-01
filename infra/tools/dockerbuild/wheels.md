@@ -5956,6 +5956,33 @@ wheel: <
 * *windows-x86-py3.11*
 * *windows-x86-py3.8*
 
+## **ptvsd**
+
+### 4.3.2
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/ptvsd/${vpython_platform}"
+  version: "version:4.3.2"
+>
+```
+
+
+* *linux-arm64-py3.11*
+* *linux-arm64-py3.8*
+* *linux-armv6-py3.11*
+* *linux-armv6-py3.8*
+* *mac-arm64-py3.11*
+* *mac-arm64-py3.8*
+* *mac-x64-py3.11*
+* *mac-x64-py3.8*
+* *manylinux-x64-py3.11*
+* *manylinux-x64-py3.8*
+* *windows-x64-py3.11*
+* *windows-x64-py3.8*
+* *windows-x86-py3.11*
+* *windows-x86-py3.8*
+
 ## **ptyprocess**
 
 ### 0.7.0
@@ -6231,6 +6258,33 @@ wheel: <
 
 * *manylinux-x64-py3.11*
 * *manylinux-x64-py3.8*
+
+## **pydevd-pycharm**
+
+### 232.6734.4
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/pydevd-pycharm/${vpython_platform}"
+  version: "version:232.6734.4"
+>
+```
+
+
+* *linux-arm64-py3.11*
+* *linux-arm64-py3.8*
+* *linux-armv6-py3.11*
+* *linux-armv6-py3.8*
+* *mac-arm64-py3.11*
+* *mac-arm64-py3.8*
+* *mac-x64-py3.11*
+* *mac-x64-py3.8*
+* *manylinux-x64-py3.11*
+* *manylinux-x64-py3.8*
+* *windows-x64-py3.11*
+* *windows-x64-py3.8*
+* *windows-x86-py3.11*
+* *windows-x86-py3.8*
 
 ## **pydot**
 
