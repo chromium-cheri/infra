@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b981022d_c4352fcb",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2023-06-01T17:10:01Z",
+      "side": 1,
+      "message": "Why `ctx` is passed here if `tp.Shutdown` uses a newly created context?",
+      "range": {
+        "startLine": 160,
+        "startChar": 12,
+        "endLine": 160,
+        "endChar": 31
+      },
+      "revId": "694582577a78fe89514a9a22e3792c385b86cd5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
