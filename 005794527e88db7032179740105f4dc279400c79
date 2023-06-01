@@ -22,6 +22,30 @@
       },
       "revId": "005794527e88db7032179740105f4dc279400c79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67358fcc_97ba41ac",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-01T18:25:35Z",
+      "side": 1,
+      "message": "ack, I delete this in a later CL.  But I\u0027m refactoring now so I\u0027m making point changes that do not logically change any behavior.  Easier to verify that no regression is happening.",
+      "parentUuid": "3ab86b7d_b98b1f56",
+      "range": {
+        "startLine": 172,
+        "startChar": 13,
+        "endLine": 172,
+        "endChar": 32
+      },
+      "revId": "005794527e88db7032179740105f4dc279400c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
