@@ -54,6 +54,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c2f59420_741137f9",
+        "filename": "appengine/monorail/redirect/redirect_utils.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-01T07:58:20Z",
+      "side": 1,
+      "message": "nit: `type\u003dstr` may be excluded because it\u0027s already a str",
+      "range": {
+        "startLine": 20,
+        "startChar": 27,
+        "endLine": 20,
+        "endChar": 35
+      },
+      "revId": "a25828207023e0a12e7bc36ce8418350a7f1eebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6dff39c0_49bd0383",
         "filename": "appengine/monorail/redirect/test/redirect_utils_test.py",
         "patchSetId": 10
