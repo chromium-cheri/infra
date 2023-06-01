@@ -70,6 +70,30 @@
       },
       "revId": "3887e9599d8abf45bd346e58b088d76ff7bce56c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4eafe3c_e8424992",
+        "filename": "go/src/infra/cmd/drone-agent/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-01T17:28:58Z",
+      "side": 1,
+      "message": "Note that this is the same as the status quo, there\u0027s no checking for envvars.  Config file gives us some better options.",
+      "parentUuid": "bfb014ea_69868e47",
+      "range": {
+        "startLine": 44,
+        "startChar": 3,
+        "endLine": 45,
+        "endChar": 21
+      },
+      "revId": "3887e9599d8abf45bd346e58b088d76ff7bce56c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
