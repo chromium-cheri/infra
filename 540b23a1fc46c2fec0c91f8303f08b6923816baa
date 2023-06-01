@@ -39,6 +39,30 @@
       },
       "revId": "540b23a1fc46c2fec0c91f8303f08b6923816baa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8e3fe82_afd06742",
+        "filename": "go/src/infra/unifiedfleet/app/model/datastore/datastore.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-01T15:19:31Z",
+      "side": 1,
+      "message": "Done. \n\nI originally thought NOT_FOUND was the correct way to handle to prevent leaking information about machine existence. But according to Partner Access PRD, it should be a distinguishable PERMISSION_DENIED [1].\n\nThis has the advantage of letting us distinguish between NOT_FOUND and PERMISSION_DENIED upstream which lets us use `GetMachineACL` in more places\n\n[1] https://docs.google.com/document/d/1Tds9b5410vh44k-YSmU1y_f-vG1xBfuYABLJvTAR92Q/edit#",
+      "parentUuid": "23c89907_d0927c9c",
+      "range": {
+        "startLine": 185,
+        "startChar": 27,
+        "endLine": 185,
+        "endChar": 42
+      },
+      "revId": "540b23a1fc46c2fec0c91f8303f08b6923816baa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
