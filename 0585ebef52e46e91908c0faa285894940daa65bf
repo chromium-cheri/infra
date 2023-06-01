@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "0585ebef52e46e91908c0faa285894940daa65bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfb1738f_b2bd6cb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2023-06-01T00:06:15Z",
+      "side": 1,
+      "message": "lgtm, but should also get a 3pp person to stamp as well given that the removal of the py2 bit might be iffy for infra.git",
+      "revId": "0585ebef52e46e91908c0faa285894940daa65bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
