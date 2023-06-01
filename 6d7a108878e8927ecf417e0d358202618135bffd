@@ -87,6 +87,23 @@
       "message": "Also just realized the whole app is inside the navbar, but that can go in another CL.",
       "revId": "6d7a108878e8927ecf417e0d358202618135bffd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0463cebf_ad562ddd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-06-01T19:06:13Z",
+      "side": 1,
+      "message": "Another thing for a future CL is the horizontal scrollbar. http://screen/3wh736cSfsEKwid\nThe test name column can probably be narrower and wrap.",
+      "revId": "6d7a108878e8927ecf417e0d358202618135bffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
