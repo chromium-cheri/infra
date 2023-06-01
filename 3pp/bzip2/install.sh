@@ -9,4 +9,5 @@ set -o pipefail
 
 PREFIX="$1"
 
-make install PREFIX="$PREFIX"
+make test install PREFIX="$PREFIX"
+
