@@ -16,6 +16,24 @@
       "message": "I think this is the issue, the extension should have a leading dot  (\".msi\"). It\u0027s implied by the proto comments ( https://source.chromium.org/chromium/infra/infra/+/main:recipes/recipe_modules/support_3pp/spec.proto;l\u003d479;drc\u003d9b376b2fa1ef710d4894b0b45df924843e30190f ) but not very obvious",
       "revId": "5bcc249a24f7067dab1991806db69cff5bab5740",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be90f361_a6605e70",
+        "filename": "3pp/win32-openssh/fetch.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1546477
+      },
+      "writtenOn": "2023-06-02T14:15:11Z",
+      "side": 1,
+      "message": "That seemed to do it Brian, thanks a bunch.",
+      "parentUuid": "faeaf2c8_79e57c0c",
+      "revId": "5bcc249a24f7067dab1991806db69cff5bab5740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
