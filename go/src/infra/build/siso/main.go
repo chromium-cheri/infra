@@ -6,6 +6,7 @@
 package main
 
 import (
+	"context"
 	"flag"
 	"fmt"
 	"net/http"
@@ -39,10 +40,10 @@ var (
 
 const version = "siso v0.0.1"
 
-func getApplication() *cli.Application {
+func getApplication() *ui.CancelableApplication {
 	authOpts := cred.AuthOpts()
-
-	return &cli.Application{
+	cancelable := &ui.CancelableApplication{}
+	cancelable.App = &cli.Application{
 		Name:  "siso",
 		Title: "Ninja-compatible build system optimized for remote execution",
 		Commands: []*subcommands.Command{
@@ -54,6 +55,14 @@ func getApplication() *cli.Application {
 			authcli.SubcommandLogin(authOpts, "login", false),
 			authcli.SubcommandLogout(authOpts, "logout", false),
 			versioncli.CmdVersion(version),
+		},
+		// Intercept the application's context creation by parenting it with a
+		// cancelable context, and saving the cancel function so that we can
+		// call it later.
+		Context: func(ctx context.Context) context.Context {
+			ctx, cancel := context.WithCancel(ctx)
+			cancelable.Cancel = cancel
+			return ctx
 		},
 		EnvVars: map[string]subcommands.EnvVarDefinition{
 			"SISO_PROJECT": {
@@ -71,6 +80,7 @@ func getApplication() *cli.Application {
 			},
 		},
 	}
+	return cancelable
 }
 
 func main() {
@@ -174,6 +184,5 @@ func sisoMain() int {
 	// Initialize the UI and ensure we restore the state of the terminal upon exit.
 	ui.Init()
 	defer ui.Restore()
-
-	return subcommands.Run(getApplication(), nil)
+	return ui.Default.Run(getApplication())
 }
