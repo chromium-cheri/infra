@@ -175,5 +175,5 @@ func sisoMain() int {
 	ui.Init()
 	defer ui.Restore()
 
-	return subcommands.Run(getApplication(), nil)
+	return ui.Run(getApplication())
 }
