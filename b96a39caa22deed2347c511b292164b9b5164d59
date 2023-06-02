@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20920881_98a35028",
+        "filename": "go/src/infra/tools/migrator/report.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-02T01:45:14Z",
+      "side": 1,
+      "message": "a bit cheezy but probably OK for this particular tool (it\u0027s a luci-dev level tool)",
+      "revId": "b96a39caa22deed2347c511b292164b9b5164d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
