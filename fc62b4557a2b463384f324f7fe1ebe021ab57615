@@ -39,6 +39,30 @@
       },
       "revId": "fc62b4557a2b463384f324f7fe1ebe021ab57615",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c777a62_ae33e786",
+        "filename": "recipes/recipes/gae_tarball_uploader.expected/ci-infra.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-06-02T01:57:46Z",
+      "side": 1,
+      "message": "yes, expected format is \u003cdependency/solutions name\u003e@\u003crevision\u003e.\n\n\".\" is the infra_superproject name",
+      "parentUuid": "8ddca128_c68d0c45",
+      "range": {
+        "startLine": 52,
+        "startChar": 7,
+        "endLine": 52,
+        "endChar": 13
+      },
+      "revId": "fc62b4557a2b463384f324f7fe1ebe021ab57615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
