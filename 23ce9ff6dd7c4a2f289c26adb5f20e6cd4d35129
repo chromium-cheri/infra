@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dec3819_d81049e4",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-02T00:05:01Z",
+      "side": 1,
+      "message": "Does auditwheel fail the build?",
+      "revId": "23ce9ff6dd7c4a2f289c26adb5f20e6cd4d35129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
