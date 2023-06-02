@@ -10,7 +10,8 @@ module.exports = function (app) {
   app.use(
     '/prpc',
     createProxyMiddleware({
-      target: 'http://localhost:8800',
+      // target: 'http://localhost:8800',
+      target: 'https://chrome-resources-staging.uc.r.appspot.com',
       changeOrigin: true,
     })
   );
