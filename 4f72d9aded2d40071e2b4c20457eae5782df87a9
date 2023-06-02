@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b874765d_cee4e68a",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/api/resources.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-06-02T19:05:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81f31357_0cfb9546",
+      "revId": "4f72d9aded2d40071e2b4c20457eae5782df87a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "702032ad_4706a8be",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-06-02T16:42:54Z",
       "side": 1,
       "message": "This one can be written more simply like the ones above.",
+      "revId": "4f72d9aded2d40071e2b4c20457eae5782df87a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55e4e0de_f5a2d6ac",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.test.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-06-02T19:05:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "702032ad_4706a8be",
       "revId": "4f72d9aded2d40071e2b4c20457eae5782df87a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67317493_066f22f5",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-06-02T19:05:07Z",
+      "side": 1,
+      "message": "I did this check - Object.keys(metric).length \u003d\u003d\u003d 0 to see if there are any even values inside. And then the next check because there are some values returned by the backend where it\u0027s just the MetricType but not metric value in which we want to skip over. For example, num_failures may be zero, so our object just looks like \nmetricType \u003d NUM_FAILURES, but no metricValue. Thus we should skip",
+      "parentUuid": "57526e65_d6d5ba63",
+      "revId": "4f72d9aded2d40071e2b4c20457eae5782df87a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e531cdc4_a055a896",
         "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
         "patchSetId": 9
@@ -65,6 +119,24 @@
       "writtenOn": "2023-06-02T16:42:54Z",
       "side": 1,
       "message": "Undefined should hit the default case, and NUM_RUNS should be a case inside the switch. Wdyt?",
+      "revId": "4f72d9aded2d40071e2b4c20457eae5782df87a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca7dab9b_fdc2b3c4",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-06-02T19:05:07Z",
+      "side": 1,
+      "message": "Hm, for some reason rpcexplorer does not return a MetricType for the default value, in this case MetricType.NUM_RUNS https://groups.google.com/a/google.com/g/luci-eng/c/rimnIOekaKU/m/kbm5Q8wtAwAJ\n\nThat\u0027s why I have this check metric.metricType \u003d\u003d\u003d undefined and then an extra safety check metricType \u003d\u003d\u003d MetricType.NUM_RUNS to increment NUM_RUNS. For the default case, I want it to only go there if we get an invalid metric type.",
+      "parentUuid": "e531cdc4_a055a896",
       "revId": "4f72d9aded2d40071e2b4c20457eae5782df87a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d490ad46_8524420f",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-06-02T19:05:07Z",
+      "side": 1,
+      "message": "Added some soft errors. We don\u0027t have support for cores yet.",
+      "parentUuid": "ffb08cd6_3544c6fc",
+      "revId": "4f72d9aded2d40071e2b4c20457eae5782df87a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "918c1f7e_c09e99a6",
@@ -103,6 +193,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e311dc8c_b4c2eb18",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-06-02T19:05:07Z",
+      "side": 1,
+      "message": "Adding a soft error.",
+      "parentUuid": "918c1f7e_c09e99a6",
+      "revId": "4f72d9aded2d40071e2b4c20457eae5782df87a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b469c8a_6b666a33",
@@ -116,6 +224,24 @@
       "writtenOn": "2023-06-02T16:42:54Z",
       "side": 1,
       "message": "```suggestion\n  let result \u003d \u0027\u0027;\n\n  const hour \u003d seconds / 3600;\n  if (hour \u003e\u003d 1) {\n      result +\u003d `${hour.toFixed(0)}h`;\n  }\n  \n  const min \u003d seconds % 3600 / 60;\n  if (min \u003e\u003d 1) {\n      result +\u003d ` ${min.toFixed(0)}m`;\n  }\n  \n  const sec \u003d seconds % 60;\n  result +\u003d ` ${sec.toPrecision(2)}s`;\n  \n  return result.trimStart(); \n}\n```\nwdyt?",
+      "revId": "4f72d9aded2d40071e2b4c20457eae5782df87a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fca44db_453ecd94",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/utils/formatUtils.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-06-02T19:05:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b469c8a_6b666a33",
       "revId": "4f72d9aded2d40071e2b4c20457eae5782df87a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
