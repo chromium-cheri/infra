@@ -16,6 +16,24 @@
       "message": "Does auditwheel fail the build?",
       "revId": "23ce9ff6dd7c4a2f289c26adb5f20e6cd4d35129",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a56f4b1_fc94f260",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-02T00:41:37Z",
+      "side": 1,
+      "message": "Yeah it does, see https://logs.chromium.org/logs/infra-internal/buildbucket/cr-buildbucket/8779467863819763697/+/u/dockerbuild/stdout",
+      "parentUuid": "5dec3819_d81049e4",
+      "revId": "23ce9ff6dd7c4a2f289c26adb5f20e6cd4d35129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
