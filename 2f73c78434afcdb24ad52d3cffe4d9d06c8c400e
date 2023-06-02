@@ -16,6 +16,40 @@
       "message": "Do you have a way of testing cbi stats before deploying? And a preferred method for backfilling?",
       "revId": "2f73c78434afcdb24ad52d3cffe4d9d06c8c400e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "875e7a3d_13f87264",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-06-02T00:47:17Z",
+      "side": 1,
+      "message": "Stephanie did a very similar CL here: https://crrev.com/c/4503873 but never merged it. See my comments there as well.",
+      "revId": "2f73c78434afcdb24ad52d3cffe4d9d06c8c400e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "801faa0a_3a52dd90",
+        "filename": "go/src/infra/appengine/statsui/sql/cq_builder_metrics/cq_builder_metrics_day_total_suite_runtime.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-06-02T00:47:17Z",
+      "side": 1,
+      "message": "So you don\u0027t want to sum up all the rows immediately. task_results_summary can have duplicate rows, so you need to group by task_id and take the max of the timestamp_diff first, and then sum them up in a subsequent query.",
+      "revId": "2f73c78434afcdb24ad52d3cffe4d9d06c8c400e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
