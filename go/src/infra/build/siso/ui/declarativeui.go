@@ -11,6 +11,7 @@ import (
 
 	bubblesSpinner "github.com/charmbracelet/bubbles/spinner"
 	tea "github.com/charmbracelet/bubbletea"
+	"github.com/charmbracelet/lipgloss"
 	"github.com/maruel/subcommands"
 )
 
@@ -119,11 +120,13 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 // Init implements the tea.Model interface.
 // It returns the program's UI, which is a string. It is rendered after every Update.
 func (m model) View() string {
+	greenBg := lipgloss.NewStyle().Bold(true).Background(lipgloss.Color("2")).Foreground(lipgloss.Color("0"))
+	header := greenBg.Render("siso experimental ui "+m.spinner.View()) + "\n"
 	lines := m.output[:]
 	if m.spinnerText != "" {
 		lines = append(lines, m.spinnerText+m.spinner.View())
 	}
-	return strings.Join(lines, "\n")
+	return header + strings.Join(lines, "\n")
 }
 
 type declui struct {
@@ -135,7 +138,6 @@ type declui struct {
 func (u *declui) Run(app *CancelableApplication) int {
 	spinner := bubblesSpinner.New()
 	spinner.Spinner = bubblesSpinner.Line
-	spinner.Spinner.FPS = time.Second
 	u.model = model{
 		app:     app,
 		spinner: spinner,
