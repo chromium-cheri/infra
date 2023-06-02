@@ -7,10 +7,12 @@ package ui
 
 import (
 	"bytes"
+	"context"
 	"fmt"
 	"os"
 	"strings"
 
+	"go.chromium.org/luci/common/cli"
 	"golang.org/x/term"
 )
 
@@ -21,8 +23,15 @@ type spinner interface {
 	Stop(err error)
 }
 
+type CancelableApplication struct {
+	App    *cli.Application
+	Cancel context.CancelFunc
+}
+
 // UI is a user interface.
 type UI interface {
+	// Run will execute the given application with the current ui.
+	Run(app *CancelableApplication) int
 	// PrintLines prints message lines.
 	// If msgs starts with \n, it will print from the current line.
 	// Otherwise, it will replaces the last N lines, where N is len(msgs).
@@ -38,9 +47,13 @@ var Default UI
 
 func init() {
 	if term.IsTerminal(int(os.Stdout.Fd())) {
-		termUI := &TermUI{}
-		termUI.init()
-		Default = termUI
+		if os.Getenv("SISO_UI") == "declui" {
+			Default = &declui{}
+		} else {
+			termUI := &TermUI{}
+			termUI.init()
+			Default = termUI
+		}
 	} else {
 		Default = &LogUI{}
 	}

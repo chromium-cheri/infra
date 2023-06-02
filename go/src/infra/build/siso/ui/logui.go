@@ -9,6 +9,8 @@ import (
 	"os"
 	"strings"
 	"time"
+
+	"github.com/maruel/subcommands"
 )
 
 type logSpinner struct {
@@ -34,6 +36,11 @@ func (l *logSpinner) Stop(err error) {
 
 // LogUI is a log-based UI.
 type LogUI struct{}
+
+// Run starts the application with this UI.
+func (l *LogUI) Run(app *CancelableApplication) int {
+	return subcommands.Run(app.App, nil)
+}
 
 // PrintLines implements the ui.ui interface.
 // Because a log-based UI cannot support erasing previous lines, msgs will be printed as-is.
