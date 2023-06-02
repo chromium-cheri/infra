@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad0d93dc_8c9220de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-06-02T00:48:38Z",
+      "side": 1,
+      "message": "You can run it locally to test. As for backfilling, the queries are written in a way that you can just adjust the start and end dates at the top of each query and run them to do the backfill.",
+      "parentUuid": "451c9375_68602e5b",
+      "revId": "2f73c78434afcdb24ad52d3cffe4d9d06c8c400e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "801faa0a_3a52dd90",
         "filename": "go/src/infra/appengine/statsui/sql/cq_builder_metrics/cq_builder_metrics_day_total_suite_runtime.sql",
         "patchSetId": 3
