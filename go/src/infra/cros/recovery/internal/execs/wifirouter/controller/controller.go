@@ -22,13 +22,22 @@ func AnalyzeDeviceType(ctx context.Context, log logger.Logger, hostAccess tlw.Ac
 		return 0, errors.Reason("HostAccess must not be nil").Err()
 	}
 
-	host := newRouterHostAccess(log, hostAccess, resource)
+	host := newRouterHostAccess(log, hostAccess, resource, labapi.WifiRouterDeviceType_WIFI_ROUTER_DEVICE_TYPE_CHROMEOS_GALE)
 	isChromeOSGale, err := hostIsChromeOSGaleRouter(ctx, host)
 	if err != nil {
 		return 0, errors.Annotate(err, "failed to check if host has the device type of %s", labapi.WifiRouterDeviceType_WIFI_ROUTER_DEVICE_TYPE_CHROMEOS_GALE).Err()
 	}
 	if isChromeOSGale {
 		return labapi.WifiRouterDeviceType_WIFI_ROUTER_DEVICE_TYPE_CHROMEOS_GALE, nil
+	}
+
+	host = newRouterHostAccess(log, hostAccess, resource, labapi.WifiRouterDeviceType_WIFI_ROUTER_DEVICE_TYPE_ASUSWRT)
+	isAsusWrt, err := hostIsAsusWrtRouter(ctx, host)
+	if err != nil {
+		return 0, errors.Annotate(err, "failed to check if host has the device type of %s", labapi.WifiRouterDeviceType_WIFI_ROUTER_DEVICE_TYPE_ASUSWRT).Err()
+	}
+	if isAsusWrt {
+		return labapi.WifiRouterDeviceType_WIFI_ROUTER_DEVICE_TYPE_ASUSWRT, nil
 	}
 
 	return labapi.WifiRouterDeviceType_WIFI_ROUTER_DEVICE_TYPE_INVALID, nil
@@ -56,10 +65,22 @@ func NewRouterDeviceController(log logger.Logger, hostAccess tlw.Access, resourc
 	if wifiRouter.DeviceType == labapi.WifiRouterDeviceType_WIFI_ROUTER_DEVICE_TYPE_INVALID {
 		return nil, errors.Reason("cannot control invalid router").Err()
 	}
-	host := newRouterHostAccess(log, hostAccess, resource)
+	host := newRouterHostAccess(log, hostAccess, resource, wifiRouter.DeviceType)
 	switch wifiRouter.DeviceType {
 	case labapi.WifiRouterDeviceType_WIFI_ROUTER_DEVICE_TYPE_CHROMEOS_GALE:
 		return newChromeOSGaleRouterController(log, host, wifiRouter), nil
+	case labapi.WifiRouterDeviceType_WIFI_ROUTER_DEVICE_TYPE_ASUSWRT:
+		controllerState := wifiRouter.GetAsuswrtRouterControllerState()
+		if controllerState == nil {
+			if wifiRouter.RouterControllerState != nil {
+				return nil, errors.Reason("stored controller state does not match device type %q", wifiRouter.DeviceType.String()).Err()
+			}
+			controllerState = &tlw.AsusWrtRouterControllerState{}
+			wifiRouter.RouterControllerState = &tlw.WifiRouterHost_AsuswrtRouterControllerState{
+				AsuswrtRouterControllerState: controllerState,
+			}
+		}
+		return newAsusWrtRouterController(log, host, wifiRouter, controllerState), nil
 	}
 	return nil, errors.Reason("unsupported DeviceType %q", wifiRouter.DeviceType).Err()
 }

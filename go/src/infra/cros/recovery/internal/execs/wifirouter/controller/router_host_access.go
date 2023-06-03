@@ -12,6 +12,7 @@ import (
 	"context"
 	"time"
 
+	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 	"go.chromium.org/luci/common/errors"
 	"google.golang.org/protobuf/types/known/durationpb"
 	"infra/cros/recovery/internal/components/cros"
@@ -35,11 +36,14 @@ type apHostAccess struct {
 	sshUsernameOverride string
 }
 
-func newRouterHostAccess(log logger.Logger, hostAccess tlw.Access, resource string) RouterHostAccess {
+func newRouterHostAccess(log logger.Logger, hostAccess tlw.Access, resource string, deviceType labapi.WifiRouterDeviceType) RouterHostAccess {
 	h := &apHostAccess{
 		log:        log,
 		hostAccess: hostAccess,
 		resource:   resource,
+	}
+	if deviceType == labapi.WifiRouterDeviceType_WIFI_ROUTER_DEVICE_TYPE_ASUSWRT {
+		h.sshUsernameOverride = asusWrtSshUser
 	}
 	return h
 }
