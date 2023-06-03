@@ -59,6 +59,7 @@ func crosRepairPlan() *Plan {
 			"Verify bootId and compare",
 			"Validate chromebook X label",
 			"Record type C status",
+			"Collect ChromeOS release version",
 			"All repair-requests resolved",
 			"Reset DUT-state reason",
 		},
@@ -3369,6 +3370,12 @@ func crosRepairActions() map[string]*Action {
 				"Install OS in recovery mode by booting from servo USB-drive",
 				"Install OS in DEV mode, with force to DEV-mode",
 			},
+		},
+		"Collect ChromeOS release version": {
+			Docs: []string{
+				"Reads the ChromeOS release version from the DUT and stores it for reference in later repair steps.",
+			},
+			ExecName: "cros_update_os_release_version",
 		},
 	}
 }
