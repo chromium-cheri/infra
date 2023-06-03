@@ -9,10 +9,15 @@ import (
 	"fmt"
 	"regexp"
 	"sort"
+	"time"
 
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 	"go.chromium.org/luci/common/errors"
+	"google.golang.org/protobuf/encoding/protojson"
 )
+
+const wifiRouterArtifactsGCSBasePath = "gs://chromeos-connectivity-test-artifacts/wifi_router"
+const wifiRouterConfigFileGCSPath = wifiRouterArtifactsGCSBasePath + "/wifi_router_config_prod.json"
 
 func cleanDeviceName(deviceName string) string {
 	replaceRegex := regexp.MustCompile(`([^a-zA-Z0-9\-]|_)+`)
@@ -97,4 +102,19 @@ func remoteFileContentsMatch(ctx context.Context, host RouterHostAccess, remoteF
 		return false, err
 	}
 	return matcher.MatchString(fileContents), nil
+}
+
+// fetchWifiRouterConfig downloads the production WifiRouterConfig JSON file
+// from GCS via the cache server through the router and returns its unmarshalled
+// contents.
+func fetchWifiRouterConfig(ctx context.Context, host RouterHostAccess) (*labapi.WifiRouterConfig, error) {
+	wifiRouterConfigJSON, err := host.ReadFileFromCacheServer(ctx, 5, 30*time.Second, wifiRouterConfigFileGCSPath)
+	if err != nil {
+		return nil, err
+	}
+	config := &labapi.WifiRouterConfig{}
+	if err := protojson.Unmarshal([]byte(wifiRouterConfigJSON), config); err != nil {
+		return nil, errors.Annotate(err, "failed to unmarshal WifiRouterConfig from %q", wifiRouterConfigFileGCSPath).Err()
+	}
+	return config, nil
 }
