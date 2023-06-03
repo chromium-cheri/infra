@@ -1,0 +1,65 @@
+// Copyright 2023 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+// Package controller defines a common router controller class and
+// implementations of this class per router type.
+package controller
+
+import (
+	"context"
+
+	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
+	"go.chromium.org/luci/common/errors"
+	"infra/cros/recovery/logger"
+	"infra/cros/recovery/tlw"
+)
+
+// AnalyzeDeviceType probes the AP host over ssh to determine its device type.
+// TODO handle failures related to ASUSWRT ssh access
+func AnalyzeDeviceType(ctx context.Context, log logger.Logger, hostAccess tlw.Access, resource string) (labapi.WifiRouterDeviceType, error) {
+	if hostAccess == nil {
+		return 0, errors.Reason("HostAccess must not be nil").Err()
+	}
+
+	host := newRouterHostAccess(log, hostAccess, resource)
+	isChromeOSGale, err := hostIsChromeOSGaleRouter(ctx, host)
+	if err != nil {
+		return 0, errors.Annotate(err, "failed to check if host has the device type of %s", labapi.WifiRouterDeviceType_WIFI_ROUTER_DEVICE_TYPE_CHROMEOS_GALE).Err()
+	}
+	if isChromeOSGale {
+		return labapi.WifiRouterDeviceType_WIFI_ROUTER_DEVICE_TYPE_CHROMEOS_GALE, nil
+	}
+
+	return labapi.WifiRouterDeviceType_WIFI_ROUTER_DEVICE_TYPE_INVALID, nil
+}
+
+type APDeviceController interface {
+	Log() logger.Logger
+	WifiRouterHost() *tlw.WifiRouterHost
+	DeviceType() labapi.WifiRouterDeviceType
+	Model() (string, error)
+	Features() ([]labapi.WifiRouterFeature, error)
+	Reboot(ctx context.Context) error
+}
+
+func NewRouterDeviceController(log logger.Logger, hostAccess tlw.Access, resource string, wifiRouter *tlw.WifiRouterHost) (APDeviceController, error) {
+	if hostAccess == nil {
+		return nil, errors.Reason("HostAccess must not be nil").Err()
+	}
+	if wifiRouter == nil {
+		return nil, errors.Reason("wifiRouter must not be nil").Err()
+	}
+	if wifiRouter.DeviceType == labapi.WifiRouterDeviceType_WIFI_ROUTER_DEVICE_TYPE_UNKNOWN {
+		return nil, errors.Reason("cannot control unknown router; it must be analyzed first").Err()
+	}
+	if wifiRouter.DeviceType == labapi.WifiRouterDeviceType_WIFI_ROUTER_DEVICE_TYPE_INVALID {
+		return nil, errors.Reason("cannot control invalid router").Err()
+	}
+	host := newRouterHostAccess(log, hostAccess, resource)
+	switch wifiRouter.DeviceType {
+	case labapi.WifiRouterDeviceType_WIFI_ROUTER_DEVICE_TYPE_CHROMEOS_GALE:
+		return newChromeOSGaleRouterController(log, host, wifiRouter), nil
+	}
+	return nil, errors.Reason("unsupported DeviceType %q", wifiRouter.DeviceType).Err()
+}
