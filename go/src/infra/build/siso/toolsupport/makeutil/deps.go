@@ -49,6 +49,7 @@ func ParseDeps(b []byte) []string {
 	var inputs []string
 	for s := b[i+1:]; len(s) > 0; {
 		token, s = nextToken(s)
+		token = strings.TrimSuffix(token, ":")
 		if token != "" {
 			inputs = append(inputs, token)
 		}
