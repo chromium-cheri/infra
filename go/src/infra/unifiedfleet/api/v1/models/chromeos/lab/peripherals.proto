@@ -195,6 +195,7 @@ message BluetoothPeer {
 
 // HumanMotionRobot models the whole HMR system
 // including touchhost, Pi, HMR fixture, etc.
+// Next tag: 5
 message HumanMotionRobot {
   string hostname = 1;
 
@@ -203,4 +204,7 @@ message HumanMotionRobot {
 
   // gateway raspberry pi (eg. IP)
   string gateway_hostname = 3;
+
+  // state of Human Motion Robot system
+  PeripheralState state = 4;
 }

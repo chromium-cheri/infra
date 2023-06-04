@@ -562,6 +562,7 @@ common {
 			wificell: true
 			router_802_11ax: true
 			working_bluetooth_btpeer: 3
+			hmr_state: UNKNOWN
 		}
 		phase: PHASE_DVT
 		platform: "coral"

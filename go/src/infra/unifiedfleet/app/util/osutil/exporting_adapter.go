@@ -110,6 +110,8 @@ func setDutPeripherals(labels *inventory.SchedulableLabels, d *chromeosLab.Perip
 		p.AudioboxJackpluggerState = setAudioboxJackpluggerState(chameleon.GetAudioboxJackplugger())
 	}
 
+	p.HmrState = setPeripheralState(d.GetHumanMotionRobot().GetState())
+
 	p.Huddly = &falseValue
 	if cameras := d.GetConnectedCamera(); cameras != nil {
 		for _, c := range cameras {
