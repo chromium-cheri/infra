@@ -46,6 +46,30 @@
       },
       "revId": "749420c896421438c72336e7dd82b0804d9b1be6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efc65974_4298c3a9",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-05T05:00:08Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "715fff3d_65e3a93b",
+      "range": {
+        "startLine": 143,
+        "startChar": 31,
+        "endLine": 143,
+        "endChar": 38
+      },
+      "revId": "749420c896421438c72336e7dd82b0804d9b1be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
