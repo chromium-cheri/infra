@@ -22,6 +22,30 @@
       },
       "revId": "4740e14285e0b4e9b4d24a2c76a4c459eb38002c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a65894b5_89fc59ea",
+        "filename": "go/src/infra/build/siso/build/run_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-06-05T03:22:30Z",
+      "side": 1,
+      "message": "(1) Yes however these fields aren\u0027t added to REProxyConfig, so there\u0027s no other fields we can check right now. Added a TODO to clarify this.\n\n(2) Likewise we can\u0027t perform more checks until we add more fields, however reproxyexec already validates labels: https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go;l\u003d120-122;drc\u003ddf4abc2ff22516be7babb1bca08284f42d1f11ae.",
+      "parentUuid": "5d911b9e_5ca7d1fd",
+      "range": {
+        "startLine": 75,
+        "startChar": 44,
+        "endLine": 75,
+        "endChar": 50
+      },
+      "revId": "4740e14285e0b4e9b4d24a2c76a4c459eb38002c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
