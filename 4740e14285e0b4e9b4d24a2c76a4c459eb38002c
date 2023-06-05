@@ -142,6 +142,30 @@
       },
       "revId": "4740e14285e0b4e9b4d24a2c76a4c459eb38002c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6551668f_43535449",
+        "filename": "go/src/infra/build/siso/build/run_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-05T05:42:17Z",
+      "side": 1,
+      "message": "So, `runCmd` should check which actions *can* (pure\u003dtrue, with platform properties) run remotely, rather than which actions *should* (remote\u003dtrue) run remotely?",
+      "parentUuid": "cf8f260a_66cb9772",
+      "range": {
+        "startLine": 75,
+        "startChar": 44,
+        "endLine": 75,
+        "endChar": 50
+      },
+      "revId": "4740e14285e0b4e9b4d24a2c76a4c459eb38002c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
