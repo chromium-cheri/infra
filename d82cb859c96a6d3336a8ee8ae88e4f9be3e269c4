@@ -34,6 +34,24 @@
       "parentUuid": "fabec707_d2449cd4",
       "revId": "d82cb859c96a6d3336a8ee8ae88e4f9be3e269c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b36f6048_068871f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-06-05T18:12:16Z",
+      "side": 1,
+      "message": "We should probably keep the HMR state under dut_state.proto as it is now.",
+      "parentUuid": "cf4254d2_10efe905",
+      "revId": "d82cb859c96a6d3336a8ee8ae88e4f9be3e269c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
