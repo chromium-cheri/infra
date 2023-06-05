@@ -68,11 +68,10 @@ func (LocalExec) Run(ctx context.Context, cmd *execute.Cmd) (err error) {
 	if err != nil {
 		return err
 	}
-
-	if cmd.Depfile != "" {
-		// The HashFS needs to forget about the file because Siso doesn't upload it to CAS after local execution.
-		// Otherwise, Siso might try to fetch it in the next incremental builds, which would cause an error.
-		cmd.HashFS.Forget(ctx, cmd.ExecRoot, []string{cmd.Depfile})
+	// and flush to update mtime
+	err = cmd.HashFS.Flush(ctx, cmd.ExecRoot, cmd.AllOutputs())
+	if err != nil {
+		return err
 	}
 	return nil
 }
