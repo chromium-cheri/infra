@@ -45,6 +45,54 @@
       },
       "revId": "3a8c21ff45daaf6d8e73dd4a3c67c56eb1e8adea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4310d4d3_a5db9864",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-05T07:45:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5058f01e_5a5667a7",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 9
+      },
+      "revId": "3a8c21ff45daaf6d8e73dd4a3c67c56eb1e8adea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0053831e_7da3a4c4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-05T07:45:42Z",
+      "side": 1,
+      "message": "could you fix the followings?\n\nhttps://bugs.chromium.org/p/chromium/issues/detail?id\u003d1318725\nhttps://bugs.chromium.org/p/chromium/issues/detail?id\u003d1451276\nhttps://bugs.chromium.org/p/chromium/issues/detail?id\u003d1451279\nhttps://bugs.chromium.org/p/chromium/issues/detail?id\u003d1451280",
+      "parentUuid": "49bf6a2b_47fa3969",
+      "range": {
+        "startLine": 12,
+        "startChar": 14,
+        "endLine": 12,
+        "endChar": 33
+      },
+      "revId": "3a8c21ff45daaf6d8e73dd4a3c67c56eb1e8adea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
