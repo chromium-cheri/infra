@@ -22,6 +22,30 @@
       },
       "revId": "4ce78fef29325c4ca6176669033ae40ea2341dad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d99df168_c42e7e50",
+        "filename": "go/src/infra/cros/cmd/conductor/collect_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-06-05T18:39:46Z",
+      "side": 1,
+      "message": "There is a test, see lines 513-523 in collect_state_test.go",
+      "parentUuid": "b7c89386_b80941eb",
+      "range": {
+        "startLine": 275,
+        "startChar": 13,
+        "endLine": 275,
+        "endChar": 23
+      },
+      "revId": "4ce78fef29325c4ca6176669033ae40ea2341dad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
