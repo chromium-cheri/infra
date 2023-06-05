@@ -39,6 +39,48 @@
       "message": "better to leave explanation comment for this?",
       "revId": "d63c5d76f9868668a1f8fa5904d52bbe1e2f4cad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "579a48e5_4bee8c4d",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-05T02:48:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "240aa46b_f1d7201e",
+      "range": {
+        "startLine": 178,
+        "startChar": 1,
+        "endLine": 178,
+        "endChar": 13
+      },
+      "revId": "d63c5d76f9868668a1f8fa5904d52bbe1e2f4cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89bf9601_272515b2",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-05T02:48:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adc752e2_7c6bb6e1",
+      "revId": "d63c5d76f9868668a1f8fa5904d52bbe1e2f4cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
