@@ -4,9 +4,12 @@
 package utils
 
 import (
+	"bytes"
+	"io"
 	"log"
 	"math"
 	"os"
+	"os/exec"
 
 	"golang.org/x/crypto/ssh"
 	"google.golang.org/api/iterator"
@@ -99,4 +102,46 @@ func GetConnectedDUTIPs() ([]string, error) {
 // NearlyEqual check two float points are nearly equal.
 func NearlyEqual(a, b float64) bool {
 	return math.Abs(a-b) <= constants.F64Epsilon*(math.Abs(a)+math.Abs(b))
+}
+
+// ExecuteMultipleCommand execute multiple commands as one command.
+//
+// For example: ls -a | grep hello | wc -l
+// As we can use exec.Command("bash", "-c", 'ls -a | grep hello | wc -l')
+// The problem is we specfic the shell as `bash`
+func ExecuteMultipleCommand(out *bytes.Buffer, cmds ...*exec.Cmd) (err error) {
+	var errBuffer bytes.Buffer
+	outPipes := make([]*io.PipeWriter, len(cmds)-1)
+
+	// Make the command input/output chain, and then
+	// start the command
+	lastIdx := len(cmds) - 1
+	for idx := 0; idx < lastIdx; idx++ {
+		inPipe, outPipe := io.Pipe()
+		cmds[idx].Stdout = outPipe
+		cmds[idx].Stderr = &errBuffer
+		cmds[idx+1].Stdin = inPipe
+		outPipes[idx] = outPipe
+		if err = cmds[idx].Start(); err != nil {
+			return err
+		}
+	}
+	cmds[lastIdx].Stdout = out
+	cmds[lastIdx].Stderr = &errBuffer
+	if err = cmds[lastIdx].Start(); err != nil {
+		return err
+	}
+
+	// Wait the command and close the pipe.
+	for idx := 0; idx < lastIdx; idx++ {
+		if err = cmds[idx].Wait(); err != nil {
+			return err
+		}
+		if err = outPipes[idx].Close(); err != nil {
+			return err
+		}
+	}
+
+	// wait the last command
+	return cmds[lastIdx].Wait()
 }
