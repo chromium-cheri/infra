@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fabec707_d2449cd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-06-05T06:57:04Z",
+      "side": 1,
+      "message": "Use HMR state under dut_state.proto instead of creating another HMR state under peripheral.proto.",
+      "revId": "d82cb859c96a6d3336a8ee8ae88e4f9be3e269c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
