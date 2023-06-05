@@ -166,6 +166,30 @@
       },
       "revId": "4740e14285e0b4e9b4d24a2c76a4c459eb38002c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "089fb2cd_11db9b23",
+        "filename": "go/src/infra/build/siso/build/run_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-05T05:52:18Z",
+      "side": 1,
+      "message": "I think so.\nthere are several case that we should not (or can\u0027t?) use remote even if it has remote\u003dtrue (i.e. reapi is not configured etc)",
+      "parentUuid": "6551668f_43535449",
+      "range": {
+        "startLine": 75,
+        "startChar": 44,
+        "endLine": 75,
+        "endChar": 50
+      },
+      "revId": "4740e14285e0b4e9b4d24a2c76a4c459eb38002c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

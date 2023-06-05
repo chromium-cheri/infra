@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "875de203_a7e63585",
+        "filename": "go/src/infra/build/siso/build/run_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-05T05:52:18Z",
+      "side": 1,
+      "message": "need b.remoteExec !\u003d nil for reproxy?",
+      "revId": "bfbdb2b6603151781e43a0dcc23d47ff4e9d39e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
