@@ -22,6 +22,30 @@
       },
       "revId": "8a71938303c3b355e2f7817faacd6940165c9680",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ea588cc_c69a8f29",
+        "filename": "go/src/infra/cros/release.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2023-06-05T20:42:45Z",
+      "side": 1,
+      "message": "With this change `cipd_version_to_githash` should get a hash in infra/infra. Either it gets it directly from the tag on the package (like before) or it uses the tag on the package to lookup what the hash pinned in infra_superproject is.",
+      "parentUuid": "67ab32f9_ec170d70",
+      "range": {
+        "startLine": 190,
+        "startChar": 2,
+        "endLine": 190,
+        "endChar": 48
+      },
+      "revId": "8a71938303c3b355e2f7817faacd6940165c9680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
