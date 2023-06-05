@@ -1204,6 +1204,7 @@ func (*BluetoothPeer_RaspberryPi) isBluetoothPeer_Device() {}
 
 // HumanMotionRobot models the whole HMR system
 // including touchhost, Pi, HMR fixture, etc.
+// Next tag: 5
 type HumanMotionRobot struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
