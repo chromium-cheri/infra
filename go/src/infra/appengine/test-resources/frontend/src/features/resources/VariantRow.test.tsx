@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 
 import { render } from '@testing-library/react';
-import { MetricType, TestMetricsArray, TestVariantData } from '../../api/resources';
+import { TestMetricsArray, TestVariantData } from '../../api/resources';
 import VariantRow from './VariantRow';
 
 const variantRowProps: TestVariantData = {
@@ -13,8 +13,8 @@ const variantRowProps: TestVariantData = {
             '01-02-2012': {
               'data': [
                 {
-                  metric_type: MetricType.NUM_RUNS,
-                  metric_value: 2,
+                  metricType: 'NUM_RUNS',
+                  metricValue: 2,
                 },
               ],
             },
@@ -30,9 +30,7 @@ describe('when rendering the VariantRow', () => {
     const { getByTestId } = render(
         <table>
           <tbody>
-            <tr>
-              <VariantRow {...variantRowProps}/>
-            </tr>
+            <VariantRow {...{ variant: variantRowProps, tableKey: 1 }}/>
           </tbody>
         </table>,
     );
