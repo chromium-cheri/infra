@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c97086b_8ef3584d",
+        "filename": "go/src/infra/build/siso/execute/localexec/localexec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-05T04:59:04Z",
+      "side": 1,
+      "message": "`return cmd.HashFS.Flush(...)`?",
+      "range": {
+        "startLine": 72,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 7
+      },
+      "revId": "c5f3ac0a3a9e95d5b07e99a49d236ea29425dea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
