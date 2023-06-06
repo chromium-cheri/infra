@@ -38,6 +38,22 @@ func AnalyzeDeviceType(ctx context.Context, log logger.Logger, hostAccess tlw.Ac
 		}
 	}
 
+	// Check if it's an OpenWrt device.
+	deviceType = labapi.WifiRouterDeviceType_WIFI_ROUTER_DEVICE_TYPE_OPENWRT
+	log.Infof("Checking if router host has the device type of %q", deviceType)
+	host = newRouterHostAccess(log, hostAccess, resource, deviceType)
+	if err := host.TrySsh(ctx); err != nil {
+		log.Debugf("Failed to ssh into router host when treating it as the device type %q: %v", deviceType, err)
+	} else {
+		isOpenWrt, err := hostIsOpenWrtRouter(ctx, host)
+		if err != nil {
+			return 0, errors.Annotate(err, "failed to check if host has the device type of %s", deviceType).Err()
+		}
+		if isOpenWrt {
+			return deviceType, nil
+		}
+	}
+
 	// Check if it's an AsusWrt device.
 	deviceType = labapi.WifiRouterDeviceType_WIFI_ROUTER_DEVICE_TYPE_ASUSWRT
 	log.Infof("Checking if router host has the device type of %q", deviceType)
@@ -83,6 +99,18 @@ func NewRouterDeviceController(log logger.Logger, hostAccess tlw.Access, resourc
 	switch wifiRouter.DeviceType {
 	case labapi.WifiRouterDeviceType_WIFI_ROUTER_DEVICE_TYPE_CHROMEOS_GALE:
 		return newChromeOSGaleRouterController(log, host, wifiRouter), nil
+	case labapi.WifiRouterDeviceType_WIFI_ROUTER_DEVICE_TYPE_OPENWRT:
+		controllerState := wifiRouter.GetOpenwrtRouterControllerState()
+		if controllerState == nil {
+			if wifiRouter.RouterControllerState != nil {
+				return nil, errors.Reason("stored controller state does not match device type %q", wifiRouter.DeviceType.String()).Err()
+			}
+			controllerState = &tlw.OpenWrtRouterControllerState{}
+			wifiRouter.RouterControllerState = &tlw.WifiRouterHost_OpenwrtRouterControllerState{
+				OpenwrtRouterControllerState: controllerState,
+			}
+		}
+		return newOpenWrtRouterController(log, host, wifiRouter, controllerState), nil
 	case labapi.WifiRouterDeviceType_WIFI_ROUTER_DEVICE_TYPE_ASUSWRT:
 		controllerState := wifiRouter.GetAsuswrtRouterControllerState()
 		if controllerState == nil {

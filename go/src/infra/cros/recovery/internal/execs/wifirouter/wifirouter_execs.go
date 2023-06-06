@@ -142,6 +142,64 @@ func updateModelAndFeaturesExec(ctx context.Context, info *execs.ExecInfo) error
 	return nil
 }
 
+func openWrtFetchBuildInfoExec(ctx context.Context, info *execs.ExecInfo) error {
+	c, err := activeHostOpenWrtAPController(info)
+	if err != nil {
+		return err
+	}
+	if err := c.FetchDeviceBuildInfo(ctx); err != nil {
+		return errors.Annotate(err, "failed to fetch device build info").Err()
+	}
+	return nil
+}
+
+func openWrtFetchConfigExec(ctx context.Context, info *execs.ExecInfo) error {
+	c, err := activeHostOpenWrtAPController(info)
+	if err != nil {
+		return err
+	}
+	if err := c.FetchGlobalImageConfig(ctx); err != nil {
+		return errors.Annotate(err, "failed to fetch device build info").Err()
+	}
+	return nil
+}
+
+func openWrtIdentifyExpectedImageExec(ctx context.Context, info *execs.ExecInfo) error {
+	c, err := activeHostOpenWrtAPController(info)
+	if err != nil {
+		return err
+	}
+	dut := info.GetDut()
+	if dut == nil {
+		return errors.Reason("dut is not present").Err()
+	}
+	chromeos := info.GetChromeos()
+	if chromeos == nil {
+		return errors.Reason("chromeos is not present").Err()
+	}
+	// TODO(jaredbennett): Provide the DUT version once it is available (b/282837775).
+	if err := c.IdentifyExpectedImage(dut.Name, ""); err != nil {
+		return errors.Annotate(err, "failed to identify expected OpenWrt OS image for device").Err()
+	}
+	return nil
+}
+
+func openWrtAssertHasExpectedImageExec(ctx context.Context, info *execs.ExecInfo) error {
+	c, err := activeHostOpenWrtAPController(info)
+	if err != nil {
+		return err
+	}
+	return c.AssertHasExpectedImage()
+}
+
+func openWrtUpdateToExpectedImageExec(ctx context.Context, info *execs.ExecInfo) error {
+	c, err := activeHostOpenWrtAPController(info)
+	if err != nil {
+		return err
+	}
+	return c.UpdateToExpectedImage(ctx)
+}
+
 func asusWrtFetchModelExec(ctx context.Context, info *execs.ExecInfo) error {
 	c, err := activeHostAsusWrtAPController(info)
 	if err != nil {
@@ -161,6 +219,12 @@ func init() {
 	execs.Register("wifi_router_device_type_in_list", deviceTypeInListExec)
 	execs.Register("wifi_router_update_model_and_features", updateModelAndFeaturesExec)
 	execs.Register("wifi_router_reboot", rebootDeviceExec)
+
+	execs.Register("wifi_router_openwrt_fetch_build_info", openWrtFetchBuildInfoExec)
+	execs.Register("wifi_router_openwrt_fetch_config", openWrtFetchConfigExec)
+	execs.Register("wifi_router_openwrt_identify_expected_image", openWrtIdentifyExpectedImageExec)
+	execs.Register("wifi_router_openwrt_has_expected_image", openWrtAssertHasExpectedImageExec)
+	execs.Register("wifi_router_openwrt_update_to_expected_image", openWrtUpdateToExpectedImageExec)
 
 	execs.Register("wifi_router_asuswrt_fetch_model", asusWrtFetchModelExec)
 }
