@@ -98,6 +98,24 @@
       "parentUuid": "21050320_54052ab7",
       "revId": "f270a38ea77b7c4ed3613a974066ee0a0327139b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98f25bd6_347c4e5f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1951,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2023-06-06T07:16:37Z",
+      "side": 1,
+      "message": "After discussion with YJ, if the latter case happens, we think that this function should throw an error. Whats your view? \n\nAlso besides these files do I need to modify other files to make the change successful?",
+      "parentUuid": "3a48dc48_809cf3f2",
+      "revId": "f270a38ea77b7c4ed3613a974066ee0a0327139b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
