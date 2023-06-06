@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c3390e1_751d865c",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/api/resources.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-06-06T16:31:15Z",
+      "side": 0,
+      "message": "Should have a test for this. Example: https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/appengine/statsui/frontend/src/api/metrics.test.ts",
+      "revId": "433a21adde18af56e4e23a65a1d0986cce428565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ead55717_9632b571",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/context/MetricContext.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-06-06T16:31:15Z",
+      "side": 0,
+      "message": "A context should belong to a feature and be contained in that feature\u0027s directory.",
+      "revId": "433a21adde18af56e4e23a65a1d0986cce428565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb0e8181_d85c038f",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/NavBar.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-06-06T16:31:15Z",
+      "side": 0,
+      "message": "This should be in frontend/src/components",
+      "revId": "433a21adde18af56e4e23a65a1d0986cce428565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
