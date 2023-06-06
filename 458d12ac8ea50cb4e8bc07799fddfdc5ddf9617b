@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72e14f69_1ed862ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-06T07:08:23Z",
+      "side": 1,
+      "message": "How the difference of version subcommand output will be like?",
+      "revId": "458d12ac8ea50cb4e8bc07799fddfdc5ddf9617b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f300a31_7ea1a79a",
+        "filename": "go/src/infra/build/siso/subcmd/version/version.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-06T07:08:23Z",
+      "side": 1,
+      "message": "Better to use\nhttps://pkg.go.dev/golang.org/x/net/context/ctxhttp#Get\n?",
+      "range": {
+        "startLine": 108,
+        "startChar": 19,
+        "endLine": 108,
+        "endChar": 22
+      },
+      "revId": "458d12ac8ea50cb4e8bc07799fddfdc5ddf9617b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a862e0ae_8301af6d",
+        "filename": "go/src/infra/build/siso/subcmd/version/version.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-06T07:08:23Z",
+      "side": 1,
+      "message": "Better to use\nhttps://pkg.go.dev/golang.org/x/net/context/ctxhttp#Get\n?",
+      "revId": "458d12ac8ea50cb4e8bc07799fddfdc5ddf9617b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39f45f5c_219759a1",
+        "filename": "go/src/infra/build/siso/subcmd/version/version.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-06T07:08:23Z",
+      "side": 1,
+      "message": "Better to use\nhttps://pkg.go.dev/golang.org/x/net/context/ctxhttp#Get\n?",
+      "range": {
+        "startLine": 185,
+        "startChar": 19,
+        "endLine": 185,
+        "endChar": 22
+      },
+      "revId": "458d12ac8ea50cb4e8bc07799fddfdc5ddf9617b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
