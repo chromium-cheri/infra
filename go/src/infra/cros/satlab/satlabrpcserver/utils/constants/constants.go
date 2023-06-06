@@ -27,6 +27,12 @@ const SSHConnectionTimeout = time.Second * 20
 // SSHMaxRetry the retry time
 const SSHMaxRetry = 2
 
+// VPD_KEY_SERIAL_NUMBER VPD key for serial number
+const VPD_KEY_SERIAL_NUMBER = "serial_number"
+
+// VPD_KEY_ETHERNET_MAC VPD key for ethernet mac
+const VPD_KEY_ETHERNET_MAC = "ethernet_mac"
+
 // GetPeripheralInfoCommand the command of get peripheral information
 const GetPeripheralInfoCommand = "fwupdmgr get-devices --json"
 
