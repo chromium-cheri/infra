@@ -22,6 +22,30 @@
       },
       "revId": "7676409f6b33c116db448ea2882afcd1a10411a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b44dfad_bcc28d31",
+        "filename": "go/src/infra/tools/git/git_flag.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1496407
+      },
+      "writtenOn": "2023-06-06T21:09:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85dbd70d_e6822b14",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 80
+      },
+      "revId": "7676409f6b33c116db448ea2882afcd1a10411a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
