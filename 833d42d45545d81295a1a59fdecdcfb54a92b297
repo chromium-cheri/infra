@@ -140,6 +140,30 @@
       },
       "revId": "833d42d45545d81295a1a59fdecdcfb54a92b297",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad2d7b6a_1eabc5f7",
+        "filename": "go/src/infra/cmd/mallet/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-06T20:59:03Z",
+      "side": 1,
+      "message": "That is incorrect instruction for readme of the tool. It can be readme for specific tool only or part of recovery details.",
+      "parentUuid": "385f434f_220048de",
+      "range": {
+        "startLine": 25,
+        "startChar": 3,
+        "endLine": 25,
+        "endChar": 29
+      },
+      "revId": "833d42d45545d81295a1a59fdecdcfb54a92b297",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
