@@ -22,6 +22,30 @@
       },
       "revId": "a3d5142be09d6e2b6d0a668e77fe76b994eb3c0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4960e131_b5e4e6c9",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-06-06T21:39:07Z",
+      "side": 1,
+      "message": "I went with the latter",
+      "parentUuid": "498d2323_a9d046fe",
+      "range": {
+        "startLine": 219,
+        "startChar": 2,
+        "endLine": 224,
+        "endChar": 3
+      },
+      "revId": "a3d5142be09d6e2b6d0a668e77fe76b994eb3c0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
