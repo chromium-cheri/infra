@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b32efba0_6e2e0a54",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-06T08:26:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72e14f69_1ed862ef",
+      "revId": "458d12ac8ea50cb4e8bc07799fddfdc5ddf9617b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "54a79b1f_854cdc61",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b69db0c_b8e132c9",
+        "filename": "go/src/infra/build/siso/subcmd/version/version.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-06T08:26:44Z",
+      "side": 1,
+      "message": "no context.Context in subcommand Run,\nso we need to use context.Background() and it\u0027s the same as current one.",
+      "parentUuid": "2f300a31_7ea1a79a",
+      "range": {
+        "startLine": 108,
+        "startChar": 19,
+        "endLine": 108,
+        "endChar": 22
+      },
+      "revId": "458d12ac8ea50cb4e8bc07799fddfdc5ddf9617b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a862e0ae_8301af6d",
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f75b5a2b_1c021100",
+        "filename": "go/src/infra/build/siso/subcmd/version/version.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-06T08:26:44Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "a862e0ae_8301af6d",
+      "revId": "458d12ac8ea50cb4e8bc07799fddfdc5ddf9617b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39f45f5c_219759a1",
@@ -88,6 +148,30 @@
       "writtenOn": "2023-06-06T07:08:23Z",
       "side": 1,
       "message": "Better to use\nhttps://pkg.go.dev/golang.org/x/net/context/ctxhttp#Get\n?",
+      "range": {
+        "startLine": 185,
+        "startChar": 19,
+        "endLine": 185,
+        "endChar": 22
+      },
+      "revId": "458d12ac8ea50cb4e8bc07799fddfdc5ddf9617b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "751545a9_5b2e4785",
+        "filename": "go/src/infra/build/siso/subcmd/version/version.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-06T08:26:44Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "39f45f5c_219759a1",
       "range": {
         "startLine": 185,
         "startChar": 19,
