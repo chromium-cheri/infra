@@ -194,6 +194,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c4ab677_15f9429f",
+        "filename": "go/src/infra/build/siso/subcmd/version/version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-06T06:56:21Z",
+      "side": 1,
+      "message": "Oh, I see. That\u0027s very inconvenient... \nI filed https://crbug.com/1451715 to find a generic solution.",
+      "parentUuid": "2e4cc5ea_a790b891",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 26
+      },
+      "revId": "aa07b6bf17e3ad279abbc9bed4a145ea5c302148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e7d117d_858395d2",
