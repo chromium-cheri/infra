@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cba3d185_67f8af1d",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-06T01:44:11Z",
+      "side": 1,
+      "message": "This is not necessary in any conditions?",
+      "range": {
+        "startLine": 426,
+        "startChar": 10,
+        "endLine": 426,
+        "endChar": 20
+      },
+      "revId": "8e88cc49c86263c5f90d6b7985f7040fc03f2355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ecb3882_0303fb76",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-06T01:44:11Z",
+      "side": 1,
+      "message": "Is \u0027false\u0027 possible here?",
+      "range": {
+        "startLine": 970,
+        "startChar": 4,
+        "endLine": 970,
+        "endChar": 18
+      },
+      "revId": "8e88cc49c86263c5f90d6b7985f7040fc03f2355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39ece714_cf9cf780",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-06T01:44:11Z",
+      "side": 1,
+      "message": "Should this be `HasSuffix`? or I may not understand the intent properly.",
+      "range": {
+        "startLine": 1160,
+        "startChar": 12,
+        "endLine": 1160,
+        "endChar": 21
+      },
+      "revId": "8e88cc49c86263c5f90d6b7985f7040fc03f2355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aba57a20_1ce282f6",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1183,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-06T01:44:11Z",
+      "side": 1,
+      "message": "What\u0027s the difference between cmdchanegd and actionchanged?\nWhen is cmdchnaged \u003d false and actionchanged \u003d true?",
+      "range": {
+        "startLine": 1183,
+        "startChar": 3,
+        "endLine": 1183,
+        "endChar": 41
+      },
+      "revId": "8e88cc49c86263c5f90d6b7985f7040fc03f2355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
