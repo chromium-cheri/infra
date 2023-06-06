@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3da539c6_dab52076",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-06T13:30:51Z",
+      "side": 1,
+      "message": "please add tests",
+      "revId": "35014cae7ca48dada588661ade3027c471ca2b04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6d8bad4_697f2a55",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/platform/debian.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-06T13:30:51Z",
+      "side": 1,
+      "message": "i think should be\n\n```\nd.hostIdentifier \u003d \u0026HostIdentifier{ID: string(out)}\n```\n\nthis occurs in a few places, please fix",
+      "revId": "35014cae7ca48dada588661ade3027c471ca2b04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be7c8851_0f1ca213",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/platform/i_platform.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-06T13:30:51Z",
+      "side": 1,
+      "message": "nit- acronym capitalization should be consistent, should be `ID`\n\nsource: https://stackoverflow.com/a/39830270",
+      "revId": "35014cae7ca48dada588661ade3027c471ca2b04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
