@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1501bdc_68a65842",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-06T06:21:21Z",
+      "side": 1,
+      "message": "it\u0027s too siso specific.\n\nit shows infra/build/siso commit in infra.git",
+      "parentUuid": "4b51d1a4_39c60743",
+      "revId": "aa07b6bf17e3ad279abbc9bed4a145ea5c302148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68a33666_b1bc88ec",
         "filename": "go/src/infra/build/siso/subcmd/version/version.go",
         "patchSetId": 1
@@ -88,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74da31b4_a3f17b37",
+        "filename": "go/src/infra/build/siso/subcmd/version/version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-06T06:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06553604_89ccd3ba",
+      "range": {
+        "startLine": 63,
+        "startChar": 2,
+        "endLine": 63,
+        "endChar": 28
+      },
+      "revId": "aa07b6bf17e3ad279abbc9bed4a145ea5c302148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7c7afe1_240b203e",
@@ -113,6 +155,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2e4cc5ea_a790b891",
+        "filename": "go/src/infra/build/siso/subcmd/version/version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-06T06:21:21Z",
+      "side": 1,
+      "message": "it is before switching to superproject?",
+      "parentUuid": "d7c7afe1_240b203e",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 26
+      },
+      "revId": "aa07b6bf17e3ad279abbc9bed4a145ea5c302148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8e7d117d_858395d2",
         "filename": "go/src/infra/build/siso/subcmd/version/version.go",
         "patchSetId": 1
@@ -124,6 +190,30 @@
       "writtenOn": "2023-06-06T06:08:46Z",
       "side": 1,
       "message": "I\u0027m wondering if it\u0027s better to use cipd client to retrieve the git information via APIs.\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/main/cipd/client/cipd/client.go",
+      "range": {
+        "startLine": 108,
+        "startChar": 5,
+        "endLine": 108,
+        "endChar": 25
+      },
+      "revId": "aa07b6bf17e3ad279abbc9bed4a145ea5c302148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa988f51_7c52d149",
+        "filename": "go/src/infra/build/siso/subcmd/version/version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-06T06:21:21Z",
+      "side": 1,
+      "message": "prefer fewer dependencies.",
+      "parentUuid": "8e7d117d_858395d2",
       "range": {
         "startLine": 108,
         "startChar": 5,
