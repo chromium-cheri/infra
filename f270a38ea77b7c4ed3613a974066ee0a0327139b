@@ -116,6 +116,24 @@
       "parentUuid": "3a48dc48_809cf3f2",
       "revId": "f270a38ea77b7c4ed3613a974066ee0a0327139b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c66bfc6c_1d81ab2d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1951,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-06T17:18:34Z",
+      "side": 1,
+      "message": "I think if by some reason we set the state which is not expected to be then it is easier to ignore it and do nothing if Chameleon is nil. maybe just warning it is enough instead of error.\n\nif we confident that there is no case when chameleon is not present then we can use error? (not-preferable path)",
+      "parentUuid": "98f25bd6_347c4e5f",
+      "revId": "f270a38ea77b7c4ed3613a974066ee0a0327139b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
