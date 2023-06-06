@@ -142,14 +142,20 @@ message WifiRouterHost {
   repeated chromiumos.test.lab.api.WifiRouterFeature features = 6;
   chromiumos.test.lab.api.WifiRouterDeviceType device_type = 7;
 
-  // State of different router controllers shared between execs.
   oneof router_controller_state {
     AsusWrtRouterControllerState asuswrt_router_controller_state = 8;
+    OpenWrtRouterControllerState openwrt_router_controller_state = 9;
   }
 }
 
 message AsusWrtRouterControllerState {
   string asus_model = 1;
+}
+
+message OpenWrtRouterControllerState {
+  chromiumos.test.lab.api.CrosOpenWrtImageBuildInfo device_build_info = 1;
+  chromiumos.test.lab.api.OpenWrtWifiRouterDeviceConfig config = 2;
+  string expected_image_uuid = 3;
 }
 
 // VersionRequest holds data for version service request.
