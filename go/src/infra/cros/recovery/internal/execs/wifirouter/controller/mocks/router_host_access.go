@@ -113,6 +113,20 @@ func (mr *MockRouterHostAccessMockRecorder) TestPath(ctx, testFlag, remotePath i
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "TestPath", reflect.TypeOf((*MockRouterHostAccess)(nil).TestPath), ctx, testFlag, remotePath)
 }
 
+// TrySsh mocks base method.
+func (m *MockRouterHostAccess) TrySsh(ctx context.Context) error {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "TrySsh", ctx)
+	ret0, _ := ret[0].(error)
+	return ret0
+}
+
+// TrySsh indicates an expected call of TrySsh.
+func (mr *MockRouterHostAccessMockRecorder) TrySsh(ctx interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "TrySsh", reflect.TypeOf((*MockRouterHostAccess)(nil).TrySsh), ctx)
+}
+
 // WaitUntilSSHable mocks base method.
 func (m *MockRouterHostAccess) WaitUntilSSHable(ctx context.Context, waitTime, waitInterval time.Duration) error {
 	m.ctrl.T.Helper()
