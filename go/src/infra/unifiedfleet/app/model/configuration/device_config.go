@@ -64,27 +64,9 @@ func BoardModelRealmAssigner(d *ufsdevice.Config) string {
 // This pattern is necessary as the upstream DeviceConfig proto won't have a
 // `realm` field, but we need it in the entity. Because each namespace may
 // desire a separate realm mapping, we can't hardcode this logic.
-func newDeviceConfigRealmEntityFunc(realmAssigner RealmAssignerFunc) ufsds.NewRealmEntityFunc {
-	return func(context context.Context, pm proto.Message) (ufsds.RealmEntity, error) {
-		p := pm.(*ufsdevice.Config)
-
-		// configs must have model and platform
-		if p.Id.GetModelId().GetValue() == "" || p.Id.GetPlatformId().GetValue() == "" {
-			return nil, errors.Reason("invalid device config, platform id and model id must be populated").Err()
-		}
-
-		idString := GetDeviceConfigIDStr(p.GetId())
-
-		dc, err := proto.Marshal(p)
-		if err != nil {
-			return nil, errors.Annotate(err, "failed to marshal proto: %s", p).Err()
-		}
-		return &DeviceConfigEntity{
-			ID:           idString,
-			DeviceConfig: dc,
-			Realm:        realmAssigner(p),
-			Updated:      time.Now().UTC(),
-		}, nil
+func newDeviceConfigEntityFunc(realmAssigner RealmAssignerFunc) ufsds.NewFunc {
+	return func(ctx context.Context, pm proto.Message) (ufsds.FleetEntity, error) {
+		return newDevicConfig(ctx, pm, realmAssigner)
 	}
 }
 
@@ -94,10 +76,34 @@ func newDeviceConfigRealmEntityFunc(realmAssigner RealmAssignerFunc) ufsds.NewRe
 // This pattern is necessary as the upstream DeviceConfig proto won't have a
 // `realm` field, but we need it in the entity. Because each namespace may
 // desire a separate realm mapping, we can't hardcode this logic.
-func newDeviceConfigEntityFunc(realmAssigner RealmAssignerFunc) ufsds.NewFunc {
-	return func(context context.Context, pm proto.Message) (ufsds.FleetEntity, error) {
-		return newDeviceConfigRealmEntityFunc(realmAssigner)
+func newDeviceConfigRealmEntityFunc(realmAssigner RealmAssignerFunc) ufsds.NewRealmEntityFunc {
+	return func(ctx context.Context, pm proto.Message) (ufsds.RealmEntity, error) {
+		return newDevicConfig(ctx, pm, realmAssigner)
 	}
+}
+
+// newDeviceConfig creates a DeviceConfig entity, with realms assigned via
+// realmAssigner.
+func newDevicConfig(ctx context.Context, pm proto.Message, realmAssigner RealmAssignerFunc) (*DeviceConfigEntity, error) {
+	p := pm.(*ufsdevice.Config)
+
+	// configs must have model and platform
+	if p.Id.GetModelId().GetValue() == "" || p.Id.GetPlatformId().GetValue() == "" {
+		return nil, errors.Reason("invalid device config, platform id and model id must be populated").Err()
+	}
+
+	idString := GetDeviceConfigIDStr(p.GetId())
+
+	dc, err := proto.Marshal(p)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to marshal proto: %s", p).Err()
+	}
+	return &DeviceConfigEntity{
+		ID:           idString,
+		DeviceConfig: dc,
+		Realm:        realmAssigner(p),
+		Updated:      time.Now().UTC(),
+	}, nil
 }
 
 // GetDeviceConfig fetches a single device config.
@@ -111,14 +117,14 @@ func GetDeviceConfigACL(ctx context.Context, cfgID *ufsdevice.ConfigId) (*ufsdev
 
 // DeviceConfigsExist returns an array of bools. The ith value in this array
 // represents whether the ith entry in cfgIDs exists
-func DeviceConfigsExist(ctx context.Context, cfgIDs []*ufsdevice.ConfigId) ([]bool, error) {
-	entities := make([]ufsds.FleetEntity, len(cfgIDs))
+func DeviceConfigsExistACL(ctx context.Context, cfgIDs []*ufsdevice.ConfigId) ([]bool, error) {
+	entities := make([]ufsds.RealmEntity, len(cfgIDs))
 	for i, id := range cfgIDs {
 		idString := GetDeviceConfigIDStr(id)
 		entities[i] = &DeviceConfigEntity{ID: idString}
 	}
 
-	return ufsds.Exists(ctx, entities)
+	return ufsds.ExistsACL(ctx, entities, util.ConfigurationsGet)
 }
 
 // BatchUpdateDeviceConfigs upserts all configs. The `realmAssigner` determines
