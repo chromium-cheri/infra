@@ -10,6 +10,7 @@ import (
 	"strings"
 
 	"github.com/golang/protobuf/proto"
+	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 
@@ -140,30 +141,6 @@ func setDutPeripherals(labels *inventory.SchedulableLabels, d *chromeosLab.Perip
 		} else {
 			p.Router_802_11Ax = &falseValue
 		}
-
-		uniqFeatures := make(map[inventory.Peripherals_WifiFeature]bool)
-		// Collect wifi features
-		for _, wifiFeature := range wifi.GetFeatures() {
-			if wifiFeature != chromeosLab.Wifi_UNKNOWN {
-				v1Feature := inventory.Peripherals_WifiFeature(inventory.Peripherals_WifiFeature_value[wifiFeature.String()])
-				if !uniqFeatures[v1Feature] {
-					uniqFeatures[v1Feature] = true
-					p.PeripheralWifiFeatures = append(p.PeripheralWifiFeatures, v1Feature)
-				}
-			}
-		}
-		// Collect wifirouters features
-		for _, wifiRouter := range wifi.GetWifiRouters() {
-			for _, routerFeature := range wifiRouter.GetFeatures() {
-				if routerFeature != chromeosLab.WifiRouter_UNKNOWN {
-					v1Feature := inventory.Peripherals_WifiFeature(inventory.Peripherals_WifiFeature_value[routerFeature.String()])
-					if !uniqFeatures[v1Feature] {
-						uniqFeatures[v1Feature] = true
-						p.PeripheralWifiFeatures = append(p.PeripheralWifiFeatures, v1Feature)
-					}
-				}
-			}
-		}
 	}
 
 	if touch := d.GetTouch(); touch != nil {
@@ -207,6 +184,57 @@ func setDutPeripherals(labels *inventory.SchedulableLabels, d *chromeosLab.Perip
 
 	p.SmartUsbhub = &(d.SmartUsbhub)
 	c.StarfishSlotMapping = &(d.StarfishSlotMapping)
+}
+
+func collectCommonWifiFeatures(featureSets ...[]labapi.WifiRouterFeature) []labapi.WifiRouterFeature {
+	// Reduce features to UNKNOWN only if no sets passed or any set has UNKNOWN.
+	if len(featureSets) == 0 {
+		return []labapi.WifiRouterFeature{
+			labapi.WifiRouterFeature_WIFI_ROUTER_FEATURE_UNKNOWN,
+		}
+	}
+	for _, featureSet := range featureSets {
+		for _, feature := range featureSet {
+			if feature == labapi.WifiRouterFeature_WIFI_ROUTER_FEATURE_UNKNOWN {
+				return []labapi.WifiRouterFeature{
+					labapi.WifiRouterFeature_WIFI_ROUTER_FEATURE_UNKNOWN,
+				}
+			}
+		}
+	}
+	// Collect common features by checking all the n>1 sets against the n=1's features.
+	firstRouterFeatures := make(map[labapi.WifiRouterFeature]bool)
+	for i, featureSet := range featureSets {
+		if i == 0 {
+			// Just collect the first set's features.
+			for _, feature := range featureSet {
+				firstRouterFeatures[feature] = true
+			}
+			continue
+		}
+		// Check this set for all the features of the first set.
+		for firstRouterFeature, isCommon := range firstRouterFeatures {
+			if !isCommon {
+				// One of the routers already does not have it, no need to check.
+				continue
+			}
+			isCommon = false
+			for _, feature := range featureSet {
+				if feature == firstRouterFeature {
+					isCommon = true
+					break
+				}
+			}
+			firstRouterFeatures[firstRouterFeature] = isCommon
+		}
+	}
+	var commonRouterFeatures []labapi.WifiRouterFeature
+	for feature, isCommon := range firstRouterFeatures {
+		if isCommon {
+			commonRouterFeatures = append(commonRouterFeatures, feature)
+		}
+	}
+	return commonRouterFeatures
 }
 
 func setServoTopology(p *inventory.Peripherals, st *chromeosLab.ServoTopology) {

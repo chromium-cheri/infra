@@ -478,6 +478,14 @@ func runSinglePlan(ctx context.Context, planName string, plan *config.Plan, exec
 	log.Infof(ctx, "Run plan %q: starting...", planName)
 	log.Infof(ctx, "------====================-----")
 	resources := collectResourcesForPlan(planName, execArgs.DUT)
+	if planName == "wifi_router" && len(resources) == 0 {
+		// TODO REMOVE THIS, IS FOR DEBUG ONLY
+		resources = append(resources,
+			//"chromeos15-row8-metro11-host3-router",
+			//"chromeos15-row8-metro11-host3-pcap",
+			"chromeos15-row14-rack5-host3-router",
+		)
+	}
 	if len(resources) == 0 {
 		log.Infof(ctx, "Run plan %q: no resources found.", planName)
 		return nil

@@ -12,6 +12,7 @@ import "infra/unifiedfleet/api/v1/models/chromeos/lab/chameleon.proto";
 import "infra/unifiedfleet/api/v1/models/chromeos/lab/rpm.proto";
 import "infra/unifiedfleet/api/v1/models/chromeos/lab/servo.proto";
 import "infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto";
+import "go.chromium.org/chromiumos/config/proto/chromiumos/test/lab/api/wifi_router.proto";
 
 
 // This proto defines setup labels in lab config of a DUT.
@@ -122,28 +123,25 @@ message Wifi {
     UNKNOWN = 0;
   }
   // Features this wifi testbed has.
-  repeated Feature features = 5;
+  repeated Feature features = 5 [deprecated = true];
 }
 
 
-// Next Tag: 7
+// Next Tag: 8
 message WifiRouter {
-
   string hostname = 1;
   PeripheralState state = 2;
-  string build_target = 3;
+
+  // The board of the router. Deprecated as it is not used by anything anymore,
+  // but kept as it is still being stored.
+  string build_target = 3 [deprecated = true];
   string model = 4;
 
   // RPM to perform remote power management. use OSRPM defined here.
   OSRPM rpm = 5;
 
-  // Feature for Wifi.
-  // Next Tag: 7
-  enum Feature {
-    UNKNOWN = 0;
-  }
-  // Features this router exhibits.
-  repeated Feature features = 6;
+  repeated chromiumos.test.lab.api.WifiRouterFeature features = 6;
+  chromiumos.test.lab.api.WifiRouterDeviceType device_type = 7;
 }
 
 // Next Tag: 2
