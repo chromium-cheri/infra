@@ -70,6 +70,30 @@
       },
       "revId": "005794527e88db7032179740105f4dc279400c79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b21ba6e_ee4c7f1b",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-06T07:10:03Z",
+      "side": 1,
+      "message": "The TODO comment will get deleted in \u003c12 hours: https://chromium-review.googlesource.com/c/infra/infra/+/4572138/10, so let\u0027s say I added it and then deleted it pre-emptively",
+      "parentUuid": "91de712d_25bd9514",
+      "range": {
+        "startLine": 172,
+        "startChar": 13,
+        "endLine": 172,
+        "endChar": 32
+      },
+      "revId": "005794527e88db7032179740105f4dc279400c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
