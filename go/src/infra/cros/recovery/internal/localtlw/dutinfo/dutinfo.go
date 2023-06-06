@@ -400,6 +400,20 @@ func createWifiRouterHosts(wifi *ufslab.Wifi) []*tlw.WifiRouterHost {
 			RPMOutlet: &tlwRpm,
 		})
 	}
+	// TODO REMOVE, DEBUG ONLY
+	if len(routers) == 0 {
+		routers = []*tlw.WifiRouterHost{
+			//{
+			//	Name: "chromeos15-row8-metro11-host3-router",
+			//},
+			//{
+			//	Name: "chromeos15-row8-metro11-host3-pcap",
+			//},
+			{
+				Name: "chromeos15-row14-rack5-host3-router",
+			},
+		}
+	}
 	return routers
 }
 
