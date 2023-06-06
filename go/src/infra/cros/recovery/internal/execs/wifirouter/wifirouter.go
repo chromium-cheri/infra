@@ -33,3 +33,15 @@ func activeHostAPController(info *execs.ExecInfo) (controller.APDeviceController
 	}
 	return controller.NewRouterDeviceController(info.NewLogger(), info.GetAccess(), info.GetActiveResource(), wifiRouterHost)
 }
+
+func activeHostAsusWrtAPController(info *execs.ExecInfo) (*controller.AsusWrtRouterController, error) {
+	genericController, err := activeHostAPController(info)
+	if err != nil {
+		return nil, err
+	}
+	asusWrtController, ok := genericController.(*controller.AsusWrtRouterController)
+	if !ok {
+		return nil, errors.Reason("active host is not an AsusWrt test AP").Err()
+	}
+	return asusWrtController, nil
+}
