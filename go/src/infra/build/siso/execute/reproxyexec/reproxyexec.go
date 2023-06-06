@@ -162,10 +162,9 @@ func createRequest(cmd *execute.Cmd) (*ppb.RunRequest, error) {
 			NumLocalReruns:    0,
 			NumRemoteReruns:   0,
 			RemoteExecutionOptions: &ppb.RemoteExecutionOptions{
-				AcceptCached: !cmd.SkipCacheLookup,
-				DoNotCache:   cmd.DoNotCache,
-				// TODO(b/273407069): make this configurable, use siso download strategy config?
-				DownloadOutputs:              cmd.REProxyConfig.DownloadOutputs,
+				AcceptCached:                 !cmd.SkipCacheLookup,
+				DoNotCache:                   cmd.DoNotCache,
+				DownloadOutputs:              !cmd.REProxyConfig.SkipOutputs,
 				Wrapper:                      cmd.RemoteWrapper,
 				CanonicalizeWorkingDir:       cmd.REProxyConfig.CanonicalizeWorkingDir,
 				PreserveUnchangedOutputMtime: false,

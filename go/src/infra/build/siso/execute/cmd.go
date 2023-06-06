@@ -43,7 +43,7 @@ type FileTrace struct {
 // REProxyConfig specifies configuration options for using reproxy.
 type REProxyConfig struct {
 	CanonicalizeWorkingDir bool              `json:"canonicalize_working_dir,omitempty"`
-	DownloadOutputs        bool              `json:"download_outputs,omitempty"`
+	SkipOutputs            bool              `json:"skip_outputs,omitempty"`
 	ExecStrategy           string            `json:"exec_strategy,omitempty"`
 	Inputs                 []string          `json:"inputs,omitempty"`
 	Labels                 map[string]string `json:"labels,omitempty"`
