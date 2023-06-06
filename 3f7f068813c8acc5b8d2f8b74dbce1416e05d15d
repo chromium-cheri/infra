@@ -34,6 +34,57 @@
       "parentUuid": "27d72f97_410426f9",
       "revId": "3f7f068813c8acc5b8d2f8b74dbce1416e05d15d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7bcd0c6_df92bde7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-06T00:59:18Z",
+      "side": 1,
+      "message": "lgtm after Varun\u0027s comment is addressed",
+      "revId": "3f7f068813c8acc5b8d2f8b74dbce1416e05d15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec883234_064484f9",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/utils/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-06T00:59:18Z",
+      "side": 1,
+      "message": "nit: // ExecuteMultipleCommand execute multiple",
+      "revId": "3f7f068813c8acc5b8d2f8b74dbce1416e05d15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6d3922d_8ca7bc04",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/utils/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-06T00:59:18Z",
+      "side": 1,
+      "message": "nit: this is really clever, but took me a while to figure out. i would prefer a structure more like\n\n```\n\nfor idx :\u003d 0 ; idx \u003c len(cmds)-1; idx++ {\n\n}\n// trigger last command\ncmds[len(cmds)-1].Stdout \u003d out\n```",
+      "revId": "3f7f068813c8acc5b8d2f8b74dbce1416e05d15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
