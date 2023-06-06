@@ -235,6 +235,30 @@
       },
       "revId": "8e88cc49c86263c5f90d6b7985f7040fc03f2355",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32759041_05315415",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1183,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-06T08:56:22Z",
+      "side": 1,
+      "message": "action is only used for remote exec?",
+      "parentUuid": "7319a110_319f3b10",
+      "range": {
+        "startLine": 1183,
+        "startChar": 3,
+        "endLine": 1183,
+        "endChar": 41
+      },
+      "revId": "8e88cc49c86263c5f90d6b7985f7040fc03f2355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
