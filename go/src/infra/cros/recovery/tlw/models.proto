@@ -478,6 +478,7 @@ message HumanMotionRobot {
 }
 
 // Chrome OS specific DUT details
+// Next ID: 28
 message ChromeOS {
   reserved 1;
   // Board name of the DUT.
@@ -490,6 +491,8 @@ message ChromeOS {
   string phase = 5;
   // Serial number of the DUT.
   string serial_number = 6;
+  // Release version of current installed image.
+  string release_version = 27;
 
   // PowerSupplyType describes different power supply types for a DUT.
   enum PowerSupplyType {
