@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3f8102f_7c7a1bf7",
+        "filename": "go/src/infra/cmd/mallet/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1477897
+      },
+      "writtenOn": "2023-06-06T20:12:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "387d40e8_106df17b",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 3
+      },
+      "revId": "833d42d45545d81295a1a59fdecdcfb54a92b297",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4828f8d4_0097fb8d",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9887dd52_6b23fbba",
+        "filename": "go/src/infra/cmd/mallet/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1477897
+      },
+      "writtenOn": "2023-06-06T20:12:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4828f8d4_0097fb8d",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 22,
+        "endChar": 17
+      },
+      "revId": "833d42d45545d81295a1a59fdecdcfb54a92b297",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "616e840c_ee8ea4ba",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-05-26T21:40:24Z",
       "side": 1,
       "message": "That is change of receiving data as local data read is not supported yet.",
+      "range": {
+        "startLine": 25,
+        "startChar": 3,
+        "endLine": 25,
+        "endChar": 29
+      },
+      "revId": "833d42d45545d81295a1a59fdecdcfb54a92b297",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "385f434f_220048de",
+        "filename": "go/src/infra/cmd/mallet/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1477897
+      },
+      "writtenOn": "2023-06-06T20:12:31Z",
+      "side": 1,
+      "message": "I\u0027m not sure if I followed this feedback correctly, please let me know if I did? I didn\u0027t understand what you meant fully.",
+      "parentUuid": "616e840c_ee8ea4ba",
       "range": {
         "startLine": 25,
         "startChar": 3,
