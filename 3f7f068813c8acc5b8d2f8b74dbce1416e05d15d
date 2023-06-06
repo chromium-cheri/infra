@@ -16,6 +16,24 @@
       "message": "in which containers can we not use bash commands? I ask this question to check if it is just a matter of upgrading those containers.",
       "revId": "3f7f068813c8acc5b8d2f8b74dbce1416e05d15d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c415ffec_d4aa626c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-06-06T00:05:12Z",
+      "side": 1,
+      "message": "Hi Varun, we found `dns` and `moblab-ui` containers haven\u0027t used `bash` shell by checking `docker exec \u003ccontainer-name\u003e bash`.",
+      "parentUuid": "27d72f97_410426f9",
+      "revId": "3f7f068813c8acc5b8d2f8b74dbce1416e05d15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
