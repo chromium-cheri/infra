@@ -142,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3435015a_88bf0e83",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-06T08:52:31Z",
+      "side": 1,
+      "message": "Ah, `elems` is empty at this point. Ack.",
+      "parentUuid": "3a1c6b43_2c65f27e",
+      "range": {
+        "startLine": 1160,
+        "startChar": 12,
+        "endLine": 1160,
+        "endChar": 21
+      },
+      "revId": "8e88cc49c86263c5f90d6b7985f7040fc03f2355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aba57a20_1ce282f6",
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "cmdchanged \u003d false means no command line change\nactionchanged \u003d true means some thing in action changes (including contents of input files)",
       "parentUuid": "aba57a20_1ce282f6",
+      "range": {
+        "startLine": 1183,
+        "startChar": 3,
+        "endLine": 1183,
+        "endChar": 41
+      },
+      "revId": "8e88cc49c86263c5f90d6b7985f7040fc03f2355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7319a110_319f3b10",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1183,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-06T08:52:31Z",
+      "side": 1,
+      "message": "I see. that sounds like we need to check only `actionchanged`?",
+      "parentUuid": "bf45efd0_a263eac0",
       "range": {
         "startLine": 1183,
         "startChar": 3,

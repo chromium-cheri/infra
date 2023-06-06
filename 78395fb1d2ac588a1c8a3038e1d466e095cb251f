@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d11633e5_4216bc52",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-06T08:52:31Z",
+      "side": 0,
+      "message": "Now, it needs to pass this to update `e.directory.mtime`. I see.",
+      "parentUuid": "f13312f4_6f153580",
+      "range": {
+        "startLine": 855,
+        "startChar": 2,
+        "endLine": 856,
+        "endChar": 8
+      },
+      "revId": "78395fb1d2ac588a1c8a3038e1d466e095cb251f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d235f99_b9de0c0a",
@@ -85,6 +109,30 @@
       "side": 0,
       "message": "we used e.mtime for local dir\u0027s mtime, but we need to keep 2 mtime for dir\n(hashfs\u0027s one and local dir one for updateDir).",
       "parentUuid": "4d235f99_b9de0c0a",
+      "range": {
+        "startLine": 937,
+        "startChar": 23,
+        "endLine": 937,
+        "endChar": 30
+      },
+      "revId": "78395fb1d2ac588a1c8a3038e1d466e095cb251f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb3dbe31_6c3960e1",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-06T08:52:31Z",
+      "side": 0,
+      "message": "This was something not obvious to me. \nCan you elaborate comments (probably on the mtime field of entry struct?) and relevant code?",
+      "parentUuid": "03ed8b25_239cd1c4",
       "range": {
         "startLine": 937,
         "startChar": 23,
