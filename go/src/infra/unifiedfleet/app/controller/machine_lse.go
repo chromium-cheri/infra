@@ -1854,6 +1854,7 @@ func updateRecoveryLabData(ctx context.Context, hostname string, resourceState u
 				if err = updateBluetoothPeerStates(peri, labData.GetBluetoothPeers()); err != nil {
 					return err
 				}
+				updateRecoveryPeripheralAudioboxJackplugger(peri, labData)
 				dut.RoVpdMap = labData.GetRoVpdMap()
 				dut.Cbi = labData.GetCbi()
 			}
@@ -1943,6 +1944,16 @@ func updateRecoveryPeripheralWifi(ctx context.Context, p *chromeosLab.Peripheral
 	}
 	// assign updated routers to Wifi
 	wifi.WifiRouters = newRouters
+}
+
+// updateRecoveryPeripheralAudioboxJackplugger updates AudioboxJackplugger in Chameleon
+func updateRecoveryPeripheralAudioboxJackplugger(p *chromeosLab.Peripherals, labData *ufsAPI.ChromeOsRecoveryData_LabData) {
+	// Chameleon cannot be nil for valid DUT
+	if p.GetChameleon() == nil {
+		p.Chameleon = &chromeosLab.Chameleon{}
+	}
+	cham := p.GetChameleon()
+	cham.AudioboxJackplugger = labData.GetAudioboxJackpluggerState()
 }
 
 // extractServoComponents extracts servo components based on servo_type.
