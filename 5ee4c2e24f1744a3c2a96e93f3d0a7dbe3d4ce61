@@ -22,6 +22,30 @@
       },
       "revId": "5ee4c2e24f1744a3c2a96e93f3d0a7dbe3d4ce61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1306b4f0_c5232ed3",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-06-06T15:23:34Z",
+      "side": 1,
+      "message": "ConvertDut converts the UFS representation to the TLW representation. Here, we need to add the HMR conversion.",
+      "parentUuid": "335ae3c7_1c2e35d4",
+      "range": {
+        "startLine": 199,
+        "startChar": 3,
+        "endLine": 199,
+        "endChar": 6
+      },
+      "revId": "5ee4c2e24f1744a3c2a96e93f3d0a7dbe3d4ce61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
