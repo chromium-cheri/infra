@@ -213,6 +213,30 @@
       },
       "revId": "3a8c21ff45daaf6d8e73dd4a3c67c56eb1e8adea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d05955f_6841cfd7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-06T08:42:02Z",
+      "side": 1,
+      "message": "already recorded in https://b.corp.google.com/issues/254182269#comment35\n\nit is not bad to preserve mtime/cmdhash for directory, so no need to leave TODO in code?",
+      "parentUuid": "bdd5b5dc_ff4269d6",
+      "range": {
+        "startLine": 12,
+        "startChar": 14,
+        "endLine": 12,
+        "endChar": 33
+      },
+      "revId": "3a8c21ff45daaf6d8e73dd4a3c67c56eb1e8adea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
