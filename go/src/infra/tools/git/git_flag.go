@@ -177,7 +177,11 @@ func (ga *BaseGitArgs) MayBeRemote() bool {
 	case "clone", "fetch", "ls-remote", "pull", "push", "fetch-pack", "http-fetch",
 		"http-push", "send-pack", "upload-archive", "upload-pack":
 		return true
-
+	case "submodule":
+		switch ga.SubcommandArgs[0] {
+		case "sync", "update":
+			return true
+		}
 	default:
 		return false
 	}
