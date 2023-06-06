@@ -132,6 +132,15 @@ func convertAudioBoxJackPluggerState(s ufslab.Chameleon_AudioBoxJackPlugger) tlw
 	return tlw.Chameleon_AUDIOBOX_JACKPLUGGER_UNSPECIFIED
 }
 
+func convertAudioBoxJackPluggerStateToUFS(s tlw.Chameleon_AudioBoxJackPluggerState) ufslab.Chameleon_AudioBoxJackPlugger {
+	for us, ls := range audioBoxJackPluggerStates {
+		if ls == s {
+			return us
+		}
+	}
+	return ufslab.Chameleon_AUDIOBOX_JACKPLUGGER_UNSPECIFIED
+}
+
 var bluetoothPeerStates = map[ufslab.PeripheralState]tlw.BluetoothPeer_State{
 	ufslab.PeripheralState_WORKING: tlw.BluetoothPeer_WORKING,
 	ufslab.PeripheralState_BROKEN:  tlw.BluetoothPeer_BROKEN,
