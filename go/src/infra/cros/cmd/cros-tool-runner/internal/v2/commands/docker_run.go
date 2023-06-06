@@ -106,9 +106,9 @@ type DockerLogin struct {
 }
 
 func (c *DockerLogin) Execute(ctx context.Context) (string, string, error) {
-	args := []string{"login", "-u", c.Username, "-p", c.Password, c.Registry}
-	censored := fmt.Sprintf("%s login -u %s -p %s %s", dockerCmd, c.Username, "<redacted from logs token>", c.Registry)
-	return sensitiveExecute(ctx, dockerCmd, args, censored)
+	args := []string{"login", "-u", c.Username, "--password-stdin", c.Registry}
+	censored := fmt.Sprintf("%s login -u %s --password-stdin %s", dockerCmd, c.Username, c.Registry)
+	return sensitiveExecuteWithStdin(ctx, dockerCmd, args, c.Password, censored)
 }
 
 // GcloudAuthTokenPrint represents `gcloud auth print-access-token`
@@ -142,4 +142,14 @@ func (c *GcloudAuthServiceAccount) Execute(ctx context.Context) (string, string,
 	}
 	defer fileLock.Unlock()
 	return execute(ctx, "gcloud", args)
+}
+
+// CatServiceAccount represents cat'ing the contents of the docker key file
+type CatServiceAccount struct {
+	DockerKeyFileLocation string
+}
+
+func (c *CatServiceAccount) Execute(ctx context.Context) (string, string, error) {
+	args := []string{c.DockerKeyFileLocation}
+	return execute(ctx, "cat", args)
 }
