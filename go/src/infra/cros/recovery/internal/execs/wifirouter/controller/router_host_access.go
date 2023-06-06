@@ -12,6 +12,7 @@ import (
 	"context"
 	"time"
 
+	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 	"go.chromium.org/luci/common/errors"
 	"google.golang.org/protobuf/types/known/durationpb"
 	"infra/cros/recovery/internal/components/cros"
@@ -26,6 +27,7 @@ type RouterHostAccess interface {
 	CatFile(ctx context.Context, remoteFilePath string) (string, error)
 	Reboot(ctx context.Context) error
 	WaitUntilSSHable(ctx context.Context, waitTime, waitInterval time.Duration) error
+	TrySsh(ctx context.Context) error
 }
 
 type apHostAccess struct {
@@ -35,11 +37,14 @@ type apHostAccess struct {
 	sshUsernameOverride string
 }
 
-func newRouterHostAccess(log logger.Logger, hostAccess tlw.Access, resource string) RouterHostAccess {
+func newRouterHostAccess(log logger.Logger, hostAccess tlw.Access, resource string, deviceType labapi.WifiRouterDeviceType) RouterHostAccess {
 	h := &apHostAccess{
 		log:        log,
 		hostAccess: hostAccess,
 		resource:   resource,
+	}
+	if deviceType == labapi.WifiRouterDeviceType_WIFI_ROUTER_DEVICE_TYPE_ASUSWRT {
+		h.sshUsernameOverride = asusWrtSshUser
 	}
 	return h
 }
@@ -118,4 +123,16 @@ func (h *apHostAccess) Reboot(ctx context.Context) error {
 // the host is ssh-able again.
 func (h *apHostAccess) WaitUntilSSHable(ctx context.Context, waitTime, waitInterval time.Duration) error {
 	return cros.WaitUntilSSHable(ctx, waitTime, waitInterval, h.runner, h.log)
+}
+
+// TrySsh will attempt to run a simple bash command ("true") on the host over
+// ssh to validate that it can connect to the device and run a command.
+func (h *apHostAccess) TrySsh(ctx context.Context) error {
+	runResult := h.Run(ctx, &tlw.RunRequest{
+		Command: "true",
+	})
+	if runResult.ExitCode != 0 {
+		return errors.Reason("got non-zero exit code trying to run \"true\" on host over ssh: %s", runResult.String()).Err()
+	}
+	return nil
 }

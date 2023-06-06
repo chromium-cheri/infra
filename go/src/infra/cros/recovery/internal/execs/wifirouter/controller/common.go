@@ -6,12 +6,23 @@ package controller
 
 import (
 	"context"
+	"fmt"
 	"regexp"
 	"sort"
+	"strings"
 
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 	"go.chromium.org/luci/common/errors"
 )
+
+func cleanDeviceName(deviceName string) string {
+	replaceRegex := regexp.MustCompile(`([^a-zA-Z0-9\-]|_)+`)
+	return replaceRegex.ReplaceAllString(deviceName, "_")
+}
+
+func buildModelName(deviceType labapi.WifiRouterDeviceType, deviceName string) string {
+	return fmt.Sprintf("%s[%s]", strings.TrimPrefix(deviceType.String(), "WIFI_ROUTER_DEVICE_TYPE_"), cleanDeviceName(deviceName))
+}
 
 func CleanWifiRouterFeatures(features []labapi.WifiRouterFeature) []labapi.WifiRouterFeature {
 	result := removeDuplicateWifiRouterFeatures(features)
