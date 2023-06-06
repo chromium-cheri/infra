@@ -10,6 +10,7 @@ package commands
 import (
 	"context"
 	"os/exec"
+	"strings"
 	"time"
 
 	"infra/cros/cmd/cros-tool-runner/internal/common"
@@ -49,6 +50,13 @@ func execute(ctx context.Context, name string, args []string) (string, string, e
 // sensitiveExecute accepts a censored string for logging to protect secrets.
 func sensitiveExecute(ctx context.Context, name string, args []string, censored string) (string, string, error) {
 	cmd := exec.CommandContext(ctx, name, args...)
+	return common.RunWithTimeoutSpecialLog(ctx, cmd, time.Minute, true, censored)
+}
+
+// sensitiveExecuteWithStdin accepts a censored string for logging to protect secrets, and a stdin input
+func sensitiveExecuteWithStdin(ctx context.Context, name string, args []string, stdin, censored string) (string, string, error) {
+	cmd := exec.CommandContext(ctx, name, args...)
+	cmd.Stdin = strings.NewReader(stdin)
 	return common.RunWithTimeoutSpecialLog(ctx, cmd, time.Minute, true, censored)
 }
 

@@ -25,6 +25,7 @@ func NewCrosTestRunnerService(execReq *skylab_test_runner.ExecuteRequest, server
 	}}
 	executeSK.DutTopology = serverSK.DutTopology
 	executeSK.DockerKeyFileLocation = serverSK.DockerKeyFileLocation
+	executeSK.UseDockerKeyDirectly = serverSK.UseDockerKeyDirectly
 	executeSK.GcsUrl = serverSK.GcsUrl
 	executeSK.StainlessUrl = serverSK.StainlessUrl
 	executeSK.TesthausUrl = serverSK.TesthausUrl
@@ -47,7 +48,8 @@ func NewCrosTestRunnerService(execReq *skylab_test_runner.ExecuteRequest, server
 			// TODO: Support test finder for server execution.
 			// Skipped for initial implementation.
 			executeSK.Args.SkipTestFinder = true
-			executeSK.Args.SkipTest = stepConfig.GetSkipTestExecution()
+			executeSK.Args.RunCpconPublish = stepConfig.GetRunCpconPublish()
+
 		}
 	}
 
