@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f13312f4_6f153580",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-06T08:16:00Z",
+      "side": 0,
+      "message": "we didn\u0027t keep mtime for dir (mtime is used for updateDir),\nso we needed return here not updating mtime.",
+      "parentUuid": "7552e538_b8ea07d4",
+      "range": {
+        "startLine": 855,
+        "startChar": 2,
+        "endLine": 856,
+        "endChar": 8
+      },
+      "revId": "78395fb1d2ac588a1c8a3038e1d466e095cb251f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d235f99_b9de0c0a",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-06T01:44:11Z",
       "side": 0,
       "message": "Was this just inaccurate mtime?",
+      "range": {
+        "startLine": 937,
+        "startChar": 23,
+        "endLine": 937,
+        "endChar": 30
+      },
+      "revId": "78395fb1d2ac588a1c8a3038e1d466e095cb251f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03ed8b25_239cd1c4",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-06T08:16:00Z",
+      "side": 0,
+      "message": "we used e.mtime for local dir\u0027s mtime, but we need to keep 2 mtime for dir\n(hashfs\u0027s one and local dir one for updateDir).",
+      "parentUuid": "4d235f99_b9de0c0a",
       "range": {
         "startLine": 937,
         "startChar": 23,
