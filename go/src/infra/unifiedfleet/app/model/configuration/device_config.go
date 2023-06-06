@@ -15,6 +15,7 @@ import (
 
 	ufsdevice "infra/unifiedfleet/api/v1/models/chromeos/device"
 	ufsds "infra/unifiedfleet/app/model/datastore"
+	"infra/unifiedfleet/app/util"
 )
 
 // DeviceConfigKind is the name of the device config entity kind in datastore.
@@ -38,6 +39,10 @@ func (e *DeviceConfigEntity) GetProto() (proto.Message, error) {
 	return &p, nil
 }
 
+func (e *DeviceConfigEntity) GetRealm() string {
+	return e.Realm
+}
+
 // RealmAssignerFunc holds logic for associating a `DeviceConfig` with a realm.
 type RealmAssignerFunc func(*ufsdevice.Config) string
 
@@ -59,8 +64,8 @@ func BoardModelRealmAssigner(d *ufsdevice.Config) string {
 // This pattern is necessary as the upstream DeviceConfig proto won't have a
 // `realm` field, but we need it in the entity. Because each namespace may
 // desire a separate realm mapping, we can't hardcode this logic.
-func newDeviceConfigEntityFunc(realmAssigner RealmAssignerFunc) ufsds.NewFunc {
-	return func(context context.Context, pm proto.Message) (ufsds.FleetEntity, error) {
+func newDeviceConfigRealmEntityFunc(realmAssigner RealmAssignerFunc) ufsds.NewRealmEntityFunc {
+	return func(context context.Context, pm proto.Message) (ufsds.RealmEntity, error) {
 		p := pm.(*ufsdevice.Config)
 
 		// configs must have model and platform
@@ -83,9 +88,21 @@ func newDeviceConfigEntityFunc(realmAssigner RealmAssignerFunc) ufsds.NewFunc {
 	}
 }
 
+// newDeviceConfigEntityFunc generates a `datastore.NewFunc` that adds a realm
+// to the entity based on the `realmAssigner` passed in
+//
+// This pattern is necessary as the upstream DeviceConfig proto won't have a
+// `realm` field, but we need it in the entity. Because each namespace may
+// desire a separate realm mapping, we can't hardcode this logic.
+func newDeviceConfigEntityFunc(realmAssigner RealmAssignerFunc) ufsds.NewFunc {
+	return func(context context.Context, pm proto.Message) (ufsds.FleetEntity, error) {
+		return newDeviceConfigRealmEntityFunc(realmAssigner)
+	}
+}
+
 // GetDeviceConfig fetches a single device config.
-func GetDeviceConfig(ctx context.Context, cfgID *ufsdevice.ConfigId) (*ufsdevice.Config, error) {
-	pm, err := ufsds.Get(ctx, &ufsdevice.Config{Id: cfgID}, newDeviceConfigEntityFunc(BlankRealmAssigner))
+func GetDeviceConfigACL(ctx context.Context, cfgID *ufsdevice.ConfigId) (*ufsdevice.Config, error) {
+	pm, err := ufsds.GetACL(ctx, &ufsdevice.Config{Id: cfgID}, newDeviceConfigRealmEntityFunc(BlankRealmAssigner), util.ConfigurationsGet)
 	if err == nil {
 		return pm.(*ufsdevice.Config), err
 	}
