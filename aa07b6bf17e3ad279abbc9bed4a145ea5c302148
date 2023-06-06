@@ -90,6 +90,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d7c7afe1_240b203e",
+        "filename": "go/src/infra/build/siso/subcmd/version/version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-06T06:11:31Z",
+      "side": 1,
+      "message": "Isn\u0027t this already infra/infra\u0027s revision?\nhttp://screen/3CVfd5Ge3CqyGzn",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 26
+      },
+      "revId": "aa07b6bf17e3ad279abbc9bed4a145ea5c302148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8e7d117d_858395d2",
         "filename": "go/src/infra/build/siso/subcmd/version/version.go",
         "patchSetId": 1
