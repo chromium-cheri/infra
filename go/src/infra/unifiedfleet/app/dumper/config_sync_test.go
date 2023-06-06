@@ -5,12 +5,15 @@ package dumper
 
 import (
 	"context"
+	"fmt"
 	"os"
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
 	"go.chromium.org/luci/gae/impl/memory"
+	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/auth/authtest"
 	"google.golang.org/protobuf/encoding/protojson"
 
 	ufsdevice "infra/unifiedfleet/api/v1/models/chromeos/device"
@@ -20,17 +23,40 @@ import (
 	"infra/unifiedfleet/app/util"
 )
 
+func grantBoardModelPerms(ctx context.Context, boardModels ...string) context.Context {
+	perms := []authtest.RealmPermission{}
+
+	for _, bm := range boardModels {
+		perms = append(perms, authtest.RealmPermission{
+			Realm:      fmt.Sprintf("chromeos:%s", bm),
+			Permission: util.ConfigurationsGet,
+		})
+	}
+
+	newCtx := auth.WithState(ctx, &authtest.FakeState{
+		Identity:            "user:root@lab.com",
+		IdentityPermissions: perms,
+	})
+
+	return newCtx
+}
+
+func ConstantRealmAssigner(d *ufsdevice.Config) string {
+	return "chromeos:realm"
+}
+
 // TestSyncDeviceConfigs verifies the e2e sync works as expected
 func TestSyncDeviceConfigs(t *testing.T) {
 	t.Parallel()
 
 	ctx := memory.UseWithAppID(context.Background(), ("dev~infra-unified-fleet-system"))
 	ctx = external.WithTestingContext(ctx)
+	ctx = grantBoardModelPerms(ctx, "board1-model1", "board2-model2", "realm")
 
 	Convey("When sync is run with a valid config", t, func() {
 		namespaceToRealmAssignerMap = map[string]configuration.RealmAssignerFunc{
 			"random-ns":             configuration.BoardModelRealmAssigner,
-			util.OSPartnerNamespace: configuration.BlankRealmAssigner,
+			util.OSPartnerNamespace: ConstantRealmAssigner,
 		}
 		ctx = config.Use(ctx, &config.Config{
 			DeviceConfigsPushConfigs: &config.DeviceConfigPushConfigs{
@@ -47,10 +73,10 @@ func TestSyncDeviceConfigs(t *testing.T) {
 				ctx, err := util.SetupDatastoreNamespace(ctx, ns)
 				So(err, ShouldBeNil)
 
-				cfg, err := configuration.GetDeviceConfig(ctx, configuration.GetConfigID("Board1", "Model1", ""))
+				cfg, err := configuration.GetDeviceConfigACL(ctx, configuration.GetConfigID("board1", "model1", ""))
 				So(cfg, ShouldResembleProto, expectedConfigs[0])
 				So(err, ShouldBeNil)
-				cfg2, err := configuration.GetDeviceConfig(ctx, configuration.GetConfigID("Board2", "Model2", ""))
+				cfg2, err := configuration.GetDeviceConfigACL(ctx, configuration.GetConfigID("board2", "model2", ""))
 				So(cfg2, ShouldResembleProto, expectedConfigs[1])
 				So(err, ShouldBeNil)
 			}
@@ -59,10 +85,10 @@ func TestSyncDeviceConfigs(t *testing.T) {
 			ctx, err := util.SetupDatastoreNamespace(ctx, "fake")
 			So(err, ShouldBeNil)
 
-			cfg, err := configuration.GetDeviceConfig(ctx, configuration.GetConfigID("Board1", "Model1", ""))
+			cfg, err := configuration.GetDeviceConfigACL(ctx, configuration.GetConfigID("board1", "model1", ""))
 			So(cfg, ShouldBeNil)
 			So(err, ShouldBeError)
-			cfg2, err := configuration.GetDeviceConfig(ctx, configuration.GetConfigID("Board2", "Model2", ""))
+			cfg2, err := configuration.GetDeviceConfigACL(ctx, configuration.GetConfigID("board2", "model2", ""))
 			So(cfg2, ShouldBeNil)
 			So(err, ShouldBeError)
 		})
