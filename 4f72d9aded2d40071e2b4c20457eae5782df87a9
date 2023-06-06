@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3c37c9e_86ba287b",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-06-06T00:03:56Z",
+      "side": 1,
+      "message": "Ah it\u0027s probably omitting metricValue when it\u0027s zero. You should double check that with Struan and if that\u0027s the case, (file a bug to) change the proto serialization (on the back end) so it never omits the field.\n\nI still recommend what I said in my initial comment wrt raising alarms about this case, as well as getting rid of length \u003d\u003d\u003d 0 (that\u0027s when type \u003d 0 -- NUM_RUNS and value \u003d 0), as metric.metrivValue \u003d\u003d\u003d undefined will cover that case (we don\u0027t need both conditions in an or).",
+      "parentUuid": "67317493_066f22f5",
+      "revId": "4f72d9aded2d40071e2b4c20457eae5782df87a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e531cdc4_a055a896",
         "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
         "patchSetId": 9
@@ -137,6 +155,24 @@
       "side": 1,
       "message": "Hm, for some reason rpcexplorer does not return a MetricType for the default value, in this case MetricType.NUM_RUNS https://groups.google.com/a/google.com/g/luci-eng/c/rimnIOekaKU/m/kbm5Q8wtAwAJ\n\nThat\u0027s why I have this check metric.metricType \u003d\u003d\u003d undefined and then an extra safety check metricType \u003d\u003d\u003d MetricType.NUM_RUNS to increment NUM_RUNS. For the default case, I want it to only go there if we get an invalid metric type.",
       "parentUuid": "e531cdc4_a055a896",
+      "revId": "4f72d9aded2d40071e2b4c20457eae5782df87a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8ca246e_238b1034",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-06-06T00:03:56Z",
+      "side": 1,
+      "message": "You can put both cases (including undefined) in the switch, right?\nWhile undefined likely means NUM_RUNS right now, I strongly believe we should not just numRuns++ in this CL. I\u0027d make it soft error for now, and then fix the backend asap to not omit metricType/metricValue (it\u0027s a 2 line fix), as it would be very hard to debug a bug with the metrics if it were just incrementing numRuns when undefined.",
+      "parentUuid": "ca7dab9b_fdc2b3c4",
       "revId": "4f72d9aded2d40071e2b4c20457eae5782df87a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
