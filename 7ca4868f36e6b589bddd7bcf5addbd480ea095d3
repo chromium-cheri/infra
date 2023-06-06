@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ba38d0c_ebc2b4cf",
+        "filename": "go/src/infra/build/siso/ui/declarativeui.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-06-06T08:47:02Z",
+      "side": 1,
+      "message": "*sigh*...",
+      "revId": "7ca4868f36e6b589bddd7bcf5addbd480ea095d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f69e540_5bf23218",
+        "filename": "go/src/infra/build/siso/ui/declarativeui.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-06-06T08:47:02Z",
+      "side": 1,
+      "message": "I\u0027m not sure.. one spinner in a good place in the UI is probably enough to show the user that \"this thing is still running and doing something\". More spinners don\u0027t really provide more information to the user.\n\nFor those cases like multiple running actions, it\u0027s probably better to have a timer for each line that counts up, like a stopwatch.",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 50
+      },
+      "revId": "7ca4868f36e6b589bddd7bcf5addbd480ea095d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
