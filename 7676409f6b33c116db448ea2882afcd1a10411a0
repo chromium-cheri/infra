@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85dbd70d_e6822b14",
+        "filename": "go/src/infra/tools/git/git_flag.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1312822
+      },
+      "writtenOn": "2023-06-06T20:44:05Z",
+      "side": 1,
+      "message": "You\u0027re going to need a nested switch statement here:\n```\ncase \"submodule\":\nswitch ga.SubcommandArgs[0] {\ncase \"sync\", \"update\", etc:\n     return true\n}\n```",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 80
+      },
+      "revId": "7676409f6b33c116db448ea2882afcd1a10411a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
