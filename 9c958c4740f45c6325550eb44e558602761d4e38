@@ -22,6 +22,30 @@
       },
       "revId": "9c958c4740f45c6325550eb44e558602761d4e38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f09a0a6a_7502ce9d",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-06-07T21:50:11Z",
+      "side": 1,
+      "message": "\u003e I could imagine a use-case one day of wanting to use some other `go` command functionality from outside of this directory.\n\nRight—this was meant apply only until there\u0027s a concrete need for that, and not after.\n\nI\u0027ll just drop the panic for now; there\u0027s only 3 spec.goCmd calls in testing the main repo now (and 2 of them will be going away after Go 1.20 is unsupported), and we\u0027re now less likely to miss its dir parameter being not what we expect.",
+      "parentUuid": "ecfb5bab_0af23738",
+      "range": {
+        "startLine": 330,
+        "startChar": 1,
+        "endLine": 332,
+        "endChar": 2
+      },
+      "revId": "9c958c4740f45c6325550eb44e558602761d4e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
