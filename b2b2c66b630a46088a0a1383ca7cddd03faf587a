@@ -22,6 +22,30 @@
       },
       "revId": "b2b2c66b630a46088a0a1383ca7cddd03faf587a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fcdc1c5_94efeab8",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-06-07T21:50:11Z",
+      "side": 1,
+      "message": "Thanks for catching that PS 1 broke guidelines 1 and 2 written down in golangbuild\u0027s package comment—that was unintentional, and fixed in PS 2.",
+      "parentUuid": "2a3fe4d0_337b12b8",
+      "range": {
+        "startLine": 266,
+        "startChar": 1,
+        "endLine": 271,
+        "endChar": 4
+      },
+      "revId": "b2b2c66b630a46088a0a1383ca7cddd03faf587a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
