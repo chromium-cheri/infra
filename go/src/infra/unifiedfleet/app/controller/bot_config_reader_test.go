@@ -366,6 +366,32 @@ func TestParseSecurityConfig(t *testing.T) {
 			So(err, ShouldNotBeNil)
 			So(err.Error(), ShouldContainSubstring, "NotFound")
 		})
+		Convey("Cleans up stale configs", func() {
+			ownership := &ufspb.OwnershipData{PoolName: "pool1"}
+			resp, err := registration.CreateMachine(ctx, mockChromeBrowserMachine("test10-1", "test1"))
+			So(resp, ShouldNotBeNil)
+			So(resp.Ownership, ShouldBeNil)
+			So(err, ShouldBeNil)
+
+			resp, err = registration.UpdateMachineOwnership(ctx, "test10-1", ownership)
+			So(resp, ShouldNotBeNil)
+			So(err, ShouldBeNil)
+			So(resp.Ownership, ShouldNotBeNil)
+
+			_, err = inventory.PutOwnershipData(ctx, ownership, "test10-1", inventory.AssetTypeMachine)
+			So(err, ShouldBeNil)
+
+			ParseSecurityConfig(ctx, mockSecurityConfig("test{5,6}-1", "abc", "testSwarming", "customer", "trusted", "builder"))
+
+			configResp, err := inventory.GetOwnershipData(ctx, "test10-1")
+			So(configResp, ShouldBeNil)
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, "NotFound")
+			resp, err = registration.GetMachine(ctx, "test10-1")
+			So(resp, ShouldNotBeNil)
+			So(err, ShouldBeNil)
+			So(resp.Ownership, ShouldBeNil)
+		})
 	})
 }
 
@@ -404,17 +430,17 @@ func TestGetOwnershipData(t *testing.T) {
 		Convey("happy path - machine", func() {
 			ctx := encTestingContext()
 			ctx = config.Use(ctx, contextConfig)
-			resp, err := registration.CreateMachine(ctx, mockChromeBrowserMachine("testing-1", "testing1"))
+			resp, err := registration.CreateMachine(ctx, mockChromeBrowserMachine("test1-1", "testing1"))
 			So(resp, ShouldNotBeNil)
 			So(err, ShouldBeNil)
 
 			err = ImportBotConfigs(ctx)
 			So(err, ShouldBeNil)
-			ownership, err := GetOwnershipData(ctx, "testing-1")
+			ownership, err := GetOwnershipData(ctx, "test1-1")
 
 			So(err, ShouldBeNil)
 			So(ownership, ShouldNotBeNil)
-			So(ownership.Pools, ShouldContain, "test")
+			So(ownership.Pools, ShouldContain, "abc")
 			So(ownership.SwarmingInstance, ShouldEqual, "testSwarming")
 		})
 		Convey("happy path - vm", func() {
@@ -428,7 +454,7 @@ func TestGetOwnershipData(t *testing.T) {
 
 			err = ImportBotConfigs(ctx)
 			So(err, ShouldBeNil)
-			ownership, err := GetOwnershipData(ctx, "vm-1")
+			ownership, err := GetOwnershipData(ctx, "vm-")
 
 			So(ownership, ShouldNotBeNil)
 			So(err, ShouldBeNil)
@@ -444,7 +470,7 @@ func TestGetOwnershipData(t *testing.T) {
 
 			err = ImportBotConfigs(ctx)
 			So(err, ShouldBeNil)
-			ownership, err := GetOwnershipData(ctx, "testLSE1")
+			ownership, err := GetOwnershipData(ctx, "testLSE")
 
 			So(ownership, ShouldNotBeNil)
 			So(err, ShouldBeNil)
