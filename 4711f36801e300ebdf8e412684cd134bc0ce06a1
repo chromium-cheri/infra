@@ -68,6 +68,23 @@
       "message": "Add iannucci@google.com again to rubber stamp this cl",
       "revId": "4711f36801e300ebdf8e412684cd134bc0ce06a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b563ccc_9201e010",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2023-06-07T14:09:00Z",
+      "side": 1,
+      "message": "Is ejs upgraded to 3.1.7?",
+      "revId": "4711f36801e300ebdf8e412684cd134bc0ce06a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
