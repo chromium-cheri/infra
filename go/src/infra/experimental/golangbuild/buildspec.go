@@ -30,6 +30,7 @@ import (
 	sauth "go.chromium.org/luci/server/auth"
 )
 
+// buildSpec specifies what a single build will do.
 type buildSpec struct {
 	auth *auth.Authenticator
 
@@ -258,6 +259,19 @@ func (b *buildSpec) distTestNoJSONArgs(run string) []string {
 		args = append(args, "-race")
 	}
 	return append(args, "-run="+run)
+}
+
+// repoToModules discovers and reports modules in b.subrepoDir to be tested.
+func (b *buildSpec) repoToModules(ctx context.Context) (modRoots []string, err error) {
+	step, ctx := build.StartStep(ctx, "discover modules")
+	defer func() {
+		// Any failure in this function is an infrastructure failure.
+		err = build.AttachStatus(err, bbpb.Status_INFRA_FAILURE, nil)
+		step.End(err)
+	}()
+
+	// TODO: Also test packages in nested modules. See go.dev/issue/32528.
+	return []string{b.subrepoDir}, nil
 }
 
 const cloudProject = "golang-ci-luci"

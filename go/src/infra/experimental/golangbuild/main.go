@@ -208,10 +208,15 @@ func run(ctx context.Context, args []string, st *build.State, inputs *golangbuil
 		}
 
 		// Test this specific subrepo.
-		// TODO: Also test packages in nested modules.
-		testCmd := spec.wrapTestCmd(spec.goCmd(ctx, spec.subrepoDir, spec.goTestArgs("./...")...))
-		if err := runCommandAsStep(ctx, "go test -json [-short] [-race] ./...", testCmd, false); err != nil {
+		modRoots, err := spec.repoToModules(ctx)
+		if err != nil {
 			return err
+		}
+		for _, modRoot := range modRoots {
+			testCmd := spec.wrapTestCmd(spec.goCmd(ctx, modRoot, spec.goTestArgs("./...")...))
+			if err := runCommandAsStep(ctx, "go test -json [-short] [-race] ./...", testCmd, false); err != nil {
+				return err
+			}
 		}
 	}
 	return nil
