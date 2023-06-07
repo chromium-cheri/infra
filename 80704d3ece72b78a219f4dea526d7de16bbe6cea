@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae9fc857_4faaf958",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-07T16:46:06Z",
+      "side": 1,
+      "message": "lgtm but I\u0027m not sure what I missed in my attempt at this (expectations here look better)",
+      "revId": "80704d3ece72b78a219f4dea526d7de16bbe6cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01b1e4e0_3bbee8f3",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-07T16:46:06Z",
+      "side": 1,
+      "message": "I would just do this up in the if/elif block where repo_url and gclient_config are picked",
+      "revId": "80704d3ece72b78a219f4dea526d7de16bbe6cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
