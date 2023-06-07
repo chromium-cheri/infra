@@ -8,6 +8,7 @@ import (
 	"context"
 	"fmt"
 	"infra/experimental/golangbuild/golangbuildpb"
+	"io/fs"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -270,8 +271,24 @@ func (b *buildSpec) repoToModules(ctx context.Context) (modRoots []string, err e
 		step.End(err)
 	}()
 
-	// TODO: Also test packages in nested modules. See go.dev/issue/32528.
-	return []string{b.subrepoDir}, nil
+	// Discover all modules that we wish to test. See go.dev/issue/32528.
+	if err := filepath.WalkDir(b.subrepoDir, func(path string, d fs.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		if d.IsDir() && (strings.HasPrefix(d.Name(), ".") || strings.HasPrefix(d.Name(), "_") || d.Name() == "testdata") {
+			// Skip directories that we're not looking to support having testable modules in.
+			return fs.SkipDir
+		}
+		if goModFile := d.Name() == "go.mod" && !d.IsDir(); goModFile {
+			modRoots = append(modRoots, filepath.Dir(path))
+		}
+		return nil
+	}); err != nil {
+		return nil, err
+	}
+
+	return modRoots, nil
 }
 
 const cloudProject = "golang-ci-luci"
