@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "824a8e84_33fd8132",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-07T13:28:01Z",
+      "side": 1,
+      "message": "that approach is how i would have done it too (reference: https://stackoverflow.com/a/73875035)",
+      "parentUuid": "49a79373_09642719",
+      "revId": "35014cae7ca48dada588661ade3027c471ca2b04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6d8bad4_697f2a55",
@@ -71,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62fcf47d_cf5cba65",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/platform/debian.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-07T13:28:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8019069_8bd0517b",
+      "revId": "35014cae7ca48dada588661ade3027c471ca2b04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be7c8851_0f1ca213",
@@ -102,6 +138,24 @@
       "side": 1,
       "message": "Thank you.",
       "parentUuid": "be7c8851_0f1ca213",
+      "revId": "35014cae7ca48dada588661ade3027c471ca2b04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16eaa325_a19845c5",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/platform/i_platform.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-07T13:28:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fec3a106_e86ecbc0",
       "revId": "35014cae7ca48dada588661ade3027c471ca2b04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
