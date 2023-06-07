@@ -100,6 +100,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9e45114_0db07f09",
+        "filename": "go/src/infra/build/siso/subcmd/version/version.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-07T05:27:37Z",
+      "side": 1,
+      "message": "Yeah, but we can get context via\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/cli/cli.go;l\u003d56;drc\u003d1c3c334b82d5fa231843736c60ffa6ad7a39eae9",
+      "parentUuid": "0b69db0c_b8e132c9",
+      "range": {
+        "startLine": 108,
+        "startChar": 19,
+        "endLine": 108,
+        "endChar": 22
+      },
+      "revId": "458d12ac8ea50cb4e8bc07799fddfdc5ddf9617b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a862e0ae_8301af6d",
