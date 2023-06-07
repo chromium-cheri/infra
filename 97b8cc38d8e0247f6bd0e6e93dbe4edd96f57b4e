@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a687d8e4_5e5f803f",
+        "filename": "go/src/infra/unifiedfleet/app/model/datastore/datastore.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-06-07T22:59:47Z",
+      "side": 1,
+      "message": "Wonder if this will increase the runtime. The previous exists was a `keysonly` query. I guess we can\u0027t do that here.",
+      "range": {
+        "startLine": 71,
+        "startChar": 10,
+        "endLine": 71,
+        "endChar": 38
+      },
+      "revId": "97b8cc38d8e0247f6bd0e6e93dbe4edd96f57b4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
