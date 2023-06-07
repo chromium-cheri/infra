@@ -33,6 +33,24 @@
       "message": "I would just do this up in the if/elif block where repo_url and gclient_config are picked",
       "revId": "80704d3ece72b78a219f4dea526d7de16bbe6cea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2a7477a_bdda222a",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-06-07T16:50:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01b1e4e0_3bbee8f3",
+      "revId": "80704d3ece72b78a219f4dea526d7de16bbe6cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
