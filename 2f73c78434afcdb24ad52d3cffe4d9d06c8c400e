@@ -53,6 +53,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc5164a9_a1810295",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-06-07T18:29:53Z",
+      "side": 1,
+      "message": "I was able to test the front end runs but I\u0027ll wait for the +1 here to try adding to the table to verify the fetch works. I did run the query without merging and it lgtm",
+      "parentUuid": "ad0d93dc_8c9220de",
+      "revId": "2f73c78434afcdb24ad52d3cffe4d9d06c8c400e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b41c32f0_2e1c6bb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-06-07T18:29:53Z",
+      "side": 1,
+      "message": "Ah sorry for the duplicate review, I offered to add it in the CQ meeting since no one was sure where Stephanie got with it. I should\u0027ve checked for an open CL though",
+      "parentUuid": "875e7a3d_13f87264",
+      "revId": "2f73c78434afcdb24ad52d3cffe4d9d06c8c400e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "801faa0a_3a52dd90",
@@ -66,6 +102,24 @@
       "writtenOn": "2023-06-02T00:47:17Z",
       "side": 1,
       "message": "So you don\u0027t want to sum up all the rows immediately. task_results_summary can have duplicate rows, so you need to group by task_id and take the max of the timestamp_diff first, and then sum them up in a subsequent query.",
+      "revId": "2f73c78434afcdb24ad52d3cffe4d9d06c8c400e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29dca789_f6199d10",
+        "filename": "go/src/infra/appengine/statsui/sql/cq_builder_metrics/cq_builder_metrics_day_total_suite_runtime.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-06-07T18:29:53Z",
+      "side": 1,
+      "message": "Done. Is this for deduped tasks? I would think we want to include the deduped tasks to have more consistent total swarming time the suite contains. I spot checked the data and it looked pretty reasonable for the ones I checked.",
+      "parentUuid": "801faa0a_3a52dd90",
       "revId": "2f73c78434afcdb24ad52d3cffe4d9d06c8c400e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
