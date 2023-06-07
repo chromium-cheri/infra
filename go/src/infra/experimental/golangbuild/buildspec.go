@@ -16,6 +16,7 @@ import (
 	"strings"
 
 	clouddatastore "cloud.google.com/go/datastore"
+	"golang.org/x/exp/slices"
 	"google.golang.org/api/option"
 
 	"go.chromium.org/luci/auth"
@@ -38,6 +39,7 @@ type buildSpec struct {
 	builderName string
 	goroot      string
 	subrepoDir  string
+	mkdirNested func(oldDir string) (newDir string, _ error) // mkdirNested creates a new directory to hold a nested module.
 	gopath      string
 	gocacheDir  string
 	toolsRoot   string
@@ -156,8 +158,16 @@ func deriveBuildSpec(ctx context.Context, cwd, toolsRoot string, st *build.State
 	}
 
 	var subrepoDir string
+	var mkdirNested func(string) (string, error)
 	if inputs.Project != "go" {
 		subrepoDir = filepath.Join(cwd, "targetrepo")
+		mkdirNested = func(oldDir string) (newDir string, _ error) {
+			randomDir, err := os.MkdirTemp(cwd, "nestedmod")
+			if err != nil {
+				return "", err
+			}
+			return filepath.Join(randomDir, filepath.Base(oldDir)), nil
+		}
 	}
 
 	// Collect enabled experiments.
@@ -173,6 +183,7 @@ func deriveBuildSpec(ctx context.Context, cwd, toolsRoot string, st *build.State
 		gopath:      filepath.Join(cwd, "gopath"),
 		gocacheDir:  filepath.Join(cwd, "gocache"),
 		subrepoDir:  subrepoDir,
+		mkdirNested: mkdirNested,
 		toolsRoot:   toolsRoot,
 		casInstance: casInst,
 		inputs:      inputs,
@@ -286,6 +297,25 @@ func (b *buildSpec) repoToModules(ctx context.Context) (modRoots []string, err e
 		return nil
 	}); err != nil {
 		return nil, err
+	}
+
+	// Move nested modules to directories that aren't predictably-relative to each other
+	// to catch accidental reads across nested module boundaries. See go.dev/issue/34352.
+	//
+	// Sort modRoots by increasing nested-ness, and do this
+	// in reverse order for all but the first (root) module.
+	slices.SortFunc(modRoots, func(a, b string) bool {
+		return strings.Count(a, string(filepath.Separator)) < strings.Count(b, string(filepath.Separator))
+	})
+	for i := len(modRoots) - 1; i >= 1; i-- {
+		newDir, err := b.mkdirNested(modRoots[i])
+		if err != nil {
+			return nil, err
+		}
+		if err := os.Rename(modRoots[i], newDir); err != nil {
+			return nil, err
+		}
+		modRoots[i] = newDir
 	}
 
 	return modRoots, nil
