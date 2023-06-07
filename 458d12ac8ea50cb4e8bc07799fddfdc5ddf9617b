@@ -124,6 +124,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb8e4c03_8829a85f",
+        "filename": "go/src/infra/build/siso/subcmd/version/version.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-07T06:22:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9e45114_0db07f09",
+      "range": {
+        "startLine": 108,
+        "startChar": 19,
+        "endLine": 108,
+        "endChar": 22
+      },
+      "revId": "458d12ac8ea50cb4e8bc07799fddfdc5ddf9617b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a862e0ae_8301af6d",
