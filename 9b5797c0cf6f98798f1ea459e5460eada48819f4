@@ -34,6 +34,24 @@
       "parentUuid": "54269b44_10338250",
       "revId": "9b5797c0cf6f98798f1ea459e5460eada48819f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61b11404_055d83ce",
+        "filename": "go/src/infra/tools/git/git_flag.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-07T04:41:33Z",
+      "side": 1,
+      "message": "Yeah partial clones is what I meant.\n\nIf you include \u0027checkout\u0027 though then probably like 99.9% of the git commands which can even emit error messages are actually covered at that point 😄\n\nPeeking the config is definitely a better way to do this... this tool really needs an overhaul though.",
+      "parentUuid": "9c9e2c33_a65377ab",
+      "revId": "9b5797c0cf6f98798f1ea459e5460eada48819f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
