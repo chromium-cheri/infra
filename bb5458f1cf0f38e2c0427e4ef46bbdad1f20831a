@@ -34,6 +34,24 @@
       "parentUuid": "b28b6a88_9a5b4280",
       "revId": "bb5458f1cf0f38e2c0427e4ef46bbdad1f20831a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec9abf08_3f81e7f0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-06-07T04:27:17Z",
+      "side": 1,
+      "message": "Ah, that\u0027s a far better approach I should\u0027ve thought of, thank you for pointing that out. We give starlark config responsibility to convert rewrapper args to reproxy i.e. siso in reproxy mode doesn\u0027t know about rewrapper, so I think that makes the most sense. I\u0027ll drop this CL",
+      "parentUuid": "033d3a35_49a52fa7",
+      "revId": "bb5458f1cf0f38e2c0427e4ef46bbdad1f20831a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
