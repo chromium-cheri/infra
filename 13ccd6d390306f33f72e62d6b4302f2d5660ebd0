@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21f03ae6_6460a21f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-06-07T22:57:44Z",
+      "side": 1,
+      "message": "LGTM + a concern",
+      "revId": "13ccd6d390306f33f72e62d6b4302f2d5660ebd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d6c3e98_2a4f8c61",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/device_config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-06-07T22:57:44Z",
+      "side": 1,
+      "message": "Could this possibly cause issues with any board or model with `-` in the name. I can\u0027t think of anything other than `fizz-labstation` currently. But can\u0027t promise that there won\u0027t be one in the future. Might be better to use a more obscure separator.\n\nhttps://chromeos-swarming.appspot.com/botlist?c\u003did\u0026c\u003dtask\u0026c\u003ddut_state\u0026c\u003dlabel-servo_state\u0026c\u003dstatus\u0026d\u003dasc\u0026f\u003dlabel-board%3Afizz-labstation\u0026k\u003ddut_state\u0026s\u003did",
+      "range": {
+        "startLine": 59,
+        "startChar": 8,
+        "endLine": 59,
+        "endChar": 114
+      },
+      "revId": "13ccd6d390306f33f72e62d6b4302f2d5660ebd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
