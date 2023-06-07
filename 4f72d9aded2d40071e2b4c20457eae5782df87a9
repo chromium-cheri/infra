@@ -215,6 +215,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "773e1796_45a453e8",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-06-07T22:33:39Z",
+      "side": 1,
+      "message": "Whelp the fix I was thinking of won\u0027t work. The best fix is to generate ts bindings via protoc like I mentioned earlier, but an intermediate solution would be \n```\nif metric.metricValue \u003d\u003d\u003d undefined\n  metric.metricValue \u003d 0\nif metric.metricType \u003d\u003d\u003d undefined\n  metric.metricType \u003d 0 as MetricType\n```\n\nThen we can remove the early return on line 30/31 and we don\u0027t have to handle the undefined case.",
+      "parentUuid": "584816a2_78bc4336",
+      "revId": "4f72d9aded2d40071e2b4c20457eae5782df87a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ffb08cd6_3544c6fc",
         "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
         "patchSetId": 9
