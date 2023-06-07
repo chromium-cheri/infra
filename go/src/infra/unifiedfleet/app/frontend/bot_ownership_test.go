@@ -64,21 +64,21 @@ func TestGetOwnershipData(t *testing.T) {
 	Convey("Get Ownership Data for Bots", t, func() {
 		Convey("happy path", func() {
 			resp, err := registration.CreateMachine(ctx, &ufspb.Machine{
-				Name: "testing-1"})
+				Name: "test1-1"})
 			So(resp, ShouldNotBeNil)
 			So(err, ShouldBeNil)
 
 			err = controller.ImportBotConfigs(ctx)
 			So(err, ShouldBeNil)
 			req := &api.GetOwnershipDataRequest{
-				Hostname: "testing-1",
+				Hostname: "test1-1",
 			}
 
 			res, err := tf.Fleet.GetOwnershipData(ctx, req)
 
 			So(err, ShouldBeNil)
 			So(res, ShouldNotBeNil)
-			So(res.Pools, ShouldContain, "test")
+			So(res.Pools, ShouldContain, "abc")
 			So(res.SwarmingInstance, ShouldEqual, "testSwarming")
 		})
 		Convey("Missing host - returns error", func() {
