@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "127d2209_46e29ebf",
+        "filename": "go/src/infra/tools/dirmd/cli/updater/bq.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2023-06-07T18:39:10Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "4f12accf_a539a0eb",
+      "revId": "9dcafcf482fcb94282595b6c4e72aef743605c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f077b49_5ed58c25",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-06-07T16:13:58Z",
       "side": 1,
       "message": "Regenerated these with `go generate`. It wasn\u0027t clear to me where to protoc version was pinned and why I seem to have an old version?",
+      "range": {
+        "startLine": 8,
+        "startChar": 24,
+        "endLine": 8,
+        "endChar": 25
+      },
+      "revId": "9dcafcf482fcb94282595b6c4e72aef743605c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a26cd17_84fbc8ed",
+        "filename": "go/src/infra/tools/dirmd/proto/dir_metadata.pb.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2023-06-07T18:39:10Z",
+      "side": 1,
+      "message": "Discussed in https://chat.google.com/room/AAAAXGgrwSo/LmPME3Q0wdU.",
+      "parentUuid": "9f077b49_5ed58c25",
       "range": {
         "startLine": 8,
         "startChar": 24,
