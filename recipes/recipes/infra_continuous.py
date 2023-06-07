@@ -72,12 +72,10 @@ CIPD_PACKAGE_BUILDERS = {
     # Windows 64 bit builder runs and tests for both 64 && 32 bit.
     'infra-continuous-win10-64': [
         'native:test',
-        'windows-386:test',
         'windows-arm64',  # cross compiled, so don't run tests.
     ],
     'infra-continuous-win11-64': [
         'native:test',
-        'windows-386:test',
     ],
 
     # Internal builders, they use exact same recipe.
@@ -87,7 +85,6 @@ CIPD_PACKAGE_BUILDERS = {
     ],
     'infra-internal-continuous-win-64': [
         'native:test',
-        'windows-386:test',
         'windows-arm64',  # cross compiled, so don't run tests.
     ],
     'infra-internal-continuous-mac-11-64': ['native:test:legacy',],
@@ -100,7 +97,6 @@ CIPD_PACKAGE_BUILDERS = {
         'native',  # ~120 sec
     ],
     'infra-packager-linux-xc1': [
-        'linux-386',  # ~60 sec
         'linux-arm',  # ~60 sec
         'linux-arm64',  # ~60 sec
     ],
@@ -126,7 +122,6 @@ CIPD_PACKAGE_BUILDERS = {
     ],
     'infra-packager-win-64': [
         'native',  # ~60 sec
-        'windows-386',  # ~100 sec
         'windows-arm64',  # not timed
     ],
     'infra-internal-packager-linux-64': [
@@ -146,7 +141,6 @@ CIPD_PACKAGE_BUILDERS = {
     ],
     'infra-internal-packager-win-64': [
         'native',  # ~60 sec
-        'windows-386',  # ~40 sec
         'windows-arm64',  # not timed
     ],
 }
