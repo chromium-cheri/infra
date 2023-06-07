@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30c21ba3_657006e0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-07T05:23:23Z",
+      "side": 1,
+      "message": "Wow, this looks really nice! \nIs there any disadvantages or risks of this approach?",
+      "range": {
+        "startLine": 18,
+        "startChar": 97,
+        "endLine": 18,
+        "endChar": 102
+      },
+      "revId": "fba19b5c29c459b24cccfe7fec889af94ad3a70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "594b0f07_a37e8931",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-07T05:23:23Z",
+      "side": 1,
+      "message": "nit: Why doesn\u0027t `fsys.SetState()` set this value inside the method?",
+      "range": {
+        "startLine": 92,
+        "startChar": 3,
+        "endLine": 92,
+        "endChar": 21
+      },
+      "revId": "fba19b5c29c459b24cccfe7fec889af94ad3a70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
