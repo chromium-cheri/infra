@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecfb5bab_0af23738",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-06-07T20:18:46Z",
+      "side": 1,
+      "message": "I think this might be a little too strong of a check. I could imagine a use-case one day of wanting to use some other `go` command functionality from outside of this directory.\n\nI would be more comfortable enforcing this at a different level, for example when specifically doing `go dist test`.\n\nthat might mean e.g. replacing distTestArgs() with e.g. goDistTestArgs which returns an *exec.Cmd, and doesn\u0027t even _let_ you specify the directory to run it in. it just gets GOROOT/src from the build spec and does the right thing.",
+      "range": {
+        "startLine": 330,
+        "startChar": 1,
+        "endLine": 332,
+        "endChar": 2
+      },
+      "revId": "9c958c4740f45c6325550eb44e558602761d4e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
