@@ -10,15 +10,16 @@ import (
 	"testing"
 	"time"
 
-	"github.com/google/go-cmp/cmp"
-	"github.com/google/go-cmp/cmp/cmpopts"
-	"github.com/stretchr/testify/mock"
-	moblabapipb "google.golang.org/genproto/googleapis/chromeos/moblab/v1beta1"
 	mk "infra/cros/satlab/satlabrpcserver/mocks"
 	pb "infra/cros/satlab/satlabrpcserver/proto"
 	"infra/cros/satlab/satlabrpcserver/services/build_services"
 	"infra/cros/satlab/satlabrpcserver/utils"
 	"infra/cros/satlab/satlabrpcserver/utils/constants"
+
+	"github.com/google/go-cmp/cmp"
+	"github.com/google/go-cmp/cmp/cmpopts"
+	"github.com/stretchr/testify/mock"
+	moblabapipb "google.golang.org/genproto/googleapis/chromeos/moblab/v1beta1"
 )
 
 // checkShouldRaiseError it is a helper function to check the response should raise error.

@@ -10,10 +10,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/gliderlabs/ssh"
-	cssh "golang.org/x/crypto/ssh"
 	"infra/cros/satlab/satlabrpcserver/fake"
 	"infra/cros/satlab/satlabrpcserver/utils/constants"
+
+	"github.com/gliderlabs/ssh"
+	cssh "golang.org/x/crypto/ssh"
 )
 
 func TestSSHConnectionShouldWork(t *testing.T) {
