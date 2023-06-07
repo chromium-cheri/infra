@@ -39,6 +39,30 @@
       },
       "revId": "c92538547b0d52215515c4c99453270d63b98a42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "831b756f_d8a22c82",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1540893
+      },
+      "writtenOn": "2023-06-07T17:32:59Z",
+      "side": 1,
+      "message": "I think nowadays it\u0027s best to install runtime after accepting license and runFirstLaunch because we are using command line to install additional runtimes, instead of changing the file structure.\nFor other Xcodes (like 14 or 13), it should already have runtime bundled, so no need to install additional runtime separatel -- the `os.IsNotExist(statErr)` conditional statement would be false",
+      "parentUuid": "8f6a8cd3_8101e4b1",
+      "range": {
+        "startLine": 402,
+        "startChar": 0,
+        "endLine": 410,
+        "endChar": 2
+      },
+      "revId": "c92538547b0d52215515c4c99453270d63b98a42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
