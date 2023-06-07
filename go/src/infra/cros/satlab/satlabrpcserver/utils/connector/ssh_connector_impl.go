@@ -9,8 +9,9 @@ import (
 	"sync"
 	"time"
 
-	"golang.org/x/crypto/ssh"
 	"infra/cros/satlab/satlabrpcserver/utils"
+
+	"golang.org/x/crypto/ssh"
 )
 
 type SSHConnector struct {

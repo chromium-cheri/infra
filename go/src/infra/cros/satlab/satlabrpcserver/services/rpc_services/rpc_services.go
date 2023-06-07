@@ -10,13 +10,15 @@ import (
 	"sort"
 	"strconv"
 
-	"github.com/hashicorp/go-version"
+	run_pkg "infra/cros/satlab/satlab/external/components/run"
 	pb "infra/cros/satlab/satlabrpcserver/proto"
 	"infra/cros/satlab/satlabrpcserver/services/bucket_services"
 	"infra/cros/satlab/satlabrpcserver/services/build_services"
 	"infra/cros/satlab/satlabrpcserver/services/dut_services"
 	"infra/cros/satlab/satlabrpcserver/utils"
 	"infra/cros/satlab/satlabrpcserver/utils/constants"
+
+	"github.com/hashicorp/go-version"
 )
 
 // SatlabRpcServiceServer is the gRPC service that provides every function.
@@ -272,6 +274,25 @@ func (s *SatlabRpcServiceServer) ListConnectedDutsFirmware(ctx context.Context, 
 	}
 
 	return &pb.ListConnectedDutsFirmwareResponse{Duts: DUTsResponse}, nil
+}
+
+// Run suite triggers the test suite on the satlab. Right now, this is implemented using CTPBuildRequest
+func (s *SatlabRpcServiceServer) RunSuite(ctx context.Context, in *pb.RunSuiteRequest) (*pb.RunSuiteResponse, error) {
+	// cast
+	run_command := &run_pkg.Run{
+		RunFlags: run_pkg.RunFlags{
+			Suite:     in.Suite,
+			Model:     in.Model,
+			Board:     in.BuildTarget,
+			Milestone: in.Milestone,
+			Build:     in.BuildVersion,
+			Pool:      in.Pool},
+	}
+	result := run_command.RunWithoutArgs()
+	if result != nil {
+		return nil, result
+	}
+	return &pb.RunSuiteResponse{}, nil
 }
 
 // Close clean up

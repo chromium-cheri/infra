@@ -14,6 +14,10 @@ service SatlabRpcService {
   rpc list_build_versions (ListBuildVersionsRequest) returns (ListBuildVersionsResponse);
   rpc stage_build (StageBuildRequest) returns (StageBuildResponse);
   rpc list_connected_duts_firmware(ListConnectedDutsFirmwareRequest) returns (ListConnectedDutsFirmwareResponse);
+
+  // services to run different types of test suites
+  rpc run_suite (RunSuiteRequest) returns (RunSuiteResponse) {} 
+  //  services to run single test
 }
 
 message ListBuildTargetsRequest {
@@ -103,4 +107,19 @@ message ConnectedDutFirmwareInfo {
 // NEXT_TAG = 2
 message ListConnectedDutsFirmwareResponse {
   repeated ConnectedDutFirmwareInfo duts = 1;
+}
+
+// NEXT_TAG = 7
+message RunSuiteRequest {
+  string suite = 1;
+  string build_target = 2;
+  string milestone = 3;
+  string build_version = 4;
+  string model = 5;
+  string pool = 6;
+}
+
+// NEXT_TAG = 2
+message RunSuiteResponse {
+  string message = 1;
 }
