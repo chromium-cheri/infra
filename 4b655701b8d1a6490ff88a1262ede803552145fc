@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd785aec_ad811871",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1540893
+      },
+      "writtenOn": "2023-06-07T16:34:22Z",
+      "side": 1,
+      "message": "this code already exists. I just moved them up to be better organized",
+      "range": {
+        "startLine": 223,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 1
+      },
+      "revId": "4b655701b8d1a6490ff88a1262ede803552145fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
