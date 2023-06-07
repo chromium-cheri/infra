@@ -52,6 +52,24 @@
       "parentUuid": "033d3a35_49a52fa7",
       "revId": "bb5458f1cf0f38e2c0427e4ef46bbdad1f20831a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64095eeb_b5a0ba8b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-07T05:14:38Z",
+      "side": 1,
+      "message": "\u003e siso in reproxy mode doesn\u0027t know about rewrapper,so I think that makes the most sense.\n\nThat sounds good to me, too. Thanks!",
+      "parentUuid": "ec9abf08_3f81e7f0",
+      "revId": "bb5458f1cf0f38e2c0427e4ef46bbdad1f20831a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
