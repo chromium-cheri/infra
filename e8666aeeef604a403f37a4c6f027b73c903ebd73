@@ -39,6 +39,30 @@
       },
       "revId": "e8666aeeef604a403f37a4c6f027b73c903ebd73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af654d7b_54d1de05",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-06-07T20:53:12Z",
+      "side": 1,
+      "message": "I should\u0027ve mentioned: I remembered you suggesting that and I tried it, but without -scopes specified, it prompted for fewer scopes and not enough for the Gitiles REST client to be accessible:\n\n```\n$ luci-auth login\nGetting a refresh token with following OAuth scopes:\n  * https://www.googleapis.com/auth/userinfo.email\n\nVisit this link to complete [...]\n\n$ luci-auth login -scopes \"https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/gerritcodereview https://www.googleapis.com/auth/cloud-platform\"\nGetting a refresh token with following OAuth scopes:\n  * https://www.googleapis.com/auth/cloud-platform\n  * https://www.googleapis.com/auth/gerritcodereview\n  * https://www.googleapis.com/auth/userinfo.email\n\nVisit this link to complete [...]\n```\n\nHappy to follow up if I overlooked something.",
+      "parentUuid": "e5a96155_7bc520f2",
+      "range": {
+        "startLine": 11,
+        "startChar": 28,
+        "endLine": 11,
+        "endChar": 170
+      },
+      "revId": "e8666aeeef604a403f37a4c6f027b73c903ebd73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
