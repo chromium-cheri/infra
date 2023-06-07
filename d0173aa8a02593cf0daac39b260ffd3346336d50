@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "167efa6e_8f607564",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-06-07T23:08:21Z",
+      "side": 1,
+      "message": "This means you\u0027ll need to check for null values for these columns and display whatever value we want to represent them as on the front end (I don\u0027t think it makes sense for us to put the placeholder in the backend)",
+      "revId": "d0173aa8a02593cf0daac39b260ffd3346336d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
