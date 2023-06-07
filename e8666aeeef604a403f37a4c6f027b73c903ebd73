@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70adcf31_bca209ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-06-07T20:13:47Z",
+      "side": 1,
+      "message": "thanks for the annotations! much better",
+      "revId": "e8666aeeef604a403f37a4c6f027b73c903ebd73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5a96155_7bc520f2",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-06-07T20:13:47Z",
+      "side": 1,
+      "message": "IIRC vadimsh told me that luci-auth login by default already include all 3 of these. I think it\u0027s my mistake for listing them explicitly.",
+      "range": {
+        "startLine": 11,
+        "startChar": 28,
+        "endLine": 11,
+        "endChar": 170
+      },
+      "revId": "e8666aeeef604a403f37a4c6f027b73c903ebd73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
