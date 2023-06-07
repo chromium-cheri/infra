@@ -113,8 +113,8 @@ const (
 	entryAfterLocal
 )
 
-// SetState sets states to the HashFS.
-func (hfs *HashFS) SetState(ctx context.Context, state *State) error {
+// SetState sets states to the HashFS, returns whether it is clean or not.
+func (hfs *HashFS) SetState(ctx context.Context, state *State) (bool, error) {
 	start := time.Now()
 	var neq, nnew, nnotexist, nfail, ninvalidate int
 	for i, ent := range state.Entries {
@@ -122,7 +122,7 @@ func (hfs *HashFS) SetState(ctx context.Context, state *State) error {
 			select {
 			case <-ctx.Done():
 				clog.Errorf(ctx, "interrupted in fs.SetState: %v", ctx.Err())
-				return ctx.Err()
+				return false, ctx.Err()
 			default:
 			}
 		}
@@ -155,7 +155,7 @@ func (hfs *HashFS) SetState(ctx context.Context, state *State) error {
 			e.action = ent.Action
 			_, err = hfs.directory.store(ctx, filepath.ToSlash(ent.Name), e)
 			if err != nil {
-				return err
+				return false, err
 			}
 			continue
 		}
@@ -205,11 +205,12 @@ func (hfs *HashFS) SetState(ctx context.Context, state *State) error {
 		}
 		_, err = hfs.directory.store(ctx, filepath.ToSlash(ent.Name), e)
 		if err != nil {
-			return err
+			return false, err
 		}
 	}
-	clog.Infof(ctx, "set state done: eq:%d new:%d not-exist:%d fail:%d invalidate:%d: %s", neq, nnew, nnotexist, nfail, ninvalidate, time.Since(start))
-	return nil
+	clean := nnew == 0 && nnotexist == 0 && nfail == 0 && ninvalidate == 0
+	clog.Infof(ctx, "set state done: clean:%t eq:%d new:%d not-exist:%d fail:%d invalidate:%d: %s", clean, neq, nnew, nnotexist, nfail, ninvalidate, time.Since(start))
+	return clean, nil
 }
 
 func newStateEntry(ent EntryState, ftime time.Time, dataSource DataSource, m *iometrics.IOMetrics) (*entry, entryStateType) {
