@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "161f00c7_2404bee1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-06-07T16:35:29Z",
+      "side": 1,
+      "message": "will be merged along with:\n1) skia auto-rollers revert: https://skia-review.googlesource.com/c/skia-autoroll-internal-config/+/705891\n2) reland infra builders config -\u003e infra/infra: https://chrome-internal-review.googlesource.com/c/infra/infra_internal/+/6016790\n\n\ninfra-internal led run: https://ci.chromium.org/ui/p/infra-internal/builders/prod.shadow/infra-packager-linux-64/9/overview\n\ninfra led: https://ci.chromium.org/ui/p/infra-internal/builders/prod.shadow/infra-packager-linux-64/7/overview\nfails with the expected error iiuc.\n\ninfra led with old build still using infra/infra: https://ci.chromium.org/ui/p/infra-internal/builders/prod.shadow/infra-internal-packager-linux-64/8/overview",
+      "revId": "9f81c7719a37348433f722bff4a695b380f85c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
