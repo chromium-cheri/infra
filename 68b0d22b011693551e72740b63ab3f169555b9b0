@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bd0aa2f_25258291",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-06-07T21:07:08Z",
+      "side": 1,
+      "message": "There are some larger changes in this. The API logic has all been moved to MetricContext.\n\nAggregation logic for multiple dates is not needed. But rather we need to showcase timeline view which toggles to a different expansion of the tables. (That will be implemented in a different cl but this cl is flexible to accommodate for those changes)",
+      "revId": "68b0d22b011693551e72740b63ab3f169555b9b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

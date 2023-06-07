@@ -124,6 +124,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb8685cb_6cdadab8",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-06-07T21:07:08Z",
+      "side": 1,
+      "message": "Yeah, I checked with Struan and that is the case for now \u003e.\u003e I\u0027ll speak to him again hopefully there\u0027s a solution where it doesn\u0027t omit and just sends a zero value. Either that or just not have a dataMetric object tied with that metricType altogether. \n\nI\u0027ll keep the alarm idea in the back burner! :)",
+      "parentUuid": "d3c37c9e_86ba287b",
+      "revId": "4f72d9aded2d40071e2b4c20457eae5782df87a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e531cdc4_a055a896",
@@ -173,6 +191,24 @@
       "side": 1,
       "message": "You can put both cases (including undefined) in the switch, right?\nWhile undefined likely means NUM_RUNS right now, I strongly believe we should not just numRuns++ in this CL. I\u0027d make it soft error for now, and then fix the backend asap to not omit metricType/metricValue (it\u0027s a 2 line fix), as it would be very hard to debug a bug with the metrics if it were just incrementing numRuns when undefined.",
       "parentUuid": "ca7dab9b_fdc2b3c4",
+      "revId": "4f72d9aded2d40071e2b4c20457eae5782df87a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "584816a2_78bc4336",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-06-07T21:07:08Z",
+      "side": 1,
+      "message": "True! I moved the undefined into the switch cases and gave it a soft error.\n\nWhat would the fix here be btw? (I\u0027m thinking of having a different default value?)",
+      "parentUuid": "b8ca246e_238b1034",
       "revId": "4f72d9aded2d40071e2b4c20457eae5782df87a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

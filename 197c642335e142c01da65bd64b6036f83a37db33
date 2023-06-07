@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcdb0f84_87e461e0",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-06-07T21:07:08Z",
+      "side": 1,
+      "message": "Acknowledged. Spoke with Gary that both ways are plausible and have their pros and cons.",
+      "parentUuid": "9dc91778_91bef22a",
+      "revId": "197c642335e142c01da65bd64b6036f83a37db33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "695f6354_4988c48d",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-06-06T16:31:15Z",
       "side": 1,
       "message": "Not needed.",
+      "revId": "197c642335e142c01da65bd64b6036f83a37db33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eac00236_f01f851e",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-06-07T21:07:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "695f6354_4988c48d",
       "revId": "197c642335e142c01da65bd64b6036f83a37db33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c03ee245_19de22c1",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-06-07T21:07:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffb8e640_213a6f18",
+      "revId": "197c642335e142c01da65bd64b6036f83a37db33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aeafbf9f_7eb9fdb7",
@@ -82,6 +136,24 @@
       "writtenOn": "2023-06-06T16:31:15Z",
       "side": 1,
       "message": "This can be \u003cArrowDropDownIcon/\u003e",
+      "revId": "197c642335e142c01da65bd64b6036f83a37db33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e6ca6da_295d6bfe",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-06-07T21:07:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aeafbf9f_7eb9fdb7",
       "revId": "197c642335e142c01da65bd64b6036f83a37db33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70be61a3_ee74aa3b",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-06-07T21:07:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c020e65_c8e59a01",
+      "revId": "197c642335e142c01da65bd64b6036f83a37db33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8202d390_ca50ccd2",
@@ -116,6 +206,24 @@
       "writtenOn": "2023-06-06T16:31:15Z",
       "side": 1,
       "message": "These cells should be component\u003d\"th\"",
+      "revId": "197c642335e142c01da65bd64b6036f83a37db33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a555f21_3b9b4895",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesTable.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-06-07T21:07:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8202d390_ca50ccd2",
       "revId": "197c642335e142c01da65bd64b6036f83a37db33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -137,6 +245,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2f818ae_8911ece8",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/VariantRow.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-06-07T21:07:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b16ba6d2_ad29d0f9",
+      "revId": "197c642335e142c01da65bd64b6036f83a37db33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdb750e4_e66f3df6",
@@ -150,6 +276,24 @@
       "writtenOn": "2023-06-06T16:31:15Z",
       "side": 1,
       "message": "All of these should probably be formatNumber",
+      "revId": "197c642335e142c01da65bd64b6036f83a37db33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20366dac_a90d9d0d",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/VariantRow.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-06-07T21:07:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdb750e4_e66f3df6",
       "revId": "197c642335e142c01da65bd64b6036f83a37db33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
