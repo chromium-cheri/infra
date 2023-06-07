@@ -324,7 +324,12 @@ func (b *buildSpec) goScriptCmd(ctx context.Context, script string) *exec.Cmd {
 	return cmd
 }
 
+// goCmd creates a command for running 'go {args}' in dir.
+// dir must be GOROOT/src when testing the main Go repository.
 func (b *buildSpec) goCmd(ctx context.Context, dir string, args ...string) *exec.Cmd {
+	if b.inputs.Project == "go" && dir != filepath.Join(b.goroot, "src") {
+		panic(fmt.Errorf("internal error: goCmd for main repo has non-GOROOT/src dir %q, want %q", dir, filepath.Join(b.goroot, "src")))
+	}
 	env := environ.FromCtx(ctx)
 	// Ensure the go binary found in PATH is the same as the one we're about to execute.
 	env.Set("PATH", fmt.Sprintf("%v%c%v", filepath.Join(b.goroot, "bin"), os.PathListSeparator, env.Get("PATH")))
