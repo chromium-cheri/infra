@@ -16,6 +16,24 @@
       "message": "you can use *bool?\n\nhttps://go.dev/play/p/jloGB0anysh",
       "revId": "bb5458f1cf0f38e2c0427e4ef46bbdad1f20831a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "033d3a35_49a52fa7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-07T02:10:45Z",
+      "side": 1,
+      "message": "Or, how about this in Siso config? \n\n```\n      reproxy_config[\"download_outputs\"] \u003d true\n      if line.startswith(\"download_outputs\u003d\"):\n         reproxy_config[\"download_outputs\"] \u003d line.removeprefix(\"download_outputs\u003d\").lower() \u003d\u003d \"true\"\n```",
+      "parentUuid": "b28b6a88_9a5b4280",
+      "revId": "bb5458f1cf0f38e2c0427e4ef46bbdad1f20831a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
