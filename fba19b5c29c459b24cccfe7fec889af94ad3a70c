@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b5bf349_b86d6b41",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-07T05:28:59Z",
+      "side": 1,
+      "message": "none I can think of.",
+      "parentUuid": "30c21ba3_657006e0",
+      "range": {
+        "startLine": 18,
+        "startChar": 97,
+        "endLine": 18,
+        "endChar": 102
+      },
+      "revId": "fba19b5c29c459b24cccfe7fec889af94ad3a70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "594b0f07_a37e8931",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-07T05:23:23Z",
       "side": 1,
       "message": "nit: Why doesn\u0027t `fsys.SetState()` set this value inside the method?",
+      "range": {
+        "startLine": 92,
+        "startChar": 3,
+        "endLine": 92,
+        "endChar": 21
+      },
+      "revId": "fba19b5c29c459b24cccfe7fec889af94ad3a70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "502ea786_2d9d42be",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-07T05:28:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "594b0f07_a37e8931",
       "range": {
         "startLine": 92,
         "startChar": 3,
