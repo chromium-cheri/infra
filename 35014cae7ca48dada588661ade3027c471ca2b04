@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49a79373_09642719",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-06-07T01:30:12Z",
+      "side": 1,
+      "message": "I\u0027m curious about how to add the test cases. As these features are platform related. The difference between those features is the commands. I think the way to add a test case is to mock the `exec` command. Do you have any idea?",
+      "parentUuid": "3da539c6_dab52076",
+      "revId": "35014cae7ca48dada588661ade3027c471ca2b04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6d8bad4_697f2a55",
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d8019069_8bd0517b",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/platform/debian.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-06-07T01:30:12Z",
+      "side": 1,
+      "message": "Thank you.",
+      "parentUuid": "d6d8bad4_697f2a55",
+      "revId": "35014cae7ca48dada588661ade3027c471ca2b04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "be7c8851_0f1ca213",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/platform/i_platform.go",
         "patchSetId": 1
@@ -48,6 +84,24 @@
       "writtenOn": "2023-06-06T13:30:51Z",
       "side": 1,
       "message": "nit- acronym capitalization should be consistent, should be `ID`\n\nsource: https://stackoverflow.com/a/39830270",
+      "revId": "35014cae7ca48dada588661ade3027c471ca2b04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fec3a106_e86ecbc0",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/platform/i_platform.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-06-07T01:30:12Z",
+      "side": 1,
+      "message": "Thank you.",
+      "parentUuid": "be7c8851_0f1ca213",
       "revId": "35014cae7ca48dada588661ade3027c471ca2b04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
