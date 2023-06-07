@@ -151,7 +151,8 @@ CIPD_PACKAGE_BUILDERS = {
     ],
 }
 
-REPO = 'https://chromium.googlesource.com/infra/infra_superproject'
+INFRA_REPO = 'https://chromium.googlesource.com/infra/infra'
+SUPER_REPO = 'https://chromium.googlesource.com/infra/infra_superproject'
 
 
 def RunSteps(api):
@@ -160,9 +161,18 @@ def RunSteps(api):
   if (buildername.startswith('infra-internal-continuous') or
       buildername.startswith('infra-internal-packager')):
     project_name = 'infra_internal'
+    # TODO(crbug.com/1415507): Remove '_superproject' suffix when
+    # migration is complete and configs have been renamed.
+    gclient_config_name = project_name + '_superproject'
+    repo = SUPER_REPO
+    got_revision = 'got_revision_superproject'
   elif (buildername.startswith('infra-continuous') or
       buildername.startswith('infra-packager')):
+    # The infra packagers only need infra.git as input, not the superproject.
     project_name = 'infra'
+    gclient_config_name = project_name
+    repo = INFRA_REPO
+    got_revision = 'got_revision'
   else:  # pragma: no cover
     raise ValueError(
         'This recipe is not intended for builder %s. ' % buildername)
@@ -174,10 +184,8 @@ def RunSteps(api):
       go_version_variant = 'legacy'
       break
 
-  # TODO(crbug.com/1415507): Remove '_superproject' suffix when
-  # migration is complete and configs have been renamed.
   co = api.infra_checkout.checkout(
-      gclient_config_name=project_name + '_superproject',
+      gclient_config_name=gclient_config_name,
       internal=(project_name == 'infra_internal'),
       generate_env_with_system_python=True,
       go_version_variant=go_version_variant)
@@ -186,11 +194,11 @@ def RunSteps(api):
   # Whatever is checked out by bot_update. It is usually equal to
   # api.buildbucket.gitiles_commit.id except when the build was triggered
   # manually (commit id is empty in that case).
-  rev = co.bot_update_step.presentation.properties['got_revision_superproject']
-  return build_main(api, co, buildername, project_name, rev)
+  rev = co.bot_update_step.presentation.properties[got_revision]
+  return build_main(api, co, buildername, project_name, rev, repo)
 
 
-def build_main(api, checkout, buildername, project_name, rev):
+def build_main(api, checkout, buildername, project_name, rev, repo):
   is_packager = 'packager' in buildername
 
   # Do not run python tests on packager builders, since most of them are
@@ -249,7 +257,7 @@ def build_main(api, checkout, buildername, project_name, rev):
             if api.runtime.is_experimental:
               api.step('no CIPD package upload in experimental mode', cmd=None)
             else:
-              api.infra_cipd.upload(api.infra_cipd.tags(REPO, rev))
+              api.infra_cipd.upload(api.infra_cipd.tags(repo, rev))
       except api.step.StepFailure:
         fails.append(plat)
 
@@ -300,10 +308,14 @@ def GenTests(api):
            plat,
            is_experimental=False,
            arch='intel'):
+    if builder.startswith('infra-'):
+      repo = INFRA_REPO
+    else:
+      repo = SUPER_REPO
     return (api.test(name) + api.platform(plat, 64, arch) +
             api.runtime(is_experimental=is_experimental) +
             api.buildbucket.ci_build(
-                project, bucket, builder, git_repo=REPO, build_number=123))
+                project, bucket, builder, git_repo=repo, build_number=123))
 
   yield test('public-ci-linux', 'infra-continuous-bionic-64', 'infra', 'ci',
              'linux')
