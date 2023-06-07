@@ -70,6 +70,24 @@
       "parentUuid": "61b11404_055d83ce",
       "revId": "9b5797c0cf6f98798f1ea459e5460eada48819f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a0c4207_92ddb66a",
+        "filename": "go/src/infra/tools/git/git_flag.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-07T17:57:39Z",
+      "side": 1,
+      "message": "Oh, that\u0027s a good question; that would be consistent with git in the past, but I think checking the process tree would be to make sure",
+      "parentUuid": "0f5e7605_ba138693",
+      "revId": "9b5797c0cf6f98798f1ea459e5460eada48819f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
