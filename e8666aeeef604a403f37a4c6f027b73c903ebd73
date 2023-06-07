@@ -63,6 +63,30 @@
       },
       "revId": "e8666aeeef604a403f37a4c6f027b73c903ebd73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcb84110_45e29b58",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-06-07T21:23:32Z",
+      "side": 1,
+      "message": "ah shoot. OK! thanks for double-checking.",
+      "parentUuid": "af654d7b_54d1de05",
+      "range": {
+        "startLine": 11,
+        "startChar": 28,
+        "endLine": 11,
+        "endChar": 170
+      },
+      "revId": "e8666aeeef604a403f37a4c6f027b73c903ebd73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
