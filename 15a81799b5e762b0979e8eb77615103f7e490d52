@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43cafddd_8bfdf16e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-08T22:06:22Z",
+      "side": 1,
+      "message": "lgtm though would like to see type annotations",
+      "revId": "15a81799b5e762b0979e8eb77615103f7e490d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c43b3779_f3330578",
+        "filename": "appengine/monorail/redirect/redirect_utils.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-08T22:06:22Z",
+      "side": 1,
+      "message": "nit: `return pre + k, v` returns a tuple",
+      "range": {
+        "startLine": 102,
+        "startChar": 9,
+        "endLine": 102,
+        "endChar": 28
+      },
+      "revId": "15a81799b5e762b0979e8eb77615103f7e490d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9634f9d6_bed1d84a",
+        "filename": "appengine/monorail/redirect/redirect_utils.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-08T22:06:22Z",
+      "side": 1,
+      "message": "optional: Do this check after `TRACKER_SEARCH_KEY_MAP` and `VALID_IS_SEARCH_VALUE` to save on datastore cost",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 0
+      },
+      "revId": "15a81799b5e762b0979e8eb77615103f7e490d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37680d23_76f71424",
+        "filename": "appengine/monorail/redirect/test/redirect_custom_value_test.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-08T22:06:22Z",
+      "side": 1,
+      "message": "Custom",
+      "range": {
+        "startLine": 25,
+        "startChar": 12,
+        "endLine": 25,
+        "endChar": 19
+      },
+      "revId": "15a81799b5e762b0979e8eb77615103f7e490d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
