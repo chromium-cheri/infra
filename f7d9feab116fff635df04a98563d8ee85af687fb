@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b81dce18_d803ed5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "some comments; need to still do actions and generators",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "873d768a_7d871dc2",
@@ -37,6 +54,338 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6cdd390_b274c5e7",
+        "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "hm... shouldn\u0027t this be the same as the output dir? and if not, how/why are they different? Derivation proto should document the difference, I think?",
+      "range": {
+        "startLine": 43,
+        "startChar": 15,
+        "endLine": 43,
+        "endChar": 25
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2aa4f83_84513bb9",
+        "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "I don\u0027t think we should need this; the generator should be able to put this into the environment itself if necessary?",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a41f0896_9376620b",
+        "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "nit/TODO: all public functions will need docs",
+      "range": {
+        "startLine": 83,
+        "startChar": 24,
+        "endLine": 83,
+        "endChar": 34
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "616e07f9_1f95fe19",
+        "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "can this be deferred until the last possible second? e.g. at the top of Execute?",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15906c40_262ec485",
+        "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "not sure what this means in context here?",
+      "range": {
+        "startLine": 103,
+        "startChar": 38,
+        "endLine": 103,
+        "endChar": 50
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e73cdee_3772601d",
+        "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 105,
+        "startChar": 21,
+        "endLine": 105,
+        "endChar": 22
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d12b06b2_74689d75",
+        "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "I\u0027m not sure how this could happen?\n\nedit: I see... Execute only increments references during its execution, and then immediately decrements them.",
+      "range": {
+        "startLine": 106,
+        "startChar": 3,
+        "endLine": 106,
+        "endChar": 17
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b03967ff_6fd17016",
+        "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "how long will this get? Would it be less space to just keep a list of packages directly instead of functions?",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e70a110_9908cb59",
+        "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "isn\u0027t this racy? Shouldn\u0027t it be IncRef first and then check Available?",
+      "range": {
+        "startLine": 119,
+        "startChar": 1,
+        "endLine": 120,
+        "endChar": 47
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd6b5220_a6048e11",
+        "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "this construction still seems weird to me; why not extract the Derivation and then just build it? Why is it necessary to do this within Build?\n\nLike, could this just be a function MarkBuilt() instead?\n\nOr is Build taking an exclusive lock on the Package during it\u0027s execution? I don\u0027t think that was in the docstring...",
+      "range": {
+        "startLine": 127,
+        "startChar": 24,
+        "endLine": 127,
+        "endChar": 44
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28b6f270_5e83ce14",
+        "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "I feel like this is also potentially racy, technically... it seems like Build, if successful should imply that IncRef was called.",
+      "range": {
+        "startLine": 158,
+        "startChar": 24,
+        "endLine": 158,
+        "endChar": 30
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f138ba42_7e793e76",
+        "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "note that this is going to look very ugly for args and env in the derivation; I would consider using json instead.",
+      "range": {
+        "startLine": 173,
+        "startChar": 11,
+        "endLine": 173,
+        "endChar": 20
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59532c3c_792f7dab",
+        "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "it seems like this could be simple functions.",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4db847f3_bea10e7c",
+        "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "meh; I would just pass `ctx, platform` instead of having generators.Context. In theory, ctx in structs \u003d\u003d bad.",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ee15e8f_379d0059",
+        "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "seems like this could be a method of PackageManager? Or at least a function over PackageManager+acts?\n\n(ctx is not used here)",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aef0508_b23cf49b",
+        "filename": "go/src/infra/libs/cipkg_new/base/generator.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "I don\u0027t think I understand the utility of this struct/methods... why not just have your code directly produce an Action?",
+      "range": {
+        "startLine": 17,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 10
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "33769497_9fc164a3",
         "filename": "go/src/infra/libs/cipkg_new/base/generators/generator.go",
         "patchSetId": 20
@@ -48,6 +397,560 @@
       "writtenOn": "2023-06-06T02:45:09Z",
       "side": 1,
       "message": "FIXME: Seperates the context.context with the generators.Context",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e778078b_a4702d32",
+        "filename": "go/src/infra/libs/cipkg_new/base/packages.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "?\n\nalso why use clock.Sleep with context.Background? That defeats the purpose of clock (which is to be able to mock the clock in tests)",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c78bb7e_d2ba3398",
+        "filename": "go/src/infra/libs/cipkg_new/base/packages.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "IIUC this will make all intermediate storage read/writeable by all users on the system... is that intentional?",
+      "range": {
+        "startLine": 38,
+        "startChar": 32,
+        "endLine": 38,
+        "endChar": 40
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91a6dfbd_960128db",
+        "filename": "go/src/infra/libs/cipkg_new/base/packages.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "why? there could be multiple binaries using the same local package root, right?(",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 70
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66338ae5_821d0743",
+        "filename": "go/src/infra/libs/cipkg_new/base/packages.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "Other than testing (maybe), when will there ever be a different implementation of `builder` that a localPackageHandler would use?\n\nCould they all just hard-code a call to the same Execute function snippet?",
+      "range": {
+        "startLine": 98,
+        "startChar": 36,
+        "endLine": 98,
+        "endChar": 43
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d54cd68_794f4b89",
+        "filename": "go/src/infra/libs/cipkg_new/base/packages.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "I think this is racy? Can\u0027t one process call Status while another is writing the package data out?",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "066df1bd_340f0fab",
+        "filename": "go/src/infra/libs/cipkg_new/base/packages.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "nit: this is the default value for this field.",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7e88f3d_f8691656",
+        "filename": "go/src/infra/libs/cipkg_new/base/packages.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "wouldn\u0027t it be best to return the list of packages locked, so they can be unlocked correctly?\n\nOr if an error occurs, ensure they are not left in a partially locked state?",
+      "range": {
+        "startLine": 214,
+        "startChar": 41,
+        "endLine": 215,
+        "endChar": 27
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a92055f_2533545b",
+        "filename": "go/src/infra/libs/cipkg_new/core/action.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "does this mean that name is ALWAYS required? Or does it mean something like: \"If you want to manage Actions by name, this field must be set. Otherwise the Action will be anonymous.\"?",
+      "range": {
+        "startLine": 19,
+        "startChar": 7,
+        "endLine": 19,
+        "endChar": 45
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e193c4bc_f56036a3",
+        "filename": "go/src/infra/libs/cipkg_new/core/action.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "general nit: imo we will want to put comments on basically every field here",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d0212e3_a207c938",
+        "filename": "go/src/infra/libs/cipkg_new/core/action.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "I still think that Dependency should be something embedded inside of the spec, since different specs will use dependencies in different ways (or some, like URLFetch, will not use them at all)\n\n(it is fine to do this refactoring in a followup though - I also volunteer to do such a refactoring myself 😋)",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "342eb459_945657c7",
+        "filename": "go/src/infra/libs/cipkg_new/core/action.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "I would say \"See infra/package/something.FunctionName for additional details\"",
+      "range": {
+        "startLine": 34,
+        "startChar": 64,
+        "endLine": 34,
+        "endChar": 69
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f4c52e5_b436f1d4",
+        "filename": "go/src/infra/libs/cipkg_new/core/action.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "should GCS upload/download (w/ hash) be one of these, too?",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 12
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31f43564_d8ea4275",
+        "filename": "go/src/infra/libs/cipkg_new/core/action.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "nit: imo, these could go outside Action (possibly even in separate files)",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a337a72b_8204a741",
+        "filename": "go/src/infra/libs/cipkg_new/core/action.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "I would document what protocols are supported here (probably http, https, ftp, sftp, ????)",
+      "range": {
+        "startLine": 57,
+        "startChar": 11,
+        "endLine": 57,
+        "endChar": 14
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54a9ce0f_e8ef6753",
+        "filename": "go/src/infra/libs/cipkg_new/core/action.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "nit: would consider enum",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a987fcb_ad5e7a11",
+        "filename": "go/src/infra/libs/cipkg_new/core/action.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "nit: I would recommend splitting this into separate specs:\n\n    LocalFile\n    EmbedFile\n    LiteralFile\n\nI think it should be OK to use a combination of these as needed for a single Action?",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d315672_a6cbbc97",
+        "filename": "go/src/infra/libs/cipkg_new/core/action.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "I would definitely document that this is exporting just the CIPD package contents, but not any cipd tracking metadata.",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7a3b108_e9b856ec",
+        "filename": "go/src/infra/libs/cipkg_new/core/derivation.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "I would put this first, and the warning second.",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64fb3ba5_76232d39",
+        "filename": "go/src/infra/libs/cipkg_new/core/derivation.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "s/instead/exclusively\n\n`... fixed_output exclusively (i.e. no other Derivation fields will be considered when calculating the Derivation ID).`\n\nor something like this",
+      "range": {
+        "startLine": 39,
+        "startChar": 37,
+        "endLine": 39,
+        "endChar": 44
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0058cbfb_043a3ace",
+        "filename": "go/src/infra/libs/cipkg_new/core/packages.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "are these valid before Build is called?",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8112df7_e9d5a4bc",
+        "filename": "go/src/infra/libs/cipkg_new/core/packages.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 17
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c4493ca_b867fadb",
+        "filename": "go/src/infra/libs/cipkg_new/core/packages.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "is \"it\" here Build or buildFunc?\n\nThis still feels weird to me though; why not have PackageManager instantiate PackageHandler with the knowledge of how to build the package? Like PM can have all the context on the builder directory, etc. and `Build() error` do the work?\n\nI\u0027m guessing that the expected procedure is to call `Build(???)` followed by `OutputDirectory`?",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 8
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3296cb80_7b9a1271",
+        "filename": "go/src/infra/libs/cipkg_new/core/packages.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "is this called before or after Build?",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ae2c750_1fec9e00",
+        "filename": "go/src/infra/libs/cipkg_new/core/proto_hash.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "I would document that this is base32 and thus safe in a variety of contexts (urls, space-sensitive (filesystem) contexts, etc.)",
+      "range": {
+        "startLine": 22,
+        "startChar": 34,
+        "endLine": 22,
+        "endChar": 36
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c15bde0c_701e6826",
+        "filename": "go/src/infra/libs/cipkg_new/core/proto_hash.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "I would consider moving this to https://pkg.go.dev/go.chromium.org/luci/common/proto e.g. https://pkg.go.dev/go.chromium.org/luci/common/proto/hash\n\n(would make it easier to think about tests, too)",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94245ea2_3a35d047",
+        "filename": "go/src/infra/libs/cipkg_new/core/proto_hash.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "why not? as long as they are resolvable I think it should be OK?",
+      "range": {
+        "startLine": 94,
+        "startChar": 36,
+        "endLine": 94,
+        "endChar": 39
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32697ec0_9414e869",
+        "filename": "go/src/infra/libs/cipkg_new/core/proto_hash.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "I would check for unknown fields here and return an error if there are any",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad27d4c5_8172fffa",
+        "filename": "go/src/infra/libs/cipkg_new/core/proto_hash.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-08T03:52:25Z",
+      "side": 1,
+      "message": "nit: I would consider using the mapkey type to directly pick the sort function, rather than using type switching for each key, because a given map only has exactly one type of key.",
       "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
