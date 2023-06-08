@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5325633_b4ca25bc",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-06-08T18:13:37Z",
+      "side": 1,
+      "message": "I\u0027m not 100% sure what the intent of this function is.\n\nAre you trying to strip off the `.whatever.whatever.com` at the end of URLs?\n\nSome valid hostnames are valid prefixes of other hostnames:\n\ne.g.\n\n`some-lab-prefix-row2-host1` is a prefix of `some-lab-prefix-row2-host11`.",
+      "revId": "683604834bbb507451430e4cdb8d757f191d292c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "496ff968_779c950f",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/ownership.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-06-08T18:13:37Z",
+      "side": 1,
+      "message": "Please document this function.",
+      "revId": "683604834bbb507451430e4cdb8d757f191d292c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
