@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74a6677b_6e03fcfe",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-06-08T20:31:27Z",
+      "side": 1,
+      "message": "I don\u0027t see how the failure in PS 3 (below) can be referring to this line.\n\n```\n./main.go:184:53: spec.subrepoDir undefined (type *buildSpec has no field or method subrepoDir)\n```\n\nI also don\u0027t see spec.subrepoDir at the tip of the [main branch](https://chromium.googlesource.com/infra/infra/+/800a6238a5361be4f27fe7773890868d3ffde954/go/src/infra/experimental/golangbuild/main.go#184) at this time.",
+      "revId": "98c002ab8be97cf5a0fb12a266d571e7821bd380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
