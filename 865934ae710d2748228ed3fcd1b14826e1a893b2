@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ede36fa_8338a89d",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/release_info.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-08T01:20:43Z",
+      "side": 1,
+      "message": "please add description for public struct and methods.\n\nand move close to usage.",
+      "revId": "865934ae710d2748228ed3fcd1b14826e1a893b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20acfa91_a87a2a40",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/release_info_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-08T01:20:43Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 12,
+        "startChar": 9,
+        "endLine": 12,
+        "endChar": 10
+      },
+      "revId": "865934ae710d2748228ed3fcd1b14826e1a893b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aee7b2cc_bd2698d5",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/release_info_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-08T01:20:43Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 48,
+        "startChar": 9,
+        "endLine": 48,
+        "endChar": 10
+      },
+      "revId": "865934ae710d2748228ed3fcd1b14826e1a893b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04e8a1e8_d017a571",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/release_info_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-08T01:20:43Z",
+      "side": 1,
+      "message": "nit: seems like name can be without `_` based on below test.",
+      "range": {
+        "startLine": 131,
+        "startChar": 9,
+        "endLine": 131,
+        "endChar": 10
+      },
+      "revId": "865934ae710d2748228ed3fcd1b14826e1a893b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
