@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c46e4bce_486cf065",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2023-06-08T22:55:40Z",
+      "side": 1,
+      "message": "Chan, are you ok with making the functions for generating common DirBQRows and the schema exported? (schema will be used in next CL, figured it would be easier if you just had to review 1).",
+      "revId": "f1c2448e3bdbf74417f2c1ab16d2badb92712b0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
