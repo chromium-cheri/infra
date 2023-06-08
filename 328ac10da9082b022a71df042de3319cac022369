@@ -1,0 +1,272 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e80a4185_bfa2238f",
+        "filename": "go/src/infra/cmd/drone-probe/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-08T22:23:43Z",
+      "side": 1,
+      "message": "Remove this",
+      "revId": "328ac10da9082b022a71df042de3319cac022369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1096175_5f57d6b9",
+        "filename": "go/src/infra/cmd/drone-probe/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-08T22:23:43Z",
+      "side": 1,
+      "message": "Fix package comment",
+      "revId": "328ac10da9082b022a71df042de3319cac022369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c0486fd_8b7b3866",
+        "filename": "go/src/infra/cmd/drone-probe/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-08T22:23:43Z",
+      "side": 1,
+      "message": "metric name should say what the metric is, e.g. latency.\n\nShould be somewhat generic, to make it more future-proof.\n\ne.g.\n\ndrone_docker_invocation_latency",
+      "revId": "328ac10da9082b022a71df042de3319cac022369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b34756a_6293fd5a",
+        "filename": "go/src/infra/cmd/drone-probe/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-08T22:23:43Z",
+      "side": 1,
+      "message": "Should be string constant",
+      "revId": "328ac10da9082b022a71df042de3319cac022369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db93b2ab_5f8d72b3",
+        "filename": "go/src/infra/cmd/drone-probe/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-08T22:23:43Z",
+      "side": 1,
+      "message": "recommend address rather than endpoint\n\nAddress of Prometheus metrics HTTP API server",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 9
+      },
+      "revId": "328ac10da9082b022a71df042de3319cac022369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de3077e6_db1cab7a",
+        "filename": "go/src/infra/cmd/drone-probe/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-08T22:23:43Z",
+      "side": 1,
+      "message": "Be consistent with log message style.  Your capitalization+ending punctuation is all over the place.\n\nI suggest capitalizing and no ending period, but which style is less important than consistency.",
+      "range": {
+        "startLine": 66,
+        "startChar": 14,
+        "endLine": 66,
+        "endChar": 20
+      },
+      "revId": "328ac10da9082b022a71df042de3319cac022369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fba696bb_065969fd",
+        "filename": "go/src/infra/cmd/drone-probe/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-08T22:23:43Z",
+      "side": 1,
+      "message": "Better to use go outside (avoid starting goroutines \"hidden\" in functions as rule of thumb for readability)\n\n    go startProbes()",
+      "revId": "328ac10da9082b022a71df042de3319cac022369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b3c22b6_0a733e73",
+        "filename": "go/src/infra/cmd/drone-probe/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-08T22:23:43Z",
+      "side": 1,
+      "message": "should use `interval` here?",
+      "range": {
+        "startLine": 84,
+        "startChar": 12,
+        "endLine": 84,
+        "endChar": 26
+      },
+      "revId": "328ac10da9082b022a71df042de3319cac022369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4978f1f6_0326de87",
+        "filename": "go/src/infra/cmd/drone-probe/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-08T22:23:43Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 103,
+        "startChar": 37,
+        "endLine": 103,
+        "endChar": 40
+      },
+      "revId": "328ac10da9082b022a71df042de3319cac022369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4afea04d_cb58d0b8",
+        "filename": "go/src/infra/cmd/drone-probe/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-08T22:23:43Z",
+      "side": 1,
+      "message": "use %q for these\n\nSplit the stdout, stderr, err into separate log.Printf for readability since stdout/stderr may be very long.\n\nalso consider setting a log prefix since stdout may be multiline, it may reduce confusion which lines are coming from where",
+      "range": {
+        "startLine": 115,
+        "startChar": 44,
+        "endLine": 115,
+        "endChar": 45
+      },
+      "revId": "328ac10da9082b022a71df042de3319cac022369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "232e297a_04418f7f",
+        "filename": "go/src/infra/cmd/drone-probe/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-08T22:23:43Z",
+      "side": 1,
+      "message": "defer is unnecessary here? just move these after cmd.Run()",
+      "revId": "328ac10da9082b022a71df042de3319cac022369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70539f0f_4b49666a",
+        "filename": "go/src/infra/cmd/drone-probe/signal.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-08T22:23:43Z",
+      "side": 1,
+      "message": "I think you can delete the + format lines (if not gofmt will add it back)",
+      "revId": "328ac10da9082b022a71df042de3319cac022369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed39da68_f68efb7b",
+        "filename": "go/src/infra/cmd/drone-probe/signal.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-08T22:23:43Z",
+      "side": 1,
+      "message": "I\u0027d pull the shutdown goroutine out into main.go, to minimize what\u0027s needed to be in this OS-specific file.  I suggest using signal.NotifyContext to cancel the context, and then reading from that channel to shutdown server.",
+      "revId": "328ac10da9082b022a71df042de3319cac022369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8be4f41_8807943e",
+        "filename": "go/src/infra/cmd/drone-probe/signal_windows.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-08T22:23:43Z",
+      "side": 1,
+      "message": "I think you can delete the + format lines (if not gofmt will add it back)",
+      "revId": "328ac10da9082b022a71df042de3319cac022369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
