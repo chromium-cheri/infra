@@ -231,6 +231,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb166999_d7040eac",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-06-08T14:22:04Z",
+      "side": 1,
+      "message": "Ah i see. Thanks! Updated.",
+      "parentUuid": "773e1796_45a453e8",
+      "revId": "4f72d9aded2d40071e2b4c20457eae5782df87a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffb08cd6_3544c6fc",
