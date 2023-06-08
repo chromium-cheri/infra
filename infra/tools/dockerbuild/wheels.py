@@ -1796,6 +1796,35 @@ SPECS.update({
             pyversions=['py3'],
             skip_plat=build_platform.ALL_PY311,  # TODO: version 3.1.4+
         ),
+        MultiWheel(
+            'pathos',
+            '0.3.0',
+            ([
+                Universal('dill', '0.3.6'),
+                Mpi4py(
+                    'mpi4py',
+                    '3.1.4',
+                    'version:2@3.4.1.chromium.4',
+                    packaged=[
+                        'windows-x86-py3.8',
+                        'windows-x64-py3.8',
+                    ],
+                ),
+                SourceOrPrebuilt(
+                    'multiprocess',
+                    '0.70.14',
+                    pyversions=['py3'],
+                    packaged=(),
+                ),
+                Universal('mystic', '0.4.0'),
+                Universal('pathos', '0.3.0'),
+                Universal('pox', '0.3.2'),
+                Universal('ppft', '1.7.6.6', pyversions=['py3']),
+                Universal('pyina', '0.2.7'),
+            ]),
+            pyversions=['py3'],
+            skip_plat=build_platform.ALL_PY311,  # TODO: version 3.1.4+
+        ),
         # This should actually be 4.8.0, but the version needs to change in
         # order to pick up dependencies that weren't included when the
         # wheel was originally added.

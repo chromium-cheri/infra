@@ -94,6 +94,9 @@ class Mpi4py(SourceOrPrebuilt):
         })
       if env:
         extra_env.update(env)
+      extra_env.update({
+          'SETUPTOOLS_USE_DISTUTILS': 'stdlib',
+      })
 
       util.check_run(system, dx, tdir, cmd, cwd=build_dir, env=extra_env)
 
