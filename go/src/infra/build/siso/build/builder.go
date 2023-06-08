@@ -294,6 +294,14 @@ func New(ctx context.Context, graph Graph, opts Options) (*Builder, error) {
 	}, nil
 }
 
+// Close cleans up the builder.
+func (b *Builder) Close() error {
+	if b.reproxyExec != nil {
+		return b.reproxyExec.Close()
+	}
+	return nil
+}
+
 func limitForREWrapper(ctx context.Context, numCPU int) int {
 	// same logic in depot_tools/autoninja.py
 	// https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/54762c22175e17dce4f4eab18c5942c06e82478f/autoninja.py#166
