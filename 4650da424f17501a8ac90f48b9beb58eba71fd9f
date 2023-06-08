@@ -16,6 +16,24 @@
       "message": "Why did we remove component?",
       "revId": "4650da424f17501a8ac90f48b9beb58eba71fd9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de8027e9_94f9603b",
+        "filename": "go/src/infra/appengine/test-resources/sql/update_file_metrics.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-06-08T21:46:00Z",
+      "side": 0,
+      "message": "I believe this is effectively a noop since every file can only have 1 component at the moment. We might need to support multiple in the future but for simplicity\u0027s sake I want to remove this for now",
+      "parentUuid": "0257f12b_494f50e5",
+      "revId": "4650da424f17501a8ac90f48b9beb58eba71fd9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
