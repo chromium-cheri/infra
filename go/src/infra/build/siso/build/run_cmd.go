@@ -78,6 +78,9 @@ func (b *Builder) runCmd(ctx context.Context, step *Step, allowLocalFallback boo
 	// Any further validation should be done in the exec handler, not here.
 	allowRemote := b.remoteExec != nil && len(step.cmd.Platform) > 0 && step.cmd.Platform["container-image"] != ""
 	allowREProxy := b.reproxyExec != nil && len(step.cmd.REProxyConfig.Labels) > 0 && experiments.Enabled("use-reproxy", "enable use-reproxy")
+	if step.cmd.Desc == "CC obj/ui/qt/qt_interface/qt_interface.o" || step.cmd.Desc == "CC obj/ui/qt/qt6_shim/qt6_shim_moc.o" || step.cmd.Desc == "CC obj/ui/qt/qt5_shim/qt_shim.o" {
+		allowLocalFallback = true
+	}
 	if step.cmd.Pure && (allowRemote || allowREProxy) {
 		var err error
 		if experiments.Enabled("use-reproxy", "enable use-reproxy") {
@@ -110,6 +113,9 @@ func (b *Builder) runCmd(ctx context.Context, step *Step, allowLocalFallback boo
 	}
 	if !allowLocalFallback {
 		return errors.New("no allow-localfallback")
+	}
+	if step.cmd.Desc == "CC obj/ui/qt/qt_interface/qt_interface.o" || step.cmd.Desc == "CC obj/ui/qt/qt6_shim/qt6_shim_moc.o" || step.cmd.Desc == "CC obj/ui/qt/qt5_shim/qt_shim.o" {
+		clog.Errorf(ctx, "manual local fallback for %s", step.cmd.Desc)
 	}
 	return b.runLocal(ctx, step)
 }

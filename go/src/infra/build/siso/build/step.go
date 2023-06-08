@@ -350,7 +350,7 @@ func newCmd(ctx context.Context, b *Builder, stepDef StepDef) *execute.Cmd {
 		// TODO(b/266518906): enable DoNotCache for read-only client
 		// DoNotCache: !b.reCacheEnableWrite,
 		SkipCacheLookup: !b.reCacheEnableRead,
-		Timeout:         stepTimeout(ctx, stepDef.Binding("timeout")),
+		Timeout:         execute.ParseTimeout(ctx, stepDef.Binding("timeout")),
 		ActionSalt:      b.actionSalt,
 	}
 	if experiments.Enabled("gvisor", "Force gVisor") {
@@ -360,18 +360,6 @@ func newCmd(ctx context.Context, b *Builder, stepDef StepDef) *execute.Cmd {
 		cmd.Platform["dockerRuntime"] = "runsc"
 	}
 	return cmd
-}
-
-func stepTimeout(ctx context.Context, d string) time.Duration {
-	if d == "" {
-		return 0
-	}
-	dur, err := time.ParseDuration(d)
-	if err != nil {
-		clog.Warningf(ctx, "failed to parse duration %q: %v", d, err)
-		return 0
-	}
-	return dur
 }
 
 func stepInputs(ctx context.Context, b *Builder, stepDef StepDef) []string {
