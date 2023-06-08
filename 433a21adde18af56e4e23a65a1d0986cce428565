@@ -121,6 +121,24 @@
       "message": "Why were these removed?",
       "revId": "433a21adde18af56e4e23a65a1d0986cce428565",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a31231aa_293a6d42",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 17
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-06-08T16:59:11Z",
+      "side": 0,
+      "message": "It was my mistake thinking that we needed an aggregation for the snapshot view. For the snapshot view, we will just be sent the exact date we\u0027re looking for and we don\u0027t have to do anything aggregation. And for the timeline view, we will get multiple dates. But that doesn\u0027t require aggregation either, we just have to surface all those dates (4 dates). \n\nSo I removed that portion of calculation logic.",
+      "parentUuid": "0c330866_45e0fff7",
+      "revId": "433a21adde18af56e4e23a65a1d0986cce428565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
