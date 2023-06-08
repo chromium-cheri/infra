@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 
 import ResourcesTable from '../../features/resources/ResourcesTable';
-import { MetricContextProvider } from '../../context/MetricContext';
+import { MetricContextProvider } from '../../features/context/MetricContext';
 
 function ResourcesPage() {
   return (

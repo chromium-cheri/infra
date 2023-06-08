@@ -13,8 +13,8 @@ const variantRowProps: TestVariantData = {
             '01-02-2012': {
               'data': [
                 {
-                  metric_type: MetricType.NUM_RUNS,
-                  metric_value: 2,
+                  metricType: 'NUM_RUNS' as MetricType,
+                  metricValue: 2,
                 },
               ],
             },
@@ -30,9 +30,7 @@ describe('when rendering the VariantRow', () => {
     const { getByTestId } = render(
         <table>
           <tbody>
-            <tr>
-              <VariantRow {...variantRowProps}/>
-            </tr>
+            <VariantRow {...{ variant: variantRowProps, tableKey: 1 }}/>
           </tbody>
         </table>,
     );
