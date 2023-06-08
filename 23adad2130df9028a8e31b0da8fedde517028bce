@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9877e869_b1f3f392",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-06-08T02:08:55Z",
+      "side": 1,
+      "message": "Good observation. I think \"\\n\" is used to separate error messages downstream so the final trailing \"\\n\" is not necessary as it\u0027s not added for the expected skipped results above and no one complained.",
+      "parentUuid": "57ac3788_84808320",
+      "range": {
+        "startLine": 230,
+        "startChar": 47,
+        "endLine": 230,
+        "endChar": 48
+      },
+      "revId": "23adad2130df9028a8e31b0da8fedde517028bce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3058748d_f159e765",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-08T01:10:05Z",
       "side": 1,
       "message": "nit: delete this bit about UTF-8, the 3172 bytes is over the on-the-wire proto size, UTF-8 is an implementation detail of proto string encodings.",
+      "range": {
+        "startLine": 48,
+        "startChar": 68,
+        "endLine": 49,
+        "endChar": 9
+      },
+      "revId": "23adad2130df9028a8e31b0da8fedde517028bce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70ff446d_bbacc7d5",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-06-08T02:08:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3058748d_f159e765",
       "range": {
         "startLine": 48,
         "startChar": 68,
