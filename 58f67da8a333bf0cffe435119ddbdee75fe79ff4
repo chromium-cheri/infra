@@ -39,6 +39,30 @@
       },
       "revId": "58f67da8a333bf0cffe435119ddbdee75fe79ff4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1fa75a3_34541003",
+        "filename": "go/src/infra/cros/cmd/try/try/release.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2023-06-08T22:47:52Z",
+      "side": 1,
+      "message": "oops. removed.",
+      "parentUuid": "aa26d2cb_07104344",
+      "range": {
+        "startLine": 269,
+        "startChar": 2,
+        "endLine": 269,
+        "endChar": 35
+      },
+      "revId": "58f67da8a333bf0cffe435119ddbdee75fe79ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
