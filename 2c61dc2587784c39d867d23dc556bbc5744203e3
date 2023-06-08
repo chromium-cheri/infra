@@ -16,6 +16,23 @@
       "message": "ping",
       "revId": "2c61dc2587784c39d867d23dc556bbc5744203e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cb2eed9_ab55cc84",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2023-06-08T22:29:38Z",
+      "side": 1,
+      "message": "What is the pool prefix? Is it `crossk-` and this is an information sub-classification on our end that Swarming doesn\u0027t care about?",
+      "revId": "2c61dc2587784c39d867d23dc556bbc5744203e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
