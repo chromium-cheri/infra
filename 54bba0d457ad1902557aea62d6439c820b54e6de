@@ -51,6 +51,24 @@
       "message": "Maybe also try adding the variable mentioned here to the environment?\n\nhttps://github.com/mpi4py/mpi4py/issues/157#issuecomment-1001022274\n\nThis would fit with it being related to new setuptools",
       "revId": "54bba0d457ad1902557aea62d6439c820b54e6de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c1ac6c4_489c318c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2023-06-08T17:55:12Z",
+      "side": 1,
+      "message": "Looks like adding the environment variable didn\u0027t help, assuming the `pip wheel` command is the one that should have it set.",
+      "parentUuid": "ea9d96d5_a86c21e2",
+      "revId": "54bba0d457ad1902557aea62d6439c820b54e6de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
