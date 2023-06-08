@@ -16,6 +16,24 @@
       "message": "Any idea how to get mpi4py to be happy?",
       "revId": "54bba0d457ad1902557aea62d6439c820b54e6de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ab14d92_c4a43746",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-06-08T04:23:24Z",
+      "side": 1,
+      "message": "I don\u0027t know offhand, that wheel was very difficult to get to build.\n\nFrom the log, it looks like it\u0027s possibly not looking at the --libraries option that is being passed to setup.py, as the failing config test does not seem to link against any mpi libraries (so not surprisingly fails to find the symbols).\n\nThis could be due to a change in mpi4py, or maybe a change in setuptools?",
+      "parentUuid": "e773a9b3_b87e751b",
+      "revId": "54bba0d457ad1902557aea62d6439c820b54e6de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
