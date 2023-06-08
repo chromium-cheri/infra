@@ -16,6 +16,24 @@
       "message": "Can we have this workaround in Siso config, maybe?",
       "revId": "f755e6ca48894472fae2c2edf46124f15c5cb884",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31a5a2a1_cc0961b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-08T06:05:33Z",
+      "side": 1,
+      "message": "yeah. could be.\nbut it would be needed for all products for gn+ninja, so good to have it in siso itself?",
+      "parentUuid": "307891eb_1a896729",
+      "revId": "f755e6ca48894472fae2c2edf46124f15c5cb884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
