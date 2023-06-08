@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5c782f5_e4dc6a61",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricContext.tsx",
+        "patchSetId": 17
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-06-08T17:58:48Z",
+      "side": 1,
+      "message": "This needs tests",
+      "revId": "844525136d29873d2cfe9bffb7fbda037f582826",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae449078_ed94371d",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricContext.tsx",
+        "patchSetId": 17
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-06-08T17:58:48Z",
+      "side": 1,
+      "message": "This should be called MetricsContext",
+      "revId": "844525136d29873d2cfe9bffb7fbda037f582826",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08fefc1e_c4116496",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricContext.tsx",
+        "patchSetId": 17
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-06-08T17:58:48Z",
+      "side": 1,
+      "message": "We should also have isLastPage (or lastPage or hasNextPage) as field",
+      "revId": "844525136d29873d2cfe9bffb7fbda037f582826",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf1d204f_25d6d743",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricContext.tsx",
+        "patchSetId": 17
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-06-08T17:58:48Z",
+      "side": 1,
+      "message": "This should be just called metrics, and should be of type TestDateMetricData[]",
+      "revId": "844525136d29873d2cfe9bffb7fbda037f582826",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33fc6547_25982310",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricContext.tsx",
+        "patchSetId": 17
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-06-08T17:58:48Z",
+      "side": 1,
+      "message": "Change newFilter to just filter",
+      "revId": "844525136d29873d2cfe9bffb7fbda037f582826",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da0afd6c_8d324bde",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricContext.tsx",
+        "patchSetId": 17
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-06-08T17:58:48Z",
+      "side": 1,
+      "message": "Group this with nextPage",
+      "revId": "844525136d29873d2cfe9bffb7fbda037f582826",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "615c602f_a7297638",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricContext.tsx",
+        "patchSetId": 17
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-06-08T17:58:48Z",
+      "side": 1,
+      "message": "I think you can have a default value here instead of it being nullable.",
+      "revId": "844525136d29873d2cfe9bffb7fbda037f582826",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83a4a929_659e71ab",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 17
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-06-08T17:58:48Z",
+      "side": 1,
+      "message": "This should all move to MetricsContext and metrics context needs to export some interfaces. Something like:\n\n```\ninterface Test {\n  testId string,\n  testName string,\n  Map\u003cMetricType, number\u003e metrics\n  variants TestVariant[]\n}\n\ninterface TestVariant {\n  suite string,\n  builder string,\n  Map\u003cMetricType, number\u003e metrics\n}\n\ninterface MetricContextValue {\n  tests: Test[];\n  api: Api\n}\n```",
+      "revId": "844525136d29873d2cfe9bffb7fbda037f582826",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
