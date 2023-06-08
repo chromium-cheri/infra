@@ -34,6 +34,23 @@
       "parentUuid": "e773a9b3_b87e751b",
       "revId": "54bba0d457ad1902557aea62d6439c820b54e6de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea9d96d5_a86c21e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-06-08T05:23:39Z",
+      "side": 1,
+      "message": "Maybe also try adding the variable mentioned here to the environment?\n\nhttps://github.com/mpi4py/mpi4py/issues/157#issuecomment-1001022274\n\nThis would fit with it being related to new setuptools",
+      "revId": "54bba0d457ad1902557aea62d6439c820b54e6de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
