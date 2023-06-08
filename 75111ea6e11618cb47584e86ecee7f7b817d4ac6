@@ -22,6 +22,30 @@
       },
       "revId": "75111ea6e11618cb47584e86ecee7f7b817d4ac6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4bced15_b7774c34",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-08T03:18:47Z",
+      "side": 0,
+      "message": "it was introduced to set mtime for outputs https://chromium-review.googlesource.com/c/infra/infra/+/4584499\n\nfor inputs, we don\u0027t need to change mtime\n\nfor outputs, we set mtime in UpdateFromLocal, or Update which will be need \u003d\u003d true\n\nso this Chtimes is not necessary, or harmful for performance on windows.",
+      "parentUuid": "6492d700_ab79de21",
+      "range": {
+        "startLine": 792,
+        "startChar": 0,
+        "endLine": 795,
+        "endChar": 5
+      },
+      "revId": "75111ea6e11618cb47584e86ecee7f7b817d4ac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
