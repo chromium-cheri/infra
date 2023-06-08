@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f37e4040_8737f8f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-06-08T21:26:10Z",
+      "side": 1,
+      "message": "The CQ failure seems to be a false positive that we can explain.\nNow that crrev.com/c/4602213 landed, trying it again.",
+      "revId": "98c002ab8be97cf5a0fb12a266d571e7821bd380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "74a6677b_6e03fcfe",
         "filename": "go/src/infra/experimental/golangbuild/main.go",
         "patchSetId": 3
@@ -14,6 +31,24 @@
       "writtenOn": "2023-06-08T20:31:27Z",
       "side": 1,
       "message": "I don\u0027t see how the failure in PS 3 (below) can be referring to this line.\n\n```\n./main.go:184:53: spec.subrepoDir undefined (type *buildSpec has no field or method subrepoDir)\n```\n\nI also don\u0027t see spec.subrepoDir at the tip of the [main branch](https://chromium.googlesource.com/infra/infra/+/800a6238a5361be4f27fe7773890868d3ffde954/go/src/infra/experimental/golangbuild/main.go#184) at this time.",
+      "revId": "98c002ab8be97cf5a0fb12a266d571e7821bd380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed144bd7_26cd926b",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-06-08T21:26:10Z",
+      "side": 1,
+      "message": "@iannucci@chromium.org and @jojwang@chromium.org point out this may be due PS 3 of this CL being applied as a patch to a slightly-too-old main.go (which still has mentions of spec.subrepoDir) being picked up after crrev.com/c/4598620 but prior to crrev.com/c/4602213.",
+      "parentUuid": "74a6677b_6e03fcfe",
       "revId": "98c002ab8be97cf5a0fb12a266d571e7821bd380",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
