@@ -33,6 +33,24 @@
       "message": "This number should be different for week. If the day is num_runs \u003e 10, we should probably do num_runs \u003e 50 here.",
       "revId": "9aa8a4e3317577c47618c1f4a8dff9e56e84dc77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dac1ca9b_5f64f6aa",
+        "filename": "go/src/infra/appengine/statsui/sql/cq_builder_metrics/cq_builder_metrics_week_total_suite_runtime.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-06-08T22:20:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ed4f3b4_b0900805",
+      "revId": "9aa8a4e3317577c47618c1f4a8dff9e56e84dc77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
