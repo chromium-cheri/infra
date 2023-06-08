@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee13d3cb_44ffb623",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-06-08T22:11:28Z",
+      "side": 1,
+      "message": "mostly LGTM, 1 small comment.",
+      "revId": "9aa8a4e3317577c47618c1f4a8dff9e56e84dc77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ed4f3b4_b0900805",
+        "filename": "go/src/infra/appengine/statsui/sql/cq_builder_metrics/cq_builder_metrics_week_total_suite_runtime.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-06-08T22:11:28Z",
+      "side": 1,
+      "message": "This number should be different for week. If the day is num_runs \u003e 10, we should probably do num_runs \u003e 50 here.",
+      "revId": "9aa8a4e3317577c47618c1f4a8dff9e56e84dc77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
