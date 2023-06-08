@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cde39df5_8ac942f3",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-06-08T02:59:54Z",
+      "side": 1,
+      "message": "Always forget? In https://crrev.com/c/4584499 we don\u0027t forget at all?\n\nWhat happens in non deps\u003dgcc?",
+      "range": {
+        "startLine": 697,
+        "startChar": 1,
+        "endLine": 697,
+        "endChar": 30
+      },
+      "revId": "1d8d3be7ba34363213557f700b1038c34c98c287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
