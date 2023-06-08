@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3d06269_48e2b68b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-06-08T18:42:46Z",
+      "side": 1,
+      "message": "we are not trying to strip anything, just trying to compare with the prefixes that we obtained from starlark. Starlark configs are assigned to host name prefixes and in UFS we search for those prefixes and store them under the actual hostnames. SO when we are trying to delete stale entries we need to do the opposite, get the hostname from UFS and compare with the prefixes.",
+      "parentUuid": "b5325633_b4ca25bc",
+      "revId": "683604834bbb507451430e4cdb8d757f191d292c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "496ff968_779c950f",
         "filename": "go/src/infra/unifiedfleet/app/model/inventory/ownership.go",
         "patchSetId": 6
@@ -31,6 +49,24 @@
       "writtenOn": "2023-06-08T18:13:37Z",
       "side": 1,
       "message": "Please document this function.",
+      "revId": "683604834bbb507451430e4cdb8d757f191d292c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7553d31_cbcff650",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/ownership.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-06-08T18:42:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "496ff968_779c950f",
       "revId": "683604834bbb507451430e4cdb8d757f191d292c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
