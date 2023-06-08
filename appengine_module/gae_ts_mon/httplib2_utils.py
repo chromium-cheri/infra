@@ -1,1 +1,0 @@
-../../packages/infra_libs/infra_libs/httplib2_utils.py
