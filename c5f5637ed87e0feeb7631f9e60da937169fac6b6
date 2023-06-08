@@ -16,6 +16,74 @@
       "message": "I think this is done, could you please have another look?",
       "revId": "c5f5637ed87e0feeb7631f9e60da937169fac6b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "355a14c1_983dc830",
+        "filename": "go/src/infra/build/siso/build/trace.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-08T07:54:30Z",
+      "side": 1,
+      "message": "nit: no need to sort here?",
+      "revId": "c5f5637ed87e0feeb7631f9e60da937169fac6b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "677d755c_9d066739",
+        "filename": "go/src/infra/build/siso/datamodel/metadata.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-08T07:54:30Z",
+      "side": 1,
+      "message": "package comment?\n\nbtw, I don\u0027t think datamodel is good package name...\nhttps://go.dev/blog/package-names\n\u003e Don’t use a single package for all your APIs.\n\nbuild/metadata would be better?\n\nand metadata.New, rather than NewMetadata.",
+      "revId": "c5f5637ed87e0feeb7631f9e60da937169fac6b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7d9644d_c771cd42",
+        "filename": "go/src/infra/build/siso/datamodel/metadata.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-08T07:54:30Z",
+      "side": 1,
+      "message": "doc comment on exported API.",
+      "revId": "c5f5637ed87e0feeb7631f9e60da937169fac6b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb8f967a_0d811956",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-08T07:54:30Z",
+      "side": 1,
+      "message": "ah, we might want to set this only if we can read args.gn?",
+      "revId": "c5f5637ed87e0feeb7631f9e60da937169fac6b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
