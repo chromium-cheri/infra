@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6492d700_ab79de21",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-06-08T03:13:06Z",
+      "side": 0,
+      "message": "How come this is a safe change?",
+      "range": {
+        "startLine": 792,
+        "startChar": 0,
+        "endLine": 795,
+        "endChar": 5
+      },
+      "revId": "75111ea6e11618cb47584e86ecee7f7b817d4ac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
