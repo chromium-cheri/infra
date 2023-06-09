@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c45853a_c6a0ab12",
+        "filename": "go/src/infra/cros/internal/testplan/computemapping/fullcheckout.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2023-06-09T19:22:45Z",
+      "side": 1,
+      "message": "From chat, we can keep skipping these. src/chromium repos are problematic b/c the ChromeOS manifest checks them out as separate repos, so references like https://source.chromium.org/chromium/chromium/src/+/main:components/policy/DIR_METADATA;drc\u003dde11715e63f49274f3fab352f2367699348ba255 don\u0027t work (IIUC chromium checks them out as sub-repos, so these do work).\n\nThese don\u0027t go through ChromeOS CQ, and they should already be exported by the chromium export if we need them in BQ.\n\nDescribed in the func comment.",
+      "parentUuid": "dca4dd00_1818a5b2",
+      "revId": "52693f4664ad46149938fba6c20ddadb903a02a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8326bad6_0cc0a288",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "018a1b1c_6e3a9515",
+        "filename": "go/src/infra/cros/internal/testplan/computemapping/fullcheckout.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2023-06-09T19:22:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8326bad6_0cc0a288",
+      "revId": "52693f4664ad46149938fba6c20ddadb903a02a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "587e805f_f0d8a474",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-06-09T18:50:05Z",
       "side": 1,
       "message": "This reliable/retried? As we know... GoB...",
+      "revId": "52693f4664ad46149938fba6c20ddadb903a02a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83b5c522_70604e6d",
+        "filename": "go/src/infra/cros/internal/testplan/computemapping/fullcheckout.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2023-06-09T19:22:45Z",
+      "side": 1,
+      "message": "This shouldn\u0027t need to use the network, it just uses the remotes parsed from XML when the manifest is constructed: https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/cros/internal/repo/manifest.go;l\u003d131;drc\u003d354d8b0eeffefb8741cd67d291b7298912952711.\n\nManifests can be either read locally or from Gitiles, so we should add retries there if needed (https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/cros/internal/manifestutil/load.go).",
+      "parentUuid": "587e805f_f0d8a474",
       "revId": "52693f4664ad46149938fba6c20ddadb903a02a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
