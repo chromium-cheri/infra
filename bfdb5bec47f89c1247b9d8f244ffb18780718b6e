@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16d8dbb3_20e1c44d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2023-06-09T16:52:29Z",
+      "side": 1,
+      "message": "Accidentally squashed the next commit into this one (didn\u0027t realize git cl upload did this by default). Created a new set of changes at https://chromium-review.googlesource.com/c/infra/infra/+/4603330/1.",
+      "revId": "bfdb5bec47f89c1247b9d8f244ffb18780718b6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
