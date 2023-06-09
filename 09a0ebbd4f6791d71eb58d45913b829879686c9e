@@ -96,6 +96,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54fc0877_d2da514d",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-06-09T06:45:22Z",
+      "side": 1,
+      "message": "Ah, if the sync.Once fails then re.conn will be unusable.\n\nA sync.Mutex is probably needed then.\n\nThis approach is getting too complex, and is only worth revisiting later because the Windows fix is not high priority.",
+      "parentUuid": "d481e016_79d4eaaf",
+      "revId": "09a0ebbd4f6791d71eb58d45913b829879686c9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ede97ed_bd819e2e",
         "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
         "patchSetId": 10
