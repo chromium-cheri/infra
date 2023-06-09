@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "91d6bbdf_2bde7f1b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-09T06:19:55Z",
+      "side": 1,
+      "message": "Could you follow\nhttps://chromium.googlesource.com/chromium/src/+/refs/heads/main/docs/contributing.md#Chromium_specific-description-tips:~:text\u003dLong%20lines%20should%20be%20wrapped%20to%2072%20columns%20for%20easier%20log%20message%0Aviewing%20in%20terminals.\n?",
+      "revId": "09a0ebbd4f6791d71eb58d45913b829879686c9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca0af402_9073eccb",
         "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
         "patchSetId": 10
@@ -19,6 +36,46 @@
         "startChar": 2,
         "endLine": 104,
         "endChar": 13
+      },
+      "revId": "09a0ebbd4f6791d71eb58d45913b829879686c9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54b4df0a_81373d6f",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-09T06:19:55Z",
+      "side": 1,
+      "message": "This can cause race with L121?",
+      "revId": "09a0ebbd4f6791d71eb58d45913b829879686c9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ede97ed_bd819e2e",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-09T06:19:55Z",
+      "side": 1,
+      "message": "w?",
+      "range": {
+        "startLine": 125,
+        "startChar": 40,
+        "endLine": 125,
+        "endChar": 41
       },
       "revId": "09a0ebbd4f6791d71eb58d45913b829879686c9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
