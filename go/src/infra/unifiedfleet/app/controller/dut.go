@@ -308,6 +308,14 @@ func UpdateDUT(ctx context.Context, machinelse *ufspb.MachineLSE, mask *field_ma
 			machinelses = append(machinelses, newLabstationMachinelse)
 		}
 
+		// Check permission for all the machinelses that user wants to update
+		for _, lse := range machinelses {
+			// Check if the user has permission to update in this realm
+			if err := util.CheckPermission(ctx, util.InventoriesUpdate, lse.GetRealm()); err != nil {
+				return err
+			}
+		}
+
 		// BatchUpdate both DUT and Labstation(s)
 		_, err = inventory.BatchUpdateMachineLSEs(ctx, machinelses)
 		if err != nil {
