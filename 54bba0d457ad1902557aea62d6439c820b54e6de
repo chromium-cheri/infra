@@ -87,6 +87,24 @@
       "parentUuid": "5c1ac6c4_489c318c",
       "revId": "54bba0d457ad1902557aea62d6439c820b54e6de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73daf3a5_8499fd55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2023-06-09T17:01:52Z",
+      "side": 1,
+      "message": "Thanks! As a heads up, I have no proof that this new version will actually fix the issue I\u0027m seeing, so can probably treat this as a nice-to-have for now.",
+      "parentUuid": "dc77a1d8_2c7d26bc",
+      "revId": "54bba0d457ad1902557aea62d6439c820b54e6de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
