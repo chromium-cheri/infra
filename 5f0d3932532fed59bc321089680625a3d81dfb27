@@ -16,6 +16,24 @@
       "message": "how do we know that all MachineLSE will have a realm by this point? `setOutputField`, the thing that assigns the realm, is only called behind an `if` in this method (so i think its plausible to not get called), so im wondering if we need to bootstrap all MachineLSEs with a realm before enforcing this check?",
       "revId": "5f0d3932532fed59bc321089680625a3d81dfb27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a373cce_1ac14dc6",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-06-09T18:17:07Z",
+      "side": 1,
+      "message": "Fair. I\u0027m not confident about this change. I only added it because this was the only case we didn\u0027t currently do a proper perms check. (Browser, and labstation are covered). I\u0027ll remove it, maybe it will be safe to introduce it later",
+      "parentUuid": "be6d9c9f_9b39e454",
+      "revId": "5f0d3932532fed59bc321089680625a3d81dfb27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
