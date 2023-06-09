@@ -16,6 +16,24 @@
       "message": "indent itemizes to be rendered as preformatted text on godoc?",
       "revId": "0e7bf631dfbe9495e0329adb9bf3420601fbbe46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c27a85d_8f3886f9",
+        "filename": "go/src/infra/build/siso/build/metadata/metadata.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2023-06-09T02:51:22Z",
+      "side": 1,
+      "message": "Thanks, fixed and I checked it via `godoc` that it looks nice now!",
+      "parentUuid": "c1d9bf18_c243240f",
+      "revId": "0e7bf631dfbe9495e0329adb9bf3420601fbbe46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
