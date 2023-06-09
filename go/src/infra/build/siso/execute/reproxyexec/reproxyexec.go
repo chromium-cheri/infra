@@ -11,6 +11,7 @@ import (
 	"fmt"
 	"os"
 	"strings"
+	"sync"
 	"time"
 
 	cpb "github.com/bazelbuild/remote-apis-sdks/go/api/command"
@@ -31,6 +32,8 @@ import (
 const (
 	// dialTimeout defines the timeout we'd like to use to dial reproxy.
 	dialTimeout = 3 * time.Minute
+	// defaultExecTimeout defines the default timeout to use for executions.
+	defaultExecTimeout = time.Hour
 	// grpcMaxMsgSize is the max value of gRPC response that can be received by the client (in bytes).
 	grpcMaxMsgSize = 1024 * 1024 * 32 // 32MB (default is 4MB)
 	// wrapperOverheadKey is the key for the wrapper overhead metric passed to the proxy.
@@ -58,11 +61,25 @@ var (
 )
 
 // REProxyExec is executor with reproxy.
-type REProxyExec struct{}
+// It uses a long-lived connection to avoid connection issues on Windows.
+// Users of REProxyExec should ensure Close is called to clean up the connection.
+type REProxyExec struct {
+	conn        *grpc.ClientConn
+	connAddress string
+	connOnce    sync.Once
+}
 
 // New creates new remote executor.
 func New(ctx context.Context) *REProxyExec {
 	return &REProxyExec{}
+}
+
+// Close cleans up the executor.
+func (re *REProxyExec) Close() error {
+	if re.conn == nil {
+		return nil
+	}
+	return re.conn.Close()
 }
 
 // Run runs a cmd.
@@ -70,6 +87,7 @@ func (re *REProxyExec) Run(ctx context.Context, cmd *execute.Cmd) error {
 	ctx, span := trace.NewSpan(ctx, "reproxy-exec")
 	defer span.Close(nil)
 
+	// Required config.
 	if len(cmd.REProxyConfig.Labels) == 0 {
 		return fmt.Errorf("REProxy config has no labels")
 	}
@@ -80,21 +98,43 @@ func (re *REProxyExec) Run(ctx context.Context, cmd *execute.Cmd) error {
 		return fmt.Errorf("REProxy config has no server address")
 	}
 
-	ctx, cancel := context.WithTimeout(ctx, dialTimeout)
-	defer cancel()
-
-	// Create gRPC connection with the provided address.
-	// TODO(b/273407069): this will be problematic on windows, reuse connections instead.
-	conn, err := DialContext(ctx, cmd.REProxyConfig.ServerAddress)
-	if err != nil {
-		log.Fatalf("Fail to dial %s: %v", cmd.REProxyConfig.ServerAddress, err)
+	// Optional config.
+	execTimeout := defaultExecTimeout
+	if cmd.REProxyConfig.ExecTimeout != "" {
+		execTimeout, err := time.ParseDuration(cmd.REProxyConfig.ExecTimeout)
+		if err != nil {
+			return fmt.Errorf("failed to parse timeout %q: %w", cmd.REProxyConfig.ExecTimeout, err)
+		}
+		if execTimeout == 0 {
+			return fmt.Errorf("REProxy config has invalid timeout 0")
+		}
 	}
-	defer conn.Close()
 
-	// Create reproxy client over this connection.
-	proxy := ppb.NewCommandsClient(conn)
+	// Dial reproxy if no connection yet.
+	serverAddress := cmd.REProxyConfig.ServerAddress
+	if re.conn == nil {
+		var err error
+		re.connOnce.Do(func() {
+			ctx, cancel := context.WithTimeout(ctx, dialTimeout)
+			defer cancel()
+			re.connAddress = serverAddress
+			re.conn, err = DialContext(ctx, serverAddress)
+		})
+		if err != nil {
+			re.conn = nil
+			return fmt.Errorf("Fail to dial %s: %v", serverAddress, err)
+		}
+	}
+	if serverAddress != re.connAddress {
+		return fmt.Errorf("REProxy config address %s does not match previously-used address %s", serverAddress, re.connAddress)
+	}
 
-	resp, err := runCommand(ctx, proxy, cmd)
+	// Run command using the shared reproxy connection.
+	proxy := ppb.NewCommandsClient(re.conn)
+	execCtx, cancel := context.WithTimeout(ctx, execTimeout)
+	defer cancel()
+	resp, err := runCommand(execCtx, proxy, cmd)
+
 	err = re.processResponse(ctx, cmd, resp, err)
 	if err != nil {
 		log.Errorf("Command failed for cmd \"%s\": %v", cmd.Desc, err)
