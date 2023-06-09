@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8026bf1_2a5a714e",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-09T05:23:44Z",
+      "side": 1,
+      "message": "nit: early return would be a bit more readable.\n```\nif b.reproxyExec \u003d\u003d nil {\n  return nil\n}\n```\nhttp://go/gotip/episodes/1",
+      "range": {
+        "startLine": 299,
+        "startChar": 1,
+        "endLine": 299,
+        "endChar": 26
+      },
+      "revId": "3b9c09d9f8113a27e7c1fb54f6d94863c1350d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26e50976_ec91d0bf",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-09T05:23:44Z",
+      "side": 1,
+      "message": "same here.\nhttp://go/gotip/episodes/1",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 80,
+        "endChar": 0
+      },
+      "revId": "3b9c09d9f8113a27e7c1fb54f6d94863c1350d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
