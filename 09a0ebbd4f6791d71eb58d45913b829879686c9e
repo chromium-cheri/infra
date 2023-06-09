@@ -78,6 +78,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d481e016_79d4eaaf",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-06-09T06:35:01Z",
+      "side": 1,
+      "message": "Sorry, misinterpreted. Even if this is a race, this should not be a problem because connOnce is only run once? If another goroutine enters L116 then L117 will not execute, err will be nil therefore execution continues to L127 as noop?\n\nHowever maybe mutex is needed for allowing multiple retries if init in sync.Once fails.",
+      "parentUuid": "5e7ae24f_58233b8a",
+      "revId": "09a0ebbd4f6791d71eb58d45913b829879686c9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ede97ed_bd819e2e",
         "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
         "patchSetId": 10
