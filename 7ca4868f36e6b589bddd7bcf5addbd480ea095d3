@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84c27fef_6ac9c645",
+        "filename": "go/src/infra/build/siso/ui/declarativeui.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-06-09T04:01:03Z",
+      "side": 1,
+      "message": "Cannot send nil error as stopSpinnerMsg",
+      "parentUuid": "351c5da7_08f38064",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 19
+      },
+      "revId": "7ca4868f36e6b589bddd7bcf5addbd480ea095d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f69e540_5bf23218",
