@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "440c6732_ba2db16e",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 1796,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-09T20:37:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "73406778_41c0e8ac",
+      "range": {
+        "startLine": 1796,
+        "startChar": 7,
+        "endLine": 1796,
+        "endChar": 33
+      },
+      "revId": "f270a38ea77b7c4ed3613a974066ee0a0327139b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21050320_54052ab7",
@@ -150,6 +174,24 @@
       "side": 1,
       "message": "Sure we can made it into error later if needed. I turn the error return into a warning. PTAL 😄",
       "parentUuid": "c66bfc6c_1d81ab2d",
+      "revId": "f270a38ea77b7c4ed3613a974066ee0a0327139b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09b418e0_61650c62",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1951,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-09T20:37:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d8af0699_464b70f5",
       "revId": "f270a38ea77b7c4ed3613a974066ee0a0327139b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
