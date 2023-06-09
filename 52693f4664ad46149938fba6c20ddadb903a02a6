@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dca4dd00_1818a5b2",
+        "filename": "go/src/infra/cros/internal/testplan/computemapping/fullcheckout.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2023-06-09T18:50:05Z",
+      "side": 1,
+      "message": "there\u0027s a few of these in the manifest, we sure they\u0027re all ok to skip?",
+      "revId": "52693f4664ad46149938fba6c20ddadb903a02a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8326bad6_0cc0a288",
+        "filename": "go/src/infra/cros/internal/testplan/computemapping/fullcheckout.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2023-06-09T18:50:05Z",
+      "side": 1,
+      "message": "Do we want to annotate this err?",
+      "revId": "52693f4664ad46149938fba6c20ddadb903a02a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "587e805f_f0d8a474",
+        "filename": "go/src/infra/cros/internal/testplan/computemapping/fullcheckout.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2023-06-09T18:50:05Z",
+      "side": 1,
+      "message": "This reliable/retried? As we know... GoB...",
+      "revId": "52693f4664ad46149938fba6c20ddadb903a02a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
