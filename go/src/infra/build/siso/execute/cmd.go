@@ -45,10 +45,23 @@ type REProxyConfig struct {
 	CanonicalizeWorkingDir bool              `json:"canonicalize_working_dir,omitempty"`
 	DownloadOutputs        bool              `json:"download_outputs,omitempty"`
 	ExecStrategy           string            `json:"exec_strategy,omitempty"`
+	ExecTimeout            string            `json:"exec_timeout,omitempty"` // duration format
 	Inputs                 []string          `json:"inputs,omitempty"`
 	Labels                 map[string]string `json:"labels,omitempty"`
 	Platform               map[string]string `json:"platform,omitempty"`
 	ServerAddress          string            `json:"server_address,omitempty"`
+}
+
+func ParseTimeout(ctx context.Context, d string) time.Duration {
+	if d == "" {
+		return 0
+	}
+	dur, err := time.ParseDuration(d)
+	if err != nil {
+		clog.Warningf(ctx, "failed to parse duration %q: %v", d, err)
+		return 0
+	}
+	return dur
 }
 
 // Cmd includes all the information required to run a build command.
