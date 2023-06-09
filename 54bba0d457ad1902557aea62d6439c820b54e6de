@@ -69,6 +69,24 @@
       "parentUuid": "ea9d96d5_a86c21e2",
       "revId": "54bba0d457ad1902557aea62d6439c820b54e6de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc77a1d8_2c7d26bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-06-09T03:32:16Z",
+      "side": 1,
+      "message": "Yeah, that would be the place to set it :-/\n\nI\u0027ll see if I can get anywhere with this today. Unfortunately I don\u0027t remember all the details of how that `--libraries` is supposed to get plumbed through to the linker commands.",
+      "parentUuid": "5c1ac6c4_489c318c",
+      "revId": "54bba0d457ad1902557aea62d6439c820b54e6de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
