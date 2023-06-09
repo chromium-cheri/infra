@@ -226,6 +226,17 @@ def _GrpcEnv(w):
   return env
 
 
+def _Mpi4pyEnv(w):
+  env = {}
+  if w.plat.name.startswith('mac'):
+    mpi_plat = 'mac'
+    env['LDFLAGS'] = '-framework OpenCL'
+  elif 'linux' in w.plat.name:
+    mpi_plat = 'linux'
+  env['MPICFG'] = '%s,custom.mpi.cfg' % mpi_plat
+  return env
+
+
 SPECS.update({
     s.spec.tag: s for s in assert_sorted(
         'SourceOrPrebuilt',
@@ -1770,7 +1781,6 @@ SPECS.update({
 })
 
 from .wheel_wheel import MultiWheel
-from .wheel_mpi4py import Mpi4py
 SPECS.update({
     s.spec.tag: s for s in assert_sorted(
         'MultiWheel',
@@ -1779,18 +1789,21 @@ SPECS.update({
         # MultiWheel was originally added.
         MultiWheel(
             'pathos',
-            '0.2.7.chromium.5',
+            '0.2.7.chromium.6',
             ([
                 Universal('dill', '0.3.3'),
                 Universal('klepto', '0.2.0', default=False),
-                Mpi4py(
+                SourceOrPrebuilt(
                     'mpi4py',
                     '3.0.3',
-                    'version:2@3.4.1.chromium.4',
                     packaged=[
                         'windows-x86-py3.8',
                         'windows-x64-py3.8',
                     ],
+                    tpp_libs=[('infra/3pp/static_libs/mpich',
+                               'version:2@3.4.1.chromium.4')],
+                    patches=('custom-config',),
+                    env_cb=_Mpi4pyEnv,
                 ),
                 SourceOrPrebuilt(
                     'multiprocess',
@@ -1807,6 +1820,39 @@ SPECS.update({
             ]),
             pyversions=['py3'],
             skip_plat=build_platform.ALL_PY311,  # TODO: version 3.1.4+
+        ),
+        MultiWheel(
+            'pathos',
+            '0.3.0',
+            ([
+                Universal('dill', '0.3.6'),
+                SourceOrPrebuilt(
+                    'mpi4py',
+                    '3.1.4',
+                    packaged=[
+                        'windows-x86-py3.8',
+                        'windows-x64-py3.8',
+                    ],
+                    tpp_libs=[('infra/3pp/static_libs/mpich',
+                               'version:2@3.4.1.chromium.4')],
+                    patches=('custom-config',),
+                    env_cb=_Mpi4pyEnv,
+                ),
+                SourceOrPrebuilt(
+                    'multiprocess',
+                    '0.70.14',
+                    pyversions=['py3'],
+                    skip_auditwheel=True,
+                    packaged=(),
+                ),
+                Universal('mystic', '0.4.0'),
+                Universal('pathos', '0.3.0'),
+                Universal('pox', '0.3.2'),
+                Universal('ppft', '1.7.6.6', pyversions=['py3']),
+                Universal('pyina', '0.2.7'),
+            ]),
+            pyversions=['py3'],
+            skip_plat=build_platform.ALL_PY311,  # TODO
         ),
         # This should actually be 4.8.0, but the version needs to change in
         # order to pick up dependencies that weren't included when the

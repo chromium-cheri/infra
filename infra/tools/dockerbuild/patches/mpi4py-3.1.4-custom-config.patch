@@ -1,0 +1,16 @@
+Common subdirectories: mpi4py-3.1.4.orig/conf and mpi4py-3.1.4/conf
+diff -uN mpi4py-3.1.4.orig/custom.mpi.cfg mpi4py-3.1.4/custom.mpi.cfg
+--- mpi4py-3.1.4.orig/custom.mpi.cfg	1970-01-01 10:00:00.000000000 +1000
++++ mpi4py-3.1.4/custom.mpi.cfg	2023-06-09 15:09:25.955959099 +1000
+@@ -0,0 +1,7 @@
++[linux]
++include_dirs = /usr/cross/include
++libraries    = mpi m pthread rt
++library_dirs = /usr/cross/lib
++
++[mac]
++libraries =    mpi pmpi m pthread
+Common subdirectories: mpi4py-3.1.4.orig/demo and mpi4py-3.1.4/demo
+Common subdirectories: mpi4py-3.1.4.orig/docs and mpi4py-3.1.4/docs
+Common subdirectories: mpi4py-3.1.4.orig/src and mpi4py-3.1.4/src
+Common subdirectories: mpi4py-3.1.4.orig/test and mpi4py-3.1.4/test
