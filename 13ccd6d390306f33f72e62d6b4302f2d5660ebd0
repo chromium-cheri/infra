@@ -39,6 +39,30 @@
       },
       "revId": "13ccd6d390306f33f72e62d6b4302f2d5660ebd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f75f5717_d14a6ab8",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/device_config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-09T17:53:52Z",
+      "side": 1,
+      "message": "unfortunately we are following/bound by a convention set upstream to use the dash: https://docs.google.com/document/d/1QclhTOWOAu7H-ekqVmFHyx15IRN_QmH9r_k03Zjt7mk/edit#heading\u003dh.xvcayvr4yzjc\n\nboard/models with `-` in the name should still work in a vacuum- we are just comparing two strings, so it won\u0027t be an issue (`chromeos:fizz-labstation-fizz-labstation` is still a valid realm).\n\nthere is a slight chance these overlap (ex two devices, one board: `fizz`, model: `labstation-fizz-labstation`, another board: `fizz-labstation`, model: `fizz-labstation`, both have the same realm). i dont think we have a great answer for this use case, but we wont be the only ones with the issue",
+      "parentUuid": "0d6c3e98_2a4f8c61",
+      "range": {
+        "startLine": 59,
+        "startChar": 8,
+        "endLine": 59,
+        "endChar": 114
+      },
+      "revId": "13ccd6d390306f33f72e62d6b4302f2d5660ebd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
