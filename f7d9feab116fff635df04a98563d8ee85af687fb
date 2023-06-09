@@ -77,6 +77,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a238a3e6_fb7ef3ad",
+        "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-09T04:50:05Z",
+      "side": 1,
+      "message": "WorkingDir is a temporary directory which isn\u0027t part of the Derivation. It\u0027s named may be randomly generated and will be cleaned up after Build(). At same time output dir is more like \"install dir\".",
+      "parentUuid": "a6cdd390_b274c5e7",
+      "range": {
+        "startLine": 43,
+        "startChar": 15,
+        "endLine": 43,
+        "endChar": 25
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c2aa4f83_84513bb9",
         "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
         "patchSetId": 20
@@ -88,6 +112,24 @@
       "writtenOn": "2023-06-08T03:52:25Z",
       "side": 1,
       "message": "I don\u0027t think we should need this; the generator should be able to put this into the environment itself if necessary?",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f88eb2e_c4ef0fa9",
+        "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-09T04:50:05Z",
+      "side": 1,
+      "message": "OutputDir may contain DerivationID, which is not available until action is transformed to derivation.",
+      "parentUuid": "c2aa4f83_84513bb9",
       "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -145,6 +187,30 @@
       "writtenOn": "2023-06-08T03:52:25Z",
       "side": 1,
       "message": "not sure what this means in context here?",
+      "range": {
+        "startLine": 103,
+        "startChar": 38,
+        "endLine": 103,
+        "endChar": 50
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0380413d_5879b161",
+        "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-09T04:50:05Z",
+      "side": 1,
+      "message": "DecRef() to 0",
+      "parentUuid": "15906c40_262ec485",
       "range": {
         "startLine": 103,
         "startChar": 38,
@@ -266,6 +332,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c738d434_d34f5ecf",
+        "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-09T04:50:05Z",
+      "side": 1,
+      "message": "Yes. Build takes an exclusive lock on the Package during it\u0027s execution. The doc is lost by accident during the refactoring.",
+      "parentUuid": "dd6b5220_a6048e11",
+      "range": {
+        "startLine": 127,
+        "startChar": 24,
+        "endLine": 127,
+        "endChar": 44
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "28b6f270_5e83ce14",
         "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
         "patchSetId": 20
@@ -277,6 +367,30 @@
       "writtenOn": "2023-06-08T03:52:25Z",
       "side": 1,
       "message": "I feel like this is also potentially racy, technically... it seems like Build, if successful should imply that IncRef was called.",
+      "range": {
+        "startLine": 158,
+        "startChar": 24,
+        "endLine": 158,
+        "endChar": 30
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51eebae5_224ec203",
+        "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-09T04:50:05Z",
+      "side": 1,
+      "message": "Although I\u0027m not sure racing would be a huge issue here...I agree build should automaticly IncRef().",
+      "parentUuid": "28b6f270_5e83ce14",
       "range": {
         "startLine": 158,
         "startChar": 24,
@@ -329,6 +443,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13d699d5_c461d7c3",
+        "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-09T04:50:05Z",
+      "side": 1,
+      "message": "(Also for Process bellow)\n\nBuilder is organizing a standard workflow, which contains all the information we need to convert generator to package.\n\nI did think about renaming it to Workflow but we also have a totally different core workflow concept so...\n\nThese (Executor, ExecutionPlan, Builder...) are under \"cipkg/base\". I may move all of them to \"cipkg/base/workflow\" with core workflow in the future.",
+      "parentUuid": "59532c3c_792f7dab",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4db847f3_bea10e7c",
         "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
         "patchSetId": 20
@@ -357,6 +489,24 @@
       "writtenOn": "2023-06-08T03:52:25Z",
       "side": 1,
       "message": "seems like this could be a method of PackageManager? Or at least a function over PackageManager+acts?\n\n(ctx is not used here)",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50289220_3f0640ff",
+        "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-09T04:50:05Z",
+      "side": 1,
+      "message": "See reply for Generate.",
+      "parentUuid": "4ee15e8f_379d0059",
       "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -466,6 +616,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba303960_3ae39bea",
+        "filename": "go/src/infra/libs/cipkg_new/base/packages.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-09T04:50:05Z",
+      "side": 1,
+      "message": "Well...no. reexec in current implementation generates a timestamp as its fixed_output so every execution will be different.\n\nCalculating fixed_output is in transform and can not be cached, we don\u0027t want to read the binary and calculate its hash everytime it\u0027s executed especially for vpython.\n\nWhat we really want is using a version string or git commit for the binary. It\u0027s possible using https://pkg.go.dev/runtime/debug#BuildSetting (see vcs.revision), but not the way build.py is implemented.",
+      "parentUuid": "91a6dfbd_960128db",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 70
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "66338ae5_821d0743",
         "filename": "go/src/infra/libs/cipkg_new/base/packages.go",
         "patchSetId": 20
@@ -477,6 +651,30 @@
       "writtenOn": "2023-06-08T03:52:25Z",
       "side": 1,
       "message": "Other than testing (maybe), when will there ever be a different implementation of `builder` that a localPackageHandler would use?\n\nCould they all just hard-code a call to the same Execute function snippet?",
+      "range": {
+        "startLine": 98,
+        "startChar": 36,
+        "endLine": 98,
+        "endChar": 43
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37111c51_3820c574",
+        "filename": "go/src/infra/libs/cipkg_new/base/packages.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-09T04:50:05Z",
+      "side": 1,
+      "message": "vpython has a different builder implementation without creating temporary working directory.\nAnd I guess we will have a different implementation for luciexec?",
+      "parentUuid": "66338ae5_821d0743",
       "range": {
         "startLine": 98,
         "startChar": 36,
@@ -506,6 +704,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5dc62a4_b1a5e297",
+        "filename": "go/src/infra/libs/cipkg_new/base/packages.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-09T04:50:05Z",
+      "side": 1,
+      "message": "It can, but stamp only exists after a package is built.",
+      "parentUuid": "2d54cd68_794f4b89",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "066df1bd_340f0fab",
         "filename": "go/src/infra/libs/cipkg_new/base/packages.go",
         "patchSetId": 20
@@ -517,6 +733,24 @@
       "writtenOn": "2023-06-08T03:52:25Z",
       "side": 1,
       "message": "nit: this is the default value for this field.",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b545cfe1_2d93a010",
+        "filename": "go/src/infra/libs/cipkg_new/base/packages.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-09T04:50:05Z",
+      "side": 1,
+      "message": "It\u0027s making the result extra clear that the package is not available if stamp doesn\u0027t exist.",
+      "parentUuid": "066df1bd_340f0fab",
       "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -569,6 +803,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7ba923e7_83452876",
+        "filename": "go/src/infra/libs/cipkg_new/core/action.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-09T04:50:05Z",
+      "side": 1,
+      "message": "It\u0027s always required.",
+      "parentUuid": "9a92055f_2533545b",
+      "range": {
+        "startLine": 19,
+        "startChar": 7,
+        "endLine": 19,
+        "endChar": 45
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e193c4bc_f56036a3",
         "filename": "go/src/infra/libs/cipkg_new/core/action.proto",
         "patchSetId": 20
@@ -597,6 +855,24 @@
       "writtenOn": "2023-06-08T03:52:25Z",
       "side": 1,
       "message": "I still think that Dependency should be something embedded inside of the spec, since different specs will use dependencies in different ways (or some, like URLFetch, will not use them at all)\n\n(it is fine to do this refactoring in a followup though - I also volunteer to do such a refactoring myself 😋)",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e197bfca_c8e329f6",
+        "filename": "go/src/infra/libs/cipkg_new/core/action.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-09T04:50:05Z",
+      "side": 1,
+      "message": "I tried that and it makes ActionProcess more complex because we need to recursively generate all Dependencies. If Dependency is in spec, we have to somehow figure out which field to look at for the recursive generation.\n\nAlso I don\u0027t know in that case how to generate dependencies for extension (because it\u0027s Any)",
+      "parentUuid": "4d0212e3_a207c938",
       "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -637,6 +913,30 @@
       "writtenOn": "2023-06-08T03:52:25Z",
       "side": 1,
       "message": "should GCS upload/download (w/ hash) be one of these, too?",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 12
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82b47aae_5e815693",
+        "filename": "go/src/infra/libs/cipkg_new/core/action.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-09T04:50:05Z",
+      "side": 1,
+      "message": "It can be. though I haven\u0027t noticed any existing usage of GCS. We can add it later.",
+      "parentUuid": "6f4c52e5_b436f1d4",
       "range": {
         "startLine": 38,
         "startChar": 4,
@@ -795,6 +1095,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf4bd58a_9d5cdb84",
+        "filename": "go/src/infra/libs/cipkg_new/core/packages.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-09T04:50:05Z",
+      "side": 1,
+      "message": "Yes. This is actually how Build knows where to put the output.",
+      "parentUuid": "0058cbfb_043a3ace",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a8112df7_e9d5a4bc",
@@ -843,6 +1161,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fc300053_c3eaf9e0",
+        "filename": "go/src/infra/libs/cipkg_new/core/packages.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-09T04:50:05Z",
+      "side": 1,
+      "message": "This is PackageHandler.Build().\n\n\u003e why not have PackageManager instantiate PackageHandler with the knowledge of how to build the package?\n\nWell, that\u0027s the original design...some context:\nWe have 3 layers each depends on previous layer:\n\n- Generator\n- Action \u003c- Depends on PackageManager to replace placeholders with output path\n- Derivation \u003c- Build(...) depends on derivation to execute command\n\n(PackageManager \u003c- Action \u003c- Derivation \u003c- PackageManager)\n\nThis creates a circular dependency for PackageManager. Either we makes Action -\u003e Derivation a.k.a ActionProcessor part of the PackageManager so everything hiddens in PackageManager\u0027s implementation, or we break its dependency on Derivation.\n\nI landed with making PackageManager not depending on Derivation so we can further decouple ActionProcessor with PackageManager. This lays nicely with the concept that PackageHandler is a Handler, not the Package itself.",
+      "parentUuid": "8c4493ca_b867fadb",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 8
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3296cb80_7b9a1271",
         "filename": "go/src/infra/libs/cipkg_new/core/packages.go",
         "patchSetId": 20
@@ -854,6 +1196,24 @@
       "writtenOn": "2023-06-08T03:52:25Z",
       "side": 1,
       "message": "is this called before or after Build?",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1743bcc_86799e93",
+        "filename": "go/src/infra/libs/cipkg_new/core/packages.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-09T04:50:05Z",
+      "side": 1,
+      "message": "After. Build will hold an exclusive lock. I guess the comment (related to build holding exclusive lock) is accidentally removed...",
+      "parentUuid": "3296cb80_7b9a1271",
       "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
