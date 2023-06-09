@@ -94,6 +94,18 @@ func (ex *CrosDutExecutor) Start(
 		},
 	}
 
+	template = &api.Template{Container: &api.Template_Generic{
+		Generic: &testapi.GenericTemplate{
+			DockerArtifactDir: "/tmp/cros-dut",
+			Args: []string{
+				"cros-dut",
+				"-dut_address", fmt.Sprintf("%s:%d", dutSshAddress.Address, dutSshAddress.Port),
+				"-cache_address", fmt.Sprintf("%s:%d", cacheServerAddress.Address, cacheServerAddress.Port),
+				"-port", "0",
+			},
+		},
+	}}
+
 	// Process container.
 	serverAddress, err := ex.Container.ProcessContainer(ctx, template)
 	if err != nil {

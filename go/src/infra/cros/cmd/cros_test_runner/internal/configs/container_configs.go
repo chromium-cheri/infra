@@ -59,7 +59,7 @@ func (cfg *CftContainerConfig) GetContainer(contType interfaces.ContainerType) (
 		if err != nil {
 			return nil, errors.Annotate(err, "error during getting container image from map for %s container type", contType).Err()
 		}
-		cont = containers.NewCrosDutTemplatedContainer(containerImage, cfg.Ctr)
+		cont = containers.NewGenericTemplatedContainer(containerImage, "cros-dut", cfg.Ctr)
 
 	case containers.CrosProvisionTemplatedContainerType:
 		containerImage, err := common.GetContainerImageFromMap(key, cfg.ContainerImagesMap)

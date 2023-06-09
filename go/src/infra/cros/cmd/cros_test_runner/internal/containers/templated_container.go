@@ -48,6 +48,10 @@ func (cont *TemplatedContainer) Initialize(
 	}
 
 	switch t := template.Container.(type) {
+	case *api.Template_Generic:
+		if err = cont.initializeGenericTemplate(ctx, t.Generic); err != nil {
+			return errors.Annotate(err, "initialization failed for generic template: ").Err()
+		}
 	case *api.Template_CrosDut:
 		if err = cont.initializeCrosDutTemplate(ctx, t.CrosDut); err != nil {
 			return errors.Annotate(err, "initialization failed for cros-dut template: ").Err()
@@ -88,6 +92,26 @@ func (cont *TemplatedContainer) Initialize(
 		ArtifactDir:    cont.TempDirLoc}
 
 	cont.state = ContainerStateInitialized
+
+	return nil
+}
+
+// initializeGenericTemplate initializes the generic template.
+func (cont *TemplatedContainer) initializeGenericTemplate(
+	ctx context.Context,
+	genericTemplate *api.GenericTemplate) error {
+
+	if genericTemplate == nil {
+		return fmt.Errorf("Provided GenericTemplate is nil!")
+	}
+
+	if genericTemplate.GetDockerArtifactDir() == "" {
+		return fmt.Errorf("No docker artifact directory provided for generic template!")
+	}
+
+	if genericTemplate.GetArgs() == nil {
+		return fmt.Errorf("No args provided for generic template")
+	}
 
 	return nil
 }

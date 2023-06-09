@@ -19,6 +19,7 @@ const (
 	CrosTkoPublishTemplatedContainerType   interfaces.ContainerType = "CrosTkoPublishTemplatedContainer"
 	CrosRdbPublishTemplatedContainerType   interfaces.ContainerType = "CrosRdbPublishTemplatedContainer"
 	CrosCpconPublishTemplatedContainerType interfaces.ContainerType = "CrosCpconPublishTemplatedContainer"
+	GenericTemplatedContainerType          interfaces.ContainerType = "GenericTemplatedContainer"
 )
 
 // GetContainerImageKeyFromContainerType converts a ContainerType to its commonly known string representation.
