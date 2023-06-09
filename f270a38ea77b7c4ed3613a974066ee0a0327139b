@@ -134,6 +134,24 @@
       "parentUuid": "98f25bd6_347c4e5f",
       "revId": "f270a38ea77b7c4ed3613a974066ee0a0327139b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8af0699_464b70f5",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1951,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2023-06-09T03:51:35Z",
+      "side": 1,
+      "message": "Sure we can made it into error later if needed. I turn the error return into a warning. PTAL 😄",
+      "parentUuid": "c66bfc6c_1d81ab2d",
+      "revId": "f270a38ea77b7c4ed3613a974066ee0a0327139b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
