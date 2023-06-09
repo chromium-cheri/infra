@@ -34,6 +34,24 @@
       "parentUuid": "be6d9c9f_9b39e454",
       "revId": "5f0d3932532fed59bc321089680625a3d81dfb27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c028f306_81dc96c4",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-09T18:32:43Z",
+      "side": 1,
+      "message": "thanks, I do think we need this, but preferably after we run some index job to make sure everything is realmed",
+      "parentUuid": "0a373cce_1ac14dc6",
+      "revId": "5f0d3932532fed59bc321089680625a3d81dfb27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
