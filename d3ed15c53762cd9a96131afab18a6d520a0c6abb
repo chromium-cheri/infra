@@ -16,6 +16,24 @@
       "message": "Note: I think the best way to fix this would be to fix the mpich package so that it\u0027s really hermetic and `mpicc` works as intended. I\u0027m looking at that too, but I think this is a step in the right direction. If we can get `mpicc` to work correctly, then we can ditch the custom patches and environment variables.",
       "revId": "d3ed15c53762cd9a96131afab18a6d520a0c6abb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8078e4f9_33916290",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-06-10T06:03:06Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/infra/+/4603730 for trying to fix mpich",
+      "parentUuid": "3a8c600e_00a24105",
+      "revId": "d3ed15c53762cd9a96131afab18a6d520a0c6abb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
