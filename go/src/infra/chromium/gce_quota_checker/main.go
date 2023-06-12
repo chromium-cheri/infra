@@ -18,6 +18,9 @@ import (
 	compute "cloud.google.com/go/compute/apiv1"
 	"cloud.google.com/go/compute/apiv1/computepb"
 
+	"github.com/golang/protobuf/proto"
+	gceproviderpb "go.chromium.org/luci/gce/api/config/v1"
+
 	monitoring "cloud.google.com/go/monitoring/apiv3/v2"
 	"cloud.google.com/go/monitoring/apiv3/v2/monitoringpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
@@ -102,10 +105,31 @@ func queryTimeSeriesQuota(ctx context.Context, client *monitoring.MetricClient, 
 	return client.ListTimeSeries(ctx, monitoringRequest)
 }
 
+func loadCfg(cfg_path string, configs *gceproviderpb.Configs) {
+	in, err := os.ReadFile(cfg_path)
+	if err != nil {
+		log.Fatalln("Error reading cfg file:", err)
+	}
+	if err := proto.UnmarshalText(string(in), configs); err != nil {
+		log.Fatalln("Failed to parse gce config:", err)
+	}
+}
+
+func zoneToRegion(zone string, possibleRegions []string) string {
+	for _, region := range possibleRegions {
+		if strings.HasPrefix(zone, region) {
+			return region
+		}
+	}
+	log.Fatalln("Couldn't find region for: ", zone)
+	return zone
+}
+
 func main() {
 	ctx := context.Background()
-	project, _, _ := parseFlags()
+	project, _, cfgPaths := parseFlags()
 
+	var regionNames []string
 	quotasPerRegion := make(map[string]*regionQuotas)
 	quotaPerNetwork := make(map[string]*quotaVals)
 
@@ -219,5 +243,43 @@ func main() {
 		quotaPerNetwork[networkName] = &quotaVals{max: timeSeriesResp.Points[0].Value.GetInt64Value()}
 	}
 
+	// Load vms.cfg files
+	var configs []*gceproviderpb.Config
+	for _, cfgPath := range cfgPaths {
+		thisConfig := gceproviderpb.Configs{}
+		loadCfg(cfgPath, &thisConfig)
+		configs = append(configs, thisConfig.Vms...)
+	}
+
+	// Parse vms.cfg
+	for _, config := range configs {
+		if config.Attributes.Project != project {
+			continue
+		}
+		region := zoneToRegion(config.Attributes.Zone, regionNames)
+
+		// Get max num instances
+		maxInstances := config.Amount.Max
+		for _, scheduledChange := range config.Amount.Change {
+			if scheduledChange.Max > maxInstances {
+				maxInstances = scheduledChange.Max
+			}
+		}
+		quotasPerRegion[region].instancesQuota.used += int64(maxInstances)
+
+		// Get network
+		if len(config.Attributes.NetworkInterface) != 1 || config.Attributes.NetworkInterface[0].Network == "" {
+			log.Fatalln("Unknown network config on ", config.Prefix)
+		}
+		network := config.Attributes.NetworkInterface[0].Network
+		network, _ = strings.CutPrefix(network, "global/networks/")
+		quotaPerNetwork[network].used += int64(maxInstances)
+
+		// TODO: Get IP address
+
+		// TODO: Get core count
+
+		// TODO: Get disk info
+	}
 	// TODO: Finish the rest.
 }
