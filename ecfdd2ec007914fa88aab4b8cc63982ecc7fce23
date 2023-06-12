@@ -16,6 +16,24 @@
       "message": "I think this doesn\u0027t provide improvement always.\n\nFor example, if we have a.cc and b.cc for library ab and failed to build a.cc before compiling b.cc.\nIn that case, compilation of b.cc won\u0027t start until when compilation of a.cc is finished when we want to build library ab in build after compile error fix for a.cc?",
       "revId": "ecfdd2ec007914fa88aab4b8cc63982ecc7fce23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "738cfb02_75b5f0b0",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-12T07:41:28Z",
+      "side": 1,
+      "message": "hmm,\nin that case, build ab directly?",
+      "parentUuid": "1676b07a_8a063879",
+      "revId": "ecfdd2ec007914fa88aab4b8cc63982ecc7fce23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
