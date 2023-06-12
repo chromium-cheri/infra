@@ -51,6 +51,46 @@
       "parentUuid": "d74bb711_456e2b81",
       "revId": "55956dff41110c16217b32cfe6f935394f55a781",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc82b28a_1507f21c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2023-06-12T17:25:36Z",
+      "side": 1,
+      "message": "One nit but otherwise lgtm!",
+      "revId": "55956dff41110c16217b32cfe6f935394f55a781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25ea1de8_762b15a4",
+        "filename": "go/src/infra/cros/tlslib/provision_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2023-06-12T17:25:36Z",
+      "side": 1,
+      "message": "You could probably turn all of these commands into a single const string cmd that you could run with one runCmd, would look cleaner (similar to line 329)",
+      "range": {
+        "startLine": 117,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 46
+      },
+      "revId": "55956dff41110c16217b32cfe6f935394f55a781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
