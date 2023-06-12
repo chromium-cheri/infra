@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2ae4dd5_62af7001",
+        "filename": "go/src/infra/cmd/drone-probe/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-12T19:15:42Z",
+      "side": 1,
+      "message": "s/docker/Docker",
+      "range": {
+        "startLine": 5,
+        "startChar": 57,
+        "endLine": 5,
+        "endChar": 63
+      },
+      "revId": "2aab328bb6818610735d5b24dfc0125a0cdcb6c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64579c0b_d59fbf92",
+        "filename": "go/src/infra/cmd/drone-probe/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-12T19:15:42Z",
+      "side": 1,
+      "message": "Suggest drone-prober (noun rather than verb) as the name for the service",
+      "range": {
+        "startLine": 5,
+        "startChar": 17,
+        "endLine": 5,
+        "endChar": 22
+      },
+      "revId": "2aab328bb6818610735d5b24dfc0125a0cdcb6c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf12a149_6c11850d",
+        "filename": "go/src/infra/cmd/drone-probe/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-12T19:15:42Z",
+      "side": 1,
+      "message": "Suggest description (clearer is better) (nit: you could use a default value and make this flag optional):\n\nAddress of Prometheus metrics HTTP API server exposed by this daemon.  Required.",
+      "range": {
+        "startLine": 35,
+        "startChar": 45,
+        "endLine": 35,
+        "endChar": 55
+      },
+      "revId": "2aab328bb6818610735d5b24dfc0125a0cdcb6c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd8e2a01_ab53705d",
+        "filename": "go/src/infra/cmd/drone-probe/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-12T19:15:42Z",
+      "side": 1,
+      "message": "Use the constant log.Lmsgprefix, then you don\u0027t need the comment",
+      "range": {
+        "startLine": 42,
+        "startChar": 28,
+        "endLine": 42,
+        "endChar": 30
+      },
+      "revId": "2aab328bb6818610735d5b24dfc0125a0cdcb6c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51908a92_32d27041",
+        "filename": "go/src/infra/cmd/drone-probe/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-12T19:15:42Z",
+      "side": 1,
+      "message": "s/prometheus/Prometheus",
+      "range": {
+        "startLine": 54,
+        "startChar": 24,
+        "endLine": 54,
+        "endChar": 34
+      },
+      "revId": "2aab328bb6818610735d5b24dfc0125a0cdcb6c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ef48de9_e717a0b4",
+        "filename": "go/src/infra/cmd/drone-probe/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-12T19:15:42Z",
+      "side": 1,
+      "message": "The imperative case is a bit awkward in log files (it reads like the log file is giving commands).  Recommend using -ing and -ed for log messages.\n\nStarting drone probes\n(or) Started drone probe goroutines\n\nServing Prometheus metrics\n\n(below) droe-prober service exiting.",
+      "range": {
+        "startLine": 69,
+        "startChar": 14,
+        "endLine": 69,
+        "endChar": 19
+      },
+      "revId": "2aab328bb6818610735d5b24dfc0125a0cdcb6c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc37b749_430e0d72",
+        "filename": "go/src/infra/cmd/drone-probe/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-12T19:15:42Z",
+      "side": 1,
+      "message": "If the return values not used, can remove for now",
+      "range": {
+        "startLine": 122,
+        "startChar": 51,
+        "endLine": 122,
+        "endChar": 70
+      },
+      "revId": "2aab328bb6818610735d5b24dfc0125a0cdcb6c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae909f41_1ab24484",
+        "filename": "go/src/infra/cmd/drone-probe/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-12T19:15:42Z",
+      "side": 1,
+      "message": "sorry for not being clear, should be setting \"drone-prober: \" prefix at the beginning of main, then using here\n\n    log.Printf(\"Command %q failed: stdout: %q\", ...)\n\nthe prefix identifies which program is printing the logs.",
+      "revId": "2aab328bb6818610735d5b24dfc0125a0cdcb6c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "047c1d67_da58c440",
+        "filename": "go/src/infra/cmd/drone-probe/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-12T19:15:42Z",
+      "side": 1,
+      "message": "need a new context.Background() here since the parent context is already canceled",
+      "range": {
+        "startLine": 146,
+        "startChar": 37,
+        "endLine": 146,
+        "endChar": 40
+      },
+      "revId": "2aab328bb6818610735d5b24dfc0125a0cdcb6c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
