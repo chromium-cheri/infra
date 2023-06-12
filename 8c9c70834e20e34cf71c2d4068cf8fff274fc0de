@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b888eb69_f5448eb8",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-06-12T06:02:32Z",
+      "side": 1,
+      "message": "Not used in chromium rewrapper cfg, so left unset. Added a TODO",
+      "parentUuid": "aa0c757c_dd09879f",
+      "revId": "8c9c70834e20e34cf71c2d4068cf8fff274fc0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56d875d7_8332b4f4",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60f3edf7_3dde5f52",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-06-12T06:02:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56d875d7_8332b4f4",
+      "revId": "8c9c70834e20e34cf71c2d4068cf8fff274fc0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16612c80_019798a2",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-06-12T05:52:04Z",
       "side": 1,
       "message": "should set stdout/stderr and resultErr even if cmd.HashFS \u003d\u003d nil ?",
+      "revId": "8c9c70834e20e34cf71c2d4068cf8fff274fc0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76c1e0f1_ff92ceca",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-06-12T06:02:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16612c80_019798a2",
       "revId": "8c9c70834e20e34cf71c2d4068cf8fff274fc0de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
