@@ -18,6 +18,40 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1070ea54_b841bee1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-12T17:36:11Z",
+      "side": 1,
+      "message": "some more",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "182817d2_4e13191d",
+        "filename": "go/src/infra/libs/cipkg_new/base/actions/reexec.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-12T17:36:11Z",
+      "side": 1,
+      "message": "why not an envvar so os.Args() can be easier to parse",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "873d768a_7d871dc2",
@@ -31,6 +65,154 @@
       "writtenOn": "2023-06-06T02:45:09Z",
       "side": 1,
       "message": "FIXME: maybe use gob name instead?",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "831f4c3f_2ca2ea85",
+        "filename": "go/src/infra/libs/cipkg_new/base/actions/reexec.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-12T17:36:11Z",
+      "side": 1,
+      "message": "IMO this should be open to extension - vpython for example may want to add its own things here.\n\nIt could be possible to extend this registry similar to how my execmock implementation works?",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebc7c90c_126d39cf",
+        "filename": "go/src/infra/libs/cipkg_new/base/actions/reexec.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-12T17:36:11Z",
+      "side": 1,
+      "message": "it\u0027s a bit dissatisfying that applications using this framework must use NewMain.Run(actualMain), which would make it difficult to embed this framework as a library in something - should this be an `init` function intercept instead?",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf1df034_e996f906",
+        "filename": "go/src/infra/libs/cipkg_new/base/actions/reexec.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-12T17:36:11Z",
+      "side": 1,
+      "message": "kinda sucks how much fixed output ends up being used :/",
+      "range": {
+        "startLine": 148,
+        "startChar": 23,
+        "endLine": 148,
+        "endChar": 34
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "419d655f_afde18bb",
+        "filename": "go/src/infra/libs/cipkg_new/base/actions/url.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-12T17:36:11Z",
+      "side": 1,
+      "message": "why not make the executor registration function generic and have *core.Action_URLFetch here directly? They will all need to do this unmarshaling preamble.",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8570122e_265fb05e",
+        "filename": "go/src/infra/libs/cipkg_new/base/actions/url.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-12T17:36:11Z",
+      "side": 1,
+      "message": "I assume that this will do all correct things w.r.t. CA/cert checking. I\u0027m actually not sure how Go does this in general. I guess if there is an output hash check then maybe it matters less?",
+      "range": {
+        "startLine": 40,
+        "startChar": 33,
+        "endLine": 40,
+        "endChar": 35
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1864c566_20998adf",
+        "filename": "go/src/infra/libs/cipkg_new/base/actions/url.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-12T17:36:11Z",
+      "side": 1,
+      "message": "I do wonder if the derivation could generically express that \"this output file has this hash, and this is the full set of output files\". I think that could reduce the need for fixed output, and also reduce the number of hash checking implementations scattered around.\n\nSomething like:\n```\nmessage Derivation {\n  ...\n\n  message Hash {\n    enum Kind {\n       UNKNOWN \u003d 0; // default invalid value\n       MD5 \u003d 1;\n       SHA256 \u003d 1;\n    }\n    Kind kind;\n    bytes value;\n  }\n  // If outputFiles is set:\n  //   * the derivation fails if the output directory has any files other than\n  //     these.\n  //   * all files in the output must match the provided hash.\n  //   * the derivation ID will only be a product of `outputFiles`, not the \n  //     other input fields.\n  //   * mutually exclusive with fixed_output. \n  repeated map\u003cstring,Hash\u003e outputFiles:\n}\n```",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99caea29_84fd0292",
+        "filename": "go/src/infra/libs/cipkg_new/base/actions/url.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-12T17:36:11Z",
+      "side": 1,
+      "message": "does the execution engine automatically clean up error\u0027d executions? will need ability to clean up crashes, too (So, hopefully there is something like a \".seal\" file which is touched after all error checking and verifications happen)",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4e75c76_311dea8d",
+        "filename": "go/src/infra/libs/cipkg_new/base/actions/url.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-12T17:36:11Z",
+      "side": 1,
+      "message": "yeah this definitely should be an enum, I think",
       "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
