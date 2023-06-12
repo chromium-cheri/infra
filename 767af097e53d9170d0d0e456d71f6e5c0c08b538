@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ebd017c2_91627bff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-12T05:03:03Z",
+      "side": 1,
+      "message": "we may need to prepare thousands of files to get meaningful difference, so I think it\u0027s unrealistic.",
+      "parentUuid": "f8a076d9_877d6227",
+      "revId": "767af097e53d9170d0d0e456d71f6e5c0c08b538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a1cde0e8_5b3b269c",
         "filename": "go/src/infra/build/siso/hashfs/state.go",
         "patchSetId": 2
@@ -31,6 +49,30 @@
       "writtenOn": "2023-06-12T04:56:51Z",
       "side": 1,
       "message": "This can be `return err`?",
+      "range": {
+        "startLine": 213,
+        "startChar": 3,
+        "endLine": 216,
+        "endChar": 13
+      },
+      "revId": "767af097e53d9170d0d0e456d71f6e5c0c08b538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9218402_d37c0442",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-12T05:03:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1cde0e8_5b3b269c",
       "range": {
         "startLine": 213,
         "startChar": 3,
