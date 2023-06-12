@@ -411,6 +411,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59c78cc1_e2ad5848",
+        "filename": "go/src/infra/cmd/drone-probe/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-06-12T23:02:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4ab29068_28ce1992",
+      "range": {
+        "startLine": 115,
+        "startChar": 44,
+        "endLine": 115,
+        "endChar": 45
+      },
+      "revId": "328ac10da9082b022a71df042de3319cac022369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "232e297a_04418f7f",
