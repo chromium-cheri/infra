@@ -35,6 +35,97 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44c0e480_239015b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-12T23:16:15Z",
+      "side": 1,
+      "message": "some more",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b26a41f0_0f0f68db",
+        "filename": "go/src/infra/libs/cipkg_new/base/actions/copy.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-12T23:16:15Z",
+      "side": 1,
+      "message": "typo: registers",
+      "range": {
+        "startLine": 47,
+        "startChar": 17,
+        "endLine": 47,
+        "endChar": 24
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c30ca16_e6e3b27d",
+        "filename": "go/src/infra/libs/cipkg_new/base/actions/copy.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-12T23:16:15Z",
+      "side": 1,
+      "message": "should this return an error if `e` was already registered? otherwise I think duplicate refs could be accidentally ignored",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31be41db_07f27903",
+        "filename": "go/src/infra/libs/cipkg_new/base/actions/copy.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-12T23:16:15Z",
+      "side": 1,
+      "message": "I think this could be made a bit less duplicative by separating load/store operations.\n\nLoad could create a File intermediate struct which includes the absolute path on disk (if any) and implements io.Reader for the data.\n* LoadRaw - no path \u0026\u0026 bytes.Reader\n* LoadEmbed - no path \u0026\u0026 embed reader\n* LoadLocal - absolute path \u0026\u0026 reader which opens \u0026\u0026 copies bytes\n* LoadOutput - absolute path \u0026\u0026 reader which opens \u0026\u0026 copies bytes\n\nStore could then consume a File and write it to the output. Symlink storage would only work if the path was set, otherwise it would copy the bytes from the File to the destination file.\n\nMaybe?",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "926f8b37_861f14a0",
+        "filename": "go/src/infra/libs/cipkg_new/base/actions/fs.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-12T23:16:15Z",
+      "side": 1,
+      "message": "(as discussed: it may be better to just use temporary directories instead of io/fs for tests)",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "182817d2_4e13191d",
@@ -121,6 +212,63 @@
         "startChar": 23,
         "endLine": 148,
         "endChar": 34
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b8b80bc_435b8fea",
+        "filename": "go/src/infra/libs/cipkg_new/base/actions/transformer.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-12T23:16:15Z",
+      "side": 1,
+      "message": "there probably should be a lock on `transformers`?\n\nAlso there should be a \u0027one way door\u0027 when SetTransformer will stop working.\n\nI think it should probably also be an error to override an existing transformer.",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab8b0fcf_b3a1f0c3",
+        "filename": "go/src/infra/libs/cipkg_new/base/actions/transformer.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-12T23:16:15Z",
+      "side": 1,
+      "message": "not sure I understand the anonymous function here? usually this is useful when there are defers you want to have a limited scope for or something like that.",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9d73081_8973e561",
+        "filename": "go/src/infra/libs/cipkg_new/base/actions/transformer.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-12T23:16:15Z",
+      "side": 1,
+      "message": "it seems like this is not used in this file? it probably should be deleted or at least moved to where it is used.",
+      "range": {
+        "startLine": 148,
+        "startChar": 5,
+        "endLine": 148,
+        "endChar": 17
       },
       "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
