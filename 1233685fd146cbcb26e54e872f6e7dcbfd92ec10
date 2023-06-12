@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3abed125_c9c43bcc",
+        "filename": "go/src/infra/cros/cmd/cros_test_platformV2/cli/abstract_command.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2023-06-12T11:06:35Z",
+      "side": 1,
+      "message": "This should be `2`.",
+      "range": {
+        "startLine": 32,
+        "startChar": 19,
+        "endLine": 32,
+        "endChar": 20
+      },
+      "revId": "1233685fd146cbcb26e54e872f6e7dcbfd92ec10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
