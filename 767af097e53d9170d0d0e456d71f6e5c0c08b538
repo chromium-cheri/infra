@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1dd11e0_15e39a37",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-12T05:29:18Z",
+      "side": 1,
+      "message": "Why we can not create such number of files in benchmark test?",
+      "parentUuid": "ebd017c2_91627bff",
+      "revId": "767af097e53d9170d0d0e456d71f6e5c0c08b538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a1cde0e8_5b3b269c",
         "filename": "go/src/infra/build/siso/hashfs/state.go",
         "patchSetId": 2
