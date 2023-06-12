@@ -16,6 +16,24 @@
       "message": "lgtm. what is the plan for MachineLSEs that arent able to be assigned realms?",
       "revId": "a4587c60a6c4f5942b60c4c183e094616c5aaa73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "737e1aaf_10b07d65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-06-12T20:59:59Z",
+      "side": 1,
+      "message": "Nothing. They shouldn\u0027t exist. Based on our code, we reject any such assignment. I say we wait until someone complains about them",
+      "parentUuid": "68632cd0_92951389",
+      "revId": "a4587c60a6c4f5942b60c4c183e094616c5aaa73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
