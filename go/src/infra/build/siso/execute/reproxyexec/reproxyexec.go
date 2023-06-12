@@ -103,16 +103,22 @@ func (re *REProxyExec) Run(ctx context.Context, cmd *execute.Cmd) error {
 	}
 	defer conn.Close()
 
-	// Create reproxy client over this connection.
-	execCtx, cancel := context.WithTimeout(ctx, execTimeout)
-	defer cancel()
+	// Create REProxy client and send the request with backoff configuration above.
+	// (No timeout applied due to use of backoff with maximum attempts allowed.)
 	proxy := ppb.NewCommandsClient(conn)
-	resp, err := runCommand(execCtx, proxy, cmd)
+	req, err := createRequest(cmd, execTimeout)
+	if err != nil {
+		return err
+	}
+	var resp *ppb.RunResponse
+	err = retry.WithPolicy(ctx, shouldRetry, backoff, func() error {
+		resp, err = proxy.RunCommand(ctx, req)
+		return err
+	})
 
-	// Process response without timeout.
 	err = re.processResponse(ctx, cmd, resp, err)
 	if err != nil {
-		log.Errorf("Command failed for cmd \"%s\": %v", cmd.Desc, err)
+		log.Errorf("Command failed for cmd %q: %v", cmd.Desc, err)
 	}
 	return err
 }
@@ -122,21 +128,7 @@ type Proxy interface {
 	RunCommand(context.Context, *ppb.RunRequest, ...grpc.CallOption) (*ppb.RunResponse, error)
 }
 
-// runCommand runs a command through the RE proxy.
-func runCommand(ctx context.Context, proxy Proxy, cmd *execute.Cmd) (*ppb.RunResponse, error) {
-	req, err := createRequest(cmd)
-	if err != nil {
-		return nil, err
-	}
-	var resp *ppb.RunResponse
-	err = retry.WithPolicy(ctx, shouldRetry, backoff, func() error {
-		resp, err = proxy.RunCommand(ctx, req)
-		return err
-	})
-	return resp, err
-}
-
-func createRequest(cmd *execute.Cmd) (*ppb.RunRequest, error) {
+func createRequest(cmd *execute.Cmd, execTimeout time.Duration) (*ppb.RunRequest, error) {
 	c := &cpb.Command{
 		Identifiers: &cpb.Identifiers{
 			CommandId: cmd.ID,
@@ -149,7 +141,7 @@ func createRequest(cmd *execute.Cmd) (*ppb.RunRequest, error) {
 			OutputFiles: cmd.AllOutputs(),
 		},
 		Args:             cmd.Args,
-		ExecutionTimeout: int32(cmd.Timeout.Seconds()),
+		ExecutionTimeout: int32(execTimeout.Seconds()),
 		WorkingDirectory: cmd.Dir,
 		Platform:         cmd.REProxyConfig.Platform,
 	}
@@ -175,10 +167,10 @@ func createRequest(cmd *execute.Cmd) (*ppb.RunRequest, error) {
 			CompareWithLocal:  false,
 			NumLocalReruns:    0,
 			NumRemoteReruns:   0,
+			// TODO(b/273407069): need to support ReclientTimeout?
 			RemoteExecutionOptions: &ppb.RemoteExecutionOptions{
-				AcceptCached: !cmd.SkipCacheLookup,
-				DoNotCache:   cmd.DoNotCache,
-				// TODO(b/273407069): make this configurable, use siso download strategy config?
+				AcceptCached:                 !cmd.SkipCacheLookup,
+				DoNotCache:                   cmd.DoNotCache,
 				DownloadOutputs:              cmd.REProxyConfig.DownloadOutputs,
 				Wrapper:                      cmd.RemoteWrapper,
 				CanonicalizeWorkingDir:       cmd.REProxyConfig.CanonicalizeWorkingDir,
