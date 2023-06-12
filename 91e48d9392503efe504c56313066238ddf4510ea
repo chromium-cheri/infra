@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e13bdcf1_ba0e8840",
+        "filename": "go/src/infra/build/siso/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-12T02:08:48Z",
+      "side": 1,
+      "message": "if we encourage to use siso for extenral folks, \nwe might need to use gcr.io/chops-public-images-prod rather than gcr.io/chops-private-images-prod ?",
+      "parentUuid": "3fdca01c_7e171526",
+      "revId": "91e48d9392503efe504c56313066238ddf4510ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3fbc1ff9_d268e7bc",
         "filename": "go/src/infra/build/siso/README.md",
         "patchSetId": 1
