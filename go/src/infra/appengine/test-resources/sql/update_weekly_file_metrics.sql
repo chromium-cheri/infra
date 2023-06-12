@@ -19,7 +19,13 @@ USING (
     SUM(num_flake) AS num_flake,
     AVG(avg_runtime)	AS avg_runtime,
     SUM(total_runtime) AS total_runtime,
-    dedupe(ARRAY_CONCAT_AGG(file_names)) AS file_names,
+    ARRAY_AGG(STRUCT(
+      file_name AS file_name,
+      num_runs AS num_runs,
+      num_failures AS num_failures,
+      num_flake AS num_flake,
+      avg_runtime AS avg_runtime,
+      total_runtime AS total_runtime) IGNORE NULLS) AS child_file_summaries,
   FROM %s.%s.file_metrics
   WHERE `date` BETWEEN
     -- The date range is inclusive so only go up to the Saturday
@@ -39,6 +45,6 @@ WHEN MATCHED THEN
     num_flake = S.num_flake,
     avg_runtime = S.avg_runtime,
     total_runtime = S.total_runtime,
-    file_names = S.file_names
+    child_file_summaries = S.child_file_summaries
 WHEN NOT MATCHED THEN
   INSERT ROW
