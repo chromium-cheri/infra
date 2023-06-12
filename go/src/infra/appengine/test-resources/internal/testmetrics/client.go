@@ -51,7 +51,7 @@ func (c *Client) Init() error {
 	if c.ProjectId == "" {
 		c.ProjectId = "chrome-resources-staging"
 	}
-	c.dataSet = "test_results"
+	c.dataSet = "test_results_test"
 	bytes, err := os.ReadFile("sql/update_test_metrics.sql")
 	if err != nil {
 		return err

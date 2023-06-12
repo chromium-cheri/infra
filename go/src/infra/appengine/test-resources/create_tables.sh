@@ -5,7 +5,7 @@
 
 # Change APP_ID to setup views for prod
 APP_ID=chrome-resources-staging
-DATASET=test_results
+DATASET=test_results_test
 
 echo "creating tables for project $project_name"
 bq --project_id $APP_ID mk -d "$DATASET"
