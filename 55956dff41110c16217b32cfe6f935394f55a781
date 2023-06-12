@@ -91,6 +91,30 @@
       },
       "revId": "55956dff41110c16217b32cfe6f935394f55a781",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25407650_f9e393d2",
+        "filename": "go/src/infra/cros/tlslib/provision_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2023-06-12T17:27:26Z",
+      "side": 1,
+      "message": "Yeah we could, but since we don\u0027t have these in if/else blocks, should be okay (with performance hit to keep them separate with better \"logging\").. since it\u0027s a bit \"new\".",
+      "parentUuid": "25ea1de8_762b15a4",
+      "range": {
+        "startLine": 117,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 46
+      },
+      "revId": "55956dff41110c16217b32cfe6f935394f55a781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
