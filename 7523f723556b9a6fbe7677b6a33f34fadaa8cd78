@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dab34d1_77983aba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-12T23:39:31Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "7523f723556b9a6fbe7677b6a33f34fadaa8cd78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e78c5f6_4b2cabea",
+        "filename": "go/src/infra/cmd/drone-prober/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-12T23:39:31Z",
+      "side": 1,
+      "message": "Better to handle the error and print log here",
+      "revId": "7523f723556b9a6fbe7677b6a33f34fadaa8cd78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eedc0a9_ff587f88",
+        "filename": "go/src/infra/cmd/drone-prober/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-12T23:39:31Z",
+      "side": 1,
+      "message": "Better to not log and return error here\n\nRule of thumb: either handle the error or pass it on, not both\n\nlog error: handle\nreturn error: pass it on",
+      "revId": "7523f723556b9a6fbe7677b6a33f34fadaa8cd78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05376f5c_254ac9bd",
+        "filename": "go/src/infra/cmd/drone-prober/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-06-12T23:39:31Z",
+      "side": 1,
+      "message": "standard format for wrapping error:\n\n    fmt.Errorf(\"run probe docker run failed: %s\", err)\n    \nlowercase because the error might get wrapped again.  Don\u0027t use %w by default because it lets callers unwrap the error, only use if needed, e.g., exposing lower level OSError.  (Keep the API as small as possible, letting error be unwrappable \u003d\u003d bigger API).",
+      "revId": "7523f723556b9a6fbe7677b6a33f34fadaa8cd78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
