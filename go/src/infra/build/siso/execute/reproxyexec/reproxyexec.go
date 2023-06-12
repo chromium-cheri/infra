@@ -31,6 +31,8 @@ import (
 const (
 	// dialTimeout defines the timeout we'd like to use to dial reproxy.
 	dialTimeout = 3 * time.Minute
+	// defaultExecTimeout defines the default timeout to use for executions.
+	defaultExecTimeout = time.Hour
 	// grpcMaxMsgSize is the max value of gRPC response that can be received by the client (in bytes).
 	grpcMaxMsgSize = 1024 * 1024 * 32 // 32MB (default is 4MB)
 	// wrapperOverheadKey is the key for the wrapper overhead metric passed to the proxy.
@@ -79,22 +81,41 @@ func (re *REProxyExec) Run(ctx context.Context, cmd *execute.Cmd) error {
 	if cmd.REProxyConfig.ServerAddress == "" {
 		return fmt.Errorf("REProxy config has no server address")
 	}
-
-	ctx, cancel := context.WithTimeout(ctx, dialTimeout)
-	defer cancel()
+	execTimeout := defaultExecTimeout
+	if cmd.REProxyConfig.ExecTimeout != "" {
+		parsed, err := time.ParseDuration(cmd.REProxyConfig.ExecTimeout)
+		if err != nil {
+			return fmt.Errorf("failed to parse timeout %q: %w", cmd.REProxyConfig.ExecTimeout, err)
+		}
+		if parsed == 0 {
+			return fmt.Errorf("0 is not a valid REProxy timeout")
+		}
+		execTimeout = parsed
+	}
 
 	// Create gRPC connection with the provided address.
 	// TODO(b/273407069): this will be problematic on windows, reuse connections instead.
-	conn, err := DialContext(ctx, cmd.REProxyConfig.ServerAddress)
+	dialCtx, cancel := context.WithTimeout(ctx, dialTimeout)
+	defer cancel()
+	conn, err := DialContext(dialCtx, cmd.REProxyConfig.ServerAddress)
 	if err != nil {
 		log.Fatalf("Fail to dial %s: %v", cmd.REProxyConfig.ServerAddress, err)
 	}
 	defer conn.Close()
 
-	// Create reproxy client over this connection.
+	// Create REProxy client and send the request with backoff configuration above.
+	// (No timeout applied due to use of backoff with maximum attempts allowed.)
 	proxy := ppb.NewCommandsClient(conn)
+	req, err := createRequest(cmd, execTimeout)
+	if err != nil {
+		return err
+	}
+	var resp *ppb.RunResponse
+	err = retry.WithPolicy(ctx, shouldRetry, backoff, func() error {
+		resp, err = proxy.RunCommand(ctx, req)
+		return err
+	})
 
-	resp, err := runCommand(ctx, proxy, cmd)
 	err = re.processResponse(ctx, cmd, resp, err)
 	if err != nil {
 		log.Errorf("Command failed for cmd \"%s\": %v", cmd.Desc, err)
@@ -107,21 +128,7 @@ type Proxy interface {
 	RunCommand(context.Context, *ppb.RunRequest, ...grpc.CallOption) (*ppb.RunResponse, error)
 }
 
-// runCommand runs a command through the RE proxy.
-func runCommand(ctx context.Context, proxy Proxy, cmd *execute.Cmd) (*ppb.RunResponse, error) {
-	req, err := createRequest(cmd)
-	if err != nil {
-		return nil, err
-	}
-	var resp *ppb.RunResponse
-	err = retry.WithPolicy(ctx, shouldRetry, backoff, func() error {
-		resp, err = proxy.RunCommand(ctx, req)
-		return err
-	})
-	return resp, err
-}
-
-func createRequest(cmd *execute.Cmd) (*ppb.RunRequest, error) {
+func createRequest(cmd *execute.Cmd, execTimeout time.Duration) (*ppb.RunRequest, error) {
 	c := &cpb.Command{
 		Identifiers: &cpb.Identifiers{
 			CommandId: cmd.ID,
@@ -134,7 +141,7 @@ func createRequest(cmd *execute.Cmd) (*ppb.RunRequest, error) {
 			OutputFiles: cmd.AllOutputs(),
 		},
 		Args:             cmd.Args,
-		ExecutionTimeout: int32(cmd.Timeout.Seconds()),
+		ExecutionTimeout: int32(execTimeout.Seconds()),
 		WorkingDirectory: cmd.Dir,
 		Platform:         cmd.REProxyConfig.Platform,
 	}
