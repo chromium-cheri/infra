@@ -18,6 +18,20 @@ import (
 	"infra/build/siso/reapi"
 )
 
+// StepError is step execution error.
+type StepError struct {
+	Target string
+	Cause  error
+}
+
+func (e StepError) Error() string {
+	return e.Cause.Error()
+}
+
+func (e StepError) Unwrap() error {
+	return e.Cause
+}
+
 // runStep runs a step.
 //
 //   - check if up-to-date. do nothing if so.
@@ -125,7 +139,10 @@ func (b *Builder) runStep(ctx context.Context, step *Step) (err error) {
 		if !errors.Is(err, context.Canceled) {
 			b.failedToRun(ctx, step.cmd, err)
 		}
-		return err
+		return StepError{
+			Target: b.path.MustToWD(step.cmd.Outputs[0]),
+			Cause:  err,
+		}
 	}
 	if (len(stdout) > 0 || len(stderr) > 0) && experiments.Enabled("fail-on-stdouterr", "step %s emit stdout=%d stderr=%d", step, len(stdout), len(stderr)) {
 		b.failedToRun(ctx, step.cmd, err)
