@@ -34,6 +34,24 @@
       "parentUuid": "1676b07a_8a063879",
       "revId": "ecfdd2ec007914fa88aab4b8cc63982ecc7fce23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80ff4cc9_a7022ae5",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-12T08:00:10Z",
+      "side": 1,
+      "message": "I think that depends on the case.\nBut I\u0027m not sure this has advantage larger than such disadavantage.",
+      "parentUuid": "738cfb02_75b5f0b0",
+      "revId": "ecfdd2ec007914fa88aab4b8cc63982ecc7fce23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
