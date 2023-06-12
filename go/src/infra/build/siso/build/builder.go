@@ -301,12 +301,14 @@ func limitForREWrapper(ctx context.Context, numCPU int) int {
 		// performance, but may cause namedpipe timeout
 		// b/70640154 b/223211029
 		if limit > 1000 {
+			clog.Warningf(ctx, "$NINJA_CORE_LIMIT value of %d is too high for Windows; capped to 1000", limit)
 			limit = 1000
 		}
 	case "darwin":
 		// on macOS, higher than 800 causes 'Too many open files' error
 		// (crbug.com/936864).
 		if limit > 800 {
+			clog.Warningf(ctx, "$NINJA_CORE_LIMIT value of %d is too high for macOS; capped to 800", limit)
 			limit = 800
 		}
 	}
@@ -561,7 +563,7 @@ loop:
 			stepLogEntry(sctx, logger, step, duration, err)
 
 			if !step.def.IsPhony() && !step.metrics.skip {
-				// $ cat siso_metrcis.json |
+				// $ cat siso_metrics.json |
 				//     jq --slurp 'sort_by(.duration)|reverse'
 				//
 				//     jq --slurp 'sort_by(.duration) | reverse | .[] | select(.cached==false)'

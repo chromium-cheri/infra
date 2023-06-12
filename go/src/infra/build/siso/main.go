@@ -56,6 +56,17 @@ func getApplication() *cli.Application {
 			version.Cmd(versionStr),
 		},
 		EnvVars: map[string]subcommands.EnvVarDefinition{
+			"NINJA_CORE_MULTIPLIER": {
+				ShortDesc: "how many jobs per CPU core to run simultaneously",
+				Default:   "80",
+			},
+			"NINJA_CORE_LIMIT": {
+				ShortDesc: "maximum number of jobs to use for local execution",
+				Default:   "number of CPU cores * $NINJA_CORE_MULTIPLIER",
+			},
+			"SISO_EXPERIMENTS": {
+				ShortDesc: "comma-separated list of experiments to enable",
+			},
 			"SISO_PROJECT": {
 				ShortDesc: "cloud project ID",
 			},
