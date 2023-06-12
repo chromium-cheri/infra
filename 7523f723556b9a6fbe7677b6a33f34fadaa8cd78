@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d85ec6a_ff00e576",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-06-12T23:49:32Z",
+      "side": 1,
+      "message": "+Vadim for go.mod file.",
+      "revId": "7523f723556b9a6fbe7677b6a33f34fadaa8cd78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e78c5f6_4b2cabea",
@@ -31,6 +48,24 @@
       "writtenOn": "2023-06-12T23:39:31Z",
       "side": 1,
       "message": "Better to handle the error and print log here",
+      "revId": "7523f723556b9a6fbe7677b6a33f34fadaa8cd78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a1b0acf_479ab93c",
+        "filename": "go/src/infra/cmd/drone-prober/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-06-12T23:49:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6e78c5f6_4b2cabea",
       "revId": "7523f723556b9a6fbe7677b6a33f34fadaa8cd78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7342845_ffc16371",
+        "filename": "go/src/infra/cmd/drone-prober/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-06-12T23:49:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3eedc0a9_ff587f88",
+      "revId": "7523f723556b9a6fbe7677b6a33f34fadaa8cd78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05376f5c_254ac9bd",
@@ -65,6 +118,24 @@
       "writtenOn": "2023-06-12T23:39:31Z",
       "side": 1,
       "message": "standard format for wrapping error:\n\n    fmt.Errorf(\"run probe docker run failed: %s\", err)\n    \nlowercase because the error might get wrapped again.  Don\u0027t use %w by default because it lets callers unwrap the error, only use if needed, e.g., exposing lower level OSError.  (Keep the API as small as possible, letting error be unwrappable \u003d\u003d bigger API).",
+      "revId": "7523f723556b9a6fbe7677b6a33f34fadaa8cd78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc7dc78d_b8688962",
+        "filename": "go/src/infra/cmd/drone-prober/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-06-12T23:49:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "05376f5c_254ac9bd",
       "revId": "7523f723556b9a6fbe7677b6a33f34fadaa8cd78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
