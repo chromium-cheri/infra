@@ -133,6 +133,53 @@
       },
       "revId": "55956dff41110c16217b32cfe6f935394f55a781",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2cef864_bf2be4af",
+        "filename": "go/src/infra/cros/tlslib/provision_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2023-06-12T18:00:56Z",
+      "side": 1,
+      "message": "Ack. Performance hit is fine I think, helps readability though :) Not a major concern anyway.",
+      "parentUuid": "25407650_f9e393d2",
+      "range": {
+        "startLine": 117,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 46
+      },
+      "revId": "55956dff41110c16217b32cfe6f935394f55a781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ebd330e_bf62fa67",
+        "filename": "go/src/infra/cros/tlslib/provision_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2023-06-12T18:00:56Z",
+      "side": 1,
+      "message": "Almost forgot: if \u0027-O none\u0027 works (I think it implies no journal too), then it is indeed the minimal, portable filesystem that we are looking for.",
+      "range": {
+        "startLine": 128,
+        "startChar": 51,
+        "endLine": 128,
+        "endChar": 55
+      },
+      "revId": "55956dff41110c16217b32cfe6f935394f55a781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
