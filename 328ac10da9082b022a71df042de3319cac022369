@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d01d911d_e0a56ad5",
+        "filename": "go/src/infra/cmd/drone-probe/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-06-12T00:02:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e80a4185_bfa2238f",
+      "revId": "328ac10da9082b022a71df042de3319cac022369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1096175_5f57d6b9",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-06-08T22:23:43Z",
       "side": 1,
       "message": "Fix package comment",
+      "revId": "328ac10da9082b022a71df042de3319cac022369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "041f0b56_8a990997",
+        "filename": "go/src/infra/cmd/drone-probe/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-06-12T00:02:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d1096175_5f57d6b9",
       "revId": "328ac10da9082b022a71df042de3319cac022369",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89ab6217_0dc73c35",
+        "filename": "go/src/infra/cmd/drone-probe/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-06-12T00:02:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4c0486fd_8b7b3866",
+      "revId": "328ac10da9082b022a71df042de3319cac022369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b34756a_6293fd5a",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f00cd4f_2139730a",
+        "filename": "go/src/infra/cmd/drone-probe/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-06-12T00:02:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2b34756a_6293fd5a",
+      "revId": "328ac10da9082b022a71df042de3319cac022369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db93b2ab_5f8d72b3",
@@ -82,6 +154,30 @@
       "writtenOn": "2023-06-08T22:23:43Z",
       "side": 1,
       "message": "recommend address rather than endpoint\n\nAddress of Prometheus metrics HTTP API server",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 9
+      },
+      "revId": "328ac10da9082b022a71df042de3319cac022369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2f76dc7_37a7311a",
+        "filename": "go/src/infra/cmd/drone-probe/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-06-12T00:02:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "db93b2ab_5f8d72b3",
       "range": {
         "startLine": 36,
         "startChar": 1,
@@ -115,6 +211,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e4e8511_6da95c09",
+        "filename": "go/src/infra/cmd/drone-probe/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-06-12T00:02:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "de3077e6_db1cab7a",
+      "range": {
+        "startLine": 66,
+        "startChar": 14,
+        "endLine": 66,
+        "endChar": 20
+      },
+      "revId": "328ac10da9082b022a71df042de3319cac022369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fba696bb_065969fd",
@@ -128,6 +248,24 @@
       "writtenOn": "2023-06-08T22:23:43Z",
       "side": 1,
       "message": "Better to use go outside (avoid starting goroutines \"hidden\" in functions as rule of thumb for readability)\n\n    go startProbes()",
+      "revId": "328ac10da9082b022a71df042de3319cac022369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2dc21c4_422ee18f",
+        "filename": "go/src/infra/cmd/drone-probe/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-06-12T00:02:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fba696bb_065969fd",
       "revId": "328ac10da9082b022a71df042de3319cac022369",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -155,6 +293,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65b63b6a_957cd69c",
+        "filename": "go/src/infra/cmd/drone-probe/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-06-12T00:02:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8b3c22b6_0a733e73",
+      "range": {
+        "startLine": 84,
+        "startChar": 12,
+        "endLine": 84,
+        "endChar": 26
+      },
+      "revId": "328ac10da9082b022a71df042de3319cac022369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4978f1f6_0326de87",
@@ -168,6 +330,30 @@
       "writtenOn": "2023-06-08T22:23:43Z",
       "side": 1,
       "message": "typo",
+      "range": {
+        "startLine": 103,
+        "startChar": 37,
+        "endLine": 103,
+        "endChar": 40
+      },
+      "revId": "328ac10da9082b022a71df042de3319cac022369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fe16fb7_3dd39bb2",
+        "filename": "go/src/infra/cmd/drone-probe/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-06-12T00:02:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4978f1f6_0326de87",
       "range": {
         "startLine": 103,
         "startChar": 37,
@@ -203,6 +389,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4ab29068_28ce1992",
+        "filename": "go/src/infra/cmd/drone-probe/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-06-12T00:02:11Z",
+      "side": 1,
+      "message": "ack. I will log stdout/stderr inside runExec()",
+      "parentUuid": "4afea04d_cb58d0b8",
+      "range": {
+        "startLine": 115,
+        "startChar": 44,
+        "endLine": 115,
+        "endChar": 45
+      },
+      "revId": "328ac10da9082b022a71df042de3319cac022369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "232e297a_04418f7f",
         "filename": "go/src/infra/cmd/drone-probe/main.go",
         "patchSetId": 1
@@ -214,6 +424,24 @@
       "writtenOn": "2023-06-08T22:23:43Z",
       "side": 1,
       "message": "defer is unnecessary here? just move these after cmd.Run()",
+      "revId": "328ac10da9082b022a71df042de3319cac022369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d1b0fef_d6b368b5",
+        "filename": "go/src/infra/cmd/drone-probe/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-06-12T00:02:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "232e297a_04418f7f",
       "revId": "328ac10da9082b022a71df042de3319cac022369",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -235,6 +463,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9244751_9f39e5fb",
+        "filename": "go/src/infra/cmd/drone-probe/signal.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-06-12T00:02:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "70539f0f_4b49666a",
+      "revId": "328ac10da9082b022a71df042de3319cac022369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed39da68_f68efb7b",
@@ -252,6 +498,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "989cb2d7_2b69e81a",
+        "filename": "go/src/infra/cmd/drone-probe/signal.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-06-12T00:02:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ed39da68_f68efb7b",
+      "revId": "328ac10da9082b022a71df042de3319cac022369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8be4f41_8807943e",
@@ -265,6 +529,24 @@
       "writtenOn": "2023-06-08T22:23:43Z",
       "side": 1,
       "message": "I think you can delete the + format lines (if not gofmt will add it back)",
+      "revId": "328ac10da9082b022a71df042de3319cac022369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2008c7d8_b4f1bf37",
+        "filename": "go/src/infra/cmd/drone-probe/signal_windows.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-06-12T00:02:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d8be4f41_8807943e",
       "revId": "328ac10da9082b022a71df042de3319cac022369",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
