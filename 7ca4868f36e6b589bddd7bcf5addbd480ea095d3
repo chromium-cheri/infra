@@ -134,6 +134,30 @@
       },
       "revId": "7ca4868f36e6b589bddd7bcf5addbd480ea095d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e56efe0_c88a8bd5",
+        "filename": "go/src/infra/build/siso/ui/declarativeui.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-06-12T04:16:41Z",
+      "side": 1,
+      "message": "The original spinner interface allowed creating multiple spinners, so it seems like a TODO we want instead is to deprecate that.\n\nI suspect the current spinner behavior doesn\u0027t actually support multiple spinners despite the interface because of its imperative print behavior.",
+      "parentUuid": "5f69e540_5bf23218",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 50
+      },
+      "revId": "7ca4868f36e6b589bddd7bcf5addbd480ea095d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
