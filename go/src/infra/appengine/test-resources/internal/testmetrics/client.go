@@ -190,7 +190,7 @@ LIMIT @page_size OFFSET @page_offset`
 	q.Parameters = []bigquery.QueryParameter{
 		{Name: "dates", Value: dates},
 		{Name: "page_size", Value: req.PageSize + 1},
-		{Name: "page_offset", Value: req.PageOffset},
+		{Name: "page_offset", Value: req.Page * req.PageSize},
 		{Name: "component", Value: req.Component},
 		{Name: "string_filter", Value: string_filter},
 	}
