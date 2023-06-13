@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1dbdacb_e7c3b07f",
+        "filename": "recipes/recipes/infra_repo_trybot.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-13T01:23:14Z",
+      "side": 1,
+      "message": "Could you add another property here `skip_python_tests`, and set the infra internal builders to set this property to true instead?\n\nI think this would make the intent/behavior of the recipe a bit clearer (maybe)",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 73
+      },
+      "revId": "ae52c5703abf5eb4a417384b3e8bfab1e1bae14c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
