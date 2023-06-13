@@ -22,6 +22,30 @@
       },
       "revId": "da0eebcd442f9184962130bf43509c6a096b736e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c4abc1a_494753ab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-13T01:26:13Z",
+      "side": 1,
+      "message": "yeah, might be possible, but will be addressed in other CL.",
+      "parentUuid": "593826ed_cd44c371",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "da0eebcd442f9184962130bf43509c6a096b736e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

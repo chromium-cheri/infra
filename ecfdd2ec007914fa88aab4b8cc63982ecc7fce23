@@ -70,6 +70,24 @@
       "parentUuid": "80ff4cc9_a7022ae5",
       "revId": "ecfdd2ec007914fa88aab4b8cc63982ecc7fce23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6d1abf3_2eaf6486",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-13T01:26:13Z",
+      "side": 1,
+      "message": "I think it\u0027s typical case for edit-recompile iteration.\n\n@toyoshim WDYT?",
+      "parentUuid": "fa7cdcb6_fbcf246a",
+      "revId": "ecfdd2ec007914fa88aab4b8cc63982ecc7fce23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
