@@ -866,6 +866,125 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c74e853_376a8eb0",
+        "filename": "go/src/infra/libs/cipkg_new/base/generators/cipd.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-13T00:08:31Z",
+      "side": 1,
+      "message": "note that all of these have cli arguments; maybe that would be a more explicit way to control this?",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0de33367_78ad6610",
+        "filename": "go/src/infra/libs/cipkg_new/base/generators/cipd.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-13T00:08:31Z",
+      "side": 1,
+      "message": "nit: it would be nice if these 4 could end up not affecting the derivation id, somehow?",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d4342f9_0d696d94",
+        "filename": "go/src/infra/libs/cipkg_new/base/generators/cipd.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-13T00:08:31Z",
+      "side": 1,
+      "message": "this is actually supposed to be a system-configuration thing; probably should leak through from the os environ instead?",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe1cc709_589b8614",
+        "filename": "go/src/infra/libs/cipkg_new/base/generators/cipd.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-13T00:08:31Z",
+      "side": 1,
+      "message": "still think this overhead is extremely unfortunate - reexec the binary just to run another Go binary.",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14c974c1_9b2eca4d",
+        "filename": "go/src/infra/libs/cipkg_new/base/generators/cipd.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-13T00:08:31Z",
+      "side": 1,
+      "message": "I don\u0027t really like these; I think go.chromium.org/luci/cipd/\u003csomething\u003e should provide any such needed functionality instead, so they are less likely to break as other platform/os combinations show up.",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c1ac2c9_389ff510",
+        "filename": "go/src/infra/libs/cipkg_new/base/generators/embed.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-13T00:08:31Z",
+      "side": 1,
+      "message": "really crappy that embed doesn\u0027t compute this by default 😞.",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aad36fd5_3c8dea84",
+        "filename": "go/src/infra/libs/cipkg_new/base/generators/embed.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-13T00:08:31Z",
+      "side": 1,
+      "message": "how can embed have a symlink in it?\n\nedit: can you move getHashFromFS into its own file? not clear that this is used for both embed and import, since it\u0027s in embed.\n\nMaybe worth moving elsewhere in go.chromium.org/luci? Seems fairly standalone to me.",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "33769497_9fc164a3",
         "filename": "go/src/infra/libs/cipkg_new/base/generators/generator.go",
         "patchSetId": 20
@@ -877,6 +996,149 @@
       "writtenOn": "2023-06-06T02:45:09Z",
       "side": 1,
       "message": "FIXME: Seperates the context.context with the generators.Context",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3af51b5c_b1d4b88c",
+        "filename": "go/src/infra/libs/cipkg_new/base/generators/import.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-13T00:08:31Z",
+      "side": 1,
+      "message": "hm... will see how this is used before I comment on it. Symlinking stuff from the host seems weird to me (copying w/ hash seems maybe OK though).",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13d63474_80feec54",
+        "filename": "go/src/infra/libs/cipkg_new/base/generators/platform.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-13T00:08:31Z",
+      "side": 1,
+      "message": "typo: operating",
+      "range": {
+        "startLine": 22,
+        "startChar": 35,
+        "endLine": 22,
+        "endChar": 45
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8894f6aa_f0a9f82a",
+        "filename": "go/src/infra/libs/cipkg_new/base/generators/platform.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-13T00:08:31Z",
+      "side": 1,
+      "message": "oof, this could be a huge amount of stuff 😞\n\nI think we will need to really crank down this in a future iteration. Stuff like the compiler toolchain, bash, python(?), etc. leaking through the Derivation boundary is icky.",
+      "range": {
+        "startLine": 23,
+        "startChar": 40,
+        "endLine": 23,
+        "endChar": 46
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea0d182b_b1511cc8",
+        "filename": "go/src/infra/libs/cipkg_new/base/generators/platform.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-13T00:08:31Z",
+      "side": 1,
+      "message": "why not `map[string]string`?\n\nedit: I guess it\u0027s because environ.Env is doing string mangling/sorting stuff that you would have to re-do here. still a bit weird.",
+      "range": {
+        "startLine": 27,
+        "startChar": 12,
+        "endLine": 27,
+        "endChar": 23
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97acc921_5fbdf8fd",
+        "filename": "go/src/infra/libs/cipkg_new/base/generators/platform.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-13T00:08:31Z",
+      "side": 1,
+      "message": "just this one? what about other arm targets?",
+      "range": {
+        "startLine": 77,
+        "startChar": 13,
+        "endLine": 77,
+        "endChar": 19
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc17ad9e_1c7f46b1",
+        "filename": "go/src/infra/libs/cipkg_new/base/generators/url.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-13T00:08:31Z",
+      "side": 1,
+      "message": "meh... kind of cheesy for the caller to need to import a hash package just for this.",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1973e12d_f25d9e03",
+        "filename": "go/src/infra/libs/cipkg_new/base/generators/url.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-13T00:08:31Z",
+      "side": 1,
+      "message": "hm... IIUC if you need to fetch, say, 10 URLs, this will result in 11 subprocesses? We should definitely benchmark this to see what the overhead is like, I think.\n\nI wonder if there could be a way to introduce a batching concept for the reexec thing, where the derivation processor, at runtime, identifies many different reexec derivations and sends them all to one subprocess, which knows how to emit to all the different derivation locations. Like a co-process maybe?\n\nSo the processor runs one batch processor version of reexec, and feeds it \nall the derivations to process, and the batch processor sends back results for each derivation it does.\n\n(Though at that point... why not just call back in-process? So basically have `rexec` mode work as it is today, but IF the processor executable matches the reexec executable target, just directly call the exec main function as an optimization... it\u0027s all the same exact code, right?)",
       "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
