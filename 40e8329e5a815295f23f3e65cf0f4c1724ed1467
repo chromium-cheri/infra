@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ded7aaa4_0042f5d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-13T07:38:40Z",
+      "side": 1,
+      "message": "This is also great!",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 53
+      },
+      "revId": "40e8329e5a815295f23f3e65cf0f4c1724ed1467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7409689a_9e63f235",
+        "filename": "go/src/infra/build/siso/hashfs/proto/state.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-13T07:38:40Z",
+      "side": 1,
+      "message": "nit: missing NEXT_ID?",
+      "revId": "40e8329e5a815295f23f3e65cf0f4c1724ed1467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
