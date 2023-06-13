@@ -87,6 +87,24 @@
       "parentUuid": "646954f3_045f8d8d",
       "revId": "71d35597299948153894243d6464445da0d1acf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "822a06f2_28f203ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1134915
+      },
+      "writtenOn": "2023-06-13T15:12:55Z",
+      "side": 1,
+      "message": "Builders seem to have migrated to macOS 13. Does this unblock rolling swift-format?\n\nThanks!",
+      "parentUuid": "ac8fcae3_68d78144",
+      "revId": "71d35597299948153894243d6464445da0d1acf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
