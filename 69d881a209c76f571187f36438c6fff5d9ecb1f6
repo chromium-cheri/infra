@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f408e452_155c30e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-06-13T00:14:34Z",
+      "side": 1,
+      "message": "It would probably be good to add tests for the portions of the code that aren\u0027t making network calls, but that would require refactoring existing code as well.",
+      "revId": "69d881a209c76f571187f36438c6fff5d9ecb1f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf2150e3_ca144d9b",
+        "filename": "go/src/infra/chromium/gce_quota_checker/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-06-13T00:14:34Z",
+      "side": 1,
+      "message": "Is configs going to be used in anyway besides just iterating over it in the next loop? If not, it doesn\u0027t seem necessary to create a slice.",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 36
+      },
+      "revId": "69d881a209c76f571187f36438c6fff5d9ecb1f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b0b32d6_8111a781",
+        "filename": "go/src/infra/chromium/gce_quota_checker/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-06-13T00:14:34Z",
+      "side": 1,
+      "message": "I\u0027d recommend having loadCfg return the *gceproviderpb.Config instead of taking a pointer to a proto as an argument. Since the the function isn\u0027t doing any merging or anything else that depends on the current state of the proto object, it makes sense to allocate the proto in the function itself.",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 46
+      },
+      "revId": "69d881a209c76f571187f36438c6fff5d9ecb1f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
