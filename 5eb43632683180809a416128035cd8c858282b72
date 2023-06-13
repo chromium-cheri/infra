@@ -110,6 +110,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a975d54d_5353616c",
+        "filename": "go/src/infra/build/siso/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2023-06-13T09:13:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1785113_167fcc01",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 0
+      },
+      "revId": "5eb43632683180809a416128035cd8c858282b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d502534e_adf59d96",
@@ -156,6 +180,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7f7ede4_c44ccbfb",
+        "filename": "go/src/infra/build/siso/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2023-06-13T09:13:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85932d87_2c578817",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 0
+      },
+      "revId": "5eb43632683180809a416128035cd8c858282b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc51cbf5_e79f0146",
@@ -169,6 +217,30 @@
       "writtenOn": "2023-06-13T07:18:00Z",
       "side": 1,
       "message": "Shall we add a link to the experimens.go?\nWe can add these documents there. \n\n(Ideally, `siso ninja -help` should print these documents.)",
+      "range": {
+        "startLine": 145,
+        "startChar": 30,
+        "endLine": 145,
+        "endChar": 41
+      },
+      "revId": "5eb43632683180809a416128035cd8c858282b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef7a5c8d_72b16550",
+        "filename": "go/src/infra/build/siso/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2023-06-13T09:13:13Z",
+      "side": 1,
+      "message": "The `experiments.go` does not have any helpful documentation at the moment and I\u0027m not sure a link to a source file is more user-friendly than documenting it in the README. Can we for now submit it like this?\n\nI agree that ideally `siso help` should print these. (I don\u0027t think having the `ninja` subcommand is good, but I\u0027ll raise that topic in the chat.)",
+      "parentUuid": "fc51cbf5_e79f0146",
       "range": {
         "startLine": 145,
         "startChar": 30,
@@ -232,6 +304,30 @@
       "writtenOn": "2023-06-13T07:21:54Z",
       "side": 1,
       "message": "Aren\u0027t these only for `siso ninja` subcommand?",
+      "range": {
+        "startLine": 59,
+        "startChar": 3,
+        "endLine": 70,
+        "endChar": 0
+      },
+      "revId": "5eb43632683180809a416128035cd8c858282b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2448ad6_c59b624f",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2023-06-13T09:13:13Z",
+      "side": 1,
+      "message": "Technically yes. However, I couldn\u0027t find any way how to let the `subcommands` library print command-specific EnvVars. Also, I think it\u0027s easier for users to discover these if `siso help` prints them globally.",
+      "parentUuid": "19457d75_5de96a41",
       "range": {
         "startLine": 59,
         "startChar": 3,
