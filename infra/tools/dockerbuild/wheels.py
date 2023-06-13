@@ -1807,9 +1807,10 @@ SPECS.update({
         # MultiWheel was originally added.
         MultiWheel(
             'pathos',
-            '0.3.0.chromium.1',
+            '0.3.0.chromium.2',
             ([
                 Universal('dill', '0.3.6'),
+                Universal('klepto', '0.2.3', default=False),
                 SourceOrPrebuilt(
                     'mpi4py',
                     '3.1.4',
