@@ -3,36 +3,15 @@
 // found in the LICENSE file.
 
 import { render } from '@testing-library/react';
-import { MetricType, TestMetricsArray, TestVariantData } from '../../api/resources';
+import { mockTestVariant } from '../../utils/testUtils';
 import VariantRow from './VariantRow';
-
-const variantRowProps: TestVariantData = {
-  metrics: new Map<string, TestMetricsArray>(
-      Object.entries(
-          {
-            '01-02-2012': {
-              'data': [
-                {
-                  metric_type: MetricType.NUM_RUNS,
-                  metric_value: 2,
-                },
-              ],
-            },
-          },
-      ),
-  ),
-  builder: 'builder',
-  suite: 'suite',
-};
 
 describe('when rendering the VariantRow', () => {
   it('should render the TableCell with variantRowCellTest id', () => {
     const { getByTestId } = render(
         <table>
           <tbody>
-            <tr>
-              <VariantRow {...variantRowProps}/>
-            </tr>
+            <VariantRow {...{ variant: mockTestVariant, tableKey: 1 }}/>
           </tbody>
         </table>,
     );

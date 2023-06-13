@@ -3,11 +3,21 @@
 // found in the LICENSE file.
 
 import { render, screen } from '@testing-library/react';
+import { BrowserRouter } from 'react-router-dom';
+import { MetricsContext } from '../context/MetricsContext';
+import { tests, mockApi } from '../../utils/testUtils';
 import ResourcesTable from './ResourcesTable';
 
 describe('when rendering the ResourcesTable', () => {
   it('should render the TableContainer', () => {
-    render(<ResourcesTable />);
+    render(
+        <BrowserRouter>
+          <MetricsContext.Provider value= {{ tests: tests, lastPage: false, api: mockApi }}>
+            <ResourcesTable />
+          </MetricsContext.Provider>
+        </BrowserRouter>,
+    );
+    expect(screen.getByTestId('tableBody')).toBeInTheDocument();
     expect(screen.getByText('Test Suite')).toBeInTheDocument();
     expect(screen.getByText('# Runs')).toBeInTheDocument();
     expect(screen.getByText('# Failures')).toBeInTheDocument();
