@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c186220_383d44ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2023-06-13T04:10:13Z",
+      "side": 1,
+      "message": "@otabek@google.com @bniche@google.com @anushruth@chromium.org, I have also rebase to the tip due to merge conflicts of `pb.discovery.go`. PTAL.",
+      "revId": "b1673a8209845f6381eda6a05cacae157bc34ae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

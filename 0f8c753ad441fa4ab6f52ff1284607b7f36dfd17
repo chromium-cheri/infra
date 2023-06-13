@@ -68,6 +68,24 @@
       "message": "Please add a change record at https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/unifiedfleet/app/controller/change.go;l\u003d758. This makes it easy to see the state of this field and the changes made",
       "revId": "0f8c753ad441fa4ab6f52ff1284607b7f36dfd17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5704646a_7d12b6eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2023-06-13T04:10:13Z",
+      "side": 1,
+      "message": "Thanks @anushruth@chromium.org, new entries added into the change.go 👌",
+      "parentUuid": "1d273220_7facde9f",
+      "revId": "0f8c753ad441fa4ab6f52ff1284607b7f36dfd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
