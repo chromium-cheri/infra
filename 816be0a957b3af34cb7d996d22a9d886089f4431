@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "919e74a9_df5faab3",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/machine_lse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-13T14:17:52Z",
+      "side": 1,
+      "message": "this seems like it will early exit and potentially miss checking all of the fields\n\n(for example, if the filterMap first spits out `zone`, and then `realm`, we will hit this `return nil` and return no error, despite the fact that we should reject realm)",
+      "revId": "816be0a957b3af34cb7d996d22a9d886089f4431",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
