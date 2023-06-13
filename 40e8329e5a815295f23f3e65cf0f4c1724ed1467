@@ -39,6 +39,24 @@
       "message": "nit: missing NEXT_ID?",
       "revId": "40e8329e5a815295f23f3e65cf0f4c1724ed1467",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "137dfbd3_b715255f",
+        "filename": "go/src/infra/build/siso/hashfs/proto/state.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-13T07:54:00Z",
+      "side": 1,
+      "message": "unnecessary?\n\nit will be useful for very large proto, but not so for small proto like this?\nhttps://b.corp.google.com/issues/145816385#comment5",
+      "parentUuid": "7409689a_9e63f235",
+      "revId": "40e8329e5a815295f23f3e65cf0f4c1724ed1467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
