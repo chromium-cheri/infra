@@ -52,6 +52,24 @@
       "parentUuid": "738cfb02_75b5f0b0",
       "revId": "ecfdd2ec007914fa88aab4b8cc63982ecc7fce23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa7cdcb6_fbcf246a",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-13T01:20:06Z",
+      "side": 1,
+      "message": "Yeah, if this cheat solution works only for limited situations, it would be better to other solutions.",
+      "parentUuid": "80ff4cc9_a7022ae5",
+      "revId": "ecfdd2ec007914fa88aab4b8cc63982ecc7fce23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
