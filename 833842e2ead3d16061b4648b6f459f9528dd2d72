@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc9c556f_8685b304",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.test.tsx",
+        "patchSetId": 18
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-06-13T22:44:29Z",
+      "side": 1,
+      "message": "I think the main thing to test is whether tests and lastPage end up with the right data given a mock fetchTestMetrics function with mock backend data.",
+      "revId": "833842e2ead3d16061b4648b6f459f9528dd2d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce6bf950_11876a17",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 18
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-06-13T22:44:29Z",
+      "side": 1,
+      "message": "\"naavigation\"",
+      "revId": "833842e2ead3d16061b4648b6f459f9528dd2d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a22d73e_b2af0724",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 18
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-06-13T22:44:29Z",
+      "side": 1,
+      "message": "You gotta handle errors with .catch().\n\nBut async/await with try/catch would be even better.",
+      "revId": "833842e2ead3d16061b4648b6f459f9528dd2d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fb0c187_410a49da",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 18
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-06-13T22:44:29Z",
+      "side": 1,
+      "message": "The || 0s can go inside the functions. And we should add a comment about why they\u0027re there (the API omits data to save resources). Along with the other instances where we equate undefined with 0.",
+      "revId": "833842e2ead3d16061b4648b6f459f9528dd2d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1828381_99c1692b",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/setupProxy.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-06-13T22:44:29Z",
+      "side": 1,
+      "message": "This should be passed via env variable.",
+      "revId": "833842e2ead3d16061b4648b6f459f9528dd2d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
