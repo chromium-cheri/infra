@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fffaf1a_a1f69aee",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-06-13T02:59:15Z",
+      "side": 1,
+      "message": "is this because only tast currently support multi-errors?",
+      "revId": "1c11ea7e67344f3aa7b48d479173a4f5f093b7a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f48ba73_e3bd0690",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-06-13T02:59:15Z",
+      "side": 1,
+      "message": "Can the reason here use the higher limit? maxErrorsBytes?",
+      "revId": "1c11ea7e67344f3aa7b48d479173a4f5f093b7a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f515eb4_6db2307e",
+        "filename": "go/src/infra/tools/result_adapter/gtest_json.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-06-13T02:59:15Z",
+      "side": 1,
+      "message": "I\u0027m not that familiar with gtest but presumably this doesn\u0027t need to populate this from Failures[0..n].Failure?",
+      "revId": "1c11ea7e67344f3aa7b48d479173a4f5f093b7a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad55fab2_2bf83c26",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-06-13T02:59:15Z",
+      "side": 1,
+      "message": "ditto, should the error be capped to the maxPrimaryErrorBytes?",
+      "revId": "1c11ea7e67344f3aa7b48d479173a4f5f093b7a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b3ebe5a_eb5e7f38",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-06-13T02:59:15Z",
+      "side": 1,
+      "message": "curious without the int32 this uses a different type?",
+      "revId": "1c11ea7e67344f3aa7b48d479173a4f5f093b7a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
