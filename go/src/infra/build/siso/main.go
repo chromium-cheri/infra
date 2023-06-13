@@ -56,6 +56,17 @@ func getApplication() *cli.Application {
 			version.Cmd(versionStr),
 		},
 		EnvVars: map[string]subcommands.EnvVarDefinition{
+			"NINJA_CORE_MULTIPLIER": {
+				ShortDesc: "how many remote execution wrappers to run simultaneously per CPU core",
+				Default:   "80",
+			},
+			"NINJA_CORE_LIMIT": {
+				ShortDesc: "upper total limit of remote execution wrappers to spawn, irrespective of CPU cores",
+				Default:   "unlimited on Linux, 800 on macOS, 1000 on Windows",
+			},
+			"SISO_EXPERIMENTS": {
+				ShortDesc: "comma-separated list of experiments to enable",
+			},
 			"SISO_PROJECT": {
 				ShortDesc: "cloud project ID",
 			},
