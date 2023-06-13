@@ -33,6 +33,69 @@
       "message": "Hi team, can you help review this CL? This is about Human Motion Robot integration with PARIS.",
       "revId": "c5525e8846a32a1685c10641b5e8ec39e7c2c123",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfd28fcf_fd69ec47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-06-13T10:58:23Z",
+      "side": 1,
+      "message": "Few questions about PARIS",
+      "revId": "c5525e8846a32a1685c10641b5e8ec39e7c2c123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a767bc6_a49fff81",
+        "filename": "go/src/infra/cros/recovery/config/config_cros.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-06-13T10:58:23Z",
+      "side": 1,
+      "message": "just curious, what\u0027s the difference between deep repair and normal repair?",
+      "range": {
+        "startLine": 36,
+        "startChar": 69,
+        "endLine": 36,
+        "endChar": 96
+      },
+      "revId": "c5525e8846a32a1685c10641b5e8ec39e7c2c123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "613ed71b_97547fdb",
+        "filename": "go/src/infra/cros/recovery/recovery_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-06-13T10:58:23Z",
+      "side": 1,
+      "message": "same question here, how is it different from non-deep recovery?",
+      "range": {
+        "startLine": 181,
+        "startChar": 3,
+        "endLine": 181,
+        "endChar": 21
+      },
+      "revId": "c5525e8846a32a1685c10641b5e8ec39e7c2c123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
