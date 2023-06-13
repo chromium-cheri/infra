@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a93e75cb_156c9af2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2023-06-13T22:01:22Z",
+      "side": 1,
+      "message": "Never manually done that before, is it just `python -v venv some_random_directory` ?",
+      "parentUuid": "5b6459bd_f009b4d0",
+      "revId": "94da7b8c4be32a96edac73d03864c219d6305e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1143a54f_d99a3efe",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-06-13T21:58:26Z",
       "side": 1,
       "message": "actually... not sure about default\u003dFalse?",
+      "revId": "94da7b8c4be32a96edac73d03864c219d6305e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84ef6072_e371a9a3",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1813,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2023-06-13T22:01:22Z",
+      "side": 1,
+      "message": "That\u0027s what we did for the previous version of pathos and it worked ¯\\_(ツ)_/¯",
+      "parentUuid": "1143a54f_d99a3efe",
       "revId": "94da7b8c4be32a96edac73d03864c219d6305e1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
