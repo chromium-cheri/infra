@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03b12f76_57836866",
+        "filename": "go/src/infra/build/siso/build/run_step.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-13T06:20:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5710231c_46333155",
+      "range": {
+        "startLine": 131,
+        "startChar": 8,
+        "endLine": 131,
+        "endChar": 15
+      },
+      "revId": "d27c71344e5c93739d1e4fbaf6af7adbda55f482",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45598a79_96fd08a7",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-13T05:43:49Z",
       "side": 1,
       "message": "Why not Fprint?",
+      "range": {
+        "startLine": 229,
+        "startChar": 6,
+        "endLine": 229,
+        "endChar": 13
+      },
+      "revId": "d27c71344e5c93739d1e4fbaf6af7adbda55f482",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3980c27a_bdbc42f6",
+        "filename": "go/src/infra/build/siso/build/run_step.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-13T06:20:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45598a79_96fd08a7",
       "range": {
         "startLine": 229,
         "startChar": 6,
