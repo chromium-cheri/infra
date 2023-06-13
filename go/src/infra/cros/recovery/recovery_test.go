@@ -69,14 +69,14 @@ var dutPlansCases = []struct {
 		"cros recovery",
 		tlw.DUTSetupTypeCros,
 		buildbucket.Recovery,
-		[]string{"servo", "cros", "chameleon", "bluetooth_peer", "wifi_router", "close"},
+		[]string{"servo", "cros", "chameleon", "bluetooth_peer", "wifi_router", "human_motion_robot", "close"},
 		true,
 	},
 	{
 		"cros deploy",
 		tlw.DUTSetupTypeCros,
 		buildbucket.Deploy,
-		[]string{"servo", "cros", "chameleon", "bluetooth_peer", "wifi_router", "close"},
+		[]string{"servo", "cros", "chameleon", "bluetooth_peer", "wifi_router", "human_motion_robot", "close"},
 		true,
 	},
 	{
@@ -181,7 +181,7 @@ var dutPlansCases = []struct {
 		"cros deep recovery",
 		tlw.DUTSetupTypeCros,
 		buildbucket.DeepRecovery,
-		[]string{"servo_deep_repair", "cros_deep_repair", "servo", "cros", "chameleon", "bluetooth_peer", "wifi_router", "close"},
+		[]string{"servo_deep_repair", "cros_deep_repair", "servo", "cros", "chameleon", "bluetooth_peer", "wifi_router", "human_motion_robot", "close"},
 		true,
 	},
 	{
@@ -237,7 +237,7 @@ var dutPlansCases = []struct {
 		"cros post test",
 		tlw.DUTSetupTypeCros,
 		buildbucket.PostTest,
-		strings.Fields("servo cros chameleon bluetooth_peer wifi_router close"),
+		strings.Fields("servo cros chameleon bluetooth_peer wifi_router human_motion_robot close"),
 		true,
 	},
 	{

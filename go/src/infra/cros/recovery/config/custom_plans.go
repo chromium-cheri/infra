@@ -101,6 +101,7 @@ func FixTPM54Config() *Configuration {
 			PlanChameleon,
 			PlanBluetoothPeer,
 			PlanWifiRouter,
+			PlanHumanMotionRobot,
 			PlanClosing,
 		},
 		Plans: map[string]*Plan{
@@ -120,11 +121,12 @@ func FixTPM54Config() *Configuration {
 				},
 				Actions: crosRepairActions(),
 			},
-			PlanCrOS:          setAllowFail(crosRepairPlan(), false),
-			PlanChameleon:     setAllowFail(chameleonPlan(), true),
-			PlanBluetoothPeer: setAllowFail(btpeerRepairPlan(), true),
-			PlanWifiRouter:    setAllowFail(wifiRouterRepairPlan(), true),
-			PlanClosing:       setAllowFail(crosClosePlan(), true),
+			PlanCrOS:             setAllowFail(crosRepairPlan(), false),
+			PlanChameleon:        setAllowFail(chameleonPlan(), true),
+			PlanBluetoothPeer:    setAllowFail(btpeerRepairPlan(), true),
+			PlanWifiRouter:       setAllowFail(wifiRouterRepairPlan(), true),
+			PlanHumanMotionRobot: setAllowFail(humanMotionRobotPlan(), true),
+			PlanClosing:          setAllowFail(crosClosePlan(), true),
 		},
 	}
 }
@@ -140,6 +142,7 @@ func FixBatteryCutOffConfig() *Configuration {
 			PlanChameleon,
 			PlanBluetoothPeer,
 			PlanWifiRouter,
+			PlanHumanMotionRobot,
 			PlanClosing,
 		},
 		Plans: map[string]*Plan{
@@ -156,11 +159,12 @@ func FixBatteryCutOffConfig() *Configuration {
 				},
 				Actions: crosRepairActions(),
 			},
-			PlanCrOS:          setAllowFail(crosRepairPlan(), false),
-			PlanChameleon:     setAllowFail(chameleonPlan(), true),
-			PlanBluetoothPeer: setAllowFail(btpeerRepairPlan(), true),
-			PlanWifiRouter:    setAllowFail(wifiRouterRepairPlan(), true),
-			PlanClosing:       setAllowFail(crosClosePlan(), true),
+			PlanCrOS:             setAllowFail(crosRepairPlan(), false),
+			PlanChameleon:        setAllowFail(chameleonPlan(), true),
+			PlanBluetoothPeer:    setAllowFail(btpeerRepairPlan(), true),
+			PlanWifiRouter:       setAllowFail(wifiRouterRepairPlan(), true),
+			PlanHumanMotionRobot: setAllowFail(humanMotionRobotPlan(), true),
+			PlanClosing:          setAllowFail(crosClosePlan(), true),
 		},
 	}
 }
