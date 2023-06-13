@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d05af07_03f11126",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-13T06:49:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2dff8168_200f840d",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 6
+      },
+      "revId": "0b00739fc34baa029adeff26b154f95580053fbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1a0e357_30f96894",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-06-13T05:32:34Z",
       "side": 1,
       "message": "Why not inline this in doc.go?",
+      "revId": "0b00739fc34baa029adeff26b154f95580053fbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0fae7c4_f33352b4",
+        "filename": "go/src/infra/build/siso/hashfs/proto/run_protoc.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-13T06:49:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1a0e357_30f96894",
       "revId": "0b00739fc34baa029adeff26b154f95580053fbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c0d8f91_098bff3d",
+        "filename": "go/src/infra/build/siso/hashfs/proto/state.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-13T06:49:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f39b55e_15d78a3d",
+      "range": {
+        "startLine": 20,
+        "startChar": 8,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "0b00739fc34baa029adeff26b154f95580053fbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05a61ab0_19f25d56",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-06-13T05:32:34Z",
       "side": 1,
       "message": "that?",
+      "range": {
+        "startLine": 29,
+        "startChar": 17,
+        "endLine": 29,
+        "endChar": 20
+      },
+      "revId": "0b00739fc34baa029adeff26b154f95580053fbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fc8937c_73cd8f1d",
+        "filename": "go/src/infra/build/siso/hashfs/proto/state.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-13T06:49:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05a61ab0_19f25d56",
       "range": {
         "startLine": 29,
         "startChar": 17,
