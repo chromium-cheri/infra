@@ -16,6 +16,24 @@
       "message": "Should this also replace https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go;l\u003d211-222;drc\u003d6a22f04725def2941de03e4fbb5f2dce17cdaca4 ?",
       "revId": "21ef88d765e7d9760fa977be0ca2c41dce56eee7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80b1d5cd_dc152774",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-13T08:58:50Z",
+      "side": 1,
+      "message": "no?\n\nreproxy should set stdout/stderr in cmd.",
+      "parentUuid": "35d7a821_9e47837d",
+      "revId": "21ef88d765e7d9760fa977be0ca2c41dce56eee7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
