@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96efbe70_976a3a5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2023-06-13T23:10:13Z",
+      "side": 1,
+      "message": "Hm, seems like we\u0027re actually including more than we need?\n\n```\n(test_env) bsheedy@bsheedy-linux:~$ pip install pathos\nCollecting pathos\n  Downloading pathos-0.3.0-py3-none-any.whl (79 kB)\n     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 79.8/79.8 kB 3.0 MB/s eta 0:00:00\nCollecting ppft\u003e\u003d1.7.6.6\n  Downloading ppft-1.7.6.6-py3-none-any.whl (52 kB)\n     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 52.8/52.8 kB 7.8 MB/s eta 0:00:00\nCollecting dill\u003e\u003d0.3.6\n  Downloading dill-0.3.6-py3-none-any.whl (110 kB)\n     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 110.5/110.5 kB 16.6 MB/s eta 0:00:00\nCollecting pox\u003e\u003d0.3.2\n  Downloading pox-0.3.2-py3-none-any.whl (29 kB)\nCollecting multiprocess\u003e\u003d0.70.14\n  Downloading multiprocess-0.70.14-py310-none-any.whl (134 kB)\n     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.3/134.3 kB 21.2 MB/s eta 0:00:00\nInstalling collected packages: ppft, pox, dill, multiprocess, pathos\nSuccessfully installed dill-0.3.6 multiprocess-0.70.14 pathos-0.3.0 pox-0.3.2 ppft-1.7.6.6\n```\n\nLooking at the actual setup.py script as well, `mystic` and `pyina` are both removed https://github.com/uqfoundation/pathos/blob/master/setup.py#L115. Guess the documentation about the dependencies on PyPI is out of date?",
+      "parentUuid": "a93e75cb_156c9af2",
+      "revId": "94da7b8c4be32a96edac73d03864c219d6305e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1143a54f_d99a3efe",
