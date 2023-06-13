@@ -55,6 +55,7 @@ import (
 func Cmd(authOpts auth.Options) *subcommands.Command {
 	return &subcommands.Command{
 		UsageLine: "ninja <args>...",
+		ShortDesc: "parses a build.ninja file and builds the requested targets",
 		CommandRun: func() subcommands.CommandRun {
 			r := ninjaCmdRun{
 				authOpts: authOpts,
@@ -70,7 +71,7 @@ type ninjaCmdRun struct {
 	authOpts auth.Options
 
 	// flag values
-	dir        string
+	workDir    string
 	configName string
 	projectID  string
 
@@ -111,6 +112,51 @@ type ninjaCmdRun struct {
 	enableCloudTrace         bool
 	traceThreshold           time.Duration
 	traceSpanThreshold       time.Duration
+}
+
+func (c *ninjaCmdRun) init() {
+	c.Flags.StringVar(&c.workDir, "C", ".", "The working directory in which to run the build")
+	c.Flags.StringVar(&c.configName, "config", "", "A config name that is passed to Starlark")
+	c.Flags.StringVar(&c.projectID, "project", os.Getenv("SISO_PROJECT"), "Cloud project ID (can be set by $SISO_PROJECT)")
+
+	c.Flags.BoolVar(&c.dryRun, "n", false, "Don't run any actions, just print them")
+	c.Flags.BoolVar(&c.clobber, "clobber", false, "Rebuild everything, ignoring existing outputs")
+	c.Flags.StringVar(&c.actionSalt, "action_salt", "", "User-defined string to be mixed into all action hashes in order to prevent cache hits")
+
+	c.Flags.StringVar(&c.fname, "f", "build.ninja", "Name of the Ninja file to build (relative to -C)")
+
+	c.Flags.StringVar(&c.cacheDir, "cache_dir", defaultCacheDir(), "Directory for local caches")
+	c.Flags.BoolVar(&c.localCacheEnable, "local_cache_enable", false, "Cache the results of actions locally")
+	c.Flags.BoolVar(&c.cacheEnableRead, "cache_enable_read", true, "Accept cache hits from action cache")
+
+	c.Flags.StringVar(&c.configRepoDir, "config_repo_dir", "build/config/siso", "Directory where Siso's Starlark config files are stored (relative to workspace)")
+	c.Flags.StringVar(&c.configFilename, "load", "@config//main.star", "Starlark config file that will be evaluated on startup (@config// is --config_repo_dir)")
+	c.Flags.StringVar(&c.outputLocalStrategy, "output_local_strategy", "full", `Strategy to use for downloading output files. "full": Download all outputs. "greedy": Download most outputs except intermediate objs. "minimum": Download as few as possible`)
+	c.Flags.StringVar(&c.depsLogFile, "deps_log", ".siso_deps", "Filename where to store discovered action dependencies (relative to -C)")
+	c.Flags.StringVar(&c.localexecLogFile, "localexec_log", "siso_localexec", "Filename where to log local action executions (relative to -C")
+	c.Flags.StringVar(&c.metricsJSON, "metrics_json", "siso_metrics.json", "Filename where to log metrics about executed build actions (relative to -C)")
+	c.Flags.StringVar(&c.traceJSON, "trace_json", "siso_trace.json", "Filename where to log performance trace metrics about Siso (relative to -C)")
+	c.Flags.StringVar(&c.buildPprof, "build_pprof", "siso_build.pprof", "Filename where to log  pprof build pprof filename (relative to -C)")
+
+	c.fsopt = new(hashfs.Option)
+	c.fsopt.StateFile = ".siso_fs_state"
+	c.fsopt.RegisterFlags(&c.Flags)
+
+	c.reopt = new(reapi.Option)
+	envs := map[string]string{
+		"SISO_REAPI_INSTANCE": os.Getenv("SISO_REAPI_INSTANCE"),
+		"SISO_REAPI_ADDRESS":  os.Getenv("SISO_REAPI_ADDRESS"),
+	}
+	c.reopt.RegisterFlags(&c.Flags, envs)
+	c.Flags.BoolVar(&c.reCacheEnableRead, "re_cache_enable_read", true, "Enable reading from remote cache")
+
+	c.Flags.DurationVar(&c.traceThreshold, "trace_threshold", 1*time.Minute, "Threshold for trace record")
+	c.Flags.DurationVar(&c.traceSpanThreshold, "trace_span_threshold", 100*time.Millisecond, "Threshold for trace span record")
+
+	c.Flags.BoolVar(&c.enableCloudLogging, "enable_cloud_logging", false, "Enable logging to Google Cloud Logging")
+	c.Flags.BoolVar(&c.enableCloudProfiler, "enable_cloud_profiler", false, "Upload profiling data to Google Cloud Profiler")
+	c.Flags.StringVar(&c.cloudProfilerServiceName, "cloud_profiler_service_name", "siso", "Service name for Google Cloud Profiler")
+	c.Flags.BoolVar(&c.enableCloudTrace, "enable_cloud_trace", false, "Upload performance traces to Google Cloud Trace")
 }
 
 // Run runs the `ninja` subcommand.
@@ -242,26 +288,26 @@ func (c *ninjaCmdRun) run(ctx context.Context) (err error) {
 		"config":           os.DirFS(c.configRepoDir),
 		"config_overrides": os.DirFS(filepath.Join(execRoot, ".siso_remote")),
 	}
-	err = os.Chdir(c.dir)
+	err = os.Chdir(c.workDir)
 	if err != nil {
 		return err
 	}
-	clog.Infof(ctx, "change dir to %s", c.dir)
+	clog.Infof(ctx, "change working directory to %s", c.workDir)
 	cwd, err := os.Getwd()
 	if err != nil {
 		return err
 	}
-	// recalculate dir as relative to exec_root.
+	// recalculate workDir as relative to exec_root.
 	// recipe may use absolute path for -C.
 	rdir, err := filepath.Rel(execRoot, cwd)
 	if err != nil {
 		return err
 	}
 	if !filepath.IsLocal(rdir) {
-		return fmt.Errorf("dir %q is out of exec root %q", cwd, execRoot)
+		return fmt.Errorf("working directory %q is outside of exec root %q", cwd, execRoot)
 	}
-	c.dir = rdir
-	clog.Infof(ctx, "working_directory in exec_root: %s", c.dir)
+	c.workDir = rdir
+	clog.Infof(ctx, "working_directory in exec_root: %s", c.workDir)
 	logSymlink(ctx)
 
 	if c.configFilename == "" {
@@ -403,7 +449,7 @@ func (c *ninjaCmdRun) run(ctx context.Context) (err error) {
 	if c.actionSalt != "" {
 		actionSaltBytes = []byte(c.actionSalt)
 	}
-	buildPath := build.NewPath(execRoot, c.dir)
+	buildPath := build.NewPath(execRoot, c.workDir)
 	if c.traceJSON != "" {
 		rotateFiles(ctx, c.traceJSON)
 	}
@@ -470,51 +516,6 @@ func (c *ninjaCmdRun) run(ctx context.Context) (err error) {
 		clog.Infof(ctx, "build finished: %v", err)
 		return err
 	}
-}
-
-func (c *ninjaCmdRun) init() {
-	c.Flags.StringVar(&c.dir, "C", ".", "ninja running directory")
-	c.Flags.StringVar(&c.configName, "config", "", "config name passed to starlark")
-	c.Flags.StringVar(&c.projectID, "project", os.Getenv("SISO_PROJECT"), "cloud project ID. can set by $SISO_PROJECT")
-
-	c.Flags.BoolVar(&c.dryRun, "n", false, "dry run")
-	c.Flags.BoolVar(&c.clobber, "clobber", false, "clobber build")
-	c.Flags.StringVar(&c.actionSalt, "action_salt", "", "action salt")
-
-	c.Flags.StringVar(&c.fname, "f", "build.ninja", "input build manifet filename (relative to -C)")
-
-	c.Flags.StringVar(&c.cacheDir, "cache_dir", defaultCacheDir(), "cache directory")
-	c.Flags.BoolVar(&c.localCacheEnable, "local_cache_enable", false, "local cache enable")
-	c.Flags.BoolVar(&c.cacheEnableRead, "cache_enable_read", true, "cache enable read")
-
-	c.Flags.StringVar(&c.configRepoDir, "config_repo_dir", "build/config/siso", "config repo directory (relative to exec root)")
-	c.Flags.StringVar(&c.configFilename, "load", "@config//main.star", "config filename (@config// is --config_repo_dir)")
-	c.Flags.StringVar(&c.outputLocalStrategy, "output_local_strategy", "full", `strategy for output_local. "full": download all outputs. "greedy": downloads most outputs except intermediate objs. "minimum": downloads as few as possible`)
-	c.Flags.StringVar(&c.depsLogFile, "deps_log", ".siso_deps", "deps log filename (relative to -C)")
-	c.Flags.StringVar(&c.localexecLogFile, "localexec_log", "siso_localexec", "localexec log filename (relative to -C")
-	c.Flags.StringVar(&c.metricsJSON, "metrics_json", "siso_metrics.json", "metrics JSON filename (relative to -C)")
-	c.Flags.StringVar(&c.traceJSON, "trace_json", "siso_trace.json", "trace JSON filename (relative to -C)")
-	c.Flags.StringVar(&c.buildPprof, "build_pprof", "siso_build.pprof", "build pprof filename (relative to -C)")
-
-	c.fsopt = new(hashfs.Option)
-	c.fsopt.StateFile = ".siso_fs_state"
-	c.fsopt.RegisterFlags(&c.Flags)
-
-	c.reopt = new(reapi.Option)
-	envs := map[string]string{
-		"SISO_REAPI_INSTANCE": os.Getenv("SISO_REAPI_INSTANCE"),
-		"SISO_REAPI_ADDRESS":  os.Getenv("SISO_REAPI_ADDRESS"),
-	}
-	c.reopt.RegisterFlags(&c.Flags, envs)
-	c.Flags.BoolVar(&c.reCacheEnableRead, "re_cache_enable_read", true, "remote exec cache enable read")
-
-	c.Flags.DurationVar(&c.traceThreshold, "trace_threshold", 1*time.Minute, "threshold for trace record")
-	c.Flags.DurationVar(&c.traceSpanThreshold, "trace_span_threshold", 100*time.Millisecond, "theshold for trace span record")
-
-	c.Flags.BoolVar(&c.enableCloudLogging, "enable_cloud_logging", false, "enable cloud logging")
-	c.Flags.BoolVar(&c.enableCloudProfiler, "enable_cloud_profiler", false, "enable cloud profiler")
-	c.Flags.StringVar(&c.cloudProfilerServiceName, "cloud_profiler_service_name", "siso", "cloud profiler service name")
-	c.Flags.BoolVar(&c.enableCloudTrace, "enable_cloud_trace", false, "enable cloud trace")
 }
 
 func defaultCacheDir() string {
