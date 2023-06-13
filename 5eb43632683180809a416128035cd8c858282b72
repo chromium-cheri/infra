@@ -3,6 +3,92 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b991c434_e0224b91",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-13T08:52:27Z",
+      "side": 1,
+      "message": "Could you follow\nhttps://chromium.googlesource.com/chromium/src/+/main/docs/contributing.md#:~:text\u003dLong%20lines%20should%20be%20wrapped%20to%2072%20columns%20for%20easier%20log%20message%0Aviewing%20in%20terminals.\n?",
+      "revId": "5eb43632683180809a416128035cd8c858282b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d5b72cd_c3979d18",
+        "filename": "go/src/infra/build/siso/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-13T08:52:27Z",
+      "side": 1,
+      "message": "Japan?",
+      "range": {
+        "startLine": 4,
+        "startChar": 71,
+        "endLine": 4,
+        "endChar": 76
+      },
+      "revId": "5eb43632683180809a416128035cd8c858282b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "298d0110_2a9e5211",
+        "filename": "go/src/infra/build/siso/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-13T08:52:27Z",
+      "side": 1,
+      "message": "For example?",
+      "range": {
+        "startLine": 13,
+        "startChar": 12,
+        "endLine": 13,
+        "endChar": 41
+      },
+      "revId": "5eb43632683180809a416128035cd8c858282b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2db51e6e_101a2827",
+        "filename": "go/src/infra/build/siso/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-13T08:52:27Z",
+      "side": 1,
+      "message": "file stat?",
+      "range": {
+        "startLine": 15,
+        "startChar": 31,
+        "endLine": 15,
+        "endChar": 35
+      },
+      "revId": "5eb43632683180809a416128035cd8c858282b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a1785113_167fcc01",
         "filename": "go/src/infra/build/siso/README.md",
         "patchSetId": 4
@@ -19,6 +105,29 @@
         "startChar": 0,
         "endLine": 93,
         "endChar": 0
+      },
+      "revId": "5eb43632683180809a416128035cd8c858282b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d502534e_adf59d96",
+        "filename": "go/src/infra/build/siso/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-13T08:52:27Z",
+      "side": 1,
+      "message": "Why do we need this?",
+      "range": {
+        "startLine": 94,
+        "startChar": 29,
+        "endLine": 94,
+        "endChar": 44
       },
       "revId": "5eb43632683180809a416128035cd8c858282b72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -72,6 +181,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2e934338_8c94c306",
+        "filename": "go/src/infra/build/siso/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-13T08:52:27Z",
+      "side": 1,
+      "message": "can be one line?",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 17
+      },
+      "revId": "5eb43632683180809a416128035cd8c858282b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f940fc5_76a8c73b",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-13T08:52:27Z",
+      "side": 1,
+      "message": "This fix can be in separated CL?",
+      "revId": "5eb43632683180809a416128035cd8c858282b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "19457d75_5de96a41",
         "filename": "go/src/infra/build/siso/main.go",
         "patchSetId": 4
@@ -89,6 +238,23 @@
         "endLine": 70,
         "endChar": 0
       },
+      "revId": "5eb43632683180809a416128035cd8c858282b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11fa86a2_2b840b42",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-13T08:52:27Z",
+      "side": 1,
+      "message": "Change in this file can be in separated CL?",
       "revId": "5eb43632683180809a416128035cd8c858282b72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
