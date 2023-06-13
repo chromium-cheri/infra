@@ -6,7 +6,7 @@
 -- cq_builder_metrics_day_total_suite_runtime.sql.
 
 -- The lines below are used by the deploy tool.
---name: Populate cq_builder_metrics_day total suite metrics
+--name: Populate cq_builder_metrics_week total suite runtime
 --schedule: every 8 hours synchronized
 
 DECLARE start_date DATE DEFAULT DATE_SUB(CURRENT_DATE('PST8PDT'), INTERVAL 8 DAY);

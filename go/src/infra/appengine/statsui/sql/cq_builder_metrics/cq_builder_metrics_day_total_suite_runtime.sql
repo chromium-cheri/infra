@@ -4,7 +4,7 @@
 -- identical to the one in cq_builder_metrics_week_total_test_runtime.sql.
 
 -- The lines below are used by the deploy tool.
---name: Populate cq_builder_metrics_day total test runtime
+--name: Populate cq_builder_metrics_day total suite runtime
 --schedule: every 4 hours synchronized
 
 DECLARE start_date DATE DEFAULT DATE_SUB(CURRENT_DATE('PST8PDT'), INTERVAL 2 DAY);
