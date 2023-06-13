@@ -13,6 +13,7 @@ import (
 	"log"
 	"os"
 
+	"go.chromium.org/chromiumos/config/go/build/api"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_test_runner"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_test_runner/steps"
 	"go.chromium.org/luci/common/errors"
@@ -108,6 +109,19 @@ func executeHwTests(
 		return nil, fmt.Errorf("unable to locate dockerKeyFile during initialization: %w", err)
 	}
 	containerImagesMap := metadataMap.GetImages()
+	containerImagesMap["cros-test"] = &api.ContainerImageInfo{
+		Digest: "sha256:16d46153fe93fe9c4a92015258e643893ac8db7d0c9ca8514388dcf418a86644",
+		Name:   "cros-test",
+		Repository: &api.GcrRepository{
+			Hostname: "us-docker.pkg.dev",
+			Project:  "cros-registry/test-services",
+		},
+		Tags: []string{
+			"dedede-cq.R116-15499.0.0-83490-8778458334530503681",
+			"8778458334530503681",
+		},
+	}
+
 	containerCfg := configs.NewCftContainerConfig(ctr, containerImagesMap)
 	executorCfg := configs.NewExecutorConfig(ctr, containerCfg)
 	cmdCfg := configs.NewCommandConfig(executorCfg)
