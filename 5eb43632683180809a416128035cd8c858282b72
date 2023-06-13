@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1785113_167fcc01",
+        "filename": "go/src/infra/build/siso/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-13T07:18:00Z",
+      "side": 1,
+      "message": "This seems unnecessary for most users.",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 0
+      },
+      "revId": "5eb43632683180809a416128035cd8c858282b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85932d87_2c578817",
+        "filename": "go/src/infra/build/siso/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-13T07:18:00Z",
+      "side": 1,
+      "message": "Duplicated with L123-125?",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 0
+      },
+      "revId": "5eb43632683180809a416128035cd8c858282b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc51cbf5_e79f0146",
+        "filename": "go/src/infra/build/siso/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-13T07:18:00Z",
+      "side": 1,
+      "message": "Shall we add a link to the experimens.go?\nWe can add these documents there. \n\n(Ideally, `siso ninja -help` should print these documents.)",
+      "range": {
+        "startLine": 145,
+        "startChar": 30,
+        "endLine": 145,
+        "endChar": 41
+      },
+      "revId": "5eb43632683180809a416128035cd8c858282b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
