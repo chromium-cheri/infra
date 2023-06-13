@@ -68,6 +68,29 @@
       },
       "revId": "5eb43632683180809a416128035cd8c858282b72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19457d75_5de96a41",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-13T07:21:54Z",
+      "side": 1,
+      "message": "Aren\u0027t these only for `siso ninja` subcommand?",
+      "range": {
+        "startLine": 59,
+        "startChar": 3,
+        "endLine": 70,
+        "endChar": 0
+      },
+      "revId": "5eb43632683180809a416128035cd8c858282b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
