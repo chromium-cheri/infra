@@ -16,6 +16,24 @@
       "message": "default? that\u0027s... not a very instructive key for this behavior :/",
       "revId": "a5efdc3567d24e59c7038c8fb80e2a8199d2bc48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c55ccae_353e75e4",
+        "filename": "recipes/recipes/build_wheels.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-06-13T05:29:33Z",
+      "side": 1,
+      "message": "It causes the wheel to not build by default when invoking dockerbuild, but it can be built (or attempted) if explicitly specified via --wheel. I think the parameter name makes sense in that context.\n\nIn the tryjob, we explicitly construct a list of wheels to build based on what\u0027s changed in the patch, and so we need to be sensitive to wheels where `default` is set to false, to not build things that the production builders wouldn\u0027t.",
+      "parentUuid": "602f758c_1cf3a619",
+      "revId": "a5efdc3567d24e59c7038c8fb80e2a8199d2bc48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
