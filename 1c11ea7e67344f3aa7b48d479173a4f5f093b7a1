@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06d629f8_7df84107",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-13T03:11:05Z",
+      "side": 1,
+      "message": "Individual reasons are still constrained by the 1024 byte limit. From experience, this is more than enough for any (legitimate) failure reason and only cuts out things like stack traces, which are not supposed to be in the failure reason field anyway.",
+      "parentUuid": "3f48ba73_e3bd0690",
+      "revId": "1c11ea7e67344f3aa7b48d479173a4f5f093b7a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f515eb4_6db2307e",
@@ -71,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9327faa1_5ac249a3",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-13T03:11:05Z",
+      "side": 1,
+      "message": "See other thread. That said, we may want to rename this \u0027maxErrorMessageBytes\u0027",
+      "parentUuid": "ad55fab2_2bf83c26",
+      "revId": "1c11ea7e67344f3aa7b48d479173a4f5f093b7a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2b3ebe5a_eb5e7f38",
         "filename": "go/src/infra/tools/result_adapter/tast.go",
         "patchSetId": 4
@@ -82,6 +118,24 @@
       "writtenOn": "2023-06-13T02:59:15Z",
       "side": 1,
       "message": "curious without the int32 this uses a different type?",
+      "revId": "1c11ea7e67344f3aa7b48d479173a4f5f093b7a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b6614c6_9e135caf",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-13T03:11:05Z",
+      "side": 1,
+      "message": "Probably it uses int, which is not implicitly convertible to int32.",
+      "parentUuid": "2b3ebe5a_eb5e7f38",
       "revId": "1c11ea7e67344f3aa7b48d479173a4f5f093b7a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
