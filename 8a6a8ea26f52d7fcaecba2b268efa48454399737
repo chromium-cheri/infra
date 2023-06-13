@@ -16,6 +16,24 @@
       "message": "Are there any unit tests that can be added?",
       "revId": "8a6a8ea26f52d7fcaecba2b268efa48454399737",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42f0aa81_21d56030",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2023-06-13T19:49:01Z",
+      "side": 1,
+      "message": "I didn\u0027t add any b/c most of the actual logic is just calling fns. that should be tested on their own (e.g. `lucibq.EnsureTable` and `uploader.Put`). I think it would be relatively hard to have an interesting test of the whole flow b/c some of the libraries require actual BigQuery clients, like `lucibq.NewUploader` (we could rewrite / wrap this if we wanted).\n\nOpen to suggestions around this though.",
+      "parentUuid": "f1cff5f4_7af913e4",
+      "revId": "8a6a8ea26f52d7fcaecba2b268efa48454399737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
