@@ -94,6 +94,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9bbd7ce4_7d71613b",
+        "filename": "go/src/infra/cros/recovery/config/config_cros.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-06-13T23:14:55Z",
+      "side": 1,
+      "message": "tl;dr, deep repair is only matters for ChromeOS DUT at this moment, it\u0027s basically deepRepairCrosPlan() + normal repair config. \n\nMore context: it do more aggressive actions. For example, we only trigger repair actions based on failed critical action in normal repair. But in deep repair we will flash both firmware and OS via servo without any check, it scheduled only when a DUT continues fails auto-repair after a certain threshold.",
+      "parentUuid": "5a767bc6_a49fff81",
+      "range": {
+        "startLine": 36,
+        "startChar": 69,
+        "endLine": 36,
+        "endChar": 96
+      },
+      "revId": "c5525e8846a32a1685c10641b5e8ec39e7c2c123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af72514b_409bbe66",
+        "filename": "go/src/infra/cros/recovery/config/config_human_motion_robot.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-06-13T23:14:55Z",
+      "side": 1,
+      "message": "Consider follow the same pattern in https://chromium.googlesource.com/infra/infra//+/main/go/src/infra/cros/recovery/config/config_servo.go#1384, so you can have a single exec like `set_hmr_state` and have wrapper actions point to the same exec with `ExecExtraArgs` for state you want to set.",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 20
+      },
+      "revId": "c5525e8846a32a1685c10641b5e8ec39e7c2c123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "613ed71b_97547fdb",
         "filename": "go/src/infra/cros/recovery/recovery_test.go",
         "patchSetId": 1
@@ -105,6 +152,30 @@
       "writtenOn": "2023-06-13T10:58:23Z",
       "side": 1,
       "message": "same question here, how is it different from non-deep recovery?",
+      "range": {
+        "startLine": 181,
+        "startChar": 3,
+        "endLine": 181,
+        "endChar": 21
+      },
+      "revId": "c5525e8846a32a1685c10641b5e8ec39e7c2c123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73f63877_f60b359c",
+        "filename": "go/src/infra/cros/recovery/recovery_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-06-13T23:14:55Z",
+      "side": 1,
+      "message": "Same as above.",
+      "parentUuid": "613ed71b_97547fdb",
       "range": {
         "startLine": 181,
         "startChar": 3,
