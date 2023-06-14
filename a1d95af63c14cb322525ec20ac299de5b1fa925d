@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5034deb3_ff7957aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-14T06:33:57Z",
+      "side": 1,
+      "message": "\u0027make it easy\u0027?",
+      "range": {
+        "startLine": 11,
+        "startChar": 17,
+        "endLine": 11,
+        "endChar": 21
+      },
+      "revId": "a1d95af63c14cb322525ec20ac299de5b1fa925d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "23bea1f0_44187956",
@@ -48,6 +71,29 @@
       "writtenOn": "2023-06-14T06:11:49Z",
       "side": 1,
       "message": "Just curious. When would we want to import fs state?",
+      "revId": "a1d95af63c14cb322525ec20ac299de5b1fa925d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcbab72a_342974b5",
+        "filename": "go/src/infra/build/siso/subcmd/fscmd/import.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-14T06:33:57Z",
+      "side": 1,
+      "message": "err?",
+      "range": {
+        "startLine": 77,
+        "startChar": 63,
+        "endLine": 77,
+        "endChar": 65
+      },
       "revId": "a1d95af63c14cb322525ec20ac299de5b1fa925d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
