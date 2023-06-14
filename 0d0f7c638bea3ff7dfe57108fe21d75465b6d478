@@ -16,6 +16,40 @@
       "message": "Hi team, this CL is to implement shivas add peripheral-hmr. PTAL when you\u0027re availble 😊",
       "revId": "0d0f7c638bea3ff7dfe57108fe21d75465b6d478",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f9fb252_f83c4505",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-06-14T18:58:49Z",
+      "side": 1,
+      "message": "LGTLM + comment nit",
+      "revId": "0d0f7c638bea3ff7dfe57108fe21d75465b6d478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5384fea_a0c35b08",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-06-14T18:58:49Z",
+      "side": 1,
+      "message": "```suggestion\n  // Remote Power Management for HMR device.\n```",
+      "revId": "0d0f7c638bea3ff7dfe57108fe21d75465b6d478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
