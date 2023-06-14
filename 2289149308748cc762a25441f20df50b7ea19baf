@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e79ae12b_60150de5",
+        "filename": "go/src/infra/build/siso/subcmd/fscmd/export.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-14T06:54:59Z",
+      "side": 1,
+      "message": "append period?",
+      "range": {
+        "startLine": 23,
+        "startChar": 41,
+        "endLine": 23,
+        "endChar": 47
+      },
+      "revId": "2289149308748cc762a25441f20df50b7ea19baf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
