@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccabe617_69987e4c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-06-14T16:31:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e20a060c_a6f47e23",
+      "revId": "668158d03b0c13532e8741f4577663c860f34440",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "326fd2f7_b7c11071",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-06-14T16:29:33Z",
       "side": 1,
       "message": "Could we add:\n`TODO(b/283983843): Prefix project names with \"mock\".`",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 64
+      },
+      "revId": "668158d03b0c13532e8741f4577663c860f34440",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7c6975c_a652eb65",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-header/mr-header.test.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-06-14T16:31:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "326fd2f7_b7c11071",
       "range": {
         "startLine": 164,
         "startChar": 0,
