@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74dfca33_a884eeee",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.test.tsx",
+        "patchSetId": 18
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-06-14T18:47:44Z",
+      "side": 1,
+      "message": "Agreed. The conversion needs to be tested here.",
+      "parentUuid": "bc9c556f_8685b304",
+      "revId": "833842e2ead3d16061b4648b6f459f9528dd2d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ce6bf950_11876a17",
         "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.tsx",
         "patchSetId": 18
@@ -31,6 +49,57 @@
       "writtenOn": "2023-06-13T22:44:29Z",
       "side": 1,
       "message": "\"naavigation\"",
+      "revId": "833842e2ead3d16061b4648b6f459f9528dd2d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "747d74c9_1925c250",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 18
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-06-14T18:47:44Z",
+      "side": 1,
+      "message": "This API should be:\nnextPage()\nprevPage()\nfirstPage()",
+      "revId": "833842e2ead3d16061b4648b6f459f9528dd2d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96afe4b5_b43604f6",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 18
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-06-14T18:47:44Z",
+      "side": 1,
+      "message": "maybe call this createMetricsMap. Also, it should have a return type.",
+      "revId": "833842e2ead3d16061b4648b6f459f9528dd2d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77098162_8f0a46f9",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 18
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-06-14T18:47:44Z",
+      "side": 1,
+      "message": "This is not great. @sshrimp@google.com should we change the proto so that NUM_RUNS starts at 1?",
       "revId": "833842e2ead3d16061b4648b6f459f9528dd2d72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -101,6 +170,57 @@
       "side": 1,
       "message": "Ah right, sorry, I got confused.",
       "parentUuid": "3dd1dd76_f7f270ac",
+      "revId": "833842e2ead3d16061b4648b6f459f9528dd2d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e7010f0_85e637ac",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 18
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-06-14T18:47:44Z",
+      "side": 1,
+      "message": "Change how components are defined.",
+      "revId": "833842e2ead3d16061b4648b6f459f9528dd2d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49f51ec2_6c3d3c3d",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesTable.test.tsx",
+        "patchSetId": 18
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-06-14T18:47:44Z",
+      "side": 1,
+      "message": "This can be replace with a \"renderWithContext\" type function. See https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/appengine/statsui/frontend/src/utils/testUtils.tsx",
+      "revId": "833842e2ead3d16061b4648b6f459f9528dd2d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78fc0824_ddca972d",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/VariantRow.test.tsx",
+        "patchSetId": 18
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-06-14T18:47:44Z",
+      "side": 1,
+      "message": "The mockTestVariant doesn\u0027t need to be defined in testUtils. Just create the data here. The closer the test data is to the test, the better.",
       "revId": "833842e2ead3d16061b4648b6f459f9528dd2d72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
