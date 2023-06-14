@@ -19,15 +19,17 @@ func CrosRepairConfig() *Configuration {
 			PlanChameleon,
 			PlanBluetoothPeer,
 			PlanWifiRouter,
+			PlanHumanMotionRobot,
 			PlanClosing,
 		},
 		Plans: map[string]*Plan{
-			PlanServo:         setAllowFail(servoRepairPlan(), true),
-			PlanCrOS:          setAllowFail(crosRepairPlan(), false),
-			PlanChameleon:     setAllowFail(chameleonPlan(), true),
-			PlanBluetoothPeer: setAllowFail(btpeerRepairPlan(), true),
-			PlanWifiRouter:    setAllowFail(wifiRouterRepairPlan(), true),
-			PlanClosing:       setAllowFail(crosClosePlan(), true),
+			PlanServo:            setAllowFail(servoRepairPlan(), true),
+			PlanCrOS:             setAllowFail(crosRepairPlan(), false),
+			PlanChameleon:        setAllowFail(chameleonPlan(), true),
+			PlanBluetoothPeer:    setAllowFail(btpeerRepairPlan(), true),
+			PlanWifiRouter:       setAllowFail(wifiRouterRepairPlan(), true),
+			PlanHumanMotionRobot: setAllowFail(humanMotionRobotPlan(), true),
+			PlanClosing:          setAllowFail(crosClosePlan(), true),
 		}}
 }
 
@@ -42,18 +44,20 @@ func CrosRepairWithDeepRepairConfig() *Configuration {
 			PlanChameleon,
 			PlanBluetoothPeer,
 			PlanWifiRouter,
+			PlanHumanMotionRobot,
 			PlanClosing,
 		},
 		Plans: map[string]*Plan{
 			PlanServoDeepRepair: setAllowFail(deepRepairServoPlan(), true),
 			// We allow CrOSDeepRepair to fail(so the task continue) as some of actions in it may result to a later normal repair success.
-			PlanCrOSDeepRepair: setAllowFail(deepRepairCrosPlan(), true),
-			PlanServo:          setAllowFail(servoRepairPlan(), true),
-			PlanCrOS:           setAllowFail(crosRepairPlan(), false),
-			PlanChameleon:      setAllowFail(chameleonPlan(), true),
-			PlanBluetoothPeer:  setAllowFail(btpeerRepairPlan(), true),
-			PlanWifiRouter:     setAllowFail(wifiRouterRepairPlan(), true),
-			PlanClosing:        setAllowFail(crosClosePlan(), true),
+			PlanCrOSDeepRepair:   setAllowFail(deepRepairCrosPlan(), true),
+			PlanServo:            setAllowFail(servoRepairPlan(), true),
+			PlanCrOS:             setAllowFail(crosRepairPlan(), false),
+			PlanChameleon:        setAllowFail(chameleonPlan(), true),
+			PlanBluetoothPeer:    setAllowFail(btpeerRepairPlan(), true),
+			PlanWifiRouter:       setAllowFail(wifiRouterRepairPlan(), true),
+			PlanHumanMotionRobot: setAllowFail(humanMotionRobotPlan(), true),
+			PlanClosing:          setAllowFail(crosClosePlan(), true),
 		}}
 }
 
@@ -66,15 +70,17 @@ func CrosDeployConfig() *Configuration {
 			PlanChameleon,
 			PlanBluetoothPeer,
 			PlanWifiRouter,
+			PlanHumanMotionRobot,
 			PlanClosing,
 		},
 		Plans: map[string]*Plan{
-			PlanServo:         setAllowFail(servoRepairPlan(), false),
-			PlanCrOS:          setAllowFail(crosDeployPlan(), false),
-			PlanChameleon:     setAllowFail(chameleonPlan(), true),
-			PlanBluetoothPeer: setAllowFail(btpeerRepairPlan(), true),
-			PlanWifiRouter:    setAllowFail(wifiRouterRepairPlan(), true),
-			PlanClosing:       setAllowFail(crosClosePlan(), true),
+			PlanServo:            setAllowFail(servoRepairPlan(), false),
+			PlanCrOS:             setAllowFail(crosDeployPlan(), false),
+			PlanChameleon:        setAllowFail(chameleonPlan(), true),
+			PlanBluetoothPeer:    setAllowFail(btpeerRepairPlan(), true),
+			PlanWifiRouter:       setAllowFail(wifiRouterRepairPlan(), true),
+			PlanHumanMotionRobot: setAllowFail(humanMotionRobotPlan(), true),
+			PlanClosing:          setAllowFail(crosClosePlan(), true),
 		},
 	}
 }
