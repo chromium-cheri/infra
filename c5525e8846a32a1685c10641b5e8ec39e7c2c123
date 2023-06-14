@@ -69,6 +69,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5813d04_1d52b9d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-06-14T03:19:37Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "c5525e8846a32a1685c10641b5e8ec39e7c2c123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a767bc6_a49fff81",
@@ -106,6 +123,30 @@
       "side": 1,
       "message": "tl;dr, deep repair is only matters for ChromeOS DUT at this moment, it\u0027s basically deepRepairCrosPlan() + normal repair config. \n\nMore context: it do more aggressive actions. For example, we only trigger repair actions based on failed critical action in normal repair. But in deep repair we will flash both firmware and OS via servo without any check, it scheduled only when a DUT continues fails auto-repair after a certain threshold.",
       "parentUuid": "5a767bc6_a49fff81",
+      "range": {
+        "startLine": 36,
+        "startChar": 69,
+        "endLine": 36,
+        "endChar": 96
+      },
+      "revId": "c5525e8846a32a1685c10641b5e8ec39e7c2c123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "741205b6_f37ddda5",
+        "filename": "go/src/infra/cros/recovery/config/config_cros.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-06-14T03:19:37Z",
+      "side": 1,
+      "message": "I see, thanks for clarification!",
+      "parentUuid": "9bbd7ce4_7d71613b",
       "range": {
         "startLine": 36,
         "startChar": 69,
@@ -176,6 +217,30 @@
       "side": 1,
       "message": "Same as above.",
       "parentUuid": "613ed71b_97547fdb",
+      "range": {
+        "startLine": 181,
+        "startChar": 3,
+        "endLine": 181,
+        "endChar": 21
+      },
+      "revId": "c5525e8846a32a1685c10641b5e8ec39e7c2c123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a7f5386_c78a0e38",
+        "filename": "go/src/infra/cros/recovery/recovery_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-06-14T03:19:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "73f63877_f60b359c",
       "range": {
         "startLine": 181,
         "startChar": 3,
