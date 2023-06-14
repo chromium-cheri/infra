@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d773b23_008d8986",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-14T23:36:03Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "270d48257b46d9b67d710ae7dc4935c66eac46f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7db289c7_59734790",
+        "filename": "go/src/infra/cmd/mallet/README.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-14T23:36:03Z",
+      "side": 1,
+      "message": "Just created go link go/fleet-creating-work-env for simplicity and avoid expose company links",
+      "range": {
+        "startLine": 20,
+        "startChar": 16,
+        "endLine": 20,
+        "endChar": 117
+      },
+      "revId": "270d48257b46d9b67d710ae7dc4935c66eac46f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "665cf385_70ab55e9",
+        "filename": "go/src/infra/cmd/mallet/docs/config.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-14T23:36:03Z",
+      "side": 1,
+      "message": "`Modifying Config for auto-repair tasks`\n\nplease specify as mallet is not only to run tasks for repair and also for other local debug tasks.",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 18
+      },
+      "revId": "270d48257b46d9b67d710ae7dc4935c66eac46f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
