@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a48c131_8dc147b2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-14T04:53:45Z",
+      "side": 1,
+      "message": "something like\nhttps://mail.google.com/chat/u/0/?zx\u003dud6rzq3sinm0#chat/space/AAAAdCRMx0w\n?",
+      "parentUuid": "a63ba021_e9e90063",
+      "revId": "f50759d4d8d62e2a4d7fe668ab4d0254fd39793c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7a3ec3d0_2f0a4ca8",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2023-06-14T04:50:24Z",
       "side": 1,
       "message": "targets?",
+      "range": {
+        "startLine": 9,
+        "startChar": 23,
+        "endLine": 9,
+        "endChar": 29
+      },
+      "revId": "f50759d4d8d62e2a4d7fe668ab4d0254fd39793c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdaa2c99_662bb529",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-14T04:53:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a3ec3d0_2f0a4ca8",
       "range": {
         "startLine": 9,
         "startChar": 23,
