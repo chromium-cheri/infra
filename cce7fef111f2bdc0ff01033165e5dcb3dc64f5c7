@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cdcb5a6_7e18e4a7",
+        "filename": "go/src/infra/appengine/statsui/sql/cq_builder_metrics/cq_builder_metrics_day_total_suite_runtime.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-06-14T21:23:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "313db96f_82eaa314",
+      "revId": "cce7fef111f2bdc0ff01033165e5dcb3dc64f5c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1dc7103_903abd36",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-06-14T19:11:19Z",
       "side": 1,
       "message": "Same change as the other file.",
+      "revId": "cce7fef111f2bdc0ff01033165e5dcb3dc64f5c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c452c0ba_038cc62b",
+        "filename": "go/src/infra/appengine/statsui/sql/cq_builder_metrics/cq_builder_metrics_week_total_suite_runtime.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-06-14T21:23:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1dc7103_903abd36",
       "revId": "cce7fef111f2bdc0ff01033165e5dcb3dc64f5c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
