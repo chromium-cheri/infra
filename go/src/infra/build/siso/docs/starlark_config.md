@@ -157,6 +157,7 @@ to register handlers and step configs.
              * value
                * `inputs`: additional inputs
                * `outputs`: additional outputs
+               * `remote`: overrides `remote` if set.
                * `platform`: additional platform properties
           * `restat`: true if step cmd reads output file and not write it
             (when no update needed)

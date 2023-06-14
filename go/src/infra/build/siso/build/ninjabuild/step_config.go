@@ -27,6 +27,7 @@ import (
 type StepDeps struct {
 	Inputs   []string          `json:"inputs,omitempty"`
 	Outputs  []string          `json:"outputs,omitempty"`
+	Remote   *bool             `json:"remote,omitempty"`
 	Platform map[string]string `json:"platform,omitempty"`
 }
 
@@ -385,7 +386,12 @@ loop:
 
 		rule := *c
 		rule.actionRE = nil
-		if rule.Remote {
+		opt := rule.OutputsMap[outConfig]
+		remote := rule.Remote
+		if opt.Remote != nil {
+			remote = *opt.Remote
+		}
+		if remote {
 			if len(rule.Platform) == 0 {
 				rule.Platform = make(map[string]string)
 			}
@@ -407,7 +413,6 @@ loop:
 			rule.Platform["InputRootAbsolutePath"] = bpath.ExecRoot
 		}
 
-		opt := rule.OutputsMap[outConfig]
 		if bool(log.V(1)) || rule.Debug {
 			clog.Infof(ctx, "hit %s actionName:%q out:%q args0:%q -> action_name:%q action_outs:%q command:%q inputs:%d+%d outputs:%d+%d output-local:%t platform:%v + %v", rule.Name, actionName, outConfig, args0, rule.ActionName, rule.ActionOuts, rule.CommandPrefix, len(rule.Inputs), len(opt.Inputs), len(rule.Outputs), len(opt.Outputs), rule.OutputLocal, rule.Platform, opt.Platform)
 		}
@@ -436,7 +441,7 @@ loop:
 		}
 		rule.Outputs = outputs
 
-		if len(opt.Platform) > 0 {
+		if remote && len(opt.Platform) > 0 {
 			if len(rule.Platform) == 0 {
 				rule.Platform = make(map[string]string)
 			}
