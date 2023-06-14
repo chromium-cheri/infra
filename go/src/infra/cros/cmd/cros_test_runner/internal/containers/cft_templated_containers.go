@@ -44,6 +44,14 @@ func NewCacheServerTemplatedContainer(
 	return NewContainer(CacheServerTemplatedContainerType, "cache-server", containerImage, ctr, true)
 }
 
+func NewGenericTemplatedContainer(
+	containerImage string,
+	namePrefix string,
+	ctr *crostoolrunner.CrosToolRunner) interfaces.ContainerInterface {
+
+	return NewContainer(GenericTemplatedContainerType, namePrefix, containerImage, ctr, true)
+}
+
 func NewCrosPublishTemplatedContainer(
 	contType interfaces.ContainerType,
 	containerImage string,

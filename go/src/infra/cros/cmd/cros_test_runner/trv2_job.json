@@ -1,0 +1,835 @@
+{
+  "buildbucket": {
+    "bbagent_args": {
+      "payload_path": "kitchen-checkout",
+      "cache_dir": "cache",
+      "known_public_gerrit_hosts": [
+        "android.googlesource.com",
+        "aomedia.googlesource.com",
+        "boringssl.googlesource.com",
+        "chromium.googlesource.com",
+        "dart.googlesource.com",
+        "dawn.googlesource.com",
+        "fuchsia.googlesource.com",
+        "gn.googlesource.com",
+        "go.googlesource.com",
+        "llvm.googlesource.com",
+        "pdfium.googlesource.com",
+        "quiche.googlesource.com",
+        "skia.googlesource.com",
+        "swiftshader.googlesource.com",
+        "webrtc.googlesource.com"
+      ],
+      "build": {
+        "builder": {
+          "project": "chromeos",
+          "bucket": "test_runner",
+          "builder": "test_runner"
+        },
+        "input": {
+          "properties": {
+              "$chromeos/analysis_service": {
+                    "max_stdout_stderr_bytes": 1000000
+                  },
+              "$chromeos/cros_build_api": {
+                    "capture_stdout_stderr": true,
+                    "publish_emerge_stats_to_bq": true
+                  },
+              "$chromeos/cros_test_runner": {
+                    "version": {
+                          "cipd_label": "cdelagarza-test"
+                        }
+                  },
+              "$chromeos/cros_tool_runner": {
+                    "version": {
+                          "cipd_label": "cdelagarza-test2"
+                        }
+                  },
+              "$chromeos/cts_results_archive": {
+                    "cts_apfe_gsurl": "gs://chromeos-cts-apfe/",
+                    "cts_results_gsurl": "gs://chromeos-cts-results/"
+                  },
+              "$chromeos/goma": {
+                    "goma_approach": "RBE_CHROMEOS"
+                  },
+              "$chromeos/phosphorus": {
+                    "config": {
+                          "admin_service": "chromeos-skylab-bot-fleet.appspot.com",
+                          "autotest_dir": "/usr/local/autotest",
+                          "cros_inventory_service": "cros-lab-inventory.appspot.com",
+                          "cros_ufs_service": "ufs.api.cr.dev"
+                        },
+                    "version": {
+                          "cipd_label": "prod"
+                        }
+                  },
+              "$recipe_engine/resultdb/test_presentation": {
+                    "column_keys": [
+                          "v.build_target"
+                        ],
+                    "grouping_keys": [
+                          "v.build_target"
+                        ]
+                  },
+              "cft_is_enabled": true,
+              "cft_test_request": {
+                    "autotestKeyvals": {
+                          "build": "drallion-postsubmit/R116-15494.0.0-83301-8778854310834409473",
+                          "build_target": "drallion",
+                          "label": "drallion-postsubmit/R116-15494.0.0-83301-8778854310834409473/cft-critical/tauto.tast.critical-chrome-shard-0",
+                          "parent_job_id": "62b4e40e231fa811",
+                          "suite": "cft-critical"
+                        },
+                    "containerMetadata": {
+                          "containers": {
+                                "drallion": {
+                                      "images": {
+                                            "android-provision": {
+                                                  "digest": "sha256:1ce77b2050586fa8fccbd8493834f4e307769b5056a04c01740a550b976b0026",
+                                                  "name": "android-provision",
+                                                  "repository": {
+                                                        "hostname": "us-docker.pkg.dev",
+                                                        "project": "cros-registry/test-services"
+                                                      },
+                                                  "tags": [
+                                                        "drallion-postsubmit.R116-15494.0.0-83301-8778854310834409473",
+                                                        "8778854310834409473"
+                                                      ]
+                                                },
+                                            "cros-dut": {
+                                                  "digest": "sha256:ba889202678b3acc050a56f193d2894e7c3dc70569780fca652819ce59535077",
+                                                  "name": "cros-dut",
+                                                  "repository": {
+                                                        "hostname": "us-docker.pkg.dev",
+                                                        "project": "cros-registry/test-services"
+                                                      },
+                                                  "tags": [
+                                                        "drallion-postsubmit.R116-15494.0.0-83301-8778854310834409473",
+                                                        "8778854310834409473"
+                                                      ]
+                                                },
+                                            "cros-fw-provision": {
+                                                  "digest": "sha256:43e2425c399ced4b212c07c59b244085d4e46664f9d18d136f33b9c6563b425a",
+                                                  "name": "cros-fw-provision",
+                                                  "repository": {
+                                                        "hostname": "us-docker.pkg.dev",
+                                                        "project": "cros-registry/test-services"
+                                                      },
+                                                  "tags": [
+                                                        "drallion-postsubmit.R116-15494.0.0-83301-8778854310834409473",
+                                                        "8778854310834409473"
+                                                      ]
+                                                },
+                                            "cros-provision": {
+                                                  "digest": "sha256:6b67e67fb4080745392b9ea0eaa658b1d85566467d69572db9219582dd96e5c1",
+                                                  "name": "cros-provision",
+                                                  "repository": {
+                                                        "hostname": "us-docker.pkg.dev",
+                                                        "project": "cros-registry/test-services"
+                                                      },
+                                                  "tags": [
+                                                        "drallion-postsubmit.R116-15494.0.0-83301-8778854310834409473",
+                                                        "8778854310834409473"
+                                                      ]
+                                                },
+                                            "cros-publish": {
+                                                  "digest": "sha256:14aab3c87ebf1801ce70e4148651ce7e47d82c00d7b9a2782fa167f0838224cb",
+                                                  "name": "cros-publish",
+                                                  "repository": {
+                                                        "hostname": "us-docker.pkg.dev",
+                                                        "project": "cros-registry/test-services"
+                                                      },
+                                                  "tags": [
+                                                        "drallion-postsubmit.R116-15494.0.0-83301-8778854310834409473",
+                                                        "8778854310834409473"
+                                                      ]
+                                                },
+                                            "cros-servod": {
+                                                  "digest": "sha256:ce9be207245a8bda82d1bfe79eebf1dc7a44a4406b0365e09390ddd5701ad60e",
+                                                  "name": "cros-servod",
+                                                  "repository": {
+                                                        "hostname": "us-docker.pkg.dev",
+                                                        "project": "cros-registry/test-services"
+                                                      },
+                                                  "tags": [
+                                                        "drallion-postsubmit.R116-15494.0.0-83301-8778854310834409473",
+                                                        "8778854310834409473"
+                                                      ]
+                                                },
+                                            "cros-test": {
+                                                  "digest": "sha256:e19e7f16e13ce8ee87de162a1ee478bde13e292a0c1abec767b0eb5ddcc2f214",
+                                                  "name": "cros-test",
+                                                  "repository": {
+                                                        "hostname": "us-docker.pkg.dev",
+                                                        "project": "cros-registry/test-services"
+                                                      },
+                                                  "tags": [
+                                                        "drallion-postsubmit.R116-15494.0.0-83301-8778854310834409473",
+                                                        "8778854310834409473"
+                                                      ]
+                                                },
+                                            "cros-test-finder": {
+                                                  "digest": "sha256:8f2a9ee7d2f594b1e56d92a4583ece8564231b4230706f0b5fb223a4c443e22e",
+                                                  "name": "cros-test-finder",
+                                                  "repository": {
+                                                        "hostname": "us-docker.pkg.dev",
+                                                        "project": "cros-registry/test-services"
+                                                      },
+                                                  "tags": [
+                                                        "drallion-postsubmit.R116-15494.0.0-83301-8778854310834409473",
+                                                        "8778854310834409473"
+                                                      ]
+                                                },
+                                            "pre-process": {
+                                                  "digest": "sha256:9904d60b4c490c06c34e888ade9895a548575c6a7e70837f61f3d5d14204d07f",
+                                                  "name": "pre-process",
+                                                  "repository": {
+                                                        "hostname": "us-docker.pkg.dev",
+                                                        "project": "cros-registry/test-services"
+                                                      },
+                                                  "tags": [
+                                                        "drallion-postsubmit.R116-15494.0.0-83301-8778854310834409473",
+                                                        "8778854310834409473"
+                                                      ]
+                                                },
+                                            "testplan": {
+                                                  "digest": "sha256:24eaddda55c38eea8b06cc1caa750f2aa93013ba98689952bb25d471c6b50ed7",
+                                                  "name": "testplan",
+                                                  "repository": {
+                                                        "hostname": "us-docker.pkg.dev",
+                                                        "project": "cros-registry/test-services"
+                                                      },
+                                                  "tags": [
+                                                        "drallion-postsubmit.R116-15494.0.0-83301-8778854310834409473",
+                                                        "8778854310834409473"
+                                                      ]
+                                                },
+                                            "vm-provision": {
+                                                  "digest": "sha256:7e7e2dcb3e32a632463f43693a64457685c2ac69e6afa0ebd180bbb9d6ed0271",
+                                                  "name": "vm-provision",
+                                                  "repository": {
+                                                        "hostname": "us-docker.pkg.dev",
+                                                        "project": "cros-registry/test-services"
+                                                      },
+                                                  "tags": [
+                                                        "drallion-postsubmit.R116-15494.0.0-83301-8778854310834409473",
+                                                        "8778854310834409473"
+                                                      ]
+                                                }
+                                          }
+                                    }
+                              }
+                        },
+                    "deadline": "2023-06-09T02:34:51.586924952Z",
+                    "defaultTestExecutionBehavior": "NON_CRITICAL",
+                    "parentBuildId": "8778837008447130209",
+                    "parentRequestUid": "TestPlanRuns/8778837008447130209/drallion-postsubmit.hw.cft-critical",
+                    "primaryDut": {
+                          "containerMetadataKey": "drallion",
+                          "dutModel": {
+                                "buildTarget": "drallion"
+                              },
+                          "provisionState": {
+                                "systemImage": {
+                                      "systemImagePath": {
+                                            "hostType": "GS",
+                                            "path": "gs://chromeos-image-archive/drallion-postsubmit/R116-15494.0.0-83301-8778854310834409473"
+                                          }
+                                    }
+                              }
+                        },
+                    "runViaTrv2": true,
+                    "stepsConfig": {
+                        },
+                    "testSuites": [
+                          {
+                                "name": "cft-critical",
+                                "testCaseIds": {
+                                      "testCaseIds": [
+                                            {
+                                                  "value": "tauto.tast.critical-chrome-shard-0"
+                                                }
+                                          ]
+                                    }
+                              }
+                        ]
+                  },
+              "common_config": {
+                    "cros_firmware_update_config": {
+                          "block_list": {
+                                "boards": [
+                                      "fizz-labstation",
+                                      "guado_labstation",
+                                      "brask-labstation",
+                                      "reven",
+                                      "rex",
+                                      "myst"
+                                    ],
+                                "models": [
+                                    ]
+                              },
+                          "enabled": true
+                        },
+                    "enable_trv2_config": {
+                          "allowed_boards": [
+                              ],
+                          "allowed_build_types": [
+                              ],
+                          "allowed_suites": [
+                              ]
+                        }
+                  },
+              "config": {
+                    "fetch_crashes_step": {
+                          "crash_server_report_url": "https://clients2.google.com/cr/report",
+                          "crash_server_view_url": "https://crash.corp.google.com"
+                        },
+                    "harness": {
+                          "autotest_dir": "/usr/local/autotest",
+                          "prejob_deadline_seconds": 3600
+                        },
+                    "output": {
+                          "log_data_gs_root": "gs://chromeos-test-logs/test-runner/prod"
+                        },
+                    "prejob_step": {
+                          "provision_dut_experiment": {
+                                "cros_version_allow_list": {
+                                      "prefixes": [
+                                            ""
+                                          ]
+                                    },
+                                "enabled": true
+                              }
+                        },
+                    "result_flow_pubsub": {
+                          "project": "chromeos-test-platform-data",
+                          "topic": "result_flow_topic_test_runner"
+                        }
+                  },
+              "recipe": "test_platform/test_runner"
+            },
+          "experimental": true,
+          "experiments": [
+            "chromeos.build_cq.async_unit_tests",
+            "chromeos.build_cq.upload_prebuilts",
+            "chromeos.build_plan.add_chrome_pupr_builders",
+            "chromeos.cros_infra_config.honor_gitiles_commit_ref",
+            "chromeos.cros_infra_config.release_tot_builds_snapshot",
+            "chromeos.cros_infra_config.suite_execution_limited",
+            "chromeos.cros_infra_config.use_result_publishing_limit",
+            "chromeos.cros_infra_config.vmlab.launch",
+            "chromeos.cros_source.git_cherry_pick",
+            "chromeos.cros_source.make_manifest_changes_active",
+            "chromeos.orch_menu.get_testable_collect_strategy",
+            "chromeos.skylab.direct_tast_testing",
+            "chromeos.src_state.workspace_in_cleanup",
+            "chromeos.sysroot_util.chrome_cache",
+            "chromeos.sysroot_util.chrome_cache_purge",
+            "luci.buildbucket.agent.cipd_installation",
+            "luci.buildbucket.agent.start_build",
+            "luci.buildbucket.backend_go",
+            "luci.buildbucket.bbagent_getbuild",
+            "luci.buildbucket.bq_exporter_go",
+            "luci.buildbucket.parent_tracking",
+            "luci.buildbucket.use_bbagent",
+            "luci.recipes.use_python3"
+          ]
+        },
+        "infra": {
+          "buildbucket": {
+            "requested_dimensions": [
+              {
+                "key": "label-board",
+                "value": "drallion"
+              },
+              {
+                "key": "label-servo_state",
+                "value": "WORKING"
+              },
+              {
+                "key": "label-pool",
+                "value": "DUT_POOL_QUOTA"
+              },
+              {
+                "key": "provisionable-cros-version",
+                "value": "drallion-postsubmit/R116-15494.0.0-83301-8778854310834409473",
+                "expiration": "60s"
+              }
+            ],
+            "experiment_reasons": {
+              "chromeos.build_cq.async_unit_tests": "EXPERIMENT_REASON_REQUESTED",
+              "chromeos.build_cq.upload_prebuilts": "EXPERIMENT_REASON_REQUESTED",
+              "chromeos.build_plan.add_chrome_pupr_builders": "EXPERIMENT_REASON_REQUESTED",
+              "chromeos.cros_infra_config.honor_gitiles_commit_ref": "EXPERIMENT_REASON_REQUESTED",
+              "chromeos.cros_infra_config.release_tot_builds_snapshot": "EXPERIMENT_REASON_REQUESTED",
+              "chromeos.cros_infra_config.suite_execution_limited": "EXPERIMENT_REASON_REQUESTED",
+              "chromeos.cros_infra_config.use_result_publishing_limit": "EXPERIMENT_REASON_BUILDER_CONFIG",
+              "chromeos.cros_infra_config.use_test_execution_limit": "EXPERIMENT_REASON_BUILDER_CONFIG",
+              "chromeos.cros_infra_config.vmlab.launch": "EXPERIMENT_REASON_REQUESTED",
+              "chromeos.cros_source.git_cherry_pick": "EXPERIMENT_REASON_REQUESTED",
+              "chromeos.cros_source.make_manifest_changes_active": "EXPERIMENT_REASON_REQUESTED",
+              "chromeos.orch_menu.get_testable_collect_strategy": "EXPERIMENT_REASON_REQUESTED",
+              "chromeos.skylab.direct_tast_testing": "EXPERIMENT_REASON_REQUESTED",
+              "chromeos.src_state.workspace_in_cleanup": "EXPERIMENT_REASON_REQUESTED",
+              "chromeos.sysroot_util.chrome_cache": "EXPERIMENT_REASON_REQUESTED",
+              "chromeos.sysroot_util.chrome_cache_purge": "EXPERIMENT_REASON_REQUESTED",
+              "luci.buildbucket.agent.cipd_installation": "EXPERIMENT_REASON_REQUESTED",
+              "luci.buildbucket.agent.start_build": "EXPERIMENT_REASON_REQUESTED",
+              "luci.buildbucket.backend_go": "EXPERIMENT_REASON_REQUESTED",
+              "luci.buildbucket.bbagent_getbuild": "EXPERIMENT_REASON_REQUESTED",
+              "luci.buildbucket.bq_exporter_go": "EXPERIMENT_REASON_REQUESTED",
+              "luci.buildbucket.canary_software": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+              "luci.buildbucket.parent_tracking": "EXPERIMENT_REASON_REQUESTED",
+              "luci.buildbucket.use_bbagent": "EXPERIMENT_REASON_BUILDER_CONFIG",
+              "luci.buildbucket.use_bbagent_race": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+              "luci.non_production": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+              "luci.recipes.use_python3": "EXPERIMENT_REASON_REQUESTED"
+            },
+            "agent": {
+              "input": {
+                "data": {
+                  "bbagent_utility_packages": {
+                    "cipd": {
+                      "specs": [
+                        {
+                          "package": "infra/tools/luci/cas/${platform}",
+                          "version": "git_revision:fe9985447e6b95f4907774f05e9774f031700775"
+                        }
+                      ]
+                    },
+                    "on_path": [
+                      "bbagent_utility_packages",
+                      "bbagent_utility_packages/bin"
+                    ]
+                  },
+                  "cipd_bin_packages": {
+                    "cipd": {
+                      "specs": [
+                        {
+                          "package": "infra/3pp/tools/git/${platform}",
+                          "version": "version:2@2.39.1.chromium.11"
+                        },
+                        {
+                          "package": "infra/tools/git/${platform}",
+                          "version": "git_revision:88e27d7595b414962844c6a0eb547a8f15f42e49"
+                        },
+                        {
+                          "package": "infra/tools/luci/git-credential-luci/${platform}",
+                          "version": "git_revision:fe9985447e6b95f4907774f05e9774f031700775"
+                        },
+                        {
+                          "package": "infra/tools/luci/docker-credential-luci/${platform}",
+                          "version": "git_revision:fe9985447e6b95f4907774f05e9774f031700775"
+                        },
+                        {
+                          "package": "infra/tools/luci/vpython3/${platform}",
+                          "version": "git_revision:3d6ee7542a04be92a48ff1c5dc28cb3c5c15dd00"
+                        },
+                        {
+                          "package": "infra/tools/luci/lucicfg/${platform}",
+                          "version": "git_revision:b9abef1757f353159607f840cc5325b0397aa73f"
+                        },
+                        {
+                          "package": "infra/tools/luci-auth/${platform}",
+                          "version": "git_revision:fe9985447e6b95f4907774f05e9774f031700775"
+                        },
+                        {
+                          "package": "infra/tools/bb/${platform}",
+                          "version": "git_revision:d791252214c1c2c6b5fbdd773499781622a82529"
+                        },
+                        {
+                          "package": "infra/tools/cloudtail/${platform}",
+                          "version": "git_revision:fe9985447e6b95f4907774f05e9774f031700775"
+                        },
+                        {
+                          "package": "infra/tools/prpc/${platform}",
+                          "version": "git_revision:fe9985447e6b95f4907774f05e9774f031700775"
+                        },
+                        {
+                          "package": "infra/tools/rdb/${platform}",
+                          "version": "git_revision:5111dcfc7b559e41a5256d3e7b04542eab70cb55"
+                        },
+                        {
+                          "package": "infra/tools/luci/led/${platform}",
+                          "version": "git_revision:5996f38bcf1d53582b3c62711271dc92782ce43d"
+                        }
+                      ]
+                    },
+                    "on_path": [
+                      "cipd_bin_packages",
+                      "cipd_bin_packages/bin"
+                    ]
+                  },
+                  "cipd_bin_packages/cpython3": {
+                    "cipd": {
+                      "specs": [
+                        {
+                          "package": "infra/3pp/tools/cpython3/${platform}",
+                          "version": "version:2@3.8.10.chromium.26"
+                        }
+                      ]
+                    },
+                    "on_path": [
+                      "cipd_bin_packages/cpython3",
+                      "cipd_bin_packages/cpython3/bin"
+                    ]
+                  },
+                  "kitchen-checkout": {
+                    "cipd": {
+                      "specs": [
+                        {
+                          "package": "infra/recipe_bundles/chromium.googlesource.com/chromiumos/infra/recipes",
+                          "version": "ctp-prod"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "source": {
+                "cipd": {
+                  "package": "infra/tools/luci/bbagent/${platform}",
+                  "version": "git_revision:2ea4dbd05db42bc8ca91781f17a41fd80cb08721"
+                }
+              },
+              "purposes": {
+                "bbagent_utility_packages": "PURPOSE_BBAGENT_UTILITY",
+                "kitchen-checkout": "PURPOSE_EXE_PAYLOAD"
+              }
+            },
+            "known_public_gerrit_hosts": [
+              "android.googlesource.com",
+              "aomedia.googlesource.com",
+              "boringssl.googlesource.com",
+              "chromium.googlesource.com",
+              "dart.googlesource.com",
+              "dawn.googlesource.com",
+              "fuchsia.googlesource.com",
+              "gn.googlesource.com",
+              "go.googlesource.com",
+              "llvm.googlesource.com",
+              "pdfium.googlesource.com",
+              "quiche.googlesource.com",
+              "skia.googlesource.com",
+              "swiftshader.googlesource.com",
+              "webrtc.googlesource.com"
+            ]
+          },
+          "swarming": {
+            "hostname": "chromeos-swarming.appspot.com",
+            "parent_run_id": "62b4e40e231fa811",
+            "task_service_account": "chromeos-test-infra-prod@chromeos-bot.iam.gserviceaccount.com",
+            "priority": 40,
+            "task_dimensions": [
+              {
+                "key": "dut_state",
+                "value": "ready"
+              },
+              {
+                "key": "label-board",
+                "value": "drallion"
+              },
+              {
+                "key": "label-pool",
+                "value": "DUT_POOL_QUOTA"
+              },
+              {
+                "key": "label-servo_state",
+                "value": "WORKING"
+              },
+              {
+                "key": "pool",
+                "value": "ChromeOSSkylab"
+              },
+              {
+                "key": "provisionable-cros-version",
+                "value": "drallion-postsubmit/R116-15494.0.0-83301-8778854310834409473",
+                "expiration": "60s"
+              }
+            ],
+            "bot_dimensions": [
+              {
+                "key": "bot_config",
+                "value": "skylab.py"
+              },
+              {
+                "key": "drone",
+                "value": "skylab-drone-deployment-cftstaging-679479dc49-mxpls"
+              },
+              {
+                "key": "drone_image",
+                "value": "gcr.io/chromeos-drone-images/drone:20230406T201350-anhdle-docker"
+              },
+              {
+                "key": "drone_server",
+                "value": "chromeos6-row21-rack15-drone8"
+              },
+              {
+                "key": "dut_id",
+                "value": "C266680"
+              },
+              {
+                "key": "dut_name",
+                "value": "chromeos6-row6-rack17-host20"
+              },
+              {
+                "key": "dut_state",
+                "value": "ready"
+              },
+              {
+                "key": "hwid",
+                "value": "DRALLION-FXEL C5B-A3B-M5C-A2A-Y4A-A7K"
+              },
+              {
+                "key": "id",
+                "value": "crossk-chromeos6-row6-rack17-host20"
+              },
+              {
+                "key": "label-arc",
+                "value": "True"
+              },
+              {
+                "key": "label-bluetooth",
+                "value": "True"
+              },
+              {
+                "key": "label-bluetooth_state",
+                "value": "NORMAL"
+              },
+              {
+                "key": "label-board",
+                "value": "drallion"
+              },
+              {
+                "key": "label-cbx",
+                "value": "False"
+              },
+              {
+                "key": "label-cellular_modem_state",
+                "value": "NOT_DETECTED"
+              },
+              {
+                "key": "label-cr50_phase",
+                "value": "CR50_PHASE_PVT"
+              },
+              {
+                "key": "label-cr50_ro_keyid",
+                "value": "prod"
+              },
+              {
+                "key": "label-cts_abi",
+                "value": "CTS_ABI_X86"
+              },
+              {
+                "key": "label-cts_cpu",
+                "value": "CTS_CPU_X86"
+              },
+              {
+                "key": "label-device-stable",
+                "value": "True"
+              },
+              {
+                "key": "label-hwid_sku",
+                "value": "drallion_IntelR_CoreTM_i3_10110U_CPU_2_10GHz_8GB"
+              },
+              {
+                "key": "label-internal_display",
+                "value": "True"
+              },
+              {
+                "key": "label-model",
+                "value": "drallion"
+              },
+              {
+                "key": "label-os_type",
+                "value": "OS_TYPE_CROS"
+              },
+              {
+                "key": "label-phase",
+                "value": "PHASE_PVT"
+              },
+              {
+                "key": "label-platform",
+                "value": "drallion"
+              },
+              {
+                "key": "label-pool",
+                "value": "DUT_POOL_QUOTA"
+              },
+              {
+                "key": "label-power",
+                "value": "battery"
+              },
+              {
+                "key": "label-servo",
+                "value": "True"
+              },
+              {
+                "key": "label-servo_component",
+                "value": "servo_micro"
+              },
+              {
+                "key": "label-servo_component",
+                "value": "servo_v4"
+              },
+              {
+                "key": "label-servo_state",
+                "value": "WORKING"
+              },
+              {
+                "key": "label-servo_usb_state",
+                "value": "NORMAL"
+              },
+              {
+                "key": "label-sku",
+                "value": "4"
+              },
+              {
+                "key": "label-storage",
+                "value": "nvme"
+              },
+              {
+                "key": "label-touchpad",
+                "value": "True"
+              },
+              {
+                "key": "label-variant",
+                "value": "drallion"
+              },
+              {
+                "key": "label-video_acceleration",
+                "value": "VIDEO_ACCELERATION_ENC_H264"
+              },
+              {
+                "key": "label-video_acceleration",
+                "value": "VIDEO_ACCELERATION_ENC_MJPG"
+              },
+              {
+                "key": "label-video_acceleration",
+                "value": "VIDEO_ACCELERATION_ENC_VP8"
+              },
+              {
+                "key": "label-video_acceleration",
+                "value": "VIDEO_ACCELERATION_H264"
+              },
+              {
+                "key": "label-video_acceleration",
+                "value": "VIDEO_ACCELERATION_MJPG"
+              },
+              {
+                "key": "label-video_acceleration",
+                "value": "VIDEO_ACCELERATION_VP8"
+              },
+              {
+                "key": "label-video_acceleration",
+                "value": "VIDEO_ACCELERATION_VP9"
+              },
+              {
+                "key": "label-video_acceleration",
+                "value": "VIDEO_ACCELERATION_VP9_2"
+              },
+              {
+                "key": "label-wifi_chip",
+                "value": "INTEL_HRP2_AX201"
+              },
+              {
+                "key": "label-wifi_state",
+                "value": "NORMAL"
+              },
+              {
+                "key": "logical_zone",
+                "value": "LOGICAL_ZONE_UNSPECIFIED"
+              },
+              {
+                "key": "pool",
+                "value": "ChromeOSSkylab"
+              },
+              {
+                "key": "provisionable-cros-version",
+                "value": "drallion-release/R115-15474.16.0"
+              },
+              {
+                "key": "serial_number",
+                "value": "66VZG53"
+              },
+              {
+                "key": "server_version",
+                "value": "7208-5a6864c"
+              },
+              {
+                "key": "ufs_zone",
+                "value": "ZONE_CHROMEOS6"
+              }
+            ],
+            "caches": [
+              {
+                "name": "builder",
+                "path": "builder"
+              },
+              {
+                "name": "git",
+                "path": "git"
+              },
+              {
+                "name": "goma_v2",
+                "path": "goma"
+              },
+              {
+                "name": "vpython",
+                "path": "vpython",
+                "env_var": "VPYTHON_VIRTUALENV_ROOT"
+              }
+            ]
+          },
+          "logdog": {
+            "hostname": "logs.chromium.org",
+            "project": "chromeos"
+          },
+          "resultdb": {
+            "hostname": "results.api.cr.dev",
+            "invocation": "invocations/build-8778836940593462833",
+            "enable": true,
+            "bq_exports": [
+              {
+                "project": "cros-test-analytics",
+                "dataset": "resultdb",
+                "table": "detached_test_results",
+                "test_results": {
+
+                }
+              }
+            ]
+          },
+          "bbagent": {
+            "payload_path": "kitchen-checkout",
+            "cache_dir": "cache"
+          }
+        },
+        "exe": {
+          "cipd_package": "infra/recipe_bundles/chromium.googlesource.com/chromiumos/infra/recipes",
+          "cipd_version": "ctp-prod",
+          "cmd": [
+            "luciexe"
+          ]
+        },
+        "scheduling_timeout": "86400s",
+        "execution_timeout": "57600s",
+        "grace_period": "30s"
+      }
+    },
+    "env_prefixes": [
+      {
+        "key": "VPYTHON_VIRTUALENV_ROOT",
+        "values": [
+          "cache/vpython"
+        ]
+      }
+    ],
+    "bot_ping_tolerance": "0s",
+    "containment": {
+
+    },
+    "name": "led: get-build 8778836940593462833",
+    "final_build_proto_path": "build.proto.json"
+  }
+}
