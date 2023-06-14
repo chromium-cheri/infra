@@ -182,6 +182,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "39151135_de709d19",
+        "filename": "go/src/infra/cros/recovery/config/config_human_motion_robot.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2023-06-14T07:07:37Z",
+      "side": 1,
+      "message": "Garry, thanks for the comment! Made the `set_hmr_state` with combination of `ExecExtraArgs`. Hope less file change is needed when there is new states need to be set!",
+      "parentUuid": "af72514b_409bbe66",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 20
+      },
+      "revId": "c5525e8846a32a1685c10641b5e8ec39e7c2c123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "613ed71b_97547fdb",
         "filename": "go/src/infra/cros/recovery/recovery_test.go",
         "patchSetId": 1
