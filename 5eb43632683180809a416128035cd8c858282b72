@@ -251,6 +251,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74529bdf_ec343c16",
+        "filename": "go/src/infra/build/siso/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-14T01:09:41Z",
+      "side": 1,
+      "message": "I was suggesting to add your documents to the experiments.go as comments so that we don\u0027t need to update two places, when we change experiment flags.",
+      "parentUuid": "ef7a5c8d_72b16550",
+      "range": {
+        "startLine": 145,
+        "startChar": 30,
+        "endLine": 145,
+        "endChar": 41
+      },
+      "revId": "5eb43632683180809a416128035cd8c858282b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e934338_8c94c306",
@@ -328,6 +352,30 @@
       "side": 1,
       "message": "Technically yes. However, I couldn\u0027t find any way how to let the `subcommands` library print command-specific EnvVars. Also, I think it\u0027s easier for users to discover these if `siso help` prints them globally.",
       "parentUuid": "19457d75_5de96a41",
+      "range": {
+        "startLine": 59,
+        "startChar": 3,
+        "endLine": 70,
+        "endChar": 0
+      },
+      "revId": "5eb43632683180809a416128035cd8c858282b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2260570b_5756c133",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-14T01:09:41Z",
+      "side": 1,
+      "message": "I see.",
+      "parentUuid": "d2448ad6_c59b624f",
       "range": {
         "startLine": 59,
         "startChar": 3,
