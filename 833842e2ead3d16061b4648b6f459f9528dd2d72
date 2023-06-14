@@ -71,6 +71,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3dd1dd76_f7f270ac",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 18
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-06-14T15:07:40Z",
+      "side": 1,
+      "message": "What do you mean inside the function? 0.0 I\u0027m using a get map.get function here and that might return undefined.",
+      "parentUuid": "1fb0c187_410a49da",
+      "revId": "833842e2ead3d16061b4648b6f459f9528dd2d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e1828381_99c1692b",
         "filename": "go/src/infra/appengine/test-resources/frontend/src/setupProxy.js",
         "patchSetId": 18
