@@ -22,6 +22,30 @@
       },
       "revId": "104b9e992e9ff34a3313309e75d0a4e69677b848",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31a4c942_786c69f2",
+        "filename": "go/src/infra/tools/result_adapter/go.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-14T03:19:09Z",
+      "side": 1,
+      "message": "Should it be here, or one level up? e.g. whatever consumes the result of `id()` in result_adapter? Presumably we should normalize the same way regardless of test result source.",
+      "parentUuid": "f72a3ec2_25beaa3b",
+      "range": {
+        "startLine": 171,
+        "startChar": 44,
+        "endLine": 171,
+        "endChar": 48
+      },
+      "revId": "104b9e992e9ff34a3313309e75d0a4e69677b848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
