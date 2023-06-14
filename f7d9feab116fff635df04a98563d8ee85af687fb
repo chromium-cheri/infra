@@ -314,6 +314,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc138e31_02eb7b74",
+        "filename": "go/src/infra/libs/cipkg_new/base/actions/url.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-14T07:37:29Z",
+      "side": 1,
+      "message": "Yes Go will do all correct things. Roots are from common places hard coded in Go\u0027s stdlib -_- (https://go.dev/src/crypto/x509/root_linux.go).\nAnd we\u0027d better relying on hash check.",
+      "parentUuid": "8570122e_265fb05e",
+      "range": {
+        "startLine": 40,
+        "startChar": 33,
+        "endLine": 40,
+        "endChar": 35
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1864c566_20998adf",
@@ -344,6 +368,24 @@
       "writtenOn": "2023-06-12T17:36:11Z",
       "side": 1,
       "message": "does the execution engine automatically clean up error\u0027d executions? will need ability to clean up crashes, too (So, hopefully there is something like a \".seal\" file which is touched after all error checking and verifications happen)",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21c8561b_c791150c",
+        "filename": "go/src/infra/libs/cipkg_new/base/actions/url.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-14T07:37:29Z",
+      "side": 1,
+      "message": "It\u0027s part of the package management process. Package has a completion stamp and all uncompleted packages will be cleaned up.",
+      "parentUuid": "99caea29_84fd0292",
       "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1019,6 +1061,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b3afb359_6aee8c62",
+        "filename": "go/src/infra/libs/cipkg_new/base/generators/import.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-14T07:37:29Z",
+      "side": 1,
+      "message": "It\u0027s a workaround for e.g. xcode. Another use case is bash utilities because we haven\u0027t included those as part of our system.\n\nEventually those can all be built/downloaded inside the system. Though that means we have another layer (swarming/buildbucket/this) providing similar set of tools.",
+      "parentUuid": "3af51b5c_b1d4b88c",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "13d63474_80feec54",
         "filename": "go/src/infra/libs/cipkg_new/base/generators/platform.go",
         "patchSetId": 20
@@ -1053,6 +1113,30 @@
       "writtenOn": "2023-06-13T00:08:31Z",
       "side": 1,
       "message": "oof, this could be a huge amount of stuff 😞\n\nI think we will need to really crank down this in a future iteration. Stuff like the compiler toolchain, bash, python(?), etc. leaking through the Derivation boundary is icky.",
+      "range": {
+        "startLine": 23,
+        "startChar": 40,
+        "endLine": 23,
+        "endChar": 46
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "328cedb9_f39e0e98",
+        "filename": "go/src/infra/libs/cipkg_new/base/generators/platform.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-14T07:37:29Z",
+      "side": 1,
+      "message": "Yes. Ideally this shouldn\u0027t be used, but it serves a function during the transition.",
+      "parentUuid": "8894f6aa_f0a9f82a",
       "range": {
         "startLine": 23,
         "startChar": 40,
@@ -1417,6 +1501,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cd4bed2_e4f09fa4",
+        "filename": "go/src/infra/libs/cipkg_new/core/action.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-14T07:37:29Z",
+      "side": 1,
+      "message": "Clarified in comment.",
+      "parentUuid": "7ba923e7_83452876",
+      "range": {
+        "startLine": 19,
+        "startChar": 7,
+        "endLine": 19,
+        "endChar": 45
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e193c4bc_f56036a3",
@@ -1430,6 +1538,24 @@
       "writtenOn": "2023-06-08T03:52:25Z",
       "side": 1,
       "message": "general nit: imo we will want to put comments on basically every field here",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9e5bc97_97dafa05",
+        "filename": "go/src/infra/libs/cipkg_new/core/action.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-14T07:37:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e193c4bc_f56036a3",
       "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1492,6 +1618,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "759f0cac_de4c00cd",
+        "filename": "go/src/infra/libs/cipkg_new/core/action.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-14T07:37:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "342eb459_945657c7",
+      "range": {
+        "startLine": 34,
+        "startChar": 64,
+        "endLine": 34,
+        "endChar": 69
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f4c52e5_b436f1d4",
@@ -1539,6 +1689,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bec20fa2_7034da22",
+        "filename": "go/src/infra/libs/cipkg_new/core/action.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-14T07:37:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "82b47aae_5e815693",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 12
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31f43564_d8ea4275",
@@ -1552,6 +1726,24 @@
       "writtenOn": "2023-06-08T03:52:25Z",
       "side": 1,
       "message": "nit: imo, these could go outside Action (possibly even in separate files)",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f057de1_c66f02ed",
+        "filename": "go/src/infra/libs/cipkg_new/core/action.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-14T07:37:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31f43564_d8ea4275",
       "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1579,6 +1771,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52afc845_ff92f0a3",
+        "filename": "go/src/infra/libs/cipkg_new/core/action.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-14T07:37:29Z",
+      "side": 1,
+      "message": "http \u0026 https. Done.",
+      "parentUuid": "a337a72b_8204a741",
+      "range": {
+        "startLine": 57,
+        "startChar": 11,
+        "endLine": 57,
+        "endChar": 14
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54a9ce0f_e8ef6753",
@@ -1592,6 +1808,24 @@
       "writtenOn": "2023-06-08T03:52:25Z",
       "side": 1,
       "message": "nit: would consider enum",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dc19592_4a298e2c",
+        "filename": "go/src/infra/libs/cipkg_new/core/action.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-14T07:37:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54a9ce0f_e8ef6753",
       "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1613,6 +1847,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "133b712b_35343d2e",
+        "filename": "go/src/infra/libs/cipkg_new/core/action.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-14T07:37:29Z",
+      "side": 1,
+      "message": "Sounds good with moving all specs outside the Action.\nAdded a todo for future me :)",
+      "parentUuid": "1a987fcb_ad5e7a11",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d315672_a6cbbc97",
@@ -1626,6 +1878,24 @@
       "writtenOn": "2023-06-08T03:52:25Z",
       "side": 1,
       "message": "I would definitely document that this is exporting just the CIPD package contents, but not any cipd tracking metadata.",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "666c0b88_79ba229d",
+        "filename": "go/src/infra/libs/cipkg_new/core/action.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-14T07:37:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d315672_a6cbbc97",
       "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1647,6 +1917,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "566c3069_893b260a",
+        "filename": "go/src/infra/libs/cipkg_new/core/derivation.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-14T07:37:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7a3b108_e9b856ec",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64fb3ba5_76232d39",
@@ -1660,6 +1948,30 @@
       "writtenOn": "2023-06-08T03:52:25Z",
       "side": 1,
       "message": "s/instead/exclusively\n\n`... fixed_output exclusively (i.e. no other Derivation fields will be considered when calculating the Derivation ID).`\n\nor something like this",
+      "range": {
+        "startLine": 39,
+        "startChar": 37,
+        "endLine": 39,
+        "endChar": 44
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a32704f_5a38dcc4",
+        "filename": "go/src/infra/libs/cipkg_new/core/derivation.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-14T07:37:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64fb3ba5_76232d39",
       "range": {
         "startLine": 39,
         "startChar": 37,
@@ -1833,6 +2145,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb95465b_ef0e7b76",
+        "filename": "go/src/infra/libs/cipkg_new/core/proto_hash.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-14T07:37:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ae2c750_1fec9e00",
+      "range": {
+        "startLine": 22,
+        "startChar": 34,
+        "endLine": 22,
+        "endChar": 36
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c15bde0c_701e6826",
@@ -1846,6 +2182,24 @@
       "writtenOn": "2023-06-08T03:52:25Z",
       "side": 1,
       "message": "I would consider moving this to https://pkg.go.dev/go.chromium.org/luci/common/proto e.g. https://pkg.go.dev/go.chromium.org/luci/common/proto/hash\n\n(would make it easier to think about tests, too)",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01150cca_85953d6a",
+        "filename": "go/src/infra/libs/cipkg_new/core/proto_hash.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-14T07:37:29Z",
+      "side": 1,
+      "message": "Added todo.",
+      "parentUuid": "c15bde0c_701e6826",
       "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
