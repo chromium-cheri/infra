@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23bea1f0_44187956",
+        "filename": "go/src/infra/build/siso/subcmd/fscmd/fscmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-14T06:11:49Z",
+      "side": 1,
+      "message": "Oh, I didn\u0027t know that maruel/subcommands support nested commands.",
+      "revId": "a1d95af63c14cb322525ec20ac299de5b1fa925d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f87f03b_8edd24e5",
+        "filename": "go/src/infra/build/siso/subcmd/fscmd/fscmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-14T06:11:49Z",
+      "side": 1,
+      "message": "Or shall we add Advanced: true to this subcommand?\nI think most users don\u0027t need this tool.",
+      "revId": "a1d95af63c14cb322525ec20ac299de5b1fa925d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d24e1d41_11efb821",
+        "filename": "go/src/infra/build/siso/subcmd/fscmd/import.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-14T06:11:49Z",
+      "side": 1,
+      "message": "Just curious. When would we want to import fs state?",
+      "revId": "a1d95af63c14cb322525ec20ac299de5b1fa925d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
