@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb1ea853_a152e9f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-06-14T21:40:35Z",
+      "side": 1,
+      "message": "I want the formatting to break builds if there are issues.\n\nPretty sure that changing this will result in `step` failing if `make format` breaks.",
+      "revId": "48529c3db5e0a5a55b8820a969d9cca43b2d99e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
