@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a83522fd_3605aa45",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-14T06:42:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5034deb3_ff7957aa",
+      "range": {
+        "startLine": 11,
+        "startChar": 17,
+        "endLine": 11,
+        "endChar": 21
+      },
+      "revId": "a1d95af63c14cb322525ec20ac299de5b1fa925d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "23bea1f0_44187956",
         "filename": "go/src/infra/build/siso/subcmd/fscmd/fscmd.go",
         "patchSetId": 1
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c629908_68299cae",
+        "filename": "go/src/infra/build/siso/subcmd/fscmd/fscmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-14T06:42:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f87f03b_8edd24e5",
+      "revId": "a1d95af63c14cb322525ec20ac299de5b1fa925d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d24e1d41_11efb821",
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e1a17cb_458fd9a2",
+        "filename": "go/src/infra/build/siso/subcmd/fscmd/import.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-14T06:42:45Z",
+      "side": 1,
+      "message": "add/modify/delete some file entries?\nreally advanced usage, though.",
+      "parentUuid": "d24e1d41_11efb821",
+      "revId": "a1d95af63c14cb322525ec20ac299de5b1fa925d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcbab72a_342974b5",
@@ -88,6 +148,30 @@
       "writtenOn": "2023-06-14T06:33:57Z",
       "side": 1,
       "message": "err?",
+      "range": {
+        "startLine": 77,
+        "startChar": 63,
+        "endLine": 77,
+        "endChar": 65
+      },
+      "revId": "a1d95af63c14cb322525ec20ac299de5b1fa925d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20564153_344b149e",
+        "filename": "go/src/infra/build/siso/subcmd/fscmd/import.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-14T06:42:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcbab72a_342974b5",
       "range": {
         "startLine": 77,
         "startChar": 63,
