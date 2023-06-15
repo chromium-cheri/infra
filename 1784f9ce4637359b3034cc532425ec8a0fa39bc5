@@ -1,0 +1,310 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69c6293a_525940b3",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-15T19:28:20Z",
+      "side": 1,
+      "message": "RegistrationsUpdate checked in asset\u0027s realm",
+      "revId": "1784f9ce4637359b3034cc532425ec8a0fa39bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78233840_38e5fabf",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-15T19:28:20Z",
+      "side": 1,
+      "message": "RegistrationsDelete checked in realm of corresponding asset",
+      "revId": "1784f9ce4637359b3034cc532425ec8a0fa39bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3586a336_6531f290",
+        "filename": "go/src/infra/unifiedfleet/app/controller/drac.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-15T19:28:20Z",
+      "side": 1,
+      "message": "RegistrationsUpdate checked in machines\u0027 realm",
+      "revId": "1784f9ce4637359b3034cc532425ec8a0fa39bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2092b0c2_394ecd39",
+        "filename": "go/src/infra/unifiedfleet/app/controller/drac.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-15T19:28:20Z",
+      "side": 1,
+      "message": "RegistrationsUpdate checked in machines\u0027 realm",
+      "revId": "1784f9ce4637359b3034cc532425ec8a0fa39bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de8b691a_79a42482",
+        "filename": "go/src/infra/unifiedfleet/app/controller/drac.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-15T19:28:20Z",
+      "side": 1,
+      "message": "RegistrationsDelete called in realm of machine",
+      "revId": "1784f9ce4637359b3034cc532425ec8a0fa39bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a335918_521c875b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-15T19:28:20Z",
+      "side": 1,
+      "message": "InventoriesUpdate checked in realm of machine",
+      "revId": "1784f9ce4637359b3034cc532425ec8a0fa39bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1da13506_40201250",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-15T19:28:20Z",
+      "side": 1,
+      "message": "RegistrationsUpdate checked in realm of machine",
+      "revId": "1784f9ce4637359b3034cc532425ec8a0fa39bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84e9b77a_70d26fa5",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-15T19:28:20Z",
+      "side": 1,
+      "message": "RegistrationsDelete checked in realm of machine",
+      "revId": "1784f9ce4637359b3034cc532425ec8a0fa39bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e61f04b_959ed37a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-15T19:28:20Z",
+      "side": 1,
+      "message": "RegistrationsDelete checked in realm of machine",
+      "revId": "1784f9ce4637359b3034cc532425ec8a0fa39bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d76ad375_76f83337",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-15T19:28:20Z",
+      "side": 1,
+      "message": "RegistrationsUpdate checked in realm of machine",
+      "revId": "1784f9ce4637359b3034cc532425ec8a0fa39bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec3e2130_526a79e6",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1087,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-15T19:28:20Z",
+      "side": 1,
+      "message": "Not directly exposed to user, but used in `nic.go`, `drac.go`\n\nRegistrationsUpdate checked in realm of machine in `nic.go`\n\n3 use cases all checked realms in `drac.go`",
+      "revId": "1784f9ce4637359b3034cc532425ec8a0fa39bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2e6ea60_e02947ea",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1725,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-15T19:28:20Z",
+      "side": 1,
+      "message": "permission checked below",
+      "revId": "1784f9ce4637359b3034cc532425ec8a0fa39bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aac0654_578ea763",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2035,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-15T19:28:20Z",
+      "side": 1,
+      "message": "InventoriesDelete, InventoriesCreate checked in realm of machine",
+      "revId": "1784f9ce4637359b3034cc532425ec8a0fa39bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d409684a_0838a336",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-15T19:28:20Z",
+      "side": 1,
+      "message": "RegistrationCreate checked",
+      "revId": "1784f9ce4637359b3034cc532425ec8a0fa39bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8e5b07e_689dcc57",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-15T19:28:20Z",
+      "side": 1,
+      "message": "RegistrationsDelete checked in realm of machine",
+      "revId": "1784f9ce4637359b3034cc532425ec8a0fa39bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b543959_335e26a5",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-15T19:28:20Z",
+      "side": 1,
+      "message": "RegistrationsUpdate checked in realm of machine",
+      "revId": "1784f9ce4637359b3034cc532425ec8a0fa39bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cba98f3_b1d31357",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-15T19:28:20Z",
+      "side": 1,
+      "message": "RegistrationsUpdate checked in realm of machine",
+      "revId": "1784f9ce4637359b3034cc532425ec8a0fa39bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "908c2add_950c54b7",
+        "filename": "go/src/infra/unifiedfleet/app/controller/vm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-15T19:28:20Z",
+      "side": 1,
+      "message": "everywhere this is used, we make a realm check",
+      "revId": "1784f9ce4637359b3034cc532425ec8a0fa39bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

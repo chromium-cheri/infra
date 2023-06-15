@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "940e61e5_a6e2dce5",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-15T19:28:20Z",
+      "side": 1,
+      "message": "not exposed to humans. code can probably deleted since its related to importing",
+      "revId": "1cc23ceeaf740814e8caa84b70984fa0b30a7471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0bba7f9_677d8c38",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-15T19:28:20Z",
+      "side": 1,
+      "message": "not exposed to humans. code can probably deleted since its related to importing",
+      "revId": "1cc23ceeaf740814e8caa84b70984fa0b30a7471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55699ce3_c2d43254",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1341,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-15T19:28:20Z",
+      "side": 1,
+      "message": "inventoriesupdate checked",
+      "revId": "1cc23ceeaf740814e8caa84b70984fa0b30a7471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d950eeca_c13bcce7",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1427,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-15T19:28:20Z",
+      "side": 1,
+      "message": "inventoriesupdate checked",
+      "revId": "1cc23ceeaf740814e8caa84b70984fa0b30a7471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ebc9366_5c0cfcea",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1592,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-15T19:28:20Z",
+      "side": 1,
+      "message": "delete checked",
+      "revId": "1cc23ceeaf740814e8caa84b70984fa0b30a7471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
