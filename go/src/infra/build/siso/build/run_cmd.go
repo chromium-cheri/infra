@@ -8,9 +8,11 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"strings"
 	"time"
 
 	log "github.com/golang/glog"
+	"golang.org/x/exp/slices"
 
 	"infra/build/siso/o11y/clog"
 	"infra/build/siso/o11y/trace"
@@ -51,6 +53,15 @@ func (b *Builder) runCmdWithCache(ctx context.Context, step *Step, allowLocalFal
 		}
 		clog.Infof(ctx, "cmd cache miss: %v", err)
 	}
+	for _, cmd := range step.cmd.Args {
+		if strings.Contains(cmd, "python3") {
+			clog.Infof(ctx, "python3 command run: %v", step.cmd.Args)
+		}
+	}
+	if step.cmd.Desc == "ACTION //services/network/public/mojom:mojom__parser(//build/toolchain/linux:clang_x64)" {
+		fmt.Println(strings.Join(step.cmd.Inputs, ","))
+		clog.Infof(ctx, "mojo taim!")
+	}
 	err := b.runCmd(ctx, step, allowLocalFallback)
 	if err != nil {
 		if !allowLocalFallback {
@@ -58,6 +69,9 @@ func (b *Builder) runCmdWithCache(ctx context.Context, step *Step, allowLocalFal
 			return fmt.Errorf("run for %s [no allowLocalFallback]: %w", step, err)
 		}
 		return fmt.Errorf("run for %s: %w", step, err)
+	}
+	if step.cmd.Desc == "ACTION //services/network/public/mojom:mojom__parser(//build/toolchain/linux:clang_x64)" {
+		clog.Errorf(ctx, "mojo worekd!")
 	}
 	// TODO(b/266518906): enable reCacheEnableWrite option for read-only client.
 	return b.outputs(ctx, step)
@@ -103,6 +117,17 @@ func (b *Builder) runCmd(ctx context.Context, step *Step, allowLocalFallback boo
 			return err
 		}
 		b.stats.localFallback(ctx)
+		if step.cmd.Desc == "CXX obj/ui/qt/qt_interface/qt_interface.o" || step.cmd.Desc == "CXX obj/ui/qt/qt6_shim/qt6_shim_moc.o" ||
+			step.cmd.Desc == "CXX obj/ui/qt/qt5_shim/qt5_shim_moc.o" || step.cmd.Desc == "CXX obj/ui/qt/qt5_shim/qt_shim.o" ||
+			step.cmd.Desc == "CXX obj/ui/qt/qt6_shim/qt_shim.o" ||
+			step.cmd.Desc == "CXX obj/third_party/blink/renderer/modules/device_posture/device_posture/device_posture.o" || step.cmd.Desc == "CXX obj/third_party/blink/renderer/modules/clipboard/clipboard/clipboard_writer.o" ||
+			step.cmd.Desc == "CXX obj/third_party/blink/renderer/modules/remoteplayback/remoteplayback/remote_playback_metrics.o" || step.cmd.Desc == "CXX obj/components/cdm/common/common/cdm_message_generator.o" {
+			clog.Errorf(ctx, "manual local fallback for %s", step.cmd.Desc)
+			return b.runLocal(ctx, step)
+		}
+		if slices.Contains(step.cmd.Args, "../../mojo/public/tools/mojom/mojom_parser.py") {
+			clog.Errorf(ctx, "mojo local fallback for %s, step.Cmd=%v", step.cmd.Desc, step.cmd)
+		}
 		if experiments.Enabled("no-fallback", "remote-exec %s failed. no-fallback", step) {
 			return fmt.Errorf("remote-exec %s failed no-fallback: %w", step.cmd.ActionDigest(), err)
 		}
