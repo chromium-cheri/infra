@@ -55,6 +55,20 @@ func (mr *MockRouterHostAccessMockRecorder) CatFile(ctx, remoteFilePath interfac
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CatFile", reflect.TypeOf((*MockRouterHostAccess)(nil).CatFile), ctx, remoteFilePath)
 }
 
+// DownloadFileFromCacheServer mocks base method.
+func (m *MockRouterHostAccess) DownloadFileFromCacheServer(ctx context.Context, maxDownloadAttempts int, downloadTimeout time.Duration, srcFilePath, dstFilePath string) error {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "DownloadFileFromCacheServer", ctx, maxDownloadAttempts, downloadTimeout, srcFilePath, dstFilePath)
+	ret0, _ := ret[0].(error)
+	return ret0
+}
+
+// DownloadFileFromCacheServer indicates an expected call of DownloadFileFromCacheServer.
+func (mr *MockRouterHostAccessMockRecorder) DownloadFileFromCacheServer(ctx, maxDownloadAttempts, downloadTimeout, srcFilePath, dstFilePath interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DownloadFileFromCacheServer", reflect.TypeOf((*MockRouterHostAccess)(nil).DownloadFileFromCacheServer), ctx, maxDownloadAttempts, downloadTimeout, srcFilePath, dstFilePath)
+}
+
 // FileExists mocks base method.
 func (m *MockRouterHostAccess) FileExists(ctx context.Context, remoteFilePath string) (bool, error) {
 	m.ctrl.T.Helper()
@@ -68,6 +82,35 @@ func (m *MockRouterHostAccess) FileExists(ctx context.Context, remoteFilePath st
 func (mr *MockRouterHostAccessMockRecorder) FileExists(ctx, remoteFilePath interface{}) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "FileExists", reflect.TypeOf((*MockRouterHostAccess)(nil).FileExists), ctx, remoteFilePath)
+}
+
+// PrepareCleanDir mocks base method.
+func (m *MockRouterHostAccess) PrepareCleanDir(ctx context.Context, remoteDirPath string) error {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "PrepareCleanDir", ctx, remoteDirPath)
+	ret0, _ := ret[0].(error)
+	return ret0
+}
+
+// PrepareCleanDir indicates an expected call of PrepareCleanDir.
+func (mr *MockRouterHostAccessMockRecorder) PrepareCleanDir(ctx, remoteDirPath interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "PrepareCleanDir", reflect.TypeOf((*MockRouterHostAccess)(nil).PrepareCleanDir), ctx, remoteDirPath)
+}
+
+// ReadFileFromCacheServer mocks base method.
+func (m *MockRouterHostAccess) ReadFileFromCacheServer(ctx context.Context, maxDownloadAttempts int, downloadTimeout time.Duration, srcFilePath string) (string, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "ReadFileFromCacheServer", ctx, maxDownloadAttempts, downloadTimeout, srcFilePath)
+	ret0, _ := ret[0].(string)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ReadFileFromCacheServer indicates an expected call of ReadFileFromCacheServer.
+func (mr *MockRouterHostAccessMockRecorder) ReadFileFromCacheServer(ctx, maxDownloadAttempts, downloadTimeout, srcFilePath interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ReadFileFromCacheServer", reflect.TypeOf((*MockRouterHostAccess)(nil).ReadFileFromCacheServer), ctx, maxDownloadAttempts, downloadTimeout, srcFilePath)
 }
 
 // Reboot mocks base method.
@@ -139,4 +182,24 @@ func (m *MockRouterHostAccess) WaitUntilSSHable(ctx context.Context, waitTime, w
 func (mr *MockRouterHostAccessMockRecorder) WaitUntilSSHable(ctx, waitTime, waitInterval interface{}) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "WaitUntilSSHable", reflect.TypeOf((*MockRouterHostAccess)(nil).WaitUntilSSHable), ctx, waitTime, waitInterval)
+}
+
+// WgetURL mocks base method.
+func (m *MockRouterHostAccess) WgetURL(ctx context.Context, maxAttempts int, timeout time.Duration, downloadURL string, additionalWgetArgs ...string) (*tlw.RunResult, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{ctx, maxAttempts, timeout, downloadURL}
+	for _, a := range additionalWgetArgs {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "WgetURL", varargs...)
+	ret0, _ := ret[0].(*tlw.RunResult)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// WgetURL indicates an expected call of WgetURL.
+func (mr *MockRouterHostAccessMockRecorder) WgetURL(ctx, maxAttempts, timeout, downloadURL interface{}, additionalWgetArgs ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{ctx, maxAttempts, timeout, downloadURL}, additionalWgetArgs...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "WgetURL", reflect.TypeOf((*MockRouterHostAccess)(nil).WgetURL), varargs...)
 }
