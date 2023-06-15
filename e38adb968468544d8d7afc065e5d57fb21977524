@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d81d3018_9daa438a",
+        "filename": "go/src/infra/cros/recovery/config/config_human_motion_robot.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-15T17:10:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66ee3c72_fbf6bfab",
+      "range": {
+        "startLine": 16,
+        "startChar": 3,
+        "endLine": 16,
+        "endChar": 13
+      },
+      "revId": "e38adb968468544d8d7afc065e5d57fb21977524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bdcf49f_f6f04428",
