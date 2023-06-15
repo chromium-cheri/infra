@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "009a9ee0_7733f0ba",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.test.tsx",
+        "patchSetId": 18
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-06-15T15:20:12Z",
+      "side": 1,
+      "message": "So I\u0027ve been trying multiple ways to achieve this effect of mocking the backend. Do we ultimately have to use mock service worker? \n\nMy other idea was to \"mock\" a return from fetchTestMetrics and then have a component that displays the text version of the object into \u003cp\u003e elements returned by fetchTestMetrics and gets loaded into Tests.",
+      "parentUuid": "74dfca33_a884eeee",
+      "revId": "833842e2ead3d16061b4648b6f459f9528dd2d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ce6bf950_11876a17",
         "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.tsx",
         "patchSetId": 18
