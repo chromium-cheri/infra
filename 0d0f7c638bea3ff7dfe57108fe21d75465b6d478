@@ -50,6 +50,24 @@
       "message": "```suggestion\n  // Remote Power Management for HMR device.\n```",
       "revId": "0d0f7c638bea3ff7dfe57108fe21d75465b6d478",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b08cbd11_3c8a75c7",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-06-15T02:20:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5384fea_a0c35b08",
+      "revId": "0d0f7c638bea3ff7dfe57108fe21d75465b6d478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
