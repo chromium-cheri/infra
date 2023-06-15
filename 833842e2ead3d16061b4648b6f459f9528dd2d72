@@ -92,6 +92,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c097e35b_ba7cb7ef",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.test.tsx",
+        "patchSetId": 18
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-06-15T23:27:54Z",
+      "side": 1,
+      "message": "This needs better tests but create it as a separate CL. We should be mocking out calls to fetchMetrics to return a sample response and make sure that the context is updated properly.\n\nSee https://medium.com/geekculture/testing-react-context-apis-with-react-testing-library-bb34fa808b5a\nAlso https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/appengine/statsui/frontend/src/api/metrics.test.ts",
+      "revId": "833842e2ead3d16061b4648b6f459f9528dd2d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ce6bf950_11876a17",
         "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.tsx",
         "patchSetId": 18
@@ -385,6 +402,24 @@
       "side": 1,
       "message": "I don\u0027t see an advantage to using const vs function. So I\u0027m keeping it as a function. Actually I found some resources saying that function is better syntax wise because there are fewer characters. Let me know if you feel strongly about it.",
       "parentUuid": "9e7010f0_85e637ac",
+      "revId": "833842e2ead3d16061b4648b6f459f9528dd2d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ed82805_c0905f48",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 18
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-06-15T23:27:54Z",
+      "side": 1,
+      "message": "Interesting. Looks like the default recommendations have changed. Agree with your assessment, and thanks for looking into it!",
+      "parentUuid": "0aba5e84_7a38051e",
       "revId": "833842e2ead3d16061b4648b6f459f9528dd2d72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
