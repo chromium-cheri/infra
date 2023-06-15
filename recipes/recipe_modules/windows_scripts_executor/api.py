@@ -25,7 +25,7 @@ CUST_BUILDER = {
 BUILDERS = set(CUST_BUILDER.values())
 
 #TODO(anushruth): Make this a recipe property
-MAX_CUST_BATCH_SIZE = 5
+MAX_CUST_BATCH_SIZE = 1
 
 
 class WindowsPSExecutorAPI(recipe_api.RecipeApi):
