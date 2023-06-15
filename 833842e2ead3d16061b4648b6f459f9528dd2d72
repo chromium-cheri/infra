@@ -492,6 +492,24 @@
       "parentUuid": "e1828381_99c1692b",
       "revId": "833842e2ead3d16061b4648b6f459f9528dd2d72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5483814_308e3a4a",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/setupProxy.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-06-15T19:34:14Z",
+      "side": 1,
+      "message": "Not really, but this can wait.",
+      "parentUuid": "60239a1b_a47fb265",
+      "revId": "833842e2ead3d16061b4648b6f459f9528dd2d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
