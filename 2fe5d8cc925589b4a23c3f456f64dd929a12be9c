@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e7d0285_fbf4bfbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-06-15T18:07:07Z",
+      "side": 1,
+      "message": "🐐",
+      "revId": "2fe5d8cc925589b4a23c3f456f64dd929a12be9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f505b679_47922c9f",
+        "filename": "go/src/infra/cr_builder_health/generate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-06-15T18:07:07Z",
+      "side": 1,
+      "message": "I think that the error comes back tagged with the builder that it caused an error on, but if not then this might need to be changed. So good for now but just something to keep in mind.",
+      "range": {
+        "startLine": 277,
+        "startChar": 2,
+        "endLine": 277,
+        "endChar": 80
+      },
+      "revId": "2fe5d8cc925589b4a23c3f456f64dd929a12be9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
