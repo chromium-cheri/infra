@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c6dffe2_4d9a2161",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-15T23:47:16Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "74980f571c7b522916a648e7dfc5d4ebf933bd7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bda3b2c6_e385ed7c",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-15T23:47:16Z",
+      "side": 1,
+      "message": "nit: i think idea is to keep enum close to the field uses it. do you think this change improve readings or maintenance?",
+      "revId": "74980f571c7b522916a648e7dfc5d4ebf933bd7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
