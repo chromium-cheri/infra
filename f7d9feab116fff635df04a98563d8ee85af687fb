@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f56df61b_8270facf",
+        "filename": "go/src/infra/libs/cipkg_new/base/actions/copy.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-15T07:54:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b26a41f0_0f0f68db",
+      "range": {
+        "startLine": 47,
+        "startChar": 17,
+        "endLine": 47,
+        "endChar": 24
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c30ca16_e6e3b27d",
@@ -88,6 +112,24 @@
       "writtenOn": "2023-06-12T23:16:15Z",
       "side": 1,
       "message": "should this return an error if `e` was already registered? otherwise I think duplicate refs could be accidentally ignored",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "026848f1_2b7e0e76",
+        "filename": "go/src/infra/libs/cipkg_new/base/actions/copy.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-15T07:54:04Z",
+      "side": 1,
+      "message": "Duplicated refs may actually exist e.g. same embeded contents. Since generator has an internal implementation for ref (getHashFromFS), I think the risk is acceptable.\n\nIf we returned an error or panic because of the `e` has same content with other embedded fs in a different package, I\u0027m not sure how to handle this returned error.\n\n(Although we can record such confliction inside FilesCopyExecutor so it can be printed in debug log)",
+      "parentUuid": "8c30ca16_e6e3b27d",
       "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +151,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23db7e32_67e6f59a",
+        "filename": "go/src/infra/libs/cipkg_new/base/actions/copy.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-15T07:54:04Z",
+      "side": 1,
+      "message": "Consider we may seperate those into different actions and may remove the usage of afero, we can leave it as it is.",
+      "parentUuid": "31be41db_07f27903",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "926f8b37_861f14a0",
@@ -126,6 +186,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cba2e358_f8a51406",
+        "filename": "go/src/infra/libs/cipkg_new/base/actions/fs.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-15T07:54:04Z",
+      "side": 1,
+      "message": "Added todo",
+      "parentUuid": "926f8b37_861f14a0",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "182817d2_4e13191d",
@@ -139,6 +217,24 @@
       "writtenOn": "2023-06-12T17:36:11Z",
       "side": 1,
       "message": "why not an envvar so os.Args() can be easier to parse",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5823e47d_c928a132",
+        "filename": "go/src/infra/libs/cipkg_new/base/actions/reexec.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-15T07:54:04Z",
+      "side": 1,
+      "message": "Oh, that\u0027s easier. Fixed.",
+      "parentUuid": "182817d2_4e13191d",
       "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -177,6 +273,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "942dcdc6_32cf5f15",
+        "filename": "go/src/infra/libs/cipkg_new/base/actions/reexec.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-15T07:54:04Z",
+      "side": 1,
+      "message": "Added a todo. Can be implemented with vpython.",
+      "parentUuid": "831f4c3f_2ca2ea85",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebc7c90c_126d39cf",
@@ -190,6 +304,24 @@
       "writtenOn": "2023-06-12T17:36:11Z",
       "side": 1,
       "message": "it\u0027s a bit dissatisfying that applications using this framework must use NewMain.Run(actualMain), which would make it difficult to embed this framework as a library in something - should this be an `init` function intercept instead?",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "883c4822_b8416ecc",
+        "filename": "go/src/infra/libs/cipkg_new/base/actions/reexec.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-15T07:54:04Z",
+      "side": 1,
+      "message": "`Run()` need to be executed after `init` (since e.g. embed fs may register in `init`) and before main function. We don\u0027t have to wrap the main function but still will be something like `m.RunAndExit(...)` before the main body.",
+      "parentUuid": "ebc7c90c_126d39cf",
       "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -2299,6 +2431,24 @@
       "writtenOn": "2023-06-08T03:52:25Z",
       "side": 1,
       "message": "nit: I would consider using the mapkey type to directly pick the sort function, rather than using type switching for each key, because a given map only has exactly one type of key.",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56fc5875_d90833a8",
+        "filename": "go/src/infra/libs/cipkg_new/core/proto_hash.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-15T07:54:04Z",
+      "side": 1,
+      "message": "Although that\u0027s the case, it\u0027s much more cumbersome to implement that way. We can revisit it if this become a performance bottleneck.",
+      "parentUuid": "ad27d4c5_8172fffa",
       "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
