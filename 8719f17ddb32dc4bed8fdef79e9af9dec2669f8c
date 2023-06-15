@@ -16,6 +16,24 @@
       "message": "lgtm, but there may have been a reason it was done in that order. Please verify it doesn\u0027t alter any existing tarballs after deploying.",
       "revId": "8719f17ddb32dc4bed8fdef79e9af9dec2669f8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88bc56ab_345bd45d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-15T20:00:15Z",
+      "side": 1,
+      "message": "yeah I\u0027m going through the tests, something isn\u0027t working the way I expect.\n\n(though running it against chromiumdash produces the same before/after tarball)",
+      "parentUuid": "ca5b4fa5_4a3963ea",
+      "revId": "8719f17ddb32dc4bed8fdef79e9af9dec2669f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
