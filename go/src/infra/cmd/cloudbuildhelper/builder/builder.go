@@ -66,17 +66,6 @@ func (b *Builder) Build(ctx context.Context, m *manifest.Manifest) (*fileset.Set
 
 	out := &fileset.Set{}
 
-	if m.ContextDir != "" {
-		logging.Debugf(ctx, "Adding %q to the output set...", m.ContextDir)
-		excluder, err := gitignore.NewExcluder(m.ContextDir, ".gitignore")
-		if err != nil {
-			return nil, errors.Annotate(err, "when loading .gitignore files").Err()
-		}
-		if err := out.AddFromDisk(m.ContextDir, ".", excluder); err != nil {
-			return nil, errors.Annotate(err, "failed to add contextdir %q to output set", m.ContextDir).Err()
-		}
-	}
-
 	state := builderState{}
 
 	for idx, bs := range m.Build {
@@ -107,6 +96,21 @@ func (b *Builder) Build(ctx context.Context, m *manifest.Manifest) (*fileset.Set
 		})
 		if err != nil {
 			return nil, errors.Annotate(err, "local build step #%d (%s) failed", idx+1, concrete).Err()
+		}
+	}
+
+	if m.ContextDir != "" {
+		logging.Debugf(ctx, "Adding %q to the output set...", m.ContextDir)
+		excluder, err := gitignore.NewExcluder(m.ContextDir, ".gitignore")
+		if err != nil {
+			return nil, errors.Annotate(err, "when loading .gitignore files").Err()
+		}
+		count := out.Len()
+		if err := out.AddFromDisk(m.ContextDir, ".", excluder); err != nil {
+			return nil, errors.Annotate(err, "failed to add contextdir %q to output set", m.ContextDir).Err()
+		}
+		if curLen := out.Len(); curLen != count {
+			logging.Debugf(ctx, "Added %d files.", curLen-count)
 		}
 	}
 
