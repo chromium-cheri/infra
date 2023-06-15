@@ -528,6 +528,24 @@
       "parentUuid": "b5483814_308e3a4a",
       "revId": "833842e2ead3d16061b4648b6f459f9528dd2d72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8d00a5e_14eaaa20",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/setupProxy.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-06-15T19:55:08Z",
+      "side": 1,
+      "message": "Yeah the env var would help as it looks like you use other targets in dev, so you should be able to set that without touching actual code (which is more prone to error). It\u0027d also help to have a prod config that\u0027s applied automatically,",
+      "parentUuid": "57c7fe82_deb51d30",
+      "revId": "833842e2ead3d16061b4648b6f459f9528dd2d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
