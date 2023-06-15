@@ -510,6 +510,24 @@
       "parentUuid": "60239a1b_a47fb265",
       "revId": "833842e2ead3d16061b4648b6f459f9528dd2d72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57c7fe82_deb51d30",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/setupProxy.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-06-15T19:40:03Z",
+      "side": 1,
+      "message": "Oh oops, sorry I mean to reply with a message saying that we are using the local host instead of the target I added. But I see you wanted that as an env variable too.",
+      "parentUuid": "b5483814_308e3a4a",
+      "revId": "833842e2ead3d16061b4648b6f459f9528dd2d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4b53b37_caad9bd8",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.test.tsx",
+        "patchSetId": 20
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-06-15T19:40:03Z",
+      "side": 1,
+      "message": "Nope, removed",
+      "parentUuid": "555d8d34_6f77f6a2",
+      "revId": "f03690eb05f6e4a7dea46bce75ff0ff55925a9ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8d92cbc_1baea46b",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-06-15T19:34:14Z",
       "side": 1,
       "message": "I think we can just throw error without wrapping, right?",
+      "revId": "f03690eb05f6e4a7dea46bce75ff0ff55925a9ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc444ac6_42aedd96",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 20
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-06-15T19:40:03Z",
+      "side": 1,
+      "message": "Yup, fix",
+      "parentUuid": "d8d92cbc_1baea46b",
       "revId": "f03690eb05f6e4a7dea46bce75ff0ff55925a9ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
