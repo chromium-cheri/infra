@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bb23e52_55c12892",
+        "filename": "go/src/infra/cr_builder_health/generate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-06-15T14:43:20Z",
+      "side": 1,
+      "message": "so response will only have one of `GetResult` or `GetError`, never both.\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto/builder_service.proto;l\u003d99\n\nSince `resp.GetError() !\u003d nil` (the code got to this logic), then `resp.GetResult` has to `\u003d\u003d nil`.\n\n\nMaybe I should make that clear with a comment in the proto.",
+      "range": {
+        "startLine": 278,
+        "startChar": 2,
+        "endLine": 282,
+        "endChar": 3
+      },
+      "revId": "d0d49b4a083728977692dca89416e6e29d50000a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91516cb9_20964f0b",
+        "filename": "go/src/infra/cr_builder_health/thresholds.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-06-15T14:43:20Z",
+      "side": 1,
+      "message": "this function returns something but you\u0027re not using it?",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 38
+      },
+      "revId": "d0d49b4a083728977692dca89416e6e29d50000a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
