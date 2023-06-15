@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04ae53d0_58e4a31c",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.test.tsx",
+        "patchSetId": 18
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-06-15T19:18:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce4150d6_5f904471",
+      "revId": "833842e2ead3d16061b4648b6f459f9528dd2d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce6bf950_11876a17",
@@ -85,6 +103,24 @@
       "writtenOn": "2023-06-13T22:44:29Z",
       "side": 1,
       "message": "\"naavigation\"",
+      "revId": "833842e2ead3d16061b4648b6f459f9528dd2d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b5caf64_8342a603",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 18
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-06-15T19:18:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce6bf950_11876a17",
       "revId": "833842e2ead3d16061b4648b6f459f9528dd2d72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -106,6 +142,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3616226_d24e1d66",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 18
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-06-15T19:18:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "747d74c9_1925c250",
+      "revId": "833842e2ead3d16061b4648b6f459f9528dd2d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96afe4b5_b43604f6",
@@ -119,6 +173,24 @@
       "writtenOn": "2023-06-14T18:47:44Z",
       "side": 1,
       "message": "maybe call this createMetricsMap. Also, it should have a return type.",
+      "revId": "833842e2ead3d16061b4648b6f459f9528dd2d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e66183f_f7ee850d",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 18
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-06-15T19:18:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96afe4b5_b43604f6",
       "revId": "833842e2ead3d16061b4648b6f459f9528dd2d72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -211,6 +283,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2555e855_0eebc56e",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 18
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-06-15T19:18:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a22d73e_b2af0724",
+      "revId": "833842e2ead3d16061b4648b6f459f9528dd2d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fb0c187_410a49da",
@@ -281,6 +371,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aba5e84_7a38051e",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 18
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-06-15T19:18:16Z",
+      "side": 1,
+      "message": "I don\u0027t see an advantage to using const vs function. So I\u0027m keeping it as a function. Actually I found some resources saying that function is better syntax wise because there are fewer characters. Let me know if you feel strongly about it.",
+      "parentUuid": "9e7010f0_85e637ac",
+      "revId": "833842e2ead3d16061b4648b6f459f9528dd2d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49f51ec2_6c3d3c3d",
@@ -294,6 +402,24 @@
       "writtenOn": "2023-06-14T18:47:44Z",
       "side": 1,
       "message": "This can be replace with a \"renderWithContext\" type function. See https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/appengine/statsui/frontend/src/utils/testUtils.tsx",
+      "revId": "833842e2ead3d16061b4648b6f459f9528dd2d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e08f33a_5e971ab5",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesTable.test.tsx",
+        "patchSetId": 18
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-06-15T19:18:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49f51ec2_6c3d3c3d",
       "revId": "833842e2ead3d16061b4648b6f459f9528dd2d72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -315,6 +441,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8533201_e5fceb1f",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/VariantRow.test.tsx",
+        "patchSetId": 18
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-06-15T19:18:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78fc0824_ddca972d",
+      "revId": "833842e2ead3d16061b4648b6f459f9528dd2d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1828381_99c1692b",
@@ -328,6 +472,24 @@
       "writtenOn": "2023-06-13T22:44:29Z",
       "side": 1,
       "message": "This should be passed via env variable.",
+      "revId": "833842e2ead3d16061b4648b6f459f9528dd2d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60239a1b_a47fb265",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/setupProxy.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-06-15T19:18:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1828381_99c1692b",
       "revId": "833842e2ead3d16061b4648b6f459f9528dd2d72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
