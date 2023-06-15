@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c56c1bc2_41bae754",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-15T13:53:16Z",
+      "side": 1,
+      "message": "happy with CL with any answer to comment, please address and feel free to merge afterwards",
+      "revId": "ea5882a5ef936751579db570207970081ff1544e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47838c55_84da6b9f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-15T13:53:16Z",
+      "side": 1,
+      "message": "this feels similar to the issue we discussed with delete- ie won\u0027t this now require both `update` and `get` permissions in a realm to update the asset?",
+      "revId": "ea5882a5ef936751579db570207970081ff1544e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
