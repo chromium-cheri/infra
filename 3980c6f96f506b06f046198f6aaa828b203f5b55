@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb4c7c69_eb8e94e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-06-15T04:48:02Z",
+      "side": 1,
+      "message": "Yes, that\u0027s what I\u0027m planning, and will implement in a separated CL.",
+      "parentUuid": "b6a41de3_bd1dcf27",
+      "revId": "3980c6f96f506b06f046198f6aaa828b203f5b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e8e917b6_136a0604",
         "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/hmr.go",
         "patchSetId": 2
@@ -48,6 +66,24 @@
       "writtenOn": "2023-06-15T02:41:45Z",
       "side": 1,
       "message": "It looks like you don\u0027t need current in `createHmr`?",
+      "revId": "3980c6f96f506b06f046198f6aaa828b203f5b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccbc7323_0c88cf16",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/hmr.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-06-15T04:48:02Z",
+      "side": 1,
+      "message": "Yeah thanks for the catch!",
+      "parentUuid": "e8e917b6_136a0604",
       "revId": "3980c6f96f506b06f046198f6aaa828b203f5b55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
