@@ -46,6 +46,30 @@
       },
       "revId": "93c7448a11eee3f0c6be916ba0a6b059671d6f7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e33e1ce_da6b79e5",
+        "filename": "go/src/infra/unifiedfleet/app/util/realm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-15T13:48:48Z",
+      "side": 0,
+      "message": "nice, thanks",
+      "parentUuid": "3b4711fd_9a353a89",
+      "range": {
+        "startLine": 109,
+        "startChar": 1,
+        "endLine": 109,
+        "endChar": 52
+      },
+      "revId": "93c7448a11eee3f0c6be916ba0a6b059671d6f7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

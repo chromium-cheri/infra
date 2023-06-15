@@ -16,6 +16,23 @@
       "message": "defer to Anu",
       "revId": "b90246d5927a3e28bdc68792b9174c7a22c3e353",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65f4738b_afb08998",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/asset.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-15T13:48:48Z",
+      "side": 1,
+      "message": "also nice, cleaner pattern",
+      "revId": "b90246d5927a3e28bdc68792b9174c7a22c3e353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
