@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3905f573_44167c56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-06-15T05:47:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bb4c7c69_eb8e94e7",
+      "revId": "3980c6f96f506b06f046198f6aaa828b203f5b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8e917b6_136a0604",
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "Yeah thanks for the catch!",
       "parentUuid": "e8e917b6_136a0604",
+      "revId": "3980c6f96f506b06f046198f6aaa828b203f5b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28e4ca4e_51b6db9d",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/hmr.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-06-15T05:47:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccbc7323_0c88cf16",
       "revId": "3980c6f96f506b06f046198f6aaa828b203f5b55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
