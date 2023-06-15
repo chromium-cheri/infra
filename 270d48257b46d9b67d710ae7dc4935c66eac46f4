@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "955c763b_26c4962a",
+        "filename": "go/src/infra/cmd/mallet/README.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1477897
+      },
+      "writtenOn": "2023-06-15T21:00:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7db289c7_59734790",
+      "range": {
+        "startLine": 20,
+        "startChar": 16,
+        "endLine": 20,
+        "endChar": 117
+      },
+      "revId": "270d48257b46d9b67d710ae7dc4935c66eac46f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "665cf385_70ab55e9",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-06-14T23:36:03Z",
       "side": 1,
       "message": "`Modifying Config for auto-repair tasks`\n\nplease specify as mallet is not only to run tasks for repair and also for other local debug tasks.",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 18
+      },
+      "revId": "270d48257b46d9b67d710ae7dc4935c66eac46f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9f08d66_9e1dd6ae",
+        "filename": "go/src/infra/cmd/mallet/docs/config.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1477897
+      },
+      "writtenOn": "2023-06-15T21:00:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "665cf385_70ab55e9",
       "range": {
         "startLine": 1,
         "startChar": 12,
