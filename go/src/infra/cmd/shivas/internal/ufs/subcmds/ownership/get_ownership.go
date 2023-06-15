@@ -12,6 +12,7 @@ import (
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
+	"go.chromium.org/luci/common/flag"
 	"go.chromium.org/luci/grpc/prpc"
 
 	"infra/cmd/shivas/cmdhelp"
@@ -19,6 +20,7 @@ import (
 	"infra/cmd/shivas/utils"
 	"infra/cmdsupport/cmdlib"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
+	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 // GetOwnershipDataCmd gets the ownership by the given name.
@@ -44,6 +46,11 @@ Gets the ownership data and prints the output in the user-specified format.`,
 		c.Flags.IntVar(&c.pageSize, "n", 0, cmdhelp.ListPageSizeDesc)
 		c.Flags.BoolVar(&c.keysOnly, "keys", false, cmdhelp.KeysOnlyText)
 
+		c.Flags.Var(flag.StringSlice(&c.pools), "pool", "Name(s) of a pool to filter by. Can be specified multiple times.")
+		c.Flags.Var(flag.StringSlice(&c.securityLevels), "security-level", "Name(s) of a security level to filter by. Can be specified multiple times.")
+		c.Flags.Var(flag.StringSlice(&c.swarmingInstances), "swarming", "Name(s) of a swarming server to filter by. Can be specified multiple times.")
+		c.Flags.Var(flag.StringSlice(&c.customers), "customer", "Name(s) of a customer to filter by. Can be specified multiple times.")
+
 		return c
 	},
 }
@@ -54,6 +61,12 @@ type getOwnershipData struct {
 	envFlags    site.EnvFlags
 	commonFlags site.CommonFlags
 	outputFlags site.OutputFlags
+
+	// Filters
+	pools             []string
+	securityLevels    []string
+	swarmingInstances []string
+	customers         []string
 
 	pageSize int
 	keysOnly bool
@@ -99,7 +112,7 @@ func (c *getOwnershipData) innerRun(a subcommands.Application, args []string, en
 		if len(args) > 0 {
 			res = utils.ConcurrentGet(ctx, ic, args, c.getSingleWithHostName)
 		} else {
-			res, err = utils.BatchList(ctx, ic, ListOwnerships, nil, c.pageSize, c.keysOnly, full)
+			res, err = utils.BatchList(ctx, ic, ListOwnerships, c.formatFilters(), c.pageSize, c.keysOnly, full)
 		}
 		if err != nil {
 			return err
@@ -107,6 +120,14 @@ func (c *getOwnershipData) innerRun(a subcommands.Application, args []string, en
 		return utils.PrintEntities(ctx, ic, res, utils.PrintOwnershipsJSONByHost, printOwnershipByHostFull, printOwnershipByHostNormal,
 			c.outputFlags.JSON(), emit, full, c.outputFlags.Tsv(), c.keysOnly)
 	}
+}
+
+func (c *getOwnershipData) formatFilters() (filters []string) {
+	filters = utils.JoinFilters(filters, utils.PrefixFilters(ufsUtil.PoolFilterName, c.pools)...)
+	filters = utils.JoinFilters(filters, utils.PrefixFilters(ufsUtil.SecurityLevelFilterName, c.securityLevels)...)
+	filters = utils.JoinFilters(filters, utils.PrefixFilters(ufsUtil.SwarmingInstanceFilterName, c.swarmingInstances)...)
+	filters = utils.JoinFilters(filters, utils.PrefixFilters(ufsUtil.CustomerFilterName, c.customers)...)
+	return filters
 }
 
 // Get a single ownershipdata entry

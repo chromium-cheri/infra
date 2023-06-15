@@ -134,6 +134,10 @@ var (
 	StorageFilterName              string = "storage"
 	LogicalZoneFilterName          string = "logicalzone"
 	GPNFilterName                  string = "gpn"
+	PoolFilterName                 string = "pool"
+	SecurityLevelFilterName        string = "securitylevel"
+	SwarmingInstanceFilterName     string = "swarminginstance"
+	CustomerFilterName             string = "customer"
 	AssetType                      string = "assettype"
 )
 

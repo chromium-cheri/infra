@@ -141,8 +141,16 @@ func GetOwnershipIndexedFieldName(input string) (string, error) {
 	switch strings.ToLower(input) {
 	case util.AssetType:
 		field = "AssetType"
+	case util.PoolFilterName:
+		field = "pool"
+	case util.SecurityLevelFilterName:
+		field = "security_level"
+	case util.SwarmingInstanceFilterName:
+		field = "swarming_server"
+	case util.CustomerFilterName:
+		field = "customer"
 	default:
-		return "", status.Errorf(codes.InvalidArgument, "Invalid field name %s - field name for host are assettype", input)
+		return "", status.Errorf(codes.InvalidArgument, "Invalid field name %s - field name for host are assettype/pool/securitylevel/swarminginstance/customer", input)
 	}
 	return field, nil
 }
