@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f2f217a_1531c0ab",
+        "filename": "go/src/infra/build/siso/README.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-06-15T06:31:46Z",
+      "side": 1,
+      "message": "This entire section seems to be \"Build using remote execution\"?",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 16
+      },
+      "revId": "53bd022fd687b858c7e44aaed7e9631c8d31bcad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
