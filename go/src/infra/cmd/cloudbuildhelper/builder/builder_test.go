@@ -13,6 +13,7 @@ import (
 	"sort"
 	"testing"
 
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/logging/gologger"
 
 	"infra/cmd/cloudbuildhelper/fileset"
@@ -42,6 +43,7 @@ func TestBuilder(t *testing.T) {
 
 	ctx := context.Background()
 	ctx = gologger.StdConfig.Use(ctx)
+	ctx = logging.SetLevel(ctx, logging.Debug)
 
 	Convey("With temp dir", t, func() {
 		srcDir, err := filepath.Abs("testdata")
@@ -128,7 +130,13 @@ func TestBuilder(t *testing.T) {
 				"dir", "dir/f", "f1", "f2", "gocmd", "say_hi",
 			})
 
-			r, err := byName["f1"].Body()
+			f1 := byName["f1"]
+
+			// Regression; earlier versions would snapshot the size of "f1" before
+			// running build steps.
+			So(f1.Size, ShouldEqual, len("overridden"))
+
+			r, err := f1.Body()
 			So(err, ShouldBeNil)
 			blob, err := ioutil.ReadAll(r)
 			So(err, ShouldBeNil)

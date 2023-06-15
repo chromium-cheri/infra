@@ -128,6 +128,9 @@ func (s *Set) Add(f File) error {
 // the set. Directories are added recursively. Symlinks are always expanded into
 // whatever they point to. Broken symlinks are silently skipped. To add a
 // symlink explicitly use AddSymlink.
+//
+// This will NOT replace files already in Set; if a file exists in Set which
+// is present in `fsPath`, the file in the Set takes precedence.
 func (s *Set) AddFromDisk(fsPath, setPath string, exclude Excluder) error {
 	fsPath, err := filepath.Abs(fsPath)
 	if err != nil {
@@ -336,6 +339,10 @@ func (s *Set) ToTarGzFile(path string) (sha256hex string, err error) {
 
 // addImpl implements AddFromDisk.
 func (s *Set) addImpl(fsPath, setPath string, exclude Excluder) error {
+	if _, alreadyHere := s.files[setPath]; alreadyHere {
+		return nil
+	}
+
 	switch stat, err := os.Stat(fsPath); {
 	case os.IsNotExist(err):
 		if _, lerr := os.Lstat(fsPath); lerr == nil {
