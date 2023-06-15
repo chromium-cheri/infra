@@ -16,6 +16,24 @@
       "message": "Shall we add a log message here? Probably OK not to have it visible to users, but some verbose log for debugging purposes?",
       "revId": "65131f791a365332097680f7df79a96cce81bf06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d2532ad_38eb524e",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-06-15T06:16:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85cd961b_274afb18",
+      "revId": "65131f791a365332097680f7df79a96cce81bf06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
