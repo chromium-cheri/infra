@@ -131,7 +131,7 @@ func identifyDeviceTypeExec(ctx context.Context, info *execs.ExecInfo) error {
 	if host.DeviceType == labapi.WifiRouterDeviceType_WIFI_ROUTER_DEVICE_TYPE_INVALID {
 		return errors.Annotate(err, "router not identified as a valid device type").Err()
 	}
-	log.Debugf("WifiRouter %q device type identified as $q", host.Name, host.DeviceType.String())
+	log.Debugf("WifiRouter %q device type identified as %q", host.Name, host.DeviceType.String())
 	return nil
 }
 
@@ -172,7 +172,7 @@ func deviceTypeInListExec(ctx context.Context, info *execs.ExecInfo) error {
 }
 
 func rebootDeviceExec(ctx context.Context, info *execs.ExecInfo) error {
-	c, err := activeHostAPController(info)
+	c, err := activeHostAPController(ctx, info)
 	if err != nil {
 		return err
 	}
@@ -183,7 +183,7 @@ func rebootDeviceExec(ctx context.Context, info *execs.ExecInfo) error {
 }
 
 func updateModelAndFeaturesExec(ctx context.Context, info *execs.ExecInfo) error {
-	c, err := activeHostAPController(info)
+	c, err := activeHostAPController(ctx, info)
 	if err != nil {
 		return err
 	}
@@ -205,6 +205,17 @@ func updateModelAndFeaturesExec(ctx context.Context, info *execs.ExecInfo) error
 	return nil
 }
 
+func asusWrtFetchModelExec(ctx context.Context, info *execs.ExecInfo) error {
+	c, err := activeHostAsusWrtAPController(ctx, info)
+	if err != nil {
+		return err
+	}
+	if err := c.FetchAsusModel(ctx); err != nil {
+		return errors.Annotate(err, "failed to fetch Asus model from device").Err()
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("update_peripheral_wifi_state", updatePeripheralWifiStateExec)
 	execs.Register("update_wifi_router_features", updateWifiRouterFeaturesExec)
@@ -213,4 +224,6 @@ func init() {
 	execs.Register("wifi_router_device_type_in_list", deviceTypeInListExec)
 	execs.Register("wifi_router_update_model_and_features", updateModelAndFeaturesExec)
 	execs.Register("wifi_router_reboot", rebootDeviceExec)
+
+	execs.Register("wifi_router_asuswrt_fetch_model", asusWrtFetchModelExec)
 }
