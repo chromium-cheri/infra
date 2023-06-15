@@ -10,12 +10,15 @@ package controller
 
 import (
 	"context"
+	"fmt"
+	"strings"
 	"time"
 
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 	"go.chromium.org/luci/common/errors"
 	"google.golang.org/protobuf/types/known/durationpb"
 	"infra/cros/recovery/internal/components/cros"
+	"infra/cros/recovery/internal/retry"
 	"infra/cros/recovery/logger"
 	"infra/cros/recovery/tlw"
 )
@@ -60,6 +63,28 @@ type RouterHostAccess interface {
 	// TrySsh will attempt to run a simple bash command ("true") on the host over
 	// ssh to validate that it can connect to the device and run a command.
 	TrySsh(ctx context.Context) error
+
+	// WgetURL will run "wget <downloadURL> [additionalWgetArgs...]" on the router
+	// host. If the wget command fails, it will retry in 1 second intervals until
+	// the maxAttempts or timeout has been reached.
+	WgetURL(ctx context.Context, maxAttempts int, timeout time.Duration, downloadURL string, additionalWgetArgs ...string) (*tlw.RunResult, error)
+
+	// ReadFileFromCacheServer downloads a file from the cache server through
+	// the router host and then returns its contents as a string. No temporary file
+	// is used on the router host, as its contents are taken from the stdout of wget.
+	//
+	// The cache server will download the file from GCS if it is not already cached.
+	ReadFileFromCacheServer(ctx context.Context, maxDownloadAttempts int, downloadTimeout time.Duration, srcFilePath string) (string, error)
+
+	// DownloadFileFromCacheServer downloads a file from the cache server to the
+	// router host.
+	//
+	// The cache server will download the file from GCS if it is not already cached.
+	DownloadFileFromCacheServer(ctx context.Context, maxDownloadAttempts int, downloadTimeout time.Duration, srcFilePath, dstFilePath string) error
+
+	// PrepareCleanDir will delete (if it exists) and then recreate the directory
+	// at remoteDirPath on the remote host.
+	PrepareCleanDir(ctx context.Context, remoteDirPath string) error
 }
 
 type routerHostAccess struct {
@@ -179,6 +204,103 @@ func (h *routerHostAccess) TrySsh(ctx context.Context) error {
 	})
 	if runResult.ExitCode != 0 {
 		return errors.Reason("got non-zero exit code trying to run \"true\" on host over ssh: %s", runResult.String()).Err()
+	}
+	return nil
+}
+
+// WgetURL will run "wget <downloadURL> [additionalWgetArgs...]" on the router
+// host. If the wget command fails, it will retry in 1 second intervals until
+// the maxAttempts or timeout has been reached.
+func (h *routerHostAccess) WgetURL(ctx context.Context, maxAttempts int, timeout time.Duration, downloadURL string, additionalWgetArgs ...string) (*tlw.RunResult, error) {
+	wgetRequest := &tlw.RunRequest{
+		Command: "wget",
+		Args: append([]string{
+			downloadURL,
+		}, additionalWgetArgs...),
+	}
+	var wgetResult *tlw.RunResult
+	currentAttempt := 1
+	if err := retry.WithTimeout(ctx, time.Second, timeout, func() error {
+		if currentAttempt > maxAttempts {
+			return errors.Reason("max attempts (%d) reached", maxAttempts).Err()
+		}
+		wgetResult = h.Run(ctx, wgetRequest)
+		if wgetResult.ExitCode != 0 {
+			return errors.Reason("non-zero wget exit code %d", wgetResult.ExitCode).Err()
+		}
+		currentAttempt += 1
+		return nil
+	}, fmt.Sprintf("router host wget %s", strings.Join(wgetRequest.Args, " "))); err != nil {
+		return nil, errors.Annotate(err, "failed to download file from %q on router host: %s", downloadURL, wgetResult.String()).Err()
+	}
+	return wgetResult, nil
+}
+
+// ReadFileFromCacheServer downloads a file from the cache server through
+// the router host and then returns its contents as a string. No temporary file
+// is used on the router host, as its contents are taken from the stdout of wget.
+//
+// The cache server will download the file from GCS if it is not already cached.
+func (h *routerHostAccess) ReadFileFromCacheServer(ctx context.Context, maxDownloadAttempts int, downloadTimeout time.Duration, srcFilePath string) (string, error) {
+	// Prepare file for download from cache server.
+	downloadURL, err := h.hostAccess.GetCacheUrl(ctx, h.resource, srcFilePath)
+	if err != nil {
+		return "", errors.Annotate(err, "failed to get download URL from cache server for file path %q", srcFilePath).Err()
+	}
+	// Download file from cache server to router with wget to stdout.
+	wgetResult, err := h.WgetURL(ctx, maxDownloadAttempts, downloadTimeout, downloadURL, "-q", "-O", "-")
+	if err != nil {
+		return "", err
+	}
+	return wgetResult.Stdout, nil
+}
+
+// DownloadFileFromCacheServer downloads a file from the cache server to the
+// router host.
+//
+// The cache server will download the file from GCS if it is not already cached.
+func (h *routerHostAccess) DownloadFileFromCacheServer(ctx context.Context, maxDownloadAttempts int, downloadTimeout time.Duration, srcFilePath, dstFilePath string) error {
+	// Prepare file for download from cache server.
+	downloadURL, err := h.hostAccess.GetCacheUrl(ctx, h.resource, srcFilePath)
+	if err != nil {
+		return errors.Annotate(err, "failed to get download URL from cache server for file path %q", srcFilePath).Err()
+	}
+	// Download file from cache server to router with wget to dstFilePath.
+	if _, err := h.WgetURL(ctx, maxDownloadAttempts, downloadTimeout, downloadURL, "-O", dstFilePath); err != nil {
+		return err
+	}
+	return nil
+}
+
+// PrepareCleanDir will delete (if it exists) and then recreate the directory
+// at remoteDirPath on the remote host.
+func (h *routerHostAccess) PrepareCleanDir(ctx context.Context, remoteDirPath string) error {
+	// Remove the dir if it exists.
+	exists, err := h.TestPath(ctx, "-d", remoteDirPath)
+	if err != nil {
+		return errors.Annotate(err, "failed to check if remote dir %q exists", remoteDirPath).Err()
+	}
+	if exists {
+		rmResult := h.Run(ctx, &tlw.RunRequest{
+			Command: "rm",
+			Args: []string{
+				"-r",
+				remoteDirPath,
+			},
+		})
+		if rmResult.ExitCode != 0 {
+			return errors.Reason("failed to remove existing remote dir %q: got non-zero exit code: %s", remoteDirPath, rmResult.String()).Err()
+		}
+	}
+	mkdirResult := h.Run(ctx, &tlw.RunRequest{
+		Command: "mkdir",
+		Args: []string{
+			"-p",
+			remoteDirPath,
+		},
+	})
+	if mkdirResult.ExitCode != 0 {
+		return errors.Reason("failed to create new remote dir %q: got non-zero exit code: %s", remoteDirPath, mkdirResult.String()).Err()
 	}
 	return nil
 }

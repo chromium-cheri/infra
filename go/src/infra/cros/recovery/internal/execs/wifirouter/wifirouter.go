@@ -47,3 +47,15 @@ func activeHostAsusWrtRouterController(ctx context.Context, info *execs.ExecInfo
 	}
 	return asusWrtController, nil
 }
+
+func activeHostOpenWrtRouterController(ctx context.Context, info *execs.ExecInfo) (*controller.OpenWrtRouterController, error) {
+	genericController, err := activeHostRouterController(ctx, info)
+	if err != nil {
+		return nil, err
+	}
+	openWrtController, ok := genericController.(*controller.OpenWrtRouterController)
+	if !ok {
+		return nil, errors.Reason("active host is not an OpenWrt test router").Err()
+	}
+	return openWrtController, nil
+}
