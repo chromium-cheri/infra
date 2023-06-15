@@ -16,6 +16,24 @@
       "message": "hmm, when it will get nil?\n\nok to just ignore?",
       "revId": "be6acf6e047eb0228738783e0247904a4aaff390",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89bc9aa7_e66099b0",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-06-15T05:54:57Z",
+      "side": 1,
+      "message": "I accidentally passed `{ ... }.update(dict)` to steprules yesterday. (Correct starlark would be `foo \u003d { ... }` `foo.update(dict)` then use foo.)\n\nThrowing an error rather than silently ignoring would help catch this.",
+      "parentUuid": "c3f7ea3d_df69acc5",
+      "revId": "be6acf6e047eb0228738783e0247904a4aaff390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
