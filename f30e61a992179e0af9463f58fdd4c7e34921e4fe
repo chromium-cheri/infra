@@ -16,6 +16,46 @@
       "message": "Hi team, sorry I made some changes before the submission. Shorten most `HumanMotionRobot` to `hmr`. PTAL",
       "revId": "f30e61a992179e0af9463f58fdd4c7e34921e4fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fc292da_31924877",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-15T17:10:30Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "f30e61a992179e0af9463f58fdd4c7e34921e4fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b546c4a_0521a120",
+        "filename": "go/src/infra/cros/recovery/recovery_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-15T17:10:30Z",
+      "side": 1,
+      "message": "nit: just a hint you can use new constant here. first version was created when i did not know i can do it. Feel free to disregard if it is extra",
+      "range": {
+        "startLine": 184,
+        "startChar": 115,
+        "endLine": 184,
+        "endChar": 134
+      },
+      "revId": "f30e61a992179e0af9463f58fdd4c7e34921e4fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -110,6 +110,30 @@
       },
       "revId": "e38adb968468544d8d7afc065e5d57fb21977524",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39e2a9ac_eb3bd1cb",
+        "filename": "go/src/infra/cros/recovery/config/plans.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-15T17:10:30Z",
+      "side": 1,
+      "message": "do we want to change `PlanHMR \u003d \"human_motion_robot\"` to ``PlanHMR \u003d \"hmr\"``?",
+      "parentUuid": "9a26f6d4_981b6d88",
+      "range": {
+        "startLine": 20,
+        "startChar": 25,
+        "endLine": 20,
+        "endChar": 43
+      },
+      "revId": "e38adb968468544d8d7afc065e5d57fb21977524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
