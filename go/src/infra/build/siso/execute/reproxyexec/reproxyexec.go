@@ -154,6 +154,12 @@ func createRequest(cmd *execute.Cmd, execTimeout time.Duration) (*ppb.RunRequest
 		return nil, fmt.Errorf("invalid execution strategy %s", cmd.REProxyConfig.ExecStrategy)
 	}
 
+	// Manually override remote_local_fallback to remote.
+	// Local fallback should always use our logic, not rewrapper.
+	if strategy == ppb.ExecutionStrategy_REMOTE_LOCAL_FALLBACK {
+		strategy = ppb.ExecutionStrategy_REMOTE
+	}
+
 	md := &ppb.Metadata{EventTimes: map[string]*cpb.TimeInterval{
 		wrapperOverheadKey: {From: command.TimeToProto(time.Now())},
 	}}
