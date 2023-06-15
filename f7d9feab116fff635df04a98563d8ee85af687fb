@@ -2227,6 +2227,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb6623e4_183336ec",
+        "filename": "go/src/infra/libs/cipkg_new/core/proto_hash.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-15T04:43:19Z",
+      "side": 1,
+      "message": "Fixed. This is from similar code in google3 which I think for their use case unknown field is accepted (and excluded from hash) so properly handling Any is not possible.\nFor us, rejecting any unknown fields should be possible.",
+      "parentUuid": "94245ea2_3a35d047",
+      "range": {
+        "startLine": 94,
+        "startChar": 36,
+        "endLine": 94,
+        "endChar": 39
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32697ec0_9414e869",
@@ -2240,6 +2264,24 @@
       "writtenOn": "2023-06-08T03:52:25Z",
       "side": 1,
       "message": "I would check for unknown fields here and return an error if there are any",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfaeb665_beca788f",
+        "filename": "go/src/infra/libs/cipkg_new/core/proto_hash.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-15T04:43:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32697ec0_9414e869",
       "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
