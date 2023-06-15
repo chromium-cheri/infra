@@ -2,3 +2,7 @@ cron:
 - description: "Update daily summary job"
   url: /internal/cron/update-daily-summary
   schedule: every day 01:00
+  
+- description: "Send Update Emails"
+  url: /internal/cron/send-update-emails
+  schedule: 1 of month 01:00

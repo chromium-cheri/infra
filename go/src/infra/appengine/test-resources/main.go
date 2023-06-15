@@ -22,6 +22,7 @@ import (
 	"go.chromium.org/luci/server/auth/openid"
 	"go.chromium.org/luci/server/auth/rpcacl"
 	"go.chromium.org/luci/server/cron"
+	"go.chromium.org/luci/server/mailer"
 	"go.chromium.org/luci/server/module"
 
 	"infra/appengine/test-resources/api"
@@ -54,6 +55,7 @@ type Client interface {
 func main() {
 	modules := []module.Module{
 		cron.NewModuleFromFlags(),
+		mailer.NewModuleFromFlags(),
 	}
 	server.Main(nil, modules, func(srv *server.Server) error {
 		client, err := setupClient(srv)
@@ -65,6 +67,7 @@ func main() {
 		}
 		srv.Options.DefaultRequestTimeout = time.Minute * 10
 		cron.RegisterHandler("update-daily-summary", updateDailySummary)
+		cron.RegisterHandler("send-update-emails", sendUpdateEmails)
 
 		// All RPC APIs.
 		api.RegisterStatsServer(srv, stats)
@@ -86,6 +89,15 @@ func main() {
 		srv.RegisterUnifiedServerInterceptors(rpcacl.Interceptor(rpcACL))
 		return nil
 	})
+}
+
+func sendUpdateEmails(ctx context.Context) error {
+	err := mailer.Send(ctx, &mailer.Mail{
+		To:       []string{"sshrimp@google.com"},
+		Subject:  "Test",
+		TextBody: "Success!",
+	})
+	return err
 }
 
 func updateDailySummary(ctx context.Context) error {
