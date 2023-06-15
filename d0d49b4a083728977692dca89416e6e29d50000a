@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f3fda22_8a337ecf",
+        "filename": "go/src/infra/cr_builder_health/generate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-06-15T16:52:39Z",
+      "side": 1,
+      "message": "Got it. Just thought that was changed in the recent CL. I misunderstood.",
+      "parentUuid": "1bb23e52_55c12892",
+      "range": {
+        "startLine": 278,
+        "startChar": 2,
+        "endLine": 282,
+        "endChar": 3
+      },
+      "revId": "d0d49b4a083728977692dca89416e6e29d50000a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91516cb9_20964f0b",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-15T14:43:20Z",
       "side": 1,
       "message": "this function returns something but you\u0027re not using it?",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 38
+      },
+      "revId": "d0d49b4a083728977692dca89416e6e29d50000a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ed5b900_7fde5703",
+        "filename": "go/src/infra/cr_builder_health/thresholds.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-06-15T16:52:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91516cb9_20964f0b",
       "range": {
         "startLine": 107,
         "startChar": 2,
