@@ -16,6 +16,24 @@
       "message": "I think we agreed to not do this? @gatong@google.com",
       "revId": "d7d6869a41db5dac9c6e0112aece1c050fe3d684",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b70addb3_5bca8ba6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-06-15T16:38:19Z",
+      "side": 1,
+      "message": "I talked to Gary again and he found https://engdoc.corp.google.com/eng/doc/devguide/proto/programming-guides/dos-donts.md?cl\u003dhead#do-include-an-unspecified-value-in-an-enum which seems like a good reason to do it",
+      "parentUuid": "99f7d313_c7577ba5",
+      "revId": "d7d6869a41db5dac9c6e0112aece1c050fe3d684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
