@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca5b4fa5_4a3963ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-06-15T19:47:18Z",
+      "side": 1,
+      "message": "lgtm, but there may have been a reason it was done in that order. Please verify it doesn\u0027t alter any existing tarballs after deploying.",
+      "revId": "8719f17ddb32dc4bed8fdef79e9af9dec2669f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
