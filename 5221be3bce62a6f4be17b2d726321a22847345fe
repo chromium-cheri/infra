@@ -16,6 +16,24 @@
       "message": "I prefer keeping such small code locally rather than depending on other repo.\nThis CL makes it harder to check the code.",
       "revId": "5221be3bce62a6f4be17b2d726321a22847345fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5b10e75_e5ad819c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-06-15T11:25:51Z",
+      "side": 1,
+      "message": "Thank you for the opinion, which I respect, and also thank you Takuto for proposing this. If I understand Takuto\u0027s idea correctly, this is just an initial CL of a bigger clean-up, so right now he\u0027s only replacing a small piece of code, but I believe there are many more places where we can also use functionality provided by the remote-apis-sdks package and reduce our own code.\n\nWhy should we not use much more functionality from the remote-apis-sdks library in general? Is the quality bad or the performance not good? I haven\u0027t reviewed it yet in detail, but from a quick look at the digest code and a few other packages, the code seems very readable and easy to understand to me.\n\nI understand that we want to avoid taking on too many third-party dependencies. I think that\u0027s a good habit. People often underestimate the cost of adding yet another library to a project and eventually you end up with something like the JavaScript ecosystem dependency hell.\n\nHowever, the remote-apis-sdks is actively maintained by Googlers and the RBE community, so it\u0027s not really \"unknown third-party code\". Ramy has also contributed to it personally. We could likely easily get commit access to that repository if we want and help improve it.\n\nIt seems to be the \"official\" SDK to use RBE, same programming language as Siso, seems to be very well tested, actively maintained and would ensure that Siso works fine with other RBE implementations that we can\u0027t test against.\n\nI feel that we already have too much code in Siso and it\u0027s hard to understand for team members. For cases where it makes sense, it\u0027s nice to be able to rely on a library that we can independently read, improve and test. It makes it much easier to understand and work on Siso\u0027s code.\n\nI\u0027m in favor of this CL and other clean-ups, unless there are good reasons to keep our custom version.",
+      "parentUuid": "3546e125_9dfd078d",
+      "revId": "5221be3bce62a6f4be17b2d726321a22847345fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
