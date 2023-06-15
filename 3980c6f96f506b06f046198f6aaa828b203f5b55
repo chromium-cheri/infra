@@ -16,6 +16,40 @@
       "message": "Thanks for the quick review!",
       "revId": "3980c6f96f506b06f046198f6aaa828b203f5b55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6a41de3_bd1dcf27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-06-15T02:41:45Z",
+      "side": 1,
+      "message": "Do you plan to also implement replace or delete? It\u0027s fine that if they\u0027re in separated CL, just checking to make sure that\u0027s in the scope.",
+      "revId": "3980c6f96f506b06f046198f6aaa828b203f5b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8e917b6_136a0604",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/hmr.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-06-15T02:41:45Z",
+      "side": 1,
+      "message": "It looks like you don\u0027t need current in `createHmr`?",
+      "revId": "3980c6f96f506b06f046198f6aaa828b203f5b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
