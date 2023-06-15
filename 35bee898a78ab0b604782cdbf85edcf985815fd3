@@ -16,6 +16,24 @@
       "message": "ah, not good for \u003e1m",
       "revId": "35bee898a78ab0b604782cdbf85edcf985815fd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "636e063f_32a319d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-15T09:18:38Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "af19e219_e0eede6a",
+      "revId": "35bee898a78ab0b604782cdbf85edcf985815fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
