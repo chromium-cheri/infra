@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e63701e7_36c1ec9d",
+        "filename": "go/src/infra/cmd/drone-prober/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-06-15T19:12:39Z",
+      "side": 1,
+      "message": "Both belongs to Sergey but different accounts. chromium.org and google.com",
+      "parentUuid": "be7ea535_849adae0",
+      "revId": "61f8cb1bdbc54fc718c77792ee772336f2cc18b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df782f1d_5e9448d2",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-06-15T16:33:53Z",
       "side": 1,
       "message": "Can we add the entire group?",
+      "revId": "61f8cb1bdbc54fc718c77792ee772336f2cc18b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaf129ef_6c07315c",
+        "filename": "go/src/infra/cmd/drone-prober/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-06-15T19:12:39Z",
+      "side": 1,
+      "message": "Not sure if that",
+      "parentUuid": "df782f1d_5e9448d2",
       "revId": "61f8cb1bdbc54fc718c77792ee772336f2cc18b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
