@@ -33,6 +33,24 @@
       "message": "this feels similar to the issue we discussed with delete- ie won\u0027t this now require both `update` and `get` permissions in a realm to update the asset?",
       "revId": "ea5882a5ef936751579db570207970081ff1544e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfe2f9f1_9fd435f9",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-06-15T16:52:15Z",
+      "side": 1,
+      "message": "Good catch. Fixed it",
+      "parentUuid": "47838c55_84da6b9f",
+      "revId": "ea5882a5ef936751579db570207970081ff1544e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
