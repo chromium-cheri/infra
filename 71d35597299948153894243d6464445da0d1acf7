@@ -123,6 +123,24 @@
       "parentUuid": "822a06f2_28f203ff",
       "revId": "71d35597299948153894243d6464445da0d1acf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e890b888_48bca227",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1134915
+      },
+      "writtenOn": "2023-06-16T07:37:14Z",
+      "side": 1,
+      "message": "Ah, looks like the migration was complete for upstream bots, but not internal/downstream ones. Will ping back when the internal migration is complete. Thanks!",
+      "parentUuid": "a3883d29_57e632ec",
+      "revId": "71d35597299948153894243d6464445da0d1acf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
