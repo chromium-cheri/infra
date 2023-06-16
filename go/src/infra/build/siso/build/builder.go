@@ -217,6 +217,12 @@ func New(ctx context.Context, graph Graph, opts Options) (*Builder, error) {
 	experiments.ShowOnce()
 	numCPU := runtime.NumCPU()
 	stepLimit := stepLimitFactor * numCPU
+	// no benefit more than 5000 concurrent cache lookups.
+	// reapi BenchmarckGetActionResult.
+	cacheLimit := stepLimit
+	if cacheLimit > 5000 {
+		cacheLimit = 5000
+	}
 	scanDepsLimit := scanDepsLimitFactor * numCPU
 	localLimit := numCPU
 	rewrapLimit := limitForREWrapper(ctx, numCPU)
