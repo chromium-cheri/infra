@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "10ab0aeb_3b270ed3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-06-16T12:59:48Z",
+      "side": 1,
+      "message": "I ran a benchmark now to test this CL. Seems to help, but not enough and I see a random number of actions running remotely for each benchmark run, even though I\u0027d assume I would get 100% cache hits? Something seems still wrong here. I\u0027ll post my full log in the team chat.\n\n```\n$ env \\\n    SISO_PROJECT\u003drbe-chrome-untrusted \\\n    SISO_REAPI_INSTANCE\u003ddefault_instance \\\n    hyperfine \\\n        --shell /bin/bash \\\n        --warmup 1 \\\n        --runs 5 --show-output \\\n        --prepare \"gn_clean\" \\\n        \"$HOME/chrome_infra/infra/go/src/infra/build/siso/siso ninja -C out/release-local chrome\" \\\n        \"$HOME/depot_tools/siso ninja -C out/release-local chrome\"\n\nBenchmark 1: /usr/local/google/home/philwo/chrome_infra/infra/go/src/infra/build/siso/siso ninja -C out/release chrome\n  Time (mean ± σ):     147.798 s ± 16.765 s    [User: 5647.458 s, System: 597.688 s]\n  Range (min … max):   134.028 s … 172.224 s    5 runs\n\nBenchmark 2: /usr/local/google/home/philwo/depot_tools/siso ninja -C out/release chrome\n  Time (mean ± σ):     134.812 s ± 16.221 s    [User: 5759.082 s, System: 580.119 s]\n  Range (min … max):   114.214 s … 151.108 s    5 runs\n\nSummary\n  \u0027/usr/local/google/home/philwo/depot_tools/siso ninja -C out/release chrome\u0027 ran\n    1.10 ± 0.18 times faster than \u0027/usr/local/google/home/philwo/chrome_infra/infra/go/src/infra/build/siso/siso ninja -C out/release chrome\u0027\n```",
+      "parentUuid": "60af6136_de8ad77a",
+      "revId": "e6c453e1474417f3bc9f2140a832d287575cadfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb9affc6_2a88d89c",
         "filename": "go/src/infra/build/siso/build/builder.go",
         "patchSetId": 5
