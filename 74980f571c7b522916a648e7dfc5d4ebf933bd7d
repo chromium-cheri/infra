@@ -33,6 +33,24 @@
       "message": "nit: i think idea is to keep enum close to the field uses it. do you think this change improve readings or maintenance?",
       "revId": "74980f571c7b522916a648e7dfc5d4ebf933bd7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6da4961_29f2b83c",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-06-16T00:27:03Z",
+      "side": 1,
+      "message": "It\u0027s to make sure it\u0027s consistent across infra + router images + tast/tauto. It\u0027s likely going to grow as more features are identified/developed as well, and it\u0027s much easier for wifi eng to maintain if it\u0027s in the chromeos config. I\u0027d rather have one main definition and reuse it rather than have it copied across different repos with different owners, teams, and dev workflows.",
+      "parentUuid": "bda3b2c6_e385ed7c",
+      "revId": "74980f571c7b522916a648e7dfc5d4ebf933bd7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
