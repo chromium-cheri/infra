@@ -182,6 +182,30 @@
       },
       "revId": "e38adb968468544d8d7afc065e5d57fb21977524",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb8637b1_a4618f0e",
+        "filename": "go/src/infra/cros/recovery/config/plans.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-16T17:22:39Z",
+      "side": 1,
+      "message": "I think that is ok. \nyes we have logic whcih look to the plans like `name` or `name_%` to be able to create a few plans for the same component.\n\nThe name change is optional (nit)",
+      "parentUuid": "4bc40b42_27407841",
+      "range": {
+        "startLine": 20,
+        "startChar": 25,
+        "endLine": 20,
+        "endChar": 43
+      },
+      "revId": "e38adb968468544d8d7afc065e5d57fb21977524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
