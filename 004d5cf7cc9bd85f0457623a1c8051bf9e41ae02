@@ -16,6 +16,29 @@
       "message": "PTAL again; I figured out why the test wasn\u0027t happy (yay tests)",
       "revId": "004d5cf7cc9bd85f0457623a1c8051bf9e41ae02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ce1ba58_af2e3233",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/fileset/fileset.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-06-16T05:52:50Z",
+      "side": 1,
+      "message": "I think Add, AddFromMemory and AddSymlink should have the same logic then. It is weird that only AddFromDisk has it.",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 64
+      },
+      "revId": "004d5cf7cc9bd85f0457623a1c8051bf9e41ae02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
