@@ -548,7 +548,13 @@ SPECS.update({
             '1.44.0',
             pyversions=['py3'],
             env_cb=_GrpcEnv,
-            skip_plat=build_platform.ALL_PY311),  # TODO: update to v1.50+
+            skip_plat=build_platform.ALL_PY311),
+        SourceOrPrebuilt(
+            'grpcio',
+            '1.54.2',
+            pyversions=['py3'],
+            packaged=build_platform.ALL_WIN,
+            env_cb=_GrpcEnv),
         SourceOrPrebuilt(
             'grpcio-tools',
             '1.32.0',
@@ -634,16 +640,12 @@ SPECS.update({
         SourceOrPrebuilt(
             'ninja',
             '1.10.2.4',
-            packaged=(
+            packaged=[
                 'mac-x64-py3.8',
                 'mac-arm64-py3.8',
-                'windows-x86-py3.8',
-                'windows-x86-py3.11',
-                'windows-x64-py3.8',
-                'windows-x64-py3.11',
                 'linux-arm64-py3.8',
                 'linux-arm64-py3.11',
-            ),
+            ] + build_platform.ALL_WIN,
             arch_map={
                 'mac-x64-py3.8': ['macosx_10_9_x86_64'],
                 'mac-arm64-py3.8': ['macosx_11_0_arm64'],
@@ -864,12 +866,7 @@ SPECS.update({
                     _CFFI_DEPENDENCY,
                 ],
             ),
-            packaged=(
-                'windows-x86-py3.8',
-                'windows-x86-py3.11',
-                'windows-x64-py3.8',
-                'windows-x64-py3.11',
-            ),
+            packaged=build_platform.ALL_WIN,
             skip_plat=[
                 'linux-armv6-py3.8',
                 'linux-armv6-py3.11',
