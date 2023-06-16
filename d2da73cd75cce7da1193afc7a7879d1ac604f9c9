@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38f18745_e4b8ef3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-06-16T00:22:24Z",
+      "side": 1,
+      "message": "Testing it on https://chrome-swarming.appspot.com/task?id\u003d62da5e28a0b33410\n\nMight need to adjust timeouts. (Don\u0027t know how long the tasks can remain pending right now)",
+      "revId": "d2da73cd75cce7da1193afc7a7879d1ac604f9c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
