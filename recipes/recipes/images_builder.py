@@ -55,6 +55,7 @@ def RunSteps(api, properties):
     meta, build_env = _checkout_git(api, properties.git_repo, properties.mode)
   elif properties.mode in (PROPERTIES.MODE_CI, PROPERTIES.MODE_TS):
     meta, build_env = _checkout_committed(
+    #meta = _checkout_committed(
         api, properties.mode, properties.project)
   elif properties.mode == PROPERTIES.MODE_CL:
     meta, build_env = _checkout_pending(api, properties.project)
@@ -170,7 +171,7 @@ def _checkout_committed(api, mode, project):
         'https://chromium.googlesource.com/infra/infra',
     ),
     PROPERTIES.PROJECT_INFRA_INTERNAL: (
-        'infra_internal',
+        'infra_internal_docker',
         True,
         'https://chrome-internal.googlesource.com/infra/infra_internal',
     ),
@@ -210,8 +211,8 @@ def _checkout_committed(api, mode, project):
       tags=['latest'],
       checkout=api.cloudbuildhelper.CheckoutMetadata(
           root=co.path,
-          repos=co.bot_update_step.json.output['manifest'],
-      )), lambda api: _infra_checkout_build_environ(co, api)
+          repos=co.bot_update_step.json.output['manifest']
+      )), lambda api: _infra_checkout_build_environ(co, api, internal)
 
 
 def _checkout_pending(api, project):
@@ -277,7 +278,7 @@ def _checkout_pending(api, project):
       checkout=api.cloudbuildhelper.CheckoutMetadata(
           root=co.path,
           repos=co.bot_update_step.json.output['manifest'],
-      )), lambda api: _infra_checkout_build_environ(co, api)
+      )), lambda api: _infra_checkout_build_environ(co, api, internal)
 
 
 def _checkout_git(api, repo, mode):
@@ -333,12 +334,20 @@ def _checkout_git(api, repo, mode):
 
 
 @contextmanager
-def _infra_checkout_build_environ(co, api):
-  with co.go_env():
-    # Use 'cloudbuildhelper' that comes with the infra checkout (it's in PATH),
-    # to make sure builders use the same version as developers.
-    api.cloudbuildhelper.command = 'cloudbuildhelper'
-    yield
+def _infra_checkout_build_environ(co, api, internal):
+  if internal:
+    with co.m.context(
+        cwd=co.path.join('infra_internal', 'go', 'src', 'infra_internal'),
+        env=co._go_env,
+        env_prefixes=co._go_env_prefixes,
+        env_suffixes=co._go_env_suffixes):
+      yield
+  else:
+    with co.go_env():
+      # Use 'cloudbuildhelper' that comes with the infra checkout (it's in PATH),
+      # to make sure builders use the same version as developers.
+      api.cloudbuildhelper.command = 'cloudbuildhelper'
+      yield
 
 
 def _date(api):
