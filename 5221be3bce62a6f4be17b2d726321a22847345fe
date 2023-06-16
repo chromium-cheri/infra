@@ -52,6 +52,24 @@
       "parentUuid": "d5b10e75_e5ad819c",
       "revId": "5221be3bce62a6f4be17b2d726321a22847345fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfdf09c4_77c99f81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-16T02:13:16Z",
+      "side": 1,
+      "message": "\u003e harder to check the code.\n\u003e https://github.com/golang/tools/tree/master/gopls\n\nAs Takuto said, this isn\u0027t an issue for me with the language server.\n\nA concern would be a review latency on remote-apis-sdks between Waterloo and Tokyo.\nBut IIUC, Takuto and I already have permission to submit?\nTakuto already contributed to the SDKs. http://screen/9jfGDkzxMzQ3cC2\nSo maybe it\u0027s fine as long as we have consensus from Foundry-X team.",
+      "parentUuid": "3f5e3686_d20a9677",
+      "revId": "5221be3bce62a6f4be17b2d726321a22847345fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
