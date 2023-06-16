@@ -34,6 +34,24 @@
       "parentUuid": "74bb54a0_ddacfe89",
       "revId": "27157b20ff25e1bb1c62241eeb44b4c115a79d8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea69c4ab_afde2de0",
+        "filename": "go/src/infra/vm_leaser/internal/constants/constants.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-06-16T20:12:45Z",
+      "side": 1,
+      "message": "I believe the test runtime threshold is 9 hours but we should double check on this. Are we using this field only from the cron job side to delete stale instances?",
+      "parentUuid": "c2a54131_f37cffb1",
+      "revId": "27157b20ff25e1bb1c62241eeb44b4c115a79d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
