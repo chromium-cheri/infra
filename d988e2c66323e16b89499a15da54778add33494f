@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49105bbf_d3e07fe9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-06-16T03:04:34Z",
+      "side": 1,
+      "message": "This will have no effect in production yet as nothing is pointing to this prod variable.",
+      "revId": "d988e2c66323e16b89499a15da54778add33494f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
