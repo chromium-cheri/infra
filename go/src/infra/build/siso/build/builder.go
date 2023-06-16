@@ -217,6 +217,12 @@ func New(ctx context.Context, graph Graph, opts Options) (*Builder, error) {
 	experiments.ShowOnce()
 	numCPU := runtime.NumCPU()
 	stepLimit := stepLimitFactor * numCPU
+	// no benefit more than 5000 concurrent cache lookups.
+	// reapi BenchmarckGetActionResult.
+	cacheLimit := stepLimit
+	if cacheLimit > 5000 {
+		cacheLimit = 5000
+	}
 	scanDepsLimit := scanDepsLimitFactor * numCPU
 	localLimit := numCPU
 	rewrapLimit := limitForREWrapper(ctx, numCPU)
@@ -263,7 +269,7 @@ func New(ctx context.Context, graph Graph, opts Options) (*Builder, error) {
 		reapiclient: opts.REAPIClient,
 		// sharedDepsLog:      opts.SharedDepsLog,
 		outputLocal:          opts.OutputLocal,
-		cacheSema:            semaphore.New("cache", stepLimit),
+		cacheSema:            semaphore.New("cache", cacheLimit),
 		cache:                opts.Cache,
 		failureSummaryWriter: opts.FailureSummaryWriter,
 		outputLogWriter:      opts.OutputLogWriter,
