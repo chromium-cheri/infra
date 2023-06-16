@@ -54,6 +54,8 @@ class OfflineWinPECustomization(customization.Customization):
     for off_action in wpec.offline_customization:
       for action in off_action.actions:
         helper.pin_src_from_action(action, self._source, ctx)
+    if self.tryrun:
+      wpec.image_dests.clear()  # pragma: nocover
 
   def download_sources(self):
     """ download_sources downloads the sources in the given config to disk"""
@@ -250,12 +252,13 @@ class OfflineWinPECustomization(customization.Customization):
           def_dest = self.outputs[0]
           # upload the output to default bucket for offline_winpe_customization
           self._source.upload_package(def_dest, self._workdir)
-          # upload to any custom destinations that might be given
-          cust = self._customization.offline_winpe_customization
-          for image_dest in cust.image_dests:
-            # update the link to the original upload.
-            image_dest.tags['orig'] = def_dest.tags['orig']
-            self._source.upload_package(image_dest, self._workdir)
+          if not self.tryrun:
+            # upload to any custom destinations that might be given
+            cust = self._customization.offline_winpe_customization
+            for image_dest in cust.image_dests:
+              # update the link to the original upload.
+              image_dest.tags['orig'] = def_dest.tags['orig']
+              self._source.upload_package(image_dest, self._workdir)
 
   def perform_winpe_action(self, action):
     """ perform_winpe_action Performs the given action
