@@ -106,6 +106,24 @@
       "parentUuid": "d6d1abf3_2eaf6486",
       "revId": "ecfdd2ec007914fa88aab4b8cc63982ecc7fce23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9691c2c_3539324b",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1002172
+      },
+      "writtenOn": "2023-06-16T07:48:46Z",
+      "side": 1,
+      "message": "Sorry, I just notice the last ping now.\nAs Takuto said this would not save all cases, but I also agreed Fumitoshi\u0027s opinion that this will work for most cases.\n\nMy important use-cases that I\u0027m struggling with compile errors are:\n\n1) write a band-new class in a new file\n2) large refactoring changes that touch so many files and expect compiler\u0027s helps to find affected files.\n\nFor 1) the file would be the last failed target.\n\nFor 2) most files are distributed and can be compiled in parallel. So, I guess they are rarely hidden behind a dependent file\u0027s compile error.\n\nSo, let me try the new version with this fix. I will send another feedback if I feel this would not be enough.",
+      "parentUuid": "37cc3c9a_60927eb2",
+      "revId": "ecfdd2ec007914fa88aab4b8cc63982ecc7fce23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
