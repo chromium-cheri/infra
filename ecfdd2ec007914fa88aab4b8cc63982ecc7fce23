@@ -88,6 +88,24 @@
       "parentUuid": "fa7cdcb6_fbcf246a",
       "revId": "ecfdd2ec007914fa88aab4b8cc63982ecc7fce23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37cc3c9a_60927eb2",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-16T03:05:16Z",
+      "side": 1,
+      "message": "Toyoshima-san, \nCan you confirm?",
+      "parentUuid": "d6d1abf3_2eaf6486",
+      "revId": "ecfdd2ec007914fa88aab4b8cc63982ecc7fce23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
