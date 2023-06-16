@@ -38,8 +38,7 @@ Make sure you're on the main branch and that your working tree is clean. Run
 `gae.py upload`. If everything worked, you should see a new version with name
 `{ID}-{commit hash}` in the cit-cli-metrics dashboard.
 
-If `gae.py upload` doesn't work, try `gae.py upload --app-id cit-cli-metrics
---app-dir .`
+If `gae.py upload` doesn't work, try `gae.py upload --app-id cit-cli-metrics --app-dir .`
 
 ### Migrating Traffic
 After uploading, navigate to the cit-cli-metrics dashboard and migrate traffic

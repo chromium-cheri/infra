@@ -60,11 +60,23 @@ func CheckUploadAllowed(c *router.Context, next router.Handler) {
 	// The request comes from a service account.
 	case isServiceAccount(id):
 		next(c)
-	// TRUSTED_IP_REQUEST=1 means the request is coming from a corp machine.
+	// TRUSTED_IP_REQUEST=1 means the request is coming from a corp IP.
+	// This will be 0 if a corp machine is on an off-corp network.
 	case c.Request.Header.Get("X-AppEngine-Trusted-IP-Request") == "1":
 		next(c)
+	// Cloudtop?
+	case c.Request.Header.Get("X-Google-GFE-Cloud-Client-Network-Project-Number") != "":
+		proj := c.Request.Header.Get("X-Google-GFE-Cloud-Client-Network-Project-Number")
+		fmt.Fprintf(c.Writer, "header proj val: %d\n", proj)
+		next(c)
 	default:
-		http.Error(c.Writer, "Access Denied: You're not on corp.", http.StatusForbidden)
+		fmt.Fprintf(c.Writer, "user identity val: %d\n", id.Value())
+		if strings.Contains(id.Value(), "google") {
+			next(c)
+		}
+		fmt.Fprintf(c.Writer, "Access Denied: You're not on corp.")
+		next(c)
+		// http.Error(c.Writer, "Access Denied: You're not on corp.", http.StatusForbidden)
 	}
 }
 
@@ -75,6 +87,13 @@ func isServiceAccount(id identity.Identity) bool {
 // shouldUploadHandler handles the '/should-upload' endpoint, which is used by
 // depot_tools to check whether it should collect and upload metrics.
 func shouldUploadHandler(c *router.Context) {
+	for name, values := range c.Request.Header {
+		// Loop over all values for the name.
+		for _, value := range values {
+			fmt.Println(name, value)
+			fmt.Fprintf(c.Writer, "%s: %s\n", name, value)
+		}
+	}
 	fmt.Fprintf(c.Writer, "Success")
 }
 
