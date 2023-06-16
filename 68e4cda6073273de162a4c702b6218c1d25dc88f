@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1776b39b_9f555a24",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/router_host_access.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-16T00:37:35Z",
+      "side": 1,
+      "message": "Please add description for all public methods, and structs, and interfaces on all files.",
+      "revId": "68e4cda6073273de162a4c702b6218c1d25dc88f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
