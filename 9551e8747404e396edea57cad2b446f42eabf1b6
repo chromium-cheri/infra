@@ -202,6 +202,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f30128dd_34053913",
+        "filename": "go/src/infra/cros/cmd/k8s-management/liveness-checker/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-06-16T21:56:22Z",
+      "side": 1,
+      "message": "Do you mean we should or shouldn\u0027t set timeout to the context? Your original comment said \"not the best with timeout\", but your link discusses using timeout in context, so I was confused 😞\n\nIn this change, I set the timeout in the main function, so we don\u0027t have to set another timeout in this function.",
+      "parentUuid": "6a4e4c4d_bc1e01e3",
+      "revId": "9551e8747404e396edea57cad2b446f42eabf1b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7e3b428_2f2e2cb1",
         "filename": "go/src/infra/cros/cmd/k8s-management/liveness-checker/main.go",
         "patchSetId": 4
