@@ -366,6 +366,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52a5d3dc_81b49e2c",
+        "filename": "go/src/infra/libs/cipkg_new/base/actions/transformer.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-16T06:58:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b8b80bc_435b8fea",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab8b0fcf_b3a1f0c3",
@@ -383,6 +401,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8815b3f1_c7e2e918",
+        "filename": "go/src/infra/libs/cipkg_new/base/actions/transformer.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-16T06:58:47Z",
+      "side": 1,
+      "message": "hmmm, actually I\u0027m not sure...maybe lost some context during some rewrite...Fixed.",
+      "parentUuid": "ab8b0fcf_b3a1f0c3",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9d73081_8973e561",
@@ -396,6 +432,30 @@
       "writtenOn": "2023-06-12T23:16:15Z",
       "side": 1,
       "message": "it seems like this is not used in this file? it probably should be deleted or at least moved to where it is used.",
+      "range": {
+        "startLine": 148,
+        "startChar": 5,
+        "endLine": 148,
+        "endChar": 17
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cb7108f_1670f648",
+        "filename": "go/src/infra/libs/cipkg_new/base/actions/transformer.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-16T06:58:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9d73081_8973e561",
       "range": {
         "startLine": 148,
         "startChar": 5,
@@ -1342,6 +1402,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "021f358d_2ea9bc0e",
+        "filename": "go/src/infra/libs/cipkg_new/base/generators/url.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-16T06:58:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc17ad9e_1c7f46b1",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1973e12d_f25d9e03",
@@ -1530,6 +1608,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0dc1015f_1bfb2a28",
+        "filename": "go/src/infra/libs/cipkg_new/base/packages.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-16T06:58:47Z",
+      "side": 1,
+      "message": "Also, we call `IncRef` before using any of package\u0027s content, which properly locks the package.",
+      "parentUuid": "a5dc62a4_b1a5e297",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "066df1bd_340f0fab",
         "filename": "go/src/infra/libs/cipkg_new/base/packages.go",
         "patchSetId": 20
@@ -1559,6 +1655,24 @@
       "side": 1,
       "message": "It\u0027s making the result extra clear that the package is not available if stamp doesn\u0027t exist.",
       "parentUuid": "066df1bd_340f0fab",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1ba601d_0a608ed4",
+        "filename": "go/src/infra/libs/cipkg_new/base/packages.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-16T06:58:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b545cfe1_2d93a010",
       "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
