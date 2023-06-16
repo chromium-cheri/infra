@@ -16,6 +16,24 @@
       "message": "Boris, do we still need this feature? \nI know we discussed about keeping the code, but the feature itself is not needed for the performance_cuj team right?",
       "revId": "6e405e89cbd1ca0a1f5aac6a6fe7069a9edcb952",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c0ef71a_76bcf588",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-06-16T01:54:47Z",
+      "side": 1,
+      "message": "I think this feature is not only for `CUJ`. This feature gets the host_id (machine id) that will be displayed on the CPCon `SATLab(Moblab) Id`. If I\u0027m wrong, please let me know. Thank you.",
+      "parentUuid": "39d9052d_240bf2fa",
+      "revId": "6e405e89cbd1ca0a1f5aac6a6fe7069a9edcb952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
