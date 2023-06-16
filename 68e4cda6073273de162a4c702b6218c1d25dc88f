@@ -16,6 +16,24 @@
       "message": "Please add description for all public methods, and structs, and interfaces on all files.",
       "revId": "68e4cda6073273de162a4c702b6218c1d25dc88f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a835f283_337c495c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/router_host_access.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-06-16T23:07:46Z",
+      "side": 1,
+      "message": "My bad, I\u0027ve been spoiled by our tast-tests repo which checks this on presubmit and forgot to go back and add the once I missed.\n\nDone (and also did this for the other pending CLs)",
+      "parentUuid": "1776b39b_9f555a24",
+      "revId": "68e4cda6073273de162a4c702b6218c1d25dc88f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

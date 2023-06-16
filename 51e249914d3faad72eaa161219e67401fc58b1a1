@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82381037_15f187b2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-06-16T23:07:46Z",
+      "side": 1,
+      "message": "I\u0027ve added a comment to the replaceInvalidWifiRouterFeatures that explains the purpose:\n```\n// This is to highlight errors in feature lists that are pulled from external\n// sources that may or may not have had their values checked against the enum\n// so that they may be fixed.\n```\n\nI like separating these for testing and reuse purposes rather than combining it into one loop. N is not likely to ever be over 100 (or even like, 15) so I\u0027d prefer clarity over efficiency here. Another thing is that the order is intentional here, resulting in invalid wifi features being sorted to the bottom since they would be numerically sorted after all other known values, making it more human-readable.",
+      "parentUuid": "034a6bb1_2e10dbdc",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 14
+      },
+      "revId": "51e249914d3faad72eaa161219e67401fc58b1a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51079c60_e65e33bc",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-06-16T00:37:35Z",
       "side": 1,
       "message": "probably we can simplify it by \n```\n...\nif includedFeatures[value] {\n\tcontinue\n}\nincludedFeatures[value] \u003d true\nresult \u003d append(result, feature)\n```",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 3
+      },
+      "revId": "51e249914d3faad72eaa161219e67401fc58b1a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bec1626e_5cc8e026",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-06-16T23:07:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51079c60_e65e33bc",
       "range": {
         "startLine": 28,
         "startChar": 2,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23ee2671_1103ca10",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-06-16T23:07:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66d998da_a771c77f",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 10
+      },
+      "revId": "51e249914d3faad72eaa161219e67401fc58b1a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c91c084d_e91c662f",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-06-16T00:37:35Z",
       "side": 1,
       "message": "maybe more simplier\n```\nm :\u003d make(map[int32]int32)\nfor s, featureSet :\u003d range featureSets {\n        mi :\u003d make(map[int32]int32)\n\tfor _, feature :\u003d range featureSet {\n\t        v :\u003d int32(feature)\n\t        if mi[v] {\n\t           continue // already counted\n\t        }\n\t\tmi[v] \u003d true\n\t\tm[v] \u003d m[v] + 1\n\t}\n}\ntotal :\u003d len(featureSets)\nvar common []labapi.WifiRouterFeature\nfor k, v :\u003d range m {\n    if v \u003c total {\n       contine//not common\n    }\n    common \u003d append( common,labapi.WifiRouterFeature_name[k]) \n}\nreturn common\n```",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 98,
+        "endChar": 14
+      },
+      "revId": "51e249914d3faad72eaa161219e67401fc58b1a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "918e31af_0500f7db",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-06-16T23:07:46Z",
+      "side": 1,
+      "message": "Ah yes that\u0027s better. I\u0027ve updated it to use this method.",
+      "parentUuid": "c91c084d_e91c662f",
       "range": {
         "startLine": 68,
         "startChar": 1,
@@ -127,6 +223,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1716ee55_623d4c1e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-06-16T23:07:46Z",
+      "side": 1,
+      "message": "I guess I could have used cros.ReleaseBoard, but I\u0027d rather just keep it here as the logic is pretty simple and cors.ReleaseBoard emits a log that might be confusing to read since it\u0027s not the DUT like it normally would.\n\nThe regex match function is also used to identify OpenWrt devices and is the same way we do router host identification in Tast. Keeping it local and consistent is worth it IMO.",
+      "parentUuid": "15c7b4aa_4c4ada59",
+      "revId": "51e249914d3faad72eaa161219e67401fc58b1a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e92f7d87_01fefff7",
@@ -150,6 +264,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3da2bfc3_dbac9e0c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/router_host_access.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-06-16T23:07:46Z",
+      "side": 1,
+      "message": "This is to allow for using RunRequest.InBackground and handling \"success\" command executions that return non-zero exit codes.",
+      "parentUuid": "e92f7d87_01fefff7",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 65
+      },
+      "revId": "51e249914d3faad72eaa161219e67401fc58b1a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f598378b_5d8c2e3e",
@@ -163,6 +301,24 @@
       "writtenOn": "2023-06-16T00:37:35Z",
       "side": 1,
       "message": "hint: seems like another wrapper like a runner, why do we use direct runner?",
+      "revId": "51e249914d3faad72eaa161219e67401fc58b1a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c478bd95_d280a8da",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/router_host_access.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-06-16T23:07:46Z",
+      "side": 1,
+      "message": "This was needed to use `cros.WaitUntilSSHable`, but isn\u0027t public as the intent is to use `RouterHostAccess.Run` normally to abstract out the need to worry about the ssh username variances",
+      "parentUuid": "f598378b_5d8c2e3e",
       "revId": "51e249914d3faad72eaa161219e67401fc58b1a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
