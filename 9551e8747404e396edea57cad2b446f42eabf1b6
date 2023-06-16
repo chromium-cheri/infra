@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac821a3f_e5d27924",
+        "filename": "go/src/infra/cros/cmd/k8s-management/liveness-checker/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-16T04:54:15Z",
+      "side": 1,
+      "message": "nit: missed dot at the end.",
+      "range": {
+        "startLine": 44,
+        "startChar": 97,
+        "endLine": 44,
+        "endChar": 98
+      },
+      "revId": "9551e8747404e396edea57cad2b446f42eabf1b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbfa90ac_fa84632b",
+        "filename": "go/src/infra/cros/cmd/k8s-management/liveness-checker/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-16T04:54:15Z",
+      "side": 1,
+      "message": "please add additionally check for serviceURI.",
+      "revId": "9551e8747404e396edea57cad2b446f42eabf1b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f58b0bc6_5227a12c",
+        "filename": "go/src/infra/cros/cmd/k8s-management/liveness-checker/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-16T04:54:15Z",
+      "side": 1,
+      "message": "i think just cast `time.Duration(*timeout)` will work and then multiply to seconds",
+      "range": {
+        "startLine": 52,
+        "startChar": 58,
+        "endLine": 52,
+        "endChar": 83
+      },
+      "revId": "9551e8747404e396edea57cad2b446f42eabf1b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69d03173_92bd4ee2",
+        "filename": "go/src/infra/cros/cmd/k8s-management/liveness-checker/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-16T04:54:15Z",
+      "side": 1,
+      "message": "not the best with timeout but does it expect to run target function in goroutine and wait Done() in select?",
+      "revId": "9551e8747404e396edea57cad2b446f42eabf1b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7e3b428_2f2e2cb1",
+        "filename": "go/src/infra/cros/cmd/k8s-management/liveness-checker/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-16T04:54:15Z",
+      "side": 1,
+      "message": "probably good to check if endpoint is empty?",
+      "revId": "9551e8747404e396edea57cad2b446f42eabf1b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
