@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54f79d19_8b30248b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-16T21:34:51Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "9551e8747404e396edea57cad2b446f42eabf1b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac821a3f_e5d27924",
@@ -161,6 +178,24 @@
       "side": 1,
       "message": "Not quite understand the question. `tsmon.Shutdown` flushes the metrics so it might be stuck due to networking issues. That\u0027s why I think it need timeout.",
       "parentUuid": "69d03173_92bd4ee2",
+      "revId": "9551e8747404e396edea57cad2b446f42eabf1b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a4e4c4d_bc1e01e3",
+        "filename": "go/src/infra/cros/cmd/k8s-management/liveness-checker/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-16T21:34:51Z",
+      "side": 1,
+      "message": "I think usage in this case need to something like in example https://medium.com/geekculture/timeout-context-in-go-e88af0abd08d",
+      "parentUuid": "88c7782e_c8491550",
       "revId": "9551e8747404e396edea57cad2b446f42eabf1b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
