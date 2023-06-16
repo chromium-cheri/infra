@@ -250,19 +250,12 @@ func deleteInstance(ctx context.Context, r *api.ReleaseVMRequest) error {
 	}
 
 	logging.Debugf(ctx, "instance request params: %v", req)
-	op, err := c.Delete(ctx, req)
+	_, err = c.Delete(ctx, req)
 	if err != nil {
 		return fmt.Errorf("unable to delete instance: %v", err)
 	}
 
-	// Duplicate requests will not error. Both requests will receive its own
-	// response.
-	err = op.Wait(ctx)
-	if err != nil {
-		return fmt.Errorf("unable to wait for the operation: %v", err)
-	}
-
-	logging.Infof(ctx, "instance deleted")
+	logging.Infof(ctx, "instance delete request received by GCP")
 	return nil
 }
 
