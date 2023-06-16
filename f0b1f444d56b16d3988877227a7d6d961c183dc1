@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb9a0470_b7db4d67",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-06-16T16:13:45Z",
+      "side": 1,
+      "message": "Why are these two options toggled based off req.Filter?",
+      "revId": "f0b1f444d56b16d3988877227a7d6d961c183dc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de3478be_4c9c78ee",
+        "filename": "go/src/infra/appengine/test-resources/sql/create_file_summary_table.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-06-16T16:13:45Z",
+      "side": 1,
+      "message": "\u0027Repo\u0027",
+      "range": {
+        "startLine": 3,
+        "startChar": 38,
+        "endLine": 3,
+        "endChar": 39
+      },
+      "revId": "f0b1f444d56b16d3988877227a7d6d961c183dc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
