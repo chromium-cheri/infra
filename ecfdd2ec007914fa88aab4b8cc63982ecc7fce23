@@ -124,6 +124,24 @@
       "parentUuid": "37cc3c9a_60927eb2",
       "revId": "ecfdd2ec007914fa88aab4b8cc63982ecc7fce23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ec8402d_1d1009a2",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-16T07:56:36Z",
+      "side": 1,
+      "message": "Thank you for your detailed feedback! That\u0027s very helpful.",
+      "parentUuid": "e9691c2c_3539324b",
+      "revId": "ecfdd2ec007914fa88aab4b8cc63982ecc7fce23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
