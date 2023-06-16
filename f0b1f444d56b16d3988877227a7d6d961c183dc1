@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a18f022b_a3538149",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-06-16T16:33:26Z",
+      "side": 1,
+      "message": "The query will aggregate the child_file_summaries metrics if there\u0027s a filter. If there is not a filter the aggregate already exists in row and doesn\u0027t need to be done again. Added a comment",
+      "parentUuid": "eb9a0470_b7db4d67",
+      "revId": "f0b1f444d56b16d3988877227a7d6d961c183dc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de3478be_4c9c78ee",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-06-16T16:13:45Z",
       "side": 1,
       "message": "\u0027Repo\u0027",
+      "range": {
+        "startLine": 3,
+        "startChar": 38,
+        "endLine": 3,
+        "endChar": 39
+      },
+      "revId": "f0b1f444d56b16d3988877227a7d6d961c183dc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02453e4a_8382daff",
+        "filename": "go/src/infra/appengine/test-resources/sql/create_file_summary_table.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-06-16T16:33:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de3478be_4c9c78ee",
       "range": {
         "startLine": 3,
         "startChar": 38,
