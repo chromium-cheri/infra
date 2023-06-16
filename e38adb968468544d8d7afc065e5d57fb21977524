@@ -158,6 +158,30 @@
       },
       "revId": "e38adb968468544d8d7afc065e5d57fb21977524",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bc40b42_27407841",
+        "filename": "go/src/infra/cros/recovery/config/plans.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2023-06-16T10:16:15Z",
+      "side": 1,
+      "message": "Yeah, I wonder if this is needed, because this string is not repeated at other places, I worry if people wouldn\u0027t know what `HMR` means, I hope we can still keep the full name, will this make other places become longer too? Feel free to let me know if you have other concerns.",
+      "parentUuid": "39e2a9ac_eb3bd1cb",
+      "range": {
+        "startLine": 20,
+        "startChar": 25,
+        "endLine": 20,
+        "endChar": 43
+      },
+      "revId": "e38adb968468544d8d7afc065e5d57fb21977524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
