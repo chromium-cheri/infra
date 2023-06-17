@@ -23,7 +23,8 @@ import (
 )
 
 var (
-	AddPeripheralHMRCmd = hmrCmd(actionAdd)
+	AddPeripheralHMRCmd    = hmrCmd(actionAdd)
+	DeletePeripheralHMRCmd = hmrCmd(actionDelete)
 )
 
 // hmrCmd creates command for adding, removing, or replacing HMR on a DUT.
@@ -134,6 +135,8 @@ func (c *manageHmrCmd) runHmrAction(current *lab.HumanMotionRobot) (*lab.HumanMo
 	switch c.mode {
 	case actionAdd:
 		return c.createHmr()
+	case actionDelete:
+		return nil, nil
 	default:
 		return nil, errors.Reason("unknown action: %d", c.mode).Err()
 	}
@@ -167,25 +170,43 @@ func (c *manageHmrCmd) cleanAndValidateFlags() error {
 		errStrs = append(errStrs, errDUTMissing)
 	}
 
+	if c.mode == actionDelete {
+		return checkErrStr(c, errStrs)
+	}
+
+	checkHostnames(c, &errStrs)
+	checkHmrModel(c, &errStrs)
+	checkRPM(c, &errStrs)
+
+	return checkErrStr(c, errStrs)
+}
+
+func checkHostnames(c *manageHmrCmd, errStrs *[]string) {
 	hostnames := []string{c.touchHostPi, c.hmrPi}
 	for _, hostname := range hostnames {
 		hostname = strings.TrimSpace(hostname)
 		if hostname == "" {
-			errStrs = append(errStrs, errNoHostname)
+			*errStrs = append(*errStrs, errNoHostname)
 		}
 	}
+}
 
+func checkHmrModel(c *manageHmrCmd, errStrs *[]string) {
 	c.hmrModel = strings.TrimSpace(c.hmrModel)
 	if c.hmrModel == "" {
-		errStrs = append(errStrs, errEmptyHmrModel)
+		*errStrs = append(*errStrs, errEmptyHmrModel)
 	}
+}
 
+func checkRPM(c *manageHmrCmd, errStrs *[]string) {
 	if (c.rpmHostname != "" && c.rpmOutlet == "") || (c.rpmHostname == "" && c.rpmOutlet != "") {
-		errStrs = append(errStrs, fmt.Sprintf("Need both rpm and its outlet. %s:%s is invalid", c.rpmHostname, c.rpmOutlet))
+		*errStrs = append(*errStrs, fmt.Sprintf("Need both rpm and its outlet. %s:%s is invalid", c.rpmHostname, c.rpmOutlet))
 	}
+}
+
+func checkErrStr(c *manageHmrCmd, errStrs []string) error {
 	if len(errStrs) == 0 {
 		return nil
 	}
-
 	return cmdlib.NewQuietUsageError(c.Flags, fmt.Sprintf("Wrong usage!!\n%s", strings.Join(errStrs, "\n")))
 }
