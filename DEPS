@@ -1,3 +1,4 @@
+use_relative_paths = True
 vars = {
   "chromium_git": "https://chromium.googlesource.com",
   "external_github": "https://chromium.googlesource.com/external/github.com",
@@ -11,18 +12,9 @@ vars = {
   # This package is an awful way to distribute software, so if you see an
   # opportunity to kill it, please do so.
   "infra_env_python": "disabled",
-  #
-  # This is used during the transition phase of moving infra repos to git
-  # submodules. To add new deps here check with the Chrome Source Team.
-  "infra_superproject_checkout": False,
 }
 
 deps = {
-  "build": {
-    "url": "{chromium_git}/chromium/tools/build.git",
-    "condition": "not infra_superproject_checkout",
-  },
-
   # Used to initiate bootstrapping.
   #
   # This commit resolves to tag "16.7.12".
@@ -108,27 +100,12 @@ deps = {
   "infra/packages/expect_tests":
      "{chromium_git}/infra/testing/expect_tests.git@" +
      "823c363d418baab7dc2dbdf184136dcfac532f64",
-  "testing_support": {
-     "url": "{chromium_git}/infra/testing/testing_support.git",
-     "condition": "not infra_superproject_checkout",
-  },
 
   "infra/appengine/third_party/npm_modules": {
      "url":
         "{chromium_git}/infra/third_party/npm_modules.git@" +
         "f83fafaa22f5ff396cf5306285ca3806d1b2cf1b",
      "condition": "checkout_linux or checkout_mac",
-  },
-
-  "gcloud": {
-    'packages': [
-      {
-        'package': 'infra/3pp/tools/gcloud/${{os=mac,linux}}-${{arch=amd64}}',
-        'version': 'version:2@427.0.0.chromium.3',
-      }
-    ],
-    'dep_type': 'cipd',
-    'condition': 'not infra_superproject_checkout',
   },
 
   "infra/cipd": {
@@ -201,25 +178,11 @@ deps = {
 hooks = [
   {
     "pattern": ".",
-    "action": [
-      "python3", "-u", "./infra/bootstrap/remove_orphaned_pycs.py",
-    ],
-  },
-
-  {
-    "pattern": ".",
     "condition": "'{infra_env_python}' != 'disabled'",
     "action": [
       Var("infra_env_python"), "-u", "./infra/bootstrap/bootstrap.py",
       "--deps_file", "infra/bootstrap/deps.pyl", "infra/ENV"
     ],
-  },
-  {
-    "pattern": ".",
-    "action": [
-      "python3", "./infra/migration_warning.py"
-    ],
-    "condition": "not infra_superproject_checkout",
   },
 ]
 
