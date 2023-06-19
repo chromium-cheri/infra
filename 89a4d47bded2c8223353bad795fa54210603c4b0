@@ -145,6 +145,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4045b71f_dbf13193",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-19T06:48:36Z",
+      "side": 1,
+      "message": "yeah, expect to be 0 for rewrapper mode.",
+      "parentUuid": "ec3f073d_4bbf6f69",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 3
+      },
+      "revId": "89a4d47bded2c8223353bad795fa54210603c4b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4c8191fe_474e6fe7",
         "filename": "go/src/infra/build/siso/build/progress.go",
         "patchSetId": 3
@@ -189,6 +213,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12e297c0_c1da77a9",
+        "filename": "go/src/infra/build/siso/build/progress.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-19T06:48:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "008dadc6_25951318",
+      "range": {
+        "startLine": 153,
+        "startChar": 4,
+        "endLine": 153,
+        "endChar": 25
+      },
+      "revId": "89a4d47bded2c8223353bad795fa54210603c4b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f89c23d8_3f64c2dc",
@@ -202,6 +250,30 @@
       "writtenOn": "2023-06-19T06:34:08Z",
       "side": 1,
       "message": "What is `n`? I found https://en.wikipedia.org/wiki/ANSI_escape_code#SGR but it\u0027s not so easy to understand what good values are to pass here.",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 34
+      },
+      "revId": "89a4d47bded2c8223353bad795fa54210603c4b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32dfcdb8_b5c5d31c",
+        "filename": "go/src/infra/build/siso/ui/ui.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-19T06:48:36Z",
+      "side": 1,
+      "message": "yeah, it is explained in https://en.wikipedia.org/wiki/ANSI_escape_code#SGR_(Select_Graphic_Rendition)_parameters\ne.g.\nn\u003d0 is to reset\nn\u003d1 is to make bold\n...",
+      "parentUuid": "f89c23d8_3f64c2dc",
       "range": {
         "startLine": 76,
         "startChar": 0,
