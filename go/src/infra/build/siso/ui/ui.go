@@ -71,3 +71,8 @@ func writeLinesMaxWidth(buf *bytes.Buffer, msgs []string, width int) {
 		fmt.Fprint(buf, msg)
 	}
 }
+
+// SGR formats s in SGR (select graphic rendition).
+func SGR(n int, s string) string {
+	return fmt.Sprintf("\033[%dm%s\033[0m", n, s)
+}
