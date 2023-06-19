@@ -93,6 +93,123 @@
       },
       "revId": "89a4d47bded2c8223353bad795fa54210603c4b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec3f073d_4bbf6f69",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-06-19T06:34:08Z",
+      "side": 1,
+      "message": "Is it expected that this was zero during my entire build (with rewrapper)?",
+      "parentUuid": "f6f09b7d_5f6dbc90",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 3
+      },
+      "revId": "89a4d47bded2c8223353bad795fa54210603c4b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fb19b4c_199c2289",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-06-19T06:34:08Z",
+      "side": 1,
+      "message": "Mhm... I see how this can be confusing here in the example, but I currently don\u0027t have a better idea either. I\u0027m OK with just using it like this for now, it\u0027s definitely easier to understand than before :)",
+      "parentUuid": "63c0c4e6_cffc1edb",
+      "range": {
+        "startLine": 20,
+        "startChar": 25,
+        "endLine": 20,
+        "endChar": 30
+      },
+      "revId": "89a4d47bded2c8223353bad795fa54210603c4b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c8191fe_474e6fe7",
+        "filename": "go/src/infra/build/siso/build/progress.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-06-19T06:34:08Z",
+      "side": 1,
+      "message": "This is a nice idea - it shows when we could have more parallelism, but we are currently limited by available resources :)",
+      "range": {
+        "startLine": 151,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 48
+      },
+      "revId": "89a4d47bded2c8223353bad795fa54210603c4b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "008dadc6_25951318",
+        "filename": "go/src/infra/build/siso/build/progress.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-06-19T06:34:08Z",
+      "side": 1,
+      "message": "Can we add a constant for this?",
+      "range": {
+        "startLine": 153,
+        "startChar": 4,
+        "endLine": 153,
+        "endChar": 25
+      },
+      "revId": "89a4d47bded2c8223353bad795fa54210603c4b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f89c23d8_3f64c2dc",
+        "filename": "go/src/infra/build/siso/ui/ui.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-06-19T06:34:08Z",
+      "side": 1,
+      "message": "What is `n`? I found https://en.wikipedia.org/wiki/ANSI_escape_code#SGR but it\u0027s not so easy to understand what good values are to pass here.",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 34
+      },
+      "revId": "89a4d47bded2c8223353bad795fa54210603c4b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
