@@ -48,6 +48,47 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "389a2b8f_a63efc39",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-19T04:53:55Z",
+      "side": 1,
+      "message": "I see, could you add that case to description too?",
+      "parentUuid": "b9ab7947_f6ced73c",
+      "range": {
+        "startLine": 26,
+        "startChar": 7,
+        "endLine": 26,
+        "endChar": 20
+      },
+      "revId": "40a6afefbe038d63f7e358d6d75bc80363298dfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f7bf86e_9a7e35f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-19T04:53:55Z",
+      "side": 1,
+      "message": "Could you elaborate how to get this number more?",
+      "revId": "40a6afefbe038d63f7e358d6d75bc80363298dfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "10c13dd6_024a27c0",
