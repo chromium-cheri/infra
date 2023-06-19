@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "40dfaeb1_28eed649",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-19T05:00:38Z",
+      "side": 1,
+      "message": "Without before, it is not so clear how it is changed.",
+      "parentUuid": "330da3b9_07cc9e5d",
+      "revId": "fd2aed8163b6ed027da78dcf36b16e0f8a2a59d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "11e3f42c_8faf0884",
