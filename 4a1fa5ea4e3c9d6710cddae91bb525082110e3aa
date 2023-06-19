@@ -571,6 +571,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c8a2a4a_63e50861",
+        "filename": "go/src/infra/build/siso/subcmd/recall/recall/recall.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-19T06:18:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bdc5d06_9154ecfb",
+      "revId": "4a1fa5ea4e3c9d6710cddae91bb525082110e3aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efb95c00_29071fb2",
