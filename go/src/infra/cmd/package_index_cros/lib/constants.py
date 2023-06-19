@@ -8,6 +8,9 @@ PACKAGE_ROOT_DIR = os.path.dirname(os.path.dirname(__file__))
 PACKAGE_LIB_DIR = os.path.dirname(__file__)
 PACKAGE_SCRIPTS_DIR = os.path.join(PACKAGE_ROOT_DIR, 'scripts')
 
+INFRA_ROOT_DIR = os.path.abspath(
+    os.path.join(PACKAGE_ROOT_DIR, 7 * (os.pardir + os.sep)))
+
 PRINT_DEPS_SCRIPT_PATH = os.path.join(PACKAGE_SCRIPTS_DIR, 'print_deps.py')
 
 # Set of packages that should be fine to work with but are not handled properly
