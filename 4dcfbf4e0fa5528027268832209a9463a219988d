@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0974251_95c01d8f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-19T01:38:57Z",
+      "side": 1,
+      "message": "This CL doesn\u0027t use NewFromProtoUnvalidated?",
+      "range": {
+        "startLine": 13,
+        "startChar": 133,
+        "endLine": 13,
+        "endChar": 156
+      },
+      "revId": "4dcfbf4e0fa5528027268832209a9463a219988d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
