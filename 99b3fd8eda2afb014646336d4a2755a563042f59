@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "457e25a0_d007cd9e",
+        "filename": "go/src/infra/tools/git/git_flag.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1560543
+      },
+      "writtenOn": "2023-06-19T04:36:24Z",
+      "side": 1,
+      "message": "afaict, sync only updates information about remote (from local .gitsubmodule), but doesn\u0027t do any remote operation.",
+      "range": {
+        "startLine": 182,
+        "startChar": 7,
+        "endLine": 182,
+        "endChar": 14
+      },
+      "revId": "99b3fd8eda2afb014646336d4a2755a563042f59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
