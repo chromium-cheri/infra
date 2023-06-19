@@ -45,6 +45,54 @@
       },
       "revId": "89a4d47bded2c8223353bad795fa54210603c4b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63c0c4e6_cffc1edb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-19T06:13:29Z",
+      "side": 1,
+      "message": "remote action is currently active steps.\n\ncache only shows completed steps.",
+      "parentUuid": "6a5b6b78_79b10782",
+      "range": {
+        "startLine": 20,
+        "startChar": 25,
+        "endLine": 20,
+        "endChar": 30
+      },
+      "revId": "89a4d47bded2c8223353bad795fa54210603c4b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6f09b7d_5f6dbc90",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-19T06:13:29Z",
+      "side": 1,
+      "message": "preprocessing (i.e. scandeps or so. any work before running the command)",
+      "parentUuid": "187fceda_4ee643a9",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 3
+      },
+      "revId": "89a4d47bded2c8223353bad795fa54210603c4b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
