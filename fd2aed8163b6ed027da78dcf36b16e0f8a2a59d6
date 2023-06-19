@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "64073810_4487d3a2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-19T04:46:24Z",
+      "side": 1,
+      "message": "Can we see before/after screenshot?",
+      "revId": "fd2aed8163b6ed027da78dcf36b16e0f8a2a59d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "11e3f42c_8faf0884",
@@ -14,6 +31,29 @@
       "writtenOn": "2023-06-19T04:33:03Z",
       "side": 1,
       "message": "how about this?",
+      "revId": "fd2aed8163b6ed027da78dcf36b16e0f8a2a59d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37d41a6d_33661857",
+        "filename": "go/src/infra/build/siso/ui/ui.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-19T04:46:24Z",
+      "side": 1,
+      "message": "formats?",
+      "range": {
+        "startLine": 75,
+        "startChar": 7,
+        "endLine": 75,
+        "endChar": 13
+      },
       "revId": "fd2aed8163b6ed027da78dcf36b16e0f8a2a59d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
