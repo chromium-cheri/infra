@@ -53,6 +53,7 @@ import collections
 import itertools
 import logging
 import time
+from redirect import redirectissue
 
 import settings
 from features import features_constants
@@ -1623,6 +1624,13 @@ class WorkEnv(object):
     self._AssertUserCanViewIssue(
         issue, allow_viewing_deleted=allow_viewing_deleted)
     return issue
+
+  def GetIssueMigratedID(self, project_name, local_id):
+    """Return the redirect id for a specific issue."""
+    if project_name is None or local_id is None:
+      logging.warning('No project name or local id: %r:%r', project_name, local_id)
+      return None
+    return redirectissue.RedirectIssue.Get(project_name, local_id)
 
   def GetRelatedIssueRefs(self, issues):
     """Return a dict {iid: (project_name, local_id)} for all related issues."""
