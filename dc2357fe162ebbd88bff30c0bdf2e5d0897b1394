@@ -52,6 +52,24 @@
       "parentUuid": "12e819fb_8249261d",
       "revId": "dc2357fe162ebbd88bff30c0bdf2e5d0897b1394",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a5205af_75bedef3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-20T08:27:58Z",
+      "side": 1,
+      "message": "It grows json output unnecessary, etc.",
+      "parentUuid": "d28759ac_c3a86de3",
+      "revId": "dc2357fe162ebbd88bff30c0bdf2e5d0897b1394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
