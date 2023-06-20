@@ -16,6 +16,23 @@
       "message": "Hi team, this CL is to implement the shivas delete command line. PTAL when you\u0027re available 😎",
       "revId": "64702303663cb26ccfc2a6902ec1bae6a5010b15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cab82e7_167d8506",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/hmr.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-06-20T17:27:18Z",
+      "side": 1,
+      "message": "This error message currently says `at least one \u0027-hostname\u0027 is required\nat least one \u0027-hostname\u0027 is required`, which is rather confusing. I think we should have a HMR-specific message here.",
+      "revId": "64702303663cb26ccfc2a6902ec1bae6a5010b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
