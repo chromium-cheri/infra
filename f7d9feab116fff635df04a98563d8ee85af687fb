@@ -291,6 +291,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f28381d_160e1feb",
+        "filename": "go/src/infra/libs/cipkg_new/base/actions/reexec.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-20T06:08:01Z",
+      "side": 1,
+      "message": "Replaced with protoreflect.FullName",
+      "parentUuid": "873d768a_7d871dc2",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebc7c90c_126d39cf",
@@ -483,6 +501,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "388f1a58_eba5d23b",
+        "filename": "go/src/infra/libs/cipkg_new/base/actions/url.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-20T06:08:01Z",
+      "side": 1,
+      "message": "Using proto.Message instead.",
+      "parentUuid": "419d655f_afde18bb",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8570122e_265fb05e",
@@ -595,6 +631,24 @@
       "writtenOn": "2023-06-12T17:36:11Z",
       "side": 1,
       "message": "yeah this definitely should be an enum, I think",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4d1ec01_0869f2a7",
+        "filename": "go/src/infra/libs/cipkg_new/base/actions/url.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-20T06:08:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4e75c76_311dea8d",
       "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
