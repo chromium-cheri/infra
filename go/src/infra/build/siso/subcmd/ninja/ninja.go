@@ -330,6 +330,8 @@ func (c *ninjaCmdRun) run(ctx context.Context) (err error) {
 			return err
 		}
 		cacheStore = client.CacheStore()
+	} else {
+		ui.Default.PrintLines("reapi is disabled\n")
 	}
 	cache, err := build.NewCache(ctx, build.CacheOptions{
 		Store:      cacheStore,
