@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7366fa2_02ad7cbb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-20T07:46:19Z",
+      "side": 1,
+      "message": "Explain why you add this subcommand?",
+      "revId": "856d2924a82e6a00781c31c76fa0d743fc14b459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9b57c55_af4c9424",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-20T07:46:19Z",
+      "side": 1,
+      "message": "It is better to format this when this is expected to be read by human?",
+      "revId": "856d2924a82e6a00781c31c76fa0d743fc14b459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0d32afb_95347d9f",
+        "filename": "go/src/infra/build/siso/subcmd/metricscmp/metricscmp.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-20T07:46:19Z",
+      "side": 1,
+      "message": "no explanation for join?",
+      "range": {
+        "startLine": 34,
+        "startChar": 32,
+        "endLine": 34,
+        "endChar": 36
+      },
+      "revId": "856d2924a82e6a00781c31c76fa0d743fc14b459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
