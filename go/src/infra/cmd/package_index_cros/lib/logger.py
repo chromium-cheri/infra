@@ -2,6 +2,8 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+"""Sets up logging."""
+
 import logging
 
 
@@ -13,7 +15,7 @@ def SetupLogger(level: int = logging.WARNING):
   logger.setLevel(level)
 
   formatter = logging.Formatter(
-      '[%(levelname)s][%(filename)s:%(lineno)d] %(message)s')
+      "[%(levelname)s][%(filename)s:%(lineno)d] %(message)s")
 
   ch = logging.StreamHandler()
   ch.setLevel(level)
