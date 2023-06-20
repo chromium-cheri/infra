@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b97a154f_fcc3bbab",
+        "filename": "go/src/infra/build/siso/subcmd/metricscmp/metricscmp.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-20T06:30:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20848a1d_41fc6f33",
+      "revId": "7b794e1b2cf34ab08ce79745f1247d037f03c1aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aac755b5_46cb5692",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba4d3698_7089f9b5",
+        "filename": "go/src/infra/build/siso/subcmd/metricscmp/metricscmp.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-20T06:30:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aac755b5_46cb5692",
+      "range": {
+        "startLine": 29,
+        "startChar": 36,
+        "endLine": 29,
+        "endChar": 43
+      },
+      "revId": "7b794e1b2cf34ab08ce79745f1247d037f03c1aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70142ed8_beb7914d",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-06-20T05:52:11Z",
       "side": 1,
       "message": "target?",
+      "range": {
+        "startLine": 77,
+        "startChar": 65,
+        "endLine": 77,
+        "endChar": 70
+      },
+      "revId": "7b794e1b2cf34ab08ce79745f1247d037f03c1aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbec97ab_ce7007d6",
+        "filename": "go/src/infra/build/siso/subcmd/metricscmp/metricscmp.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-20T06:30:59Z",
+      "side": 1,
+      "message": "Done\n\nmaybe, a is target and b is base (as diff shows a -b )?",
+      "parentUuid": "70142ed8_beb7914d",
       "range": {
         "startLine": 77,
         "startChar": 65,
