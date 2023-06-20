@@ -8,6 +8,10 @@ This is done by grabbing the HTML for a download page and scraping it. The URL
 for a particular platform/generation combination is fixed, but the particular
 driver version and its download link is determined by a dropdown menu on that
 page.
+
+This file needs to be kept in sync with the version in
+intel_gen_7_to_10_drivers/ except for the constants in main() until 3pp code
+sharing is properly supported on Windows.
 """
 
 import argparse
@@ -21,10 +25,6 @@ import bs4
 import requests
 
 BASE_URL = 'https://www.intel.com'
-DOWNLOAD_PAGE_URL_SUFFIX = (
-    '/content/www/us/en/download/762755/'
-    'intel-6th-10th-gen-processor-graphics-windows.html')
-ZIP_NAME = 'intel_gen_6_to_12_driver.zip'
 
 DRIVER_VERSION_REGEX = re.compile(r'^\s*(\d+\.\d+\.\d+\.\d+)\s+.*$')
 SHA1_REGEX = re.compile(r'^\s*SHA1:\s*([a-fA-F0-9]{40})\s*$')
@@ -103,13 +103,16 @@ def _verify_driver_version_matches_3pp(soup: bs4.BeautifulSoup, url: str,
                        (requested_driver_version, actual_driver_version))
 
 
-def _get_zip_download_button(soup: bs4.BeautifulSoup, url: str) -> bs4.Tag:
-  """Finds the relevant download button for the driver .zip
+def _get_file_download_button(soup: bs4.BeautifulSoup, url: str,
+                              file_extension: str) -> bs4.Tag:
+  """Finds the relevant download button for the driver file.
 
   Args:
     soup: A BeautifulSoup object that has parsed the HTML for an Intel driver
         download page.
     url: A string containing the URL that provided the HTML parsed by |soup|.
+    file_extension: A string containing the file extension to check for such as
+        .zip.
 
   Returns:
     A BeautifulSoup Tag object for the download button for the driver in .zip
@@ -127,40 +130,47 @@ def _get_zip_download_button(soup: bs4.BeautifulSoup, url: str) -> bs4.Tag:
   chosen_button = None
   for button in download_buttons:
     chosen_button = button
-    if button['data-href'].endswith('.zip'):
+    if button['data-href'].endswith(file_extension):
       break
   else:
-    raise RuntimeError('Unable to find .zip download button on %s' % url)
+    raise RuntimeError('Unable to find %s download button on %s' %
+                       (file_extension, url))
   return chosen_button
 
 
-def _get_zip_download_url(soup: bs4.BeautifulSoup, url: str) -> str:
-  """Scrapes the driver .zip download URL from the download page.
+def _get_file_download_url(soup: bs4.BeautifulSoup, url: str,
+                           file_extension: str) -> str:
+  """Scrapes the driver file download URL from the download page.
 
   Args:
     soup: A BeautifulSoup object that has parsed the HTML for an Intel driver
         download page.
     url: A string containing the URL that provided the HTML parsed by |soup|.
+    file_extension: A string containing the file extension to check for such as
+        .zip.
 
   Returns:
     A string containing the parsed driver download URL.
   """
-  download_button = _get_zip_download_button(soup, url)
+  download_button = _get_file_download_button(soup, url, file_extension)
   return download_button['data-href']
 
 
-def _get_checksum(soup: bs4.BeautifulSoup, url: str) -> str:
+def _get_checksum(soup: bs4.BeautifulSoup, url: str,
+                  file_extension: str) -> str:
   """Scrapes the driver checksum from the download page.
 
   Args:
     soup: A BeautifulSoup object that has parsed the HTML for an Intel driver
         download page.
     url: A string containing the URL that provided the HTML parsed by |soup|.
+    file_extension: A string containing the file extension to check for such as
+        .zip.
 
   Returns:
     A string containing the parsed checksum.
   """
-  download_button = _get_zip_download_button(soup, url)
+  download_button = _get_file_download_button(soup, url, file_extension)
   # Pull the SHA1 checksum from the button's sibling element.
   details = download_button.parent.parent.find_all(
       'div', attrs={'class': 'dc-page-available-downloads-hero__details'})
@@ -205,31 +215,35 @@ def _get_soup(url) -> bs4.BeautifulSoup:
   return bs4.BeautifulSoup(html, 'html.parser')
 
 
-def cmd_get_latest_version(url, _):
+def cmd_get_latest_version(url: str, _: argparse.Namespace,
+                           download_page_url_suffix: str, __: str, ___: str):
   soup = _get_soup(url)
-  driver_version = _get_driver_version(soup, url, DOWNLOAD_PAGE_URL_SUFFIX)
+  driver_version = _get_driver_version(soup, url, download_page_url_suffix)
   print(driver_version)
 
 
-def cmd_get_url(url, _):
+def cmd_get_url(url: str, _: argparse.Namespace, download_page_url_suffix: str,
+                file_name_base: str, file_extension: str):
   soup = _get_soup(url)
-  _verify_driver_version_matches_3pp(soup, url, DOWNLOAD_PAGE_URL_SUFFIX)
+  _verify_driver_version_matches_3pp(soup, url, download_page_url_suffix)
 
-  download_url = _get_zip_download_url(soup, url)
+  download_url = _get_file_download_url(soup, url, file_extension)
   download_manifest = {
       'url': [download_url],
-      'ext': '.zip',
-      'name': [ZIP_NAME],
+      'ext': file_extension,
+      'name': [file_name_base + file_extension],
   }
   print(json.dumps(download_manifest))
 
 
-def cmd_checkout(url, args):
+def cmd_checkout(url: str, args: argparse.Namespace,
+                 download_page_url_suffix: str, file_name_base: str,
+                 file_extension: str):
   soup = _get_soup(url)
-  _verify_driver_version_matches_3pp(soup, url, DOWNLOAD_PAGE_URL_SUFFIX)
+  _verify_driver_version_matches_3pp(soup, url, download_page_url_suffix)
 
-  download_url = _get_zip_download_url(soup, url)
-  checksum = _get_checksum(soup, url)
+  download_url = _get_file_download_url(soup, url, file_extension)
+  checksum = _get_checksum(soup, url, file_extension)
 
   r = requests.get(download_url)
   if r.status_code != requests.codes.ok:
@@ -237,19 +251,21 @@ def cmd_checkout(url, args):
                        download_url)
 
   _verify_file_checksum(r.content, checksum)
-  with open(os.path.join(args.checkout_path, ZIP_NAME), 'wb') as outfile:
+  filename = file_name_base + file_extension
+  with open(os.path.join(args.checkout_path, filename), 'wb') as outfile:
     outfile.write(r.content)
 
 
-def cmd_verify(url, args):
+def cmd_verify(url: str, args: argparse.Namespace, _: str, __: str,
+               file_extension: str):
   soup = _get_soup(url)
 
-  checksum = _get_checksum(soup, url)
-  with open(os.path.join(args.package_path, ZIP_NAME), 'rb') as infile:
+  checksum = _get_checksum(soup, url, file_extension)
+  with open(os.path.join(args.package_path, filename), 'rb') as infile:
     _verify_file_checksum(infile.read(), checksum)
 
 
-def _parse_args():
+def _parse_args() -> argparse.Namespace:
   parser = argparse.ArgumentParser()
   subparsers = parser.add_subparsers()
 
@@ -271,9 +287,14 @@ def _parse_args():
 
 
 def main() -> int:
+  download_page_url_suffix = (
+      '/content/www/us/en/download/762755/'
+      'intel-6th-10th-gen-processor-graphics-windows.html')
+  file_name_base = 'intel_gen_6_to_12_driver'
+  file_extension = '.zip'
   args = _parse_args()
-  url = BASE_URL + DOWNLOAD_PAGE_URL_SUFFIX
-  args.func(url, args)
+  url = BASE_URL + download_page_url_suffix
+  args.func(url, args, download_page_url_suffix, file_name_base, file_extension)
 
 
 if __name__ == '__main__':

@@ -159,7 +159,7 @@ class VerifyDriverVersionMatches3ppUnittest(unittest.TestCase):
       pcid._verify_driver_version_matches_3pp(soup, 'url', 'suffix')
 
 
-class GetZipDownloadButtonUnittest(unittest.TestCase):
+class GetFileDownloadButtonUnittest(unittest.TestCase):
 
   def test_success(self):
     """Tests the happy path/success case when getting the download button."""
@@ -180,7 +180,7 @@ class GetZipDownloadButtonUnittest(unittest.TestCase):
 </body>
 """
     soup = bs4.BeautifulSoup(html, 'html.parser')
-    button = pcid._get_zip_download_button(soup, 'url')
+    button = pcid._get_file_download_button(soup, 'url', '.zip')
     button_only_soup = bs4.BeautifulSoup(
         '<button data-wap data-wap_ref="download-button" '
         'data-href="foo.com/driver.zip"></button>', 'html.parser')
@@ -209,7 +209,7 @@ class GetZipDownloadButtonUnittest(unittest.TestCase):
     soup = bs4.BeautifulSoup(html, 'html.parser')
     with self.assertRaisesRegex(RuntimeError,
                                 'Unable to find any download buttons on url'):
-      pcid._get_zip_download_button(soup, 'url')
+      pcid._get_file_download_button(soup, 'url', '.zip')
 
     # Incorrect data-wap_ref
     html = """\
@@ -231,7 +231,7 @@ class GetZipDownloadButtonUnittest(unittest.TestCase):
     soup = bs4.BeautifulSoup(html, 'html.parser')
     with self.assertRaisesRegex(RuntimeError,
                                 'Unable to find any download buttons on url'):
-      pcid._get_zip_download_button(soup, 'url')
+      pcid._get_file_download_button(soup, 'url', '.zip')
 
   def test_non_zip_extension(self):
     """Tests behavior when the only files available are non-zip ones."""
@@ -254,10 +254,10 @@ class GetZipDownloadButtonUnittest(unittest.TestCase):
     soup = bs4.BeautifulSoup(html, 'html.parser')
     with self.assertRaisesRegex(RuntimeError,
                                 'Unable to find \\.zip download button on url'):
-      pcid._get_zip_download_button(soup, 'url')
+      pcid._get_file_download_button(soup, 'url', '.zip')
 
 
-class GetZipDownloadUrlUnittest(unittest.TestCase):
+class GetFileDownloadUrlUnittest(unittest.TestCase):
 
   def test_success(self):
     """Tests the happy path/success case when getting the URL."""
@@ -278,7 +278,7 @@ class GetZipDownloadUrlUnittest(unittest.TestCase):
 </body>
 """
     soup = bs4.BeautifulSoup(html, 'html.parser')
-    download_url = pcid._get_zip_download_url(soup, 'url')
+    download_url = pcid._get_file_download_url(soup, 'url', '.zip')
     self.assertEqual(download_url, 'foo.com/driver.zip')
 
 
@@ -303,7 +303,7 @@ class GetChecksumUnittest(unittest.TestCase):
 </body>
 """
     soup = bs4.BeautifulSoup(html, 'html.parser')
-    checksum = pcid._get_checksum(soup, 'url')
+    checksum = pcid._get_checksum(soup, 'url', '.zip')
     self.assertEqual(checksum, '1aff661be1111cfbff9dae54d51ece6ef5562068')
 
   def test_no_details_div(self):
@@ -321,7 +321,7 @@ class GetChecksumUnittest(unittest.TestCase):
     soup = bs4.BeautifulSoup(html, 'html.parser')
     with self.assertRaisesRegex(RuntimeError,
                                 'Unable to find details element on url'):
-      pcid._get_checksum(soup, 'url')
+      pcid._get_checksum(soup, 'url', '.zip')
 
   def test_multiple_details_divs(self):
     """Tests behavior when multiple details divs are found."""
@@ -350,7 +350,7 @@ class GetChecksumUnittest(unittest.TestCase):
     soup = bs4.BeautifulSoup(html, 'html.parser')
     with self.assertRaisesRegex(RuntimeError,
                                 'More than one details element on url'):
-      pcid._get_checksum(soup, 'url')
+      pcid._get_checksum(soup, 'url', '.zip')
 
   def test_no_list_items(self):
     """Tests behavior when no li tags are found."""
@@ -371,7 +371,7 @@ class GetChecksumUnittest(unittest.TestCase):
     soup = bs4.BeautifulSoup(html, 'html.parser')
     with self.assertRaisesRegex(RuntimeError,
                                 'Unable to find detail list items on url'):
-      pcid._get_checksum(soup, 'url')
+      pcid._get_checksum(soup, 'url', '.zip')
 
   def test_no_valid_checksum(self):
     """Tests behavior when no valid checksum is present."""
@@ -394,7 +394,7 @@ class GetChecksumUnittest(unittest.TestCase):
     soup = bs4.BeautifulSoup(html, 'html.parser')
     with self.assertRaisesRegex(RuntimeError,
                                 'Unable to find SHA1 checksum on url'):
-      pcid._get_checksum(soup, 'url')
+      pcid._get_checksum(soup, 'url', '.zip')
 
     # Too short.
     html = """\
@@ -416,7 +416,7 @@ class GetChecksumUnittest(unittest.TestCase):
     soup = bs4.BeautifulSoup(html, 'html.parser')
     with self.assertRaisesRegex(RuntimeError,
                                 'Unable to find SHA1 checksum on url'):
-      pcid._get_checksum(soup, 'url')
+      pcid._get_checksum(soup, 'url', '.zip')
 
     # Too long.
     html = """\
@@ -438,7 +438,7 @@ class GetChecksumUnittest(unittest.TestCase):
     soup = bs4.BeautifulSoup(html, 'html.parser')
     with self.assertRaisesRegex(RuntimeError,
                                 'Unable to find SHA1 checksum on url'):
-      pcid._get_checksum(soup, 'url')
+      pcid._get_checksum(soup, 'url', '.zip')
 
     # Non-hex.
     html = """\
@@ -460,7 +460,7 @@ class GetChecksumUnittest(unittest.TestCase):
     soup = bs4.BeautifulSoup(html, 'html.parser')
     with self.assertRaisesRegex(RuntimeError,
                                 'Unable to find SHA1 checksum on url'):
-      pcid._get_checksum(soup, 'url')
+      pcid._get_checksum(soup, 'url', '.zip')
 
 
 if __name__ == '__main__':
