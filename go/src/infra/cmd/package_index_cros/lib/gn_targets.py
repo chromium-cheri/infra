@@ -10,16 +10,11 @@ import logging
 import os
 from typing import Any, Callable, Dict, List, Union
 
-from .build_dir import FileConflicts
-from .cros_sdk import CrosSdk
-from .package import Package
-from .package import PackagePathException
-from .path_handler import FixedPath
-from .path_handler import FixPathInArgument
-from .path_handler import MovePath
-from .path_handler import PathHandler
-from .setup import Setup
-
+from lib import build_dir
+from lib import cros_sdk
+from lib import package as package_module
+from lib import path_handler
+from lib import setup as setup_module
 
 # metadata field is a dictionary of different values
 _GnTargetField = Union[bool, str, List[str], Dict[str, Any]]
@@ -27,7 +22,7 @@ _GnTargetEntry = Dict[str, _GnTargetField]
 _GnTargetsData = Dict[str, _GnTargetEntry]
 
 
-class TargetPathException(PackagePathException):
+class TargetPathException(package_module.PackagePathException):
   """Exception to indicate failure while resolving paths for target."""
 
 
@@ -41,11 +36,11 @@ class GnTargets:
   def __init__(
       self,
       data: _GnTargetsData,
-      package: Package,
-      setup: Setup,
+      package: package_module.Package,
+      setup: setup_module.Setup,
       *,
       result_build_dir: str = None,
-      file_conflicts: FileConflicts = None,
+      file_conflicts: build_dir.FileConflicts = None,
   ):
     """Gn targets constructor.
 
@@ -76,7 +71,7 @@ class GnTargets:
         "sources": GnTargets._FixSourcesField,
         "script": GnTargets._FixScriptField,
     }
-    self.path_handler = PathHandler(self.setup)
+    self.path_handler = path_handler.PathHandler(self.setup)
     if result_build_dir:
       self.build_dir = result_build_dir
     else:
@@ -203,10 +198,10 @@ class GnTargets:
     def Fixer(chroot_path: str) -> str:
       return self._FixPath(chroot_path).actual
 
-    arg_prefix, actual_path = FixPathInArgument(arg, Fixer)
+    arg_prefix, actual_path = path_handler.FixPathInArgument(arg, Fixer)
     return arg_prefix + actual_path
 
-  def _FixPath(self, chroot_path: str) -> FixedPath:
+  def _FixPath(self, chroot_path: str) -> path_handler.FixedPath:
     """Wraps |PathHandler.FixPathWithIgnores|.
 
     Fixes |chroot_path| with all ignores set and moves path from
@@ -230,9 +225,10 @@ class GnTargets:
     )
 
     if fixed_path.actual.startswith(self.package.build_dir):
-      return FixedPath(
+      return path_handler.FixedPath(
           fixed_path.original,
-          MovePath(fixed_path.actual, self.package.build_dir, self.build_dir),
+          path_handler.MovePath(fixed_path.actual, self.package.build_dir,
+                                self.build_dir),
       )
     return fixed_path
 
@@ -336,7 +332,7 @@ class GnTargetsMerger:
                                                                  field)
 
 
-class RootDirException(PackagePathException):
+class RootDirException(package_module.PackagePathException):
   """Indicates troubles with root dir."""
 
 
@@ -345,10 +341,10 @@ class GnTargetsGenerator:
 
   def __init__(
       self,
-      setup: Setup,
+      setup: setup_module.Setup,
       *,
       result_build_dir: str = None,
-      file_conflicts: FileConflicts = None,
+      file_conflicts: build_dir.FileConflicts = None,
       keep_going: bool = False,
   ):
     """GnTargetsGenerator constructor.
@@ -366,7 +362,7 @@ class GnTargetsGenerator:
     self.file_conflicts = file_conflicts or {}
     self.keep_going = keep_going
 
-  def _FindRootDir(self, package: Package) -> str:
+  def _FindRootDir(self, package: package_module.Package) -> str:
     """Find a dir from which it's possible to generate gn targets.
 
     Args:
@@ -385,14 +381,15 @@ class GnTargetsGenerator:
 
     raise RootDirException(package, "Cannot find root dir")
 
-  def _GenerateTargetsForPackage(self, package: Package) -> GnTargets:
+  def _GenerateTargetsForPackage(self,
+                                 package: package_module.Package) -> GnTargets:
     """Generate and fix targets for a single package."""
 
-    handler = PathHandler(self.setup)
+    handler = path_handler.PathHandler(self.setup)
     chroot_targets_root_dir = handler.ToChroot(self._FindRootDir(package))
     chroot_build_dir = handler.ToChroot(package.build_dir)
-    targets_str = CrosSdk(self.setup).GenerateGnTargets(chroot_targets_root_dir,
-                                                        chroot_build_dir)
+    targets_str = cros_sdk.CrosSdk(self.setup).GenerateGnTargets(
+        chroot_targets_root_dir, chroot_build_dir)
     targets_str = targets_str[targets_str.find("{"):targets_str.rfind("}") + 1]
     logging.debug("%s: Generated targets", package.full_name)
 
@@ -408,7 +405,8 @@ class GnTargetsGenerator:
         file_conflicts=self.file_conflicts,
     )
 
-  def _GenerateResultTargets(self, packages: List[Package]) -> _GnTargetsData:
+  def _GenerateResultTargets(
+      self, packages: List[package_module.Package]) -> _GnTargetsData:
     """Generate, fix and merge gn targets for given |packages|.
 
     Args:
@@ -428,7 +426,7 @@ class GnTargetsGenerator:
       except (
           TargetPathException,
           GnTargetsMergeException,
-          PackagePathException,
+          package_module.PackagePathException,
       ) as e:
         if self.keep_going:
           logging.error("%s: Failed to fix gn targets: %s", package.full_name,
@@ -438,7 +436,8 @@ class GnTargetsGenerator:
 
     return result_targets.data
 
-  def Generate(self, packages: List[Package], result_targets_file: str) -> None:
+  def Generate(self, packages: List[package_module.Package],
+               result_targets_file: str) -> None:
     """Generate, fix and merge gn targets for given packages.
 
     Args:
