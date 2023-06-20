@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20848a1d_41fc6f33",
+        "filename": "go/src/infra/build/siso/subcmd/metricscmp/metricscmp.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-20T05:52:11Z",
+      "side": 1,
+      "message": "Move this to 3rd block?",
+      "revId": "7b794e1b2cf34ab08ce79745f1247d037f03c1aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aac755b5_46cb5692",
+        "filename": "go/src/infra/build/siso/subcmd/metricscmp/metricscmp.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-20T05:52:11Z",
+      "side": 1,
+      "message": "This is not shown in above usage?",
+      "range": {
+        "startLine": 29,
+        "startChar": 36,
+        "endLine": 29,
+        "endChar": 43
+      },
+      "revId": "7b794e1b2cf34ab08ce79745f1247d037f03c1aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70142ed8_beb7914d",
+        "filename": "go/src/infra/build/siso/subcmd/metricscmp/metricscmp.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-20T05:52:11Z",
+      "side": 1,
+      "message": "target?",
+      "range": {
+        "startLine": 77,
+        "startChar": 65,
+        "endLine": 77,
+        "endChar": 70
+      },
+      "revId": "7b794e1b2cf34ab08ce79745f1247d037f03c1aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
