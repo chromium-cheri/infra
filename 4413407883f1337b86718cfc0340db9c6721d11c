@@ -26,6 +26,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c921e153_478a581f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-20T20:53:35Z",
+      "side": 1,
+      "message": "Ok we went on a long explore offline, and here\u0027s what we think could be the next steps here.\n\nWe agreed that we should end up in a situation where `infra_internal` keeps it\u0027s own pin of `infra`. This would make `infra_internal`, and building things from it, much saner.\n\nHowever, to do that, we would need to check out infra as a sub-directory of `infra_internal` - otherwise it\u0027s in the goofy sibling-dep-entry situation that it\u0027s in right now.\n\nTo do THAT we need to turn `use_relative_paths` on in infra.git - otherwise when infra_internal does recursedeps into infra, the hooks and cipd stuff all end up in the wrong directory.\n\nIn order to do THAT... we need to make all these builders kinda-sorta function with the superproject.\n\nSo the order of operations is, roughly:\n  * land this (builders stay green)\n  * change infra to use relative paths (sanity! finally!)\n  * change infra_internal to use relative paths\n  * change infra_internal to check out infra, recursively, via it\u0027s own DEPS entry in infra_internal\n  * change the various bots to directly checkout infra or infra_internal, depending on the commit they are processing, rather than the superproject repo.\n\nSuperproject will continue to exist to fill the need of \"one repo which points at all the infra things\", but the various X-\u003esuperproject rollers can now operate entirely independently, and do not need to be gated on any CQ builders in the superproject repo.\n\nThis arrangement means that things like `git bisect` within infra_internal will continue to work, and that a commit in infra_internal will be fully sufficient to build things in infra_internal.\n\nIn the FURTHER future, when we have sci-fi atomic multi-submit functionality, it may be possible to remove this bonus infra checkout, because, in theory, there will be a 1:1 correlation between \"infra_internal\" commit and \"superproject\" commit - thus either the infra_internal OR superproject commit will be fully sufficient to determine all of the dependencies... but we\u0027re not quite there yet.",
+      "revId": "4413407883f1337b86718cfc0340db9c6721d11c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "cfd83a44_eff8f7e6",
         "filename": "recipes/recipes/images_builder.py",
         "patchSetId": 4
