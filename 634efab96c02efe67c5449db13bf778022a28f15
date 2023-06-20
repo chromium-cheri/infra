@@ -22,6 +22,30 @@
       },
       "revId": "634efab96c02efe67c5449db13bf778022a28f15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dec3f60_25734ede",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-20T09:10:16Z",
+      "side": 1,
+      "message": "maybe?\nbut it only expands if inputs has label, and guess no major performance impact..",
+      "parentUuid": "6f0385e1_6dff7b5d",
+      "range": {
+        "startLine": 742,
+        "startChar": 0,
+        "endLine": 743,
+        "endChar": 45
+      },
+      "revId": "634efab96c02efe67c5449db13bf778022a28f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
