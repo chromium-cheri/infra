@@ -33,6 +33,24 @@
       "message": "We discovered and fixed a bug that was preventing required field validation fro working. https://chromium-review.googlesource.com/c/infra/infra/+/4485006 This CL will be submitted in a few weeks after we\u0027ve had a period of time to monitor this fix.",
       "revId": "dd53724967394be23fee82ef86a75d8c5ed6c4a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa9a74c8_5a2ff10b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2023-06-20T20:14:54Z",
+      "side": 1,
+      "message": "We have submitted the fix and observed it and found no issues. We are officially enabling this now.",
+      "parentUuid": "ebc3ad91_71db4ddd",
+      "revId": "dd53724967394be23fee82ef86a75d8c5ed6c4a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
