@@ -22,6 +22,76 @@
       },
       "revId": "7a4f00bd0e5b9bb692be7930220427bad237c328",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "645687a5_9ba441fb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-06-20T23:10:01Z",
+      "side": 1,
+      "message": "You can do unit testing here. There is way to test the change E2E but that requires uploading the CTR binary to CIPD manually and doing led run on TRv2 using that custom ref. (Easy if you have done similar testing before but if not, then it\u0027s quite a learning curve)",
+      "parentUuid": "cebce634_d444e025",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "7a4f00bd0e5b9bb692be7930220427bad237c328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7c9f3e4_d52e95ee",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/gce_metadata.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-06-20T23:10:01Z",
+      "side": 1,
+      "message": "Not being used here",
+      "range": {
+        "startLine": 15,
+        "startChar": 6,
+        "endLine": 15,
+        "endChar": 29
+      },
+      "revId": "7a4f00bd0e5b9bb692be7930220427bad237c328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "486025fc_2c324b21",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template_cros_publish_rdb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-06-20T23:10:01Z",
+      "side": 1,
+      "message": "not defined",
+      "range": {
+        "startLine": 63,
+        "startChar": 22,
+        "endLine": 63,
+        "endChar": 45
+      },
+      "revId": "7a4f00bd0e5b9bb692be7930220427bad237c328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
