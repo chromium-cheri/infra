@@ -8,19 +8,19 @@ import logging
 import os
 from typing import List
 
-import lib.constants as constants
-
-from .build_dir import BuildDirGenerator
-from .build_dir import FileConflicts
-from .cdb import CdbGenerator
-from .cros_sdk import CrosSdk
-from .gn_targets import GnTargetsGenerator
-from .package import Package
-from .package_sleuth import PackageSleuth
-from .setup import Setup
+from lib import build_dir
+from lib import cdb
+from lib import constants
+from lib import cros_sdk
+from lib import gn_targets
+from lib import package as package_module
+from lib import package_sleuth
+from lib import setup as setup_module
 
 
-def _GetSortedPackages(packages_list: List[Package]) -> List[Package]:
+def _GetSortedPackages(
+    packages_list: List[package_module.Package],
+) -> List[package_module.Package]:
   """Sort packages topologically.
 
   Packages graph is according to package dependencies: more independent
@@ -61,9 +61,9 @@ def _GetSortedPackages(packages_list: List[Package]) -> List[Package]:
 class Conductor:
   """Orchestrates whole process."""
 
-  def __init__(self, setup: Setup):
+  def __init__(self, setup: setup_module.Setup):
     self.setup = setup
-    self.cros_sdk = CrosSdk(self.setup)
+    self.cros_sdk = cros_sdk.CrosSdk(self.setup)
 
   def Prepare(self,
               package_names: List[str],
@@ -88,7 +88,7 @@ class Conductor:
     assert os.path.isdir(
         self.setup.board_dir), f"Board is not set up: {self.setup.board}"
 
-    sleuth = PackageSleuth(self.setup)
+    sleuth = package_sleuth.PackageSleuth(self.setup)
 
     if ignore_unsupported:
       unsupported_packages = constants.TEMPORARY_UNSUPPORTED_PACKAGES
@@ -146,7 +146,7 @@ class Conductor:
       build_output_dir: path to combined build dir output.
       keep_going: whether to fail if a process fails for a single package.
     """
-    bad_packages: List[Package] = []
+    bad_packages: List[package_module.Package] = []
     for p in self.packages:
       try:
         p.Initialize()
@@ -158,14 +158,14 @@ class Conductor:
         raise e
     self.packages = [p for p in self.packages if p not in bad_packages]
 
-    build_dir_conflicts: FileConflicts = {}
+    build_dir_conflicts: build_dir.FileConflicts = {}
     if build_output_dir:
-      build_dir_conflicts = BuildDirGenerator(self.setup).Generate(
+      build_dir_conflicts = build_dir.BuildDirGenerator(self.setup).Generate(
           self.packages, build_output_dir)
       logging.info("Generated build dir: %s", build_output_dir)
 
     if cdb_output_file:
-      CdbGenerator(
+      cdb.CdbGenerator(
           self.setup,
           result_build_dir=build_output_dir,
           file_conflicts=build_dir_conflicts,
@@ -174,7 +174,7 @@ class Conductor:
       logging.info("Generated cdb file: %s", cdb_output_file)
 
     if targets_output_file:
-      GnTargetsGenerator(
+      gn_targets.GnTargetsGenerator(
           self.setup,
           result_build_dir=build_output_dir,
           file_conflicts=build_dir_conflicts,

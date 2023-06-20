@@ -10,23 +10,22 @@ from typing import Dict, List, NamedTuple, Set
 
 from chromite.lib import portage_util
 from chromite.lib.parser import package_info
-import lib.package as pkg
-
-from .cros_sdk import CrosSdk
-from .setup import Setup
+from lib import cros_sdk
+from lib import package as package_module
+from lib import setup as setup_module
 
 
 class SupportedUnsupportedPackages(NamedTuple):
-  supported: List[pkg.Package]
+  supported: List[package_module.Package]
   unsupported: List[str]
 
 
-_PackageToDependenciesDict = Dict[str, List[pkg.PackageDependency]]
+_PackageToDependenciesDict = Dict[str, List[package_module.PackageDependency]]
 
 
 def _GetFilterDependencies(
-    package: pkg.Package,
-    available_packages_names: Set[str]) -> List[pkg.PackageDependency]:
+    package: package_module.Package, available_packages_names: Set[str]
+) -> List[package_module.PackageDependency]:
   """Returns filtered |package.dependencies| list.
 
   Filters dependencies as follows:
@@ -42,7 +41,7 @@ def _GetFilterDependencies(
     List of filtered package dependencies.
   """
 
-  def IsSupportedDependency(dep: pkg.PackageDependency) -> bool:
+  def IsSupportedDependency(dep: package_module.PackageDependency) -> bool:
     # Filter package itself.
     if dep.name == package.full_name:
       return False
@@ -79,7 +78,7 @@ def _ExtractPackageName(full_package_name: str) -> str:
 class PackageSleuth:
   """Handles requests to find packages."""
 
-  def __init__(self, setup: Setup):
+  def __init__(self, setup: setup_module.Setup):
     self.setup = setup
     self.overlays = portage_util.FindOverlays(
         overlay_type=portage_util.constants.BOTH_OVERLAYS,
@@ -135,7 +134,7 @@ class PackageSleuth:
     dependencies = self._GetPackagesDependencies([
         e.package
         for e in ebuilds
-        if pkg.GetPackageSupport(e, self.setup).is_supported()
+        if package_module.GetPackageSupport(e, self.setup).is_supported()
     ])
 
     listed_packages = {e.package for e in ebuilds}
@@ -161,7 +160,7 @@ class PackageSleuth:
       new_dependencies = self._GetPackagesDependencies([
           e.package
           for e in ebuilds
-          if pkg.GetPackageSupport(e, self.setup).is_supported()
+          if package_module.GetPackageSupport(e, self.setup).is_supported()
       ])
 
       ebuilds += new_ebuilds
@@ -174,14 +173,15 @@ class PackageSleuth:
       ]
 
     for ebuild in ebuilds:
-      package_supported = pkg.GetPackageSupport(ebuild, self.setup)
+      package_supported = package_module.GetPackageSupport(ebuild, self.setup)
       if package_supported.is_unsupported():
         logging.warning("%s: Not supported: %s", ebuild.package,
                         package_supported.name)
         packages.unsupported.append(ebuild.package)
       else:
         packages.supported.append(
-            pkg.Package(self.setup, ebuild, dependencies[ebuild.package]))
+            package_module.Package(self.setup, ebuild,
+                                   dependencies[ebuild.package]))
 
     return packages
 
@@ -242,7 +242,8 @@ class PackageSleuth:
       Dict of packages mapped to their dependencies.
     """
 
-    deps_json = CrosSdk(self.setup).GenerateDependencyTree(packages_names)
+    deps_json = cros_sdk.CrosSdk(
+        self.setup).GenerateDependencyTree(packages_names)
     deps_tree = json.loads(deps_json)
 
     package_to_deps = {}
@@ -250,8 +251,8 @@ class PackageSleuth:
       deps = deps_tree[package]["deps"]
       package_name = _ExtractPackageName(package)
       package_to_deps[package_name] = [
-          pkg.PackageDependency(_ExtractPackageName(d), deps[d]["deptypes"])
-          for d in deps
+          package_module.PackageDependency(
+              _ExtractPackageName(d), deps[d]["deptypes"]) for d in deps
       ]
 
     # Check that all given packages have their deps fetched.

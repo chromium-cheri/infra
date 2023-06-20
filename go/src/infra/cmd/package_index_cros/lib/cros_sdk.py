@@ -8,10 +8,9 @@ import logging
 from typing import List, Union
 
 from chromite.lib import cros_build_lib
-
-from .constants import PRINT_DEPS_SCRIPT_PATH
-from .path_handler import PathHandler
-from .setup import Setup
+from lib import constants
+from lib import path_handler
+from lib import setup as setup_module
 
 
 class CrosSdk:
@@ -54,7 +53,7 @@ class CrosSdk:
     )
     return res
 
-  def __init__(self, setup: Setup):
+  def __init__(self, setup: setup_module.Setup):
     self.setup = setup
 
   def BuildPackages(self, package_names: List[str]) -> None:
@@ -156,7 +155,8 @@ class CrosSdk:
       features.append("test")
     cmd = " ".join([
         f'FEATURES="{" ".join(features)}"',
-        PathHandler(self.setup).ToChroot(PRINT_DEPS_SCRIPT_PATH),
+        path_handler.PathHandler(self.setup).ToChroot(
+            constants.PRINT_DEPS_SCRIPT_PATH),
         self.setup.board,
     ] + package_names)
     return self._Exec(cmd, capture_output=True, with_sudo=True).stdout

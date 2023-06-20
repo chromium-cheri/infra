@@ -11,8 +11,6 @@ import os
 import sys
 import textwrap
 
-from lib.logger import SetupLogger
-
 
 def _FindChromite(path):
   """Find the chromite dir in a repo, gclient, or submodule checkout."""
@@ -43,6 +41,15 @@ and retry.  If you need to setup a Chromium OS source tree, see
   https://chromium.googlesource.com/chromiumos/docs/+/HEAD/developer_guide.md
 """ % target)
   return 127
+
+
+def _SetupSysPath():
+  chromite_dir = _FindChromite(os.getcwd())
+  if not chromite_dir:
+    return _MissingErrorOut(sys.argv[0])
+
+  # Append chromite.
+  sys.path.append(os.path.dirname(chromite_dir))
 
 
 def _BuildParser():
@@ -216,6 +223,8 @@ def _BuildParser():
 
 
 def main():
+  _SetupSysPath()
+
   parser = _BuildParser()
   args = parser.parse_args()
   if args.compile_commands_file:
@@ -227,7 +236,11 @@ def main():
   if args.build_dir:
     args.build_dir = os.path.abspath(args.build_dir)
 
-  SetupLogger(logging.DEBUG if args.verbose else logging.INFO)
+  from lib import conductor as conductor_module
+  from lib import logger
+  from lib import setup as setup_module
+
+  logger.SetupLogger(logging.DEBUG if args.verbose else logging.INFO)
 
   chromite_dir = _FindChromite(os.getcwd())
   if not chromite_dir:
@@ -235,10 +248,7 @@ def main():
   logging.debug("Chromite dir: %s", chromite_dir)
   sys.path.append(os.path.dirname(chromite_dir))
 
-  from lib.conductor import Conductor
-  from lib.setup import Setup
-
-  setup = Setup(
+  setup = setup_module.Setup(
       args.board,
       skip_packages=args.skip_packages.split(" "),
       with_build=args.with_build,
@@ -247,7 +257,7 @@ def main():
       chroot_out_dir=args.chroot_out_dir,
   )
 
-  conductor = Conductor(setup=setup)
+  conductor = conductor_module.Conductor(setup=setup)
   conductor.Prepare(
       package_names=args.packages, ignore_unsupported=args.ignore_unsupported)
   conductor.DoMagic(

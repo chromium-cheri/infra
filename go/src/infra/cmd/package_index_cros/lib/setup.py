@@ -9,12 +9,11 @@ from pathlib import Path
 from typing import List, Optional
 
 from chromite.lib import chroot_lib
-from chromite.lib import constants
+from chromite.lib import constants as chromite_constants
 from chromite.lib import git
 from chromite.lib import path_util
 from chromite.lib import repo_util
-
-from .constants import PACKAGE_ROOT_DIR
+from lib import constants
 
 
 class Setup:
@@ -46,7 +45,7 @@ class Setup:
   ):
     self.board = board
 
-    checkout_info = path_util.DetermineCheckout(PACKAGE_ROOT_DIR)
+    checkout_info = path_util.DetermineCheckout(constants.PACKAGE_ROOT_DIR)
     if checkout_info.type != path_util.CheckoutType.REPO:
       raise repo_util.NotInRepoError(
           "Script is executed outside of ChromeOS checkout")
@@ -59,13 +58,13 @@ class Setup:
       )
       assert (
           not self.chroot.path.startswith(self.cros_dir) or
-          self.chroot.path == constants.DEFAULT_CHROOT_DIR), (
-              f"Custom chroot dir inside {self.cros_dir} is not supported, and "
-              f"chromite resolves it to {constants.DEFAULT_CHROOT_DIR}.")
+          self.chroot.path == chromite_constants.DEFAULT_CHROOT_DIR
+      ), (f"Custom chroot dir inside {self.cros_dir} is not supported, and "
+          f"chromite resolves it to {chromite_constants.DEFAULT_CHROOT_DIR}.")
     else:
       self.chroot = chroot_lib.Chroot(
-          path=Path(self.cros_dir) / constants.DEFAULT_CHROOT_DIR,
-          out_path=Path(self.cros_dir) / constants.DEFAULT_OUT_DIR,
+          path=Path(self.cros_dir) / chromite_constants.DEFAULT_CHROOT_DIR,
+          out_path=Path(self.cros_dir) / chromite_constants.DEFAULT_OUT_DIR,
       )
     self.board_dir = self.chroot.full_path(os.path.join("/build", self.board))
     self.src_dir = os.path.join(self.cros_dir, "src")

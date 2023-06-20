@@ -11,9 +11,8 @@ from typing import List, NamedTuple, Union
 
 from chromite.lib import osutils
 from chromite.lib import portage_util
-import lib.constants as constants
-
-from .setup import Setup
+from lib import constants
+from lib import setup as setup_module
 
 
 class PackageSupport(IntEnum):
@@ -105,7 +104,7 @@ def _CheckEbuildVar(ebuild_file: str,
 
 
 def GetPackageSupport(ebuild: portage_util.EBuild,
-                      setup: Setup) -> PackageSupport:
+                      setup: setup_module.Setup) -> PackageSupport:
   """Performs checks that the package can be processed.
 
   The package is supported if:
@@ -242,9 +241,9 @@ class Package:
 
   def __init__(
       self,
-      setup: Setup,
+      setup: setup_module.Setup,
       ebuild: portage_util.EBuild,
-      deps: List[PackageDependency] = [],
+      deps: List[PackageDependency] = None,
   ):
 
     package_support = GetPackageSupport(ebuild, setup)

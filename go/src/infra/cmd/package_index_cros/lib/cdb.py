@@ -11,15 +11,11 @@ import logging
 import os
 from typing import Dict, List, NamedTuple, Set
 
-from .build_dir import FileConflicts
-from .cros_sdk import CrosSdk
-from .package import Package
-from .package import PackagePathException
-from .path_handler import FixedPath
-from .path_handler import FixPathInArgument
-from .path_handler import MovePath
-from .path_handler import PathHandler
-from .setup import Setup
+from lib import build_dir
+from lib import cros_sdk
+from lib import package as package_module
+from lib import path_handler as path_handler_module
+from lib import setup as setup_module
 
 
 class _IncludePathOrder(NamedTuple):
@@ -44,19 +40,21 @@ class CdbException(Exception):
   """Indicates a failure while fixing Cdb."""
 
 
-class DirectoryFieldException(CdbException, PackagePathException):
+class DirectoryFieldException(CdbException,
+                              package_module.PackagePathException):
   """Indicates a failure while resolving directory field."""
 
 
-class FileFieldException(CdbException, PackagePathException):
+class FileFieldException(CdbException, package_module.PackagePathException):
   """Indicates a failure while resolving file field."""
 
 
-class ArgumentsFieldException(CdbException, PackagePathException):
+class ArgumentsFieldException(CdbException,
+                              package_module.PackagePathException):
   """Indicates a a failure while resolving command or arguments field."""
 
 
-class OutputFieldException(CdbException, PackagePathException):
+class OutputFieldException(CdbException, package_module.PackagePathException):
   """Indicates a failure while resolving output field."""
 
 
@@ -69,12 +67,12 @@ class Cdb:
   def __init__(
       self,
       cdb_data: List[_CdbEntry],
-      package: Package,
-      setup: Setup,
+      package: package_module.Package,
+      setup: setup_module.Setup,
       package_to_include_args: _PackageToIncludeArgs,
       *,
       result_build_dir: str = None,
-      file_conflicts: FileConflicts = None,
+      file_conflicts: build_dir.FileConflicts = None,
   ):
     """Cdb constructor.
 
@@ -95,7 +93,7 @@ class Cdb:
     self.data = cdb_data
     self.package = package
     self.setup = setup
-    self.path_handler = PathHandler(self.setup)
+    self.path_handler = path_handler_module.PathHandler(self.setup)
     if result_build_dir:
       self.build_dir = result_build_dir
     else:
@@ -198,7 +196,8 @@ class Cdb:
             ignorable_dirs=self.setup.ignorable_dirs,
         ).actual
 
-      arg_prefix, actual_path = FixPathInArgument(arg, Fixer)
+      arg_prefix, actual_path = path_handler_module.FixPathInArgument(
+          arg, Fixer)
       actual_arg = arg_prefix + actual_path
 
       if arg_prefix == "-I":
@@ -288,7 +287,8 @@ class Cdb:
 
     return actual_file
 
-  def _FixPath(self, chroot_path: str, **ignore_args) -> FixedPath:
+  def _FixPath(self, chroot_path: str,
+               **ignore_args) -> path_handler_module.FixedPath:
     """Wraps |PathHandler.FixPathWithIgnores|.
 
      In addition to |FixPathWithIgnores|, moves path from |package.build_dir| to
@@ -309,9 +309,10 @@ class Cdb:
     )
 
     if fixed_path.actual.startswith(self.package.build_dir):
-      return FixedPath(
+      return path_handler_module.FixedPath(
           fixed_path.original,
-          MovePath(fixed_path.actual, self.package.build_dir, self.build_dir),
+          path_handler_module.MovePath(fixed_path.actual,
+                                       self.package.build_dir, self.build_dir),
       )
     return fixed_path
 
@@ -329,10 +330,10 @@ class CdbGenerator:
 
   def __init__(
       self,
-      setup: Setup,
+      setup: setup_module.Setup,
       *,
       result_build_dir: str = None,
-      file_conflicts: FileConflicts = None,
+      file_conflicts: build_dir.FileConflicts = None,
       keep_going: bool = False,
   ):
     """CdbGenerator constructor.
@@ -352,12 +353,14 @@ class CdbGenerator:
     self.package_status = defaultdict(list)
 
   def _GenerateCdbForPackage(
-      self, package: Package,
-      packages_to_include_args: _PackageToIncludeArgs) -> Cdb:
+      self,
+      package: package_module.Package,
+      packages_to_include_args: _PackageToIncludeArgs,
+  ) -> Cdb:
     """Generate a cdb for given |package|."""
 
-    cdb_str = CrosSdk(self.setup).GenerateCompileCommands(
-        PathHandler(self.setup).ToChroot(package.build_dir))
+    cdb_str = cros_sdk.CrosSdk(self.setup).GenerateCompileCommands(
+        path_handler_module.PathHandler(self.setup).ToChroot(package.build_dir))
     logging.debug("%s: Generated compile commands", package.full_name)
 
     cdb_data = json.loads(cdb_str)
@@ -373,7 +376,8 @@ class CdbGenerator:
         file_conflicts=self.file_conflicts,
     )
 
-  def _GenerateResultCdb(self, packages: List[Package]) -> List[_CdbEntry]:
+  def _GenerateResultCdb(
+      self, packages: List[package_module.Package]) -> List[_CdbEntry]:
     """Generates a single cdb for given |packages|.
 
     If fails to fix one of packages, the whole process fails unless |keep_going|
@@ -395,7 +399,7 @@ class CdbGenerator:
             self._GenerateCdbForPackage(package,
                                         packages_to_include_args).Fix().data)
         result_cdb_data.extend(cdb_data)
-      except (CdbException, PackagePathException) as e:
+      except (CdbException, package_module.PackagePathException) as e:
         self.package_status["failed_exception"].append(package.full_name)
         if self.keep_going:
           logging.error(
@@ -409,7 +413,8 @@ class CdbGenerator:
 
     return result_cdb_data
 
-  def Generate(self, packages: List[Package], result_cdb_file: str) -> None:
+  def Generate(self, packages: List[package_module.Package],
+               result_cdb_file: str) -> None:
     """Generate, fix and merge compile databases for given |packages|.
 
     Args:

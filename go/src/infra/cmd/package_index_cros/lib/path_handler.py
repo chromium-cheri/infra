@@ -9,13 +9,12 @@ import os
 import re
 from typing import Callable, List, NamedTuple, Tuple
 
-from .build_dir import FileConflicts
-from .package import Package
-from .package import PackagePathException
-from .setup import Setup
+from lib import build_dir
+from lib import package as package_module
+from lib import setup as setup_module
 
 
-class PathNotFixedException(PackagePathException):
+class PathNotFixedException(package_module.PackagePathException):
   """Indicates failure while trying to fix a path."""
 
 
@@ -69,7 +68,7 @@ class PathHandler:
   The main goal: fix paths by substituting temp path with actual one.
   """
 
-  def __init__(self, setup: Setup):
+  def __init__(self, setup: setup_module.Setup):
     self.setup = setup
 
   def FromChroot(self, chroot_path: str):
@@ -81,7 +80,7 @@ class PathHandler:
   def _GetPathOutsideOfChroot(
       self,
       chroot_path: str,
-      package: Package,
+      package: package_module.Package,
       *,
       chroot_base_dir: str = None,
       base_dir: str = None,
@@ -130,9 +129,9 @@ class PathHandler:
   def _FixPath(
       self,
       path: str,
-      package: Package,
+      package: package_module.Package,
       *,
-      conflicting_paths: FileConflicts = None,
+      conflicting_paths: build_dir.FileConflicts = None,
   ) -> FixedPath:
     """Maps given |path| outside of chroot to its actual path.
 
@@ -192,9 +191,9 @@ class PathHandler:
   def _FixPathFromBasedir(
       self,
       chroot_path: str,
-      package: Package,
+      package: package_module.Package,
       *,
-      conflicting_paths: FileConflicts = None,
+      conflicting_paths: build_dir.FileConflicts = None,
       ignorable_dir: str = None,
   ) -> FixedPath:
     """Fix basedir of given |chroot_path|.
@@ -268,9 +267,9 @@ class PathHandler:
   def FixPath(
       self,
       chroot_path: str,
-      package: Package,
+      package: package_module.Package,
       *,
-      conflicting_paths: FileConflicts = None,
+      conflicting_paths: build_dir.FileConflicts = None,
   ) -> FixedPath:
     """Calculate an original and actual path.
 
@@ -303,9 +302,9 @@ class PathHandler:
   def FixPathWithIgnores(
       self,
       chroot_path: str,
-      package: Package,
+      package: package_module.Package,
       *,
-      conflicting_paths: FileConflicts = None,
+      conflicting_paths: build_dir.FileConflicts = None,
       ignore_highly_volatile: bool = False,
       ignore_generated: bool = False,
       ignore_stable: bool = False,

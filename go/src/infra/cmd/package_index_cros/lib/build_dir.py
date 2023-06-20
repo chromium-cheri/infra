@@ -10,9 +10,8 @@ import os
 import shutil
 from typing import Dict, List
 
-from .package import Package
-from .setup import Setup
-
+from lib import package as package_module
+from lib import setup as setup_module
 
 # Maps original file name to its copy name in build dir.
 FileConflicts = Dict[str, str]
@@ -29,14 +28,14 @@ _IGNORED_EXTENSIONS = [
 class _BuildDirMerger:
   """Merges build directories of given packages."""
 
-  def __init__(self, setup: Setup, result_build_dir):
+  def __init__(self, setup: setup_module.Setup, result_build_dir):
     self.setup = setup
     self.result_build_dir = result_build_dir
 
     assert os.path.isdir(
         self.result_build_dir), "Result build dir does not exist"
 
-  def Append(self, package: Package) -> FileConflicts:
+  def Append(self, package: package_module.Package) -> FileConflicts:
     """Add |package|'s build dir to result one.
 
     Copies build files belonging to the package into |self.result_build_dir|.
@@ -99,7 +98,7 @@ class _BuildDirMerger:
 class BuildDirGenerator:
   """Merges build directories of given packages."""
 
-  def __init__(self, setup: Setup):
+  def __init__(self, setup: setup_module.Setup):
     self.setup = setup
 
   def _PrepareDir(self, result_build_dir: str) -> None:
@@ -112,7 +111,7 @@ class BuildDirGenerator:
     os.makedirs(result_build_dir)
     logging.debug("Build dir created: %s", result_build_dir)
 
-  def Generate(self, packages: List[Package],
+  def Generate(self, packages: List[package_module.Package],
                result_build_dir: str) -> FileConflicts:
     """Generate single build dir for packages.
 
