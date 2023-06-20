@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51721ce8_c14449b9",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-20T04:19:20Z",
+      "side": 1,
+      "message": "reclient_timeout is not available at the chromium/src\u0027s version? \nWill it be just ignored?",
+      "range": {
+        "startLine": 179,
+        "startChar": 3,
+        "endLine": 179,
+        "endChar": 18
+      },
+      "revId": "4fa0f165d3e6f1fe969bcd680551bf32b9d5c2ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
