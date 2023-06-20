@@ -16,6 +16,24 @@
       "message": "unnecessary blank lines?",
       "revId": "f61f2edc55416235e2f4d99310e8c6aa61653278",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26e7af2b_8c25452c",
+        "filename": "go/src/infra/build/siso/.gitignore",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-06-20T06:56:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1387ec5c_93611c6f",
+      "revId": "f61f2edc55416235e2f4d99310e8c6aa61653278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
