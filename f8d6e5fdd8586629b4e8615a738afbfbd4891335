@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93fa31cc_e085fbb0",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-06-20T05:30:26Z",
+      "side": 1,
+      "message": "This might be confusing for users who don\u0027t know the difference between the built-in RBE client and `use_remoteexec \u003d true`... I think we might need to change this logic to be easier to understand for users. Let\u0027s discuss in the team chat first.",
+      "range": {
+        "startLine": 334,
+        "startChar": 25,
+        "endLine": 334,
+        "endChar": 30
+      },
+      "revId": "f8d6e5fdd8586629b4e8615a738afbfbd4891335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "74039b0c_17af8685",
         "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
         "patchSetId": 1
