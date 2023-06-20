@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "964c9a72_5ded9359",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-20T06:31:40Z",
+      "side": 1,
+      "message": "hmm, then no need this CL?",
+      "parentUuid": "93fa31cc_e085fbb0",
+      "range": {
+        "startLine": 334,
+        "startChar": 25,
+        "endLine": 334,
+        "endChar": 30
+      },
+      "revId": "f8d6e5fdd8586629b4e8615a738afbfbd4891335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "74039b0c_17af8685",
         "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-20T05:29:37Z",
       "side": 1,
       "message": "Is this printed in Rewrapper mode (or Reproxy mode)?",
+      "range": {
+        "startLine": 333,
+        "startChar": 3,
+        "endLine": 335,
+        "endChar": 2
+      },
+      "revId": "f8d6e5fdd8586629b4e8615a738afbfbd4891335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f683186c_1b208909",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-20T06:31:40Z",
+      "side": 1,
+      "message": "I think so.",
+      "parentUuid": "74039b0c_17af8685",
       "range": {
         "startLine": 333,
         "startChar": 3,
