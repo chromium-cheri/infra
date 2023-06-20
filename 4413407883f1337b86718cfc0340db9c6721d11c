@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f21feec_b6ebd7d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-06-20T14:58:20Z",
+      "side": 1,
+      "message": "builds don\u0027t work because of permission issues, but i assume enough steps pass to confirm these changes are fine?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 47
+      },
+      "revId": "4413407883f1337b86718cfc0340db9c6721d11c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfd83a44_eff8f7e6",
+        "filename": "recipes/recipes/images_builder.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-06-20T14:58:20Z",
+      "side": 1,
+      "message": "We are checking out infra_superproject HEAD\nand infra infra_internal is at whichever commit triggered this build.\n\nthese labels stay as infra or infra_internal urls or got_revisions",
+      "range": {
+        "startLine": 207,
+        "startChar": 1,
+        "endLine": 209,
+        "endChar": 2
+      },
+      "revId": "4413407883f1337b86718cfc0340db9c6721d11c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
