@@ -2,13 +2,14 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-from typing import List
+"""Wraps and executes cros_sdk commands."""
+
+import logging
 
 from chromite.lib import cros_build_lib
 
 from .constants import PRINT_DEPS_SCRIPT_PATH
 from .constants import PACKAGES_FAILING_TESTS
-from .logger import g_logger
 from .path_handler import PathHandler
 from .setup import Setup
 
@@ -17,17 +18,28 @@ class CrosSdk:
   """Handles requests to cros_sdk."""
 
   def _Exec(self,
-            cmd: List[str],
+            cmd: list[str] | str,
             *,
             capture_output: bool = False,
             with_sudo: bool = False) -> cros_build_lib.CompletedProcess:
-    shell = True
-    if isinstance(cmd, List):
-      shell = False
+    """
+    Execute |cmd| inside chroot.
+
+    If |cmd| is strings, wraps it with shell.
+
+    Args:
+      cmd: command to execute. List of string arguments or string.
+      capture_output: whether to capture command's output.
+      with_sudo: whether to execute |cmd| with sudo.
+
+    Returns:
+      Execution result.
+    """
+    shell = isinstance(cmd, str)
 
     encoding = 'utf-8' if capture_output else None
 
-    g_logger.debug("Executing: '%s'", cmd)
+    logging.debug("Executing: '%s'", cmd)
     run_func = cros_build_lib.sudo_run if with_sudo else cros_build_lib.run
     res = run_func(
         cmd,
@@ -43,9 +55,12 @@ class CrosSdk:
   def __init__(self, setup: Setup):
     self.setup = setup
 
-  def StartWorkonPackages(self, package_names: List[str]) -> None:
+  def StartWorkonPackages(self, package_names: list[str]) -> None:
     """
-    Runs cros_workon start with given packages.
+    Run cros_workon start with given packages.
+
+    Args:
+      package_names: list of packages names to work on.
 
     Raises:
       * cros_build_lib.CompletedProcess if command failed.
@@ -54,9 +69,12 @@ class CrosSdk:
           ] + package_names
     self._Exec(cmd)
 
-  def StopWorkonPackages(self, package_names: List[str]) -> None:
+  def StopWorkonPackages(self, package_names: list[str]) -> None:
     """
-    Runs cros_workon stop with given packages.
+    Run cros_workon stop with given packages.
+
+    Args:
+      package_names: list of packages names to stop work on.
 
     Raises:
       * cros_build_lib.CompletedProcess if command failed.
@@ -64,12 +82,16 @@ class CrosSdk:
     cmd = ['cros_workon', f"--board={self.setup.board}", "stop"] + package_names
     self._Exec(cmd)
 
-  def StartWorkonPackagesSafe(self, package_names: List[str]):
+  def StartWorkonPackagesSafe(self, package_names: list[str]):
     """
-    Safe version of start/stop workon. Preserves state of already workon
+    Safe version of start/stop workon. Preserve state of already workon
     packages.
 
-    Returns a handler to stop workon with 'with' statement.
+    Args:
+      package_names: list of packages names to work on.
+
+    Returns:
+      Handler to stop workon with 'with' statement.
 
     Raises:
       * cros_build_lib.CompletedProcess if command failed.
@@ -80,13 +102,13 @@ class CrosSdk:
     workon_packages = set(output.split('\n'))
     non_workon_packages = [p for p in package_names if not p in workon_packages]
 
-    g_logger.debug('Packages to start workon: %s', non_workon_packages)
-    g_logger.debug('Packages already workon: %s',
-                   [p for p in package_names if p in workon_packages])
+    logging.debug('Packages to start workon: %s', non_workon_packages)
+    logging.debug('Packages already workon: %s',
+                  [p for p in package_names if p in workon_packages])
 
     class WorkonRaii:
 
-      def __init__(self, cros_sdk: CrosSdk, packages_to_workon: List[str]):
+      def __init__(self, cros_sdk: CrosSdk, packages_to_workon: list[str]):
         self.cros_sdk = cros_sdk
         self.packages_to_workon = packages_to_workon
 
@@ -101,9 +123,12 @@ class CrosSdk:
 
     return WorkonRaii(self, non_workon_packages)
 
-  def BuildPackages(self, package_names: List[str]) -> None:
+  def BuildPackages(self, package_names: list[str]) -> None:
     """
-    Builds given packages and preserves build artifacts.
+    Build given packages and preserve build artifcats.
+
+    Args:
+      package_names: list of packages names to build.
 
     Raises:
       * cros_build_lib.CompletedProcess if command failed.
@@ -139,12 +164,16 @@ class CrosSdk:
 
   def GenerateCompileCommands(self, chroot_build_dir: str) -> str:
     """
-    Calls ninja and returns compile commands as a string.
+    Call ninja and return compile commands as a string.
 
-    |chroot_build_dir|  is package's build dir inside chroot.
+    Args:
+      chroot_build_dir: package's build dir inside chroot.
+
+    Returns:
+      String with json compile commands.
 
     Raises:
-      * cros_build_lib.CompletedProcess if command failed.
+      cros_build_lib.CompletedProcess if command failed.
     """
     ninja_cmd = ['ninja', '-C', chroot_build_dir, '-t', 'compdb', 'cc', 'cxx']
 
@@ -153,14 +182,18 @@ class CrosSdk:
   def GenerateGnTargets(self, chroot_root_dir: str,
                         chroot_build_dir: str) -> str:
     """
-    Calls gn desc and returns gn targets as a string.
+    Call gn desc and return gn targets as a string.
 
-    |chroot_root_dir| is a package's dir containing upper most .gn file inside
-    chroot.
-    |chroot_build_dir| is a package's build dir inside chroot.
+    Args:
+      chroot_root_dir: package's dir containing upper most .gn file inside
+        chroot.
+      chroot_build_dir: package's build dir inside chroot.
+
+    Returns:
+      String with json gn targets.
 
     Raises:
-      * cros_build_lib.CompletedProcess if command failed.
+      cros_build_lib.CompletedProcess if command failed.
     """
     gn_desc_cmd = [
         'gn',
@@ -173,19 +206,22 @@ class CrosSdk:
 
     return self._Exec(gn_desc_cmd, capture_output=True).stdout
 
-  def GenerateDependencyTree(self, package_names: List[str]):
+  def GenerateDependencyTree(self, package_names: list[str]) -> str:
     """
-    Generates dependency tree for given packages.
+    Generate dependency tree for given packages.
 
-    Returns a dictionary with dependencies (see script/print_deps.py for
+    Return a dictionary with dependencies (see script/print_deps.py for
     detailed format).
 
     Utilizes chromite.lib.depgraph to fetch dependency tree. Depgraph has to be
     called from inside chroot so it lives in separate script file which is
     called via cros_sdk wrapper.
 
+    Returns:
+      String with json formatted dependencies dictionary.
+
     Raises:
-      * cros_build_lib.CompletedProcess if command failed.
+      cros_build_lib.CompletedProcess if command failed.
     """
     use_flags = ''
     if self.setup.with_tests and not self.setup.with_build:

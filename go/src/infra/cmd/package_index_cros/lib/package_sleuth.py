@@ -2,24 +2,56 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+"""Searches for available packages and filters out unsupported."""
+
 import json
-from typing import Dict, List, NamedTuple, Set
+import logging
+from typing import NamedTuple, TypeAlias
 
 from chromite.lib import portage_util
 from chromite.lib.parser import package_info
 
 import lib.package as pkg
 from .cros_sdk import CrosSdk
-from .logger import g_logger
 from .setup import Setup
+
+
+class SupportedUnsupportedPackages(NamedTuple):
+  supported: list[pkg.Package]
+  unsupported: list[str]
+
+
+_PackageToDependenciesDict: TypeAlias = dict[str, list[pkg.PackageDependency]]
+
+
+def _GetFilterDependencies(
+    package: pkg.Package,
+    available_packages_names: set[str]) -> list[pkg.PackageDependency]:
+
+  def IsSupportedDependency(dep: pkg.PackageDependency) -> bool:
+    # Filter package itself.
+    if dep.name == package.full_name:
+      return False
+
+    # Filter unsupported or not queried dependencies.
+    if dep.name not in available_packages_names:
+      return False
+
+    # Filter circular dependencies caused by PDEPEND.
+    if len(dep.types) == 1 and 'runtime_post' in dep.types:
+      return False
+
+    return True
+
+  return [dep for dep in package.dependencies if IsSupportedDependency(dep)]
+
+
+def _TrimPackageVersion(package_name: str) -> str:
+  return package_info.parse(package_name).atom
 
 
 class PackageSleuth:
   """Handles requests to find packages."""
-
-  class SupportedUnsupportedPackages(NamedTuple):
-    supported: List[pkg.Package]
-    unsupported: List[str]
 
   def __init__(self, setup: Setup):
     self.setup = setup
@@ -30,34 +62,44 @@ class PackageSleuth:
 
   def ListPackages(self,
                    *,
-                   packages_names: List[str] = []
+                   packages_names: list[str] = []
                   ) -> SupportedUnsupportedPackages:
     """
-    Returns list of packages for given |packages_names| or all available
+    Build a list of packages for given |packages_names| or all available
     packages if |packages_names| is none or empty.
 
-    Returns list of found unsupported packages as well.
+    Build a list of found unsupported packages as well.
+
+    Args:
+      packages_names: initial list of packages to sleuth.
+
+    Returns:
+      Two lists of supported and unsupported packages.
     """
     packages_names = packages_names if packages_names is not None else []
 
     packages = self._ListPackagesWithDeps(packages_names)
-    PackageSleuth._FilterPackagesDependencies(packages.supported)
+
+    supported_packages_names = {p.full_name for p in packages.supported}
+    for package in packages.supported:
+      package.dependencies = _GetFilterDependencies(package,
+                                                    supported_packages_names)
 
     return packages
 
   def _ListPackagesWithDeps(
-      self, packages_names: List[str]) -> SupportedUnsupportedPackages:
+      self, packages_names: list[str]) -> SupportedUnsupportedPackages:
     """
-    Returns list of packages for given |packages_names| extended with
+    Build a list of packages for given |packages_names| extended with
     dependencies and dependencies' dependencies and more until the end.
     """
 
-    packages = PackageSleuth.SupportedUnsupportedPackages([], [])
+    packages = SupportedUnsupportedPackages([], [])
 
     ebuilds = self._ListEbuilds(packages_names)
     dependencies = self._GetPackagesDependencies([e.package for e in ebuilds])
 
-    listed_packages = set([e.package for e in ebuilds])
+    listed_packages = {e.package for e in ebuilds}
     # List of packages names to list taken from current dependencies that don't
     # have corresponding ebuild yet.
     packages_to_list = [
@@ -82,7 +124,7 @@ class PackageSleuth:
 
       ebuilds += new_ebuilds
       dependencies.update(new_dependencies)
-      listed_packages.update([e.package for e in new_ebuilds])
+      listed_packages.update({e.package for e in new_ebuilds})
 
       packages_to_list = [
           package_name for package_name in new_dependencies
@@ -92,7 +134,7 @@ class PackageSleuth:
     for ebuild in ebuilds:
       is_supported = pkg.IsPackageSupported(ebuild, self.setup)
       if is_supported != pkg.PackageSupport.SUPPORTED:
-        g_logger.warning('%s: Not supported: %s', ebuild.package, is_supported)
+        logging.warning('%s: Not supported: %s', ebuild.package, is_supported)
         packages.unsupported.append(ebuild.package)
       else:
         packages.supported.append(
@@ -100,9 +142,10 @@ class PackageSleuth:
 
     return packages
 
-  def _ListEbuilds(self, packages_names: List[str]) -> portage_util.EBuild:
+  def _ListEbuilds(self,
+                   packages_names: list[str]) -> list[portage_util.EBuild]:
     """
-    Returns list of ebuilds for given |packages_names| or all available
+    Build list of ebuilds for given |packages_names| or all available
     ebuilds if |packages_names| is none or empty.
 
     The number of returned ebuilds may be less than the number of
@@ -120,10 +163,9 @@ class PackageSleuth:
     return ebuilds
 
   def _GetPackagesDependencies(
-      self,
-      packages_names: List[str]) -> Dict[str, List[pkg.PackageDependency]]:
+      self, packages_names: list[str]) -> _PackageToDependenciesDict:
     """
-    Returns a dictionary mapping packages names to their dependencies.
+    Build a dictionary mapping packages names to their dependencies.
 
     The dictionary size is greater than given |packages_names|. Dependencies are
     also mapped with depth = 1.
@@ -132,8 +174,7 @@ class PackageSleuth:
     return self._GetPackagesDependenciesDepgraph(packages_names)
 
   def _GetPackagesDependenciesDepgraph(
-      self,
-      packages_names: List[str]) -> Dict[str, List[pkg.PackageDependency]]:
+      self, packages_names: list[str]) -> _PackageToDependenciesDict:
     """
     Returns a dictionary mapping packages names to their dependencies.
 
@@ -147,10 +188,10 @@ class PackageSleuth:
     package_to_deps = {}
     for package in deps_tree:
       deps = deps_tree[package]['deps']
-      package_name = PackageSleuth._TrimPackageVersion(package)
+      package_name = _TrimPackageVersion(package)
       package_to_deps[package_name] = [
-          pkg.PackageDependency(PackageSleuth._TrimPackageVersion(d),
-                                deps[d]['deptypes']) for d in deps
+          pkg.PackageDependency(_TrimPackageVersion(d), deps[d]['deptypes'])
+          for d in deps
       ]
 
     # Check that all given packages have their deps fetched.
@@ -160,36 +201,3 @@ class PackageSleuth:
     ]
 
     return package_to_deps
-
-  @staticmethod
-  def _FilterPackagesDependencies(packages: List[pkg.Package]) -> None:
-    supported_packages_names = set([p.full_name for p in packages])
-    for package in packages:
-      package.dependencies = PackageSleuth._GetFilterDependencies(
-          package, supported_packages_names)
-
-  @staticmethod
-  def _GetFilterDependencies(
-      package: pkg.Package,
-      available_packages_names: Set[str]) -> List[pkg.PackageDependency]:
-
-    def IsSupportedDependency(dep: pkg.PackageDependency) -> bool:
-      # Filter package itself.
-      if dep.name == package.full_name:
-        return False
-
-      # Filter unsupported or not queried dependencies.
-      if dep.name not in available_packages_names:
-        return False
-
-      # Filter circular dependencies caused by PDEPEND.
-      if len(dep.types) == 1 and 'runtime_post' in dep.types:
-        return False
-
-      return True
-
-    return [dep for dep in package.dependencies if IsSupportedDependency(dep)]
-
-  @staticmethod
-  def _TrimPackageVersion(package_name: str) -> str:
-    return package_info.parse(package_name).atom
