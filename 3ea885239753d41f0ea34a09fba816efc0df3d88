@@ -16,6 +16,24 @@
       "message": "I\u0027ll remove these here:\nhttps://chromium-review.googlesource.com/c/infra/infra/+/4621552",
       "revId": "3ea885239753d41f0ea34a09fba816efc0df3d88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c22822bc_3a07dda3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-06-20T22:25:57Z",
+      "side": 1,
+      "message": "encountering issues with my own CL.\nlgtm-ing this",
+      "parentUuid": "ac223fdb_3851c217",
+      "revId": "3ea885239753d41f0ea34a09fba816efc0df3d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
