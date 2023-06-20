@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11677c12_f55bc066",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-20T08:01:33Z",
+      "side": 1,
+      "message": "to help performance investigation.",
+      "parentUuid": "e7366fa2_02ad7cbb",
+      "revId": "856d2924a82e6a00781c31c76fa0d743fc14b459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9b57c55_af4c9424",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d23c9887_e6b1140a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-20T08:01:33Z",
+      "side": 1,
+      "message": "expected to be used for input for jq or some other json tools.",
+      "parentUuid": "a9b57c55_af4c9424",
+      "revId": "856d2924a82e6a00781c31c76fa0d743fc14b459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0d32afb_95347d9f",
@@ -48,6 +84,30 @@
       "writtenOn": "2023-06-20T07:46:19Z",
       "side": 1,
       "message": "no explanation for join?",
+      "range": {
+        "startLine": 34,
+        "startChar": 32,
+        "endLine": 34,
+        "endChar": 36
+      },
+      "revId": "856d2924a82e6a00781c31c76fa0d743fc14b459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "655c2924_a9f1fb69",
+        "filename": "go/src/infra/build/siso/subcmd/metricscmp/metricscmp.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-20T08:01:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0d32afb_95347d9f",
       "range": {
         "startLine": 34,
         "startChar": 32,
