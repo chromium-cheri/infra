@@ -72,6 +72,7 @@ func (cont *TemplatedContainer) Initialize(
 		if err = cont.initializeCacheServerTemplate(ctx, t.CacheServer); err != nil {
 			return errors.Annotate(err, "initialization failed for cache-server template: ").Err()
 		}
+	case *api.Template_Generic:
 	default:
 		return fmt.Errorf("Provided template %v not found!", t)
 	}

@@ -14,79 +14,33 @@ import (
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
-	"go.chromium.org/chromiumos/config/go/test/api"
-	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
-	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_test_runner"
 )
 
-func TestProvisionStartCmd_UnsupportedSK(t *testing.T) {
+func TestVMProvisionServiceStartCmd_NoDeps(t *testing.T) {
 	t.Parallel()
-	Convey("Unsupported state keeper", t, func() {
+	Convey("No deps", t, func() {
 		ctx := context.Background()
-		sk := &UnsupportedStateKeeper{}
 		ctrCipd := crostoolrunner.CtrCipdInfo{Version: "prod"}
 		ctr := &crostoolrunner.CrosToolRunner{CtrCipdInfo: ctrCipd}
-		cont := containers.NewCrosProvisionTemplatedContainer("container/image/path", ctr)
-		exec := executors.NewCrosProvisionExecutor(cont)
-		cmd := commands.NewProvisionServiceStartCmd(exec)
-		err := cmd.ExtractDependencies(ctx, sk)
-		So(err, ShouldNotBeNil)
-	})
-}
-
-func TestProvisionStartCmd_MissingDeps(t *testing.T) {
-	t.Parallel()
-	Convey("Cmd missing deps", t, func() {
-		ctx := context.Background()
+		cont := containers.NewCrosVMProvisionTemplatedContainer("container/image/path", ctr)
+		exec := executors.NewCrosVMProvisionExecutor(cont)
+		cmd := commands.NewVMProvisionServiceStartCmd(exec)
 		sk := &data.HwTestStateKeeper{}
-		ctrCipd := crostoolrunner.CtrCipdInfo{Version: "prod"}
-		ctr := &crostoolrunner.CrosToolRunner{CtrCipdInfo: ctrCipd}
-		cont := containers.NewCrosProvisionTemplatedContainer("container/image/path", ctr)
-		exec := executors.NewCrosProvisionExecutor(cont)
-		cmd := commands.NewProvisionServiceStartCmd(exec)
 		err := cmd.ExtractDependencies(ctx, sk)
-		So(err, ShouldNotBeNil)
-	})
-}
-
-func TestProvisionStartCmd_UpdateSK(t *testing.T) {
-	t.Parallel()
-	Convey("Cmd with no updates", t, func() {
-		ctx := context.Background()
-		sk := &data.HwTestStateKeeper{CftTestRequest: nil}
-		ctrCipd := crostoolrunner.CtrCipdInfo{Version: "prod"}
-		ctr := &crostoolrunner.CrosToolRunner{CtrCipdInfo: ctrCipd}
-		cont := containers.NewCrosProvisionTemplatedContainer("container/image/path", ctr)
-		exec := executors.NewCrosProvisionExecutor(cont)
-		cmd := commands.NewProvisionServiceStartCmd(exec)
-		err := cmd.UpdateStateKeeper(ctx, sk)
 		So(err, ShouldBeNil)
 	})
 }
 
-func TestProvisionStartCmd_ExtractDepsSuccess(t *testing.T) {
+func TestVMProvisionServiceStartCmd_NoUpdates(t *testing.T) {
 	t.Parallel()
-
-	Convey("ProvisionStartCmd extract deps", t, func() {
+	Convey("No updates", t, func() {
 		ctx := context.Background()
-		sk := &data.HwTestStateKeeper{
-			CftTestRequest: &skylab_test_runner.CFTTestRequest{
-				PrimaryDut: &skylab_test_runner.CFTTestRequest_Device{
-					ProvisionState: &api.ProvisionState{},
-				},
-			},
-			DutTopology: &labapi.DutTopology{
-				Duts: []*labapi.Dut{
-					{},
-				},
-			}, DutServerAddress: &labapi.IpEndpoint{}}
 		ctrCipd := crostoolrunner.CtrCipdInfo{Version: "prod"}
 		ctr := &crostoolrunner.CrosToolRunner{CtrCipdInfo: ctrCipd}
-		cont := containers.NewCrosProvisionTemplatedContainer("container/image/path", ctr)
-		exec := executors.NewCrosProvisionExecutor(cont)
-		cmd := commands.NewProvisionServiceStartCmd(exec)
-
-		// Extract deps first
+		cont := containers.NewCrosVMProvisionTemplatedContainer("container/image/path", ctr)
+		exec := executors.NewCrosVMProvisionExecutor(cont)
+		cmd := commands.NewVMProvisionServiceStartCmd(exec)
+		sk := &data.HwTestStateKeeper{}
 		err := cmd.ExtractDependencies(ctx, sk)
 		So(err, ShouldBeNil)
 	})
