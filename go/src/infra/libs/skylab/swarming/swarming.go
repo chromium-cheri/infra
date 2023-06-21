@@ -20,6 +20,8 @@ import (
 	"go.chromium.org/luci/common/retry"
 	"go.chromium.org/luci/common/retry/transient"
 	"google.golang.org/api/googleapi"
+
+	option "google.golang.org/api/option"
 )
 
 // SkylabPool is the swarming pool for all skylab bots.
@@ -41,8 +43,8 @@ func (l *ListedHost) String() string {
 }
 
 // NewClient creates a new Client.
-func NewClient(h *http.Client, server string) (*Client, error) {
-	service, err := newSwarmingService(h, server)
+func NewClient(ctx context.Context, h *http.Client, server string) (*Client, error) {
+	service, err := newSwarmingService(ctx, h, server)
 	if err != nil {
 		return nil, err
 	}
@@ -55,8 +57,8 @@ func NewClient(h *http.Client, server string) (*Client, error) {
 
 const swarmingAPISuffix = "_ah/api/swarming/v1/"
 
-func newSwarmingService(h *http.Client, server string) (*swarming_api.Service, error) {
-	s, err := swarming_api.New(h)
+func newSwarmingService(ctx context.Context, h *http.Client, server string) (*swarming_api.Service, error) {
+	s, err := swarming_api.NewService(ctx, option.WithHTTPClient(h))
 	if err != nil {
 		return nil, errors.Annotate(err, "create swarming client").Err()
 	}
