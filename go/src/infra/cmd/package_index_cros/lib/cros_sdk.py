@@ -126,11 +126,12 @@ class CrosSdk:
     Raises:
       * cros_build_lib.CompletedProcess if command failed.
     """
+    skip_packages = list(PACKAGES_FAILING_TESTS) + self.setup.skip_packages
     cmd = [
         'FEATURES="noclean"', 'cros_run_unit_tests', '--board',
         self.setup.board, '--filter-only-cros-workon',
         '--no-testable-packages-ok', '--skip-packages',
-        f'"{" ".join(list(PACKAGES_FAILING_TESTS))}"'
+        f'"{" ".join(skip_packages)}"'
     ]
 
     cmd = ' '.join(cmd)
