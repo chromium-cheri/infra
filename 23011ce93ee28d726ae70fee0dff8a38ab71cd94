@@ -16,6 +16,40 @@
       "message": "Can you compare performance with/without this CL, now?",
       "revId": "23011ce93ee28d726ae70fee0dff8a38ab71cd94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03c1f8f4_daf266b8",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-21T07:57:52Z",
+      "side": 1,
+      "message": "usually, defer close will be come after err check?\n\nand better to close mfb just after mfb.Build is done?",
+      "revId": "23011ce93ee28d726ae70fee0dff8a38ab71cd94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cfb4032_f3a0e928",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-21T07:57:52Z",
+      "side": 1,
+      "message": "after err check?",
+      "revId": "23011ce93ee28d726ae70fee0dff8a38ab71cd94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
