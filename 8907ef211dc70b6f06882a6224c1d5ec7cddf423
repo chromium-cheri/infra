@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8bbcc43c_f7bed484",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1560543
+      },
+      "writtenOn": "2023-06-21T01:49:10Z",
+      "side": 1,
+      "message": "There are some nuances with relative paths, e.g. getdep behaves a bit differently for recursedeps entries (we had some issues with chromium/src when using relative_path). I\u0027m okay either or, tho - it\u0027s cheap to revert this change.",
+      "parentUuid": "b69a8406_2d624f74",
+      "revId": "8907ef211dc70b6f06882a6224c1d5ec7cddf423",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "568b9e1b_a7beb294",
         "filename": "migration_warning.py",
         "patchSetId": 13
