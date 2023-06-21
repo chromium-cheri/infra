@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cc0ef9e_2908fc29",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-06-21T07:40:17Z",
+      "side": 1,
+      "message": "obsolete",
+      "parentUuid": "91d6bbdf_2bde7f1b",
+      "revId": "09a0ebbd4f6791d71eb58d45913b829879686c9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca0af402_9073eccb",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-06-09T06:16:26Z",
       "side": 1,
       "message": "This is not the same variable with L102.\nhttps://go.dev/play/p/q1yIfISSkcH",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 13
+      },
+      "revId": "09a0ebbd4f6791d71eb58d45913b829879686c9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2365116b_e70a139e",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-06-21T07:40:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca0af402_9073eccb",
       "range": {
         "startLine": 104,
         "startChar": 2,
@@ -130,6 +172,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62df5452_7ff8e561",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-06-21T07:40:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4f2c446_42254817",
+      "revId": "09a0ebbd4f6791d71eb58d45913b829879686c9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ede97ed_bd819e2e",
@@ -143,6 +203,30 @@
       "writtenOn": "2023-06-09T06:19:55Z",
       "side": 1,
       "message": "w?",
+      "range": {
+        "startLine": 125,
+        "startChar": 40,
+        "endLine": 125,
+        "endChar": 41
+      },
+      "revId": "09a0ebbd4f6791d71eb58d45913b829879686c9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf5ae1ac_e6d7f526",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-06-21T07:40:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ede97ed_bd819e2e",
       "range": {
         "startLine": 125,
         "startChar": 40,
