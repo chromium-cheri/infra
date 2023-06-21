@@ -612,6 +612,7 @@ func doBuild(ctx context.Context, graph *ninjabuild.Graph, bopts build.Options, 
 	mfbopts.Clobber = false
 	mfbopts.RebuildManifest = graph.Filename()
 	mfb, err := build.New(ctx, graph, mfbopts)
+	defer mfb.Close()
 	if err != nil {
 		return err
 	}
@@ -622,6 +623,7 @@ func doBuild(ctx context.Context, graph *ninjabuild.Graph, bopts build.Options, 
 	// TODO(b/266518906): upload manifest
 
 	b, err := build.New(ctx, graph, bopts)
+	defer b.Close()
 	if err != nil {
 		return err
 	}
