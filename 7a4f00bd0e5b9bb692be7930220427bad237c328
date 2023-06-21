@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f441b222_faa77efb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-06-21T00:08:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "645687a5_9ba441fb",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "7a4f00bd0e5b9bb692be7930220427bad237c328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7c9f3e4_d52e95ee",
@@ -71,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae229b46_088f31bc",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/gce_metadata.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-06-21T00:08:07Z",
+      "side": 1,
+      "message": "Ignore comment.",
+      "parentUuid": "e7c9f3e4_d52e95ee",
+      "range": {
+        "startLine": 15,
+        "startChar": 6,
+        "endLine": 15,
+        "endChar": 29
+      },
+      "revId": "7a4f00bd0e5b9bb692be7930220427bad237c328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "486025fc_2c324b21",
@@ -84,6 +132,30 @@
       "writtenOn": "2023-06-20T23:10:01Z",
       "side": 1,
       "message": "not defined",
+      "range": {
+        "startLine": 63,
+        "startChar": 22,
+        "endLine": 63,
+        "endChar": 45
+      },
+      "revId": "7a4f00bd0e5b9bb692be7930220427bad237c328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2217939f_aef11a5e",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template_cros_publish_rdb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-06-21T00:08:07Z",
+      "side": 1,
+      "message": "Ignore comment.",
+      "parentUuid": "486025fc_2c324b21",
       "range": {
         "startLine": 63,
         "startChar": 22,
