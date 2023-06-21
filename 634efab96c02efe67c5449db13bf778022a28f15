@@ -118,6 +118,30 @@
       },
       "revId": "634efab96c02efe67c5449db13bf778022a28f15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d45384c6_84c19fa4",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-21T02:15:12Z",
+      "side": 1,
+      "message": "Separating CL sounds good.",
+      "parentUuid": "abee54d1_bac3d241",
+      "range": {
+        "startLine": 742,
+        "startChar": 0,
+        "endLine": 743,
+        "endChar": 45
+      },
+      "revId": "634efab96c02efe67c5449db13bf778022a28f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
