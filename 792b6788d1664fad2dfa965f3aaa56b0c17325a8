@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c747d9e_6e70247b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2023-06-21T18:34:59Z",
+      "side": 1,
+      "message": "Example LED job with accompanying infra/recipes change. \n\n\nRecipes Change:\nhttps://crrev.com/c/4633182\n\nLED Job:\nhttps://luci-milo.appspot.com/raw/build/logs.chromium.org/chromeos/led/juahurta_google.com/c84d7918f5087458e14ac180c35470b551f7678f09e7326d76ccc3778f41256f/+/build.proto?server\u003dchromeos-swarming.appspot.com",
+      "revId": "792b6788d1664fad2dfa965f3aaa56b0c17325a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
