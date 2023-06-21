@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a2081c7_3bde0028",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2023-06-21T21:22:13Z",
+      "side": 1,
+      "message": "LED test of newest patch set:\nhttps://luci-milo.appspot.com/raw/build/logs.chromium.org/chromeos/led/juahurta_google.com/c139017fe8921bd3185eb8f6af633fded67eb40784f1416803de8716911409d7/+/build.proto?server\u003dchromeos-swarming.appspot.com",
+      "parentUuid": "8c747d9e_6e70247b",
+      "revId": "792b6788d1664fad2dfa965f3aaa56b0c17325a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d532c6a2_9ad373e2",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/build/build.go",
         "patchSetId": 1
