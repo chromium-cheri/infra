@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a70f03e_4ae02128",
+        "filename": "go/src/infra/appengine/poros/frontend/package.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1376756
+      },
+      "writtenOn": "2023-06-21T14:54:34Z",
+      "side": 1,
+      "message": "5.0.1 does not contains the fix to ejs.\n\nPer https://b.corp.google.com/issues/283315755?pli\u003d1, I have tried to find ejs dependencies to 3.1.7 or above starting from react-scripts@5.0.1. However, that is not the case. It looks like one of the react-scripts dependencies are not updated yet",
+      "range": {
+        "startLine": 21,
+        "startChar": 22,
+        "endLine": 21,
+        "endChar": 27
+      },
+      "revId": "32b88701e5738ccca0242829470acd8584bec3f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
