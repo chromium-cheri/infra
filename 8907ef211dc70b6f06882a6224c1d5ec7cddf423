@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03ce7c57_4b76e395",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-06-21T00:10:14Z",
+      "side": 1,
+      "message": "presubmit fails from Pylint.\nI think this is because it thinks i\u0027m touching this code, when i\u0027m just changing gitlinks.\nassuming fine to ignore",
+      "revId": "8907ef211dc70b6f06882a6224c1d5ec7cddf423",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
