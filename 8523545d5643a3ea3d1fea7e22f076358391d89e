@@ -34,6 +34,24 @@
       "parentUuid": "ce97629c_da76942a",
       "revId": "8523545d5643a3ea3d1fea7e22f076358391d89e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55140f73_6550f6f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-21T09:03:45Z",
+      "side": 1,
+      "message": "we can check cloud logging for builder",
+      "parentUuid": "b43bc1b5_958ed4f0",
+      "revId": "8523545d5643a3ea3d1fea7e22f076358391d89e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
