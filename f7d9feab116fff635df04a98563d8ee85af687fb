@@ -670,6 +670,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c635008_9babb5cd",
+        "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-21T07:26:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64677b04_f9e939b1",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6cdd390_b274c5e7",
@@ -775,6 +793,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "707d070d_a1b363e6",
+        "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-21T07:26:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a41f0896_9376620b",
+      "range": {
+        "startLine": 83,
+        "startChar": 24,
+        "endLine": 83,
+        "endChar": 34
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "616e07f9_1f95fe19",
@@ -788,6 +830,24 @@
       "writtenOn": "2023-06-08T03:52:25Z",
       "side": 1,
       "message": "can this be deferred until the last possible second? e.g. at the top of Execute?",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0074ed5f_9d44329b",
+        "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-21T07:26:22Z",
+      "side": 1,
+      "message": "We can but I don\u0027t know if that\u0027s prefered.",
+      "parentUuid": "616e07f9_1f95fe19",
       "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -862,6 +922,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a79b442d_3596055e",
+        "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-21T07:26:22Z",
+      "side": 1,
+      "message": "hmmm...",
+      "parentUuid": "5e73cdee_3772601d",
+      "range": {
+        "startLine": 105,
+        "startChar": 21,
+        "endLine": 105,
+        "endChar": 22
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d12b06b2_74689d75",
@@ -875,6 +959,30 @@
       "writtenOn": "2023-06-08T03:52:25Z",
       "side": 1,
       "message": "I\u0027m not sure how this could happen?\n\nedit: I see... Execute only increments references during its execution, and then immediately decrements them.",
+      "range": {
+        "startLine": 106,
+        "startChar": 3,
+        "endLine": 106,
+        "endChar": 17
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95641796_2e829027",
+        "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-21T07:26:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d12b06b2_74689d75",
       "range": {
         "startLine": 106,
         "startChar": 3,
@@ -902,6 +1010,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a470189d_94245c96",
+        "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-21T07:26:22Z",
+      "side": 1,
+      "message": "That\u0027s better. fixed.",
+      "parentUuid": "b03967ff_6fd17016",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e70a110_9908cb59",
@@ -915,6 +1041,30 @@
       "writtenOn": "2023-06-08T03:52:25Z",
       "side": 1,
       "message": "isn\u0027t this racy? Shouldn\u0027t it be IncRef first and then check Available?",
+      "range": {
+        "startLine": 119,
+        "startChar": 1,
+        "endLine": 120,
+        "endChar": 47
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6bab99e_571997b4",
+        "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-21T07:26:22Z",
+      "side": 1,
+      "message": "It won\u0027t be racy because IncRef() only succeeds if the package is available.",
+      "parentUuid": "2e70a110_9908cb59",
       "range": {
         "startLine": 119,
         "startChar": 1,
@@ -972,6 +1122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c67ea561_115dd911",
+        "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-21T07:26:22Z",
+      "side": 1,
+      "message": "added to PackageHandler.Build",
+      "parentUuid": "c738d434_d34f5ecf",
+      "range": {
+        "startLine": 127,
+        "startChar": 24,
+        "endLine": 127,
+        "endChar": 44
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28b6f270_5e83ce14",
@@ -1019,6 +1193,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "995894e4_dda7a0f8",
+        "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-21T07:26:22Z",
+      "side": 1,
+      "message": "Actually, because build holds an exclusive lock to the package. We have to release it first anyway. This is unavoidable.\nThough I think there won\u0027t be a correctness issue here since IncRef onlly succeeds if the package is available.",
+      "parentUuid": "51eebae5_224ec203",
+      "range": {
+        "startLine": 158,
+        "startChar": 24,
+        "endLine": 158,
+        "endChar": 30
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f138ba42_7e793e76",
@@ -1032,6 +1230,30 @@
       "writtenOn": "2023-06-08T03:52:25Z",
       "side": 1,
       "message": "note that this is going to look very ugly for args and env in the derivation; I would consider using json instead.",
+      "range": {
+        "startLine": 173,
+        "startChar": 11,
+        "endLine": 173,
+        "endChar": 20
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "315f867f_8a729bdf",
+        "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-21T07:26:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f138ba42_7e793e76",
       "range": {
         "startLine": 173,
         "startChar": 11,
@@ -1090,6 +1312,24 @@
       "writtenOn": "2023-06-08T03:52:25Z",
       "side": 1,
       "message": "meh; I would just pass `ctx, platform` instead of having generators.Context. In theory, ctx in structs \u003d\u003d bad.",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4efcba34_c66059ae",
+        "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-21T07:26:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4db847f3_bea10e7c",
       "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
