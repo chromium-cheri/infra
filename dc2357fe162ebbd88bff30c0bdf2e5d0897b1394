@@ -70,6 +70,23 @@
       "parentUuid": "d28759ac_c3a86de3",
       "revId": "dc2357fe162ebbd88bff30c0bdf2e5d0897b1394",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ff2c105_8566f8e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-21T01:04:25Z",
+      "side": 1,
+      "message": "and IsEmpty (digest is for emtpy blob) seems different semantics than original IsZero (no digest data).\n\nok to revert?",
+      "revId": "dc2357fe162ebbd88bff30c0bdf2e5d0897b1394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
