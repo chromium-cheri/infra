@@ -31,8 +31,8 @@ def _fix_sys_path_for_appengine(pretest_filename):
 
   # Add the google_appengine directory.
   sys.path.insert(0,
-      os.path.join(os.path.dirname(infra_base_dir),
-          'gcloud', 'platform', 'google_appengine'))
+      os.path.join(infra_base_dir, 'cipd', 'gcloud', 'platform',
+                   'google_appengine'))
 
   import dev_appserver as pretest_dev_appserver
   pretest_dev_appserver.fix_sys_path()
