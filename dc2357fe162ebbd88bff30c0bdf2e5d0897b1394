@@ -123,6 +123,24 @@
       "parentUuid": "0c404780_ca04e80e",
       "revId": "dc2357fe162ebbd88bff30c0bdf2e5d0897b1394",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e7dc24b_cc4b0679",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-06-21T15:11:26Z",
+      "side": 1,
+      "message": "I agree with Ukai-san here. When I reviewed the original change, I accidentally missed that there is a change in behavior due to the difference in JSON serialization and IsZero !\u003d IsEmpty. This causes some output of Siso to be different - before the change, empty digests were skipped when serializing to JSON, but now they are output as \"/0\". This is not necessarily a problem, but it\u0027s unclear to me at the moment what the impact is.\n\nWhat I would recommend is to commit this revert just to be safe for our next release, which I\u0027d like to prepare tomorrow. Then we can consider preparing a roll-forward where we check the places that depend on the JSON serialization of Digest and handle the zero value correctly, e.g. by filtering out.\n\nBy the way, while I really like reviewing in small, individual CLs, I think it would be good for this refactoring if we could get an idea of how the final state would look like - how much code does it actually save? This would make it easier to understand the value of the refactoring.\n\nFor example, if we were only going to replace the Digest type with the one from the SDK, it\u0027s likely not worth it. But if we could replace major pieces of Siso\u0027s built-in RBE client with remote-apis-sdks, so that it significantly simplifies Siso\u0027s code, it would be a good point for doing this refactoring. This would also allow us to test the final state that it works fine and that there is no performance regression and no missing functionality in remote-apis-sdks that Siso needs.\n\nWDYT?",
+      "parentUuid": "836dd942_77ce57dc",
+      "revId": "dc2357fe162ebbd88bff30c0bdf2e5d0897b1394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
