@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "824e2c68_dbc30caa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2023-06-21T18:26:45Z",
+      "side": 1,
+      "message": "Seems like potential cleanup, but I\u0027ll get this in now to unblock any potential uses of these drivers.",
+      "parentUuid": "df12220d_9003e4e9",
+      "revId": "1bda0c3be70102f9cd46a0242aa4c1efacec626a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b25b02e6_696fd59d",
