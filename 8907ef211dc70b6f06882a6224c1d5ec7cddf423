@@ -107,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c41ea1d_7d7742d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-06-21T14:07:25Z",
+      "side": 1,
+      "message": "removing gitlinks",
+      "parentUuid": "6a1da135_f735afc3",
+      "revId": "8907ef211dc70b6f06882a6224c1d5ec7cddf423",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "568b9e1b_a7beb294",
