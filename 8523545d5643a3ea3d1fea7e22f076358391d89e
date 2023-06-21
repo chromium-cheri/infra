@@ -70,6 +70,23 @@
       "parentUuid": "55140f73_6550f6f6",
       "revId": "8523545d5643a3ea3d1fea7e22f076358391d89e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd18ea08_6e881f4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-06-21T14:55:56Z",
+      "side": 1,
+      "message": "I don\u0027t understand why we\u0027re stripping the stack trace. I have also never seen this before in other tools or languages. Is it a best practice in Go?\n\nIf Siso crashes, we\u0027ll be happy to get as much information as we can, and only the top line of the stack trace might not tell us enough context.\n\nSometimes all we can get from the user or machine where the crash occurred might be the stdout of Siso and nothing else, because they have already deleted the log files and didn\u0027t think about uploading them. We might not able to fetch the siso.INFO log, and Cloud Logging is also not enabled for developer builds at the moment, if I understand correctly.",
+      "revId": "8523545d5643a3ea3d1fea7e22f076358391d89e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
