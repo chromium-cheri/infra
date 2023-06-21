@@ -105,6 +105,24 @@
       "parentUuid": "5ff2c105_8566f8e5",
       "revId": "dc2357fe162ebbd88bff30c0bdf2e5d0897b1394",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "836dd942_77ce57dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-21T05:14:56Z",
+      "side": 1,
+      "message": "there are lines that just replace IsZero to IsEmpty, but its meaning differs, so might work differently.",
+      "parentUuid": "0c404780_ca04e80e",
+      "revId": "dc2357fe162ebbd88bff30c0bdf2e5d0897b1394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
