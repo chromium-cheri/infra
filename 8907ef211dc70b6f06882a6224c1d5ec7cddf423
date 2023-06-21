@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "febd6fcc_773c6cf5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-06-21T00:27:20Z",
+      "side": 1,
+      "message": "We definitely can,\nbut why do we want to?\n(having .gitmodules here means these deps would automatically show up in codesearch, b/254467987)\nbut fine to delay if it\u0027s gonna make some next step easier to do",
+      "parentUuid": "7a67dfd6_80c4dc42",
+      "revId": "8907ef211dc70b6f06882a6224c1d5ec7cddf423",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "568b9e1b_a7beb294",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-06-21T00:14:10Z",
       "side": 1,
       "message": "RED?",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 6
+      },
+      "revId": "8907ef211dc70b6f06882a6224c1d5ec7cddf423",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5e3dc5e_32ac9b1c",
+        "filename": "migration_warning.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-06-21T00:27:20Z",
+      "side": 1,
+      "message": "aye, ty",
+      "parentUuid": "568b9e1b_a7beb294",
       "range": {
         "startLine": 6,
         "startChar": 0,
