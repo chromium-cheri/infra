@@ -22,6 +22,30 @@
       },
       "revId": "32b88701e5738ccca0242829470acd8584bec3f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0bc776c_0dcbf24c",
+        "filename": "go/src/infra/appengine/poros/frontend/package.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1376756
+      },
+      "writtenOn": "2023-06-21T14:59:57Z",
+      "side": 1,
+      "message": "nvm. I run the command again today: npm list --omit\u003ddev ejs\n\nand I get:\nwuwang@wuwang-linux:~/infra/infra/go/src/infra/appengine/poros/frontend$ npm list --omit\u003ddev ejs\nfrontend@0.1.0 /usr/local/google/home/wuwang/infra/infra/go/src/infra/appengine/poros/frontend\n└─┬ react-scripts@5.0.1 invalid: \"5.0.0\" from the root project\n  └─┬ workbox-webpack-plugin@6.6.0\n    └─┬ workbox-build@6.6.0\n      └─┬ @surma/rollup-plugin-off-main-thread@2.2.3\n        └── ejs@3.1.9\n\n\nseems like the community picks it up. So We are good with this fix",
+      "parentUuid": "2a70f03e_4ae02128",
+      "range": {
+        "startLine": 21,
+        "startChar": 22,
+        "endLine": 21,
+        "endChar": 27
+      },
+      "revId": "32b88701e5738ccca0242829470acd8584bec3f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
