@@ -70,6 +70,30 @@
       },
       "revId": "634efab96c02efe67c5449db13bf778022a28f15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed4f62ef_c1fb3a11",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-21T00:59:47Z",
+      "side": 1,
+      "message": "need to think carefully that it is ok to skip exland labels here,\nand no need to fix this in this CL atomically.\nok to address in other CL?\n\nor better to make larger CL?",
+      "parentUuid": "70bad9d3_a791a973",
+      "range": {
+        "startLine": 742,
+        "startChar": 0,
+        "endLine": 743,
+        "endChar": 45
+      },
+      "revId": "634efab96c02efe67c5449db13bf778022a28f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
