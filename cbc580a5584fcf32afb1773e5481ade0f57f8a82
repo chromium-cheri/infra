@@ -22,6 +22,30 @@
       },
       "revId": "cbc580a5584fcf32afb1773e5481ade0f57f8a82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9161f101_cf6282de",
+        "filename": "DEPS",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-21T23:47:32Z",
+      "side": 1,
+      "message": "I think leaving it for now (to keep codesearch) is beneficial; I don\u0027t mind it being in two places (it\u0027s not a big repo)",
+      "parentUuid": "01547e86_f566003f",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 52
+      },
+      "revId": "cbc580a5584fcf32afb1773e5481ade0f57f8a82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
