@@ -585,6 +585,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1bd8bd7_b2ced231",
+        "filename": "go/src/infra/libs/cipkg_new/base/actions/url.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-21T07:42:29Z",
+      "side": 1,
+      "message": "We can and copy action is doing something similar. This is the same idea of fixed output with a more limited use case. My concern is that if fixed output isn\u0027t generic enough that can cover all use cases, we have to maintain multiple ways to express \"fixed output\".\n\n(And I feel like false negative (hash change without content change) is fine because it\u0027s not a correctness issue)",
+      "parentUuid": "1864c566_20998adf",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99caea29_84fd0292",
         "filename": "go/src/infra/libs/cipkg_new/base/actions/url.go",
         "patchSetId": 20
@@ -1849,6 +1867,30 @@
       "writtenOn": "2023-06-13T00:08:31Z",
       "side": 1,
       "message": "just this one? what about other arm targets?",
+      "range": {
+        "startLine": 77,
+        "startChar": 13,
+        "endLine": 77,
+        "endChar": 19
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c426612_fc8e1dff",
+        "filename": "go/src/infra/libs/cipkg_new/base/generators/platform.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-21T07:42:29Z",
+      "side": 1,
+      "message": "Sadly I don\u0027t have the context why armv6l is a special case here :/\nhttps://source.chromium.org/chromium/infra/infra/+/main:recipes/recipe_modules/support_3pp/create.py;l\u003d61?q\u003darmv6l",
+      "parentUuid": "97acc921_5fbdf8fd",
       "range": {
         "startLine": 77,
         "startChar": 13,
