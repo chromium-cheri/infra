@@ -16,6 +16,144 @@
       "message": "Example LED job with accompanying infra/recipes change. \n\n\nRecipes Change:\nhttps://crrev.com/c/4633182\n\nLED Job:\nhttps://luci-milo.appspot.com/raw/build/logs.chromium.org/chromeos/led/juahurta_google.com/c84d7918f5087458e14ac180c35470b551f7678f09e7326d76ccc3778f41256f/+/build.proto?server\u003dchromeos-swarming.appspot.com",
       "revId": "792b6788d1664fad2dfa965f3aaa56b0c17325a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d532c6a2_9ad373e2",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/build/build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-06-21T20:17:08Z",
+      "side": 1,
+      "message": "`time.Time` instances have built-in formatting methods:\n```\ndt :\u003d time.Now()\n\n// Format YYYY-MM-DD\nfmt.Println(dt.Format(\"2006-01-02\"))\n```\nI\u0027d suggest using this or something similar as it\u0027s less brittle.",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 0
+      },
+      "revId": "792b6788d1664fad2dfa965f3aaa56b0c17325a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33c04fc3_25757f31",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/build/build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-06-21T20:17:08Z",
+      "side": 1,
+      "message": "Nit: Seems slightly better to me to leave the addition of \"\\n\" to the implementation code rather than the const definition itself. Otherwise it\u0027s hard to tell where the line break comes from if this const is invoked somewhere else.",
+      "range": {
+        "startLine": 107,
+        "startChar": 70,
+        "endLine": 107,
+        "endChar": 72
+      },
+      "revId": "792b6788d1664fad2dfa965f3aaa56b0c17325a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2744fac1_5ca13265",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/execution.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-06-21T20:17:08Z",
+      "side": 1,
+      "message": "Change this to a const? Or better yet, make each unique suite limit error a const and compare with `errors.Is` (see https://github.com/golang/go/wiki/ErrorValueFAQ)",
+      "range": {
+        "startLine": 280,
+        "startChar": 36,
+        "endLine": 280,
+        "endChar": 99
+      },
+      "revId": "792b6788d1664fad2dfa965f3aaa56b0c17325a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dec0e61_028b3f44",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/suite_limits.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-06-21T20:17:08Z",
+      "side": 1,
+      "message": "Probably not reasonable for V1 but IMO it would be better to store these in the CTP builder config and plumb them through here.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 0
+      },
+      "revId": "792b6788d1664fad2dfa965f3aaa56b0c17325a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f840ef0c_cf113982",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/suite_limits.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-06-21T20:17:08Z",
+      "side": 1,
+      "message": "Two things:\n\n- IMO, more readable and less brittle to use an exit-early if clause for the `HasSuffix` bit instead of multiple nested if clauses like this.\n\n- You can just return `!exception.expiration.Before(time.Now())` directly to avoid the second if clause and naming `false`/`true` explicitly.\n\nSomething like:\n\n```\n\t\tif !strings.HasSuffix(taskSetName, exception.suiteName) {\n\t\t\tcontinue\n\t\t}\n\t\t// Exception can expire can not be removed from the list; explain\n\t\t// the failure in the summary markdown if so.\n\t\treturn time.Now().Before(exception.expiration)\n```\n\n(flipped the time comparison around to avoid using `!`)",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 0
+      },
+      "revId": "792b6788d1664fad2dfa965f3aaa56b0c17325a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebfb77dd_3573c7e8",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/suite_limits.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-06-21T20:17:08Z",
+      "side": 1,
+      "message": "reduce nesting:\n```\nif !strings.HasSuffix(taskSetName, exception.suiteName) {\n\tcontinue\n}\n...\n```",
+      "range": {
+        "startLine": 141,
+        "startChar": 2,
+        "endLine": 141,
+        "endChar": 58
+      },
+      "revId": "792b6788d1664fad2dfa965f3aaa56b0c17325a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
