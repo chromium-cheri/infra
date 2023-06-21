@@ -32,8 +32,11 @@ Currently, it is able to generate, fix and merge:
    fetch --nohooks infra
    ```
 
-1. Make `package_index_cros/main.py` executable.
-1. Run `/path/to/package_index_cros/main.py --help` for details.
+1. Run `(cd /path/to/package_index_cros && python3 -m bin.run --help)`
+   for details.
+1. You can also use legacy `main.py`:
+    1. Make `/path/to/package_index_cros/main.py` executable.
+    1. Run `/path/to/package_index_cros/main.py --help`.
 
 ## Local usage
 
@@ -57,11 +60,13 @@ locally with clangd.
 
    ```bash
    (outside)
-   $ /path/to/package_index_cros/main.py \
+   $ (cd /path/to/package_index_cros/ && \
+     python3 -m bin.run \
      --with-tests \
      --compile-commands \
      /path/to/clangd/compile/commands/dir/compile_commands.json \
-     package1 package2 package3
+     package1 package2 package3 \
+    )
    ```
 
    Where:
@@ -105,13 +110,15 @@ $ FEATURES="noclean" build_packages \
 $ FEATURES="noclean" cros_run_unit_tests --board ${BOARD}
 
 (outside)
-$ /path/to/package_index_cros/main.py \
+$ (cd /path/to/package_index_cros/ && \
+  python3 -m bin.run \
   --with-tests \
   --compile-commands \
   /path/to/clangd/compile/commands/dir/compile_commands.json \
   virtual/target-chromium-os virtual/target-chromium-os-test \
   virtual/target-chromium-os-dev virtual/target-chromium-os-factory \
-  virtual/target-chromium-os-factory-shim
+  virtual/target-chromium-os-factory-shim \
+)
 ```
 
 <!-- Links -->
