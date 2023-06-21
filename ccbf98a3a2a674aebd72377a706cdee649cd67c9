@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16ba3192_7717ee9a",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-21T06:45:26Z",
+      "side": 1,
+      "message": "no need to use pointer to empty struct",
+      "revId": "ccbf98a3a2a674aebd72377a706cdee649cd67c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee6f3e02_44d1c529",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-21T06:45:26Z",
+      "side": 1,
+      "message": "no need to use pointer to empty struct\nand no receiver name is needed if it is not used\n\nfunc (REProxyExec)",
+      "revId": "ccbf98a3a2a674aebd72377a706cdee649cd67c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5cedd98_55261136",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-21T06:45:26Z",
+      "side": 1,
+      "message": "serverAddress \u003d v\n?",
+      "revId": "ccbf98a3a2a674aebd72377a706cdee649cd67c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "064cd017_10436915",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-21T06:45:26Z",
+      "side": 1,
+      "message": "why not return error?",
+      "revId": "ccbf98a3a2a674aebd72377a706cdee649cd67c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0db7df4e_ffd16a65",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-21T06:45:26Z",
+      "side": 1,
+      "message": "clog.Warningf(ctx, \n?",
+      "revId": "ccbf98a3a2a674aebd72377a706cdee649cd67c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4fc6281_eaf8e5e0",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-21T06:45:26Z",
+      "side": 1,
+      "message": "need this interface?",
+      "revId": "ccbf98a3a2a674aebd72377a706cdee649cd67c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ad02676_f3539f7d",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-21T06:45:26Z",
+      "side": 1,
+      "message": "not reproxy\n?",
+      "revId": "ccbf98a3a2a674aebd72377a706cdee649cd67c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe90f540_032047c9",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-21T06:45:26Z",
+      "side": 1,
+      "message": "func (REPRoxyExec)\n?",
+      "revId": "ccbf98a3a2a674aebd72377a706cdee649cd67c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
