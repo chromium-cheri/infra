@@ -13,6 +13,7 @@ import (
 	dirmdpb "infra/tools/dirmd/proto"
 	"infra/tools/dirmd/proto/chromeos"
 
+	"go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/chromiumos/config/go/test/plan"
 )
 
@@ -39,6 +40,12 @@ func TestValidateMapping(t *testing.T) {
 				Project: "test/repo2",
 				Ref:     "HEAD",
 				Path:    "test2.star",
+			}: &testStarlarkContent,
+			{
+				Host:    "chromium.googlesource.com",
+				Project: "test/repo",
+				Ref:     "HEAD",
+				Path:    "templated.star",
 			}: &testStarlarkContent,
 		},
 	}
@@ -195,6 +202,37 @@ func TestValidateMapping(t *testing.T) {
 				},
 			},
 		},
+		{
+			"template parameters",
+			&dirmd.Mapping{
+				Dirs: map[string]*dirmdpb.Metadata{
+					"a/b": {
+						Chromeos: &chromeos.ChromeOS{
+							Cq: &chromeos.ChromeOS_CQ{
+								SourceTestPlans: []*plan.SourceTestPlan{
+									{
+										TestPlanStarlarkFiles: []*plan.SourceTestPlan_TestPlanStarlarkFile{
+											{
+												Host:    "chromium.googlesource.com",
+												Project: "test/repo",
+												Path:    "templated.star",
+												TemplateParameters: &plan.SourceTestPlan_TestPlanStarlarkFile_TemplateParameters{
+													SuiteName: "mysuiteA",
+													TagCriteria: &api.TestSuite_TestCaseTagCriteria{
+														Tags:        []string{"group:mygroupA"},
+														TagExcludes: []string{"informational"},
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
 	}
 
 	for _, test := range tests {
@@ -227,6 +265,12 @@ func TestValidateMappingErrors(t *testing.T) {
 				Project: "testrepo",
 				Ref:     "HEAD",
 				Path:    "testfile.star",
+			}: &testfileContents,
+			{
+				Host:    "chromium.googlesource.com",
+				Project: "test/repo",
+				Ref:     "HEAD",
+				Path:    "templated.star",
 			}: &testfileContents,
 		},
 	}
@@ -391,6 +435,70 @@ func TestValidateMappingErrors(t *testing.T) {
 			},
 			"badreporoot",
 			"lstat badreporoot: no such file or directory",
+		},
+		{
+			"suite name missing",
+			&dirmd.Mapping{
+				Dirs: map[string]*dirmdpb.Metadata{
+					"a/b": {
+						Chromeos: &chromeos.ChromeOS{
+							Cq: &chromeos.ChromeOS_CQ{
+								SourceTestPlans: []*plan.SourceTestPlan{
+									{
+										TestPlanStarlarkFiles: []*plan.SourceTestPlan_TestPlanStarlarkFile{
+											{
+												Host:    "chromium.googlesource.com",
+												Project: "test/repo",
+												Path:    "templated.star",
+												TemplateParameters: &plan.SourceTestPlan_TestPlanStarlarkFile_TemplateParameters{
+													TagCriteria: &api.TestSuite_TestCaseTagCriteria{
+														Tags:        []string{"group:mygroupA"},
+														TagExcludes: []string{"informational"},
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+			"./testdata/good_dirmd",
+			"suite_name must not be empty",
+		},
+		{
+			"informational not excluded",
+			&dirmd.Mapping{
+				Dirs: map[string]*dirmdpb.Metadata{
+					"a/b": {
+						Chromeos: &chromeos.ChromeOS{
+							Cq: &chromeos.ChromeOS_CQ{
+								SourceTestPlans: []*plan.SourceTestPlan{
+									{
+										TestPlanStarlarkFiles: []*plan.SourceTestPlan_TestPlanStarlarkFile{
+											{
+												Host:    "chromium.googlesource.com",
+												Project: "test/repo",
+												Path:    "templated.star",
+												TemplateParameters: &plan.SourceTestPlan_TestPlanStarlarkFile_TemplateParameters{
+													SuiteName: "mysuiteA",
+													TagCriteria: &api.TestSuite_TestCaseTagCriteria{
+														Tags: []string{"group:mygroupA"},
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+			"./testdata/good_dirmd",
+			`tag_excludes must exclude "informational"`,
 		},
 	}
 
