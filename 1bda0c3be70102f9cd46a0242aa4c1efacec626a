@@ -33,6 +33,23 @@
       "message": "If you\u0027d prefer -- it is possible to have the recipe pass arguments to the fetch script, so you don\u0027t need to hardcode them in main() and could then have the scripts be a pure copy.\n\nYou just use a list with the arguments when specifying the fetch script: https://source.chromium.org/chromium/infra/infra/+/main:recipes/recipe_modules/support_3pp/spec.proto;l\u003d480;drc\u003d9b376b2fa1ef710d4894b0b45df924843e30190f",
       "revId": "1bda0c3be70102f9cd46a0242aa4c1efacec626a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b25b02e6_696fd59d",
+        "filename": "3pp/intel_gen_6_to_12_drivers/pull_current_intel_drivers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-06-21T05:33:44Z",
+      "side": 1,
+      "message": "This isn\u0027t new, but I think I missed why these packages need to use \u0027checkout\u0027 rather than just returning the download url?",
+      "revId": "1bda0c3be70102f9cd46a0242aa4c1efacec626a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
