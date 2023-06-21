@@ -194,11 +194,13 @@ func analyzeHistogramSuffixesFile(f io.Reader, filePath string, filesChanged *di
 	return showAllComments(comments)
 }
 
-func analyzeCommitMessage(obsoletedHistograms map[string]bool) []*tricium.Data_Comment {
+func analyzeCommitMessage(obsoletedHistograms map[string]bool, histogramStatus map[string]histogramStatus) []*tricium.Data_Comment {
 	var comments []*tricium.Data_Comment
 	var obsoletedWithoutRemovalHistograms []string
 	for histogram := range obsoletedHistograms {
-		obsoletedWithoutRemovalHistograms = append(obsoletedWithoutRemovalHistograms, histogram)
+		if status, present := histogramStatus[histogram]; !present || status != REMOVE {
+			obsoletedWithoutRemovalHistograms = append(obsoletedWithoutRemovalHistograms, histogram)
+		}
 	}
 	if len(obsoletedWithoutRemovalHistograms) > 0 {
 		comment := &tricium.Data_Comment{
@@ -596,13 +598,7 @@ func generateCommentsForRemovedHistograms(path string, newHistograms map[string]
 	updateHistogramStatus(histogramStatus, allRemovedHistograms, REMOVE)
 	updateHistogramStatus(histogramStatus, allAddedHistograms, ADD)
 	for _, removedHistogram := range allRemovedHistograms {
-		if _, present := obsoletedHistograms[removedHistogram]; present {
-			// Delete the histogram from obsoletedHistograms to show the obsoleted histogram is
-			// indeed removed.
-			// TODO(arielzhang): Clean up the logic here to avoid modifying obsoletedHistograms
-			// which isn't used in this function.
-			delete(obsoletedHistograms, removedHistogram)
-		} else {
+		if _, present := obsoletedHistograms[removedHistogram]; !present {
 			removedWithoutMessageHistograms = append(removedWithoutMessageHistograms, removedHistogram)
 		}
 	}

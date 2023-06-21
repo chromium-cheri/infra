@@ -83,7 +83,7 @@ func main() {
 	}
 
 	// Check if all obsoletion messages has a corresponding removed histogram.
-	results.Comments = append(results.Comments, analyzeCommitMessage(obsoletedHistograms)...)
+	results.Comments = append(results.Comments, analyzeCommitMessage(obsoletedHistograms, histogramStatus)...)
 
 	removedHistograms := make([]string, 0, len(histogramStatus))
 	for hist := range histogramStatus {
