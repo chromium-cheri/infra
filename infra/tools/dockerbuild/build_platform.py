@@ -325,6 +325,7 @@ ALL_MAC_ARM64 = [
     p.name for p in ALL.values() if p.name.startswith('mac-arm64-')
 ]
 ALL_MAC = [p.name for p in ALL.values() if p.name.startswith('mac-')]
+ALL_WIN = [p.name for p in ALL.values() if p.name.startswith('windows-')]
 _IS_TRANSLATED = _CheckTranslated()
 
 
