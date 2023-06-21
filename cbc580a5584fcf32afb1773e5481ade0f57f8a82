@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01547e86_f566003f",
+        "filename": "DEPS",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-06-21T21:51:55Z",
+      "side": 1,
+      "message": "IOW, with this change, infra/recips-py will be removed from dev\u0027s workstations (assuming they\u0027re checking things out via infra_superproject)\n\niirc this isn\u0027t a big concern because ~\u003c5 people actively develop in this repo?\n\nwe can also remove this condition since there\u0027s not path collision between this recipes-py and the one in infra_superproject.but we would still have to remove this eventually?",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 52
+      },
+      "revId": "cbc580a5584fcf32afb1773e5481ade0f57f8a82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
