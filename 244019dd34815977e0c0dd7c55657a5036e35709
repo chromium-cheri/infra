@@ -16,6 +16,121 @@
       "message": "Yuxuanch deployed a debug version to https://57547-1b53af1-yuxuanch-bugnaizer-id-dot-monorail-staging.appspot.com/p/gerrit/issues/detail?id\u003d681\u0026no_tracker_redirect\u003d1 where the bugainzer id was hardcoded to 1 to verify the UI",
       "revId": "244019dd34815977e0c0dd7c55657a5036e35709",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "960bfe75_04e581e8",
+        "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2023-06-22T18:24:26Z",
+      "side": 1,
+      "message": "Could we remove the extra white space?",
+      "range": {
+        "startLine": 131,
+        "startChar": 26,
+        "endLine": 131,
+        "endChar": 27
+      },
+      "revId": "244019dd34815977e0c0dd7c55657a5036e35709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4381a8ea_1d8e6c03",
+        "filename": "appengine/monorail/api/test/issues_servicer_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2023-06-22T18:24:26Z",
+      "side": 1,
+      "message": "Whitespace",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 2
+      },
+      "revId": "244019dd34815977e0c0dd7c55657a5036e35709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa95c42e_c9822782",
+        "filename": "appengine/monorail/api/test/issues_servicer_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2023-06-22T18:24:26Z",
+      "side": 1,
+      "message": "Could we add a separate simpler test that verifies the migratedID when getting an issue instead of expanding this one?",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 47
+      },
+      "revId": "244019dd34815977e0c0dd7c55657a5036e35709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6716a976_b1b99680",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 2008,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2023-06-22T18:24:26Z",
+      "side": 1,
+      "message": "Remove whitespaces, please",
+      "range": {
+        "startLine": 2008,
+        "startChar": 0,
+        "endLine": 2008,
+        "endChar": 2
+      },
+      "revId": "244019dd34815977e0c0dd7c55657a5036e35709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8c53130_e93345cc",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1633,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2023-06-22T18:24:26Z",
+      "side": 1,
+      "message": "Will casing of the project_name ever matter? or is that handled elsewhere?",
+      "range": {
+        "startLine": 1633,
+        "startChar": 43,
+        "endLine": 1633,
+        "endChar": 55
+      },
+      "revId": "244019dd34815977e0c0dd7c55657a5036e35709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
