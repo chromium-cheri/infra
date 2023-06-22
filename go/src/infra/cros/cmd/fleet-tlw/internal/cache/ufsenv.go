@@ -31,7 +31,7 @@ const refreshInterval = time.Hour
 func NewUFSEnv(c ufsapi.FleetClient) (Environment, error) {
 	e := &ufsEnv{client: c, zones: make(map[string]ufsmodels.Zone)}
 	if err := e.refresh(); err != nil {
-		return nil, fmt.Errorf("NewUFSEnv: %s", err)
+		return e, fmt.Errorf("NewUFSEnv: %s", err)
 	}
 	return e, nil
 }

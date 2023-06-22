@@ -58,7 +58,9 @@ func newTLWServer(ufsService string, dutSSHSigner ssh.Signer, proxySSHSigner ssh
 		return nil, errors.Reason("newTLWServer: %s", err).Err()
 	}
 	ce, err := cache.NewUFSEnv(ufsClient)
-	if err != nil {
+	// When we cannot get list of caching services from UFS
+	// and no preferred caching service is specified.
+	if err != nil && preferredCachingServices == nil {
 		return nil, errors.Reason("newTLWServer: %s", err).Err()
 	}
 
