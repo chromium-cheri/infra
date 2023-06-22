@@ -16,6 +16,24 @@
       "message": "These numbers will change when if change constants.ChromeOSZones. Can you use length instead of hard-coding these numbers? I liked the ±5% check, which aligns with the OKR.",
       "revId": "2b34edbe0df56151ad35cb05655074f20c7f99b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aac7bd4_22322a95",
+        "filename": "go/src/infra/vm_leaser/internal/zone_selector/zone_selector_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-06-22T23:15:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "207f9aa3_4f670d86",
+      "revId": "2b34edbe0df56151ad35cb05655074f20c7f99b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
