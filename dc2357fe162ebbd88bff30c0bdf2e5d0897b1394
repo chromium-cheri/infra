@@ -141,6 +141,24 @@
       "parentUuid": "836dd942_77ce57dc",
       "revId": "dc2357fe162ebbd88bff30c0bdf2e5d0897b1394",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb20d5f3_c833e9f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-22T01:13:08Z",
+      "side": 1,
+      "message": "+1 to get consensus on the goal of refactoring.  \n\nAnother possible goal is to reuse download/upload APIs in the SDKs. \nWe can also contribute to SDKs if we need to optimize the performance.\nBut, as Siso puts hashfs at the center of the architecture, it might not be so easy to adapt SDK\u0027s APIs as is.",
+      "parentUuid": "1e7dc24b_cc4b0679",
+      "revId": "dc2357fe162ebbd88bff30c0bdf2e5d0897b1394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
