@@ -16,6 +16,24 @@
       "message": "Justin can you confirm we are now using vm leaser instead of gcloud backend for leasing dut vm. Thanks",
       "revId": "4e37ffc5135a014557eaec9ec403003c797b683e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f72e51b_d201277f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-06-22T20:06:21Z",
+      "side": 1,
+      "message": "Yes that\u0027s correct. All the traffic flows to VM Leaser now. I will clean up the builder of the GCloud backend references.",
+      "parentUuid": "44b44ddd_85d9f736",
+      "revId": "4e37ffc5135a014557eaec9ec403003c797b683e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
