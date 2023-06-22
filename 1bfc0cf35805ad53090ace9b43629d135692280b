@@ -16,6 +16,23 @@
       "message": "rebase after this revert is merged: https://chromium-review.googlesource.com/c/infra/infra/+/4638802",
       "revId": "1bfc0cf35805ad53090ace9b43629d135692280b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10ef0791_47345c9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-22T20:55:27Z",
+      "side": 1,
+      "message": "this one has merge conflicts",
+      "revId": "1bfc0cf35805ad53090ace9b43629d135692280b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
