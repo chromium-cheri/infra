@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dd0daeb_c3988079",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2023-06-22T15:48:44Z",
+      "side": 1,
+      "message": "LED test showed that the newest patch worked just the same.",
+      "parentUuid": "0a2081c7_3bde0028",
+      "revId": "792b6788d1664fad2dfa965f3aaa56b0c17325a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d532c6a2_9ad373e2",
