@@ -155,7 +155,7 @@ type Builder struct {
 	reapiclient *reapi.Client
 
 	reproxySema *semaphore.Semaphore
-	reproxyExec reproxyexec.REProxyExec
+	reproxyExec *reproxyexec.REProxyExec
 
 	actionSalt []byte
 
@@ -204,7 +204,7 @@ func New(ctx context.Context, graph Graph, opts Options) (*Builder, error) {
 	}
 	var le localexec.LocalExec
 	var re *remoteexec.RemoteExec
-	var pe reproxyexec.REProxyExec
+	var pe *reproxyexec.REProxyExec
 	if opts.REAPIClient != nil {
 		logger.Infof("enable remote exec")
 		re = remoteexec.New(ctx, opts.REAPIClient)
@@ -278,6 +278,14 @@ func New(ctx context.Context, graph Graph, opts Options) (*Builder, error) {
 		dryRun:               opts.DryRun,
 		rebuildManifest:      opts.RebuildManifest,
 	}, nil
+}
+
+// Close cleans up the builder.
+func (b *Builder) Close() error {
+	if b.reproxyExec == nil {
+		return nil
+	}
+	return b.reproxyExec.Close()
 }
 
 func limitForREWrapper(ctx context.Context, numCPU int) int {
