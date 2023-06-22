@@ -27,7 +27,8 @@ BUFFER_FLUSH_MAX = 10
 class ParseDict(argparse.Action):
 
   def __call__(self, parser, namespace, values, option_string=None):
-    setattr(namespace, self.dest, dict())
+    if not getattr(namespace, self.dest):
+      setattr(namespace, self.dest, dict())
     for element in values:
       k, v = element.split('=')
       getattr(namespace, self.dest)[k] = v
