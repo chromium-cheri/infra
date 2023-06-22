@@ -416,6 +416,25 @@ service Fleet {
 
   // ListOwnershipData lists all the ownership/security_info data
   rpc ListOwnershipData(ListOwnershipDataRequest) returns (ListOwnershipDataResponse);
+
+  // GetDUTsForLabstation gets the DUTs associated with a labstation.
+  rpc GetDUTsForLabstation(GetDUTsForLabstationRequest) returns (GetDUTsForLabstationResponse);
+}
+
+message GetDUTsForLabstationRequest {
+  // hostname is the hostname of a labstation
+  repeated string hostname = 1;
+}
+
+message GetDUTsForLabstationResponse {
+  message Mapping {
+    // input is the name of a labstation.
+    string input = 1;
+    // each output name is the name of a scheduling unit connected to the labstation.
+    repeated string output = 2;
+  }
+  repeated Mapping items = 1;
+  repeated Mapping errors = 2;
 }
 
 message UpdateMachineLSEDeploymentRequest {
