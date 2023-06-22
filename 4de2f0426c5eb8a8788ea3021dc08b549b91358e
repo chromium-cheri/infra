@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "513e7185_3a960ad7",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-22T05:36:51Z",
+      "side": 1,
+      "message": "mfb.Close() before return",
+      "revId": "4de2f0426c5eb8a8788ea3021dc08b549b91358e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
