@@ -33,6 +33,24 @@
       "message": "this one has merge conflicts",
       "revId": "1bfc0cf35805ad53090ace9b43629d135692280b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e72062df_cdd96c14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-06-22T21:09:29Z",
+      "side": 1,
+      "message": "merge conflicts gone after revert https://chromium-review.googlesource.com/c/infra/infra/+/4638802 was merged\n\nneed lgtm again",
+      "parentUuid": "10ef0791_47345c9d",
+      "revId": "1bfc0cf35805ad53090ace9b43629d135692280b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
