@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb176f84_d099a54d",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_dutvm_executor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-06-22T20:26:01Z",
+      "side": 1,
+      "message": "Description says 16gb. Do we want 13 or 16?",
+      "revId": "f01673b41a04e35b026ac945a517ce484194083a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
