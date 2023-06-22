@@ -16,6 +16,24 @@
       "message": "Approving but we should be cautious about not creating too many duplicate requests to release a VM when the cron fires again while the VM release operations are still processing. I guess we had the same issue with the sync approach anyway.",
       "revId": "9b7c648ad9c2ca3dd30feae17d276e4485f709c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a853894_07192b5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-06-22T20:08:36Z",
+      "side": 1,
+      "message": "The filter looks for `RUNNING` VMs only. If the VM received a release request, then its state will change to another state. So the next time, the cron will not see that VM.\n\nIf the first request fails, then the VM will remain in `RUNNING` state and the cron will pick it up in the subsequent attempt.",
+      "parentUuid": "695e733b_0aea2942",
+      "revId": "9b7c648ad9c2ca3dd30feae17d276e4485f709c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
