@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "440e60ba_37c99cd9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1554177
+      },
+      "writtenOn": "2023-06-22T01:26:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3eddc352_960b6a30",
+      "range": {
+        "startLine": 9,
+        "startChar": 220,
+        "endLine": 9,
+        "endChar": 224
+      },
+      "revId": "df6e7a07e010d34a9f8bfdfe7233f9c4a4912451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ad4e82b5_3c95e888",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -55,6 +79,24 @@
       "side": 1,
       "message": "OK, I\u0027m going to suggest a high level workflow for you and you can see how to implement it.\n\n1. Run analyze histograms file which returns comments to be added and all histograms that are removed.\n2. Get all obsolete histograms from the comment.\n3. Set up a function to return two comments:\n  1. All histograms that are removed but not marked as removed in the commit message.\n  2. All histograms that are marked as removed in the commit message but are not removed.\n\nClean up all files to drop unneeded arguments (e.g. |globalMessage| not quite understand what it is, obsoleteHistograms from the analyzeHisotgramsFile function, etc...)\n\nLet me know if that makes sense.",
       "parentUuid": "ad4e82b5_3c95e888",
+      "revId": "df6e7a07e010d34a9f8bfdfe7233f9c4a4912451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03f7d519_7ba8c01b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1554177
+      },
+      "writtenOn": "2023-06-22T01:26:09Z",
+      "side": 1,
+      "message": "Thanks, Weilun! This makes sense and sounds like a good plan! just a few things that\u0027s worth mentioning:\n\n\u003e Run analyze histograms file which returns comments to be added and all histograms that are removed.\n\nIt needs to be all removed histograms and all added histograms. The reason is what I stated in the CL description: In the rare case of moving a histogram to another file, we would need to know the histogram is added to offset the removal. This is needed to generate an accurate list of all histograms removed in the CL.\n\n\u003e All histograms that are removed but not marked as removed in the commit message.\n\nThose messages now appear in corresponding files instead of the commit message. It might be **slightly** easier to miss if it\u0027s added in the commit message. But since Tricium send an email to notify people when messages are added, I don\u0027t think that\u0027ll be a big issue.\n\n---\n\n\u003e |globalMessage| not quite understand what it is\n\nit means a CL-level obsoletion message is added (OBSOLETE_HISTOGRAMS\u003dmessage), the message will apply to all histograms removed in the CL. So if globalMessage\u003dtrue, there will be no histogram that\u0027s removed but not marked as obsolete. It can probably use a better name :) \n \n---\n\nI\u0027ll let you know when this is ready for review again!",
+      "parentUuid": "24d0dcac_258dda5c",
       "revId": "df6e7a07e010d34a9f8bfdfe7233f9c4a4912451",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
