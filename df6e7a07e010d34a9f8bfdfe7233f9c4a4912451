@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eddc352_960b6a30",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1294186
+      },
+      "writtenOn": "2023-06-22T00:42:38Z",
+      "side": 1,
+      "message": "%nit: Two needs",
+      "range": {
+        "startLine": 9,
+        "startChar": 220,
+        "endLine": 9,
+        "endChar": 224
+      },
+      "revId": "df6e7a07e010d34a9f8bfdfe7233f9c4a4912451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ad4e82b5_3c95e888",
@@ -14,6 +37,24 @@
       "writtenOn": "2023-06-21T17:32:43Z",
       "side": 1,
       "message": "You suggested we can return the removed histograms instead but I think because of the existence of histogramStatus we may as well use it. I explained why we need histogramStatus in the CL description, I understand it may still not be ideal but I think it\u0027s a reasonable compromise :)",
+      "revId": "df6e7a07e010d34a9f8bfdfe7233f9c4a4912451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24d0dcac_258dda5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1294186
+      },
+      "writtenOn": "2023-06-22T00:42:38Z",
+      "side": 1,
+      "message": "OK, I\u0027m going to suggest a high level workflow for you and you can see how to implement it.\n\n1. Run analyze histograms file which returns comments to be added and all histograms that are removed.\n2. Get all obsolete histograms from the comment.\n3. Set up a function to return two comments:\n  1. All histograms that are removed but not marked as removed in the commit message.\n  2. All histograms that are marked as removed in the commit message but are not removed.\n\nClean up all files to drop unneeded arguments (e.g. |globalMessage| not quite understand what it is, obsoleteHistograms from the analyzeHisotgramsFile function, etc...)\n\nLet me know if that makes sense.",
+      "parentUuid": "ad4e82b5_3c95e888",
       "revId": "df6e7a07e010d34a9f8bfdfe7233f9c4a4912451",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
