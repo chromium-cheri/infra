@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce423add_3d7fa9b2",
+        "filename": "go/src/infra/vm_leaser/internal/constants/constants.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-06-22T23:25:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4e744ae_8c26fcb2",
+      "revId": "ef54f4bd7d0c5e053d7fd02ff481b5f3401debf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "015cbd17_75a8924a",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-06-22T18:37:01Z",
       "side": 1,
       "message": "Nit: rename z as zone.",
+      "revId": "ef54f4bd7d0c5e053d7fd02ff481b5f3401debf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57f559ce_f4147855",
+        "filename": "go/src/infra/vm_leaser/internal/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-06-22T23:25:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "015cbd17_75a8924a",
       "revId": "ef54f4bd7d0c5e053d7fd02ff481b5f3401debf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
