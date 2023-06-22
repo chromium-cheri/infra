@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fd9c1a1_cf11b94a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2023-06-22T18:11:30Z",
+      "side": 1,
+      "message": "Yuxuanch deployed a debug version to https://57547-1b53af1-yuxuanch-bugnaizer-id-dot-monorail-staging.appspot.com/p/gerrit/issues/detail?id\u003d681\u0026no_tracker_redirect\u003d1 where the bugainzer id was hardcoded to 1 to verify the UI",
+      "revId": "244019dd34815977e0c0dd7c55657a5036e35709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
