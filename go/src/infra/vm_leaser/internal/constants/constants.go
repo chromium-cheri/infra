@@ -84,6 +84,13 @@ var (
 
 // Different zonal configurations for different products
 var (
+	AllQuotaZones = [][]string{
+		UsCentral1,
+		UsEast1,
+		UsEast4,
+		UsWest1,
+	}
+
 	ChromeOSZones = [][]string{
 		UsCentral1,
 		UsEast1,
