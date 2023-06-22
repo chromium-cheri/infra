@@ -16,6 +16,40 @@
       "message": "crrev/c/4634870 needs to be landed first.",
       "revId": "8767c4bb950460ce7f2b2c0a0384d3f5c3790151",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aba00aa_2bf2d9df",
+        "filename": "go/src/infra/vm_leaser/internal/zone_selector/zone_selector.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-06-22T06:45:57Z",
+      "side": 1,
+      "message": "I don\u0027t see that you use Seed anywhere. If we are on Go v1.20+ it should be OK since they introduced random seed by default: https://github.com/golang/go/issues/54880, otherwise, let\u0027s consider using seed once.",
+      "revId": "8767c4bb950460ce7f2b2c0a0384d3f5c3790151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8ea6416_ce729063",
+        "filename": "go/src/infra/vm_leaser/internal/zone_selector/zone_selector_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-06-22T06:45:57Z",
+      "side": 1,
+      "message": "This doesn\u0027t quite test randomness, right?",
+      "revId": "8767c4bb950460ce7f2b2c0a0384d3f5c3790151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
