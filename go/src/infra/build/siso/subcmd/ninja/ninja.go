@@ -619,12 +619,14 @@ func doBuild(ctx context.Context, graph *ninjabuild.Graph, bopts build.Options, 
 	if err != nil {
 		return err
 	}
+	mfb.Close()
 	// TODO(b/266518906): upload manifest
 
 	b, err := build.New(ctx, graph, bopts)
 	if err != nil {
 		return err
 	}
+	defer b.Close()
 	// prof := newCPUProfiler(ctx, "build")
 	err = b.Build(ctx, "build", args...)
 	// prof.stop(ctx)
