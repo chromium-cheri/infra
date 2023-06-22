@@ -16,6 +16,24 @@
       "message": "Description says 16gb. Do we want 13 or 16?",
       "revId": "f01673b41a04e35b026ac945a517ce484194083a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1683127f_2d776b91",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_dutvm_executor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2023-06-22T21:02:28Z",
+      "side": 1,
+      "message": "sorry for confusion. The description should say 13 instead of 16 but I\u0027m not able to update it at this point.",
+      "parentUuid": "fb176f84_d099a54d",
+      "revId": "f01673b41a04e35b026ac945a517ce484194083a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
