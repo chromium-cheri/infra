@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6133872c_c7d1693e",
+        "filename": "go/src/infra/cmd/bqupload/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2023-06-22T08:00:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79ac8078_51a958b1",
+      "revId": "1838192c06638cd99a958ded89a8697e1a8dfb15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cecffc2_dec6d605",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7b05508_d0576386",
+        "filename": "go/src/infra/cmd/bqupload/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2023-06-22T08:00:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cecffc2_dec6d605",
+      "revId": "1838192c06638cd99a958ded89a8697e1a8dfb15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44feb1dc_75fbb334",
@@ -48,6 +84,30 @@
       "writtenOn": "2023-06-22T07:09:24Z",
       "side": 1,
       "message": "I don\u0027t think this is valid JSON?\n\nI think you want\n\n```\ncols :\u003d make(map[string]bigquery.Value, len(opts.columns))\nfor key, value :\u003d range opts.columns {\n  var val bigquery.Value\n  if err :\u003d json.Unmarshal(strings.NewReader(value), \u0026val); err !\u003d nil {blah}\n  cols[key] \u003d val\n}\n```",
+      "range": {
+        "startLine": 199,
+        "startChar": 29,
+        "endLine": 199,
+        "endChar": 50
+      },
+      "revId": "1838192c06638cd99a958ded89a8697e1a8dfb15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeef8214_6facc865",
+        "filename": "go/src/infra/cmd/bqupload/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2023-06-22T08:00:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44feb1dc_75fbb334",
       "range": {
         "startLine": 199,
         "startChar": 29,
