@@ -16,6 +16,24 @@
       "message": "What do we mean by \"(dev/prod)\"?",
       "revId": "bfd8298c30fa0312f5ec42f828f576f085c9cd52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b29abfcc_21b8a2ed",
+        "filename": "go/src/infra/vm_leaser/cmd/cron/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-06-23T18:45:51Z",
+      "side": 1,
+      "message": "Either it\u0027s deployed as a dev/staging service or it\u0027s a production service.",
+      "parentUuid": "a26eb900_a6427378",
+      "revId": "bfd8298c30fa0312f5ec42f828f576f085c9cd52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
