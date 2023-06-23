@@ -7,8 +7,6 @@ import (
 	_ "embed"
 	"encoding/json"
 	"fmt"
-	"io"
-	"io/fs"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -21,7 +19,7 @@ import (
 // Resolver may include executing non-hermetic host binaries and scripts.
 type SourceResolver interface {
 	ResolveGitSource(git *GitSource) (info GitSourceInfo, err error)
-	ResolveScriptSource(hostCipdPlatform string, dir fs.FS, script *ScriptSource) (info ScriptSourceInfo, err error)
+	ResolveScriptSource(hostCipdPlatform, dir string, script *ScriptSource) (info ScriptSourceInfo, err error)
 }
 
 type GitSourceInfo struct {
@@ -44,12 +42,10 @@ type ScriptSourceInfo struct {
 //go:embed resolve_git.py
 var resolveGitScript string
 
-type DefaultSourceResolver struct {
-	VPythonSpecPath string
-}
+type DefaultSourceResolver struct{}
 
 func (r *DefaultSourceResolver) ResolveGitSource(git *GitSource) (info GitSourceInfo, err error) {
-	cmd := r.command("resolve_git.py", resolveGitScript)
+	cmd := r.commandInline("resolve_git.py", resolveGitScript)
 
 	in, err := json.Marshal(git)
 	if err != nil {
@@ -61,25 +57,18 @@ func (r *DefaultSourceResolver) ResolveGitSource(git *GitSource) (info GitSource
 	if err != nil {
 		return
 	}
-	if err = json.Unmarshal([]byte(out), &info); err != nil {
+	if err = json.Unmarshal(out, &info); err != nil {
 		return
 	}
 
 	return
 }
 
-func (r *DefaultSourceResolver) ResolveScriptSource(hostCipdPlatform string, dir fs.FS, script *ScriptSource) (info ScriptSourceInfo, err error) {
-	scriptName := script.GetName()[0]
-	f, err := dir.Open(scriptName)
-	if err != nil {
-		return
-	}
-	defer f.Close()
-	s, err := io.ReadAll(f)
-	sourceScript := string(s)
+func (r *DefaultSourceResolver) ResolveScriptSource(hostCipdPlatform, dir string, script *ScriptSource) (info ScriptSourceInfo, err error) {
+	scriptPath := filepath.Join(dir, script.GetName()[0])
 
 	// Get version
-	cmd := r.command(scriptName, sourceScript)
+	cmd := r.command(scriptPath)
 	cmd.Args = append(cmd.Args, script.GetName()[1:]...)
 	cmd.Args = append(cmd.Args, "latest")
 	cmd.Env = append(cmd.Env, fmt.Sprintf("_3PP_PLATFORM=%s", hostCipdPlatform))
@@ -100,7 +89,7 @@ func (r *DefaultSourceResolver) ResolveScriptSource(hostCipdPlatform string, dir
 	}
 
 	// Get download urls
-	cmd = r.command(scriptName, sourceScript)
+	cmd = r.command(scriptPath)
 	cmd.Args = append(cmd.Args, script.GetName()[1:]...)
 	cmd.Args = append(cmd.Args, "get_url")
 	cmd.Env = append(cmd.Env, fmt.Sprintf("_3PP_VERSION=%s", version))
@@ -128,13 +117,27 @@ func output(cmd *exec.Cmd) (out []byte, err error) {
 	return
 }
 
-func (r *DefaultSourceResolver) command(name, script string) *exec.Cmd {
+func (r *DefaultSourceResolver) command(name string) *exec.Cmd {
 	var cmd *exec.Cmd
 	switch filepath.Ext(name) {
 	case ".py":
-		cmd = exec.Command("vpython3", "-vpython-spec", r.VPythonSpecPath, "-")
+		cmd = exec.Command("vpython3", name)
 	case ".sh":
-		cmd = exec.Command("bash", "-s", "-")
+		cmd = exec.Command("bash", name)
+	default:
+		panic("unknown script: " + name)
+	}
+	cmd.Env = os.Environ()
+	return cmd
+}
+
+func (r *DefaultSourceResolver) commandInline(name, script string) *exec.Cmd {
+	var cmd *exec.Cmd
+	switch filepath.Ext(name) {
+	case ".py":
+		cmd = exec.Command("vpython3", "-")
+	case ".sh":
+		cmd = exec.Command("bash", "-s", "--")
 	default:
 		panic("unknown script: " + name)
 	}
