@@ -87,6 +87,15 @@ func main() {
 }
 
 func sisoMain() int {
+	flag.Usage = func() {
+		a := getApplication()
+		c := subcommands.CmdHelp
+		r := c.CommandRun()
+		r.Run(a, nil, nil)
+		fmt.Fprintf(flag.CommandLine.Output(), "flags of %s:\n", os.Args[0])
+		flag.PrintDefaults()
+	}
+
 	// TODO(b/274361523): Ensure that these flags show up in `siso help`.
 	flag.StringVar(&pprofAddr, "pprof_addr", "", `listen address for "go tool pprof". e.g. "localhost:6060"`)
 	flag.StringVar(&cpuprofile, "cpuprofile", "", "write cpu profile to this file")
