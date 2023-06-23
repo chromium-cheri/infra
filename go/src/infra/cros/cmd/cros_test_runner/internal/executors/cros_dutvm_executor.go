@@ -261,11 +261,9 @@ func constructVmLeaserPayload(ctx context.Context, cmd *commands.DutVmLeaseCmd) 
 					Env: vmlabapi.Config_VmLeaserBackend_ENV_STAGING,
 					VmRequirements: &api.VMRequirements{
 						GceImage:       img,
-						GceRegion:      "us-central1-a",
 						GceProject:     "chromeos-gce-tests",
 						GceMachineType: "n2-standard-4",
 						GceNetwork:     "global/networks/chromeos-gce-tests",
-						GceSubnet:      "regions/us-central1/subnetworks/us-central1",
 						GceDiskSize:    13,
 					},
 					LeaseDuration: durationpb.New(d),
