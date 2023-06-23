@@ -70,6 +70,30 @@
       },
       "revId": "ac07f10eaa5452008914ec3e60f4a7093afd4e36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b714847b_6ed96732",
+        "filename": "go/src/infra/build/siso/subcmd/scandeps/scandeps.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-23T01:20:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7537f5b1_137578de",
+      "range": {
+        "startLine": 29,
+        "startChar": 32,
+        "endLine": 29,
+        "endChar": 55
+      },
+      "revId": "ac07f10eaa5452008914ec3e60f4a7093afd4e36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
