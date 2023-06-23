@@ -54,7 +54,7 @@ describe('fetchTestMetrics', () => {
           ],
         },
       ],
-      last_page: false,
+      lastPage: false,
     });
     const expected: FetchTestMetricsResponse = {
       tests: [
@@ -72,7 +72,7 @@ describe('fetchTestMetrics', () => {
           ],
         },
       ],
-      last_page: false,
+      lastPage: false,
     };
     const resp = await fetchTestMetrics(
         {

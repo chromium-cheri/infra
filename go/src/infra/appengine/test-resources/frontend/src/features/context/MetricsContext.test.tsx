@@ -6,10 +6,11 @@
 import { render, screen } from '@testing-library/react';
 import { useContext } from 'react';
 import { act } from 'react-dom/test-utils';
+import { BrowserRouter } from 'react-router-dom';
 import * as Resources from '../../api/resources';
 import { MetricsContext, MetricsContextProvider } from './MetricsContext';
 
-const TestingComponent = () => {
+function TestingComponent() {
   const { tests, lastPage } = useContext(MetricsContext);
   return (
     <>
@@ -31,7 +32,7 @@ const TestingComponent = () => {
       <div>{'variant-avgCores-' + tests[0]?.variants[0].metrics.get(Resources.MetricType.AVG_CORES)}</div>
     </>
   );
-};
+}
 
 const mockMetricsWithData: Map<string, Resources.TestMetricsArray> =
   new Map<string, Resources.TestMetricsArray>(
@@ -83,13 +84,16 @@ describe('<MetricsContext />', () => {
           ],
         },
       ],
-      last_page: true,
+      lastPage: true,
     });
     await act(async () => {
       render(
-          <MetricsContextProvider>
-            <TestingComponent/>
-          </MetricsContextProvider>,
+          <BrowserRouter>
+            <MetricsContextProvider>
+              <TestingComponent/>
+            </MetricsContextProvider>,
+          </BrowserRouter>,
+
       );
     });
     expect(screen.getByText('id-12')).toBeInTheDocument();

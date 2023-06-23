@@ -1,9 +1,10 @@
 // Copyright 2023 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-
+import { useSearchParams } from 'react-router-dom';
 import { createContext, useEffect, useState } from 'react';
 import { MetricType, Period, SortType, TestMetricsArray, fetchTestMetrics } from '../../api/resources';
+import { ASCENDING, DATE, FILTER, PAGE, PERIOD, ROWS_PER_PAGE, SORT_BY } from '../resources/ResourcesTable';
 
 type MetricsContextProviderProps = {
   children: React.ReactNode
@@ -26,53 +27,12 @@ export interface TestVariant {
 interface MetricsContextValue {
   tests: Test[],
   lastPage: boolean,
-  api: Api
-}
-
-export interface Api {
-  // Page navigation
-  nextPage: () => void,
-  prevPage: () => void,
-  firstPage: () => void,
-  updateRowsPerPage: (rowsPerPage: number) => void,
-
-  // Filter related Apis
-  updateFilter: (filter: string) => void,
-  updateDate: (date: string) => void,
-  updatePeriod: (period: Period) => void,
-  updateComponent: (component: string) => void,
 }
 
 export const MetricsContext = createContext<MetricsContextValue>(
     {
       tests: [],
       lastPage: true,
-      api: {
-        nextPage: () => {
-          // Do nothing
-        },
-        prevPage: () => {
-          // Do nothing
-        },
-        firstPage: () => {
-          // Do nothing
-        },
-        updateFilter: () => {
-          // Do nothing
-        },
-        updateDate: () => {
-          // Do nothing
-        },
-        updatePeriod: () => {
-          // Do nothing
-        },
-        updateRowsPerPage: () => {
-          // Do nothing
-        },
-        updateComponent: () => {
-          // Do nothing
-        },
-      },
     },
 );
 
@@ -136,25 +96,27 @@ export function createMetricsMap(metrics: Map<string, TestMetricsArray>): Map<Me
 }
 
 export const MetricsContextProvider = ({ children } : MetricsContextProviderProps) => {
+  const [search] = useSearchParams();
   const [tests, setTests] = useState<Test[]>([]);
   const [lastPage, setLastPage] = useState(false);
-  const [page, setPage] = useState(0);
-  const [filter, setFilter] = useState('');
-  const [period, setPeriod] = useState(Period.DAY);
-  const [rowsPerPage, setRowsPerPage] = useState(5);
-  const [date, setDate] = useState('2023-05-30');
-  const [component, setComponent] = useState('Blink');
 
   useEffect(() => {
-    // Initialize MetricContextValue on mount
     fetchTestMetricsHelper();
-  }, []);
+  }, [
+    search.get(PAGE),
+    search.get(ROWS_PER_PAGE),
+    search.get(FILTER),
+    search.get(DATE),
+    search.get(PERIOD),
+    search.get(SORT_BY),
+    search.get(ASCENDING),
+  ]);
 
   function fetchTestMetricsHelper() {
     return fetchTestMetrics({
-      'component': component,
-      'period': period,
-      'dates': [date],
+      'component': 'Blink',
+      'period': Number(search.get(PERIOD)) as Period,
+      'dates': [search.get(DATE)],
       'metrics': [
         MetricType.NUM_RUNS,
         MetricType.AVG_RUNTIME,
@@ -162,80 +124,44 @@ export const MetricsContextProvider = ({ children } : MetricsContextProviderProp
         MetricType.NUM_FAILURES,
         // MetricType.AVG_CORES,
       ],
-      'filter': filter,
-      'page_offset': page,
-      'page_size': rowsPerPage,
-      'sort': { metric: SortType.SORT_NAME, ascending: true },
+      'filter': search.get(FILTER),
+      'page_offset': Number(search.get(PAGE)) * Number(search.get(ROWS_PER_PAGE)),
+      'page_size': Number(search.get(ROWS_PER_PAGE)),
+      'sort': { metric: Number(search.get(SORT_BY)) as SortType, ascending: search.get(ASCENDING) === 'true' },
     }).then((resp) => {
       const tests: Test[] = [];
       // Populate Test
-      for (const testDateMetricData of resp.tests) {
-        const metrics = testDateMetricData.metrics;
-        const testVariants: TestVariant[] = [];
-        // Construct variants
-        for (const testVariant of testDateMetricData.variants) {
-          testVariants.push({
-            suite: testVariant.suite,
-            builder: testVariant.builder,
-            metrics: createMetricsMap(testVariant.metrics),
-          });
+      if (resp.tests !== undefined) {
+        for (const testDateMetricData of resp.tests) {
+          const metrics = testDateMetricData.metrics;
+          const testVariants: TestVariant[] = [];
+          // Construct variants
+          for (const testVariant of testDateMetricData.variants) {
+            testVariants.push({
+              suite: testVariant.suite,
+              builder: testVariant.builder,
+              metrics: createMetricsMap(testVariant.metrics),
+            });
+          }
+          const newTest: Test = {
+            testId: testDateMetricData.testId,
+            testName: testDateMetricData.testName,
+            fileName: testDateMetricData.fileName,
+            metrics: createMetricsMap(metrics),
+            variants: testVariants,
+          };
+          tests.push(newTest);
         }
-        const newTest: Test = {
-          testId: testDateMetricData.testId,
-          testName: testDateMetricData.testName,
-          fileName: testDateMetricData.fileName,
-          metrics: createMetricsMap(metrics),
-          variants: testVariants,
-        };
-        tests.push(newTest);
       }
       setTests(tests);
-      setLastPage(resp.last_page);
+      setLastPage(resp.lastPage);
     }).catch((error) => {
       throw error;
     });
   }
 
-  const api: Api = {
-    nextPage: () => {
-      setPage(page + 1);
-      fetchTestMetricsHelper();
-    },
-    prevPage: () => {
-      setPage(page - 1);
-      fetchTestMetricsHelper();
-    },
-    firstPage: () => {
-      setPage(0);
-      fetchTestMetricsHelper();
-    },
-    updateFilter: (newFilter: string) => {
-      setFilter(newFilter);
-      setPage(0);
-      fetchTestMetricsHelper();
-    },
-    updateDate: (newDate: string) => {
-      setDate(newDate);
-      setPage(0);
-      fetchTestMetricsHelper();
-    },
-    updatePeriod: (newPeriod: Period) => {
-      setPeriod(newPeriod);
-      setPage(0);
-      fetchTestMetricsHelper();
-    },
-    updateRowsPerPage: (newRowsPerPage: number) => {
-      setRowsPerPage(newRowsPerPage),
-      fetchTestMetricsHelper();
-    },
-    updateComponent: (newComponent: string) => {
-      setComponent(newComponent),
-      fetchTestMetricsHelper();
-    },
-  };
-
   return (
-    <MetricsContext.Provider value={{ tests, lastPage, api }}>
+    <MetricsContext.Provider value={{ tests, lastPage }}>
       { children }
     </MetricsContext.Provider>
   );
