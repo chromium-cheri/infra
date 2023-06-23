@@ -261,18 +261,16 @@ func (s *scanner) find(ctx context.Context, name string) (string, error) {
 }
 
 func (s *scanner) macroCheck(ctx context.Context, dir, name, incpath string, incnames []string) {
-	for _, iname := range incnames {
-		if isMacro(iname) {
-			// incname uses macro.
-			// need to try include again
-			// because macro value may have been changed.
-			if !s.macroInclude[incpath] {
-				s.macroDirs[name] = append(s.macroDirs[name], dir)
-			}
-			s.macroInclude[incpath] = true
-			s.included[name][dir] = false
-			return
+	if path.Base(name) == "hb-string-array.hh" {
+		// incname uses macro.
+		// need to try include again
+		// because macro value may have been changed.
+		if !s.macroInclude[incpath] {
+			s.macroDirs[name] = append(s.macroDirs[name], dir)
 		}
+		s.macroInclude[incpath] = true
+		s.included[name][dir] = false
+		return
 	}
 }
 

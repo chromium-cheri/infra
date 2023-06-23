@@ -80,7 +80,7 @@ func (s *ScanDeps) Scan(ctx context.Context, execRoot string, req Request) ([]st
 	}
 	started = time.Now()
 
-	const scanTimeout = 5 * time.Second
+	const scanTimeout = 20 * time.Second
 
 	icnt := 0
 	ncnt := 0
