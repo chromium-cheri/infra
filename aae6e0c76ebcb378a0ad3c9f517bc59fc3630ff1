@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0dcff14_e6b0721e",
+        "filename": "appengine/findit/handlers/code_coverage/process_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2023-06-23T17:01:16Z",
+      "side": 1,
+      "message": "I think the logic would flow better if we get rid of use_gitiles_commit, and just use build.input.gitiles_commit\n\n\nif(properties have override_commit){\n      _SetGitilesCommitFromOutputProperty()\n}\nelse if not isGitilesCommitAvailable(build.input.gitiles_commit){\n      build.input.gitiles_commit \u003d build.output.gitiles_commit\n}\nassert isGitilesCommitAvailable(build.input.gitiles_commit)",
+      "range": {
+        "startLine": 976,
+        "startChar": 6,
+        "endLine": 976,
+        "endChar": 53
+      },
+      "revId": "aae6e0c76ebcb378a0ad3c9f517bc59fc3630ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
