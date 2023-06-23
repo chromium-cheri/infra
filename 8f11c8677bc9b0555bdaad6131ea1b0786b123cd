@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7559a2b3_8a1035f9",
+        "filename": "go/src/infra/cros/tlslib/provision_state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-06-23T03:30:11Z",
+      "side": 1,
+      "message": "Any reason that we changed from soft reboot to sysrq reboot here?",
+      "range": {
+        "startLine": 215,
+        "startChar": 18,
+        "endLine": 215,
+        "endChar": 31
+      },
+      "revId": "8f11c8677bc9b0555bdaad6131ea1b0786b123cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
