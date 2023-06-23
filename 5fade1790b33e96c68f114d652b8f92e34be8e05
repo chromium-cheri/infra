@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f498766b_cd98003a",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-23T05:40:22Z",
+      "side": 1,
+      "message": "need to use Errorf ?\ni.e. need to print to stderr here,\nrather than just log with warning and returning error?",
+      "revId": "5fade1790b33e96c68f114d652b8f92e34be8e05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
