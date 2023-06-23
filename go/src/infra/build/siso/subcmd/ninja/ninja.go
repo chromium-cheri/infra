@@ -616,6 +616,7 @@ func doBuild(ctx context.Context, graph *ninjabuild.Graph, bopts build.Options, 
 		return err
 	}
 	err = mfb.Build(ctx, "rebuild manifest", graph.Filename())
+	mfb.Close()
 	if err != nil {
 		return err
 	}
@@ -625,6 +626,7 @@ func doBuild(ctx context.Context, graph *ninjabuild.Graph, bopts build.Options, 
 	if err != nil {
 		return err
 	}
+	defer b.Close()
 	// prof := newCPUProfiler(ctx, "build")
 	err = b.Build(ctx, "build", args...)
 	// prof.stop(ctx)
