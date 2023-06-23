@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b21bffc_54585732",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-06-23T07:21:31Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "aa6799312d2e5eddbe814e21ac98db37ca713450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6e258c4_a3397b46",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-06-23T07:21:31Z",
+      "side": 1,
+      "message": "Typo: failed",
+      "range": {
+        "startLine": 282,
+        "startChar": 24,
+        "endLine": 282,
+        "endChar": 30
+      },
+      "revId": "aa6799312d2e5eddbe814e21ac98db37ca713450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
