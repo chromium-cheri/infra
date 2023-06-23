@@ -2968,6 +2968,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c76c1e9_c006b9d2",
+        "filename": "go/src/infra/libs/cipkg_new/core/packages.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-23T06:37:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1743bcc_86799e93",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ae2c750_1fec9e00",
