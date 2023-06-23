@@ -22,6 +22,30 @@
       },
       "revId": "09d7f63e2bb71dc8b2d3bdcc82fa30d1f9869a80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffb2b3c2_93bfe9e6",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-23T03:00:51Z",
+      "side": 1,
+      "message": "It looks like this.\n\n```\nb5b17f ❯ go run main.go -help\nNinja-compatible build system optimized for remote execution\n\nUsage:  siso [command] [arguments]\n\nCommands:\n  help     prints help about a command\n  ninja\n  recall   recall action\n  fetch    fetch contents\n  whoami   prints an email address associated with currently cached token\n  login    performs interactive login flow\n  logout   removes cached credentials\n  version  prints the executable version\n\nEnvironment Variables:\n  SISO_PROJECT  cloud project ID\n\n\nUse \"siso help [command]\" for more information about a command.\nUse \"siso help -advanced\" to display all commands.\n\nflags of /tmp/go-build32035197/b001/exe/main:\n  -alsologtostderr\n    \tlog to standard error as well as files\n  -blockprof_rate int\n    \tblock profile rate\n  -cpuprofile string\n    \twrite cpu profile to this file\n  -log_backtrace_at value\n    \twhen logging hits line file:N, emit a stack trace\n  -log_dir string\n    \tIf non-empty, write log files in this directory\n  -logtostderr\n    \tlog to standard error instead of files\n  -memprofile string\n    \twrite memory profile to this file\n  -mutexprof_frac int\n    \tmutex profile fraction\n  -pprof_addr string\n    \tlisten address for \"go tool pprof\". e.g. \"localhost:6060\"\n  -stderrthreshold value\n    \tlogs at or above this threshold go to stderr\n  -trace go tool trace\n    \tgo trace output for go tool trace\n  -v value\n    \tlog level for V logs\n  -version\n    \tprint version\n  -vmodule value\n```",
+      "parentUuid": "bb16fabf_8480d6ed",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 0
+      },
+      "revId": "09d7f63e2bb71dc8b2d3bdcc82fa30d1f9869a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
