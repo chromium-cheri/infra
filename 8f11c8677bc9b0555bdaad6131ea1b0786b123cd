@@ -46,6 +46,30 @@
       },
       "revId": "8f11c8677bc9b0555bdaad6131ea1b0786b123cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a043f16_0b2686cb",
+        "filename": "go/src/infra/cros/tlslib/provision_state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-06-23T20:23:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0b4951cd_3fe5ba8d",
+      "range": {
+        "startLine": 215,
+        "startChar": 18,
+        "endLine": 215,
+        "endChar": 31
+      },
+      "revId": "8f11c8677bc9b0555bdaad6131ea1b0786b123cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
