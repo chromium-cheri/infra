@@ -1988,6 +1988,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15aa50a9_e0b4c4d3",
+        "filename": "go/src/infra/libs/cipkg_new/base/packages.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-23T04:59:05Z",
+      "side": 1,
+      "message": "This is carried from vpython...actually we should use time.Sleep here because this is used by fslock which mocking clock doesn\u0027t make sense.\n\nWe can handle cancel waiting for fslock later but that\u0027s not related to mocking.",
+      "parentUuid": "e778078b_a4702d32",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c78bb7e_d2ba3398",
@@ -2001,6 +2019,30 @@
       "writtenOn": "2023-06-08T03:52:25Z",
       "side": 1,
       "message": "IIUC this will make all intermediate storage read/writeable by all users on the system... is that intentional?",
+      "range": {
+        "startLine": 38,
+        "startChar": 32,
+        "endLine": 38,
+        "endChar": 40
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ca409a9_b8ea5a74",
+        "filename": "go/src/infra/libs/cipkg_new/base/packages.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-23T04:59:05Z",
+      "side": 1,
+      "message": "Yes. For example I think a vpython executed as normal user should be able to cleanup the cache created by vpython as root?",
+      "parentUuid": "0c78bb7e_d2ba3398",
       "range": {
         "startLine": 38,
         "startChar": 32,
@@ -2224,6 +2266,30 @@
       "writtenOn": "2023-06-08T03:52:25Z",
       "side": 1,
       "message": "wouldn\u0027t it be best to return the list of packages locked, so they can be unlocked correctly?\n\nOr if an error occurs, ensure they are not left in a partially locked state?",
+      "range": {
+        "startLine": 214,
+        "startChar": 41,
+        "endLine": 215,
+        "endChar": 27
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b5b4d47_aa8456bf",
+        "filename": "go/src/infra/libs/cipkg_new/base/packages.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-23T04:59:05Z",
+      "side": 1,
+      "message": "change it to MustIncRefRecursiveRuntime. There is no way to handle the error correctly in this case. Consider these cases:\n\n- If IncRef() returns an error, how can we know whether it\u0027s actually succeeded or not?\n- What if DecRefRecursive failed while handling the error returned by IncRefRecursive?\n\nHandling the error may be way too complex.",
+      "parentUuid": "d7e88f3d_f8691656",
       "range": {
         "startLine": 214,
         "startChar": 41,
