@@ -94,6 +94,30 @@
       },
       "revId": "09d7f63e2bb71dc8b2d3bdcc82fa30d1f9869a80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5746ead_2c1b6c58",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-23T03:09:39Z",
+      "side": 1,
+      "message": "they are not displayed because this flag is of siso, but `siso help {cmd}` shows flag of subcommand, not siso?",
+      "parentUuid": "782f4811_25a79855",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 0
+      },
+      "revId": "09d7f63e2bb71dc8b2d3bdcc82fa30d1f9869a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
