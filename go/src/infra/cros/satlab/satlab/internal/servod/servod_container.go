@@ -31,6 +31,8 @@ type ServodContainerOptions struct {
 	servoSerial   string
 	withServod    bool
 	servoSetup    ufspb.ServoSetupType
+	useRecMode    bool
+	dockerTag     string
 }
 
 func (opts *ServodContainerOptions) Validate() error {
@@ -66,11 +68,15 @@ func buildServodContainerArgs(opts ServodContainerOptions) *docker.ContainerArgs
 	if opts.withServod {
 		exec = []string{"bash", "/start_servod.sh"}
 	}
+	// If user specify specila tag then it should override env to use it.
+	if opts.dockerTag != "" {
+		os.Setenv("SERVOD_CONTAINER_LABEL", opts.dockerTag)
+	}
 
 	return &docker.ContainerArgs{
 		Detached:   true,
 		ImageName:  dockerServodImageName(),
-		EnvVar:     generateEnvVars(opts.board, opts.model, opts.servoSerial, opts.servoSetup),
+		EnvVar:     generateEnvVars(opts.board, opts.model, opts.servoSerial, opts.servoSetup, opts.useRecMode),
 		Volumes:    generateVols(opts.servoSerial),
 		Network:    "default_satlab",
 		Privileged: true,
@@ -79,7 +85,7 @@ func buildServodContainerArgs(opts ServodContainerOptions) *docker.ContainerArgs
 }
 
 // generateEnvVars builds a string array of env vars needed to launch servod in docker
-func generateEnvVars(board string, model string, servoSerial string, servoSetup ufspb.ServoSetupType) []string {
+func generateEnvVars(board string, model string, servoSerial string, servoSetup ufspb.ServoSetupType, useRecMode bool) []string {
 	port := 9999
 	var envVars []string
 
@@ -90,6 +96,9 @@ func generateEnvVars(board string, model string, servoSerial string, servoSetup 
 
 	if servoSetup == ufspb.ServoSetupType_SERVO_SETUP_DUAL_V4 {
 		envVars = append(envVars, "DUAL_V4=1")
+	}
+	if useRecMode {
+		envVars = append(envVars, "REC_MODE=1")
 	}
 
 	return envVars
