@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c22fe7f5_ad6f8681",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-24T18:13:26Z",
+      "side": 1,
+      "message": "preposing have a name (or schedulingUnitName) instead hostname as we some DUTs are part of scheduling units and we use them for scheduling.",
+      "range": {
+        "startLine": 431,
+        "startChar": 18,
+        "endLine": 431,
+        "endChar": 26
+      },
+      "revId": "d57e9ba679e2838ff2366b709010f3f8110abfef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
