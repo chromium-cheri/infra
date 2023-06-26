@@ -72,6 +72,7 @@ var DutVmLease_CrosDutVmExecutor = &CommandExecutorPairedConfig{CommandType: com
 var DutVmRelease_CrosDutVmExecutor = &CommandExecutorPairedConfig{CommandType: commands.DutVmReleaseCmdType, ExecutorType: executors.CrosDutVmExecutorType}
 var DutVmGetImage_CrosDutVmExecutor = &CommandExecutorPairedConfig{CommandType: commands.DutVmGetImageCmdType, ExecutorType: executors.CrosDutVmExecutorType}
 var DutServiceStart_CrosDutVmExecutor = &CommandExecutorPairedConfig{CommandType: commands.DutServiceStartCmdType, ExecutorType: executors.CrosDutVmExecutorType}
+var VMProvisionServerStart_CrosVMProvisionExecutor = &CommandExecutorPairedConfig{CommandType: commands.VMProvisionServiceStartCmdType, ExecutorType: executors.CrosVMProvisionExecutorType}
 
 // GenerateHwConfigs generates hw tests execution for lab environment.
 func GenerateHwConfigs(ctx context.Context, cftHwStepsConfig *tpcommon.HwTestConfig) *Configs {
@@ -123,7 +124,8 @@ func hwConfigsForPlatform(cftHwStepsConfig *tpcommon.HwTestConfig, platform comm
 				DutVmGetImage_CrosDutVmExecutor,
 				DutVmLease_CrosDutVmExecutor,
 				DutVmCacheServerStart_CacheServerExecutor,
-				DutServiceStart_CrosDutVmExecutor)
+				DutServiceStart_CrosDutVmExecutor,
+				VMProvisionServerStart_CrosVMProvisionExecutor)
 		} else {
 			mainConfigs = append(mainConfigs,
 				DutServerStart_CrosDutExecutor)

@@ -136,6 +136,20 @@ func (cfg *CommandConfig) GetCommand(
 		}
 		cmd = commands.NewProvisionInstallCmd(exec)
 
+	case commands.VMProvisionServiceStartCmdType:
+		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
+		if err != nil {
+			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+		}
+		cmd = commands.NewVMProvisionServiceStartCmd(exec)
+
+	case commands.VMProvisionInstallCmdType:
+		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
+		if err != nil {
+			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+		}
+		cmd = commands.NewProvisionInstallCmd(exec)
+
 	case commands.TestServiceStartCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
