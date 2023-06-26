@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b22bfeef_9281aa4a",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/frontend.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-26T18:24:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e355ffa_3edff5c7",
+      "range": {
+        "startLine": 96,
+        "startChar": 10,
+        "endLine": 96,
+        "endChar": 15
+      },
+      "revId": "96f4f43005fc8bf48b6e745f709d04099f602813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a899b133_9ca1fa77",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-06-26T18:13:53Z",
       "side": 1,
       "message": "Should this be `Errorf`?",
+      "range": {
+        "startLine": 103,
+        "startChar": 10,
+        "endLine": 103,
+        "endChar": 15
+      },
+      "revId": "96f4f43005fc8bf48b6e745f709d04099f602813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cadf194e_cc9ebc47",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/frontend.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-26T18:24:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a899b133_9ca1fa77",
       "range": {
         "startLine": 103,
         "startChar": 10,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "660eb21a_74fbb83d",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/frontend_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-26T18:24:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6536a843_40a71ed0",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 30
+      },
+      "revId": "96f4f43005fc8bf48b6e745f709d04099f602813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a32adfa2_6dd8560d",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdb3d1c3_3e73b01c",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/frontend_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-26T18:24:21Z",
+      "side": 1,
+      "message": "clarified",
+      "parentUuid": "a32adfa2_6dd8560d",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 14
+      },
+      "revId": "96f4f43005fc8bf48b6e745f709d04099f602813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b92d94d2_f2fb768e",
@@ -123,6 +219,30 @@
       "writtenOn": "2023-06-26T18:13:53Z",
       "side": 1,
       "message": "OK to delete?",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 7
+      },
+      "revId": "96f4f43005fc8bf48b6e745f709d04099f602813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3138ab8f_96d60abf",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/frontend_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-26T18:24:21Z",
+      "side": 1,
+      "message": "Done - uncommented",
+      "parentUuid": "b92d94d2_f2fb768e",
       "range": {
         "startLine": 57,
         "startChar": 0,
