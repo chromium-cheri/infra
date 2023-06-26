@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ac96b7c_7a6ad64d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-06-26T22:00:56Z",
+      "side": 1,
+      "message": "LGTM + nit",
+      "revId": "cfbd88eb1ec96c3f74e4bd618b951af9df90dace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acf92b50_be982491",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/frontend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-06-26T22:00:56Z",
+      "side": 1,
+      "message": "`^.*@google.com$` anchor the regex. This will ensure stricter checking of the email format",
+      "range": {
+        "startLine": 73,
+        "startChar": 39,
+        "endLine": 73,
+        "endChar": 53
+      },
+      "revId": "cfbd88eb1ec96c3f74e4bd618b951af9df90dace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
