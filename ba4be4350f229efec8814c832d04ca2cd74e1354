@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4769475a_45d6c88c",
+        "filename": "go/src/infra/appengine/test-resources/sql/update_file_metrics.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-06-26T22:24:55Z",
+      "side": 1,
+      "message": "what\u0027s with the extra character?",
+      "revId": "ba4be4350f229efec8814c832d04ca2cd74e1354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2ce108c_68db62fe",
+        "filename": "go/src/infra/appengine/test-resources/sql/update_file_metrics.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-06-26T22:24:55Z",
+      "side": 1,
+      "message": "Sum is a very strange aggregation function for this. If you\u0027re only expecting a single row because of the group by, I would suggest using any_value(...)",
+      "revId": "ba4be4350f229efec8814c832d04ca2cd74e1354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68965021_2dc7571d",
+        "filename": "go/src/infra/appengine/test-resources/sql/update_test_metrics.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-06-26T22:24:55Z",
+      "side": 1,
+      "message": "As I found out recently, it might make sense to actually use 1000 quantiles instead of 100. Apparently the # of quantiles also dictates the error: https://hevodata.com/learn/bigquery-quantiles/#5",
+      "revId": "ba4be4350f229efec8814c832d04ca2cd74e1354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
