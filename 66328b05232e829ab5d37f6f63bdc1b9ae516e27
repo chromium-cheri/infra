@@ -16,6 +16,46 @@
       "message": "Add test for this case?",
       "revId": "66328b05232e829ab5d37f6f63bdc1b9ae516e27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9c328ba_31013e9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-26T07:07:03Z",
+      "side": 1,
+      "message": "Is it easy to have a test case for the issue fixed by this CL?",
+      "revId": "66328b05232e829ab5d37f6f63bdc1b9ae516e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25818b81_75a3a647",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-26T07:07:03Z",
+      "side": 1,
+      "message": "Shall we adjust this threshold on builders after removing `clang -M`?\nIt would simplify(?) the code if we can remove clang -M and depsArgs.",
+      "range": {
+        "startLine": 85,
+        "startChar": 1,
+        "endLine": 85,
+        "endChar": 37
+      },
+      "revId": "66328b05232e829ab5d37f6f63bdc1b9ae516e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
