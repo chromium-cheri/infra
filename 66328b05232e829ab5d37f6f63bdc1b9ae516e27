@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1dbf8d78_85d1afbf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-26T07:29:46Z",
+      "side": 1,
+      "message": "In that case,\nCan you add a TODO with the link to the Chromium\u0027s file that caused the infinite loop?",
+      "parentUuid": "7378995d_71f9b3ca",
+      "revId": "66328b05232e829ab5d37f6f63bdc1b9ae516e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b9c328ba_31013e9c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -139,6 +157,24 @@
       "side": 1,
       "message": "try but will take time?",
       "parentUuid": "b9c328ba_31013e9c",
+      "revId": "66328b05232e829ab5d37f6f63bdc1b9ae516e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "304e6cae_aa2f1f06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-26T07:29:46Z",
+      "side": 1,
+      "message": "duplicated with another thread.",
+      "parentUuid": "772deaaa_2f105571",
       "revId": "66328b05232e829ab5d37f6f63bdc1b9ae516e27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -180,6 +216,30 @@
       "side": 1,
       "message": "yeah, but I\u0027m not so confident to remove `clang -M` yet.\nadd experiments to allow `clang -M` fallabck?",
       "parentUuid": "25818b81_75a3a647",
+      "range": {
+        "startLine": 85,
+        "startChar": 1,
+        "endLine": 85,
+        "endChar": 37
+      },
+      "revId": "66328b05232e829ab5d37f6f63bdc1b9ae516e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48c76307_e10647fc",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-26T07:29:46Z",
+      "side": 1,
+      "message": "I see.\n\n\u003e add experiments to allow clang -M fallabck?\n\nThat sounds good, and would be useful to make scandeps timeout visible on our builders.",
+      "parentUuid": "c1245808_d4fdc632",
       "range": {
         "startLine": 85,
         "startChar": 1,
