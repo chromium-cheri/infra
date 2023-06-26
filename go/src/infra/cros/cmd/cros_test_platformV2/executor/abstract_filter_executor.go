@@ -18,8 +18,7 @@ import (
 )
 
 type FilterExecutor struct {
-	Ctr  managers.ContainerManager
-	resp *api.TestSuite
+	Ctr managers.ContainerManager
 
 	conn *grpc.ClientConn
 
@@ -27,7 +26,7 @@ type FilterExecutor struct {
 	containerPath string
 }
 
-func (ex *FilterExecutor) Execute(ctx context.Context, cmd string) error {
+func (ex *FilterExecutor) Execute(ctx context.Context, cmd string, resp *TestPlanResponse) error {
 	if cmd == "run" {
 		return nil // Call the (running) binary inside the executing container.
 	} else if cmd == "init" {
