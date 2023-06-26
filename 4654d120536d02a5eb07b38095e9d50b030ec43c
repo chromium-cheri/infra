@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "064c298a_39ebb67a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-26T22:33:57Z",
+      "side": 1,
+      "message": "LGTM % nic",
+      "revId": "4654d120536d02a5eb07b38095e9d50b030ec43c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bc74200_74327736",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 3388,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-26T22:33:57Z",
+      "side": 1,
+      "message": "nit: probably we can wait for shorter time when we reset the nic! something line up-to 60 seconds should be good.",
+      "range": {
+        "startLine": 3388,
+        "startChar": 4,
+        "endLine": 3388,
+        "endChar": 39
+      },
+      "revId": "4654d120536d02a5eb07b38095e9d50b030ec43c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
