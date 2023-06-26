@@ -253,11 +253,19 @@ func (b *Builder) logOutput(ctx context.Context, msgs []string) {
 		for _, msg := range msgs {
 			switch {
 			case strings.HasPrefix(msg, "stdout:") || strings.HasPrefix(msg, "stderr:"):
+				if !ui.IsTerminal() {
+					msg = ui.StripANSIEscapeCodes(msg)
+				}
 				fmt.Fprint(&sb, msg)
 			}
 		}
 		ui.Default.PrintLines(sb.String())
 		return
+	}
+	if !ui.IsTerminal() {
+		for i := range msgs {
+			msgs[i] = ui.StripANSIEscapeCodes(msgs[i])
+		}
 	}
 	ui.Default.PrintLines(append([]string{"\n", "\n"}, msgs...)...)
 }

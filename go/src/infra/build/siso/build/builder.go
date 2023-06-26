@@ -594,11 +594,19 @@ loop:
 				fmt.Fprintf(&buf, "%s\n", step.cmd.Desc)
 				stderr := step.cmd.Stderr()
 				if len(stderr) > 0 {
-					buf.Write(stderr)
+					msg := string(stderr)
+					if !ui.IsTerminal() {
+						msg = ui.StripANSIEscapeCodes(msg)
+					}
+					fmt.Fprint(&buf, msg)
 				}
 				stdout := step.cmd.Stdout()
 				if len(stdout) > 0 {
-					buf.Write(stdout)
+					msg := string(stdout)
+					if !ui.IsTerminal() {
+						msg = ui.StripANSIEscapeCodes(msg)
+					}
+					fmt.Fprint(&buf, msg)
 				}
 				fmt.Fprintf(&buf, "%v\n", err)
 				b.failureSummaryWriter.Write(buf.Bytes())
