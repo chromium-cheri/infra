@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "640b6ca2_6e9e66b0",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-26T07:30:51Z",
+      "side": 1,
+      "message": "prefer int \n(as edge case not happens normally.  uint has edge case at 0)",
+      "revId": "9ee1463c2078f6341bfb1c9f4ca9a4f4a432d793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3efb68fc_99cb5061",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-26T07:30:51Z",
+      "side": 1,
+      "message": "mention \"not supported\" here too?",
+      "revId": "9ee1463c2078f6341bfb1c9f4ca9a4f4a432d793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
