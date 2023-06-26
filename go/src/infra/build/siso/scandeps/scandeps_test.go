@@ -89,7 +89,7 @@ func TestScanDeps(t *testing.T) {
 		},
 	}
 
-	hashfs, err := hashfs.New(ctx, hashfs.Option{})
+	hashfs, err := hashfs.New(ctx, nil)
 	if err != nil {
 		t.Fatal(err)
 	}

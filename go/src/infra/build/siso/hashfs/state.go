@@ -10,7 +10,6 @@ import (
 	"context"
 	"encoding/hex"
 	"errors"
-	"flag"
 	"io"
 	"io/fs"
 	"os"
@@ -30,19 +29,6 @@ import (
 	"infra/build/siso/o11y/iometrics"
 	"infra/build/siso/reapi/digest"
 )
-
-const defaultStateFile = ".siso_fs_state"
-
-// Option is an option for HashFS.
-type Option struct {
-	StateFile  string
-	DataSource DataSource
-}
-
-// RegisterFlags registers flags for the option.
-func (o *Option) RegisterFlags(flagSet *flag.FlagSet) {
-	flagSet.StringVar(&o.StateFile, "fs_state", defaultStateFile, "fs state filename")
-}
 
 // DataSource is an interface to get digest source for digest and its name.
 type DataSource interface {
@@ -146,7 +132,7 @@ func (hfs *HashFS) SetState(ctx context.Context, state *pb.State) error {
 					clog.Infof(gctx, "not exist with no cmdhash: %s", ent.Name)
 					return nil
 				}
-				e, _ := newStateEntry(ent, time.Time{}, hfs.opt.DataSource, hfs.IOMetrics)
+				e, _ := newStateEntry(ent, time.Time{}, hfs.dataSource, hfs.IOMetrics)
 				e.cmdhash = h
 				e.action = toDigest(ent.Action)
 				_, err = hfs.directory.store(gctx, filepath.ToSlash(ent.Name), e)
@@ -160,7 +146,7 @@ func (hfs *HashFS) SetState(ctx context.Context, state *pb.State) error {
 				nfail.Add(1)
 				return nil
 			}
-			e, et := newStateEntry(ent, fi.ModTime(), hfs.opt.DataSource, hfs.IOMetrics)
+			e, et := newStateEntry(ent, fi.ModTime(), hfs.dataSource, hfs.IOMetrics)
 			e.cmdhash = h
 			e.action = toDigest(ent.Action)
 			ftype := "file"

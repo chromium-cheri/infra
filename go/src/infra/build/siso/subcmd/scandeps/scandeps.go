@@ -8,17 +8,14 @@ package scandeps
 import (
 	"context"
 	"encoding/json"
-	"errors"
 	"flag"
 	"fmt"
 	"os"
 	"path/filepath"
 
-	"github.com/maruel/subcommands"
-	"go.chromium.org/luci/common/cli"
-
 	"infra/build/siso/build/buildconfig"
 	"infra/build/siso/build/ninjabuild"
+	"infra/build/siso/flags"
 	"infra/build/siso/hashfs"
 	"infra/build/siso/o11y/clog"
 	"infra/build/siso/scandeps"
@@ -35,59 +32,33 @@ Or you can manually construct json string of
 infra/build/siso/scandeps.Request.
 `
 
-// Cmd returns the Command for the `scandeps` subcommand provided by this package.
-func Cmd() *subcommands.Command {
-	return &subcommands.Command{
-		UsageLine: "scandeps <args>...",
-		ShortDesc: "run scandeps",
-		LongDesc:  usage,
-		Advanced:  true,
-		CommandRun: func() subcommands.CommandRun {
-			c := &run{}
-			c.init()
-			return c
-		},
+func Run(ctx context.Context, args []string) error {
+	fs := flag.NewFlagSet("metricscmp", flag.ContinueOnError)
+	fs.Usage = func() {
+		fmt.Fprintf(fs.Output(), "%s\n", usage)
+		fs.PrintDefaults()
 	}
-}
-
-type run struct {
-	subcommands.CommandRunBase
-
-	dir       string
-	reqString string
-}
-
-func (c *run) init() {
-	c.Flags.StringVar(&c.dir, "C", ".", "ninja running directory to find .siso_config and .siso_filegroup for input_deps")
-	c.Flags.StringVar(&c.reqString, "req", "", "json format of scandeps request")
-}
-
-func (c *run) Run(a subcommands.Application, args []string, env subcommands.Env) int {
-	ctx := cli.GetContext(a, c, env)
-	err := c.run(ctx)
+	var reqString string
+	fs.StringVar(&reqString, "req", "", "json format of scandeps request")
+	err := fs.Parse(args)
 	if err != nil {
-		switch {
-		case errors.Is(err, flag.ErrHelp):
-			fmt.Fprintf(os.Stderr, "%v\n%s\n", err, usage)
-		default:
-			fmt.Fprintf(os.Stderr, "Error: %v\n", err)
-		}
-		return 1
+		return err
 	}
-	return 0
-}
+	if len(args) != 0 {
+		fs.Usage()
+		return fmt.Errorf("arguments provided but not expected")
+	}
 
-func (c *run) run(ctx context.Context) error {
-	if c.reqString == "" {
+	if reqString == "" {
 		return fmt.Errorf("missing req: %w", flag.ErrHelp)
 	}
 	var req scandeps.Request
-	err := json.Unmarshal([]byte(c.reqString), &req)
+	err = json.Unmarshal([]byte(reqString), &req)
 	if err != nil {
 		return err
 	}
 	fmt.Printf("request=%#v\n", req)
-	inputDeps, err := loadInputDeps(ctx, c.dir)
+	inputDeps, err := loadInputDeps(ctx, flags.WorkDir)
 	if err != nil {
 		return err
 	}
@@ -97,7 +68,7 @@ func (c *run) run(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	hashFS, err := hashfs.New(ctx, hashfs.Option{})
+	hashFS, err := hashfs.New(ctx, nil)
 	if err != nil {
 		return err
 	}

@@ -12,6 +12,7 @@ import (
 	rpb "github.com/bazelbuild/remote-apis/build/bazel/remote/execution/v2"
 	bpb "google.golang.org/genproto/googleapis/bytestream"
 
+	"infra/build/siso/flags"
 	"infra/build/siso/o11y/clog"
 	"infra/build/siso/reapi/bytestreamio"
 	"infra/build/siso/reapi/digest"
@@ -30,7 +31,7 @@ func (c *Client) CacheStore() CacheStore {
 }
 
 func (c CacheStore) String() string {
-	return fmt.Sprintf("cachestore:reapi addr:%s instance:%s", c.client.opt.Address, c.client.opt.Instance)
+	return fmt.Sprintf("cachestore:reapi addr:%s instance:%s", flags.ReAddress, flags.ReInstance)
 }
 
 // GetActionResult gets action result for the action identified by the digest.

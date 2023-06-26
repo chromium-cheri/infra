@@ -60,7 +60,7 @@ func TestLoadSave(t *testing.T) {
 func TestState(t *testing.T) {
 	ctx := context.Background()
 
-	hashFS, err := hashfs.New(ctx, hashfs.Option{})
+	hashFS, err := hashfs.New(ctx, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -88,7 +88,7 @@ func TestState(t *testing.T) {
 func TestState_Dir(t *testing.T) {
 	ctx := context.Background()
 
-	hashFS, err := hashfs.New(ctx, hashfs.Option{})
+	hashFS, err := hashfs.New(ctx, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -137,7 +137,7 @@ func createBenchmarkState(tb testing.TB, dir string) *pb.State {
 		}
 	}
 	ctx := context.Background()
-	hashFS, err := hashfs.New(ctx, hashfs.Option{})
+	hashFS, err := hashfs.New(ctx, nil)
 	if err != nil {
 		tb.Fatal(err)
 	}
@@ -161,7 +161,7 @@ func BenchmarkSetState(b *testing.B) {
 	b.ReportAllocs()
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
-		hashFS, err := hashfs.New(ctx, hashfs.Option{})
+		hashFS, err := hashfs.New(ctx, nil)
 		if err != nil {
 			b.Fatal(err)
 		}

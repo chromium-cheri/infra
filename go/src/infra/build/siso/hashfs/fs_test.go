@@ -32,8 +32,7 @@ func TestStamp(t *testing.T) {
 	t.Parallel()
 	ctx := context.Background()
 	execRoot := t.TempDir()
-	opt := hashfs.Option{}
-	hfs, err := hashfs.New(ctx, opt)
+	hfs, err := hashfs.New(ctx, nil)
 	if err != nil {
 		t.Fatalf("New=%v", err)
 	}
@@ -117,7 +116,7 @@ func TestReadDir(t *testing.T) {
 		"base/version.h":     "",
 	})
 	ctx := context.Background()
-	hashFS, err := hashfs.New(ctx, hashfs.Option{})
+	hashFS, err := hashfs.New(ctx, nil)
 	if err != nil {
 		t.Fatalf("hashfs.New(...)=_, %v; want nil err", err)
 	}
@@ -214,7 +213,7 @@ func TestMkdir(t *testing.T) {
 	})
 
 	ctx := context.Background()
-	hashFS, err := hashfs.New(ctx, hashfs.Option{})
+	hashFS, err := hashfs.New(ctx, nil)
 	if err != nil {
 		t.Fatalf("hashfs.New(...)=_, %v; want nil err", err)
 	}
@@ -281,7 +280,7 @@ func TestStat_Race(t *testing.T) {
 	})
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
-	hashFS, err := hashfs.New(ctx, hashfs.Option{})
+	hashFS, err := hashfs.New(ctx, nil)
 	if err != nil {
 		t.Fatalf("hashfs.New(...)=_, %v; want nil err", err)
 	}
@@ -322,8 +321,7 @@ func TestStat_Race(t *testing.T) {
 func BenchmarkStat(b *testing.B) {
 	ctx := context.Background()
 	dir := b.TempDir()
-	opt := hashfs.Option{}
-	hfs, err := hashfs.New(ctx, opt)
+	hfs, err := hashfs.New(ctx, nil)
 	if err != nil {
 		b.Fatalf("New=%v", err)
 	}
@@ -372,8 +370,7 @@ func TestStatAllocs(t *testing.T) {
 
 	ctx := context.Background()
 	dir := t.TempDir()
-	opt := hashfs.Option{}
-	hfs, err := hashfs.New(ctx, opt)
+	hfs, err := hashfs.New(ctx, nil)
 	if err != nil {
 		t.Fatalf("New=%v", err)
 	}
@@ -417,8 +414,7 @@ func TestStatAllocs(t *testing.T) {
 func TestUpdateFromLocal(t *testing.T) {
 	ctx := context.Background()
 	dir := t.TempDir()
-	opt := hashfs.Option{}
-	hfs, err := hashfs.New(ctx, opt)
+	hfs, err := hashfs.New(ctx, nil)
 	if err != nil {
 		t.Fatalf("New=%v", err)
 	}
