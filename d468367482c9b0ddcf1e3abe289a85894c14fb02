@@ -22,6 +22,30 @@
       },
       "revId": "d468367482c9b0ddcf1e3abe289a85894c14fb02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c00e535_bea4b227",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-06-26T20:57:38Z",
+      "side": 1,
+      "message": "Thanks. It\u0027s new to me too, but I\u0027ll happy not to need to copy the multiError type here. infra\u0027s go.mod sets Go language to 1.20, so I\u0027ll give it a try.",
+      "parentUuid": "780d3ec1_e918cf14",
+      "range": {
+        "startLine": 223,
+        "startChar": 4,
+        "endLine": 223,
+        "endChar": 40
+      },
+      "revId": "d468367482c9b0ddcf1e3abe289a85894c14fb02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
