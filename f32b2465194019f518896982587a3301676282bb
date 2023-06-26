@@ -22,6 +22,30 @@
       },
       "revId": "f32b2465194019f518896982587a3301676282bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e867b64_5cb67674",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja_debug_mode.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-26T03:55:29Z",
+      "side": 1,
+      "message": "yeah just for symmetry to String, but more important here is to make compatible with ninja.",
+      "parentUuid": "de3a7dcb_364677e8",
+      "range": {
+        "startLine": 29,
+        "startChar": 34,
+        "endLine": 29,
+        "endChar": 47
+      },
+      "revId": "f32b2465194019f518896982587a3301676282bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
