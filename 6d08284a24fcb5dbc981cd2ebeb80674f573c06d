@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32558be0_a5aef24c",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-26T07:58:23Z",
+      "side": 1,
+      "message": "It is better to sort in scanDeps.Scan?",
+      "range": {
+        "startLine": 228,
+        "startChar": 40,
+        "endLine": 228,
+        "endChar": 50
+      },
+      "revId": "6d08284a24fcb5dbc981cd2ebeb80674f573c06d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
