@@ -120,6 +120,9 @@ func (b *Builder) runStep(ctx context.Context, step *Step) (err error) {
 			clog.Warningf(ctx, "failed to exec %v: preserve rsp=%s", err, step.cmd.RSPFile)
 			return
 		}
+		if b.keepRSP {
+			return
+		}
 		b.teardownRSP(ctx, step)
 	}()
 
