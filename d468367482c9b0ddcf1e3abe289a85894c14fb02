@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "780d3ec1_e918cf14",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-06-26T20:52:02Z",
+      "side": 1,
+      "message": "errors.Join, maybe?\n\ndisclaimer: I\u0027m not super familiar with the fancy new errors thing, and perhaps LUCI is using a version of Go older than 1.20.",
+      "range": {
+        "startLine": 223,
+        "startChar": 4,
+        "endLine": 223,
+        "endChar": 40
+      },
+      "revId": "d468367482c9b0ddcf1e3abe289a85894c14fb02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
