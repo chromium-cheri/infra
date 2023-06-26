@@ -11,16 +11,12 @@ import (
 	"flag"
 	"fmt"
 	"os"
-	"strings"
 
 	rpb "github.com/bazelbuild/remote-apis/build/bazel/remote/execution/v2"
-	"github.com/maruel/subcommands"
-	"go.chromium.org/luci/auth"
-	"go.chromium.org/luci/common/cli"
-	"go.chromium.org/luci/common/system/signals"
 	"google.golang.org/protobuf/proto"
 
 	"infra/build/siso/auth/cred"
+	"infra/build/siso/flags"
 	"infra/build/siso/reapi"
 	"infra/build/siso/reapi/digest"
 	"infra/build/siso/reapi/merkletree/exporter"
@@ -41,88 +37,46 @@ Print contents to stdout, or extract in <dir> for -type dir-extract.
   dir-extract: extract to <dir>
 `
 
-// Cmd returns the Command for the `fetch` subcommand provided by this package.
-func Cmd(authOpts auth.Options) *subcommands.Command {
-	return &subcommands.Command{
-		UsageLine: "fetch <args>...",
-		ShortDesc: "fetch contents",
-		LongDesc:  usage,
-		CommandRun: func() subcommands.CommandRun {
-			c := &run{
-				authOpts: authOpts,
-			}
-			c.init()
-			return c
-		},
+func Run(ctx context.Context, args []string) error {
+	fs := flag.NewFlagSet("metricscmp", flag.ContinueOnError)
+	fs.Usage = func() {
+		fmt.Fprintf(fs.Output(), "%s\n", usage)
+		fs.PrintDefaults()
 	}
-}
-
-type run struct {
-	subcommands.CommandRunBase
-
-	authOpts  auth.Options
-	projectID string
-	reopt     *reapi.Option
-	dataType  string
-}
-
-func (c *run) init() {
-	c.Flags.StringVar(&c.projectID, "project", os.Getenv("SISO_PROJECT"), "cloud project ID. can be set by $SISO_PROJECT")
-	c.reopt = new(reapi.Option)
-	envs := map[string]string{
-		"SISO_REAPI_ADDRESS":  os.Getenv("SISO_REAPI_ADDRESS"),
-		"SISO_REAPI_INSTANCE": os.Getenv("SISO_REAPI_INSTANCE"),
-	}
-	c.reopt.RegisterFlags(&c.Flags, envs)
-	c.Flags.StringVar(&c.dataType, "type", "raw", `data type. "raw", "command", "action", "dir", "tree", "dir-extract"`)
-}
-
-func (c *run) Run(a subcommands.Application, args []string, env subcommands.Env) int {
-	ctx := cli.GetContext(a, c, env)
-	err := c.run(ctx)
+	var dataType string
+	flag.StringVar(&dataType, "type", "raw", `data type. "raw", "command", "action", "dir", "tree", "dir-extract"`)
+	err := fs.Parse(args)
 	if err != nil {
-		switch {
-		case errors.Is(err, auth.ErrLoginRequired):
-			fmt.Fprintf(os.Stderr, "need to login: run `siso login`\n")
-		case errors.Is(err, flag.ErrHelp):
-			fmt.Fprintf(os.Stderr, "%v\n%s\n", err, usage)
-		default:
-			fmt.Fprintf(os.Stderr, "Error: %v\n", err)
-		}
-		return 1
+		return err
 	}
-	return 0
-}
+	if len(args) != 0 {
+		fs.Usage()
+		return fmt.Errorf("arguments provided but not expected")
+	}
 
-func (c *run) run(ctx context.Context) error {
-	ctx, cancel := context.WithCancel(ctx)
-	defer signals.HandleInterrupt(cancel)()
-
-	projectID := c.reopt.UpdateProjectID(c.projectID)
 	var credential cred.Cred
-	var err error
-	if projectID == "" {
+	if flags.ProjectID == "" {
 		return errors.New("project ID is not specified")
 	}
-	credential, err = cred.New(ctx, c.authOpts)
+	credential, err = cred.New(ctx, false)
 	if err != nil {
 		return err
 	}
-	if c.Flags.NArg() == 0 {
+	if len(args) == 0 {
 		return fmt.Errorf("no digest: %w", flag.ErrHelp)
 	}
-	d, err := digest.Parse(c.Flags.Arg(0))
+	d, err := digest.Parse(args[0])
 	if err != nil {
 		return err
 	}
-	client, err := reapi.New(ctx, credential, *c.reopt)
+	client, err := reapi.New(ctx, credential)
 	if err != nil {
 		return err
 	}
 	defer client.Close()
 
 	var pmsg proto.Message
-	switch c.dataType {
+	switch dataType {
 	case "raw":
 	case "command":
 		pmsg = &rpb.Command{}
@@ -134,8 +88,8 @@ func (c *run) run(ctx context.Context) error {
 		pmsg = &rpb.Tree{}
 	case "dir-extract":
 		dir := "."
-		if c.Flags.NArg() > 1 {
-			dir = c.Flags.Arg(1)
+		if len(args) > 1 {
+			dir = args[1]
 		}
 		fmt.Printf("extract %s to %s\n", d, dir)
 		exporter := exporter.New(client)
@@ -145,10 +99,7 @@ func (c *run) run(ctx context.Context) error {
 		}
 		return nil
 	default:
-		var w strings.Builder
-		c.Flags.SetOutput(&w)
-		c.Flags.PrintDefaults()
-		return fmt.Errorf("unknown type %s\n%s\n%w", c.dataType, w.String(), flag.ErrHelp)
+		return fmt.Errorf("unknown type %s - supported types are raw, command, action, dir, tree, dir-extract", dataType)
 	}
 	b, err := client.Get(ctx, d, d.String())
 	if err != nil {

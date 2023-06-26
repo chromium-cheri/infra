@@ -160,8 +160,6 @@ func (p *progress) step(ctx context.Context, b *Builder, step *Step, s string) {
 		switch {
 		case experiments.Enabled("use-reproxy", ""):
 			remoteProgress = runProgress(b.reproxySema.NumWaits(), b.reproxySema.NumServs())
-		case b.rewrapSema.NumServs() > 0:
-			remoteProgress = runProgress(b.rewrapSema.NumWaits(), b.rewrapSema.NumServs())
 		default:
 			remoteProgress = runProgress(b.remoteSema.NumWaits(), b.remoteSema.NumServs())
 		}

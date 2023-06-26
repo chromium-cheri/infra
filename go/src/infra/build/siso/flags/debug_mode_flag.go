@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-package ninja
+package flags
 
 import (
 	"fmt"
@@ -10,16 +10,17 @@ import (
 	"strings"
 )
 
-// ninja compatible debug mode.
+// debugMode is a flag.Value that represents a set of debugging modes.
 type debugMode struct {
 	Stats       bool // print operation counts/timing info
 	Explain     bool // explain what caused a command to execute
-	Keepdepfile bool // don't delete depfiles after they're read by ninja
-	Keeprsp     bool // don't delete @response files on success
+	KeepDepFile bool // don't delete depfiles after they're read by ninja
+	KeepRsp     bool // don't delete @response files on success
 	List        bool // lists modes
 }
 
-func (m *debugMode) check() bool {
+// Check returns true if the user asked to print the list of modes.
+func (m *debugMode) Check() bool {
 	if m.List {
 		fmt.Fprint(os.Stderr, `debugging modes
   stats        not implemented: print operation counts/timing info
@@ -36,14 +37,13 @@ multiple modes can be enabled via -d FOO -d BAR
 	if m.Explain {
 		fmt.Fprintln(os.Stderr, "WARNING: `-d explain` is not implemented yet: b/288419130")
 	}
-	if m.Keepdepfile {
+	if m.KeepDepFile {
 		fmt.Fprintln(os.Stderr, "WARNING: `-d keepdepfile` is not implemented yet")
 	}
 	return false
-
 }
 
-// String returns mode flag value as comma separated values.
+// String returns a comma-separated list of modes.
 func (m *debugMode) String() string {
 	var modes []string
 	if m.Stats {
@@ -52,16 +52,16 @@ func (m *debugMode) String() string {
 	if m.Explain {
 		modes = append(modes, "explain")
 	}
-	if m.Keepdepfile {
+	if m.KeepDepFile {
 		modes = append(modes, "keepdepfile")
 	}
-	if m.Keeprsp {
+	if m.KeepRsp {
 		modes = append(modes, "keeprsp")
 	}
 	return strings.Join(modes, ",")
 }
 
-// Set sets flag value for each flag present.
+// Set sets the flag value for each flag present.
 func (m *debugMode) Set(v string) error {
 	for _, s := range strings.Split(v, ",") {
 		switch s {
@@ -70,9 +70,9 @@ func (m *debugMode) Set(v string) error {
 		case "explain":
 			m.Explain = true
 		case "keepdepfile":
-			m.Keepdepfile = true
+			m.KeepDepFile = true
 		case "keeprsp":
-			m.Keeprsp = true
+			m.KeepRsp = true
 		case "list":
 			m.List = true
 		default:
