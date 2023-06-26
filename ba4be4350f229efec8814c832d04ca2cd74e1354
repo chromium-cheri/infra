@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8fba9bcc_55a38d85",
+        "filename": "go/src/infra/appengine/test-resources/sql/update_file_metrics.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-06-26T23:29:32Z",
+      "side": 1,
+      "message": "ah. then yes. maybe add a comment that this is summing over all the files in a directory, which is why we\u0027re using sum?",
+      "parentUuid": "25b94d7d_c03cf28a",
+      "revId": "ba4be4350f229efec8814c832d04ca2cd74e1354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68965021_2dc7571d",
         "filename": "go/src/infra/appengine/test-resources/sql/update_test_metrics.sql",
         "patchSetId": 2
