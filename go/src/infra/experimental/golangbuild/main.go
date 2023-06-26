@@ -211,15 +211,20 @@ func run(ctx context.Context, args []string, st *build.State, inputs *golangbuil
 		}
 
 		// Test this specific subrepo.
+		// If testing any one nested module fails, keep going and report all the end.
 		modRoots, err := repoToModules(ctx, spec, cwd, repoDir)
 		if err != nil {
 			return err
 		}
+		var testErrors []error
 		for _, modRoot := range modRoots {
 			testCmd := spec.wrapTestCmd(spec.goCmd(ctx, modRoot, spec.goTestArgs("./...")...))
 			if err := runCommandAsStep(ctx, "go test -json [-short] [-race] ./...", testCmd, false); err != nil {
-				return err
+				testErrors = append(testErrors, err)
 			}
+		}
+		if len(testErrors) > 0 {
+			return multiError(testErrors)
 		}
 	}
 	return nil
@@ -460,4 +465,25 @@ func runCommandAsStep(ctx context.Context, stepName string, cmd *exec.Cmd, infra
 		return errors.Annotate(err, "Failed to run %q", stepName).Err()
 	}
 	return nil
+}
+
+// multiError is a concatenation of multiple errors.
+// There must be one or more errors, and all must be non-nil.
+type multiError []error
+
+// Error concatenates all error strings into a single string,
+// using a semicolon and space as a separator.
+func (m multiError) Error() string {
+	if len(m) == 1 {
+		return m[0].Error()
+	}
+
+	var b strings.Builder
+	for i, e := range m {
+		if i != 0 {
+			b.WriteString("; ")
+		}
+		b.WriteString(e.Error())
+	}
+	return b.String()
 }
