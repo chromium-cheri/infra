@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0adc1f81_4117d229",
+        "filename": "go/src/infra/appengine/test-resources/sql/update_file_metrics.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-06-26T22:46:07Z",
+      "side": 1,
+      "message": "Woops, that\u0027s a tab somehow. Removed",
+      "parentUuid": "4769475a_45d6c88c",
+      "revId": "ba4be4350f229efec8814c832d04ca2cd74e1354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2ce108c_68db62fe",
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "25b94d7d_c03cf28a",
+        "filename": "go/src/infra/appengine/test-resources/sql/update_file_metrics.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-06-26T22:46:07Z",
+      "side": 1,
+      "message": "This should be combining multiple files for a directory though so we would want the average runtime to be the summed runtime of the tests within that directory though right?",
+      "parentUuid": "c2ce108c_68db62fe",
+      "revId": "ba4be4350f229efec8814c832d04ca2cd74e1354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68965021_2dc7571d",
         "filename": "go/src/infra/appengine/test-resources/sql/update_test_metrics.sql",
         "patchSetId": 2
@@ -48,6 +84,24 @@
       "writtenOn": "2023-06-26T22:24:55Z",
       "side": 1,
       "message": "As I found out recently, it might make sense to actually use 1000 quantiles instead of 100. Apparently the # of quantiles also dictates the error: https://hevodata.com/learn/bigquery-quantiles/#5",
+      "revId": "ba4be4350f229efec8814c832d04ca2cd74e1354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f1f0981_f057b963",
+        "filename": "go/src/infra/appengine/test-resources/sql/update_test_metrics.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-06-26T22:46:07Z",
+      "side": 1,
+      "message": "Ah thank you for catching this!",
+      "parentUuid": "68965021_2dc7571d",
       "revId": "ba4be4350f229efec8814c832d04ca2cd74e1354",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
