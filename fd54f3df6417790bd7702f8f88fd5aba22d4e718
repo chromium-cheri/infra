@@ -1,5 +1,30 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d64b4337_0924d775",
+        "filename": "go/src/infra/tools/result_adapter/tast_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-06-27T03:14:13Z",
+      "side": 1,
+      "message": "It\u0027s strange that this check was popped up only when the CQ+2 was triggered by not CQ+1.\n\nHave to create a separate CL to fix the warning: https://crrev.com/c/4648573",
+      "parentUuid": "87522e2a_73c9aaa9",
+      "range": {
+        "startLine": 391,
+        "startChar": 0,
+        "endLine": 391,
+        "endChar": 0
+      },
+      "revId": "fd54f3df6417790bd7702f8f88fd5aba22d4e718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
