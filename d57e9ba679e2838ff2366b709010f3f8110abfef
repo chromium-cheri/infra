@@ -46,6 +46,30 @@
       },
       "revId": "d57e9ba679e2838ff2366b709010f3f8110abfef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cdf8ec7_d892ae51",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-06-27T06:08:37Z",
+      "side": 1,
+      "message": "IIUC, the input here is a labstation right? So hostname seems appropriate. While the output IIUC is DUT or scheduling_unit name that associated to the given labstation. Let me know if my understanding is wrong.",
+      "parentUuid": "e1f5cf4c_e44176ed",
+      "range": {
+        "startLine": 431,
+        "startChar": 18,
+        "endLine": 431,
+        "endChar": 26
+      },
+      "revId": "d57e9ba679e2838ff2366b709010f3f8110abfef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
