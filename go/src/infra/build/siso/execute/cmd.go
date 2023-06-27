@@ -53,6 +53,11 @@ type REProxyConfig struct {
 	ServerAddress          string            `json:"server_address,omitempty"`
 }
 
+// IsSet returns whether the REProxyConfig is set or not.
+func (c REProxyConfig) IsSet() bool {
+	return len(c.Labels) > 0
+}
+
 // Cmd includes all the information required to run a build command.
 type Cmd struct {
 	// ID is used as a unique identifier for this action in logs and tracing.
