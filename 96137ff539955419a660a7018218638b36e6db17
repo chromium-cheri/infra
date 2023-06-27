@@ -16,6 +16,57 @@
       "message": "@jkusuma@google.com Jason, any update on this CL?",
       "revId": "96137ff539955419a660a7018218638b36e6db17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d424a36_536b8574",
+        "filename": "go/src/infra/tools/result_adapter/gtest_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-06-27T00:57:18Z",
+      "side": 1,
+      "message": "nit: move the + \u003c 80 or omit it?",
+      "revId": "96137ff539955419a660a7018218638b36e6db17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20588d74_0f71b188",
+        "filename": "go/src/infra/tools/result_adapter/gtest_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-06-27T00:57:18Z",
+      "side": 1,
+      "message": "ditto here and below?",
+      "revId": "96137ff539955419a660a7018218638b36e6db17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3987d73e_9d257f5f",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-06-27T00:57:18Z",
+      "side": 1,
+      "message": "should it try to truncate the last error to maxErrorBytes and append it?",
+      "revId": "96137ff539955419a660a7018218638b36e6db17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
