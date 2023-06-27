@@ -22,6 +22,7 @@ interface TestMetricsData {
 }
 
 export enum MetricType {
+  UNKNOWN_METRIC = 'UNKOWN_METRIC',
   NUM_RUNS = 'NUM_RUNS',
   NUM_FAILURES = 'NUM_FAILURES',
   AVG_RUNTIME = 'AVG_RUNTIME',
@@ -43,7 +44,7 @@ export enum Period {
 
 export interface FetchTestMetricsResponse {
   tests: TestDateMetricData[],
-  last_page: boolean,
+  lastPage: boolean,
 }
 
 export enum SortType {

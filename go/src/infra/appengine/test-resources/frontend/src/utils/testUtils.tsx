@@ -5,32 +5,60 @@
 import { render } from '@testing-library/react';
 import { BrowserRouter } from 'react-router-dom';
 import { ReactElement } from 'react';
-import { MetricsContext, Api, Test, MetricsContextValue } from '../features/context/MetricsContext';
+import { MetricsContext, Api, Test, MetricsContextValue, States } from '../features/context/MetricsContext';
 
 export interface OptionalContext {
   tests?: Test[],
-  page?: number,
   lastPage?: boolean,
   api?: OptionalApi,
+  states?: States,
 }
 
 export interface OptionalApi {
-  // Page navigation
-  nextPage?: () => void,
-  prevPage?: () => void,
-  firstPage?: () => void,
+    // Page navigation
+    updatePage: (page: number) => void,
+    updateRowsPerPage: (rowsPerPage: number) => void,
+
+    // Filter related Apis
+    updateFilter: (filter: string) => void,
+    updateDate: (date: string) => void,
+    updatePeriod: (period: string) => void,
+    updateSort: (sort: string) => void,
+    updateAscending: (sort: string) => void,
 }
 
-const defaultApi : Api = {
-  nextPage: () => {
-    // do nothing.
+const defaultApi: Api = {
+  updatePage: () => {
+    // Do nothing
   },
-  prevPage: () => {
-    // do nothing.
+  updateRowsPerPage: () => {
+    // Do nothing
   },
-  firstPage: () => {
-    // do nothing.
+  updateFilter: () => {
+    // Do nothing
   },
+  updateDate: () => {
+    // Do nothing
+  },
+  updatePeriod: () => {
+    // Do nothing
+  },
+  updateSort: () => {
+    // Do nothing
+  },
+  updateAscending: () => {
+    // Do nothing
+  },
+};
+
+const defaultStates: States = {
+  page: 0,
+  rowsPerPage: 25,
+  filter: '',
+  date: '2023-05-30',
+  period: '0',
+  sort: '0',
+  ascending: 'true',
 };
 
 export function renderWithContext(
@@ -39,13 +67,25 @@ export function renderWithContext(
 ) {
   const ctx : MetricsContextValue = {
     tests: opts.tests || [],
-    page: opts.page || 0,
     lastPage: opts.lastPage || true,
     api: {
       // Page navigation
-      nextPage: opts.api?.nextPage || defaultApi.nextPage,
-      prevPage: opts.api?.prevPage || defaultApi.prevPage,
-      firstPage: opts.api?.firstPage || defaultApi.firstPage,
+      updatePage: opts.api?.updatePage || defaultApi.updatePage,
+      updateRowsPerPage: opts.api?.updateRowsPerPage || defaultApi.updateRowsPerPage,
+      updateFilter: opts.api?.updateFilter || defaultApi.updateFilter,
+      updateDate: opts.api?.updateDate || defaultApi.updateDate,
+      updatePeriod: opts.api?.updatePeriod || defaultApi.updatePeriod,
+      updateSort: opts.api?.updateSort || defaultApi.updateSort,
+      updateAscending: opts.api?.updateAscending || defaultApi.updateAscending,
+    },
+    states: {
+      page: opts.states?.page || defaultStates.page,
+      rowsPerPage: opts.states?.rowsPerPage || defaultStates.rowsPerPage,
+      filter: opts.states?.filter || defaultStates.filter,
+      date: opts.states?.date || defaultStates.date,
+      period: opts.states?.period || defaultStates.period,
+      sort: opts.states?.sort || defaultStates.sort,
+      ascending: opts.states?.ascending || defaultStates.ascending,
     },
   };
   render(

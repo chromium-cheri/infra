@@ -25,33 +25,70 @@ export interface TestVariant {
 
 export interface MetricsContextValue {
   tests: Test[],
-  page: number,
   lastPage: boolean,
-  api: Api
+  api: Api,
+  states: States,
+}
+
+// rename to params
+export interface States {
+  page: number,
+  rowsPerPage: number,
+  filter: string,
+  date: string,
+  period: string,
+  sort: string,
+  ascending: string,
 }
 
 export interface Api {
   // Page navigation
-  nextPage: () => void,
-  prevPage: () => void,
-  firstPage: () => void,
+  updatePage: (page: number) => void,
+  updateRowsPerPage: (rowsPerPage: number) => void,
+
+  // Filter related Apis
+  updateFilter: (filter: string) => void,
+  updateDate: (date: string) => void,
+  updatePeriod: (period: string) => void,
+  updateSort: (sort: string) => void,
+  updateAscending: (ascending: string) => void,
 }
 
 export const MetricsContext = createContext<MetricsContextValue>(
     {
       tests: [],
       lastPage: true,
-      page: 0,
       api: {
-        nextPage: () => {
+        updatePage: () => {
           // Do nothing
         },
-        prevPage: () => {
+        updateRowsPerPage: () => {
           // Do nothing
         },
-        firstPage: () => {
+        updateFilter: () => {
           // Do nothing
         },
+        updateDate: () => {
+          // Do nothing
+        },
+        updatePeriod: () => {
+          // Do nothing
+        },
+        updateSort: () => {
+          // Do nothing
+        },
+        updateAscending: () => {
+          // Do nothing
+        },
+      },
+      states: {
+        page: 0,
+        rowsPerPage: 0,
+        filter: '',
+        date: '',
+        period: '0',
+        sort: '0',
+        ascending: 'true',
       },
     },
 );
@@ -119,6 +156,12 @@ export const MetricsContextProvider = ({ children } : MetricsContextProviderProp
   const [tests, setTests] = useState<Test[]>([]);
   const [lastPage, setLastPage] = useState(false);
   let [page, setPage] = useState(0);
+  let [rowsPerPage, setRowsPerPage] = useState(25);
+  let [filter, setFilter] = useState('');
+  let [date, setDate] = useState('2023-05-30');
+  let [period, setPeriod] = useState('0');
+  let [sort, setSort] = useState('0');
+  let [ascending, setAscending] = useState('true');
 
   useEffect(() => {
     // Initialize MetricContextValue on mount
@@ -130,8 +173,8 @@ export const MetricsContextProvider = ({ children } : MetricsContextProviderProp
   function fetchTestMetricsHelper() {
     return fetchTestMetrics({
       'component': 'Blink',
-      'period': Period.DAY,
-      'dates': ['2023-05-30'],
+      'period': Number(period) as Period,
+      'dates': [date],
       'metrics': [
         MetricType.NUM_RUNS,
         MetricType.AVG_RUNTIME,
@@ -139,61 +182,82 @@ export const MetricsContextProvider = ({ children } : MetricsContextProviderProp
         MetricType.NUM_FAILURES,
         // MetricType.AVG_CORES,
       ],
-      'page_offset': page * 25,
-      'page_size': 25,
-      'sort': { metric: SortType.SORT_NAME, ascending: true },
+      'filter': filter,
+      'page_offset': page * rowsPerPage,
+      'page_size': rowsPerPage,
+      'sort': { metric: Number(sort) as SortType, ascending: ascending == 'true' },
     }).then((resp) => {
       const tests: Test[] = [];
       // Populate Test
-      for (const testDateMetricData of resp.tests) {
-        const metrics = testDateMetricData.metrics;
-        const testVariants: TestVariant[] = [];
-        // Construct variants
-        for (const testVariant of testDateMetricData.variants) {
-          testVariants.push({
-            suite: testVariant.suite,
-            builder: testVariant.builder,
-            metrics: createMetricsMap(testVariant.metrics),
-          });
+      if (resp.tests !== undefined) {
+        for (const testDateMetricData of resp.tests) {
+          const metrics = testDateMetricData.metrics;
+          const testVariants: TestVariant[] = [];
+          // Construct variants
+          for (const testVariant of testDateMetricData.variants) {
+            testVariants.push({
+              suite: testVariant.suite,
+              builder: testVariant.builder,
+              metrics: createMetricsMap(testVariant.metrics),
+            });
+          }
+          const newTest: Test = {
+            testId: testDateMetricData.testId,
+            testName: testDateMetricData.testName,
+            fileName: testDateMetricData.fileName,
+            metrics: createMetricsMap(metrics),
+            variants: testVariants,
+          };
+          tests.push(newTest);
         }
-        const newTest: Test = {
-          testId: testDateMetricData.testId,
-          testName: testDateMetricData.testName,
-          fileName: testDateMetricData.fileName,
-          metrics: createMetricsMap(metrics),
-          variants: testVariants,
-        };
-        tests.push(newTest);
       }
       setTests(tests);
-      setLastPage(resp.last_page);
+      setLastPage(resp.lastPage);
     }).catch((error) => {
       throw error;
     });
   }
 
   const api: Api = {
-    nextPage: () => {
-      page++;
-      setPage(page);
+    updatePage: (newPage) => {
+      page = newPage;
+      setPage(newPage);
       fetchTestMetricsHelper();
     },
-    prevPage: () => {
-      if (page > 0) {
-        page--;
-        setPage(page);
-        fetchTestMetricsHelper();
-      }
+    updateRowsPerPage: (newRowsPerPage) => {
+      rowsPerPage = newRowsPerPage;
+      setRowsPerPage(rowsPerPage);
+      fetchTestMetricsHelper();
     },
-    firstPage: () => {
-      page = 0;
-      setPage(0);
+    updateFilter: (newFilter) => {
+      filter = newFilter;
+      setFilter(filter);
+      fetchTestMetricsHelper();
+    },
+    updateDate: (newDate) => {
+      date = newDate;
+      setDate(date);
+      fetchTestMetricsHelper();
+    },
+    updatePeriod: (newPeriod) => {
+      period = newPeriod;
+      setPeriod(period);
+      fetchTestMetricsHelper();
+    },
+    updateSort: (newSort) => {
+      sort = newSort;
+      setSort(sort);
+      fetchTestMetricsHelper();
+    },
+    updateAscending: (newAscending) => {
+      ascending = newAscending;
+      setAscending(newAscending);
       fetchTestMetricsHelper();
     },
   };
 
   return (
-    <MetricsContext.Provider value={{ tests, page, lastPage, api }}>
+    <MetricsContext.Provider value={{ tests, lastPage, api, states: { page, rowsPerPage, filter, date, period, sort, ascending } }}>
       { children }
     </MetricsContext.Provider>
   );
