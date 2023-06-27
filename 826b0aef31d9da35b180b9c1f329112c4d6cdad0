@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55ed9bb4_436a45e6",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-27T01:39:39Z",
+      "side": 1,
+      "message": "I\u0027d like to leave this, because I initially thought that we want to have #ifndef check for once include, but this makes it hard to implement the idea.",
+      "parentUuid": "42251e53_fa24dd9d",
+      "range": {
+        "startLine": 247,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 6
+      },
+      "revId": "826b0aef31d9da35b180b9c1f329112c4d6cdad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6fa52db_857c689d",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6b210c1_be226968",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-27T01:39:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6fa52db_857c689d",
+      "range": {
+        "startLine": 256,
+        "startChar": 0,
+        "endLine": 263,
+        "endChar": 6
+      },
+      "revId": "826b0aef31d9da35b180b9c1f329112c4d6cdad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c08b59f_fd7c2e8f",
@@ -60,6 +108,24 @@
       "writtenOn": "2023-06-27T01:33:48Z",
       "side": 1,
       "message": "This can be empty file?",
+      "revId": "826b0aef31d9da35b180b9c1f329112c4d6cdad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38d8f302_a2e3ec07",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-27T01:39:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c08b59f_fd7c2e8f",
       "revId": "826b0aef31d9da35b180b9c1f329112c4d6cdad0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
