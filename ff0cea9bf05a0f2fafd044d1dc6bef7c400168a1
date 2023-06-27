@@ -52,6 +52,24 @@
       "parentUuid": "9ac55520_bf70d5bd",
       "revId": "ff0cea9bf05a0f2fafd044d1dc6bef7c400168a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39602b69_7270c7db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-27T00:14:07Z",
+      "side": 1,
+      "message": "All our (infra\u0027s) pinned tool needs to be updated, not only cpython38.",
+      "parentUuid": "9ac55520_bf70d5bd",
+      "revId": "ff0cea9bf05a0f2fafd044d1dc6bef7c400168a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
