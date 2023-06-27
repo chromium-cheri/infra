@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ab9ddde_83954cf1",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-27T01:33:48Z",
+      "side": 1,
+      "message": "`#include VMA_CONFIGURATION_USER_INCLUDES_H` part can be different test?\nThat is not self include nor include in comment?",
+      "parentUuid": "00b2d68c_6972c04f",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 6
+      },
+      "revId": "6d08284a24fcb5dbc981cd2ebeb80674f573c06d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a42dc65e_ca418d81",
         "filename": "go/src/infra/build/siso/scandeps/scandeps_test.go",
         "patchSetId": 4
@@ -79,6 +103,24 @@
       "side": 1,
       "message": "yes",
       "parentUuid": "a42dc65e_ca418d81",
+      "revId": "6d08284a24fcb5dbc981cd2ebeb80674f573c06d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5112f99_cea97da6",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-27T01:33:48Z",
+      "side": 1,
+      "message": "Including vk_mem_alloc.h from apps.cc is not sufficient?",
+      "parentUuid": "f07911f1_624e5e07",
       "revId": "6d08284a24fcb5dbc981cd2ebeb80674f573c06d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

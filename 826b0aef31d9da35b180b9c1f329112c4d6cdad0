@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42251e53_fa24dd9d",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-27T01:33:48Z",
+      "side": 1,
+      "message": "This is necessary in this test?",
+      "range": {
+        "startLine": 247,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 6
+      },
+      "revId": "826b0aef31d9da35b180b9c1f329112c4d6cdad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6fa52db_857c689d",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-27T01:33:48Z",
+      "side": 1,
+      "message": "This can be empty file?",
+      "range": {
+        "startLine": 256,
+        "startChar": 0,
+        "endLine": 263,
+        "endChar": 6
+      },
+      "revId": "826b0aef31d9da35b180b9c1f329112c4d6cdad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c08b59f_fd7c2e8f",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-27T01:33:48Z",
+      "side": 1,
+      "message": "This can be empty file?",
+      "revId": "826b0aef31d9da35b180b9c1f329112c4d6cdad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
