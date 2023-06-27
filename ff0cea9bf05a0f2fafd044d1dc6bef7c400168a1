@@ -16,6 +16,24 @@
       "message": "This will be a breaking change for anyone using pinned versions as the epoch is now expected to be present in the version string. Have you checked in chromium/src and fuchsia for any affected packages, as well as infra?",
       "revId": "ff0cea9bf05a0f2fafd044d1dc6bef7c400168a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ac55520_bf70d5bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-27T00:11:41Z",
+      "side": 1,
+      "message": "https://source.chromium.org/search?q\u003d@%20file:3pp.pb also internal code search. Fuchsia\u0027s 3pp repo (https://fuchsia.googlesource.com/infra/3pp/) doesn\u0027t seem to be covererd by code search so I did a manual check. Only unpinned tools are used in their `bazel_workspacelogparser` and `remote-apis-sdks`.",
+      "parentUuid": "3357bb11_a179a0f8",
+      "revId": "ff0cea9bf05a0f2fafd044d1dc6bef7c400168a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
