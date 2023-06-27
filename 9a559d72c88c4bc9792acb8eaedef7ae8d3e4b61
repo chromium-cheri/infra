@@ -16,6 +16,24 @@
       "message": "Doc string still needs to be updated here.\n`GetDUTsForLabstation gets the DUTs associated with a labstation`",
       "revId": "9a559d72c88c4bc9792acb8eaedef7ae8d3e4b61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df9157fd_80299844",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/inventory.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-06-27T20:50:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b589fa6_6b3b94f2",
+      "revId": "9a559d72c88c4bc9792acb8eaedef7ae8d3e4b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
