@@ -22,6 +22,30 @@
       },
       "revId": "6d08284a24fcb5dbc981cd2ebeb80674f573c06d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f880ef3b_1c088728",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-27T01:04:49Z",
+      "side": 1,
+      "message": "I don\u0027t think so.\ninput list will be sorted when constructing merkletree, so no need to sort here.\nthe more sort, the more work needed for cpu per step.",
+      "parentUuid": "32558be0_a5aef24c",
+      "range": {
+        "startLine": 228,
+        "startChar": 40,
+        "endLine": 228,
+        "endChar": 50
+      },
+      "revId": "6d08284a24fcb5dbc981cd2ebeb80674f573c06d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
