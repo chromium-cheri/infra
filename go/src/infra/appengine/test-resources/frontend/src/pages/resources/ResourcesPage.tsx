@@ -4,11 +4,15 @@
 
 import ResourcesTable from '../../features/resources/ResourcesTable';
 import { MetricsContextProvider } from '../../features/context/MetricsContext';
+import ResourcesToolbar from '../../features/resources/ResourcesToolbar';
+import ResourcesParamControls from '../../features/resources/ResourcesParamControl';
 
 function ResourcesPage() {
   return (
     <MetricsContextProvider>
+      <ResourcesToolbar/>
       <ResourcesTable/>
+      <ResourcesParamControls/>
     </MetricsContextProvider>
   );
 }
