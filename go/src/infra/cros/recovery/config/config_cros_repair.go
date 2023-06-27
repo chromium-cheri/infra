@@ -14,6 +14,7 @@ func crosRepairPlan() *Plan {
 			"Set state: repair_failed",
 			"Collect logs and crashinfo",
 			"Device is pingable",
+			"Install OS in recovery mode by booting from servo USB-drive (flex)",
 			"Device is SSHable",
 			"Collect logs and crashinfo",
 			"Read bootId",
@@ -141,6 +142,8 @@ func crosRepairActions() map[string]*Action {
 				"Trigger kernel panic to reset the whole board and try ssh to DUT",
 				"Restore AC detection by EC console and wait for ping",
 				"Install OS in recovery mode by booting from servo USB-drive",
+				// Possible place wheer we can aply it.
+				"Install OS in recovery mode by booting from servo USB-drive (flex)",
 				"Update FW from fw-image by servo and wait for boot",
 				"Install OS in recovery mode by booting from servo USB-drive (special pools)",
 				"Install OS in DEV mode by USB-drive",
@@ -1852,11 +1855,21 @@ func crosRepairActions() map[string]*Action {
 		},
 		"Is not Flex device": {
 			Docs: []string{
-				"Verify that device is belong Reven models",
+				"Verify that device is not Reven board",
 			},
 			ExecExtraArgs: []string{
 				"string_values:aurora,reven",
 				"invert_result:true",
+			},
+			ExecName: "dut_check_board",
+		},
+		"Is Flex device": {
+			Docs: []string{
+				"Verify that device is Reven board",
+			},
+			ExecExtraArgs: []string{
+				"string_values:reven",
+				"invert_result:false",
 			},
 			ExecName: "dut_check_board",
 		},
@@ -2161,6 +2174,7 @@ func crosRepairActions() map[string]*Action {
 				"DUT will be booted in recovery mode.",
 			},
 			Conditions: []string{
+				"Is not Flex device",
 				"Is servod running",
 				"Is servo USB key detected",
 			},
@@ -2174,6 +2188,63 @@ func crosRepairActions() map[string]*Action {
 			ExecName:   "sample_pass",
 			RunControl: RunControl_ALWAYS_RUN,
 		},
+		"Install OS in recovery mode by booting from servo USB-drive (flex)": {
+			Docs: []string{
+				"The action design only for Flex devices.",
+				"This action installs the test image on DUT utilizing the features of servo.",
+				"When DUT sees USB-key it will always try to boot from it.",
+			},
+			Conditions: []string{
+				"Is Flex device",
+				"Is servod running",
+				"Is servo USB key detected",
+			},
+			Dependencies: []string{
+				"Servo USB-Key needs to be reflashed",
+				"Download stable version OS image to servo usbkey if necessary (allow fail)",
+				"Direct USB-key to DUT",
+				"Cold reset DUT by servo",
+				"Sleep 10 seconds",
+				"Wait to be SSHable (normal boot)",
+				"Run chromeos-install for Flex",
+				// "Run install after boot from USB-drive",
+				"Simple reboot",
+				"Direct USB-key to Servo-host",
+				"Wait to be SSHable (normal boot)",
+			},
+			ExecName:   "sample_pass",
+			RunControl: RunControl_ALWAYS_RUN,
+		},
+		"Direct USB-key to DUT": {
+			Docs: []string{
+				"Switch servo's USB-key to point to DUT.",
+			},
+			Dependencies: []string{
+				"Is servod running",
+			},
+			ExecName: "servo_set",
+			ExecExtraArgs: []string{
+				"command:image_usbkey_direction",
+				"string_value:dut_sees_usbkey",
+			},
+			RunControl:  RunControl_ALWAYS_RUN,
+			ExecTimeout: &durationpb.Duration{Seconds: 30},
+		},
+		"Direct USB-key to Servo-host": {
+			Docs: []string{
+				"Switch servo's USB-key to point to servo-host.",
+			},
+			Dependencies: []string{
+				"Is servod running",
+			},
+			ExecName: "servo_set",
+			ExecExtraArgs: []string{
+				"command:image_usbkey_direction",
+				"string_value:servo_sees_usbkey",
+			},
+			RunControl:  RunControl_ALWAYS_RUN,
+			ExecTimeout: &durationpb.Duration{Seconds: 30},
+		},
 		"Install OS in recovery mode by booting from servo USB-drive (special pools)": {
 			Docs: []string{
 				"This action installs the test image on DUT utilizing the features of servo.",
@@ -2181,6 +2252,7 @@ func crosRepairActions() map[string]*Action {
 				"in special pools only.",
 			},
 			Conditions: []string{
+				"Is not Flex device",
 				"Pools allowed to stay in DEV mode",
 				"Recovery version has OS image path",
 				"Is servod running",
@@ -2408,6 +2480,22 @@ func crosRepairActions() map[string]*Action {
 				"background:true",
 			},
 			RunControl: RunControl_ALWAYS_RUN,
+		},
+		"Run chromeos-install for Flex": {
+			Docs: []string{
+				"Run chromeos-install on the DUT with predefined destination.",
+			},
+			Dependencies: []string{
+				"Device is SSHable",
+			},
+			ExecName: "cros_run_command",
+			ExecExtraArgs: []string{
+				"host:dut",
+				"command:chromeos-install –dst /dev/nvme0n1",
+				"background:false",
+			},
+			ExecTimeout: &durationpb.Duration{Seconds: 720},
+			RunControl:  RunControl_ALWAYS_RUN,
 		},
 		"Set default boot as disk": {
 			Docs: []string{
@@ -3218,6 +3306,19 @@ func crosRepairActions() map[string]*Action {
 			AllowFailAfterRecovery: true,
 			MetricsConfig:          &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
+		"Sleep 15 seconds": {
+			ExecName: "sample_sleep",
+			ExecExtraArgs: []string{
+				"sleep:15",
+			},
+			ExecTimeout:            &durationpb.Duration{Seconds: 11},
+			RunControl:             RunControl_ALWAYS_RUN,
+			AllowFailAfterRecovery: true,
+			MetricsConfig:          &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
+		},
+		// This action is intended to be served as an temporary solution for b/255617349,
+		// and it should not to be added as part of formal auto-repair task.
+		// TODO(xianuowang@) remove this action once a permanent solution is in place.
 		"Disable software write protection via servo": {
 			Docs: []string{
 				"Disable software write protection(for flash firmware) via servo.",
