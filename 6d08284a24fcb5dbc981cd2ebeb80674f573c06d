@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "64fa74b8_8b551c6b",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-27T01:16:53Z",
+      "side": 1,
+      "message": "Which part of this comment caused the bug?",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 6
+      },
+      "revId": "6d08284a24fcb5dbc981cd2ebeb80674f573c06d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a42dc65e_ca418d81",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-27T01:16:53Z",
+      "side": 1,
+      "message": "Is this file necessary to trigger the bug without this CL?",
+      "revId": "6d08284a24fcb5dbc981cd2ebeb80674f573c06d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "32558be0_a5aef24c",
         "filename": "go/src/infra/build/siso/scandeps/scandeps_test.go",
         "patchSetId": 4
@@ -44,6 +84,23 @@
         "endLine": 228,
         "endChar": 50
       },
+      "revId": "6d08284a24fcb5dbc981cd2ebeb80674f573c06d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee852c4d_55c67990",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-27T01:16:53Z",
+      "side": 1,
+      "message": "Can you shrink test case more?",
       "revId": "6d08284a24fcb5dbc981cd2ebeb80674f573c06d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
