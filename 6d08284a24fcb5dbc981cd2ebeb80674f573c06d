@@ -167,6 +167,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82c1d0e0_5a1ac7ef",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-27T01:59:41Z",
+      "side": 1,
+      "message": "fyi\nwithout fix in this CL, this test fail like this\n\ngo test ./scandeps                                    \n--- FAIL: TestScanDeps_SelfIncludeInCommentAndMacroInclude (5.00s)\n    scandeps_test.go:192: scandeps()\u003d[], too slow scandeps: dirs:2 ds:79956 i:79956 n:79955 732.706µs 5.000003992s; want nil err\n    scandeps_test.go:203: scandeps diff -want +got:\n          []string(\n        -       {\n        -               \"apps\", \"apps/apps.cc\",\n        -               \"third_party/vulkan-deps/vulkan-validation-layers/src/layers/external\",\n        -               \"third_party/vulkan-deps/vulkan-validation-layers/src/layers/external/vma\",\n        -               \"third_party/vulkan-deps/vulkan-validation-layers/src/layers/external/vma/vk_mem_alloc.h\",\n        -       },\n        +       nil,\n          )\nFAIL\nFAIL    infra/build/siso/scandeps       5.086s\nFAIL",
+      "parentUuid": "c257fa0e_5b6d7462",
+      "revId": "6d08284a24fcb5dbc981cd2ebeb80674f573c06d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32558be0_a5aef24c",
