@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f813a771_78d17ecb",
+        "filename": "appengine/findit/handlers/code_coverage/process_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1552562
+      },
+      "writtenOn": "2023-06-27T09:58:18Z",
+      "side": 1,
+      "message": "Addressed.",
+      "parentUuid": "0dea5add_b6d86fc3",
+      "range": {
+        "startLine": 976,
+        "startChar": 6,
+        "endLine": 976,
+        "endChar": 53
+      },
+      "revId": "aae6e0c76ebcb378a0ad3c9f517bc59fc3630ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "168cf1e6_0dd456e3",
@@ -85,6 +109,30 @@
       "writtenOn": "2023-06-26T20:48:33Z",
       "side": 1,
       "message": "This check is not needed. Set build.input_gitiles_commit \u003d  build.output.gitiles_commit, and combined with the comment below about assert statement, this check would be handled implicitly by assert",
+      "range": {
+        "startLine": 980,
+        "startChar": 8,
+        "endLine": 980,
+        "endChar": 71
+      },
+      "revId": "aae6e0c76ebcb378a0ad3c9f517bc59fc3630ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ca8b117_41a83d9c",
+        "filename": "appengine/findit/handlers/code_coverage/process_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1552562
+      },
+      "writtenOn": "2023-06-27T09:58:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "168cf1e6_0dd456e3",
       "range": {
         "startLine": 980,
         "startChar": 8,
@@ -142,6 +190,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a01be57a_4d99a6af",
+        "filename": "appengine/findit/handlers/code_coverage/process_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1552562
+      },
+      "writtenOn": "2023-06-27T09:58:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aac1f092_c91595ec",
+      "range": {
+        "startLine": 982,
+        "startChar": 0,
+        "endLine": 983,
+        "endChar": 69
+      },
+      "revId": "aae6e0c76ebcb378a0ad3c9f517bc59fc3630ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22be2dc5_bfdabc4e",
@@ -155,6 +227,30 @@
       "writtenOn": "2023-06-26T20:48:33Z",
       "side": 1,
       "message": "_SetGitilesCommitFromOutputProperty() is modifying build.input.gitiles_commit. Therefore this function should also be checking for build.input.gitiles_commit\n\n\nGet rid of use_gitiles_commit, and modify and check for build.input.gitiles_commit directly",
+      "range": {
+        "startLine": 985,
+        "startChar": 44,
+        "endLine": 985,
+        "endChar": 62
+      },
+      "revId": "aae6e0c76ebcb378a0ad3c9f517bc59fc3630ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e4885c2_aa005de2",
+        "filename": "appengine/findit/handlers/code_coverage/process_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 1552562
+      },
+      "writtenOn": "2023-06-27T09:58:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22be2dc5_bfdabc4e",
       "range": {
         "startLine": 985,
         "startChar": 44,
