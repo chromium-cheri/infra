@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e40e8a7_33aba647",
+        "filename": "go/src/infra/build/siso/build/mtimecheck.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-27T07:59:05Z",
+      "side": 1,
+      "message": "Is there any missing case?\nNinja has more patterns. http://screen/BPXKLmBUurkw3F6\n\nIf so, please leave TODO.",
+      "revId": "f70ced7116fbd66670e73edadd95ad36d74c5c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
