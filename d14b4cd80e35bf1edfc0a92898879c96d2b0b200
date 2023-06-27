@@ -16,6 +16,24 @@
       "message": "Consider adjusting parse_name_version_with_epoch in api.py to just call this (maybe rename that function to parse_external_package), and then do the platform substitution.",
       "revId": "d14b4cd80e35bf1edfc0a92898879c96d2b0b200",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "903f2bff_bfed947e",
+        "filename": "recipes/recipe_modules/support_3pp/resolved_spec.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-27T04:08:05Z",
+      "side": 1,
+      "message": "Thanks. Didn\u0027t notice that :)",
+      "parentUuid": "c9ff40f2_eea1e21c",
+      "revId": "d14b4cd80e35bf1edfc0a92898879c96d2b0b200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
