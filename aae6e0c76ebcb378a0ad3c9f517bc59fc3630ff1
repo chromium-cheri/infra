@@ -120,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aac1f092_c91595ec",
+        "filename": "appengine/findit/handlers/code_coverage/process_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1552562
+      },
+      "writtenOn": "2023-06-27T09:38:05Z",
+      "side": 1,
+      "message": "This was an attempt to preserve existing logic - at the moment, we\u0027re setting gitiles_commit from the override properties even if there\u0027s no flag, but the input info is missing.\n\nSee line 975 of the current version.\n\nIf you\u0027re saying we no longer need or want it to be the case, I fully agree the version proposed by you looks much cleaner. Will address.",
+      "parentUuid": "2f79c2ec_e776ae2b",
+      "range": {
+        "startLine": 982,
+        "startChar": 0,
+        "endLine": 983,
+        "endChar": 69
+      },
+      "revId": "aae6e0c76ebcb378a0ad3c9f517bc59fc3630ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "22be2dc5_bfdabc4e",
         "filename": "appengine/findit/handlers/code_coverage/process_coverage.py",
         "patchSetId": 1
