@@ -157,8 +157,9 @@ func (p *progress) step(ctx context.Context, b *Builder, step *Step, s string) {
 
 		localProgress := runProgress(b.localSema.NumWaits(), b.localSema.NumServs())
 		var remoteProgress string
+		// TODO(b/273407069): Can there be a mix of rewrapper and reproxy executions?
 		switch {
-		case experiments.Enabled("use-reproxy", ""):
+		case step.def.REProxyConfig().IsSet():
 			remoteProgress = runProgress(b.reproxySema.NumWaits(), b.reproxySema.NumServs())
 		case b.rewrapSema.NumServs() > 0:
 			remoteProgress = runProgress(b.rewrapSema.NumWaits(), b.rewrapSema.NumServs())
