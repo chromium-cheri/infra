@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cbc56bd_e25a9d47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-27T05:55:44Z",
+      "side": 1,
+      "message": "Go 1.17 is EOL and we shouldn\u0027t need it anymore after https://chromium-review.googlesource.com/c/infra/infra/+/3963576",
+      "revId": "5bd04fbe246e1da61685f1a8853502b34d2d4926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
