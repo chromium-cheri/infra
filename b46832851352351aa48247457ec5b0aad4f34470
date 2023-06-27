@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "411777db_5af9c5ae",
+        "filename": "go/src/infra/build/siso/build/run_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-27T05:55:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84396c49_a5fcb651",
+      "range": {
+        "startLine": 76,
+        "startChar": 31,
+        "endLine": 76,
+        "endChar": 68
+      },
+      "revId": "b46832851352351aa48247457ec5b0aad4f34470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d08c6a1e_e9085c17",
@@ -91,6 +115,24 @@
       "side": 1,
       "message": "zero is error prone due to risk of drifting out of sync with the struct\n\nprefer pointer?",
       "parentUuid": "56927607_59391041",
+      "revId": "b46832851352351aa48247457ec5b0aad4f34470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "144f35cc_5b5781c1",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-27T05:55:53Z",
+      "side": 1,
+      "message": "Changed REProxyConfig to pointer.",
+      "parentUuid": "43816dce_a0306766",
       "revId": "b46832851352351aa48247457ec5b0aad4f34470",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
