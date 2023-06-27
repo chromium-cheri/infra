@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47393705_0b222c21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-06-27T02:33:09Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ad6593d8_117594a8",
+      "revId": "96137ff539955419a660a7018218638b36e6db17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d424a36_536b8574",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "662d8b64_0106e7ce",
+        "filename": "go/src/infra/tools/result_adapter/gtest_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-06-27T02:33:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d424a36_536b8574",
+      "revId": "96137ff539955419a660a7018218638b36e6db17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20588d74_0f71b188",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-06-27T00:57:18Z",
       "side": 1,
       "message": "ditto here and below?",
+      "revId": "96137ff539955419a660a7018218638b36e6db17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa12a01f_ca232559",
+        "filename": "go/src/infra/tools/result_adapter/gtest_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-06-27T02:33:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20588d74_0f71b188",
       "revId": "96137ff539955419a660a7018218638b36e6db17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -83,6 +137,24 @@
       "side": 1,
       "message": "Having error entries which are inconsistently truncated (i.e. to lengths other than 1024) would affect our ability to cluster them in future, as they will not match other failures of a longer length.",
       "parentUuid": "3987d73e_9d257f5f",
+      "revId": "96137ff539955419a660a7018218638b36e6db17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "673b78e7_b036fc38",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-06-27T02:33:09Z",
+      "side": 1,
+      "message": "As discussed before, it would be very rare to hit the max length limitation. We could revisit this again later if it needs to be expanded or adjusted.",
+      "parentUuid": "eba17b43_64f9379c",
       "revId": "96137ff539955419a660a7018218638b36e6db17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
