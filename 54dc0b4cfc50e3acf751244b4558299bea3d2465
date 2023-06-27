@@ -16,6 +16,24 @@
       "message": "I prefer to drop existing usage of -w as far as possible.",
       "revId": "54dc0b4cfc50e3acf751244b4558299bea3d2465",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96543a21_f06bf8da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-27T07:05:35Z",
+      "side": 1,
+      "message": "I agree. This avoids for Siso to fail for unknown -w argument.",
+      "parentUuid": "12c25cbf_6e8c355d",
+      "revId": "54dc0b4cfc50e3acf751244b4558299bea3d2465",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
