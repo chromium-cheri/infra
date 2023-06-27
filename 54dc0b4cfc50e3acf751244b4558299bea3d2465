@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "562d7625_bc819d87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-27T07:28:44Z",
+      "side": 1,
+      "message": "I basically agree with you that we probably don\u0027t need to support -w.\n\nHowever, as Philipp shared thoughts, our priority is to integrate Siso and achieve speedup ASAP. \nWe shouldn\u0027t spend time on discussing which feature to support or not, cleanup, refactoring etc.",
+      "parentUuid": "4b61a016_8e89a631",
+      "revId": "54dc0b4cfc50e3acf751244b4558299bea3d2465",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "46b1025b_00ff18ab",
         "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
         "patchSetId": 2
@@ -103,6 +121,24 @@
       "writtenOn": "2023-06-27T07:15:36Z",
       "side": 1,
       "message": "bug id?\n\nalso in flag help",
+      "revId": "54dc0b4cfc50e3acf751244b4558299bea3d2465",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84312643_1b4b5a5e",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-27T07:28:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46b1025b_00ff18ab",
       "revId": "54dc0b4cfc50e3acf751244b4558299bea3d2465",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +156,24 @@
       "writtenOn": "2023-06-27T07:15:36Z",
       "side": 1,
       "message": "drop (use `-w list`..) ?",
+      "revId": "54dc0b4cfc50e3acf751244b4558299bea3d2465",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "359ae478_0877ba61",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-27T07:28:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11c90ad0_b1324006",
       "revId": "54dc0b4cfc50e3acf751244b4558299bea3d2465",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
