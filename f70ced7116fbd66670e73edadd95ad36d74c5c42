@@ -16,6 +16,24 @@
       "message": "Is there any missing case?\nNinja has more patterns. http://screen/BPXKLmBUurkw3F6\n\nIf so, please leave TODO.",
       "revId": "f70ced7116fbd66670e73edadd95ad36d74c5c42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7c6123b_d1aa153c",
+        "filename": "go/src/infra/build/siso/build/mtimecheck.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-27T08:13:30Z",
+      "side": 1,
+      "message": "I think it covers all cases, but somehow different ways from ninja.\n\nmaybe, leave TODO.",
+      "parentUuid": "4e40e8a7_33aba647",
+      "revId": "f70ced7116fbd66670e73edadd95ad36d74c5c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
