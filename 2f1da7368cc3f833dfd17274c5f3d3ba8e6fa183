@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c48fb513_c3065849",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/containers/templated_container.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2023-06-27T17:07:38Z",
+      "side": 1,
+      "message": "is this intended to be set with nothing under it?",
+      "range": {
+        "startLine": 75,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 28
+      },
+      "revId": "2f1da7368cc3f833dfd17274c5f3d3ba8e6fa183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
