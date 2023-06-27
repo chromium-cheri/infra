@@ -83,7 +83,7 @@ describe('<MetricsContext />', () => {
           ],
         },
       ],
-      last_page: true,
+      lastPage: true,
     });
     await act(async () => {
       render(
