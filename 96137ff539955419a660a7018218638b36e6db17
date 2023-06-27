@@ -67,6 +67,24 @@
       "message": "should it try to truncate the last error to maxErrorBytes and append it?",
       "revId": "96137ff539955419a660a7018218638b36e6db17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eba17b43_64f9379c",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-27T01:07:32Z",
+      "side": 1,
+      "message": "Having error entries which are inconsistently truncated (i.e. to lengths other than 1024) would affect our ability to cluster them in future, as they will not match other failures of a longer length.",
+      "parentUuid": "3987d73e_9d257f5f",
+      "revId": "96137ff539955419a660a7018218638b36e6db17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
