@@ -69,6 +69,24 @@
       "parentUuid": "38d709aa_e48549f4",
       "revId": "ba42e5c807f115a13782e8672fbe18fadcf823ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c209326_2d6c7a4c",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest/atutil/atutil.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2023-06-27T21:07:23Z",
+      "side": 1,
+      "message": "Sounds good, behavior shouldn\u0027t change. Just seeing if we could\u0027ve removed this usage.",
+      "parentUuid": "7b077413_e77939b9",
+      "revId": "ba42e5c807f115a13782e8672fbe18fadcf823ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
