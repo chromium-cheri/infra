@@ -157,6 +157,24 @@
       "parentUuid": "eba17b43_64f9379c",
       "revId": "96137ff539955419a660a7018218638b36e6db17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6515de44_5c95c178",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-06-27T20:26:21Z",
+      "side": 1,
+      "message": "But isn\u0027t cluster only going to be using FailureReason?",
+      "parentUuid": "673b78e7_b036fc38",
+      "revId": "96137ff539955419a660a7018218638b36e6db17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
