@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edb334b7_33f3c471",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-27T06:09:04Z",
+      "side": 1,
+      "message": "How is clobber related with explain mode?",
+      "range": {
+        "startLine": 500,
+        "startChar": 0,
+        "endLine": 503,
+        "endChar": 0
+      },
+      "revId": "b966f50041ca6ec286656c4b3df2492c5dfcadab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "779a6290_e3d607ab",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-06-27T06:09:04Z",
+      "side": 1,
+      "message": "explain log",
+      "range": {
+        "startLine": 436,
+        "startChar": 26,
+        "endLine": 436,
+        "endChar": 33
+      },
+      "revId": "b966f50041ca6ec286656c4b3df2492c5dfcadab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
