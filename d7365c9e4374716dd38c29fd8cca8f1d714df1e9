@@ -16,6 +16,125 @@
       "message": "Sample - https://57768-93f5e51-rgw-withgaryschanges-dot-chrome-resources-staging.appspot.com/resources/component/Blink%3ECSS?page\u003d0\u0026rows\u003d25\u0026filter\u003d\u0026date\u003d2023-05-30\u0026period\u003d0\u0026sort\u003d0\u0026asc\u003dtrue",
       "revId": "d7365c9e4374716dd38c29fd8cca8f1d714df1e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bcf0409_f15d6f9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-06-27T22:31:55Z",
+      "side": 1,
+      "message": "For the testing:\n```\nconst input \u003d filterText.querySelector(\u0027input\u0027) as HTMLInputElement;\nexpect(input).toBeDefined();\nfireEvent.change(input, { target: { value: \u0027myfilter\u0027 } });\nexpect(screen.findByText(\u0027filter-myfilter\u0027)).toBeVisible();\n```\nand similar tests for the other inputs.\n\nAlso check the output of `npx eslint src/`",
+      "revId": "d7365c9e4374716dd38c29fd8cca8f1d714df1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8326713e_4a29060f",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/api/resources.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-06-27T22:31:55Z",
+      "side": 1,
+      "message": "```suggestion\n    fetchTestMetricsRequest: FetchTestMetricsRequest,\n```\n\nAnd then fix the typescript errors that come up.",
+      "revId": "d7365c9e4374716dd38c29fd8cca8f1d714df1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dd57478_0f6d3423",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-06-27T22:31:55Z",
+      "side": 1,
+      "message": "Let\u0027s use the current date.",
+      "revId": "d7365c9e4374716dd38c29fd8cca8f1d714df1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7f4f54d_056ccd99",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-06-27T22:31:55Z",
+      "side": 1,
+      "message": "If we put page, rowsPerPage, etc as args to this list (which is currently empty), then we don\u0027t need to manually call fetchTestMetricsHelper each time in the api const on line 220 (also see my comment there).\n\nfetchTestMetricsHelper should just get called automatically by this useEffect any time those variables change.",
+      "revId": "d7365c9e4374716dd38c29fd8cca8f1d714df1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9a2665f_6f3f40b0",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-06-27T22:31:55Z",
+      "side": 1,
+      "message": "```suggestion\n      \u0027sort\u0027: { metric: Number(sort) as SortType, ascending: ascending \u003d\u003d\u003d \u0027true\u0027 },\n```",
+      "revId": "d7365c9e4374716dd38c29fd8cca8f1d714df1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65c3d7de_fe78b7cb",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-06-27T22:31:55Z",
+      "side": 1,
+      "message": "All of these should just be like\n```\nupdatePage: setPage,\nupdateRowsPerPage: setRowsPerPage\n```",
+      "revId": "d7365c9e4374716dd38c29fd8cca8f1d714df1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9b21b6a_72e23785",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesToolbar.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-06-27T22:31:55Z",
+      "side": 1,
+      "message": "Why is this in a separate variable? Can\u0027t we just use params.filter?",
+      "revId": "d7365c9e4374716dd38c29fd8cca8f1d714df1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
