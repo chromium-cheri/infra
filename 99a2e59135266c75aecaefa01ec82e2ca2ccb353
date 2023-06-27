@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "770fa180_65cac028",
+        "filename": "go/src/infra/cros/cmd/cros_test_platformV2/tools/gcs/gcs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-06-27T20:27:01Z",
+      "side": 1,
+      "message": "\u003e SA1019: \"github.com/golang/protobuf/jsonpb\" is deprecated: Use the \"google.golang.org/protobuf/encoding/protojson\" package instead. \n\nPlease fix.",
+      "parentUuid": "169eae73_a3e76af9",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "99a2e59135266c75aecaefa01ec82e2ca2ccb353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d184898_b64462de",
+        "filename": "go/src/infra/cros/cmd/cros_test_platformV2/tools/gcs/gcs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-06-27T20:27:01Z",
+      "side": 1,
+      "message": "\u003e Error return value of `unmarshaler.Unmarshal` is not checked\n\nPlease fix.",
+      "parentUuid": "d8d4107b_08203aa9",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 0
+      },
+      "revId": "99a2e59135266c75aecaefa01ec82e2ca2ccb353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
