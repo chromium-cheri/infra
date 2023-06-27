@@ -16,6 +16,91 @@
       "message": "Updated all files. PTAL",
       "revId": "a4a89ea39d5d639d5a7099364fcc7be727b13cf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca04f724_21df741e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-27T07:28:03Z",
+      "side": 1,
+      "message": "lgtm for now, but this is still missing a ton of documentation and maybe (?) test coverage (perils of huge CLs, etc.).\n\nI think it\u0027s OK to land and iterate through, but we should consider it top priority to improve test and documentation coverage as we continue work on it.",
+      "revId": "a4a89ea39d5d639d5a7099364fcc7be727b13cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb7f6434_ad978d10",
+        "filename": "go/src/infra/libs/cipkg_new/base/actions/reexec.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-27T07:28:03Z",
+      "side": 1,
+      "message": "discussed in chat; this can become a generic type and SetExecutor (which is already generic) can create the stub function internally",
+      "revId": "a4a89ea39d5d639d5a7099364fcc7be727b13cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dd6bceb_325356ef",
+        "filename": "go/src/infra/libs/cipkg_new/base/actions/reexec.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-27T07:28:03Z",
+      "side": 1,
+      "message": "I\u0027m not sure this works; I think you need to check sealed only while holding the lock?",
+      "revId": "a4a89ea39d5d639d5a7099364fcc7be727b13cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a48e4bc_501b9804",
+        "filename": "go/src/infra/libs/cipkg_new/base/actions/transformer.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-27T07:28:03Z",
+      "side": 1,
+      "message": "same",
+      "revId": "a4a89ea39d5d639d5a7099364fcc7be727b13cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a1a32ef_2147e86d",
+        "filename": "go/src/infra/libs/cipkg_new/core/action.proto",
+        "patchSetId": 31
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-27T07:28:03Z",
+      "side": 1,
+      "message": "does it need to be unique at all?",
+      "revId": "a4a89ea39d5d639d5a7099364fcc7be727b13cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

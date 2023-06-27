@@ -344,6 +344,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9f02e85_494e10d5",
+        "filename": "go/src/infra/libs/cipkg_new/base/actions/reexec.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-27T07:28:03Z",
+      "side": 1,
+      "message": "Hm... good point. I would make sure to extensively document the semantics here w.r.t. Run and an application\u0027s responsibility to use it.",
+      "parentUuid": "883c4822_b8416ecc",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "bf1df034_e996f906",
@@ -597,6 +615,24 @@
       "side": 1,
       "message": "We can and copy action is doing something similar. This is the same idea of fixed output with a more limited use case. My concern is that if fixed output isn\u0027t generic enough that can cover all use cases, we have to maintain multiple ways to express \"fixed output\".\n\n(And I feel like false negative (hash change without content change) is fine because it\u0027s not a correctness issue)",
       "parentUuid": "1864c566_20998adf",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47385ec3_bf854721",
+        "filename": "go/src/infra/libs/cipkg_new/base/actions/url.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-27T07:28:03Z",
+      "side": 1,
+      "message": "I\u0027m not worried about fixed output not being generic enough; I\u0027m more worried about a very common case (e.g. output files have some hash X) having many different implementations (one per action) and those implementations all crutching on fixed output.\n\nIf we had this mechanism, wouldn\u0027t it let us replace all known uses of fixed output with a single implementation owned by the executor?",
+      "parentUuid": "d1bd8bd7_b2ced231",
       "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -872,6 +908,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b1255a4_a8d629a4",
+        "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-27T07:28:03Z",
+      "side": 1,
+      "message": "I mean, I think that would remove the need for PreExecute",
+      "parentUuid": "0074ed5f_9d44329b",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "15906c40_262ec485",
         "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
         "patchSetId": 20
@@ -1083,6 +1137,30 @@
       "side": 1,
       "message": "It won\u0027t be racy because IncRef() only succeeds if the package is available.",
       "parentUuid": "2e70a110_9908cb59",
+      "range": {
+        "startLine": 119,
+        "startChar": 1,
+        "endLine": 120,
+        "endChar": 47
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68ac55c3_abb70f3d",
+        "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-27T07:28:03Z",
+      "side": 1,
+      "message": "In that case, why do we check Status at all? Why not IncRef and then observe the error (which should indicate that IncRef failed because it was not available.).\n\nThis is the same reason why it\u0027s better to do:\n\n```\ntry:\n  f \u003d open(file, ...)\nexcept:\n  # handle missing file\n```\n\nthan \n\n```\nif os.path.exists(file):\n  f \u003d open(file, ...)\nelse:\n  # handle missing file\n```\n\nIn the second one:\n  * The file can be deleted immediately after the `exists` call returns True\n  * The file could be created immediately after the `exists` call returns False",
+      "parentUuid": "f6bab99e_571997b4",
       "range": {
         "startLine": 119,
         "startChar": 1,
@@ -1903,6 +1981,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a727d06_b843ec82",
+        "filename": "go/src/infra/libs/cipkg_new/base/generators/platform.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-27T07:28:03Z",
+      "side": 1,
+      "message": "add todo/comment w/ link to copypasta origin",
+      "parentUuid": "4c426612_fc8e1dff",
+      "range": {
+        "startLine": 77,
+        "startChar": 13,
+        "endLine": 77,
+        "endChar": 19
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bc17ad9e_1c7f46b1",
         "filename": "go/src/infra/libs/cipkg_new/base/generators/url.go",
         "patchSetId": 20
@@ -2055,6 +2157,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "acb539ad_1c0b9476",
+        "filename": "go/src/infra/libs/cipkg_new/base/packages.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-27T07:28:03Z",
+      "side": 1,
+      "message": "I think this means that derivation directories are writable though, which seems wrong?",
+      "parentUuid": "6ca409a9_b8ea5a74",
+      "range": {
+        "startLine": 38,
+        "startChar": 32,
+        "endLine": 38,
+        "endChar": 40
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "91a6dfbd_960128db",
         "filename": "go/src/infra/libs/cipkg_new/base/packages.go",
         "patchSetId": 20
@@ -2090,6 +2216,30 @@
       "side": 1,
       "message": "Well...no. reexec in current implementation generates a timestamp as its fixed_output so every execution will be different.\n\nCalculating fixed_output is in transform and can not be cached, we don\u0027t want to read the binary and calculate its hash everytime it\u0027s executed especially for vpython.\n\nWhat we really want is using a version string or git commit for the binary. It\u0027s possible using https://pkg.go.dev/runtime/debug#BuildSetting (see vcs.revision), but not the way build.py is implemented.",
       "parentUuid": "91a6dfbd_960128db",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 70
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79d3eae3_196470e7",
+        "filename": "go/src/infra/libs/cipkg_new/base/packages.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-27T07:28:03Z",
+      "side": 1,
+      "message": "\u003e Well...no. reexec in current implementation generates a timestamp as its fixed_output so every execution will be different.\n\n!!! I missed this... this seems really hacky?\n\n\u003e \n\u003e Calculating fixed_output is in transform and can not be cached, we don\u0027t want to read the binary and calculate its hash everytime it\u0027s executed especially for vpython.\n\u003e \n\u003e What we really want is using a version string or git commit for the binary. It\u0027s possible using https://pkg.go.dev/runtime/debug#BuildSetting (see vcs.revision), but not the way build.py is implemented.\n\nNote that if the binary is deployed via CIPD it\u0027s instance ID is available (which is a sha256 of the package containing the binary)",
+      "parentUuid": "ba303960_3ae39bea",
       "range": {
         "startLine": 55,
         "startChar": 0,
@@ -2202,6 +2352,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f2ccc3b1_b324aa44",
+        "filename": "go/src/infra/libs/cipkg_new/base/packages.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-27T07:28:03Z",
+      "side": 1,
+      "message": "I think Status() needs to be documented as only working if you actually have a reference... in fact, this exact error is made further up this CL 😊 (calling Status without first IncRef\u0027ing).\n\nI actually wonder if Status should not exist, but instead IncRef should return Status? So then the only way to get Status is safe (take a ref, you get Status on the side. You can then safely use the package without Status changing. If you don\u0027t want to use it, then deref immediately)",
+      "parentUuid": "0dc1015f_1bfb2a28",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "066df1bd_340f0fab",
         "filename": "go/src/infra/libs/cipkg_new/base/packages.go",
         "patchSetId": 20
@@ -2290,6 +2458,30 @@
       "side": 1,
       "message": "change it to MustIncRefRecursiveRuntime. There is no way to handle the error correctly in this case. Consider these cases:\n\n- If IncRef() returns an error, how can we know whether it\u0027s actually succeeded or not?\n- What if DecRefRecursive failed while handling the error returned by IncRefRecursive?\n\nHandling the error may be way too complex.",
       "parentUuid": "d7e88f3d_f8691656",
+      "range": {
+        "startLine": 214,
+        "startChar": 41,
+        "endLine": 215,
+        "endChar": 27
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "135b32c9_8403ce68",
+        "filename": "go/src/infra/libs/cipkg_new/base/packages.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-27T07:28:03Z",
+      "side": 1,
+      "message": "IncRef() could define the state of it\u0027s various return values? Or return (locked, error)?",
+      "parentUuid": "3b5b4d47_aa8456bf",
       "range": {
         "startLine": 214,
         "startChar": 41,
@@ -2437,6 +2629,24 @@
       "side": 1,
       "message": "I tried that and it makes ActionProcess more complex because we need to recursively generate all Dependencies. If Dependency is in spec, we have to somehow figure out which field to look at for the recursive generation.\n\nAlso I don\u0027t know in that case how to generate dependencies for extension (because it\u0027s Any)",
       "parentUuid": "4d0212e3_a207c938",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff319ca4_c9c02923",
+        "filename": "go/src/infra/libs/cipkg_new/core/action.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-27T07:28:03Z",
+      "side": 1,
+      "message": "Can we add a TODO for this; I\u0027m 100% sure this can be done without too much trouble using protoreflect.",
+      "parentUuid": "e197bfca_c8e329f6",
       "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
