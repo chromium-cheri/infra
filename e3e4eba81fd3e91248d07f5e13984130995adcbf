@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da06d3ce_68d0026d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-27T21:54:14Z",
+      "side": 1,
+      "message": "chat offline waiting for changes.\n\nmapping -\u003e LabstationMapping\ninput -\u003e labstation|labstation_hostname|hostname|labstation\noutput -\u003e scheduling_name|dut_name|name",
+      "revId": "e3e4eba81fd3e91248d07f5e13984130995adcbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
