@@ -33,6 +33,24 @@
       "message": "Huh. Is this actually a problem? Who\u0027s going to hardcode \"targetrepo\" in their tests?",
       "revId": "b455561044997f919b28e1d8d9cfac570f2be576",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4211206c_5a3021f9",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-06-27T17:06:19Z",
+      "side": 1,
+      "message": "I used the same argument to back out the same change to our \"goroot\" dir for main Go repo tests from the initial version of this CL.\n\nFor golang.org/x modules, it\u0027s simple and consistent to apply a non-fixed base dir name for all modules, top-level or otherwise, rather than to try to explain why top-level module needs to be treated differently. (Not that I think some test depending on \"targetrepo\" is very likely, but it still needs to be done to claim having the property of catching if it happens somehow.)",
+      "parentUuid": "ffe56de6_122b441f",
+      "revId": "b455561044997f919b28e1d8d9cfac570f2be576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
