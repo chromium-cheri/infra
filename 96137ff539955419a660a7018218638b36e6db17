@@ -175,6 +175,24 @@
       "parentUuid": "673b78e7_b036fc38",
       "revId": "96137ff539955419a660a7018218638b36e6db17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6aef01f_d1fae562",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-06-28T00:24:05Z",
+      "side": 1,
+      "message": "I think we have covered this in today\u0027s discussion.\n\n@jlcruz@google.com Any change is needed in cluster view once we concatenate multi errors in the failure_reason field?",
+      "parentUuid": "6515de44_5c95c178",
+      "revId": "96137ff539955419a660a7018218638b36e6db17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
