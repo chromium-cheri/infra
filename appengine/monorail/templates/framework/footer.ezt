@@ -2,6 +2,30 @@
 
 [include "footer-shared.ezt"]
 
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7WSLES3VE0"></script>
+<script nonce="[nonce]">
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-7WSLES3VE0');
+
+  [if-any logged_in_user]
+    gtag('set', {'dimension1': 'Logged in'});
+  [else]
+    gtag('set', {'dimension1': 'Not logged in'});
+  [end]
+
+  const path = window.location.href.slice(window.location.origin.length);
+  if (path.startsWith('/u')) {
+    [# Keep anything that looks like an email address out of GA.]
+    gtag('set', {'title': 'A user page'});
+    gtag('set', {'location': path.replace(_EMAIL_REGEX, 'user_email')});
+  }
+</script>
+
+<!-- TODO(https://crbug.com/monorail/12172): Remove Universal Analytics. -->
 <script type="text/javascript" nonce="[nonce]">
 // Google Analytics
 (function(i,s,o,g,r,a,m){i[[]'GoogleAnalyticsObject']=r;i[[]r]=i[[]r]||function(){
