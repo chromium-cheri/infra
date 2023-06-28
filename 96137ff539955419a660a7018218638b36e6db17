@@ -193,6 +193,24 @@
       "parentUuid": "6515de44_5c95c178",
       "revId": "96137ff539955419a660a7018218638b36e6db17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "671a74b1_70e3135a",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-06-28T00:34:39Z",
+      "side": 1,
+      "message": "Not that I can think of. The concatenated failure_reason should work as any other failure_reason.\n\nI think Jason\u0027s question is for Patrick? Truncating `[\"fail1\", \"err1\"]` to either `\"fail1\"` or `\"fail1\\ner\"` should presumably not affect the ability to cluster?",
+      "parentUuid": "d6aef01f_d1fae562",
+      "revId": "96137ff539955419a660a7018218638b36e6db17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
