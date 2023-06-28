@@ -675,6 +675,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "587d009b_de8d234c",
+        "filename": "go/src/infra/libs/cipkg_new/base/actions/url.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-28T07:23:56Z",
+      "side": 1,
+      "message": "Maybe we can defer the discussion until there is a use case other than url and embde? Or make it a trivial case under some more generic (not only limited to file hash) mechanisms in the future.",
+      "parentUuid": "47385ec3_bf854721",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99caea29_84fd0292",
         "filename": "go/src/infra/libs/cipkg_new/base/actions/url.go",
         "patchSetId": 20
