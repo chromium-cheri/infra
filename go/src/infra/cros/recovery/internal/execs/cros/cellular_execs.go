@@ -163,11 +163,50 @@ func modemStateNotInExec(ctx context.Context, info *execs.ExecInfo) error {
 	return nil
 }
 
+// reportCellularObservations reports relevant observations for monitoring cellular DUT states after an exec finishes.
+func reportCellularObservations(ctx context.Context, info *execs.ExecInfo, timeout time.Duration) {
+	runner := info.DefaultRunner()
+	modemInfo, err := cellular.WaitForModemInfo(ctx, runner, timeout)
+	if err != nil {
+		// Execs that call this function should have a dependency on the modem being
+		// in a good state, if some how the modem crashed in the middle of an exec
+		// we should just report it and quit rather than erroring out.
+		info.AddObservation(metrics.NewStringObservation("cellularModemHWState", "MISSING"))
+		log.Errorf(ctx, err.Error())
+		return
+	}
+
+	connectionState := "UNKNOWN"
+	if modemInfo.GetState() != "" {
+		connectionState = strings.ToUpper(modemInfo.GetState())
+	}
+	info.AddObservation(metrics.NewStringObservation("cellularModemHWState", "AVAILABLE"))
+	info.AddObservation(metrics.NewStringObservation("cellularConnectionState", connectionState))
+
+	// Signal strength may not always be available by the modem so only report if there's no error.
+	if signalStrength, err := cellular.GetSignalStrength(ctx, runner, timeout); err == nil {
+		if signalStrength.RSRP != nil {
+			info.AddObservation(metrics.NewFloat64Observation("cellularSignalRSRP", *signalStrength.RSRP))
+		}
+		if signalStrength.RSSI != nil {
+			info.AddObservation(metrics.NewFloat64Observation("cellularSignalRSSI", *signalStrength.RSSI))
+		}
+		if signalStrength.SNR != nil {
+			info.AddObservation(metrics.NewFloat64Observation("cellularSignalSNR", *signalStrength.SNR))
+		}
+		info.AddObservation(metrics.NewStringObservation("cellularSignalTechnology", string(signalStrength.Technology)))
+	}
+}
+
 // auditCellularConnectionExec verifies that the device is able to connect to the provided cellular network.
 func auditCellularConnectionExec(ctx context.Context, info *execs.ExecInfo) error {
 	runner := info.DefaultRunner()
 	argsMap := info.GetActionArgs(ctx)
 	waitTimeout := argsMap.AsDuration(ctx, "wait_connected_timeout", 120, time.Second)
+
+	// report cellular status after attempting to connect
+	defer reportCellularObservations(ctx, info, 15*time.Second)
+
 	if err := cellular.ConnectToDefaultService(ctx, runner, waitTimeout); err != nil {
 		return errors.Annotate(err, "audit cellular connection").Err()
 	}
@@ -190,16 +229,8 @@ func auditCellularModemExec(ctx context.Context, info *execs.ExecInfo) error {
 		timeout = argsMap.AsDuration(ctx, "wait_manager_when_expected", 15, time.Second)
 	}
 
-	modemInfo, err := cellular.WaitForModemInfo(ctx, info.DefaultRunner(), timeout)
+	_, err := cellular.WaitForModemInfo(ctx, info.DefaultRunner(), timeout)
 	if err == nil {
-		// found modem, try to get connection status.
-		connectionState := "UNKNOWN"
-		if modemInfo.Modem.Generic != nil && modemInfo.Modem.Generic.State != "" {
-			connectionState = strings.ToUpper(modemInfo.Modem.Generic.State)
-		}
-
-		// only report connection state for devices where modem was found.
-		info.AddObservation(metrics.NewStringObservation("cellularConnectionState", connectionState))
 		c.ModemState = tlw.HardwareState_HARDWARE_NORMAL
 		return nil
 	}
