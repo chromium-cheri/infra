@@ -1,20 +1,33 @@
+// Copyright 2022 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
 package stdenv
 
 import (
-	"crypto"
 	"embed"
 	"fmt"
-	"infra/libs/cipkg"
-	"infra/libs/cipkg/builtins"
-	"infra/libs/cipkg/utilities"
 	"path/filepath"
 	"strings"
+
+	"infra/libs/cipkg_new/base"
+	"infra/libs/cipkg_new/base/generators"
+	"infra/libs/cipkg_new/core"
+
+	"go.chromium.org/luci/common/system/environ"
 )
 
-//go:embed git_archive.py
-var gitSource embed.FS
+var (
+	//go:embed git_archive.py
+	gitSourceEmbed embed.FS
+	gitSource      = generators.InitEmbeddedFS(
+		&core.Action_Metadata{Name: "git_source"},
+		gitSourceEmbed,
+	)
+)
 
-func (g *Generator) fetchSource() (cipkg.Generator, string, error) {
+func (g *Generator) fetchSource() (ret generators.Generator, srcsEnv environ.Env, err error) {
+	srcsEnv = environ.New(nil)
+
 	// The name of the source derivation. It's also used in environment variable
 	// srcs to pointing to the location of source file(s), which will be expanded
 	// to absolute path by utilities.BaseGenerator.
@@ -22,46 +35,53 @@ func (g *Generator) fetchSource() (cipkg.Generator, string, error) {
 	srcPath := fmt.Sprintf("{{.%s}}", name)
 	switch s := g.Source.(type) {
 	case *SourceGit:
-		return &utilities.BaseGenerator{
-			Name:    name,
-			Builder: filepath.Join("{{.stdenv_python3}}", "bin", "python3"),
-			Args:    []string{"-I", "-B", filepath.Join("{{.git_source}}", "git_archive.py"), s.URL, s.Ref},
-			Env:     []string{"PATH=" + filepath.Join("{{.stdenv_git}}", "bin")},
-			Dependencies: append([]utilities.BaseDependency{
-				{Type: cipkg.DepsBuildHost, Generator: git},
-				{Type: cipkg.DepsBuildHost, Generator: cpython},
-				{Type: cipkg.DepsBuildHost, Generator: &builtins.CopyFiles{
-					Name:  "git_source",
-					Files: gitSource,
-				}},
-			}),
-			Version:  s.Version,
-			CacheKey: s.CacheKey,
-		}, "srcs=" + filepath.Join(srcPath, "src.tar"), nil
-	case *SourceURLs:
-		urls := builtins.FetchURLs{
-			Name: name,
-		}
-		var srcs []string
-		for _, u := range s.URLs {
-			urls.URLs = append(urls.URLs, builtins.FetchURL{
-				Name:          name,
-				URL:           u.URL,
-				Filename:      u.Filename,
-				HashAlgorithm: u.HashAlgorithm,
-				HashString:    u.HashString,
-			})
-			srcs = append(srcs, filepath.Join(srcPath, u.Filename))
-		}
-		return &utilities.WithMetadata{
-			Generator: &urls,
-			Metadata: cipkg.PackageMetadata{
+		env := environ.New(nil)
+		env.Set("PATH", filepath.Join("{{.stdenv_git}}", "bin"))
+		ret = &base.Generator{
+			Metadata: &core.Action_Metadata{
+				Name:     name,
 				Version:  s.Version,
 				CacheKey: s.CacheKey,
 			},
-		}, fmt.Sprintf("srcs=%s", strings.Join(srcs, string(filepath.ListSeparator))), nil
+			Args: []string{
+				filepath.Join("{{.stdenv_python3}}", "bin", "python3"),
+				"-I", "-B",
+				filepath.Join("{{.git_source}}", "git_archive.py"), s.URL, s.Ref,
+			},
+			Env: env,
+			Dependencies: append([]generators.Dependency{
+				{Type: generators.DepsBuildHost, Generator: git},
+				{Type: generators.DepsBuildHost, Generator: cpython},
+				{Type: generators.DepsBuildHost, Generator: gitSource},
+			}),
+		}
+		srcsEnv.Set("srcs", filepath.Join(srcPath, "src.tar"))
+		return
+	case *SourceURLs:
+		urls := generators.FetchURLs{
+			Metadata: &core.Action_Metadata{
+				Name:     name,
+				Version:  s.Version,
+				CacheKey: s.CacheKey,
+			},
+			URLs: make(map[string]generators.FetchURL),
+		}
+		var srcs []string
+		for _, u := range s.URLs {
+			urls.URLs[u.Filename] = generators.FetchURL{
+				URL:           u.URL,
+				HashAlgorithm: u.HashAlgorithm,
+				HashValue:     u.HashValue,
+			}
+			srcs = append(srcs, filepath.Join(srcPath, u.Filename))
+		}
+
+		ret = &urls
+		srcsEnv.Set("srcs", strings.Join(srcs, string(filepath.ListSeparator)))
+		return
 	default:
-		return nil, "", fmt.Errorf("unknown source type %#v:", s)
+		err = fmt.Errorf("unknown source type %#v:", s)
+		return
 	}
 }
 
@@ -89,8 +109,8 @@ func (s *SourceGit) isSourceMethod() {}
 type SourceURL struct {
 	URL           string
 	Filename      string
-	HashAlgorithm crypto.Hash
-	HashString    string
+	HashAlgorithm core.HashAlgorithm
+	HashValue     string
 }
 
 type SourceURLs struct {

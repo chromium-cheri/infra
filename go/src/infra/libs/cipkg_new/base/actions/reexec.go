@@ -98,6 +98,7 @@ func (m *Main) RunWithArgs(dstFS afero.Fs, env environ.Env, args []string, main 
 	m.mu.Unlock()
 	if _, ok := env.Lookup(envCipkgExec); !ok {
 		main()
+		return
 	}
 
 	if len(args) < 2 {

@@ -17,16 +17,23 @@ import (
 	"sort"
 	"strings"
 
-	"infra/libs/cipkg"
-	"infra/libs/cipkg/builtins"
-	"infra/libs/cipkg/utilities"
+	"infra/libs/cipkg_new/base/generators"
+	"infra/libs/cipkg_new/core"
 	"infra/tools/pkgbuild/pkg/stdenv"
+
+	"github.com/spf13/afero"
+	"go.chromium.org/luci/cipd/client/cipd/ensure"
+	"go.chromium.org/luci/common/system/environ"
 )
 
-// TODO(fancl): Use all:from_spec/build-support after go 1.18.
-//
-//go:embed from_spec/*
-var fromSpecSupport embed.FS
+var (
+	//go:embed all:from_spec/build-support
+	fromSpecSupportEmbed embed.FS
+	fromSpecSupport      = generators.InitEmbeddedFS(
+		&core.Action_Metadata{Name: "from_spec_support"},
+		fromSpecSupportEmbed,
+	).SubDir("from_spec")
+)
 
 // Load 3pp Spec and convert it into a stdenv generator.
 type SpecLoader struct {
@@ -34,11 +41,13 @@ type SpecLoader struct {
 	cipdSourceCachePrefix string
 	sourceResolver        SourceResolver
 
-	embedSupportFilesDerivation cipkg.Generator
+	embedSupportFiles generators.Generator
 
 	// Mapping packages's full name to definition.
 	specs map[string]*PackageDef
 	pkgs  map[string]*stdenv.Generator
+
+	afs afero.Fs
 }
 
 type SpecLoaderConfig struct {
@@ -47,28 +56,16 @@ type SpecLoaderConfig struct {
 	SourceResolver        SourceResolver
 }
 
-func DefaultSpecLoaderConfig(vpythonSpecPath string) *SpecLoaderConfig {
+func DefaultSpecLoaderConfig() *SpecLoaderConfig {
 	return &SpecLoaderConfig{
 		CIPDPackagePrefix:     "",
 		CIPDSourceCachePrefix: "sources",
-		SourceResolver: &DefaultSourceResolver{
-			VPythonSpecPath: vpythonSpecPath,
-		},
+		SourceResolver:        &DefaultSourceResolver{},
 	}
 }
 
-func NewSpecLoader(dir fs.FS, cfg *SpecLoaderConfig) (*SpecLoader, error) {
-	// Copy embedded files
-	fromSpecFS, err := fs.Sub(fromSpecSupport, "from_spec")
-	if err != nil {
-		return nil, err
-	}
-	embedSupportFilesDerivation := &builtins.CopyFiles{
-		Name:  "from_spec_support",
-		Files: fromSpecFS,
-	}
-
-	defs, err := FindPackageDefs(dir)
+func NewSpecLoader(afs afero.Fs, root string, cfg *SpecLoaderConfig) (*SpecLoader, error) {
+	defs, err := FindPackageDefs(afs, root)
 	if err != nil {
 		return nil, err
 	}
@@ -83,10 +80,12 @@ func NewSpecLoader(dir fs.FS, cfg *SpecLoaderConfig) (*SpecLoader, error) {
 		cipdSourceCachePrefix: cfg.CIPDSourceCachePrefix,
 		sourceResolver:        cfg.SourceResolver,
 
-		embedSupportFilesDerivation: embedSupportFilesDerivation,
+		embedSupportFiles: fromSpecSupport,
 
 		specs: specs,
 		pkgs:  make(map[string]*stdenv.Generator),
+
+		afs: afs,
 	}, nil
 }
 
@@ -128,9 +127,11 @@ func (l *SpecLoader) FromSpec(fullName, buildCipdPlatform, hostCipdPlatform stri
 	}
 
 	// Copy files for building from spec
-	defDerivation := &builtins.CopyFiles{
-		Name:  fmt.Sprintf("%s_from_spec_def", def.DerivationName()),
-		Files: def.Dir,
+	defDerivation := &generators.ImportTargets{
+		Metadata: &core.Action_Metadata{Name: fmt.Sprintf("%s_from_spec_def", def.DerivationName())},
+		Targets: map[string]generators.ImportTarget{
+			"/": {Source: filepath.ToSlash(def.Dir), Mode: fs.ModeDir, FollowSymlinks: true},
+		},
 	}
 
 	// Parse create spec for host
@@ -138,47 +139,49 @@ func (l *SpecLoader) FromSpec(fullName, buildCipdPlatform, hostCipdPlatform stri
 	if err != nil {
 		return nil, err
 	}
-	if err := create.ParseSource(def, l.cipdPackagePrefix, l.cipdSourceCachePrefix, hostCipdPlatform, l.sourceResolver); err != nil {
+	if err := create.ParseSource(l.afs, def, l.cipdPackagePrefix, l.cipdSourceCachePrefix, hostCipdPlatform, l.sourceResolver); err != nil {
 		return nil, err
 	}
-	if err := create.FindPatches(defDerivation); err != nil {
+	if err := create.FindPatches(l.afs, defDerivation.Metadata.Name, def.Dir); err != nil {
 		return nil, err
 	}
-	if err := create.ParseBuilder(defDerivation); err != nil {
+	if err := create.ParseBuilder(); err != nil {
 		return nil, err
 	}
 	if err := create.LoadDependencies(buildCipdPlatform, l); err != nil {
 		return nil, err
 	}
 
-	plat := utilities.PlatformFromCIPD(hostCipdPlatform)
+	plat := generators.PlatformFromCIPD(hostCipdPlatform)
+
+	env := create.Enviroments.Clone()
+	env.Set("patches", strings.Join(create.Patches, string(os.PathListSeparator)))
+	env.Set("fromSpecInstall", create.Installer)
+	env.Set("_3PP_DEF", fmt.Sprintf("{{.%s}}", defDerivation.Metadata.Name))
+	env.Set("_3PP_PLATFORM", hostCipdPlatform)
+	env.Set("_3PP_TOOL_PLATFORM", buildCipdPlatform)
+
+	// TODO: These should be moved to go package
+	env.Set("GOOS", plat.OS())
+	env.Set("GOARCH", plat.Arch())
+
 	g := &stdenv.Generator{
 		Name:   def.DerivationName(),
 		Source: create.Source,
-		Dependencies: append([]utilities.BaseDependency{
-			{Type: cipkg.DepsBuildHost, Generator: defDerivation},
-			{Type: cipkg.DepsBuildHost, Generator: l.embedSupportFilesDerivation},
+		Dependencies: append([]generators.Dependency{
+			{Type: generators.DepsBuildHost, Generator: defDerivation},
+			{Type: generators.DepsBuildHost, Generator: l.embedSupportFiles},
 		}, create.Dependencies...),
-		Env: append([]string{
-			fmt.Sprintf("patches=%s", strings.Join(create.Patches, string(os.PathListSeparator))),
-			fmt.Sprintf("fromSpecInstall=%s", create.Installer),
-			fmt.Sprintf("_3PP_DEF={{.%s}}", defDerivation.Name),
-			fmt.Sprintf("_3PP_PLATFORM=%s", hostCipdPlatform),
-			fmt.Sprintf("_3PP_TOOL_PLATFORM=%s", buildCipdPlatform),
-
-			// TODO: These should be moved to go package
-			fmt.Sprintf("GOOS=%s", plat.OS()),
-			fmt.Sprintf("GOARCH=%s", plat.Arch()),
-		}, create.Enviroments...),
+		Env:      env,
 		CacheKey: def.CIPDPath(l.cipdPackagePrefix, hostCipdPlatform),
 		Version:  create.Version,
 	}
 
 	switch hostCipdPlatform {
 	case "mac-amd64":
-		g.Env = append(g.Env, "MACOSX_DEPLOYMENT_TARGET=10.10")
+		g.Env.Set("MACOSX_DEPLOYMENT_TARGET", "10.10")
 	case "mac-arm64":
-		g.Env = append(g.Env, "MACOSX_DEPLOYMENT_TARGET=11.0")
+		g.Env.Set("MACOSX_DEPLOYMENT_TARGET", "11.0")
 		// TODO(fancl): set CROSS_TRIPLE for Mac?
 	}
 
@@ -193,8 +196,8 @@ type createParser struct {
 	Version      string
 	Patches      []string
 	Installer    string
-	Dependencies []utilities.BaseDependency
-	Enviroments  []string
+	Dependencies []generators.Dependency
+	Enviroments  environ.Env
 
 	host   string
 	create *Spec_Create
@@ -208,6 +211,8 @@ var (
 // spec.
 func newCreateParser(host string, creates []*Spec_Create) (*createParser, error) {
 	p := &createParser{
+		Enviroments: environ.New(nil),
+
 		host: host,
 	}
 
@@ -255,7 +260,7 @@ func gitCachePath(url string) string {
 // definition in stdenv. Versions are fetched during the parsing so the source
 // definition can be deterministic.
 // Source may be cached based on CacheKey.
-func (p *createParser) ParseSource(def *PackageDef, packagePrefix, sourceCachePrefix, hostCipdPlatform string, resolver SourceResolver) error {
+func (p *createParser) ParseSource(afs afero.Fs, def *PackageDef, packagePrefix, sourceCachePrefix, hostCipdPlatform string, resolver SourceResolver) error {
 	source := p.create.GetSource()
 
 	// Subdir is only used by go packages before go module and can be easily
@@ -267,11 +272,11 @@ func (p *createParser) ParseSource(def *PackageDef, packagePrefix, sourceCachePr
 	// Git used to be unpacked - which means we always want to unpack the source
 	// if it's a git method.
 	if source.GetUnpackArchive() || source.GetGit() != nil {
-		p.Enviroments = append(p.Enviroments, "_3PP_UNPACK_ARCHIVE=1")
+		p.Enviroments.Set("_3PP_UNPACK_ARCHIVE", "1")
 	}
 
 	if source.GetNoArchivePrune() {
-		p.Enviroments = append(p.Enviroments, "_3PP_NO_ARCHIVE_PRUNE=1")
+		p.Enviroments.Set("_3PP_NO_ARCHIVE_PRUNE", "1")
 	}
 
 	s, v, err := func() (stdenv.Source, string, error) {
@@ -302,7 +307,7 @@ func (p *createParser) ParseSource(def *PackageDef, packagePrefix, sourceCachePr
 			}
 			return &stdenv.SourceURLs{
 				URLs: []stdenv.SourceURL{
-					{URL: s.GetDownloadUrl(), Filename: fmt.Sprintf("raw_source_0%s", ext), HashAlgorithm: builtins.HashIgnore},
+					{URL: s.GetDownloadUrl(), Filename: fmt.Sprintf("raw_source_0%s", ext)},
 				},
 				CacheKey: (&url.URL{
 					Path: path.Join(packagePrefix, sourceCachePrefix, "url", def.FullNameWithOverride(), p.host),
@@ -336,9 +341,8 @@ func (p *createParser) ParseSource(def *PackageDef, packagePrefix, sourceCachePr
 			var urls []stdenv.SourceURL
 			for i, url := range info.URL {
 				urls = append(urls, stdenv.SourceURL{
-					URL:           url,
-					Filename:      names[i],
-					HashAlgorithm: builtins.HashIgnore,
+					URL:      url,
+					Filename: names[i],
 				})
 			}
 
@@ -358,9 +362,9 @@ func (p *createParser) ParseSource(def *PackageDef, packagePrefix, sourceCachePr
 		return err
 	}
 
-	p.Enviroments = append(p.Enviroments, fmt.Sprintf("_3PP_VERSION=%s", v))
+	p.Enviroments.Set("_3PP_VERSION", v)
 	if pv := p.create.GetSource().GetPatchVersion(); pv != "" {
-		p.Enviroments = append(p.Enviroments, fmt.Sprintf("_3PP_PATCH_VERSION=%s", pv))
+		p.Enviroments.Set("_3PP_PATCH_VERSION", pv)
 		v = v + "." + pv
 	}
 	p.Version = v
@@ -369,12 +373,12 @@ func (p *createParser) ParseSource(def *PackageDef, packagePrefix, sourceCachePr
 	return nil
 }
 
-func (p *createParser) FindPatches(drv *builtins.CopyFiles) error {
+func (p *createParser) FindPatches(afs afero.Fs, name, dir string) error {
 	source := p.create.GetSource()
 
-	prefix := fmt.Sprintf("{{.%s}}", drv.Name)
+	prefix := fmt.Sprintf("{{.%s}}", name)
 	for _, pdir := range source.GetPatchDir() {
-		dir, err := fs.ReadDir(drv.Files, pdir)
+		dir, err := afero.ReadDir(afs, filepath.Join(dir, pdir))
 		if err != nil {
 			return err
 		}
@@ -387,7 +391,7 @@ func (p *createParser) FindPatches(drv *builtins.CopyFiles) error {
 	return nil
 }
 
-func (p *createParser) ParseBuilder(drv *builtins.CopyFiles) error {
+func (p *createParser) ParseBuilder() error {
 	build := p.create.GetBuild()
 
 	installArgs := build.GetInstall()
@@ -407,11 +411,11 @@ func (p *createParser) ParseBuilder(drv *builtins.CopyFiles) error {
 func (p *createParser) LoadDependencies(buildCipdPlatform string, l *SpecLoader) error {
 	build := p.create.GetBuild()
 	if build == nil {
-		p.Enviroments = append(p.Enviroments, "_3PP_NO_INSTALL=1")
+		p.Enviroments.Set("_3PP_NO_INSTALL", "1")
 		return nil
 	}
 
-	fromSpecByURI := func(dep, hostCipdPlatform string) (cipkg.Generator, error) {
+	fromSpecByURI := func(dep, hostCipdPlatform string) (generators.Generator, error) {
 		// tools/go117@1.17.10
 		var name, ver string
 		ss := strings.SplitN(dep, "@", 2)
@@ -425,7 +429,16 @@ func (p *createParser) LoadDependencies(buildCipdPlatform string, l *SpecLoader)
 			return nil, fmt.Errorf("failed to load dependency %s on %s: %w", name, hostCipdPlatform, err)
 		}
 		if ver != "" && ver != g.Version {
-			return nil, fmt.Errorf("dependency version mismatch: %s, require: %s, have: %s", dep, ver, g.Version)
+			return &generators.CIPDExport{
+				Metadata: &core.Action_Metadata{Name: g.Name, Version: ver},
+				Ensure: ensure.File{
+					PackagesBySubdir: map[string]ensure.PackageSlice{
+						"": {
+							{PackageTemplate: g.CacheKey, UnresolvedVersion: fmt.Sprintf("version:%s", ver)},
+						},
+					},
+				},
+			}, nil
 		}
 
 		return g, nil
@@ -436,8 +449,8 @@ func (p *createParser) LoadDependencies(buildCipdPlatform string, l *SpecLoader)
 		if err != nil {
 			return err
 		}
-		p.Dependencies = append(p.Dependencies, utilities.BaseDependency{
-			Type:      cipkg.DepsBuildHost,
+		p.Dependencies = append(p.Dependencies, generators.Dependency{
+			Type:      generators.DepsBuildHost,
 			Generator: g,
 		})
 	}
@@ -446,8 +459,8 @@ func (p *createParser) LoadDependencies(buildCipdPlatform string, l *SpecLoader)
 		if err != nil {
 			return err
 		}
-		p.Dependencies = append(p.Dependencies, utilities.BaseDependency{
-			Type:      cipkg.DepsHostTarget,
+		p.Dependencies = append(p.Dependencies, generators.Dependency{
+			Type:      generators.DepsHostTarget,
 			Generator: g,
 		})
 	}
@@ -456,10 +469,10 @@ func (p *createParser) LoadDependencies(buildCipdPlatform string, l *SpecLoader)
 }
 
 // Convert CIPD platform to cipkg platform.
-func ParseCIPDPlatform(plat string) (cipkg.Platform, error) {
+func ParseCIPDPlatform(plat string) (generators.Platform, error) {
 	idx := strings.Index(plat, "-")
 	if idx == -1 {
-		return nil, fmt.Errorf("invalid cipd target platform: %s", plat)
+		return generators.Platform{}, fmt.Errorf("invalid cipd target platform: %s", plat)
 	}
 	os, arch := plat[:idx], plat[idx+1:]
 	if os == "mac" {
@@ -468,5 +481,5 @@ func ParseCIPDPlatform(plat string) (cipkg.Platform, error) {
 	if arch == "armv6l" {
 		arch = "arm"
 	}
-	return utilities.NewPlatform(os, arch), nil
+	return generators.NewPlatform(os, arch), nil
 }

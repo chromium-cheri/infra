@@ -38,7 +38,7 @@ def setup(exe) -> None:
     for dep in dependencies:
       # Exclude dependencies from builtin:import. The path from the host is not
       # valid inside the container.
-      stamp = os.path.join(dep, 'build-support', 'builtin_import.stamp')
+      stamp = os.path.join(dep, 'build-support', 'base_import.stamp')
       if not os.path.exists(stamp):
         volumes.extend(('--volume', f'{dep}:{dep}'))
 
