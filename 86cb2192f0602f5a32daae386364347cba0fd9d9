@@ -16,6 +16,24 @@
       "message": "add test for this?",
       "revId": "86cb2192f0602f5a32daae386364347cba0fd9d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "363cfaae_e88dd26b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-28T02:33:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "879d4f6e_36e22fb2",
+      "revId": "86cb2192f0602f5a32daae386364347cba0fd9d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
