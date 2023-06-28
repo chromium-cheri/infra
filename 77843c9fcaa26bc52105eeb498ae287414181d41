@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a09b283_65a300d0",
+        "filename": "go/src/infra/unifiedfleet/app/controller/kvm_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-28T20:26:33Z",
+      "side": 1,
+      "message": "this test was actually \"incorrect\" before in that there *should* have been a zone update, but because the new rack didnt have a zone, it wasnt ever tracked\n\nsince we explicitly add a zone to the racks, we would expect to have that show up in the change history",
+      "revId": "77843c9fcaa26bc52105eeb498ae287414181d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe046564_17b38ac0",
+        "filename": "go/src/infra/unifiedfleet/app/controller/rpm_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-28T20:26:33Z",
+      "side": 1,
+      "message": "same story here- this corrects/adds to test",
+      "revId": "77843c9fcaa26bc52105eeb498ae287414181d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
