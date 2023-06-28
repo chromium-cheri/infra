@@ -134,6 +134,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a1dea51_a97f9e94",
+        "filename": "go/src/infra/libs/cipkg_new/base/actions/copy.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-28T07:11:57Z",
+      "side": 1,
+      "message": "Added todo for logging conflicts.",
+      "parentUuid": "026848f1_2b7e0e76",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31be41db_07f27903",
@@ -358,6 +376,24 @@
       "side": 1,
       "message": "Hm... good point. I would make sure to extensively document the semantics here w.r.t. Run and an application\u0027s responsibility to use it.",
       "parentUuid": "883c4822_b8416ecc",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d13e21de_ee60f716",
+        "filename": "go/src/infra/libs/cipkg_new/base/actions/reexec.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-28T07:11:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9f02e85_494e10d5",
       "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -789,6 +825,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "236698f8_820113a0",
+        "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-28T07:11:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a238a3e6_fb7ef3ad",
+      "range": {
+        "startLine": 43,
+        "startChar": 15,
+        "endLine": 43,
+        "endChar": 25
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2aa4f83_84513bb9",
@@ -820,6 +880,24 @@
       "side": 1,
       "message": "OutputDir may contain DerivationID, which is not available until action is transformed to derivation.",
       "parentUuid": "c2aa4f83_84513bb9",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e37cb885_874b932f",
+        "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-28T07:11:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5f88eb2e_c4ef0fa9",
       "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -924,6 +1002,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc06e46a_75bb1f86",
+        "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-28T07:11:57Z",
+      "side": 1,
+      "message": "moved preExecFn to NewExecutionPlan.\n\n\u003e at the top of Execute\n\nIf a package is available after preExecFn, we only need its runtime dependencies, which changes the plan. It conflicts with the idea of an ExecutionPlan.",
+      "parentUuid": "8b1255a4_a8d629a4",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15906c40_262ec485",
@@ -961,6 +1057,30 @@
       "side": 1,
       "message": "DecRef() to 0",
       "parentUuid": "15906c40_262ec485",
+      "range": {
+        "startLine": 103,
+        "startChar": 38,
+        "endLine": 103,
+        "endChar": 50
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83b4cec8_3a07e46b",
+        "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-28T07:11:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0380413d_5879b161",
       "range": {
         "startLine": 103,
         "startChar": 38,
@@ -1161,6 +1281,30 @@
       "side": 1,
       "message": "In that case, why do we check Status at all? Why not IncRef and then observe the error (which should indicate that IncRef failed because it was not available.).\n\nThis is the same reason why it\u0027s better to do:\n\n```\ntry:\n  f \u003d open(file, ...)\nexcept:\n  # handle missing file\n```\n\nthan \n\n```\nif os.path.exists(file):\n  f \u003d open(file, ...)\nelse:\n  # handle missing file\n```\n\nIn the second one:\n  * The file can be deleted immediately after the `exists` call returns True\n  * The file could be created immediately after the `exists` call returns False",
       "parentUuid": "f6bab99e_571997b4",
+      "range": {
+        "startLine": 119,
+        "startChar": 1,
+        "endLine": 120,
+        "endChar": 47
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "828a8ccc_837c6fc3",
+        "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-28T07:11:57Z",
+      "side": 1,
+      "message": "Status removed from interface",
+      "parentUuid": "68ac55c3_abb70f3d",
       "range": {
         "startLine": 119,
         "startChar": 1,
@@ -1395,6 +1539,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c5bc902_7027995c",
+        "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-28T07:11:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "13d699d5_c461d7c3",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4db847f3_bea10e7c",
@@ -1465,6 +1627,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0555d596_e877c05a",
+        "filename": "go/src/infra/libs/cipkg_new/base/builder.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-28T07:11:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "50289220_3f0640ff",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1aef0508_b23cf49b",
@@ -1502,6 +1682,30 @@
       "side": 1,
       "message": "It\u0027s a high level interface. For example the env in action is `[]string` but here we can use `environ.Env`. Also it can provide a standard way for handling dependencies.",
       "parentUuid": "1aef0508_b23cf49b",
+      "range": {
+        "startLine": 17,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 10
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b31a1711_549928d8",
+        "filename": "go/src/infra/libs/cipkg_new/base/generator.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-28T07:11:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7bd64ee0_830f717c",
       "range": {
         "startLine": 17,
         "startChar": 3,
@@ -1791,6 +1995,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdfd5c1e_14dc5637",
+        "filename": "go/src/infra/libs/cipkg_new/base/generators/import.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-28T07:11:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b3afb359_6aee8c62",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13d63474_80feec54",
@@ -2003,6 +2225,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2bfabcc_6bc8b846",
+        "filename": "go/src/infra/libs/cipkg_new/base/generators/platform.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-28T07:11:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a727d06_b843ec82",
+      "range": {
+        "startLine": 77,
+        "startChar": 13,
+        "endLine": 77,
+        "endChar": 19
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc17ad9e_1c7f46b1",
@@ -2069,6 +2315,24 @@
       "side": 1,
       "message": "I would prefer call back in-process (as an optimization) to batch so the interface is still minimal.",
       "parentUuid": "1973e12d_f25d9e03",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbf2e341_73f4b4b9",
+        "filename": "go/src/infra/libs/cipkg_new/base/generators/url.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-28T07:11:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "964f14c9_ed71694b",
       "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -2179,6 +2443,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6f74fa6_639652e7",
+        "filename": "go/src/infra/libs/cipkg_new/base/packages.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-28T07:11:57Z",
+      "side": 1,
+      "message": "Ah, this MkdirAll() is for the root directory which is writable, not the derivations\u0027 directories. We can mark derivation output as readonly in `build()`.",
+      "parentUuid": "acb539ad_1c0b9476",
+      "range": {
+        "startLine": 38,
+        "startChar": 32,
+        "endLine": 38,
+        "endChar": 40
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91a6dfbd_960128db",
@@ -2252,6 +2540,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "17da5cd1_3406068c",
+        "filename": "go/src/infra/libs/cipkg_new/base/packages.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-28T07:11:57Z",
+      "side": 1,
+      "message": "It\u0027s extremely uncomfortably hacky 😞\n\nUsing instance ID sounds good to me. We can provide a interface for setting the fixed_output for reexec.",
+      "parentUuid": "79d3eae3_196470e7",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 70
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "66338ae5_821d0743",
         "filename": "go/src/infra/libs/cipkg_new/base/packages.go",
         "patchSetId": 20
@@ -2287,6 +2599,30 @@
       "side": 1,
       "message": "vpython has a different builder implementation without creating temporary working directory.\nAnd I guess we will have a different implementation for luciexec?",
       "parentUuid": "66338ae5_821d0743",
+      "range": {
+        "startLine": 98,
+        "startChar": 36,
+        "endLine": 98,
+        "endChar": 43
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c1715bc_455d57ce",
+        "filename": "go/src/infra/libs/cipkg_new/base/packages.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-28T07:11:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "37111c51_3820c574",
       "range": {
         "startLine": 98,
         "startChar": 36,
@@ -2364,6 +2700,24 @@
       "side": 1,
       "message": "I think Status() needs to be documented as only working if you actually have a reference... in fact, this exact error is made further up this CL 😊 (calling Status without first IncRef\u0027ing).\n\nI actually wonder if Status should not exist, but instead IncRef should return Status? So then the only way to get Status is safe (take a ref, you get Status on the side. You can then safely use the package without Status changing. If you don\u0027t want to use it, then deref immediately)",
       "parentUuid": "0dc1015f_1bfb2a28",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94a4c619_05974d60",
+        "filename": "go/src/infra/libs/cipkg_new/base/packages.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-28T07:11:57Z",
+      "side": 1,
+      "message": "hm, we can by checking error returned by IncRef...I\u0027m not sure if the error is actually intended to be checked but I can take a look.\n\nUpdate: Removed Status",
+      "parentUuid": "f2ccc3b1_b324aa44",
       "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -2482,6 +2836,30 @@
       "side": 1,
       "message": "IncRef() could define the state of it\u0027s various return values? Or return (locked, error)?",
       "parentUuid": "3b5b4d47_aa8456bf",
+      "range": {
+        "startLine": 214,
+        "startChar": 41,
+        "endLine": 215,
+        "endChar": 27
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d78d9b60_b3aa89ec",
+        "filename": "go/src/infra/libs/cipkg_new/base/packages.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-28T07:11:57Z",
+      "side": 1,
+      "message": "For fslock using e.g. open I\u0027m not sure whether it\u0027s possible to be atomic.",
+      "parentUuid": "135b32c9_8403ce68",
       "range": {
         "startLine": 214,
         "startChar": 41,
@@ -2647,6 +3025,24 @@
       "side": 1,
       "message": "Can we add a TODO for this; I\u0027m 100% sure this can be done without too much trouble using protoreflect.",
       "parentUuid": "e197bfca_c8e329f6",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5281f760_1001e0f4",
+        "filename": "go/src/infra/libs/cipkg_new/core/action.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-28T07:11:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ff319ca4_c9c02923",
       "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -3075,6 +3471,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ad659154_17231f58",
+        "filename": "go/src/infra/libs/cipkg_new/core/packages.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-28T07:11:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bf4bd58a_9d5cdb84",
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a8112df7_e9d5a4bc",
         "filename": "go/src/infra/libs/cipkg_new/core/packages.go",
         "patchSetId": 20
@@ -3133,6 +3547,30 @@
       "side": 1,
       "message": "This is PackageHandler.Build().\n\n\u003e why not have PackageManager instantiate PackageHandler with the knowledge of how to build the package?\n\nWell, that\u0027s the original design...some context:\nWe have 3 layers each depends on previous layer:\n\n- Generator\n- Action \u003c- Depends on PackageManager to replace placeholders with output path\n- Derivation \u003c- Build(...) depends on derivation to execute command\n\n(PackageManager \u003c- Action \u003c- Derivation \u003c- PackageManager)\n\nThis creates a circular dependency for PackageManager. Either we makes Action -\u003e Derivation a.k.a ActionProcessor part of the PackageManager so everything hiddens in PackageManager\u0027s implementation, or we break its dependency on Derivation.\n\nI landed with making PackageManager not depending on Derivation so we can further decouple ActionProcessor with PackageManager. This lays nicely with the concept that PackageHandler is a Handler, not the Package itself.",
       "parentUuid": "8c4493ca_b867fadb",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 8
+      },
+      "revId": "f7d9feab116fff635df04a98563d8ee85af687fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "846e1667_04d15657",
+        "filename": "go/src/infra/libs/cipkg_new/core/packages.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-28T07:11:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fc300053_c3eaf9e0",
       "range": {
         "startLine": 34,
         "startChar": 4,

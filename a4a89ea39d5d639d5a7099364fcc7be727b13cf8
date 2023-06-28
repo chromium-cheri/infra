@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec059607_b97aed9d",
+        "filename": "go/src/infra/libs/cipkg_new/base/actions/reexec.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-28T07:11:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb7f6434_ad978d10",
+      "revId": "a4a89ea39d5d639d5a7099364fcc7be727b13cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1dd6bceb_325356ef",
@@ -65,6 +83,24 @@
       "writtenOn": "2023-06-27T07:28:03Z",
       "side": 1,
       "message": "I\u0027m not sure this works; I think you need to check sealed only while holding the lock?",
+      "revId": "a4a89ea39d5d639d5a7099364fcc7be727b13cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b163e05_70269ac5",
+        "filename": "go/src/infra/libs/cipkg_new/base/actions/reexec.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-28T07:11:57Z",
+      "side": 1,
+      "message": "Fixed :)",
+      "parentUuid": "1dd6bceb_325356ef",
       "revId": "a4a89ea39d5d639d5a7099364fcc7be727b13cf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8cb0996_5949c020",
+        "filename": "go/src/infra/libs/cipkg_new/base/actions/transformer.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-28T07:11:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a48e4bc_501b9804",
+      "revId": "a4a89ea39d5d639d5a7099364fcc7be727b13cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a1a32ef_2147e86d",
@@ -99,6 +153,24 @@
       "writtenOn": "2023-06-27T07:28:03Z",
       "side": 1,
       "message": "does it need to be unique at all?",
+      "revId": "a4a89ea39d5d639d5a7099364fcc7be727b13cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c22c7366_684444e6",
+        "filename": "go/src/infra/libs/cipkg_new/core/action.proto",
+        "patchSetId": 31
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-28T07:11:57Z",
+      "side": 1,
+      "message": "No (from cipkg\u0027s perspective). 3pp packages can check their uniqueness.",
+      "parentUuid": "1a1a32ef_2147e86d",
       "revId": "a4a89ea39d5d639d5a7099364fcc7be727b13cf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
