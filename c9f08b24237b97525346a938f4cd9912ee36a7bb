@@ -16,6 +16,40 @@
       "message": "Addressed Greg\u0027s comments minus the testing portion. Didn\u0027t see Gary\u0027s comment come in, so I\u0027ll be sending another revision out for that!",
       "revId": "c9f08b24237b97525346a938f4cd9912ee36a7bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b72fba5f_63489432",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-06-28T18:38:52Z",
+      "side": 1,
+      "message": "Does this work? I\u0027d expect we need all the params in this list as dependencies for it to run more than once.",
+      "revId": "c9f08b24237b97525346a938f4cd9912ee36a7bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16c8acbe_8c7780e1",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-06-28T18:38:52Z",
+      "side": 1,
+      "message": "```suggestion\n  const api: Api \u003d { setPage, setRowsPerPage, setFilter, ... }\n```",
+      "revId": "c9f08b24237b97525346a938f4cd9912ee36a7bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
