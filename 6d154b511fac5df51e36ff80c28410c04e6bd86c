@@ -16,6 +16,24 @@
       "message": "I think you need e.g. `linux-.*` here since it\u0027s regex? Also for random reason the windows prebuilt is 7z.",
       "revId": "6d154b511fac5df51e36ff80c28410c04e6bd86c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdf478a9_79a66e00",
+        "filename": "3pp/zephyr_sdk/3pp.pb",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1530058
+      },
+      "writtenOn": "2023-06-28T14:44:55Z",
+      "side": 1,
+      "message": "Thanks, I\u0027ll make that change.\nRegarding windows prebuilt, that\u0027s what being downloaded from Zephyr.  Is there a config to unpack a 7z file?\nhttps://github.com/zephyrproject-rtos/sdk-ng/releases/tag/v0.16.1",
+      "parentUuid": "9faf56fe_461cf92e",
+      "revId": "6d154b511fac5df51e36ff80c28410c04e6bd86c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
