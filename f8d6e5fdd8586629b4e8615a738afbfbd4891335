@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38d2e9d9_ad57c176",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-28T08:02:07Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f0d4f90d_7790c565",
+      "range": {
+        "startLine": 334,
+        "startChar": 25,
+        "endLine": 334,
+        "endChar": 30
+      },
+      "revId": "f8d6e5fdd8586629b4e8615a738afbfbd4891335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74039b0c_17af8685",
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "Many users enable remote execution via `use_remoteexec\u003dtrue`. If Siso saids \"reapi is disabled\", that would be confusing.",
       "parentUuid": "f683186c_1b208909",
+      "range": {
+        "startLine": 333,
+        "startChar": 3,
+        "endLine": 335,
+        "endChar": 2
+      },
+      "revId": "f8d6e5fdd8586629b4e8615a738afbfbd4891335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e77c0cc0_40807841",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-28T08:02:07Z",
+      "side": 1,
+      "message": "ok. leave it as is.",
+      "parentUuid": "36c02b2b_ada2680f",
       "range": {
         "startLine": 333,
         "startChar": 3,
