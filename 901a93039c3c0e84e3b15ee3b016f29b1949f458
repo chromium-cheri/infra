@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d548e4e6_7d84a509",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1525454
+      },
+      "writtenOn": "2023-06-28T17:18:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "70e7ab31_4ab2d1ac",
+      "revId": "901a93039c3c0e84e3b15ee3b016f29b1949f458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f2854a1_87556b80",
@@ -75,6 +93,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "339da0ae_db1f7568",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1525454
+      },
+      "writtenOn": "2023-06-28T17:18:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3f2854a1_87556b80",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 43
+      },
+      "revId": "901a93039c3c0e84e3b15ee3b016f29b1949f458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8625ba4b_805d095d",
@@ -88,6 +130,30 @@
       "writtenOn": "2023-06-28T16:04:20Z",
       "side": 1,
       "message": "Catch and throw errors?",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 46
+      },
+      "revId": "901a93039c3c0e84e3b15ee3b016f29b1949f458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f783fa0f_a0da2aff",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1525454
+      },
+      "writtenOn": "2023-06-28T17:18:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8625ba4b_805d095d",
       "range": {
         "startLine": 99,
         "startChar": 2,
