@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4d16521_52415825",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-06-28T20:52:32Z",
+      "side": 1,
+      "message": "LGTM + nits",
+      "revId": "a172dc326389cb3440e70ccb6e26f4fc33c56fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99ed837a_f53e3cde",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/inventory_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1888,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-06-28T20:52:32Z",
+      "side": 1,
+      "message": "Use `ctx :\u003d memory.Use(context.Background())` from go.chromium.org/luci/gae/impl/memory instead",
+      "range": {
+        "startLine": 1888,
+        "startChar": 1,
+        "endLine": 1888,
+        "endChar": 53
+      },
+      "revId": "a172dc326389cb3440e70ccb6e26f4fc33c56fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
