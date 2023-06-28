@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "fae8e82c_61db0534",
+        "filename": "go/src/infra/unifiedfleet/app/controller/kvm_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-28T20:47:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa3c066d_d82b8db1",
+      "range": {
+        "startLine": 577,
+        "startChar": 11,
+        "endLine": 577,
+        "endChar": 14
+      },
+      "revId": "77843c9fcaa26bc52105eeb498ae287414181d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0a09b283_65a300d0",
         "filename": "go/src/infra/unifiedfleet/app/controller/kvm_test.go",
         "patchSetId": 2
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34ef62a2_28f4630f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/rpm_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-28T20:47:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ea22625_5dcd7373",
+      "range": {
+        "startLine": 222,
+        "startChar": 11,
+        "endLine": 222,
+        "endChar": 14
+      },
+      "revId": "77843c9fcaa26bc52105eeb498ae287414181d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e8837d3_11747e39",
@@ -94,6 +142,30 @@
       "writtenOn": "2023-06-28T20:43:01Z",
       "side": 1,
       "message": "rack",
+      "range": {
+        "startLine": 493,
+        "startChar": 11,
+        "endLine": 493,
+        "endChar": 14
+      },
+      "revId": "77843c9fcaa26bc52105eeb498ae287414181d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d3bfaed_a44f4ecf",
+        "filename": "go/src/infra/unifiedfleet/app/controller/rpm_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-28T20:47:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e8837d3_11747e39",
       "range": {
         "startLine": 493,
         "startChar": 11,
@@ -134,6 +206,30 @@
       "writtenOn": "2023-06-28T20:43:01Z",
       "side": 1,
       "message": "`p.Realm \u003d util.ToUFSRealm(p.GetLocation().GetZone().String())` ?",
+      "range": {
+        "startLine": 61,
+        "startChar": 1,
+        "endLine": 62,
+        "endChar": 16
+      },
+      "revId": "77843c9fcaa26bc52105eeb498ae287414181d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3a934d3_a39d1050",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/rack.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-28T20:47:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b98434b_6a654347",
       "range": {
         "startLine": 61,
         "startChar": 1,
