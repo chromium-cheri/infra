@@ -24,3 +24,16 @@ export function formatTime(seconds: number) {
 export function formatNumber(num: number) {
   return new Intl.NumberFormat().format(num);
 }
+
+export function formatDate(date : Date) {
+  const year = date.getFullYear();
+  let month : any = date.getMonth() + 1;
+  let day : any = date.getDate();
+  if (month.toString().length === 1) {
+    month = '0' + month.toString();
+  }
+  if (day.toString().length === 1) {
+    day = '0' + day.toString();
+  }
+  return year.toString() + '-' + month + '-' + day;
+}
