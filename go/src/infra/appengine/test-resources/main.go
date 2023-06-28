@@ -70,7 +70,7 @@ func main() {
 		stats = &testResourcesServer{
 			Client: client,
 		}
-		srv.Options.DefaultRequestTimeout = time.Minute * 10
+		srv.Options.DefaultRequestTimeout = time.Minute * 100
 		cron.RegisterHandler("update-daily-summary", updateDailySummary)
 
 		// All RPC APIs.
