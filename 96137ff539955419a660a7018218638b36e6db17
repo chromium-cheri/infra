@@ -211,6 +211,24 @@
       "parentUuid": "d6aef01f_d1fae562",
       "revId": "96137ff539955419a660a7018218638b36e6db17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0e8eb14_4572be36",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-06-28T00:52:44Z",
+      "side": 1,
+      "message": "This CL shouldn\u0027t affect LUCI Analysis because we only assign `errors[0].Message` to the PrimaryErrorMessage field. The concatenation stuff is within Testhaus scope.",
+      "parentUuid": "671a74b1_70e3135a",
+      "revId": "96137ff539955419a660a7018218638b36e6db17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
