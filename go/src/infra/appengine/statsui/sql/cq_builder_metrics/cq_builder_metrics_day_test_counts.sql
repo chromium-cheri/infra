@@ -1,0 +1,69 @@
+-- This query updates the 'P50 Slow Tests' and 'P90 Slow Tests' metrics in the cq_builder_metrics_day
+-- table. It uses an interval of the last 2 days so that there is some redundancy if the job fails
+-- Slow tests are defined as tests that take longer than 5 minutes to run at P50, or 10m to run at P90.
+-- We also exclude any tests that have fewer than 10 runs to remove one-off test runs like
+-- https://crrev.com/c/2545074/13
+-- This query is meant to be almost identical to the one in cq_builder_metrics_week_slow_tests.sql.
+
+-- The lines below are used by the deploy tool.
+--name: Populate cq_builder_metrics_day slow test metrics
+--schedule: every 4 hours synchronized
+
+DECLARE start_date DATE DEFAULT DATE_SUB(CURRENT_DATE('PST8PDT'), INTERVAL 2 DAY);
+-- This isn't really needed, but useful to have around when doing backfills
+-- The end_date is exclusive, so if it's on a Monday then that week won't be
+-- included. This is why we add a day to it.
+DECLARE end_date DATE DEFAULT DATE_ADD(CURRENT_DATE('PST8PDT'), INTERVAL 1 DAY);
+DECLARE start_ts TIMESTAMP DEFAULT TIMESTAMP(start_date, 'PST8PDT');
+DECLARE end_ts TIMESTAMP DEFAULT TIMESTAMP(end_date, 'PST8PDT');
+
+-- Merge statement
+MERGE INTO
+  `chrome-trooper-analytics.metrics.cq_builder_metrics_day` AS T
+USING
+  (
+  WITH test_ids AS (
+      SELECT
+        DATE(partition_time) `date`,
+        MAX(partition_time) max_result_time,
+        COUNT(DISTINCT tr.test_id) test_count,
+        (SELECT v.value FROM tr.variant v WHERE v.key = 'builder') builder,
+        (SELECT v.value FROM tr.variant v WHERE v.key = 'test_suite') test_suite,
+      FROM chrome-luci-data.chrome.try_test_results tr
+      WHERE tr.parent.realm = "chrome:try"
+        AND tr.partition_time >= TIMESTAMP_SUB(start_ts, INTERVAL 1 DAY)
+        AND tr.partition_time < TIMESTAMP_ADD(end_ts, INTERVAL 1 DAY)
+      GROUP BY builder, test_suite, `date`
+      UNION ALL
+      SELECT
+        DATE(partition_time) `date`,
+        MAX(partition_time) max_result_time,
+        COUNT(DISTINCT tr.test_id) test_count,
+        (SELECT v.value FROM tr.variant v WHERE v.key = 'builder') builder,
+        (SELECT v.value FROM tr.variant v WHERE v.key = 'test_suite') test_suite,
+      FROM chrome-luci-data.chrome.try_test_results tr
+      WHERE tr.parent.realm = "chromium:try"
+        AND tr.partition_time >= TIMESTAMP_SUB(start_ts, INTERVAL 1 DAY)
+        AND tr.partition_time < TIMESTAMP_ADD(end_ts, INTERVAL 1 DAY)
+      GROUP BY builder, test_suite, `date`
+    )
+  SELECT
+    date,
+    'Test Case Count' AS metric,
+    builder,
+    -- Use the latest result as our dirty flag so we don't have to waste merging with the build table
+    MAX(max_result_time) AS max_builder_start_time,
+    ARRAY_AGG(
+      STRUCT(test_suite AS label, CAST(test_count AS NUMERIC) AS value)
+      ORDER BY test_suite
+    ) AS value_agg,
+  FROM test_ids
+  GROUP BY `date`, builder
+  ) S
+ON
+  T.date = S.date AND T.metric = S.metric AND T.builder = S.builder
+  WHEN MATCHED AND T.checkpoint != string(S.max_builder_start_time, "UTC") THEN
+    UPDATE SET value_agg = S.value_agg, checkpoint = string(S.max_builder_start_time, "UTC"), last_updated = current_timestamp()
+  WHEN NOT MATCHED THEN
+    INSERT (date, metric, builder, value_agg, last_updated, checkpoint)
+    VALUES (date, metric, builder, value_agg, current_timestamp(), string(max_builder_start_time, "UTC"));
