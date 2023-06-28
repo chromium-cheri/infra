@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7028df0_cf340a47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-28T13:50:20Z",
+      "side": 1,
+      "message": "pls wait for Anu review as well",
+      "revId": "901a93039c3c0e84e3b15ee3b016f29b1949f458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70e7ab31_4ab2d1ac",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-06-28T13:50:20Z",
+      "side": 1,
+      "message": "nit: missing `.` at end of second sentence",
+      "revId": "901a93039c3c0e84e3b15ee3b016f29b1949f458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
