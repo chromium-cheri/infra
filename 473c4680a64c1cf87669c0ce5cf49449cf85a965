@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffe805ec_da8fcb06",
+        "filename": "go/src/infra/cros/dutstate/dutstate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-28T21:14:17Z",
+      "side": 1,
+      "message": "will consider later on refactoring.",
+      "parentUuid": "05dcac24_967b458b",
+      "range": {
+        "startLine": 81,
+        "startChar": 57,
+        "endLine": 81,
+        "endChar": 61
+      },
+      "revId": "473c4680a64c1cf87669c0ce5cf49449cf85a965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4c71c25_d33a2b61",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-06-28T21:11:29Z",
       "side": 1,
       "message": "nit: no need to initialize it w/ empty value.",
+      "revId": "473c4680a64c1cf87669c0ce5cf49449cf85a965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01b0ecd5_0f1a948c",
+        "filename": "go/src/infra/cros/dutstate/dutstate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-28T21:14:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4c71c25_d33a2b61",
       "revId": "473c4680a64c1cf87669c0ce5cf49449cf85a965",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
