@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61726cab_17db0939",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesTable.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-06-29T22:22:17Z",
+      "side": 1,
+      "message": "Does the autoformatter format it like this? It\u0027s so ugly. Would be nice if it was:\n```\n\u003cButton ... onClick\u003d{() \u003d\u003e handleButtonClick(sortType)}\u003e\n```",
+      "revId": "3118103abdd61012c81f017bd058c9da82d177de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc197306_959c6e49",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesTable.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-06-29T22:22:17Z",
+      "side": 1,
+      "message": "This needs a colspan, some way to center the text, and probably a min-height. Also it should be a td component.",
+      "revId": "3118103abdd61012c81f017bd058c9da82d177de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
