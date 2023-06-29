@@ -47,12 +47,6 @@ func (tsi *TrackerServerImpl) PushBotsForAdminTasks(ctx context.Context, req *fl
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
 
-	cfg := config.Get(ctx)
-	sc, err := tsi.newSwarmingClient(ctx, cfg.Swarming.Host)
-	if err != nil {
-		return nil, errors.Annotate(err, "failed to obtain Swarming client").Err()
-	}
-
 	dutState, ok := clients.DutStateRevMap[req.GetTargetDutState()]
 	if !ok {
 		return nil, fmt.Errorf("DutState=%#v does not map to swarming value", req.GetTargetDutState())
