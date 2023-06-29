@@ -7,6 +7,7 @@ package frontend
 import (
 	"context"
 	"fmt"
+	"net/http"
 	"time"
 
 	swarming "go.chromium.org/luci/common/api/swarming/swarming/v1"
@@ -15,13 +16,21 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry"
 	"go.chromium.org/luci/grpc/grpcutil"
+	"go.chromium.org/luci/server/auth"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	"infra/appengine/crosskylabadmin/internal/app/clients"
 	"infra/appengine/crosskylabadmin/internal/app/config"
 	"infra/appengine/crosskylabadmin/internal/app/frontend/util"
+	"infra/appengine/crosskylabadmin/internal/ufs"
+	"infra/appengine/crosskylabadmin/site"
 	"infra/cros/lab_inventory/utilization"
+	"infra/cros/recovery/karte"
+	"infra/cros/recovery/logger/metrics"
+	ufsAPI "infra/unifiedfleet/api/v1/rpc"
 )
+
+const labstationRebootKind = `action:reboot_by_request`
 
 // SwarmingFactory is a constructor for a SwarmingClient.
 type SwarmingFactory func(c context.Context, host string) (clients.SwarmingClient, error)
@@ -41,6 +50,22 @@ func (tsi *TrackerServerImpl) newSwarmingClient(c context.Context, host string) 
 	return clients.NewSwarmingClient(c, host)
 }
 
+func getKarteClient(ctx context.Context) (metrics.Metrics, error) {
+	cfg := config.Get(ctx)
+	// Create the Karte client
+	transport, err := auth.GetRPCTransport(ctx, auth.AsSelf)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to get RPC transport").Err()
+	}
+	kClient, err := karte.NewMetricsWithHttp(ctx, &http.Client{
+		Transport: transport,
+	}, cfg.GetKarte().GetHost(), site.DefaultPRPCOptions)
+	if err != nil {
+		return nil, err
+	}
+	return kClient, nil
+}
+
 // PushBotsForAdminTasks implements the fleet.Tracker.pushBotsForAdminTasks() method.
 func (tsi *TrackerServerImpl) PushBotsForAdminTasks(ctx context.Context, req *fleet.PushBotsForAdminTasksRequest) (res *fleet.PushBotsForAdminTasksResponse, err error) {
 	defer func() {
@@ -51,6 +76,25 @@ func (tsi *TrackerServerImpl) PushBotsForAdminTasks(ctx context.Context, req *fl
 	sc, err := tsi.newSwarmingClient(ctx, cfg.Swarming.Host)
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to obtain Swarming client").Err()
+	}
+
+	// Get the Karte client if and only if we are using a non-default strategy.
+	var kClient metrics.Metrics
+	var ufsClient ufs.Client
+	if req.GetSchedulingStrategy() != fleet.PushBotsForAdminTasksRequest_DefaultSchedulingStrategy {
+		var err error
+		kClient, err = getKarteClient(ctx)
+		if err != nil {
+			logging.Errorf(ctx, "error setting up Karte client: %s")
+		}
+		httpClient, err := ufs.NewHTTPClient(ctx)
+		if err != nil {
+			logging.Errorf(ctx, "error setting up Karte client: %s")
+		}
+		ufsClient, err = ufs.NewClient(ctx, httpClient, cfg.GetUFS().GetHost())
+		if err != nil {
+			logging.Errorf(ctx, "error setting up Karte client: %s")
+		}
 	}
 
 	dutState, ok := clients.DutStateRevMap[req.GetTargetDutState()]
@@ -68,12 +112,53 @@ func (tsi *TrackerServerImpl) PushBotsForAdminTasks(ctx context.Context, req *fl
 	}
 	logging.Infof(ctx, "successfully get %d alive idle cros bots with dut_state %q.", len(bots), dutState)
 
+	// Get a list of all the bots that are candidates for smart scheduling.
+	var smartScheduleBots []string
+	if req.GetSchedulingStrategy() != fleet.PushBotsForAdminTasksRequest_DefaultSchedulingStrategy {
+		// Use the Karte client to gather the relevant labstations.
+		var labstations []string
+		if kClient != nil {
+			now := time.Now()
+			results, err := kClient.Search(ctx, &metrics.Query{
+				// This time should be slightly larger than the sweep frequency (-3 minutes)
+				StartTime:  now.Add(-3 * time.Minute),
+				StopTime:   now,
+				ActionKind: labstationRebootKind,
+				Limit:      2000,
+			})
+			if err != nil {
+				logging.Errorf(ctx, "error retrieving information from karte client: %s", err)
+			}
+			for _, action := range results.Actions {
+				labstations = append(labstations, action.Hostname)
+			}
+		}
+
+		resp, err := ufsClient.GetDUTsForLabstation(ctx, &ufsAPI.GetDUTsForLabstationRequest{
+			Hostname: labstations,
+		})
+		if err != nil {
+			logging.Errorf(ctx, "error retrieving information from karte client: %s", err)
+		}
+		for _, item := range resp.GetItems() {
+			for _, hostname := range item.GetDutName() {
+				smartScheduleBots = append(smartScheduleBots, fmt.Sprintf("crossk-%s", hostname))
+			}
+		}
+	}
+
 	// Parse BOT id to schedule tasks for readability.
 	repairBOTs := identifyBotsForRepair(ctx, bots)
 	err = clients.PushRepairDUTs(ctx, repairBOTs, dutState)
 	if err != nil {
 		logging.Infof(ctx, "push repair bots: %v", err)
 		return nil, errors.New("failed to push repair duts")
+	}
+	if req.GetSchedulingStrategy() != fleet.PushBotsForAdminTasksRequest_DefaultSchedulingStrategy {
+		if err := clients.PushRepairDUTs(ctx, smartScheduleBots, "repair_failed"); err != nil {
+			logging.Infof(ctx, "push repair bots: %v", err)
+			return nil, errors.New("failed to push repair duts")
+		}
 	}
 	return &fleet.PushBotsForAdminTasksResponse{}, nil
 }
