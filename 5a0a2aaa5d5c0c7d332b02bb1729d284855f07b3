@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50003421_124da5dd",
+        "filename": "go/src/infra/appengine/statsui/sql/cq_builder_metrics/cq_builder_metrics_day_test_counts.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-06-29T22:16:31Z",
+      "side": 1,
+      "message": "Do some TZ date extraction using https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/appengine/statsui/sql/cq_builder_metrics/cq_builder_metrics_day_total_suite_runtime.sql;l\u003d24 so that it lines up with the rest of the data.",
+      "revId": "5a0a2aaa5d5c0c7d332b02bb1729d284855f07b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7f29c35_3ebe24c1",
+        "filename": "go/src/infra/appengine/statsui/sql/cq_builder_metrics/cq_builder_metrics_day_test_counts.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-06-29T22:16:31Z",
+      "side": 1,
+      "message": "chromium?",
+      "revId": "5a0a2aaa5d5c0c7d332b02bb1729d284855f07b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9065faaf_146fad64",
+        "filename": "go/src/infra/appengine/statsui/sql/cq_builder_metrics/cq_builder_metrics_day_test_counts.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-06-29T22:16:31Z",
+      "side": 1,
+      "message": "What do you think about \"Test Case Count\" vs just \"Test Count\"",
+      "revId": "5a0a2aaa5d5c0c7d332b02bb1729d284855f07b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
