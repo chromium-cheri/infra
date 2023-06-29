@@ -16,6 +16,24 @@
       "message": "please add description and how it uses in the system.",
       "revId": "73bd1be8527047dfbe4f8f91471080ba3bc807f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b7d3b46_a58dd657",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/tracker.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-06-29T21:41:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d60662e_fa70221a",
+      "revId": "73bd1be8527047dfbe4f8f91471080ba3bc807f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
