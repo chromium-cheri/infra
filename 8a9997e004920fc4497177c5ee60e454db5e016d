@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f70299d5_a8e22b0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-06-29T21:02:43Z",
+      "side": 1,
+      "message": "Added, thanks!",
+      "parentUuid": "48aac703_ed66ab78",
+      "revId": "8a9997e004920fc4497177c5ee60e454db5e016d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb164bcc_05c602fb",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-06-29T03:19:56Z",
       "side": 1,
       "message": "anything which requires SSH need to be run after SSH established otherwise it will fail.",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 15,
+        "endChar": 12
+      },
+      "revId": "8a9997e004920fc4497177c5ee60e454db5e016d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1cf9984_d0495723",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-06-29T21:02:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb164bcc_05c602fb",
       "range": {
         "startLine": 15,
         "startChar": 3,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a47cf8f7_77b6fff0",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 3183,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-06-29T21:02:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "487f9f9b_4921c727",
+      "range": {
+        "startLine": 3181,
+        "startChar": 3,
+        "endLine": 3183,
+        "endChar": 5
+      },
+      "revId": "8a9997e004920fc4497177c5ee60e454db5e016d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b74059eb_f54e3811",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-06-29T03:19:56Z",
       "side": 1,
       "message": "nit: seem the action is extra layer and dependencies can be move to \"Audit cellular\" directly to reduce levels",
+      "range": {
+        "startLine": 3202,
+        "startChar": 0,
+        "endLine": 3203,
+        "endChar": 39
+      },
+      "revId": "8a9997e004920fc4497177c5ee60e454db5e016d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55c85601_b5393061",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 3203,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-06-29T21:02:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b74059eb_f54e3811",
       "range": {
         "startLine": 3202,
         "startChar": 0,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d2dd55e_393018ac",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 3214,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-06-29T21:02:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ca5abc5_a45141ef",
+      "range": {
+        "startLine": 3214,
+        "startChar": 4,
+        "endLine": 3214,
+        "endChar": 24
+      },
+      "revId": "8a9997e004920fc4497177c5ee60e454db5e016d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfa77379_035d5e1b",
@@ -123,6 +237,30 @@
       "writtenOn": "2023-06-29T03:19:56Z",
       "side": 1,
       "message": "that will make it run only once even if it failed at first attempt. is it a plan?",
+      "range": {
+        "startLine": 3220,
+        "startChar": 27,
+        "endLine": 3220,
+        "endChar": 47
+      },
+      "revId": "8a9997e004920fc4497177c5ee60e454db5e016d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c705861_4fd5d910",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 3220,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-06-29T21:02:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfa77379_035d5e1b",
       "range": {
         "startLine": 3220,
         "startChar": 27,
@@ -156,6 +294,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5dbc60b_ccf2c5fd",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 3229,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-06-29T21:02:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e4e6c6d_a958fea4",
+      "range": {
+        "startLine": 3229,
+        "startChar": 4,
+        "endLine": 3229,
+        "endChar": 24
+      },
+      "revId": "8a9997e004920fc4497177c5ee60e454db5e016d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d171ea0_cbeff9b2",
@@ -169,6 +331,24 @@
       "writtenOn": "2023-06-29T03:19:56Z",
       "side": 1,
       "message": "nit: if possible to extract it to the separate cl",
+      "revId": "8a9997e004920fc4497177c5ee60e454db5e016d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ec0e91c_32bc3a07",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-06-29T21:02:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d171ea0_cbeff9b2",
       "revId": "8a9997e004920fc4497177c5ee60e454db5e016d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -190,6 +370,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab930991_d9c7d62d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-06-29T21:02:43Z",
+      "side": 1,
+      "message": "Split the action into multiple rather than using `config_net_log` script, and added a dependency on CLI/daemon being found on the DUT to ensure we\u0027re not dependent on the OS version.",
+      "parentUuid": "b0dd9268_36352d25",
+      "revId": "8a9997e004920fc4497177c5ee60e454db5e016d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d02d5f6_de8620ad",
@@ -203,6 +401,30 @@
       "writtenOn": "2023-06-29T03:19:56Z",
       "side": 1,
       "message": "nit: as it used only one probably we can just add it to the string const used to build final comand",
+      "range": {
+        "startLine": 263,
+        "startChar": 29,
+        "endLine": 263,
+        "endChar": 50
+      },
+      "revId": "8a9997e004920fc4497177c5ee60e454db5e016d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56a424ab_bf4d13d4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-06-29T21:02:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d02d5f6_de8620ad",
       "range": {
         "startLine": 263,
         "startChar": 29,
