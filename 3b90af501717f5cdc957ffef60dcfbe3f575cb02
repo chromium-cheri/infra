@@ -22,6 +22,30 @@
       },
       "revId": "3b90af501717f5cdc957ffef60dcfbe3f575cb02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f0dffde_5d3b0c0a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/cron/cron.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-06-29T20:39:45Z",
+      "side": 1,
+      "message": "For now, I want to make a strategy a \"big thing\" that describes your overall approach.\n\nI think allowing multiple strategies to be in effect at the same time will make the logic more complicated without much benefit, since we need to ensure that every combination of strategies works together in a reasonable way.\n\nWhat do you think?",
+      "parentUuid": "4756f6a1_7fe906fd",
+      "range": {
+        "startLine": 71,
+        "startChar": 62,
+        "endLine": 71,
+        "endChar": 124
+      },
+      "revId": "3b90af501717f5cdc957ffef60dcfbe3f575cb02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
