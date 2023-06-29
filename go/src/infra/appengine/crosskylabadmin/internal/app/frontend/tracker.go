@@ -7,6 +7,7 @@ package frontend
 import (
 	"context"
 	"fmt"
+	"net/http"
 	"time"
 
 	swarming "go.chromium.org/luci/common/api/swarming/swarming/v1"
@@ -15,12 +16,15 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry"
 	"go.chromium.org/luci/grpc/grpcutil"
+	"go.chromium.org/luci/server/auth"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	"infra/appengine/crosskylabadmin/internal/app/clients"
 	"infra/appengine/crosskylabadmin/internal/app/config"
 	"infra/appengine/crosskylabadmin/internal/app/frontend/util"
+	"infra/appengine/crosskylabadmin/site"
 	"infra/cros/lab_inventory/utilization"
+	"infra/cros/recovery/karte"
 )
 
 // SwarmingFactory is a constructor for a SwarmingClient.
@@ -52,6 +56,18 @@ func (tsi *TrackerServerImpl) PushBotsForAdminTasks(ctx context.Context, req *fl
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to obtain Swarming client").Err()
 	}
+	// Create the Karte client
+	transport, err := auth.GetRPCTransport(ctx, auth.AsSelf)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to get RPC transport").Err()
+	}
+	_, err = karte.NewMetricsWithHttp(ctx, &http.Client{
+		Transport: transport,
+	}, cfg.GetKarte().GetHost(), site.DefaultPRPCOptions)
+	if err != nil {
+		// TODO(gregorynisbet): Make this error kill the request.
+		logging.Errorf(ctx, "error setting up Karte client: %s")
+	}
 
 	dutState, ok := clients.DutStateRevMap[req.GetTargetDutState()]
 	if !ok {
@@ -67,6 +83,8 @@ func (tsi *TrackerServerImpl) PushBotsForAdminTasks(ctx context.Context, req *fl
 		return nil, errors.Annotate(err, reason).Err()
 	}
 	logging.Infof(ctx, "successfully get %d alive idle cros bots with dut_state %q.", len(bots), dutState)
+
+	// Get information on the bots that are candidates for smart scheduling.
 
 	// Parse BOT id to schedule tasks for readability.
 	repairBOTs := identifyBotsForRepair(ctx, bots)
