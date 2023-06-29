@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "deb45b5d_9ce6889d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-06-29T00:55:19Z",
+      "side": 1,
+      "message": "Do I need to add that xo/terminfo package somewhere else to be rolled in properly? It was added to go.mod \u0026 go.sum\n\nhttps://crrev.com/c/4634498",
+      "revId": "1ec4be692008dab05d77dde912a29a081705fe9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
