@@ -23,6 +23,7 @@ import (
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	"infra/appengine/crosskylabadmin/internal/app/config"
 	"infra/appengine/crosskylabadmin/internal/app/frontend"
+	"infra/appengine/crosskylabadmin/internal/types"
 )
 
 // InstallHandlers installs handlers for cron jobs that are part of this app.
@@ -36,13 +37,13 @@ func InstallHandlers(r *router.Router, mwBase router.MiddlewareChain) {
 	r.GET("/internal/cron/import-service-config", mwCron, logAndSetHTTPErr(importServiceConfig))
 
 	// Generate repair jobs for needs_repair CrOS DUTs.
-	r.GET("/internal/cron/push-bots-for-admin-tasks", mwCron, logAndSetHTTPErr(pushBotsForAdminTasksHandler([]fleet.DutState{fleet.DutState_NeedsRepair})))
+	r.GET("/internal/cron/push-bots-for-admin-tasks", mwCron, logAndSetHTTPErr(pushBotsForAdminTasksHandler([]fleet.DutState{fleet.DutState_NeedsRepair}, types.DefaultSchedulingStrategy)))
 
 	// Generate repair jobs for repair_failed CrOS DUTs.
-	r.GET("/internal/cron/push-repair-failed-bots-for-admin-tasks-hourly", mwCron, logAndSetHTTPErr(pushBotsForAdminTasksHandler([]fleet.DutState{fleet.DutState_RepairFailed})))
+	r.GET("/internal/cron/push-repair-failed-bots-for-admin-tasks-hourly", mwCron, logAndSetHTTPErr(pushBotsForAdminTasksHandler([]fleet.DutState{fleet.DutState_RepairFailed}, types.DefaultSchedulingStrategy)))
 
 	// Generate repair jobs for needs_manual_repair CrOS DUTs.
-	r.GET("/internal/cron/push-repair-failed-bots-for-admin-tasks-daily", mwCron, logAndSetHTTPErr(pushBotsForAdminTasksHandler([]fleet.DutState{fleet.DutState_NeedsManualRepair})))
+	r.GET("/internal/cron/push-repair-failed-bots-for-admin-tasks-daily", mwCron, logAndSetHTTPErr(pushBotsForAdminTasksHandler([]fleet.DutState{fleet.DutState_NeedsManualRepair}, types.DefaultSchedulingStrategy)))
 
 	// for repair jobs of labstation.
 	r.GET("/internal/cron/push-repair-jobs-for-labstations", mwCron, logAndSetHTTPErr(pushRepairJobsForLabstationsCronHandler))
@@ -68,14 +69,14 @@ func importServiceConfig(c *router.Context) error {
 }
 
 // pushBotsForAdminTasksHandler high-order for pushBotsForAdminTasksCronHandler.
-func pushBotsForAdminTasksHandler(dutStates []fleet.DutState) (err func(c *router.Context) error) {
+func pushBotsForAdminTasksHandler(dutStates []fleet.DutState, strategy types.SchedulingStrategy) (err func(c *router.Context) error) {
 	return func(c *router.Context) error {
-		return pushBotsForAdminTasksCronHandler(c, dutStates)
+		return pushBotsForAdminTasksCronHandler(c, dutStates, strategy)
 	}
 }
 
 // pushBotsForAdminTasksCronHandler pushes bots that require admin tasks to bot queue.
-func pushBotsForAdminTasksCronHandler(c *router.Context, dutStates []fleet.DutState) (err error) {
+func pushBotsForAdminTasksCronHandler(c *router.Context, dutStates []fleet.DutState, strategy types.SchedulingStrategy) (err error) {
 	defer func() {
 		pushBotsForAdminTasksCronHandlerTick.Add(c.Request.Context(), 1, err == nil)
 	}()
@@ -89,7 +90,7 @@ func pushBotsForAdminTasksCronHandler(c *router.Context, dutStates []fleet.DutSt
 	for ind, dutState := range dutStates {
 		dutStateNames[ind] = dutState.String()
 	}
-	logging.Infof(c.Request.Context(), fmt.Sprintf("PushBotsForAdminTasks for states: %v", strings.Join(dutStateNames, ", ")))
+	logging.Infof(c.Request.Context(), fmt.Sprintf("PushBotsForAdminTasks strategy %q for states: %v", string(strategy), strings.Join(dutStateNames, ", ")))
 
 	tsi := frontend.TrackerServerImpl{}
 
