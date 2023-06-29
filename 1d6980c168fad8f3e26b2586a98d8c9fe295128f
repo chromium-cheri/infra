@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7ede40db_60107726",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1194,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-06-29T23:06:03Z",
+      "side": 1,
+      "message": "In this case they\u0027re conditions specific to the `cros_audit_cellular` action. Other new actions may reuse these requirements but the logging actions can succeed without these conditions.",
+      "parentUuid": "a3e50135_15958090",
+      "range": {
+        "startLine": 1193,
+        "startChar": 4,
+        "endLine": 1194,
+        "endChar": 24
+      },
+      "revId": "1d6980c168fad8f3e26b2586a98d8c9fe295128f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "54bc2257_1cc8cad5",
         "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
         "patchSetId": 5
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-29T22:27:56Z",
       "side": 1,
       "message": "please use directly `\"Cellular modem is up\"` as wrapped does not do anything. not sure but i think that is the action which specifies if the model is present,",
+      "range": {
+        "startLine": 1230,
+        "startChar": 4,
+        "endLine": 1230,
+        "endChar": 27
+      },
+      "revId": "1d6980c168fad8f3e26b2586a98d8c9fe295128f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4007098f_f0c87bf3",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-06-29T23:06:03Z",
+      "side": 1,
+      "message": "The main difference here is that `Audit cellular modem` is allowed to fail, while `Is Modem Up` isn\u0027t. They\u0027re separated since we still want to upload logs during the audit if the cellular modem detection fails.\n\nIn the next CL there are some actions that should fail if `Cellular modem is up` fails and I\u0027d prefer to reuse the cached `Cellular modem is up` result in case it fails since it may be somewhat expensive.",
+      "parentUuid": "54bc2257_1cc8cad5",
       "range": {
         "startLine": 1230,
         "startChar": 4,
