@@ -16,6 +16,24 @@
       "message": "please run this in dev and send an email before doing in prod\n\npreferable do the dev testing before merging- some docs at go/ufs-dev, but in general:\n- `make dev-dumper` in UFS root\n- `make dev` in shivas root\n- `./dev-shivas admin cron ufs.indexer.dutstate`\n\nverify logs and entities (https://pantheon.corp.google.com/datastore/databases/-default-/entities;kind\u003dDutState;ns\u003dos/query/kind?referrer\u003dsearch\u0026e\u003d-13802955\u0026project\u003dunified-fleet-system-dev\u0026mods\u003dcomponent_inspector)",
       "revId": "bd0b3f976d2dd9f393f1cba562fed8f4fcf80eb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd920aa4_71c39e7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525454
+      },
+      "writtenOn": "2023-06-29T19:14:12Z",
+      "side": 1,
+      "message": "thanks for the instructions!",
+      "parentUuid": "d71c2b28_fc979bc4",
+      "revId": "bd0b3f976d2dd9f393f1cba562fed8f4fcf80eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
