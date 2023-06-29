@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4756f6a1_7fe906fd",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/cron/cron.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-06-29T19:47:56Z",
+      "side": 1,
+      "message": "I\u0027d recommend to take a slice, as it possible to allow use multiple strategy to matching bots.",
+      "range": {
+        "startLine": 71,
+        "startChar": 62,
+        "endLine": 71,
+        "endChar": 124
+      },
+      "revId": "3b90af501717f5cdc957ffef60dcfbe3f575cb02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
