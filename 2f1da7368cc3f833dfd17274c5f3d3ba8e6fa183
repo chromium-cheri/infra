@@ -22,6 +22,30 @@
       },
       "revId": "2f1da7368cc3f833dfd17274c5f3d3ba8e6fa183",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c110a7bc_0a83bafb",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/containers/templated_container.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2023-06-29T01:10:29Z",
+      "side": 1,
+      "message": "Not using generic template anymore.",
+      "parentUuid": "c48fb513_c3065849",
+      "range": {
+        "startLine": 75,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 28
+      },
+      "revId": "2f1da7368cc3f833dfd17274c5f3d3ba8e6fa183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
