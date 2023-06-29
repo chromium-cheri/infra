@@ -8,9 +8,7 @@ package reapi
 import (
 	"context"
 	"errors"
-	"flag"
 	"fmt"
-	"path"
 	"strings"
 
 	"github.com/bazelbuild/remote-apis-sdks/go/pkg/balancer"
@@ -23,59 +21,14 @@ import (
 	"google.golang.org/protobuf/proto"
 
 	"infra/build/siso/auth/cred"
+	"infra/build/siso/flags"
 	"infra/build/siso/o11y/clog"
 	"infra/build/siso/o11y/iometrics"
 	"infra/build/siso/reapi/digest"
 )
 
-// Option contains options of remote exec API.
-type Option struct {
-	Address  string
-	Instance string
-
-	// use compressed blobs if server supports compressed blobs and size is bigger than this.
-	// When 0 is set, blob compression is disabled.
-	CompressedBlob int64
-}
-
-// RegisterFlags registers flags on the option.
-func (o *Option) RegisterFlags(fs *flag.FlagSet, envs map[string]string) {
-	addr := envs["SISO_REAPI_ADDRESS"]
-	if addr == "" {
-		addr = "remotebuildexecution.googleapis.com:443"
-	}
-	fs.StringVar(&o.Address, "reapi_address", addr, "reapi address")
-	instance := envs["SISO_REAPI_INSTANCE"]
-	if instance == "" {
-		instance = "default_instance"
-	}
-	fs.StringVar(&o.Instance, "reapi_instance", instance, "reapi instance name")
-	fs.Int64Var(&o.CompressedBlob, "reapi_compress_blob", 1024, "use compressed blobs if server supports compressed blobs and size is bigger than this. specify 0 to disable comporession.")
-}
-
-// UpdateProjectID updates the Option for projID and returns cloud project ID to use.
-func (o *Option) UpdateProjectID(projID string) string {
-	if projID != "" && !strings.HasPrefix(o.Instance, "projects/") {
-		o.Instance = path.Join("projects", projID, "instances", o.Instance)
-	}
-	if projID == "" && strings.HasPrefix(o.Instance, "projects/") {
-		projID = strings.Split(o.Instance, "/")[1]
-	}
-	if projID == "" && !strings.HasPrefix(o.Instance, "projects/") {
-		// make Option invalid.
-		o.Instance = ""
-	}
-	return projID
-}
-
-// IsValid returns whether option is valid or not.
-func (o Option) IsValid() bool {
-	return o.Address != "" && o.Instance != ""
-}
-
 // Client is a remote exec API client.
 type Client struct {
-	opt  Option
 	conn *grpc.ClientConn
 
 	capabilities           *rpb.ServerCapabilities
@@ -85,14 +38,14 @@ type Client struct {
 }
 
 // New creates new remote exec API client.
-func New(ctx context.Context, cred cred.Cred, opt Option) (*Client, error) {
-	if opt.Address == "" {
+func New(ctx context.Context, cred cred.Cred) (*Client, error) {
+	if flags.ReAddress == "" {
 		return nil, errors.New("no reapi address")
 	}
-	if opt.Instance == "" {
+	if flags.ReInstance == "" {
 		return nil, errors.New("no reapi instance")
 	}
-	clog.Infof(ctx, "address: %q instance: %q", opt.Address, opt.Instance)
+	clog.Infof(ctx, "address: %q instance: %q", flags.ReAddress, flags.ReInstance)
 
 	// TODO(b/273639326): handle auth failures gracefully.
 
@@ -146,30 +99,29 @@ func New(ctx context.Context, cred cred.Cred, opt Option) (*Client, error) {
 	]
 }`, balancer.Name)))
 
-	conn, err := grpc.DialContext(ctx, opt.Address, dopts...)
+	conn, err := grpc.DialContext(ctx, flags.ReAddress, dopts...)
 	if err != nil {
-		return nil, fmt.Errorf("failed to dial %s: %w", opt.Address, err)
+		return nil, fmt.Errorf("failed to dial %s: %w", flags.ReAddress, err)
 	}
 	cc := rpb.NewCapabilitiesClient(conn)
 	capa, err := cc.GetCapabilities(ctx, &rpb.GetCapabilitiesRequest{
-		InstanceName: opt.Instance,
+		InstanceName: flags.ReInstance,
 	})
 	if err != nil {
 		clog.Errorf(ctx, "Failed to get capabilities: %v", err)
 		conn.Close()
 		return nil, err
 	}
-	clog.Infof(ctx, "capabilities of %s: %s", opt.Instance, capa)
-	if opt.CompressedBlob > 0 {
+	clog.Infof(ctx, "capabilities of %s: %s", flags.ReInstance, capa)
+	if flags.ReCompressedBlob > 0 {
 		if len(capa.GetCacheCapabilities().SupportedCompressors) > 0 && capa.CacheCapabilities.SupportedCompressors[0] != rpb.Compressor_IDENTITY {
-			clog.Infof(ctx, "compressed-blobs/%s for > %d", strings.ToLower(capa.CacheCapabilities.SupportedCompressors[0].String()), opt.CompressedBlob)
+			clog.Infof(ctx, "compressed-blobs/%s for > %d", strings.ToLower(capa.CacheCapabilities.SupportedCompressors[0].String()), flags.ReCompressedBlob)
 		} else {
 			clog.Infof(ctx, "compressed-blobs is not supported")
-			opt.CompressedBlob = 0
+			flags.ReCompressedBlob = 0
 		}
 	}
 	return &Client{
-		opt:          opt,
 		conn:         conn,
 		capabilities: capa,
 		m:            iometrics.New("reapi"),
@@ -202,7 +154,7 @@ func (c *Client) Proto(ctx context.Context, d digest.Digest, p proto.Message) er
 func (c *Client) GetActionResult(ctx context.Context, d digest.Digest) (*rpb.ActionResult, error) {
 	client := rpb.NewActionCacheClient(c.conn)
 	result, err := client.GetActionResult(ctx, &rpb.GetActionResultRequest{
-		InstanceName: c.opt.Instance,
+		InstanceName: flags.ReInstance,
 		ActionDigest: d.Proto(),
 	})
 	c.m.OpsDone(err)

@@ -28,10 +28,7 @@ import (
 	"cloud.google.com/go/profiler"
 	log "github.com/golang/glog"
 	"github.com/google/uuid"
-	"github.com/maruel/subcommands"
-	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/cipd/version"
-	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/system/signals"
 	"google.golang.org/api/option"
 	mrpb "google.golang.org/genproto/googleapis/api/monitoredres"
@@ -41,6 +38,7 @@ import (
 	"infra/build/siso/build"
 	"infra/build/siso/build/buildconfig"
 	"infra/build/siso/build/ninjabuild"
+	"infra/build/siso/flags"
 	"infra/build/siso/hashfs"
 	"infra/build/siso/o11y/clog"
 	"infra/build/siso/o11y/trace"
@@ -54,118 +52,18 @@ import (
 // File name of ninja log.
 const ninjaLogName = ".ninja_log"
 
-// Cmd returns the Command for the `ninja` subcommand provided by this package.
-func Cmd(authOpts auth.Options) *subcommands.Command {
-	return &subcommands.Command{
-		UsageLine: "ninja <args>...",
-		CommandRun: func() subcommands.CommandRun {
-			r := ninjaCmdRun{
-				authOpts: authOpts,
-			}
-			r.init()
-			return &r
-		},
-	}
-}
-
-type ninjaCmdRun struct {
-	subcommands.CommandRunBase
-	authOpts auth.Options
-
-	// flag values
-	dir        string
-	configName string
-	projectID  string
-
-	batch      bool
-	dryRun     bool
-	clobber    bool
-	actionSalt string
-
-	ninjaJobs int
-	fname     string
-
-	cacheDir         string
-	localCacheEnable bool
-	cacheEnableRead  bool
-	// cacheEnableWrite bool
-
-	configRepoDir  string
-	configFilename string
-
-	outputLocalStrategy string
-
-	depsLogFile string
-	// depsLogBucket
-
-	failureSummaryFile string
-	outputLogFile      string
-	explainFile        string
-	localexecLogFile   string
-	metricsJSON        string
-	traceJSON          string
-	buildPprof         string
-	// uploadBuildPprof bool
-
-	fsopt             *hashfs.Option
-	reopt             *reapi.Option
-	reCacheEnableRead bool
-	// reCacheEnableWrite bool
-
-	enableCloudLogging bool
-	// enableCPUProfiler bool
-	enableCloudProfiler      bool
-	cloudProfilerServiceName string
-	enableCloudTrace         bool
-	traceThreshold           time.Duration
-	traceSpanThreshold       time.Duration
-
-	debugMode  debugMode
-	adjustWarn string
-}
-
 // Run runs the `ninja` subcommand.
-func (c *ninjaCmdRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
-	ctx := cli.GetContext(a, c, env)
-	err := c.run(ctx)
-	if err != nil {
-		switch {
-		case errors.Is(err, auth.ErrLoginRequired):
-			fmt.Fprintf(os.Stderr, "need to login: run `siso login`\n")
-		default:
-			msgPrefix := "Error:"
-			suggest := fmt.Sprintf("see %s/%s for command output, or %s/siso.INFO", c.dir, c.outputLogFile, c.dir)
-			if ui.IsTerminal() {
-				msgPrefix = ui.SGR(ui.BackgroundRed, msgPrefix)
-				suggest = ui.SGR(ui.Bold, suggest)
-			}
-			fmt.Fprintf(os.Stderr, "%s: %s\n %v\n", msgPrefix, suggest, err)
-		}
-		return 1
-	}
-	return 0
-}
-
-func (c *ninjaCmdRun) run(ctx context.Context) (err error) {
+func Run(ctx context.Context, args []string) (err error) {
 	ctx, cancel := context.WithCancel(ctx)
 	defer signals.HandleInterrupt(cancel)()
 
-	if c.debugMode.check() {
+	if flags.DebugMode.Check() {
 		return nil
 	}
 
-	if c.ninjaJobs >= 0 {
-		fmt.Fprintf(os.Stderr, "-j is specified. but not supported. b/288829511\n")
-	}
-
-	if c.adjustWarn != "" {
-		fmt.Fprintf(os.Stderr, "-w is specified. but not supported. b/288807840\n")
-	}
-
-	projectID := c.reopt.UpdateProjectID(c.projectID)
 	var credential cred.Cred
-	if projectID != "" {
-		credential, err = cred.New(ctx, c.authOpts)
+	if flags.ProjectID != "" {
+		credential, err = cred.New(ctx, false)
 		if err != nil {
 			return err
 		}
@@ -182,26 +80,26 @@ func (c *ninjaCmdRun) run(ctx context.Context) (err error) {
 		return err
 	}
 	clog.Infof(ctx, "wd: %s", execRoot)
-	if !filepath.IsAbs(c.configRepoDir) {
-		execRoot, err = detectExecRoot(ctx, execRoot, c.configRepoDir)
+	if !filepath.IsAbs(flags.ConfigRepoDir) {
+		execRoot, err = detectExecRoot(ctx, execRoot, flags.ConfigRepoDir)
 		if err != nil {
 			return err
 		}
-		c.configRepoDir = filepath.Join(execRoot, c.configRepoDir)
+		flags.ConfigRepoDir = filepath.Join(execRoot, flags.ConfigRepoDir)
 	}
 	clog.Infof(ctx, "exec_root: %s", execRoot)
 
 	buildID := uuid.New().String()
-	if c.enableCloudLogging {
-		log.Infof("enable cloud logging project=%s id=%s", projectID, buildID)
+	if flags.EnableCloudLogging {
+		log.Infof("enable cloud logging project=%s id=%s", flags.ProjectID, buildID)
 
 		spin := ui.Default.NewSpinner()
-		spin.Start("init cloud logging to %s...", projectID)
+		spin.Start("init cloud logging to %s...", flags.ProjectID)
 		// log_id: "siso.log" and "siso.step"
 		// use generic_task resource
 		// https://cloud.google.com/logging/docs/api/v2/resource-list
 		// https://cloud.google.com/monitoring/api/resources#tag_generic_task
-		client, err := logging.NewClient(ctx, projectID, credential.ClientOptions()...)
+		client, err := logging.NewClient(ctx, flags.ProjectID, credential.ClientOptions()...)
 		if err != nil {
 			return err
 		}
@@ -212,7 +110,7 @@ func (c *ninjaCmdRun) run(ctx context.Context) (err error) {
 		logger, err := clog.New(ctx, client, "siso.log", "siso.step", &mrpb.MonitoredResource{
 			Type: "generic_task",
 			Labels: map[string]string{
-				"project_id": projectID,
+				"project_id": flags.ProjectID,
 				"location":   hostname,
 				"namespace":  execRoot,
 				"job":        fmt.Sprintf("%q", os.Args),
@@ -237,27 +135,27 @@ func (c *ninjaCmdRun) run(ctx context.Context) (err error) {
 	}
 
 	clog.Infof(ctx, "build id: %q", buildID)
-	clog.Infof(ctx, "project id: %q", projectID)
+	clog.Infof(ctx, "project id: %q", flags.ProjectID)
 	clog.Infof(ctx, "commandline %q", os.Args)
 
-	if c.enableCloudProfiler {
-		clog.Infof(ctx, "enable cloud profiler %q in %s", c.cloudProfilerServiceName, projectID)
+	if flags.EnableCloudProfiler {
+		clog.Infof(ctx, "enable cloud profiler %q in %s", flags.CloudProfilerServiceName, flags.ProjectID)
 		err := profiler.Start(profiler.Config{
-			Service:        c.cloudProfilerServiceName,
+			Service:        flags.CloudProfilerServiceName,
 			MutexProfiling: true,
-			ProjectID:      projectID,
+			ProjectID:      flags.ProjectID,
 		}, credential.ClientOptions()...)
 		if err != nil {
 			clog.Errorf(ctx, "failed to start cloud profiler: %v", err)
 		}
 	}
 	var traceExporter *trace.Exporter
-	if c.enableCloudTrace {
-		clog.Infof(ctx, "enable trace in %s [trace > %s]", projectID, c.traceThreshold)
+	if flags.EnableCloudTrace {
+		clog.Infof(ctx, "enable trace in %s [trace > %s]", flags.ProjectID, flags.TraceThreshold)
 		traceExporter, err = trace.NewExporter(ctx, trace.Options{
-			ProjectID:     projectID,
-			StepThreshold: c.traceThreshold,
-			SpanThreshold: c.traceSpanThreshold,
+			ProjectID:     flags.ProjectID,
+			StepThreshold: flags.TraceThreshold,
+			SpanThreshold: flags.TraceSpanThreshold,
 			ClientOptions: append([]option.ClientOption{}, credential.ClientOptions()...),
 		})
 		if err != nil {
@@ -268,14 +166,14 @@ func (c *ninjaCmdRun) run(ctx context.Context) (err error) {
 	// upload build pprof
 
 	cfgrepos := map[string]fs.FS{
-		"config":           os.DirFS(c.configRepoDir),
+		"config":           os.DirFS(flags.ConfigRepoDir),
 		"config_overrides": os.DirFS(filepath.Join(execRoot, ".siso_remote")),
 	}
-	err = os.Chdir(c.dir)
+	err = os.Chdir(flags.WorkDir)
 	if err != nil {
 		return err
 	}
-	clog.Infof(ctx, "change dir to %s", c.dir)
+	clog.Infof(ctx, "change dir to %s", flags.WorkDir)
 	cwd, err := os.Getwd()
 	if err != nil {
 		return err
@@ -289,27 +187,27 @@ func (c *ninjaCmdRun) run(ctx context.Context) (err error) {
 	if !filepath.IsLocal(rdir) {
 		return fmt.Errorf("dir %q is out of exec root %q", cwd, execRoot)
 	}
-	c.dir = rdir
-	clog.Infof(ctx, "working_directory in exec_root: %s", c.dir)
+	flags.WorkDir = rdir
+	clog.Infof(ctx, "working_directory in exec_root: %s", flags.WorkDir)
 	logSymlink(ctx)
 
-	if c.configFilename == "" {
+	if flags.ConfigFilename == "" {
 		return err
 	}
-	flags := make(map[string]string)
-	c.Flags.Visit(func(f *flag.Flag) {
+	flagMap := make(map[string]string)
+	flag.Visit(func(f *flag.Flag) {
 		name := f.Name
 		if name == "C" {
 			name = "dir"
 		}
-		flags[name] = f.Value.String()
+		flagMap[name] = f.Value.String()
 	})
-	targets := c.Flags.Args()
-	flags["targets"] = strings.Join(targets, " ")
+	targets := args
+	flagMap["targets"] = strings.Join(targets, " ")
 	lastTargetsFile := ".siso_last_targets"
 	sameTargets := checkTargets(ctx, lastTargetsFile, targets)
 
-	config, err := buildconfig.New(ctx, c.configFilename, flags, cfgrepos)
+	config, err := buildconfig.New(ctx, flags.ConfigFilename, flagMap, cfgrepos)
 	if err != nil {
 		return err
 	}
@@ -328,12 +226,12 @@ func (c *ninjaCmdRun) run(ctx context.Context) (err error) {
 	wg.Add(1)
 	go func() {
 		defer wg.Done()
-		err := os.MkdirAll(filepath.Dir(c.depsLogFile), 0755)
+		err := os.MkdirAll(filepath.Dir(flags.DepsLogFile), 0755)
 		if err != nil {
 			clog.Warningf(ctx, "failed to mkdir for deps log: %v", err)
 			return
 		}
-		depsLog, err := ninjautil.NewDepsLog(ctx, c.depsLogFile)
+		depsLog, err := ninjautil.NewDepsLog(ctx, flags.DepsLogFile)
 		if err != nil {
 			clog.Warningf(ctx, "failed to load deps log: %v", err)
 			return
@@ -341,18 +239,18 @@ func (c *ninjaCmdRun) run(ctx context.Context) (err error) {
 		localDepsLog = depsLog
 	}()
 
-	if !c.localCacheEnable {
-		c.cacheDir = ""
+	if !flags.LocalCacheEnable {
+		flags.CacheDir = ""
 	}
 	var cacheStore build.CacheStore
-	cacheStore, err = build.NewLocalCache(c.cacheDir)
+	cacheStore, err = build.NewLocalCache(flags.CacheDir)
 	if err != nil {
 		clog.Warningf(ctx, "no local cache enabled: %v", err)
 	}
 	var client *reapi.Client
-	if c.reopt.IsValid() {
-		ui.Default.PrintLines(fmt.Sprintf("reapi instance: %s\n", c.reopt.Instance))
-		client, err = reapi.New(ctx, credential, *c.reopt)
+	if flags.RemoteExecutionEnabled() {
+		ui.Default.PrintLines(fmt.Sprintf("reapi instance: %s\n", flags.ReInstance))
+		client, err = reapi.New(ctx, credential)
 		if err != nil {
 			return err
 		}
@@ -360,23 +258,23 @@ func (c *ninjaCmdRun) run(ctx context.Context) (err error) {
 	}
 	cache, err := build.NewCache(ctx, build.CacheOptions{
 		Store:      cacheStore,
-		EnableRead: c.cacheEnableRead,
+		EnableRead: flags.CacheEnableRead,
 	})
 	if err != nil {
 		clog.Warningf(ctx, "no cache enabled: %v", err)
 	}
 	spin.Start("loading fs state...")
-	c.fsopt.DataSource = dataSource{
+	dataSource := dataSource{
 		cache:  cacheStore,
 		client: client,
 	}
-	hashFS, err := hashfs.New(ctx, *c.fsopt)
+	hashFS, err := hashfs.New(ctx, dataSource)
 	spin.Stop(err)
 	if err != nil {
 		return err
 	}
 	defer func() {
-		if err != nil || c.dryRun {
+		if err != nil || flags.dryRun {
 			return
 		}
 		clog.Infof(ctx, "save targets to %s...", lastTargetsFile)
@@ -393,7 +291,7 @@ func (c *ninjaCmdRun) run(ctx context.Context) (err error) {
 	}()
 
 	clog.Infof(ctx, "sameTargets:%t hashfs clean:%t", sameTargets, hashFS.IsClean())
-	if !c.clobber && !c.dryRun && !c.debugMode.Explain && sameTargets && hashFS.IsClean() {
+	if !flags.clobber && !flags.dryRun && !flags.debugMode.Explain && sameTargets && hashFS.IsClean() {
 		// TODO: better to check digest of .siso_fs_state?
 		ui.Default.PrintLines("Everything is up-to-date. Nothing to do.\n")
 		return nil
@@ -401,8 +299,8 @@ func (c *ninjaCmdRun) run(ctx context.Context) (err error) {
 	os.Remove(lastTargetsFile)
 
 	var failureSummaryWriter io.Writer
-	if c.failureSummaryFile != "" {
-		f, err := os.Create(c.failureSummaryFile)
+	if flags.FailureSummaryFile != "" {
+		f, err := os.Create(flags.FailureSummaryFile)
 		if err != nil {
 			return err
 		}
@@ -417,8 +315,8 @@ func (c *ninjaCmdRun) run(ctx context.Context) (err error) {
 	}
 
 	var outputLogWriter io.Writer
-	if c.outputLogFile != "" {
-		f, err := os.Create(c.outputLogFile)
+	if flags.OutputLogFile != "" {
+		f, err := os.Create(flags.OutputLogFile)
 		if err != nil {
 			return err
 		}
@@ -447,8 +345,8 @@ func (c *ninjaCmdRun) run(ctx context.Context) (err error) {
 		explainWriter = f
 	}
 	var localexecLogWriter io.Writer
-	if c.localexecLogFile != "" {
-		f, err := os.Create(c.localexecLogFile)
+	if flags.LocalExecLogFile != "" {
+		f, err := os.Create(flags.LocalExecLogFile)
 		if err != nil {
 			return err
 		}
@@ -462,9 +360,9 @@ func (c *ninjaCmdRun) run(ctx context.Context) (err error) {
 		localexecLogWriter = f
 	}
 	var metricsJSONWriter io.Writer
-	if c.metricsJSON != "" {
-		rotateFiles(ctx, c.metricsJSON)
-		f, err := os.Create(c.metricsJSON)
+	if flags.MetricsJSON != "" {
+		rotateFiles(ctx, flags.MetricsJSON)
+		f, err := os.Create(flags.MetricsJSON)
 		if err != nil {
 			return err
 		}
@@ -490,15 +388,15 @@ func (c *ninjaCmdRun) run(ctx context.Context) (err error) {
 		}
 	}()
 	var actionSaltBytes []byte
-	if c.actionSalt != "" {
-		actionSaltBytes = []byte(c.actionSalt)
+	if flags.ActionSalt != "" {
+		actionSaltBytes = []byte(flags.ActionSalt)
 	}
-	buildPath := build.NewPath(execRoot, c.dir)
-	if c.traceJSON != "" {
-		rotateFiles(ctx, c.traceJSON)
+	buildPath := build.NewPath(execRoot, flags.WorkDir)
+	if flags.TraceJSON != "" {
+		rotateFiles(ctx, flags.TraceJSON)
 	}
 	var outputLocal func(context.Context, string) bool
-	switch c.outputLocalStrategy {
+	switch flags.OutputLocalStrategy {
 	case "full":
 		outputLocal = func(context.Context, string) bool { return true }
 	case "greedy":
@@ -514,7 +412,7 @@ func (c *ninjaCmdRun) run(ctx context.Context) (err error) {
 	case "minimum":
 		outputLocal = func(context.Context, string) bool { return false }
 	default:
-		return fmt.Errorf("unknown output local strategy:%q. should be full/greedy/minimum", c.outputLocalStrategy)
+		return fmt.Errorf("unknown output local strategy:%q. should be full/greedy/minimum", flags.OutputLocalStrategy)
 	}
 	wg.Wait() // wait for localDepsLog loading
 	if localDepsLog != nil {
@@ -522,12 +420,12 @@ func (c *ninjaCmdRun) run(ctx context.Context) (err error) {
 	}
 	bopts := build.Options{
 		ID:                   buildID,
-		ProjectID:            projectID,
+		ProjectID:            flags.ProjectID,
 		Metadata:             config.Metadata,
 		Path:                 buildPath,
 		HashFS:               hashFS,
 		REAPIClient:          client,
-		RECacheEnableRead:    c.reCacheEnableRead,
+		RECacheEnableRead:    flags.ReCacheEnableRead,
 		ActionSalt:           actionSaltBytes,
 		OutputLocal:          outputLocal,
 		Cache:                cache,
@@ -538,20 +436,20 @@ func (c *ninjaCmdRun) run(ctx context.Context) (err error) {
 		MetricsJSONWriter:    metricsJSONWriter,
 		NinjaLogWriter:       ninjaLogWriter,
 		TraceExporter:        traceExporter,
-		TraceJSON:            c.traceJSON,
-		Pprof:                c.buildPprof,
-		Clobber:              c.clobber,
-		DryRun:               c.dryRun,
-		KeepRSP:              c.debugMode.Keeprsp,
+		TraceJSON:            flags.TraceJSON,
+		Pprof:                flags.BuildPprof,
+		Clobber:              flags.Clobber,
+		DryRun:               flags.DryRun,
+		KeepRSP:              flags.DebugMode.KeepRsp,
 	}
 	const failedTargetsFile = ".siso_failed_targets"
 	for {
 		clog.Infof(ctx, "build starts")
-		graph, err := ninjabuild.NewGraph(ctx, c.fname, config, buildPath, hashFS, localDepsLog)
+		graph, err := ninjabuild.NewGraph(ctx, flags.BuildFile, config, buildPath, hashFS, localDepsLog)
 		if err != nil {
 			return err
 		}
-		if !c.batch && sameTargets && !c.clobber {
+		if !flags.Batch && sameTargets && !flags.Clobber {
 			failedTargets, err := loadTargets(ctx, failedTargetsFile)
 			if err != nil {
 				clog.Infof(ctx, "no failed targets: %v", err)
@@ -561,7 +459,7 @@ func (c *ninjaCmdRun) run(ctx context.Context) (err error) {
 				ui.Default.PrintLines(fmt.Sprintf("Building last failed targets: %s...\n", failedTargets))
 				err = doBuild(ctx, graph, lbopts, failedTargets...)
 				if errors.Is(err, build.ErrManifestModified) {
-					clog.Infof(ctx, "%s modified. refresh hashfs...", c.fname)
+					clog.Infof(ctx, "%s modified. refresh hashfs...", flags.BuildFile)
 					// need to refresh cached entries as `gn gen` updated files
 					// but nnja manifest doesn't know what files are updated.
 					err := hashFS.Refresh(ctx, buildPath.ExecRoot)
@@ -580,9 +478,9 @@ func (c *ninjaCmdRun) run(ctx context.Context) (err error) {
 			}
 		}
 		os.Remove(failedTargetsFile)
-		err = doBuild(ctx, graph, bopts, c.Flags.Args()...)
+		err = doBuild(ctx, graph, bopts, flag.Args()...)
 		if errors.Is(err, build.ErrManifestModified) {
-			clog.Infof(ctx, "%s modified. refresh hashfs...", c.fname)
+			clog.Infof(ctx, "%s modified. refresh hashfs...", flags.BuildFile)
 			// need to refresh cached entries as `gn gen` updated files
 			// but nnja manifest doesn't know what files are updated.
 			err := hashFS.Refresh(ctx, buildPath.ExecRoot)
@@ -593,7 +491,7 @@ func (c *ninjaCmdRun) run(ctx context.Context) (err error) {
 			continue
 		}
 		clog.Infof(ctx, "build finished: %v", err)
-		if err != nil && !c.batch {
+		if err != nil && !flags.Batch {
 			var stepError build.StepError
 			if errors.As(err, &stepError) {
 				clog.Infof(ctx, "record failed targets: %q", stepError.Target)
@@ -605,68 +503,6 @@ func (c *ninjaCmdRun) run(ctx context.Context) (err error) {
 		}
 		return err
 	}
-}
-
-func (c *ninjaCmdRun) init() {
-	c.Flags.StringVar(&c.dir, "C", ".", "ninja running directory")
-	c.Flags.StringVar(&c.configName, "config", "", "config name passed to starlark")
-	c.Flags.StringVar(&c.projectID, "project", os.Getenv("SISO_PROJECT"), "cloud project ID. can set by $SISO_PROJECT")
-
-	c.Flags.BoolVar(&c.batch, "batch", !ui.IsTerminal(), "batch mode. prefer thoughput over low latency for build failures.")
-	c.Flags.BoolVar(&c.dryRun, "n", false, "dry run")
-	c.Flags.BoolVar(&c.clobber, "clobber", false, "clobber build")
-	c.Flags.StringVar(&c.actionSalt, "action_salt", "", "action salt")
-
-	c.Flags.IntVar(&c.ninjaJobs, "j", -1, "run N jobs in parallel (0 means infinity). not supported b/288829511")
-	c.Flags.StringVar(&c.fname, "f", "build.ninja", "input build manifet filename (relative to -C)")
-
-	c.Flags.StringVar(&c.cacheDir, "cache_dir", defaultCacheDir(), "cache directory")
-	c.Flags.BoolVar(&c.localCacheEnable, "local_cache_enable", false, "local cache enable")
-	c.Flags.BoolVar(&c.cacheEnableRead, "cache_enable_read", true, "cache enable read")
-
-	c.Flags.StringVar(&c.configRepoDir, "config_repo_dir", "build/config/siso", "config repo directory (relative to exec root)")
-	c.Flags.StringVar(&c.configFilename, "load", "@config//main.star", "config filename (@config// is --config_repo_dir)")
-	c.Flags.StringVar(&c.outputLocalStrategy, "output_local_strategy", "full", `strategy for output_local. "full": download all outputs. "greedy": downloads most outputs except intermediate objs. "minimum": downloads as few as possible`)
-	c.Flags.StringVar(&c.depsLogFile, "deps_log", ".siso_deps", "deps log filename (relative to -C)")
-	c.Flags.StringVar(&c.failureSummaryFile, "failure_summary", "", "filename for failure summary (relative to -C)")
-	c.Flags.StringVar(&c.outputLogFile, "output_log", "siso_output", "output log filename (relative to -C")
-	c.Flags.StringVar(&c.explainFile, "explain_log", "siso_explain", "explain log filename (relative to -C")
-	c.Flags.StringVar(&c.localexecLogFile, "localexec_log", "siso_localexec", "localexec log filename (relative to -C")
-	c.Flags.StringVar(&c.metricsJSON, "metrics_json", "siso_metrics.json", "metrics JSON filename (relative to -C)")
-	c.Flags.StringVar(&c.traceJSON, "trace_json", "siso_trace.json", "trace JSON filename (relative to -C)")
-	c.Flags.StringVar(&c.buildPprof, "build_pprof", "siso_build.pprof", "build pprof filename (relative to -C)")
-
-	c.fsopt = new(hashfs.Option)
-	c.fsopt.StateFile = ".siso_fs_state"
-	c.fsopt.RegisterFlags(&c.Flags)
-
-	c.reopt = new(reapi.Option)
-	envs := map[string]string{
-		"SISO_REAPI_INSTANCE": os.Getenv("SISO_REAPI_INSTANCE"),
-		"SISO_REAPI_ADDRESS":  os.Getenv("SISO_REAPI_ADDRESS"),
-	}
-	c.reopt.RegisterFlags(&c.Flags, envs)
-	c.Flags.BoolVar(&c.reCacheEnableRead, "re_cache_enable_read", true, "remote exec cache enable read")
-
-	c.Flags.DurationVar(&c.traceThreshold, "trace_threshold", 1*time.Minute, "threshold for trace record")
-	c.Flags.DurationVar(&c.traceSpanThreshold, "trace_span_threshold", 100*time.Millisecond, "theshold for trace span record")
-
-	c.Flags.BoolVar(&c.enableCloudLogging, "enable_cloud_logging", false, "enable cloud logging")
-	c.Flags.BoolVar(&c.enableCloudProfiler, "enable_cloud_profiler", false, "enable cloud profiler")
-	c.Flags.StringVar(&c.cloudProfilerServiceName, "cloud_profiler_service_name", "siso", "cloud profiler service name")
-	c.Flags.BoolVar(&c.enableCloudTrace, "enable_cloud_trace", false, "enable cloud trace")
-
-	c.Flags.Var(&c.debugMode, "d", "enable debugging (use '-d list' to list modes)")
-	c.Flags.StringVar(&c.adjustWarn, "w", "", "adjust warnings. not supported b/288807840")
-}
-
-func defaultCacheDir() string {
-	d, err := os.UserCacheDir()
-	if err != nil {
-		log.Warningf("Failed to get user cache dir: %v", err)
-		return ""
-	}
-	return filepath.Join(d, "siso")
 }
 
 func doBuild(ctx context.Context, graph *ninjabuild.Graph, bopts build.Options, args ...string) (err error) {

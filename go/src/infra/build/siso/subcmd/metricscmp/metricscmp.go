@@ -8,7 +8,6 @@ package metricscmp
 import (
 	"context"
 	"encoding/json"
-	"errors"
 	"flag"
 	"fmt"
 	"io"
@@ -16,10 +15,8 @@ import (
 	"path/filepath"
 	"sort"
 
-	"github.com/maruel/subcommands"
-	"go.chromium.org/luci/common/cli"
-
 	"infra/build/siso/build"
+	"infra/build/siso/flags"
 )
 
 const usage = `compare siso_metrics.json.
@@ -44,29 +41,6 @@ join makes a pair of metrics for each output.
 default output is diff.
 `
 
-// Cmd returns the Command for the `metricscmp` subcommand provided by this package.
-func Cmd() *subcommands.Command {
-	return &subcommands.Command{
-		UsageLine: "metricscmp <args>...",
-		ShortDesc: "compare siso_metrics.json",
-		LongDesc:  usage,
-		Advanced:  true,
-		CommandRun: func() subcommands.CommandRun {
-			c := &run{}
-			c.init()
-			return c
-		},
-	}
-}
-
-type run struct {
-	subcommands.CommandRunBase
-
-	dir            string
-	inputA, inputB string
-	format         string
-}
-
 var formats = map[string]func([]build.StepMetric) error{
 	"diff": outputDiff,
 	"join": outputJoin,
@@ -81,40 +55,35 @@ var formatKeys = func() []string {
 	return keys
 }()
 
-func (c *run) init() {
-	c.Flags.StringVar(&c.dir, "C", ".", "ninja running directory")
-	c.Flags.StringVar(&c.inputA, "input_a", "siso_metrics.json", "target siso_metrics.json")
-	c.Flags.StringVar(&c.inputB, "input_b", "siso_metrics.json.0", "base siso_metrics.json")
-
-	c.Flags.StringVar(&c.format, "format", "diff", fmt.Sprintf("output format: %q", formatKeys))
-}
-
-func (c *run) Run(a subcommands.Application, args []string, env subcommands.Env) int {
-	ctx := cli.GetContext(a, c, env)
-	err := c.run(ctx)
-	if err != nil {
-		switch {
-		case errors.Is(err, flag.ErrHelp):
-			fmt.Fprintf(os.Stderr, "%v\n%s\n", err, usage)
-		default:
-			fmt.Fprintf(os.Stderr, "Error: %v\n", err)
-		}
-		return 1
+func Run(ctx context.Context, args []string) error {
+	fs := flag.NewFlagSet("metricscmp", flag.ContinueOnError)
+	fs.Usage = func() {
+		fmt.Fprintf(fs.Output(), "%s\n", usage)
+		fs.PrintDefaults()
 	}
-	return 0
-}
-
-func (c *run) run(ctx context.Context) error {
-	output, ok := formats[c.format]
-	if !ok {
-		return fmt.Errorf("unknown format %q: known formats %q: %w", c.format, formatKeys, flag.ErrHelp)
-	}
-
-	x, err := loadMetrics(ctx, filepath.Join(c.dir, c.inputA))
+	var inputA, inputB, format string
+	fs.StringVar(&inputA, "input_a", "siso_metrics.json", "target siso_metrics.json")
+	fs.StringVar(&inputB, "input_b", "siso_metrics.json.0", "base siso_metrics.json")
+	fs.StringVar(&format, "format", "diff", fmt.Sprintf("output format: %q", formatKeys))
+	err := fs.Parse(args)
 	if err != nil {
 		return err
 	}
-	y, err := loadMetrics(ctx, filepath.Join(c.dir, c.inputB))
+	if len(args) != 0 {
+		fs.Usage()
+		return fmt.Errorf("arguments provided but not expected")
+	}
+
+	output, ok := formats[format]
+	if !ok {
+		return fmt.Errorf("unknown format %q: known formats %q: %w", format, formatKeys, flag.ErrHelp)
+	}
+
+	x, err := loadMetrics(ctx, filepath.Join(flags.WorkDir, inputA))
+	if err != nil {
+		return err
+	}
+	y, err := loadMetrics(ctx, filepath.Join(flags.WorkDir, inputB))
 	if err != nil {
 		return err
 	}

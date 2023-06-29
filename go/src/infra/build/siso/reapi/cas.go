@@ -25,6 +25,7 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/proto"
 
+	"infra/build/siso/flags"
 	"infra/build/siso/o11y/clog"
 	"infra/build/siso/o11y/trace"
 	"infra/build/siso/reapi/bytestreamio"
@@ -44,10 +45,10 @@ const (
 )
 
 func (c *Client) useCompressedBlob(d digest.Digest) bool {
-	if c.opt.CompressedBlob <= 0 {
+	if flags.ReCompressedBlob <= 0 {
 		return false
 	}
-	return d.SizeBytes >= c.opt.CompressedBlob
+	return d.SizeBytes >= flags.ReCompressedBlob
 }
 
 func (c *Client) getCompressor() rpb.Compressor_Value {
@@ -72,11 +73,11 @@ func (c *Client) getCompressor() rpb.Compressor_Value {
 // https://github.com/bazelbuild/remote-apis/blob/64cc5e9e422c93e1d7f0545a146fd84fcc0e8b47/build/bazel/remote/execution/v2/remote_execution.proto#L285-L292
 func (c *Client) resourceName(d digest.Digest) string {
 	if c.useCompressedBlob(d) {
-		return path.Join(c.opt.Instance, "compressed-blobs",
+		return path.Join(flags.ReInstance, "compressed-blobs",
 			strings.ToLower(c.getCompressor().String()),
 			d.Hash, strconv.FormatInt(d.SizeBytes, 10))
 	}
-	return path.Join(c.opt.Instance, "blobs", d.Hash, strconv.FormatInt(d.SizeBytes, 10))
+	return path.Join(flags.ReInstance, "blobs", d.Hash, strconv.FormatInt(d.SizeBytes, 10))
 }
 
 // newDecoder returns a decoder to uncompress blob.
@@ -121,7 +122,7 @@ func (c *Client) Get(ctx context.Context, d digest.Digest, name string) ([]byte,
 func (c *Client) getWithBatchReadBlobs(ctx context.Context, d digest.Digest, name string) ([]byte, error) {
 	casClient := rpb.NewContentAddressableStorageClient(c.conn)
 	resp, err := casClient.BatchReadBlobs(ctx, &rpb.BatchReadBlobsRequest{
-		InstanceName: c.opt.Instance,
+		InstanceName: flags.ReInstance,
 		Digests:      []*rpb.Digest{d.Proto()},
 	})
 	if err != nil {
@@ -177,7 +178,7 @@ func (c *Client) Missing(ctx context.Context, blobs []digest.Digest) ([]digest.D
 	}
 	cas := rpb.NewContentAddressableStorageClient(c.conn)
 	resp, err := cas.FindMissingBlobs(ctx, &rpb.FindMissingBlobsRequest{
-		InstanceName: c.opt.Instance,
+		InstanceName: flags.ReInstance,
 		BlobDigests:  blobspb,
 	})
 	c.m.OpsDone(err)
@@ -238,7 +239,7 @@ func (c *Client) Upload(ctx context.Context, ds *digest.Store, blobs []digest.Di
 	}
 
 	// Separate small blobs and large blobs because they are going to use different RPCs.
-	smalls, larges := separateBlobs(c.opt.Instance, blobs, byteLimit)
+	smalls, larges := separateBlobs(flags.ReInstance, blobs, byteLimit)
 	clog.Infof(ctx, "upload by batch %d out of %d", len(smalls), len(blobs))
 	span.SetAttr("small", len(smalls))
 	span.SetAttr("large", len(larges))
@@ -303,7 +304,7 @@ func (c *Client) uploadWithBatchUpdateBlobs(ctx context.Context, digests []diges
 	blobReqs, missingBlobs := lookupBlobsInStore(ctx, digests, ds)
 
 	// Bundle the blobs to multiple batch requests.
-	batchReqs := createBatchUpdateBlobsRequests(c.opt.Instance, blobReqs, byteLimit)
+	batchReqs := createBatchUpdateBlobsRequests(flags.ReInstance, blobReqs, byteLimit)
 	casClient := rpb.NewContentAddressableStorageClient(c.conn)
 
 	// TODO(b/273884978): It may be worth trying to send the batch requests in parallel.
@@ -531,13 +532,13 @@ func (c *Client) uploadWithByteStream(ctx context.Context, digests []digest.Dige
 // https://github.com/bazelbuild/remote-apis/blob/64cc5e9e422c93e1d7f0545a146fd84fcc0e8b47/build/bazel/remote/execution/v2/remote_execution.proto#L211-L239
 func (c *Client) uploadResourceName(d digest.Digest) string {
 	if c.useCompressedBlob(d) {
-		return path.Join(c.opt.Instance, "uploads", uuid.New().String(),
+		return path.Join(flags.ReInstance, "uploads", uuid.New().String(),
 			"compressed-blobs",
 			strings.ToLower(c.getCompressor().String()),
 			d.Hash,
 			strconv.FormatInt(d.SizeBytes, 10))
 	}
-	return path.Join(c.opt.Instance, "uploads", uuid.New().String(), "blobs", d.Hash, strconv.FormatInt(d.SizeBytes, 10))
+	return path.Join(flags.ReInstance, "uploads", uuid.New().String(), "blobs", d.Hash, strconv.FormatInt(d.SizeBytes, 10))
 }
 
 // newEncoder returns an encoder to compress blob.

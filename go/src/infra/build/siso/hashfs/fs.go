@@ -22,6 +22,7 @@ import (
 	log "github.com/golang/glog"
 	"golang.org/x/sync/errgroup"
 
+	"infra/build/siso/flags"
 	"infra/build/siso/o11y/clog"
 	"infra/build/siso/o11y/iometrics"
 	"infra/build/siso/o11y/trace"
@@ -51,8 +52,8 @@ type NotifyFunc func(context.Context, *FileInfo)
 
 // HashFS is a filesystem for digest hash.
 type HashFS struct {
-	opt       Option
-	directory *directory
+	dataSource DataSource
+	directory  *directory
 
 	notifies []NotifyFunc
 
@@ -64,14 +65,14 @@ type HashFS struct {
 }
 
 // New creates a HashFS.
-func New(ctx context.Context, opt Option) (*HashFS, error) {
-	if opt.DataSource == nil {
-		opt.DataSource = noDataSource{}
+func New(ctx context.Context, dataSource DataSource) (*HashFS, error) {
+	if dataSource == nil {
+		dataSource = noDataSource{}
 	}
 	fsys := &HashFS{
-		opt:       opt,
-		directory: &directory{},
-		IOMetrics: iometrics.New("fs"),
+		dataSource: dataSource,
+		directory:  &directory{},
+		IOMetrics:  iometrics.New("fs"),
 
 		digester: digester{
 			q:    make(chan digestReq, 1000),
@@ -79,13 +80,13 @@ func New(ctx context.Context, opt Option) (*HashFS, error) {
 			done: make(chan struct{}),
 		},
 	}
-	if opt.StateFile != "" {
+	if flags.StateFile != "" {
 		start := time.Now()
-		fstate, err := Load(ctx, opt.StateFile)
+		fstate, err := Load(ctx, flags.StateFile)
 		if err != nil {
-			clog.Warningf(ctx, "Failed to load fs state from %s: %v", opt.StateFile, err)
+			clog.Warningf(ctx, "Failed to load fs state from %s: %v", flags.StateFile, err)
 		} else {
-			clog.Infof(ctx, "Load fs state from %s: %s", opt.StateFile, time.Since(start))
+			clog.Infof(ctx, "Load fs state from %s: %s", flags.StateFile, time.Since(start))
 			if err := fsys.SetState(ctx, fstate); err != nil {
 				return nil, err
 			}
@@ -101,22 +102,22 @@ func (hfs *HashFS) Notify(f NotifyFunc) {
 }
 
 // Close closes the HashFS.
-// Persists current state in opt.StateFile.
+// Persists current state in flags.StateFile.
 func (hfs *HashFS) Close(ctx context.Context) error {
 	clog.Infof(ctx, "fs close")
 	hfs.digester.stop()
-	if hfs.opt.StateFile == "" {
+	if flags.StateFile == "" {
 		return nil
 	}
 	if hfs.clean {
 		return nil
 	}
-	err := Save(ctx, hfs.opt.StateFile, hfs.State(ctx))
+	err := Save(ctx, flags.StateFile, hfs.State(ctx))
 	if err != nil {
-		clog.Errorf(ctx, "Failed to save fs state in %s: %v", hfs.opt.StateFile, err)
+		clog.Errorf(ctx, "Failed to save fs state in %s: %v", flags.StateFile, err)
 		return err
 	}
-	clog.Infof(ctx, "Saved fs state in %s", hfs.opt.StateFile)
+	clog.Infof(ctx, "Saved fs state in %s", flags.StateFile)
 	return nil
 }
 
@@ -136,7 +137,7 @@ func (hfs *HashFS) FileSystem(ctx context.Context, dir string) FileSystem {
 
 // DataSource returns DataSource of the HashFS.
 func (hfs *HashFS) DataSource() DataSource {
-	return hfs.opt.DataSource
+	return hfs.dataSource
 }
 
 func needPathClean(names ...string) bool {

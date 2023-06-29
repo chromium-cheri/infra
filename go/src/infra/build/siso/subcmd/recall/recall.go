@@ -8,7 +8,6 @@ package recall
 
 import (
 	"context"
-	"errors"
 	"flag"
 	"fmt"
 	"os"
@@ -20,10 +19,6 @@ import (
 	rpb "github.com/bazelbuild/remote-apis/build/bazel/remote/execution/v2"
 	log "github.com/golang/glog"
 	"github.com/google/uuid"
-	"github.com/maruel/subcommands"
-	"go.chromium.org/luci/auth"
-	"go.chromium.org/luci/common/cli"
-	"go.chromium.org/luci/common/system/signals"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/encoding/prototext"
@@ -31,6 +26,7 @@ import (
 	tspb "google.golang.org/protobuf/types/known/timestamppb"
 
 	"infra/build/siso/auth/cred"
+	"infra/build/siso/flags"
 	"infra/build/siso/reapi"
 	"infra/build/siso/reapi/digest"
 	"infra/build/siso/reapi/merkletree/exporter"
@@ -58,89 +54,40 @@ From in the <dir>,
  $ siso recall <dir>
 `
 
-// Cmd returns the Command for the `recall` subcommand provided by this package.
-func Cmd(authOpts auth.Options) *subcommands.Command {
-	return &subcommands.Command{
-		UsageLine: "recall <args>....",
-		ShortDesc: "recall action",
-		LongDesc:  usage,
-		CommandRun: func() subcommands.CommandRun {
-			c := &run{
-				authOpts: authOpts,
-			}
-			c.init()
-			return c
-		},
+func Run(ctx context.Context, args []string) error {
+	fs := flag.NewFlagSet("recall", flag.ContinueOnError)
+	fs.Usage = func() {
+		fmt.Fprintf(fs.Output(), "%s\n", usage)
+		fs.PrintDefaults()
 	}
-}
+	var executeRequestStr string
+	fs.StringVar(&executeRequestStr, "execute_request", "", "execute request proto")
 
-type run struct {
-	subcommands.CommandRunBase
-
-	authOpts          auth.Options
-	projectID         string
-	reopt             *reapi.Option
-	executeRequestStr string
-}
-
-func (c *run) init() {
-	c.Flags.StringVar(&c.projectID, "project", os.Getenv("SISO_PROJECT"), "cloud project ID. can be set by $SISO_PROJECT")
-	c.reopt = new(reapi.Option)
-	envs := map[string]string{
-		"SISO_REAPI_ADDRESS":  os.Getenv("SISO_REAPI_ADDRESS"),
-		"SISO_REAPI_INSTANCE": os.Getenv("SISO_REAPI_INSTANCE"),
-	}
-	c.reopt.RegisterFlags(&c.Flags, envs)
-	c.Flags.StringVar(&c.executeRequestStr, "execute_request", "", "execute request proto")
-}
-
-func (c *run) Run(a subcommands.Application, args []string, env subcommands.Env) int {
-	ctx := cli.GetContext(a, c, env)
-	err := c.run(ctx)
-	if err != nil {
-		switch {
-		case errors.Is(err, auth.ErrLoginRequired):
-			fmt.Fprintf(os.Stderr, "need to login: run `siso login`\n")
-		case errors.Is(err, flag.ErrHelp):
-			fmt.Fprintf(os.Stderr, "%s\n", usage)
-		default:
-			fmt.Fprintf(os.Stderr, "Error: %v\n", err)
-		}
-		return 1
-	}
-	return 0
-}
-
-func (c *run) run(ctx context.Context) error {
-	ctx, cancel := context.WithCancel(ctx)
-	defer signals.HandleInterrupt(cancel)()
-
-	projectID := c.reopt.UpdateProjectID(c.projectID)
 	var credential cred.Cred
 	var err error
-	if projectID != "" {
-		credential, err = cred.New(ctx, c.authOpts)
+	if flags.ProjectID != "" {
+		credential, err = cred.New(ctx, false)
 		if err != nil {
 			return err
 		}
 	}
 	dir := "."
-	if c.Flags.NArg() >= 1 {
-		dir = c.Flags.Arg(0)
+	if len(args) >= 1 {
+		dir = args[0]
 	}
-	if c.Flags.NArg() <= 1 {
+	if len(args) <= 1 {
 		err = os.Chdir(dir)
 		if err != nil {
 			return err
 		}
 		executeReq := &rpb.ExecuteRequest{}
-		err = prototext.Unmarshal([]byte(c.executeRequestStr), executeReq)
+		err = prototext.Unmarshal([]byte(executeRequestStr), executeReq)
 		if err != nil {
 			return err
 		}
-		return call(ctx, *c.reopt, credential, executeReq)
+		return call(ctx, credential, executeReq)
 	}
-	client, err := reapi.New(ctx, credential, *c.reopt)
+	client, err := reapi.New(ctx, credential)
 	if err != nil {
 		return err
 	}
@@ -154,7 +101,7 @@ func (c *run) run(ctx context.Context) error {
 		return err
 	}
 
-	actionDigest, err := digest.Parse(c.Flags.Arg(1))
+	actionDigest, err := digest.Parse(args[1])
 	if err != nil {
 		return err
 	}
@@ -195,21 +142,21 @@ func (c *run) run(ctx context.Context) error {
 	default:
 		return fmt.Errorf("failed to get action result of %s: %w", actionDigest, err)
 	}
-	return nil
 
+	return nil
 }
 
-func call(ctx context.Context, reopt reapi.Option, credential cred.Cred, executeReq *rpb.ExecuteRequest) error {
+func call(ctx context.Context, credential cred.Cred, executeReq *rpb.ExecuteRequest) error {
 	_, err := os.Stat("command.txt")
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "%v\n", err)
 		return flag.ErrHelp
 	}
 
-	if !reopt.IsValid() {
+	if !flags.RemoteExecutionEnabled() {
 		return callLocal(ctx)
 	}
-	client, err := reapi.New(ctx, credential, reopt)
+	client, err := reapi.New(ctx, credential)
 	if err != nil {
 		return err
 	}

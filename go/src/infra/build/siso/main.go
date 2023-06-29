@@ -6,6 +6,8 @@
 package main
 
 import (
+	"context"
+	"errors"
 	"flag"
 	"fmt"
 	"net/http"
@@ -17,14 +19,14 @@ import (
 	"runtime/trace"
 
 	log "github.com/golang/glog"
-	"github.com/maruel/subcommands"
-	"go.chromium.org/luci/auth/client/authcli"
-	"go.chromium.org/luci/common/cli"
+	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/common/system/signals"
 
 	"infra/build/siso/auth/cred"
+	"infra/build/siso/flags"
 	"infra/build/siso/subcmd/fetch"
-	"infra/build/siso/subcmd/fscmd"
+	"infra/build/siso/subcmd/fsexport"
+	"infra/build/siso/subcmd/fsimport"
 	"infra/build/siso/subcmd/metricscmp"
 	"infra/build/siso/subcmd/ninja"
 	"infra/build/siso/subcmd/recall"
@@ -33,65 +35,20 @@ import (
 	"infra/build/siso/ui"
 )
 
-var (
-	pprofAddr     string
-	cpuprofile    string
-	memprofile    string
-	blockprofRate int
-	mutexprofFrac int
-	traceFile     string
-)
-
 const versionStr = "siso v0.0.4"
-
-func getApplication() *cli.Application {
-	authOpts := cred.AuthOpts()
-
-	return &cli.Application{
-		Name:  "siso",
-		Title: "Ninja-compatible build system optimized for remote execution",
-		Commands: []*subcommands.Command{
-			subcommands.CmdHelp,
-
-			ninja.Cmd(authOpts),
-			fscmd.Cmd(authOpts),
-			recall.Cmd(authOpts),
-			fetch.Cmd(authOpts),
-			metricscmp.Cmd(),
-			scandeps.Cmd(),
-
-			authcli.SubcommandInfo(authOpts, "whoami", false),
-			authcli.SubcommandLogin(authOpts, "login", false),
-			authcli.SubcommandLogout(authOpts, "logout", false),
-			version.Cmd(versionStr),
-		},
-		EnvVars: map[string]subcommands.EnvVarDefinition{
-			"SISO_PROJECT": {
-				ShortDesc: "cloud project ID",
-			},
-			"SISO_REAPI_INSTANCE": {
-				Advanced:  true,
-				ShortDesc: "RE API instance name",
-				Default:   "default_instance",
-			},
-			"SISO_REAPI_ADDRESS": {
-				Advanced:  true,
-				ShortDesc: "RE API address",
-				Default:   "remotebuildexecution.googleapis.com:443",
-			},
-		},
-	}
-}
 
 func main() {
 	// Wraps sisoMain() because os.Exit() doesn't wait defers.
-	os.Exit(sisoMain())
+	ctx := context.Background()
+	os.Exit(sisoMain(ctx))
 }
 
-func sisoMain() int {
+func sisoMain(ctx context.Context) int {
 	flag.Usage = func() {
 		fmt.Fprint(flag.CommandLine.Output(), `
-Usage: siso [command] [arguments]
+Usage: siso [options] [targets...]
+
+If targets are unspecified, builds the 'default' target (see manual).
 
 Use "siso help" to display commands.
 Use "siso help [command]" for more information about a command.
@@ -101,17 +58,6 @@ Use "siso help -advanced" to display all commands.
 		fmt.Fprintf(flag.CommandLine.Output(), "flags of %s:\n", os.Args[0])
 		flag.PrintDefaults()
 	}
-
-	// TODO(b/274361523): Ensure that these flags show up in `siso help`.
-	flag.StringVar(&pprofAddr, "pprof_addr", "", `listen address for "go tool pprof". e.g. "localhost:6060"`)
-	flag.StringVar(&cpuprofile, "cpuprofile", "", "write cpu profile to this file")
-	flag.StringVar(&memprofile, "memprofile", "", "write memory profile to this file")
-	flag.IntVar(&blockprofRate, "blockprof_rate", 0, "block profile rate")
-	flag.IntVar(&mutexprofFrac, "mutexprof_frac", 0, "mutex profile fraction")
-	flag.StringVar(&traceFile, "trace", "", "go trace output for `go tool trace`")
-	var printVersion bool
-	flag.BoolVar(&printVersion, "version", false, "print version")
-	flag.Parse()
 
 	// Flush the log on exit to not lose any messages.
 	defer log.Flush()
@@ -126,29 +72,29 @@ Use "siso help -advanced" to display all commands.
 		}
 	}()
 
-	if printVersion {
-		a := getApplication()
-		c := version.Cmd(versionStr)
-		r := c.CommandRun()
-		return r.Run(a, nil, nil)
+	ctx, cancel := context.WithCancel(ctx)
+	defer signals.HandleInterrupt(cancel)()
+
+	if flags.PrintVersion {
+		flags.ToolName = "version"
 	}
 
-	if blockprofRate > 0 {
-		runtime.SetBlockProfileRate(blockprofRate)
+	if flags.BlockProfRate > 0 {
+		runtime.SetBlockProfileRate(flags.BlockProfRate)
 	}
-	if mutexprofFrac > 0 {
-		runtime.SetMutexProfileFraction(mutexprofFrac)
+	if flags.MutexProfFrac > 0 {
+		runtime.SetMutexProfileFraction(flags.MutexProfFrac)
 	}
 
 	// Start an HTTP server that can be used to profile Siso during runtime.
-	if pprofAddr != "" {
+	if flags.PprofAddr != "" {
 		// https://pkg.go.dev/net/http/pprof
-		fmt.Fprintf(os.Stderr, "pprof is enabled, listening at http://%s/debug/pprof/\n", pprofAddr)
+		fmt.Fprintf(os.Stderr, "pprof is enabled, listening at http://%s/debug/pprof/\n", flags.PprofAddr)
 		go func() {
-			log.Infof("pprof http listener: %v", http.ListenAndServe(pprofAddr, nil))
+			log.Infof("pprof http listener: %v", http.ListenAndServe(flags.PprofAddr, nil))
 		}()
 		defer func() {
-			fmt.Fprintf(os.Stderr, "pprof is still listening at http://%s/debug/pprof/\n", pprofAddr)
+			fmt.Fprintf(os.Stderr, "pprof is still listening at http://%s/debug/pprof/\n", flags.PprofAddr)
 			fmt.Fprintln(os.Stderr, "Press Ctrl-C to terminate the process")
 			sigch := make(chan os.Signal, 1)
 			signal.Notify(sigch, signals.Interrupts()...)
@@ -157,10 +103,10 @@ Use "siso help -advanced" to display all commands.
 	}
 
 	// Save a CPU profile to disk on exit.
-	if cpuprofile != "" {
-		f, err := os.Create(cpuprofile)
+	if flags.CpuProfile != "" {
+		f, err := os.Create(flags.CpuProfile)
 		if err != nil {
-			log.Fatalf("failed to create cpuprofile file: %v", err)
+			log.Fatalf("failed to create cpuProfile file: %v", err)
 		}
 		err = pprof.StartCPUProfile(f)
 		if err != nil {
@@ -170,10 +116,10 @@ Use "siso help -advanced" to display all commands.
 	}
 
 	// Save a heap profile to disk on exit.
-	if memprofile != "" {
-		f, err := os.Create(memprofile)
+	if flags.MemProfile != "" {
+		f, err := os.Create(flags.MemProfile)
 		if err != nil {
-			log.Fatalf("failed to create memprofile file: %v", err)
+			log.Fatalf("failed to create memProfile file: %v", err)
 		}
 		defer func() {
 			err := pprof.WriteHeapProfile(f)
@@ -184,14 +130,14 @@ Use "siso help -advanced" to display all commands.
 	}
 
 	// Save a go trace to disk during execution.
-	if traceFile != "" {
-		fmt.Fprintf(os.Stderr, "enable go trace in %q\n", traceFile)
-		f, err := os.Create(traceFile)
+	if flags.TraceFile != "" {
+		fmt.Fprintf(os.Stderr, "enable go trace in %q\n", flags.TraceFile)
+		f, err := os.Create(flags.TraceFile)
 		if err != nil {
 			log.Fatalf("Failed to create go trace output file: %v", err)
 		}
 		defer func() {
-			fmt.Fprintf(os.Stderr, "go trace: go tool trace %s\n", traceFile)
+			fmt.Fprintf(os.Stderr, "go trace: go tool trace %s\n", flags.TraceFile)
 			cerr := f.Close()
 			if cerr != nil {
 				log.Fatalf("Failed to close go trace output file: %v", cerr)
@@ -207,5 +153,42 @@ Use "siso help -advanced" to display all commands.
 	ui.Init()
 	defer ui.Restore()
 
-	return subcommands.Run(getApplication(), nil)
+	var err error
+	switch flags.ToolName {
+	case "":
+		err = ninja.Run(ctx, flag.Args())
+	case "fsexport":
+		err = fsexport.Run(ctx, flag.Args())
+	case "fsimport":
+		err = fsimport.Run(ctx, flag.Args())
+	case "recall":
+		err = recall.Run(ctx, flag.Args())
+	case "fetch":
+		err = fetch.Run(ctx, flag.Args())
+	case "metricscmp":
+		err = metricscmp.Run(ctx, flag.Args())
+	case "scandeps":
+		err = scandeps.Run(ctx, flag.Args())
+	case "whoami":
+		err = cred.AuthInfo(ctx)
+	case "login":
+		err = cred.AuthLogin(ctx)
+	case "logout":
+		err = cred.AuthLogout(ctx)
+	case "version":
+		err = version.Run(ctx, versionStr, flag.Args())
+	default:
+		err = fmt.Errorf("unknown tool name: %q", flags.ToolName)
+	}
+
+	if err != nil {
+		if errors.Is(err, auth.ErrLoginRequired) {
+			fmt.Fprintf(os.Stderr, "need to login: run `siso -t login`?\n")
+		} else {
+			fmt.Fprintf(os.Stderr, "error: %v\n", err)
+		}
+		return 1
+	}
+
+	return 0
 }

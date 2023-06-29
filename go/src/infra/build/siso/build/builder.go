@@ -14,13 +14,11 @@ import (
 	"io"
 	"net/http"
 	"net/url"
-	"os"
 	"path"
 	"path/filepath"
 	"runtime"
 	"runtime/debug"
 	"sort"
-	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -35,6 +33,7 @@ import (
 	"infra/build/siso/execute/localexec"
 	"infra/build/siso/execute/remoteexec"
 	"infra/build/siso/execute/reproxyexec"
+	"infra/build/siso/flags"
 	"infra/build/siso/hashfs"
 	"infra/build/siso/o11y/clog"
 	"infra/build/siso/o11y/iometrics"
@@ -62,10 +61,6 @@ const (
 	// limit # of concurrent scandeps steps at most 4 times of num cpus
 	// to protect from out of memory, reduce contention
 	scanDepsLimitFactor = 4
-
-	// limit # of concurrent steps at most 80 times of num cpus
-	// to protect from out of memory, or DDoS to RE API.
-	remoteLimitFactor = 80
 )
 
 // OutputLocalFunc is a function to determine the file should be downloaded or not.
@@ -150,8 +145,6 @@ type Builder struct {
 	localSema *semaphore.Semaphore
 	localExec localexec.LocalExec
 
-	rewrapSema *semaphore.Semaphore
-
 	remoteSema        *semaphore.Semaphore
 	remoteExec        *remoteexec.RemoteExec
 	reCacheEnableRead bool
@@ -230,8 +223,7 @@ func New(ctx context.Context, graph Graph, opts Options) (*Builder, error) {
 	stepLimit := stepLimitFactor * numCPU
 	scanDepsLimit := scanDepsLimitFactor * numCPU
 	localLimit := numCPU
-	rewrapLimit := limitForREWrapper(ctx, numCPU)
-	remoteLimit := remoteLimitFactor * numCPU
+	remoteLimit := flags.RemoteJobs
 	// on many cores machine, it would hit default max thread limit = 10000
 	// usually, it would require 1/3 threads of stepLimit (cache miss case?)
 	maxThreads := stepLimit / 3
@@ -240,8 +232,8 @@ func New(ctx context.Context, graph Graph, opts Options) (*Builder, error) {
 	} else {
 		maxThreads = 10000
 	}
-	logger.Infof("numcpu=%d threads:%d - step limit=%d local limit=%d rewrap limit=%d remote limit=%d",
-		numCPU, maxThreads, stepLimit, localLimit, rewrapLimit, remoteLimit)
+	logger.Infof("numcpu=%d threads:%d - step limit=%d local limit=%d remote limit=%d",
+		numCPU, maxThreads, stepLimit, localLimit, remoteLimit)
 	logger.Infof("tool_invocation_id: %s", opts.ID)
 
 	return &Builder{
@@ -258,7 +250,6 @@ func New(ctx context.Context, graph Graph, opts Options) (*Builder, error) {
 		scanDeps:          scandeps.New(opts.HashFS, graph.InputDeps(ctx)),
 		localSema:         semaphore.New("localexec", localLimit),
 		localExec:         le,
-		rewrapSema:        semaphore.New("rewrap", rewrapLimit),
 		remoteSema:        semaphore.New("remoteexec", remoteLimit),
 		remoteExec:        re,
 		reCacheEnableRead: opts.RECacheEnableRead,
@@ -286,46 +277,6 @@ func New(ctx context.Context, graph Graph, opts Options) (*Builder, error) {
 		keepRSP:              opts.KeepRSP,
 		rebuildManifest:      opts.RebuildManifest,
 	}, nil
-}
-
-func limitForREWrapper(ctx context.Context, numCPU int) int {
-	// same logic in depot_tools/autoninja.py
-	// https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/54762c22175e17dce4f4eab18c5942c06e82478f/autoninja.py#166
-	const defaultCoreMultiplier = remoteLimitFactor
-	coreMultiplier := defaultCoreMultiplier
-	if v := os.Getenv("NINJA_CORE_MULTIPLIER"); v != "" {
-		p, err := strconv.Atoi(v)
-		if err != nil {
-			clog.Warningf(ctx, "wrong $NINJA_CORE_MULTIPLIER=%q; %v", v, err)
-		} else {
-			coreMultiplier = p
-		}
-	}
-	limit := numCPU * coreMultiplier
-	if v := os.Getenv("NINJA_CORE_LIMIT"); v != "" {
-		p, err := strconv.Atoi(v)
-		if err != nil {
-			clog.Warningf(ctx, "wrong $NINJA_CORE_LIMIT=%q; %v", v, err)
-		} else if limit > p {
-			limit = p
-		}
-	}
-	switch runtime.GOOS {
-	case "windows":
-		// on Windows, higher than 1000 does not improve build
-		// performance, but may cause namedpipe timeout
-		// b/70640154 b/223211029
-		if limit > 1000 {
-			limit = 1000
-		}
-	case "darwin":
-		// on macOS, higher than 800 causes 'Too many open files' error
-		// (crbug.com/936864).
-		if limit > 800 {
-			limit = 800
-		}
-	}
-	return limit
 }
 
 // Stats returns stats of the builder.
@@ -451,7 +402,6 @@ func (b *Builder) Build(ctx context.Context, name string, args ...string) (err e
 	semas := []*semaphore.Semaphore{
 		b.stepSema,
 		b.localSema,
-		b.rewrapSema,
 		b.remoteSema,
 		b.cacheSema,
 		b.cache.sema,

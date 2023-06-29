@@ -11,62 +11,42 @@ import (
 	"context"
 	"encoding/base64"
 	"encoding/json"
+	"flag"
 	"fmt"
 	"io"
 	"net/http"
-	"os"
 	"runtime/debug"
 	"strings"
 	"time"
 
-	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/cipd/version"
-	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
 )
 
-func Cmd(ver string) *subcommands.Command {
-	return &subcommands.Command{
-		UsageLine: "version",
-		ShortDesc: "prints the executable version",
-		LongDesc:  "Prints the executable version and the CIPD package the executable was installed from (if it was installed via CIPD).",
-		CommandRun: func() subcommands.CommandRun {
-			r := &versionRun{version: ver}
-			r.init()
-			return r
-		},
+func Run(ctx context.Context, sisoVersion string, args []string) error {
+	fs := flag.NewFlagSet("version", flag.ContinueOnError)
+	var cipdURL string
+	fs.StringVar(&cipdURL, "cipd_url", "", "show version info for this cipd URL.")
+	err := fs.Parse(args)
+	if err != nil {
+		return err
 	}
-}
-
-type versionRun struct {
-	subcommands.CommandRunBase
-	version string
-	cipdURL string
-}
-
-func (c *versionRun) init() {
-	c.Flags.StringVar(&c.cipdURL, "cipd_url", "", "show version info for this cipd URL.")
-}
-
-func (c *versionRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
-	ctx := cli.GetContext(a, c, env)
 	if len(args) != 0 {
-		fmt.Fprintf(a.GetErr(), "%s: position arguments not expected\n", a.GetName())
-		return 1
+		fs.Usage()
+		return fmt.Errorf("arguments provided but not expected")
 	}
-	fmt.Println(c.version)
-	cipdURL := c.cipdURL
+
+	fmt.Println(sisoVersion)
 	if cipdURL == "" {
 		switch ver, err := version.GetStartupVersion(); {
 		case err != nil:
 			// Note: this is some sort of catastrophic error. If the binary is not
 			// installed via CIPD, err == nil && ver.InstanceID == "".
-			fmt.Fprintf(os.Stderr, "cannot determine CIPD package version: %s\n", err)
-			return 1
+			return fmt.Errorf("cannot determine CIPD package version: %s", err)
 		case ver.InstanceID == "":
 			buildInfo, ok := debug.ReadBuildInfo()
 			if !ok {
-				return 0
+				return nil
 			}
 			if buildInfo.GoVersion != "" {
 				fmt.Printf("go\t%s\n", buildInfo.GoVersion)
@@ -76,7 +56,7 @@ func (c *versionRun) Run(a subcommands.Application, args []string, env subcomman
 					fmt.Printf("build\t%s=%s\n", s.Key, s.Value)
 				}
 			}
-			return 0
+			return nil
 		default:
 			fmt.Println()
 			fmt.Printf("CIPD package name: %s\n", ver.PackageName)
@@ -89,30 +69,26 @@ func (c *versionRun) Run(a subcommands.Application, args []string, env subcomman
 	// TODO(crbug.com//1451715): cleanup once cipd tag can easily identify the revision of the binary.
 	repo, rev, err := parseCIPDGitRepoRevision(ctx, cipdURL)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "failed to get git_repository and git_revision in %s: %v\n", cipdURL, err)
-		return 1
+		return fmt.Errorf("failed to get git_repository and git_revision in %s: %v", cipdURL, err)
 	}
 	fmt.Printf("%s/+/%s\n", repo, rev)
 	switch repo {
 	case "https://chromium.googlesource.com/infra/infra_superproject":
 		rev, err = parseInfraSuperprojectDEPS(ctx, rev)
 		if err != nil {
-			fmt.Fprintf(os.Stderr, "failed to get infra revision in infra_superproject.git@%s/DEPS: %v\n", rev, err)
-			return 1
+			return fmt.Errorf("failed to get infra revision in infra_superproject.git@%s/DEPS: %v", rev, err)
 		}
 		fmt.Printf("https://chromium.googlesource.com/infra/infra/+/%s\n", rev)
 	case "https://chromium.googlesource.com/infra/infra":
 	default:
-		fmt.Fprintf(os.Stderr, "unknown git_repository: %s\n", repo)
-		return 1
+		return fmt.Errorf("unknown git_repository: %s", repo)
 	}
 	sisoCommit, err := getSisoCommit(ctx, rev)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "failed to get siso commit in infra.git@%s: %v\n", rev, err)
-		return 1
+		return fmt.Errorf("failed to get siso commit in infra.git@%s: %v", rev, err)
 	}
 	fmt.Println(sisoCommit)
-	return 0
+	return nil
 }
 
 func parseCIPDGitRepoRevision(ctx context.Context, cipdURL string) (repo, rev string, err error) {

@@ -20,6 +20,7 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/proto"
 
+	"infra/build/siso/flags"
 	"infra/build/siso/o11y/clog"
 )
 
@@ -31,7 +32,7 @@ func (c *Client) ExecuteAndWait(ctx context.Context, req *rpb.ExecuteRequest, op
 	clog.Infof(ctx, "execute action")
 
 	if req.InstanceName == "" {
-		req.InstanceName = c.opt.Instance
+		req.InstanceName = flags.ReInstance
 	}
 
 	var opName string
