@@ -30,6 +30,13 @@ service Tracker {
 
 message PushBotsForAdminTasksRequest {
   DutState target_dut_state = 1;
+  enum SchedulingStrategy {
+    // DefaultSchedulingStrategy means no smart scheduling. We only use the swarming state and the cron mechanism in GCP.
+    DefaultSchedulingStrategy = 0;
+    // LabstationRebootStrategy means that we reboot the DUTs connected to a labstation after the labstation has rebooted.
+    LabstationRebootStrategy = 1;
+  }
+  SchedulingStrategy scheduling_strategy = 2;
 }
 
 message PushBotsForAdminTasksResponse {}
