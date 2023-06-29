@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cfccac0_f9c9a185",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-29T22:33:06Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "bd67db804d1bdbfd7efed887177d42cc43b982a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3109c617_92b00b8d",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-29T22:33:06Z",
+      "side": 1,
+      "message": "nit: please use Upper case for log messages: `Update ...`",
+      "range": {
+        "startLine": 377,
+        "startChar": 20,
+        "endLine": 377,
+        "endChar": 26
+      },
+      "revId": "bd67db804d1bdbfd7efed887177d42cc43b982a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
