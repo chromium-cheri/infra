@@ -97,7 +97,12 @@ func (c *client) createObservations(ctx context.Context, actionName string, obse
 const defaultResultSetSize = 1000
 
 // Search takes a query struct and produces a resultset.
+//
+// Calling "Search" on a nil client validly results in no results being returned.
 func (c *client) Search(ctx context.Context, q *metrics.Query) (*metrics.QueryResult, error) {
+	if c == nil {
+		return nil, nil
+	}
 	filter, lErr := q.Lower()
 	if lErr != nil {
 		return nil, errors.Annotate(lErr, "karte search").Err()
