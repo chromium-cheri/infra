@@ -34,6 +34,24 @@
       "parentUuid": "9faf56fe_461cf92e",
       "revId": "6d154b511fac5df51e36ff80c28410c04e6bd86c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee8a8e51_4831267f",
+        "filename": "3pp/zephyr_sdk/3pp.pb",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-06-29T00:12:29Z",
+      "side": 1,
+      "message": "Currently you need to add 7z as a tool and a install script for calling 7z. e.g. https://source.chromium.org/chromium/infra/infra/+/main:3pp/git/3pp.pb;l\u003d37?q\u003d7z\u0026sq\u003d\u0026ss\u003dchromium%2Finfra%2Finfra:3pp%2F",
+      "parentUuid": "bdf478a9_79a66e00",
+      "revId": "6d154b511fac5df51e36ff80c28410c04e6bd86c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
