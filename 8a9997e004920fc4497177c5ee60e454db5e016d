@@ -1,0 +1,216 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48aac703_ed66ab78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-29T03:19:56Z",
+      "side": 1,
+      "message": "If total stats of action is not requires please add option to skip collect them by add `MetricsConfig: \u0026MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},`",
+      "revId": "8a9997e004920fc4497177c5ee60e454db5e016d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb164bcc_05c602fb",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-29T03:19:56Z",
+      "side": 1,
+      "message": "anything which requires SSH need to be run after SSH established otherwise it will fail.",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 15,
+        "endChar": 12
+      },
+      "revId": "8a9997e004920fc4497177c5ee60e454db5e016d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "487f9f9b_4921c727",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 3183,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-29T03:19:56Z",
+      "side": 1,
+      "message": "i think that is dependencies?",
+      "range": {
+        "startLine": 3181,
+        "startChar": 3,
+        "endLine": 3183,
+        "endChar": 5
+      },
+      "revId": "8a9997e004920fc4497177c5ee60e454db5e016d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b74059eb_f54e3811",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 3203,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-29T03:19:56Z",
+      "side": 1,
+      "message": "nit: seem the action is extra layer and dependencies can be move to \"Audit cellular\" directly to reduce levels",
+      "range": {
+        "startLine": 3202,
+        "startChar": 0,
+        "endLine": 3203,
+        "endChar": 39
+      },
+      "revId": "8a9997e004920fc4497177c5ee60e454db5e016d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ca5abc5_a45141ef",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 3214,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-29T03:19:56Z",
+      "side": 1,
+      "message": "i think that is dependency",
+      "range": {
+        "startLine": 3214,
+        "startChar": 4,
+        "endLine": 3214,
+        "endChar": 24
+      },
+      "revId": "8a9997e004920fc4497177c5ee60e454db5e016d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfa77379_035d5e1b",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 3220,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-29T03:19:56Z",
+      "side": 1,
+      "message": "that will make it run only once even if it failed at first attempt. is it a plan?",
+      "range": {
+        "startLine": 3220,
+        "startChar": 27,
+        "endLine": 3220,
+        "endChar": 47
+      },
+      "revId": "8a9997e004920fc4497177c5ee60e454db5e016d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e4e6c6d_a958fea4",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 3229,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-29T03:19:56Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 3229,
+        "startChar": 4,
+        "endLine": 3229,
+        "endChar": 24
+      },
+      "revId": "8a9997e004920fc4497177c5ee60e454db5e016d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d171ea0_cbeff9b2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-29T03:19:56Z",
+      "side": 1,
+      "message": "nit: if possible to extract it to the separate cl",
+      "revId": "8a9997e004920fc4497177c5ee60e454db5e016d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0dd9268_36352d25",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-29T03:19:56Z",
+      "side": 1,
+      "message": "is it available from which OS version?",
+      "revId": "8a9997e004920fc4497177c5ee60e454db5e016d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d02d5f6_de8620ad",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-29T03:19:56Z",
+      "side": 1,
+      "message": "nit: as it used only one probably we can just add it to the string const used to build final comand",
+      "range": {
+        "startLine": 263,
+        "startChar": 29,
+        "endLine": 263,
+        "endChar": 50
+      },
+      "revId": "8a9997e004920fc4497177c5ee60e454db5e016d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
