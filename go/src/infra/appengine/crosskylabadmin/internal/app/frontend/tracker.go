@@ -56,17 +56,20 @@ func (tsi *TrackerServerImpl) PushBotsForAdminTasks(ctx context.Context, req *fl
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to obtain Swarming client").Err()
 	}
-	// Create the Karte client
-	transport, err := auth.GetRPCTransport(ctx, auth.AsSelf)
-	if err != nil {
-		return nil, errors.Annotate(err, "failed to get RPC transport").Err()
-	}
-	_, err = karte.NewMetricsWithHttp(ctx, &http.Client{
-		Transport: transport,
-	}, cfg.GetKarte().GetHost(), site.DefaultPRPCOptions)
-	if err != nil {
-		// TODO(gregorynisbet): Make this error kill the request.
-		logging.Errorf(ctx, "error setting up Karte client: %s")
+
+	if req.GetSchedulingStrategy() != fleet.PushBotsForAdminTasksRequest_DefaultSchedulingStrategy {
+		// Create the Karte client
+		transport, err := auth.GetRPCTransport(ctx, auth.AsSelf)
+		if err != nil {
+			return nil, errors.Annotate(err, "failed to get RPC transport").Err()
+		}
+		_, err = karte.NewMetricsWithHttp(ctx, &http.Client{
+			Transport: transport,
+		}, cfg.GetKarte().GetHost(), site.DefaultPRPCOptions)
+		if err != nil {
+			// TODO(gregorynisbet): Make this error kill the request.
+			logging.Errorf(ctx, "error setting up Karte client: %s")
+		}
 	}
 
 	dutState, ok := clients.DutStateRevMap[req.GetTargetDutState()]
@@ -84,7 +87,8 @@ func (tsi *TrackerServerImpl) PushBotsForAdminTasks(ctx context.Context, req *fl
 	}
 	logging.Infof(ctx, "successfully get %d alive idle cros bots with dut_state %q.", len(bots), dutState)
 
-	// Get information on the bots that are candidates for smart scheduling.
+	// Use the Karte client in some way.
+	// kClient.Search(ctx, nil)
 
 	// Parse BOT id to schedule tasks for readability.
 	repairBOTs := identifyBotsForRepair(ctx, bots)
