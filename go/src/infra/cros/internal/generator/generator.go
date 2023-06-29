@@ -297,6 +297,9 @@ func getHwTestUnit(tuc *testplans.TestUnitCommon, tests []*testplans.HwTestCfg_H
 		Common:    tuc,
 		HwTestCfg: &testplans.HwTestCfg{},
 	}
+	// Dedupe tests by display name, which should be unique and consistent for
+	// a given build target, suite pair.
+	displayNameToTest := make(map[string]*testplans.HwTestCfg_HwTest)
 testLoop:
 	for _, t := range tests {
 		if pruneResult.disableHWTests {
@@ -326,10 +329,19 @@ testLoop:
 				}
 			}
 		}
-		log.Printf("adding testing for %v", t.Common.DisplayName)
-		t.Common = withCritical(t.Common, criticalBuild)
-		tu.HwTestCfg.HwTest = append(tu.HwTestCfg.HwTest, t)
+		if _, found := displayNameToTest[t.Common.DisplayName]; found {
+			log.Printf("already added testing for %v", t.Common.DisplayName)
+		} else {
+			log.Printf("adding testing for %v", t.Common.DisplayName)
+			t.Common = withCritical(t.Common, criticalBuild)
+			displayNameToTest[t.Common.DisplayName] = t
+		}
 	}
+
+	for _, test := range displayNameToTest {
+		tu.HwTestCfg.HwTest = append(tu.HwTestCfg.HwTest, test)
+	}
+
 	if len(tu.HwTestCfg.HwTest) > 0 {
 		return tu
 	}
@@ -344,6 +356,9 @@ func getTastVMTestUnit(tuc *testplans.TestUnitCommon, tests []*testplans.TastVmT
 		Common:        tuc,
 		TastVmTestCfg: &testplans.TastVmTestCfg{},
 	}
+	// Dedupe tests by display name, which should be unique and consistent for
+	// a given build target, suite pair.
+	displayNameToTest := make(map[string]*testplans.TastVmTestCfg_TastVmTest)
 testLoop:
 	for _, t := range tests {
 		if pruneResult.disableVMTests {
@@ -373,10 +388,19 @@ testLoop:
 				}
 			}
 		}
-		log.Printf("adding testing for %v", t.Common.DisplayName)
-		t.Common = withCritical(t.Common, criticalBuild)
-		tu.TastVmTestCfg.TastVmTest = append(tu.TastVmTestCfg.TastVmTest, t)
+		if _, found := displayNameToTest[t.Common.DisplayName]; found {
+			log.Printf("already added testing for %v", t.Common.DisplayName)
+		} else {
+			log.Printf("adding testing for %v", t.Common.DisplayName)
+			t.Common = withCritical(t.Common, criticalBuild)
+			displayNameToTest[t.Common.DisplayName] = t
+		}
 	}
+
+	for _, test := range displayNameToTest {
+		tu.TastVmTestCfg.TastVmTest = append(tu.TastVmTestCfg.TastVmTest, test)
+	}
+
 	if len(tu.TastVmTestCfg.TastVmTest) > 0 {
 		return tu
 	}
@@ -391,6 +415,9 @@ func getTastGceTestUnit(tuc *testplans.TestUnitCommon, tests []*testplans.TastGc
 		Common:         tuc,
 		TastGceTestCfg: &testplans.TastGceTestCfg{},
 	}
+	// Dedupe tests by display name, which should be unique and consistent for
+	// a given build target, suite pair.
+	displayNameToTest := make(map[string]*testplans.TastGceTestCfg_TastGceTest)
 testLoop:
 	for _, t := range tests {
 		if pruneResult.disableVMTests {
@@ -420,10 +447,19 @@ testLoop:
 				}
 			}
 		}
-		log.Printf("adding testing for %v", t.Common.DisplayName)
-		t.Common = withCritical(t.Common, criticalBuild)
-		tu.TastGceTestCfg.TastGceTest = append(tu.TastGceTestCfg.TastGceTest, t)
+		if _, found := displayNameToTest[t.Common.DisplayName]; found {
+			log.Printf("already added testing for %v", t.Common.DisplayName)
+		} else {
+			log.Printf("adding testing for %v", t.Common.DisplayName)
+			t.Common = withCritical(t.Common, criticalBuild)
+			displayNameToTest[t.Common.DisplayName] = t
+		}
 	}
+
+	for _, test := range displayNameToTest {
+		tu.TastGceTestCfg.TastGceTest = append(tu.TastGceTestCfg.TastGceTest, test)
+	}
+
 	if len(tu.TastGceTestCfg.TastGceTest) > 0 {
 		return tu
 	}
