@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eea10b6d_0187de07",
+        "filename": "go/src/infra/appengine/statsui/sql/cq_builder_metrics/cq_builder_metrics_day_test_counts.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-06-29T22:34:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50003421_124da5dd",
+      "revId": "5a0a2aaa5d5c0c7d332b02bb1729d284855f07b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7f29c35_3ebe24c1",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1a81668_7352948e",
+        "filename": "go/src/infra/appengine/statsui/sql/cq_builder_metrics/cq_builder_metrics_day_test_counts.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-06-29T22:34:33Z",
+      "side": 1,
+      "message": "Good catch!",
+      "parentUuid": "c7f29c35_3ebe24c1",
+      "revId": "5a0a2aaa5d5c0c7d332b02bb1729d284855f07b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9065faaf_146fad64",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-06-29T22:16:31Z",
       "side": 1,
       "message": "What do you think about \"Test Case Count\" vs just \"Test Count\"",
+      "revId": "5a0a2aaa5d5c0c7d332b02bb1729d284855f07b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cddbc180_7a80ed34",
+        "filename": "go/src/infra/appengine/statsui/sql/cq_builder_metrics/cq_builder_metrics_day_test_counts.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-06-29T22:34:33Z",
+      "side": 1,
+      "message": "Unfortunately there\u0027s already \"Count Test\" which I think is the number of times the suite ran so \"Case\" seems necessary to me",
+      "parentUuid": "9065faaf_146fad64",
       "revId": "5a0a2aaa5d5c0c7d332b02bb1729d284855f07b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
