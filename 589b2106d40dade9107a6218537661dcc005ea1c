@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09e8e4bf_3b01245a",
+        "filename": "go/src/infra/build/siso/build/run_step.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-29T09:04:45Z",
+      "side": 1,
+      "message": "Is this still shown when failed?",
+      "range": {
+        "startLine": 231,
+        "startChar": 72,
+        "endLine": 231,
+        "endChar": 84
+      },
+      "revId": "589b2106d40dade9107a6218537661dcc005ea1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
