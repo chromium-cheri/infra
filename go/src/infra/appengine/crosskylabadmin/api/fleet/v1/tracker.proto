@@ -30,6 +30,11 @@ service Tracker {
 
 message PushBotsForAdminTasksRequest {
   DutState target_dut_state = 1;
+  enum SchedulingStrategy {
+    DefaultSchedulingStrategy = 0;
+    SmartSchedulingStrategy = 1;
+  }
+  SchedulingStrategy scheduling_strategy = 2;
 }
 
 message PushBotsForAdminTasksResponse {}
