@@ -1,4 +1,4 @@
-MERGE INTO %s.%s.raw_metrics AS T
+MERGE INTO {project}.{dataset}.raw_metrics AS T
 USING (
   WITH
     raw_results_tables AS (
@@ -126,4 +126,5 @@ WHEN MATCHED THEN
     avg_runtime = S.avg_runtime,
     total_runtime = S.total_runtime
 WHEN NOT MATCHED THEN
-  INSERT ROW
+  INSERT (`date`, test_id, test_name, file_name, repo, component, variant_hash, `project`, bucket, target_platform, builder, test_suite, num_runs, num_failures, num_flake, total_runtime, avg_runtime, p50_runtime, p90_runtime)
+  VALUES (`date`, test_id, test_name, file_name, repo, component, variant_hash, `project`, bucket, target_platform, builder, test_suite, num_runs, num_failures, num_flake, total_runtime, avg_runtime, p50_runtime, p90_runtime)
