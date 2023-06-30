@@ -268,6 +268,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ff40a2a_b47d3a9a",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/suite_limits.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-06-30T17:27:51Z",
+      "side": 1,
+      "message": "+1 but beware of a proto explosion if this is passed through CTP input.",
+      "parentUuid": "6d13a744_879d40be",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 0
+      },
+      "revId": "792b6788d1664fad2dfa965f3aaa56b0c17325a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f840ef0c_cf113982",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/suite_limits.go",
         "patchSetId": 1
