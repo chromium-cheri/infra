@@ -105,6 +105,30 @@
       },
       "revId": "d331feee477c0a5f73947b24a4f9e00b1a6bd5e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bd38b16_30cb8a1a",
+        "filename": "rbe/images/siso-chromium/linux/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-30T08:27:20Z",
+      "side": 1,
+      "message": "Ah, I see.",
+      "parentUuid": "26a07a66_c0be87f1",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 13,
+        "endChar": 31
+      },
+      "revId": "d331feee477c0a5f73947b24a4f9e00b1a6bd5e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
