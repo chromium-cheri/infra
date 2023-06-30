@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbbcc523_c669d674",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-30T05:15:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af6dc274_58382e0e",
+      "range": {
+        "startLine": 118,
+        "startChar": 29,
+        "endLine": 118,
+        "endChar": 56
+      },
+      "revId": "0b812fa4879f36537a4967130dab3000474a45bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29a40cb6_fcbb98c0",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29649019_5b7d1280",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-30T05:15:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29a40cb6_fcbb98c0",
+      "revId": "0b812fa4879f36537a4967130dab3000474a45bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22c560b4_1a546bff",
@@ -54,6 +96,24 @@
       "writtenOn": "2023-06-30T05:07:33Z",
       "side": 1,
       "message": "Better to take context from args?",
+      "revId": "0b812fa4879f36537a4967130dab3000474a45bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04ca731e_0b2e396c",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-30T05:15:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22c560b4_1a546bff",
       "revId": "0b812fa4879f36537a4967130dab3000474a45bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -81,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "225c478e_6a3c1430",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-30T05:15:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28d5a83f_1312cecd",
+      "range": {
+        "startLine": 129,
+        "startChar": 56,
+        "endLine": 129,
+        "endChar": 59
+      },
+      "revId": "0b812fa4879f36537a4967130dab3000474a45bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "610ca7c7_a9855d08",
@@ -94,6 +178,30 @@
       "writtenOn": "2023-06-30T05:07:33Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 175,
+        "startChar": 56,
+        "endLine": 175,
+        "endChar": 59
+      },
+      "revId": "0b812fa4879f36537a4967130dab3000474a45bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0600d993_8de7ec85",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-30T05:15:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "610ca7c7_a9855d08",
       "range": {
         "startLine": 175,
         "startChar": 56,
