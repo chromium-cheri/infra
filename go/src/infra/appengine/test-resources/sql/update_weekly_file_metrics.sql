@@ -25,7 +25,7 @@ USING (
       SUM(p50_runtime * num_runs) / SUM(num_runs) p50_runtime,
       SUM(p90_runtime * num_runs) / SUM(num_runs) p90_runtime,
       ARRAY_CONCAT_AGG(child_file_summaries) all_child_file_summaries
-    FROM %s.%s.file_metrics
+    FROM %s.%s.daily_file_metrics
     WHERE `date` BETWEEN
       -- The date range is inclusive so only go up to the Saturday
       DATE_TRUNC(DATE(@from_date), WEEK) AND
