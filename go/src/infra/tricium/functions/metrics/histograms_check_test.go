@@ -23,7 +23,12 @@ const (
 	enumsPath  = "testdata/src/enums/enums.xml"
 )
 
-func analyzeHistogramTestFileWithObsoletionAndGlobal(t *testing.T, filePath, patch, prevDir string, obsoletedHistograms map[string]bool, globalMessage bool) []*tricium.Data_Comment {
+var (
+	emptyObsoletedHistograms = make(map[string]bool)
+	emptyHistogramStatus     = make(map[string]histogramStatus)
+)
+
+func analyzeHistogramTestFileWithParams(t *testing.T, filePath, patch, prevDir string, obsoletedHistograms map[string]bool, histogramStatus map[string]histogramStatus, globalMessage bool) []*tricium.Data_Comment {
 	// now mocks the current time for testing.
 	now = func() time.Time { return time.Date(2019, time.September, 18, 0, 0, 0, 0, time.UTC) }
 	// getMilestoneDate is a function that mocks getting the milestone date from server.
@@ -67,22 +72,14 @@ func analyzeHistogramTestFileWithObsoletionAndGlobal(t *testing.T, filePath, pat
 	inputPath := filepath.Join(inputDir, filePath)
 	f := openFileOrDie(inputPath)
 	defer closeFileOrDie(f)
-	removedHistograms := make(map[string]histogramStatus)
-	return analyzeHistogramFile(f, filePath, prevDir, filesChanged, singletonEnums, obsoletedHistograms, removedHistograms, globalMessage)
-}
-
-func analyzeHistogramTestFileWithObsoletion(t *testing.T, filePath, patch, prevDir string, obsoletedHistograms map[string]bool) []*tricium.Data_Comment {
-	return analyzeHistogramTestFileWithObsoletionAndGlobal(t, filePath, patch, prevDir, obsoletedHistograms, false)
-}
-
-func analyzeHistogramTestFileWithGlobal(t *testing.T, filePath, patch, prevDir string) []*tricium.Data_Comment {
-	obsoletedHistograms := make(map[string]bool)
-	return analyzeHistogramTestFileWithObsoletionAndGlobal(t, filePath, patch, prevDir, obsoletedHistograms, true)
+	for key := range histogramStatus {
+		delete(histogramStatus, key)
+	}
+	return analyzeHistogramFile(f, filePath, prevDir, filesChanged, singletonEnums, obsoletedHistograms, histogramStatus, globalMessage)
 }
 
 func analyzeHistogramTestFile(t *testing.T, filePath, patch, prevDir string) []*tricium.Data_Comment {
-	obsoletedHistograms := make(map[string]bool)
-	return analyzeHistogramTestFileWithObsoletionAndGlobal(t, filePath, patch, prevDir, obsoletedHistograms, false)
+	return analyzeHistogramTestFileWithParams(t, filePath, patch, prevDir, emptyObsoletedHistograms, emptyHistogramStatus, false)
 }
 
 func analyzeHistogramSuffixesTestFile(t *testing.T, filePath, patch string) []*tricium.Data_Comment {
@@ -605,7 +602,7 @@ func TestHistogramsCheck(t *testing.T) {
 	})
 
 	Convey("Analyze XML file with histogram(s) removed with a global message", t, func() {
-		results := analyzeHistogramTestFileWithGlobal(t, "rm/remove_histogram.xml", "prevdata/tricium_generated_diff.patch", "prevdata/src")
+		results := analyzeHistogramTestFileWithParams(t, "rm/remove_histogram.xml", "prevdata/tricium_generated_diff.patch", "prevdata/src", emptyObsoletedHistograms, emptyHistogramStatus, true)
 		So(results, ShouldBeNil)
 	})
 
@@ -642,10 +639,12 @@ func TestHistogramsCheck(t *testing.T) {
 	Convey("Analyze XML file with histogram(s) removed with an obsoletion message", t, func() {
 		obsoletedHistograms := make(map[string]bool)
 		obsoletedHistograms["Test.Histogram2"] = true
-		results := analyzeHistogramTestFileWithObsoletion(t, "rm/remove_histogram.xml", "prevdata/tricium_generated_diff.patch", "prevdata/src", obsoletedHistograms)
-		_, present := obsoletedHistograms["Test.Histogram2"]
+		histogramStatus := make(map[string]histogramStatus)
+		results := analyzeHistogramTestFileWithParams(t, "rm/remove_histogram.xml", "prevdata/tricium_generated_diff.patch", "prevdata/src", obsoletedHistograms, histogramStatus, false)
+		value, present := histogramStatus["Test.Histogram2"]
 		So(results, ShouldBeNil)
-		So(present, ShouldBeFalse)
+		So(present, ShouldBeTrue)
+		So(value, ShouldEqual, REMOVE)
 	})
 
 	// ADDED NAMESPACE tests
