@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17e7f748_fb4bf4b3",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdstage_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-06-30T22:59:55Z",
+      "side": 1,
+      "message": "is \"resolving but the pin is missing\" already covered by another test?",
+      "revId": "3331bfa7dc7481bdd217237c79db0dbdc939d7c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
