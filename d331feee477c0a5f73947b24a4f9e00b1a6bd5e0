@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d25ee8a1_92b32663",
+        "filename": "rbe/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-30T08:12:49Z",
+      "side": 1,
+      "message": "Could you add tikuta@chromium.org instead here?",
+      "revId": "d331feee477c0a5f73947b24a4f9e00b1a6bd5e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb7b1884_3bd07d69",
+        "filename": "rbe/images/siso-chromium/linux/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-30T08:12:49Z",
+      "side": 1,
+      "message": "This is not necessary per\nhttps://docs.docker.com/develop/develop-images/dockerfile_best-practices/#apt-get\n?",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 13,
+        "endChar": 31
+      },
+      "revId": "d331feee477c0a5f73947b24a4f9e00b1a6bd5e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
