@@ -323,9 +323,20 @@ func (b *buildSpec) toolCmd(ctx context.Context, tool string, args ...string) *e
 	return command(ctx, b.toolPath(tool), args...)
 }
 
-// wrapTestCmd rewrites cmd to become 'rdb stream -- result_adapter go -- {cmd}'.
+// wrapTestCmd wraps cmd with 'rdb' and 'result_adapter' to send test results
+// to ResultDB. cmd must be a test command that emits a JSON stream in the
+// https://go.dev/cmd/test2json#hdr-Output_Format format.
+//
+// On Linux host OS, if long test mode is off, cmd is also prefixed with 'unshare'
+// to disable network access and catch tests that forget to check testing.Short().
+//
 // It edits cmd in place but for convenience also returns cmd back to its caller.
 func (b *buildSpec) wrapTestCmd(cmd *exec.Cmd) *exec.Cmd {
+	if hostGOOS == "linux" && !b.inputs.LongTest {
+		// Disable network access for the test command.
+		cmd.Args = append([]string{"unshare", "-c", "-n", "--"}, cmd.Args...)
+	}
+
 	cmd.Path = b.toolPath("rdb")
 	cmd.Args = append([]string{
 		cmd.Path, "stream", "--",
