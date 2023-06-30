@@ -16,6 +16,46 @@
       "message": "friendly ping",
       "revId": "2245fedf79a98b2e0b5c17f6244239872f1a3ec5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a7d332a_53069c5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-06-30T01:11:10Z",
+      "side": 1,
+      "message": "SGTM % a typo.",
+      "revId": "2245fedf79a98b2e0b5c17f6244239872f1a3ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3ea2dc7_226c9899",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/tracker.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-06-30T01:11:10Z",
+      "side": 1,
+      "message": "repair",
+      "range": {
+        "startLine": 41,
+        "startChar": 46,
+        "endLine": 41,
+        "endChar": 52
+      },
+      "revId": "2245fedf79a98b2e0b5c17f6244239872f1a3ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
