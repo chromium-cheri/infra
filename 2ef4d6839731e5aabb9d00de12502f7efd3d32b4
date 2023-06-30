@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79535694_d801e786",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-30T20:04:56Z",
+      "side": 1,
+      "message": "nit: i think it is better to provide client to the function as it will be easier to test.",
+      "range": {
+        "startLine": 70,
+        "startChar": 30,
+        "endLine": 70,
+        "endChar": 51
+      },
+      "revId": "2ef4d6839731e5aabb9d00de12502f7efd3d32b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8953f619_f257b090",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-30T20:04:56Z",
+      "side": 1,
+      "message": "if possible please use `\u003d\u003d` to react only for particular strategy",
+      "range": {
+        "startLine": 84,
+        "startChar": 32,
+        "endLine": 84,
+        "endChar": 34
+      },
+      "revId": "2ef4d6839731e5aabb9d00de12502f7efd3d32b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36b66771_25fe700e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-30T20:04:56Z",
+      "side": 1,
+      "message": "can we extract all new logic to new function and call it when we need instead mix it here?",
+      "revId": "2ef4d6839731e5aabb9d00de12502f7efd3d32b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe725dd9_2ff9d652",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-30T20:04:56Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 117,
+        "startChar": 32,
+        "endLine": 117,
+        "endChar": 34
+      },
+      "revId": "2ef4d6839731e5aabb9d00de12502f7efd3d32b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fa7dd72_d46a957e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-30T20:04:56Z",
+      "side": 1,
+      "message": "i think the function called by different crons is the logic only for case when we run needs_repairs, if so please specify and set that condition with strategy.",
+      "range": {
+        "startLine": 124,
+        "startChar": 16,
+        "endLine": 124,
+        "endChar": 42
+      },
+      "revId": "2ef4d6839731e5aabb9d00de12502f7efd3d32b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bd57459_3ebd98d0",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-30T20:04:56Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 157,
+        "startChar": 32,
+        "endLine": 157,
+        "endChar": 34
+      },
+      "revId": "2ef4d6839731e5aabb9d00de12502f7efd3d32b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
