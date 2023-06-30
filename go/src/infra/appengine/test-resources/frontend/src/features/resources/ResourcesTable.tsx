@@ -19,7 +19,7 @@ import ResourcesRow from './ResourcesRow';
 import styles from './ResourcesTable.module.css';
 
 function ResourcesTable() {
-  const { tests, lastPage, api, params } = useContext(MetricsContext);
+  const { tests, lastPage, api, params, isLoading } = useContext(MetricsContext);
 
   const handleChangePage = (
       _: React.MouseEvent<HTMLButtonElement> | null,
@@ -65,6 +65,16 @@ function ResourcesTable() {
     );
   }
 
+  function tableMessageBoard(message: string) {
+    return (
+      <TableRow>
+        <TableCell colSpan={7} component="td" align="center" className={styles.tableCellNoData}>
+          {message}
+        </TableCell>
+      </TableRow>
+    );
+  }
+
   return (
     <>
       <TableContainer component={Paper}>
@@ -94,26 +104,21 @@ function ResourcesTable() {
               </TableCell>
             </TableRow>
           </TableHead>
-          {tests.length > 0 ?
           <TableBody data-testid="tableBody">
-            {tests.map((row) => (
-              <ResourcesRow
-                key={row.testId} {
-                  ...{
-                    test: row,
-                    lastPage: lastPage,
-                  }
-                }/>
-            ))}
-          </TableBody> :
-          <TableBody>
-            <TableRow>
-              <TableCell colSpan={7} component="td" align="center" className={styles.tableCellNoData}>
-                No Data Available
-              </TableCell>
-            </TableRow>
+            {isLoading ?
+          <>{tableMessageBoard('Loading...')}</> :
+           <>{tests.length > 0 ? <>
+             {tests.map((row) => (
+               <ResourcesRow
+                 key={row.testId} {
+                   ...{
+                     test: row,
+                     lastPage: lastPage,
+                   }
+                 }/>
+             ))}</> :
+           <>{tableMessageBoard('No data available.')}</>}</>}
           </TableBody>
-          }
           <TableFooter>
             <TableRow>
               <TablePagination
