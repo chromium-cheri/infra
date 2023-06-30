@@ -163,11 +163,51 @@ func modemStateNotInExec(ctx context.Context, info *execs.ExecInfo) error {
 	return nil
 }
 
+// reportCellularObservations reports relevant observations for monitoring cellular DUT states during an action.
+func reportCellularObservations(ctx context.Context, info *execs.ExecInfo, timeout time.Duration) {
+	runner := info.DefaultRunner()
+	modemInfo, err := cellular.WaitForModemInfo(ctx, runner, timeout)
+	if err != nil {
+		// Execs that call this function should have a dependency on the modem being
+		// in a good state, if some how the modem crashed in the middle of an exec
+		// we should just report it and quit rather than erroring out.
+		info.AddObservation(metrics.NewStringObservation("cellularModemHWState", "MISSING"))
+		log.Errorf(ctx, err.Error())
+		return
+	}
+
+	connectionState := "UNKNOWN"
+	if modemInfo.GetState() != "" {
+		connectionState = strings.ToUpper(modemInfo.GetState())
+	}
+	info.AddObservation(metrics.NewStringObservation("cellularModemHWState", "AVAILABLE"))
+	info.AddObservation(metrics.NewStringObservation("cellularConnectionState", connectionState))
+
+	// Signal strength may not always be available by the modem so only report if there's no error.
+	if signalStrength, err := cellular.GetSignalStrength(ctx, runner, timeout); err == nil {
+		if signalStrength.RSRP != nil {
+			info.AddObservation(metrics.NewFloat64Observation("cellularSignalRSRP", *signalStrength.RSRP))
+		}
+		if signalStrength.RSSI != nil {
+			info.AddObservation(metrics.NewFloat64Observation("cellularSignalRSSI", *signalStrength.RSSI))
+		}
+		if signalStrength.SNR != nil {
+			info.AddObservation(metrics.NewFloat64Observation("cellularSignalSNR", *signalStrength.SNR))
+		}
+		info.AddObservation(metrics.NewStringObservation("cellularSignalTechnology", string(signalStrength.Technology)))
+	}
+}
+
 // auditCellularConnectionExec verifies that the device is able to connect to the provided cellular network.
 func auditCellularConnectionExec(ctx context.Context, info *execs.ExecInfo) error {
 	runner := info.DefaultRunner()
 	argsMap := info.GetActionArgs(ctx)
 	waitTimeout := argsMap.AsDuration(ctx, "wait_connected_timeout", 120, time.Second)
+
+	// Report cellular state observations after connection attempt, don't perform this as a dedicated
+	// action since we want the observations to be linked to the audit connection action.
+	defer reportCellularObservations(ctx, info, 15*time.Second)
+
 	if err := cellular.ConnectToDefaultService(ctx, runner, waitTimeout); err != nil {
 		return errors.Annotate(err, "audit cellular connection").Err()
 	}
