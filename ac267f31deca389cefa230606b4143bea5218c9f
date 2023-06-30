@@ -70,6 +70,24 @@
       "parentUuid": "9f31d6c0_15b05bc2",
       "revId": "ac267f31deca389cefa230606b4143bea5218c9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fd324ca_f00d40ec",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-30T05:28:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9538f0ea_3bbfc448",
+      "revId": "ac267f31deca389cefa230606b4143bea5218c9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
