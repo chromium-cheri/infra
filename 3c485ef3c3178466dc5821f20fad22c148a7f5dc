@@ -22,6 +22,30 @@
       },
       "revId": "3c485ef3c3178466dc5821f20fad22c148a7f5dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "378aa569_4c4adadf",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/manifest/manifest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-06-30T21:58:10Z",
+      "side": 1,
+      "message": "Yeah, but it will have a workaround (add corresponding base images to pins.yaml). I guess we can add an option to the YAML if this becomes an issue. I think resolving by default is safer.",
+      "parentUuid": "39829f76_dbc0de47",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 11
+      },
+      "revId": "3c485ef3c3178466dc5821f20fad22c148a7f5dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
