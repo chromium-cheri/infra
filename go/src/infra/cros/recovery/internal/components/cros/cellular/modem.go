@@ -8,12 +8,14 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"strconv"
 	"strings"
 	"time"
 
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cros/recovery/internal/components"
+	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/internal/retry"
 )
 
@@ -24,7 +26,12 @@ const (
 	mmcliCliPresentCmd        = "which mmcli"
 	modemManagerJobPresentCmd = "initctl status modemmanager"
 	restartModemManagerCmd    = "restart modemmanager"
+	signalCmd                 = "mmcli -m a --signal-get -J"
 	startModemManagerCmd      = "start modemmanager"
+	shillInterface            = "org.chromium.flimflam"
+	getCellularServiceCmd     = "gdbus call --system --dest=org.chromium.flimflam" +
+		" -o / -m org.chromium.flimflam.Manager.FindMatchingService" +
+		" \"{'Type': 'cellular'}\" | cut -d\"'\" -f2"
 )
 
 // IsExpected returns true if cellular modem is expected to exist on the DUT.
@@ -67,6 +74,38 @@ func RestartModemManager(ctx context.Context, runner components.Runner, timeout 
 	return nil
 }
 
+// ConnectToDefaultService attempts a simple connection to the default cellular service.
+func ConnectToDefaultService(ctx context.Context, runner components.Runner, timeout time.Duration) error {
+	info, err := WaitForModemInfo(ctx, runner, 15*time.Second)
+	if err != nil {
+		return errors.Annotate(err, "connect to default service: get modem info").Err()
+	}
+
+	// skip if already in connected state
+	if strings.EqualFold(info.GetState(), "connected") {
+		log.Infof(ctx, "connect to default service: modem is already connected to service")
+		return nil
+	}
+
+	// don't attempt to connect if in "connecting" state
+	if !strings.EqualFold(info.GetState(), "connecting") {
+		serviceName, err := runner(ctx, 5*time.Second, getCellularServiceCmd)
+		if err != nil {
+			return errors.Annotate(err, "connect to default service: get service name").Err()
+		}
+
+		connectCmd := fmt.Sprintf("dbus-send --system --fixed --print-reply --dest=%s %s %s.Service.Connect", shillInterface, serviceName, shillInterface)
+		if _, err := runner(ctx, 30*time.Second, connectCmd); err != nil {
+			return errors.Annotate(err, "connect to default service").Err()
+		}
+	}
+
+	if err := WaitForModemState(ctx, runner, timeout, "connected"); err != nil {
+		return errors.Annotate(err, "connect to default service: modem never entered connected state").Err()
+	}
+	return nil
+}
+
 // WaitForModemManager waits for the modemmanager job to be running via upstart.
 func WaitForModemManager(ctx context.Context, runner components.Runner, timeout time.Duration) error {
 	cmd := fmt.Sprintf("status %s", modemManagerJob)
@@ -80,13 +119,54 @@ func WaitForModemManager(ctx context.Context, runner components.Runner, timeout 
 	}, "wait for modemmanager")
 }
 
+// WaitForModemState polls for the modem to enter a specific state.
+func WaitForModemState(ctx context.Context, runner components.Runner, timeout time.Duration, state string) error {
+	if err := retry.WithTimeout(ctx, time.Second, timeout, func() error {
+		output, err := runner(ctx, 5*time.Second, detectCmd)
+		if err != nil {
+			return errors.Annotate(err, "call mmcli").Err()
+		}
+
+		info, err := parseModemInfo(ctx, output)
+		if err != nil {
+			return errors.Annotate(err, "parse mmcli response").Err()
+		}
+
+		if info == nil || info.Modem == nil {
+			return errors.Reason("no modem found on DUT").Err()
+		}
+
+		if info.GetState() == "" {
+			return errors.Reason("modem state is empty").Err()
+		}
+
+		if !strings.EqualFold(info.GetState(), state) {
+			return errors.Reason("modem state not equal to %s", state).Err()
+		}
+
+		return nil
+	}, "wait for modem state"); err != nil {
+		return errors.Annotate(err, "wait for modem state: wait for modem to enter requested state").Err()
+	}
+
+	return nil
+}
+
 // ModemInfo is a simplified version of the JSON output from ModemManager to get the modem connection state information.
 type ModemInfo struct {
 	Modem *struct {
 		Generic *struct {
-			State string `state:"callbox,omitempty"`
+			State string `json:"state,omitempty"`
 		} `json:"generic,omitempty"`
-	} `modem:"modem,omitempty"`
+	} `json:"modem,omitempty"`
+}
+
+// GetState returns the modems state as reported by ModemManager.
+func (m *ModemInfo) GetState() string {
+	if m.Modem.Generic == nil {
+		return ""
+	}
+	return m.Modem.Generic.State
 }
 
 // WaitForModemInfo polls for a modem to appear on the DUT, which can take up to two minutes on reboot.
@@ -119,6 +199,114 @@ func WaitForModemInfo(ctx context.Context, runner components.Runner, timeout tim
 // parseModemInfo unmarshals the modem properties json output from mmcli.
 func parseModemInfo(ctx context.Context, output string) (*ModemInfo, error) {
 	info := &ModemInfo{}
+	if err := json.Unmarshal([]byte(output), info); err != nil {
+		return nil, err
+	}
+	return info, nil
+}
+
+// signalInfo is a simplified version of the JSON output from ModemManager to get the modem signal strength information
+type signalInfo struct {
+	Modem *struct {
+		Signal *struct {
+			FiveG *struct {
+				RSRP string `json:"rsrp,omitempty"`
+				RSSI string `json:"rssi,omitempty"`
+				SNR  string `json:"snr,omitempty"`
+			} `json:"5g,omitempty"`
+			LTE *struct {
+				RSRP string `json:"rsrp,omitempty"`
+				RSSI string `json:"rssi,omitempty"`
+				SNR  string `json:"snr,omitempty"`
+			} `json:"lte,omitempty"`
+		} `json:"signal,omitempty"`
+	} `json:"modem,omitempty"`
+}
+
+type NetworkTechnology string
+
+const (
+	NetworkTechnologyLTE NetworkTechnology = "LTE"
+	NetworkTechnology5G  NetworkTechnology = "5G"
+)
+
+// SignalStrength represents a generic cellular signal measurement. Different modems may
+// report all or only some of the possible measurements, unavailable measurements are set
+// to nil.
+type SignalStrength struct {
+	RSRP       *float64
+	RSSI       *float64
+	SNR        *float64
+	Technology NetworkTechnology
+}
+
+func (s *SignalStrength) HasValue() bool {
+	return s.RSRP != nil || s.RSSI != nil || s.SNR != nil
+}
+
+// GetSignalStrength fetches the cellular signal strength (RSRP) in dBm.
+func GetSignalStrength(ctx context.Context, runner components.Runner, timeout time.Duration) (*SignalStrength, error) {
+	signalStrength := &SignalStrength{}
+	if err := retry.WithTimeout(ctx, time.Second, timeout, func() error {
+		output, err := runner(ctx, 5*time.Second, signalCmd)
+		if err != nil {
+			return errors.Annotate(err, "query signal").Err()
+		}
+
+		info, err := parseSignalInfo(ctx, output)
+		if err != nil {
+			return errors.Annotate(err, "parse signal response").Err()
+		}
+
+		if info == nil || info.Modem == nil || info.Modem.Signal == nil {
+			return errors.Reason("no signal info found on DUT").Err()
+		}
+
+		if info.Modem.Signal.FiveG != nil {
+			// CLI may return "--" or empty strings for missing signals so we need
+			// to verify by attempting to parse.
+			if rsrp, err := strconv.ParseFloat(info.Modem.Signal.FiveG.RSRP, 32); err == nil {
+				signalStrength.RSRP = &rsrp
+			}
+			if rssi, err := strconv.ParseFloat(info.Modem.Signal.FiveG.RSSI, 32); err == nil {
+				signalStrength.RSSI = &rssi
+			}
+			if snr, err := strconv.ParseFloat(info.Modem.Signal.FiveG.SNR, 32); err == nil {
+				signalStrength.SNR = &snr
+			}
+			if signalStrength.HasValue() {
+				signalStrength.Technology = NetworkTechnology5G
+				return nil
+			}
+		}
+
+		if info.Modem.Signal.LTE != nil {
+			if rsrp, err := strconv.ParseFloat(info.Modem.Signal.LTE.RSRP, 32); err == nil {
+				signalStrength.RSRP = &rsrp
+			}
+			if rssi, err := strconv.ParseFloat(info.Modem.Signal.LTE.RSSI, 32); err == nil {
+				signalStrength.RSSI = &rssi
+			}
+			if snr, err := strconv.ParseFloat(info.Modem.Signal.LTE.SNR, 32); err == nil {
+				signalStrength.SNR = &snr
+			}
+			if signalStrength.HasValue() {
+				signalStrength.Technology = NetworkTechnologyLTE
+				return nil
+			}
+		}
+
+		return errors.Reason("no signal info found on DUT").Err()
+	}, "wait for modem"); err != nil {
+		return nil, errors.Annotate(err, "wait for modem info: wait for ModemManager to export modem").Err()
+	}
+
+	return signalStrength, nil
+}
+
+// parseSignalInfo unmarshals the modem signal properties json output from mmcli.
+func parseSignalInfo(ctx context.Context, output string) (*signalInfo, error) {
+	info := &signalInfo{}
 	if err := json.Unmarshal([]byte(output), info); err != nil {
 		return nil, err
 	}
