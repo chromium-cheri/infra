@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "281959ef_e3bd9f4d",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesTable.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-06-30T15:55:34Z",
+      "side": 1,
+      "message": "Unfortunately the linter wants us to put everything without curly braces onto a new line. Updated the formatting a bit to make it a little less ugly.",
+      "parentUuid": "61726cab_17db0939",
+      "revId": "3118103abdd61012c81f017bd058c9da82d177de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc197306_959c6e49",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-06-29T22:22:17Z",
       "side": 1,
       "message": "This needs a colspan, some way to center the text, and probably a min-height. Also it should be a td component.",
+      "revId": "3118103abdd61012c81f017bd058c9da82d177de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5ad74af_d9a012d0",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesTable.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-06-30T15:55:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc197306_959c6e49",
       "revId": "3118103abdd61012c81f017bd058c9da82d177de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

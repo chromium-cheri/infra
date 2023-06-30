@@ -404,6 +404,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aeb7c2b_466a3c6a",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-06-30T15:55:34Z",
+      "side": 1,
+      "message": "Updated with a different way to reduce the space without triggering linter warning.",
+      "parentUuid": "ea810acd_8ca38d98",
+      "revId": "d7365c9e4374716dd38c29fd8cca8f1d714df1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5dd57478_0f6d3423",
