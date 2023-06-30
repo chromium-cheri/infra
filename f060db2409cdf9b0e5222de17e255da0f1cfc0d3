@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8ea7ca9_8293e564",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-06-30T22:36:59Z",
+      "side": 1,
+      "message": "since this appears a couple of times, maybe buildSpec should contain the decision rather than the inputs to the decision? Or we could do fetch inputs unconditionally.",
+      "range": {
+        "startLine": 344,
+        "startChar": 4,
+        "endLine": 344,
+        "endChar": 100
+      },
+      "revId": "f060db2409cdf9b0e5222de17e255da0f1cfc0d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56ba91f1_d5c53e2d",
+        "filename": "go/src/infra/experimental/golangbuild/fetch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-06-30T22:36:59Z",
+      "side": 1,
+      "message": "Do we need to do the infra failure dance here?",
+      "revId": "f060db2409cdf9b0e5222de17e255da0f1cfc0d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
