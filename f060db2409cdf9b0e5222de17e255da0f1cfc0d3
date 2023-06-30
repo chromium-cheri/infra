@@ -99,6 +99,24 @@
       "parentUuid": "1c111fc2_40056970",
       "revId": "f060db2409cdf9b0e5222de17e255da0f1cfc0d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68f0be0b_dcfed5f4",
+        "filename": "go/src/infra/experimental/golangbuild/fetch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-06-30T22:54:16Z",
+      "side": 1,
+      "message": "Ok, let\u0027s start as infra failure and leave detection of true failures as a nice-to-have for the future. Done.",
+      "parentUuid": "77128338_bbfa507b",
+      "revId": "f060db2409cdf9b0e5222de17e255da0f1cfc0d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
