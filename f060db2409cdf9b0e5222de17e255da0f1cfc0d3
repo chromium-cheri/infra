@@ -81,6 +81,24 @@
       "parentUuid": "56ba91f1_d5c53e2d",
       "revId": "f060db2409cdf9b0e5222de17e255da0f1cfc0d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77128338_bbfa507b",
+        "filename": "go/src/infra/experimental/golangbuild/fetch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-06-30T22:48:11Z",
+      "side": 1,
+      "message": "OK. FWIW, I\u0027m pretty sure it should be an infra failure -- network flakes are way more likely than someone adding a nonexistant dep. I think I saw one today :(",
+      "parentUuid": "1c111fc2_40056970",
+      "revId": "f060db2409cdf9b0e5222de17e255da0f1cfc0d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
