@@ -18,7 +18,7 @@ AS r"""
   return dirs;
 """;
 
-MERGE INTO %s.%s.file_metrics AS T
+MERGE INTO %s.%s.daily_file_metrics AS T
 USING (
   WITH file_summaries AS (
     SELECT
@@ -36,7 +36,7 @@ USING (
       SUM(p50_runtime) AS p50_runtime,
       SUM(p90_runtime) AS p90_runtime,
     FROM
-      %s.%s.test_metrics AS day_metrics
+      %s.%s.daily_test_metrics AS day_metrics
     WHERE DATE(date) BETWEEN @from_date AND @to_date
     GROUP BY
       file_name, date, component, repo
