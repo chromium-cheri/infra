@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f7535ee_f717d95a",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-06-30T22:41:51Z",
+      "side": 1,
+      "message": "Yeah. Only twice though. I\u0027ll see how to best clean it up after testing this out and getting to the point of the no_network_in_short_test_mode experiment being 100% on (or removed).",
+      "parentUuid": "f8ea7ca9_8293e564",
+      "range": {
+        "startLine": 344,
+        "startChar": 4,
+        "endLine": 344,
+        "endChar": 100
+      },
+      "revId": "f060db2409cdf9b0e5222de17e255da0f1cfc0d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56ba91f1_d5c53e2d",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-06-30T22:36:59Z",
       "side": 1,
       "message": "Do we need to do the infra failure dance here?",
+      "revId": "f060db2409cdf9b0e5222de17e255da0f1cfc0d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c111fc2_40056970",
+        "filename": "go/src/infra/experimental/golangbuild/fetch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-06-30T22:41:51Z",
+      "side": 1,
+      "message": "I considered marking dependency download failure as infra failures, but what if someone sends a CL that adds a dependency that doesn\u0027t exist or is broken somehow. It should be considered a normal test failure in that case.\n\nMaybe that case is rare enough that it\u0027s fine to consider these as infra failures, but I figured I\u0027d start here.",
+      "parentUuid": "56ba91f1_d5c53e2d",
       "revId": "f060db2409cdf9b0e5222de17e255da0f1cfc0d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
