@@ -52,6 +52,24 @@
       "parentUuid": "8396e84e_fa7ba993",
       "revId": "ac267f31deca389cefa230606b4143bea5218c9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9538f0ea_3bbfc448",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-06-30T05:27:44Z",
+      "side": 1,
+      "message": "https://source.chromium.org/chromium/chromium/tools/build/+/main:recipes/recipe_modules/chromium/api.py;l\u003d386?q\u003d%22ninja:%20no%20work%20to%20do%22\u0026ss\u003dchromium",
+      "parentUuid": "9f31d6c0_15b05bc2",
+      "revId": "ac267f31deca389cefa230606b4143bea5218c9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
