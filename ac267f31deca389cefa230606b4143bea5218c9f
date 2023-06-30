@@ -34,6 +34,24 @@
       "parentUuid": "44bc9a52_5188501d",
       "revId": "ac267f31deca389cefa230606b4143bea5218c9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f31d6c0_15b05bc2",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-30T05:23:05Z",
+      "side": 1,
+      "message": "\u003e ninja confirm no-op expect this.\n\nWhy does ninja expect this?",
+      "parentUuid": "8396e84e_fa7ba993",
+      "revId": "ac267f31deca389cefa230606b4143bea5218c9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
