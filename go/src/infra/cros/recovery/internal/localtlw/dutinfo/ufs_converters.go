@@ -333,6 +333,11 @@ var repairRequests = map[ufslab.DutState_RepairRequest]tlw.RepairRequest{
 	ufslab.DutState_REPAIR_REQUEST_REIMAGE_BY_USBKEY:   tlw.RepairRequestReimageByUSBKey,
 	ufslab.DutState_REPAIR_REQUEST_UPDATE_USBKEY_IMAGE: tlw.RepairRequestUpdateUSBKeyImage,
 }
+var repairRequestsUFS = map[tlw.RepairRequest]ufslab.DutState_RepairRequest{
+	tlw.RepairRequestProvision:         ufslab.DutState_REPAIR_REQUEST_PROVISION,
+	tlw.RepairRequestReimageByUSBKey:   ufslab.DutState_REPAIR_REQUEST_REIMAGE_BY_USBKEY,
+	tlw.RepairRequestUpdateUSBKeyImage: ufslab.DutState_REPAIR_REQUEST_UPDATE_USBKEY_IMAGE,
+}
 
 func convertRepairRequestsFromUFS(s []ufslab.DutState_RepairRequest) []tlw.RepairRequest {
 	var r []tlw.RepairRequest
@@ -343,17 +348,13 @@ func convertRepairRequestsFromUFS(s []ufslab.DutState_RepairRequest) []tlw.Repai
 	}
 	return r
 }
-func convertRepairRequestsToUFS(s []tlw.RepairRequest) []ufslab.DutState_RepairRequest {
+func convertRepairRequestsToUFS(requests []tlw.RepairRequest) []ufslab.DutState_RepairRequest {
 	var r []ufslab.DutState_RepairRequest
-	if len(s) == 0 {
+	if len(requests) == 0 {
 		return r
 	}
-	var rmap map[tlw.RepairRequest]ufslab.DutState_RepairRequest
-	for k, v := range repairRequests {
-		rmap[v] = k
-	}
-	for _, rr := range s {
-		if v, ok := rmap[rr]; ok {
+	for _, rr := range requests {
+		if v, ok := repairRequestsUFS[rr]; ok {
 			r = append(r, v)
 		}
 	}
