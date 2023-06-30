@@ -46,6 +46,30 @@
       },
       "revId": "3c485ef3c3178466dc5821f20fad22c148a7f5dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17996cf1_3fabcf31",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/manifest/manifest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-06-30T22:50:31Z",
+      "side": 1,
+      "message": "Marking resolved.",
+      "parentUuid": "378aa569_4c4adadf",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 11
+      },
+      "revId": "3c485ef3c3178466dc5821f20fad22c148a7f5dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
