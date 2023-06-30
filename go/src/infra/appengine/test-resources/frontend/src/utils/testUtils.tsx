@@ -13,6 +13,7 @@ export interface OptionalContext {
   lastPage?: boolean,
   api?: OptionalApi,
   params?: Params,
+  isLoading?: boolean,
 }
 
 export interface OptionalApi {
@@ -88,6 +89,7 @@ export function renderWithContext(
       sort: opts.params?.sort || defaultParams.sort,
       ascending: opts.params?.ascending || defaultParams.ascending,
     },
+    isLoading: opts.isLoading || true,
   };
   render(
       <BrowserRouter>
