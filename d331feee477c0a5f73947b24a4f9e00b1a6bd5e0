@@ -39,6 +39,30 @@
       },
       "revId": "d331feee477c0a5f73947b24a4f9e00b1a6bd5e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a2fa000_98ee2ef5",
+        "filename": "rbe/images/siso-chromium/linux/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-06-30T08:16:43Z",
+      "side": 1,
+      "message": "I also wanted to suggest a change that\u0027s mentioned in the best practices (calling `apt-get clean` before the `rm -rf ...` line in the end), but I think this CL is about making the exact same images as we have in the other project.\n\nI would recommend to send a follow-up CL with any improvements instead.",
+      "parentUuid": "cb7b1884_3bd07d69",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 13,
+        "endChar": 31
+      },
+      "revId": "d331feee477c0a5f73947b24a4f9e00b1a6bd5e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
