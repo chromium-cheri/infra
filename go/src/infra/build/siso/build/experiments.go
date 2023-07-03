@@ -18,6 +18,7 @@ import (
 
 // experiment id -> hint for the experiment (to check more details).
 var knownExperiments = map[string]string{
+	"check-deps":                  "",
 	"fail-on-stdouterr":           "",
 	"file-access-trace":           "",
 	"gvisor":                      "",
