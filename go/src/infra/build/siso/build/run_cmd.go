@@ -44,10 +44,14 @@ func (b *Builder) runCmdWithCache(ctx context.Context, step *Step, allowLocalFal
 			if err != nil {
 				clog.Warningf(ctx, "failed to update deps %s: %v", step, err)
 			}
-			return nil
+			return err
 		})
 		if err == nil {
 			return nil
+		}
+		var rerr raceDepsError
+		if errors.As(err, &rerr) {
+			return err
 		}
 		clog.Infof(ctx, "cmd cache miss: %v", err)
 	}
@@ -93,6 +97,10 @@ func (b *Builder) runCmd(ctx context.Context, step *Step, allowLocalFallback boo
 			return err
 		}
 		if errors.Is(err, reapi.ErrBadPlatformContainerImage) {
+			return err
+		}
+		var rerr raceDepsError
+		if errors.As(err, &rerr) {
 			return err
 		}
 		if !allowLocalFallback {
