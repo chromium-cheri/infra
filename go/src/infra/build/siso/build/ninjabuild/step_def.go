@@ -727,6 +727,68 @@ func (s *StepDef) appendIndirectInputs(ctx context.Context, filter func(context.
 	return inputs
 }
 
+// CheckIndirectInputs checks given files are covered by indirect inputs, and returns files that is not covered by indirect inputs.
+func (s *StepDef) CheckIndirectInputs(ctx context.Context, files []string) []string {
+	seen := make(map[string]bool)
+	checks := make(map[string]bool)
+	for _, f := range files {
+		checks[f] = true
+	}
+	for _, in := range s.edge.Inputs() {
+		p := in.Path()
+		p = s.globals.path.MustFromWD(p)
+		if seen[p] {
+			continue
+		}
+		seen[p] = true
+		delete(checks, p)
+
+		edge, ok := in.InEdge()
+		if !ok {
+			continue
+		}
+		s.checkIndirectInputs(ctx, edge, seen, checks)
+	}
+	var missings []string
+	for k := range checks {
+		missings = append(missings, k)
+	}
+	sort.Strings(missings)
+	return missings
+}
+
+func (s *StepDef) checkIndirectInputs(ctx context.Context, edge *ninjautil.Edge, seen, checks map[string]bool) {
+	if len(checks) == 0 {
+		return
+	}
+	for _, out := range edge.Outputs() {
+		p := out.Path()
+		p = s.globals.path.MustFromWD(p)
+		seen[p] = true
+		delete(checks, p)
+	}
+	var nextEdges []*ninjautil.Edge
+	for _, in := range edge.Inputs() {
+		p := in.Path()
+		p = s.globals.path.MustFromWD(p)
+		if seen[p] {
+			continue
+		}
+		seen[p] = true
+		delete(checks, p)
+		edge, ok := in.InEdge()
+		if ok {
+			nextEdges = append(nextEdges, edge)
+		}
+	}
+	if len(checks) == 0 {
+		return
+	}
+	for _, edge := range nextEdges {
+		s.checkIndirectInputs(ctx, edge, seen, checks)
+	}
+}
+
 // RemoteInputs returns remote input mappings.
 func (s *StepDef) RemoteInputs() map[string]string {
 	return s.rule.RemoteInputs

@@ -883,13 +883,19 @@ func (b *Builder) updateDeps(ctx context.Context, step *Step) error {
 	if err != nil {
 		clog.Warningf(ctx, "update deps: failed to record deps %s, %s, %s, %s: %v", output, hex.EncodeToString(step.cmd.CmdHash), fi.ModTime(), deps, err)
 	}
-	clog.Infof(ctx, "update deps=%s: %s %s %d updated:%t pure:%t/%t->true", step.cmd.Deps, output, hex.EncodeToString(step.cmd.CmdHash), len(deps), updated, step.cmd.Pure, step.cmd.Pure)
 	span.SetAttr("deps", len(deps))
 	span.SetAttr("updated", updated)
 	for i := range deps {
 		deps[i] = b.path.MustFromWD(deps[i])
 	}
+	if experiments.Enabled("check-deps", "check deps in deps output *.d") {
+		err = checkDeps(ctx, b, step, deps)
+	}
 	depsFixCmd(ctx, b, step, deps)
+	clog.Infof(ctx, "update deps=%s: %s %s %d updated:%t pure:%t/%t->true: %v", step.cmd.Deps, output, hex.EncodeToString(step.cmd.CmdHash), len(deps), updated, step.cmd.Pure, step.cmd.Pure, err)
+	if err != nil {
+		return err
+	}
 	return nil
 }
 
