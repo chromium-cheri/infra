@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c14322ce_07500a33",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-07-03T06:22:22Z",
+      "side": 1,
+      "message": "typo?",
+      "range": {
+        "startLine": 20,
+        "startChar": 35,
+        "endLine": 20,
+        "endChar": 38
+      },
+      "revId": "66514720baa11849a9566a5e61824118812bdbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "201a5073_1aa45451",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-07-03T06:22:22Z",
+      "side": 1,
+      "message": "between step and what?",
+      "range": {
+        "startLine": 20,
+        "startChar": 22,
+        "endLine": 20,
+        "endChar": 29
+      },
+      "revId": "66514720baa11849a9566a5e61824118812bdbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d321b583_e016c96b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-07-03T06:22:22Z",
+      "side": 1,
+      "message": "how much?",
+      "range": {
+        "startLine": 23,
+        "startChar": 12,
+        "endLine": 23,
+        "endChar": 31
+      },
+      "revId": "66514720baa11849a9566a5e61824118812bdbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5017ed90_7698a08a",
+        "filename": "go/src/infra/build/siso/build/deps.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-07-03T06:22:22Z",
+      "side": 1,
+      "message": "w?",
+      "range": {
+        "startLine": 256,
+        "startChar": 34,
+        "endLine": 256,
+        "endChar": 35
+      },
+      "revId": "66514720baa11849a9566a5e61824118812bdbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d65ed282_a9f144e5",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-07-03T06:22:22Z",
+      "side": 1,
+      "message": "are?",
+      "range": {
+        "startLine": 730,
+        "startChar": 97,
+        "endLine": 730,
+        "endChar": 99
+      },
+      "revId": "66514720baa11849a9566a5e61824118812bdbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ff84cc5_6d0da8a9",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-07-03T06:22:22Z",
+      "side": 1,
+      "message": "better to do pre allocation?",
+      "range": {
+        "startLine": 752,
+        "startChar": 16,
+        "endLine": 752,
+        "endChar": 22
+      },
+      "revId": "66514720baa11849a9566a5e61824118812bdbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
