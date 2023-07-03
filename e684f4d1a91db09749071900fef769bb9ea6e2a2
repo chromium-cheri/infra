@@ -22,6 +22,30 @@
       },
       "revId": "e684f4d1a91db09749071900fef769bb9ea6e2a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ff1db06_ff59147c",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-07-03T04:59:22Z",
+      "side": 1,
+      "message": "I think it\u0027s fine here because it describes what the failure is, though I agree that we shouldn\u0027t overuse \"failed to\" if we could specify a more detailed error message. I find that \"failed to\" annotation is also widely used in the codebase (https://source.chromium.org/search?q\u003d%22errors.Annotate(err,%20%5C%22failed%20to%22)",
+      "parentUuid": "1e44ea31_4b8f9cc7",
+      "range": {
+        "startLine": 90,
+        "startChar": 5,
+        "endLine": 90,
+        "endChar": 15
+      },
+      "revId": "e684f4d1a91db09749071900fef769bb9ea6e2a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
