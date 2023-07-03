@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e44ea31_4b8f9cc7",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-03T04:37:14Z",
+      "side": 1,
+      "message": "optional: I am generally not a fan of annotating errors with \"failed to...\" as it is somewhat repetitive (it is a given that something failed to happen when an error occurs, and leads to errors like \"failed to A: failed to B: failed to C\").\n\nSimply \"unmarshal properties for test result\" or \"unmarshalling properties\" would do as an annotation.",
+      "range": {
+        "startLine": 90,
+        "startChar": 5,
+        "endLine": 90,
+        "endChar": 15
+      },
+      "revId": "e684f4d1a91db09749071900fef769bb9ea6e2a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
