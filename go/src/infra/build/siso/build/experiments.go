@@ -18,10 +18,12 @@ import (
 
 // experiment id -> hint for the experiment (to check more details).
 var knownExperiments = map[string]string{
+	"check-deps":                  "",
 	"fail-on-stdouterr":           "",
 	"file-access-trace":           "",
 	"gvisor":                      "",
 	"ignore-missing-local-inputs": "",
+	"keep-going-check-deps":       "check `race deps` in siso.INFO",
 	"keep-going-handle-error":     "",
 	"keep-going-impure":           "check siso_localexec",
 	"no-fallback":                 "",
