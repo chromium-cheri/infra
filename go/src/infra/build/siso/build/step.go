@@ -67,6 +67,9 @@ type StepDef interface {
 	// ExpandedInputs returns expanded inputs of the step.
 	ExpandedInputs(context.Context) []string
 
+	// CheckIndirectInputs checks given inputs are covered by indirect inputs.
+	CheckIndirectInputs(context.Context, []string) []string
+
 	// RemoteInputs maps file used in remote to file exists on local.
 	// path in remote action -> local path
 	RemoteInputs() map[string]string
