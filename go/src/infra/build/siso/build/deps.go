@@ -9,6 +9,7 @@ import (
 	"errors"
 	"fmt"
 	"path/filepath"
+	"sort"
 	"time"
 
 	log "github.com/golang/glog"
@@ -215,4 +216,62 @@ func fixInputsByDeps(ctx context.Context, b *Builder, stepInputs, depsIns []stri
 	}
 	inputs = uniqueFiles(inputs)
 	return inputs, nil
+}
+
+type raceDepsError struct {
+	id       string
+	out0     string
+	missings []string
+}
+
+func (e raceDepsError) Error() string {
+	return fmt.Sprintf("race deps: %s %q -> %q", e.id, e.out0, e.missings)
+}
+
+func checkDeps(ctx context.Context, b *Builder, step *Step, deps []string) error {
+	var errs []error
+	m := make(map[string]bool)
+	for _, in := range step.def.Inputs(ctx) {
+		m[in] = true
+	}
+	for _, dep := range deps {
+		fi, err := b.hashFS.Stat(ctx, b.path.ExecRoot, dep)
+		if err != nil {
+			errs = append(errs, err)
+			continue
+		}
+		cmdhash := fi.CmdHash()
+		if len(cmdhash) == 0 {
+			// deps on source. ok, no deps race.
+			continue
+		}
+		// generated file
+		if m[dep] {
+			// explicit deps. ok
+			continue
+		}
+		m[dep] = false
+	}
+	if len(errs) > 0 {
+		return fmt.Errorf("check deps: %v", errors.Join(errs...))
+	}
+	var implicits []string
+	for k, v := range m {
+		if !v {
+			implicits = append(implicits, k)
+		}
+	}
+	if len(implicits) == 0 {
+		return nil
+	}
+	sort.Strings(implicits)
+	clog.Infof(ctx, "deps implicit %d", len(implicits))
+	if log.V(1) {
+		clog.Infof(ctx, "deps implicit %q", implicits)
+	}
+	missings := step.def.CheckIndirectInputs(ctx, implicits)
+	if len(missings) != 0 {
+		return raceDepsError{id: step.String(), out0: step.cmd.Outputs[0], missings: missings}
+	}
+	return nil
 }
