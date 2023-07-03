@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "186f97fb_0ec519bc",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-07-03T02:23:41Z",
+      "side": 0,
+      "message": "This field can be removed too?",
+      "range": {
+        "startLine": 886,
+        "startChar": 9,
+        "endLine": 886,
+        "endChar": 17
+      },
+      "revId": "55a9a95c78296b3229bf7733d25cade9f689d769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
