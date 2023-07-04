@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59cb2173_563467e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000887
+      },
+      "writtenOn": "2023-07-04T19:46:55Z",
+      "side": 1,
+      "message": "Hey, following up to say that we now require Rust to build Chrome Linux and Android, and soon Windows.\n\nIf this is disabled then it may cause us to ship something different than what we\u0027re testing.",
+      "revId": "4a7a3650013f4ca93caaff25b304b8997fe91e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4567401_574cc177",
