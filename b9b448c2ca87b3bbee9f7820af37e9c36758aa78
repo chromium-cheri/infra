@@ -16,6 +16,24 @@
       "message": "Check err?",
       "revId": "b9b448c2ca87b3bbee9f7820af37e9c36758aa78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "971e8da5_0192ecfb",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-07-04T06:05:21Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/infra/+/4600474/comment/03c1f8f4_daf266b8/\n\nif check err first then possible to return without closing mfb, this seems undesirable?",
+      "parentUuid": "00a70c9b_868bf4aa",
+      "revId": "b9b448c2ca87b3bbee9f7820af37e9c36758aa78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
