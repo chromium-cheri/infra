@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92cb7a0b_fd450eee",
+        "filename": "go/src/infra/build/siso/build/tree_input.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-07-04T07:44:45Z",
+      "side": 0,
+      "message": "Why don\u0027t you use sync.Once to block others? https://pkg.go.dev/sync#Once \nIf there are few missing, it also should complete soon.",
+      "revId": "381020686121da63a620c4ee8e0c3fca0b079fbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
