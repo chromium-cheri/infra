@@ -88,6 +88,24 @@
       "parentUuid": "fcc24471_36bee6d5",
       "revId": "b9b448c2ca87b3bbee9f7820af37e9c36758aa78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2362e70_33ef2637",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-07-04T06:18:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f078cc47_9bae335f",
+      "revId": "b9b448c2ca87b3bbee9f7820af37e9c36758aa78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
