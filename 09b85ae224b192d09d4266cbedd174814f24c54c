@@ -130,6 +130,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "016ffc1c_0e9e04b4",
+        "filename": "go/src/infra/build/siso/build/deps_gcc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-07-04T09:28:50Z",
+      "side": 1,
+      "message": "I wonder if it should leave log or not.",
+      "parentUuid": "9604071b_9b708a0a",
+      "range": {
+        "startLine": 68,
+        "startChar": 3,
+        "endLine": 71,
+        "endChar": 0
+      },
+      "revId": "09b85ae224b192d09d4266cbedd174814f24c54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75bd1399_5bcc0931",
+        "filename": "go/src/infra/build/siso/build/deps_gcc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-07-04T09:28:50Z",
+      "side": 1,
+      "message": "I see. you want `target` to construct a path in this specific case.\nBut, when I saw similar symlink checks in other places first, it wasn\u0027t obvious for me.",
+      "parentUuid": "489e9105_90bee1e8",
+      "range": {
+        "startLine": 71,
+        "startChar": 6,
+        "endLine": 71,
+        "endChar": 41
+      },
+      "revId": "09b85ae224b192d09d4266cbedd174814f24c54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a92df39f_84d1ec28",
