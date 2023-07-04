@@ -9,6 +9,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"path"
 	"path/filepath"
 	"strings"
 	"time"
@@ -60,6 +61,23 @@ func (gcc depsGCC) fixCmdInputs(ctx context.Context, b *Builder, cmd *execute.Cm
 	// [-Werror, -Wmissing-sysroot]
 	inputs = append(inputs, sysroots...)
 	inputs = b.expandInputs(ctx, inputs)
+
+	fixSymlink := func(name string, dirs []string) {
+		for i := range dirs {
+			fi, err := b.hashFS.Stat(ctx, b.path.ExecRoot, dirs[i])
+			if err != nil {
+				continue
+			}
+			if target := fi.Target(); target != "" {
+				dir := dirs[i]
+				dirs[i] = path.Join(path.Dir(dirs[i]), target)
+				clog.Infof(ctx, "%s symlink: %s -> %s", name, dir, dirs[i])
+			}
+		}
+	}
+	fixSymlink("dirs", dirs)
+	fixSymlink("sysroots", sysroots)
+
 	cmd.TreeInputs = append(cmd.TreeInputs, b.treeInputs(ctx, ":headers", sysroots, dirs)...)
 	return inputs, nil
 }
