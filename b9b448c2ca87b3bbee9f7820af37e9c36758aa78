@@ -34,6 +34,24 @@
       "parentUuid": "00a70c9b_868bf4aa",
       "revId": "b9b448c2ca87b3bbee9f7820af37e9c36758aa78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fc6ecd4_fa6a0ba8",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-07-04T06:07:45Z",
+      "side": 1,
+      "message": "I meant to check err from `mfb.Close()`.",
+      "parentUuid": "971e8da5_0192ecfb",
+      "revId": "b9b448c2ca87b3bbee9f7820af37e9c36758aa78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
