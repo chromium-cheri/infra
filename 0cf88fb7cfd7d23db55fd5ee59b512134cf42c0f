@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d25d58a_0088821e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-07-04T05:17:22Z",
+      "side": 1,
+      "message": "\u0027should not be affected by\u0027?",
+      "range": {
+        "startLine": 15,
+        "startChar": 14,
+        "endLine": 15,
+        "endChar": 28
+      },
+      "revId": "0cf88fb7cfd7d23db55fd5ee59b512134cf42c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49c726d7_b2c78a87",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-07-04T05:17:22Z",
+      "side": 1,
+      "message": "Follow\nhttps://chromium.googlesource.com/chromium/src/+/HEAD/docs/contributing.md#:~:text\u003dLong%20lines%20should%20be%20wrapped%20to%2072%20columns%20for%20easier%20log%20message%0Aviewing%20in%20terminals.\n?",
+      "revId": "0cf88fb7cfd7d23db55fd5ee59b512134cf42c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7b379f1_86498259",
+        "filename": "go/src/infra/build/siso/build/deps.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-07-04T05:17:22Z",
+      "side": 1,
+      "message": "Can we have comments for each field?",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 224,
+        "endChar": 18
+      },
+      "revId": "0cf88fb7cfd7d23db55fd5ee59b512134cf42c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e9ebae7_5bd1f2ee",
+        "filename": "go/src/infra/build/siso/build/deps.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-07-04T05:17:22Z",
+      "side": 1,
+      "message": "Is it possible to elaborate this more?",
+      "range": {
+        "startLine": 228,
+        "startChar": 21,
+        "endLine": 228,
+        "endChar": 30
+      },
+      "revId": "0cf88fb7cfd7d23db55fd5ee59b512134cf42c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18caedba_6c206b09",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-07-04T05:17:22Z",
+      "side": 1,
+      "message": "Can we have test for this function?",
+      "revId": "0cf88fb7cfd7d23db55fd5ee59b512134cf42c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
