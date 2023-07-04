@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91ef0fd7_a1986ec4",
+        "filename": "go/src/infra/build/siso/build/deps_gcc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-04T08:43:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95d0a536_ef561019",
+      "revId": "09b85ae224b192d09d4266cbedd174814f24c54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abf5ea09_4386c989",
@@ -64,6 +82,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "489e9105_90bee1e8",
+        "filename": "go/src/infra/build/siso/build/deps_gcc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-04T08:43:48Z",
+      "side": 1,
+      "message": "if fi.IsSymlink() {\n   target :\u003d fi.Target()\n   \n?\nnot think it\u0027s easier...",
+      "parentUuid": "abf5ea09_4386c989",
+      "range": {
+        "startLine": 71,
+        "startChar": 6,
+        "endLine": 71,
+        "endChar": 41
+      },
+      "revId": "09b85ae224b192d09d4266cbedd174814f24c54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9604071b_9b708a0a",
+        "filename": "go/src/infra/build/siso/build/deps_gcc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-04T08:43:48Z",
+      "side": 1,
+      "message": "err !\u003d nil?\n\nyeah, it\u0027s possible.",
+      "parentUuid": "b14ad18f_884fa16c",
+      "range": {
+        "startLine": 68,
+        "startChar": 3,
+        "endLine": 71,
+        "endChar": 0
+      },
+      "revId": "09b85ae224b192d09d4266cbedd174814f24c54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a92df39f_84d1ec28",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-07-04T06:46:47Z",
       "side": 1,
       "message": "nit: why not use `dir` here?",
+      "range": {
+        "startLine": 73,
+        "startChar": 34,
+        "endLine": 73,
+        "endChar": 40
+      },
+      "revId": "09b85ae224b192d09d4266cbedd174814f24c54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bd1c33e_4c21f690",
+        "filename": "go/src/infra/build/siso/build/deps_gcc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-04T08:43:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a92df39f_84d1ec28",
       "range": {
         "startLine": 73,
         "startChar": 34,
