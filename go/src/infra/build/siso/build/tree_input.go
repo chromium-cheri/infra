@@ -109,12 +109,27 @@ func (st *subtree) init(ctx context.Context, b *Builder, dir string, files []str
 	}
 	st.d = d
 	clog.Infof(ctx, "subtree ready %s: %s", dir, d)
-	close(st.ready)
+
 	// now subtree's digest is ready to use, but
 	// file's digests in subtree may not exist in CAS,
-	// so uploading here, or action may use st.ds for file's digests.
 
-	n, err := b.reapiclient.UploadAll(ctx, st.ds)
+	blobs := st.ds.List()
+	missings, err := b.reapiclient.Missing(ctx, blobs)
+	if err != nil {
+		clog.Warningf(ctx, "failed to check missing blobs of subtree %s: %v", dir, err)
+	}
+
+	// if few missings, the subtree is ready to use.
+	// otherwise, upload them by this and block others
+	// to avoid thrashing.
+	ready := false
+	if len(missings) < 1000 {
+		close(st.ready)
+		ready = true
+		// other action may use st.ds for file's digests.
+	}
+	// uploading here
+	n, err := b.reapiclient.Upload(ctx, st.ds, missings)
 	if err != nil {
 		clog.Warningf(ctx, "failed to upload subtree data %s: %v", dir, err)
 	} else {
@@ -126,4 +141,7 @@ func (st *subtree) init(ctx context.Context, b *Builder, dir string, files []str
 	// file's digest, so reset st.ds.
 	st.ds = nil
 	st.mu.Unlock()
+	if !ready {
+		close(st.ready)
+	}
 }
