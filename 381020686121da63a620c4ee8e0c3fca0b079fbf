@@ -16,6 +16,24 @@
       "message": "Why don\u0027t you use sync.Once to block others? https://pkg.go.dev/sync#Once \nIf there are few missing, it also should complete soon.",
       "revId": "381020686121da63a620c4ee8e0c3fca0b079fbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb1acd77_15ca4f56",
+        "filename": "go/src/infra/build/siso/build/tree_input.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-04T08:12:24Z",
+      "side": 0,
+      "message": "once may not fit well.\nfor now, init is called for the first store to b.trees,\nand might not work well with ctx cancellation?\n\nif it has hundreds of missing, it may take time?",
+      "parentUuid": "92cb7a0b_fd450eee",
+      "revId": "381020686121da63a620c4ee8e0c3fca0b079fbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
