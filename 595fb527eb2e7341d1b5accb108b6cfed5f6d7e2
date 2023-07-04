@@ -22,6 +22,29 @@
       },
       "revId": "595fb527eb2e7341d1b5accb108b6cfed5f6d7e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cec55ef4_8b846e1a",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-07-04T05:50:23Z",
+      "side": 1,
+      "message": "This can be done at initialization so that you don\u0027t need to worry about concurrent accesses.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go;l\u003d65\n\nA problem would be to get the value from `cmd.REProxyConfig.ServerAddress`. \nSo it\u0027s fine for now.",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 16
+      },
+      "revId": "595fb527eb2e7341d1b5accb108b6cfed5f6d7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
