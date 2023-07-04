@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95d0a536_ef561019",
+        "filename": "go/src/infra/build/siso/build/deps_gcc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-07-04T06:46:47Z",
+      "side": 1,
+      "message": "Can you add unit tests?",
+      "revId": "09b85ae224b192d09d4266cbedd174814f24c54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abf5ea09_4386c989",
+        "filename": "go/src/infra/build/siso/build/deps_gcc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-07-04T06:46:47Z",
+      "side": 1,
+      "message": "Can it have `IsSymlink` method so that it\u0027s easy to understand?",
+      "range": {
+        "startLine": 71,
+        "startChar": 6,
+        "endLine": 71,
+        "endChar": 41
+      },
+      "revId": "09b85ae224b192d09d4266cbedd174814f24c54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b14ad18f_884fa16c",
+        "filename": "go/src/infra/build/siso/build/deps_gcc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-07-04T06:46:47Z",
+      "side": 1,
+      "message": "Is this expected case?",
+      "range": {
+        "startLine": 68,
+        "startChar": 3,
+        "endLine": 71,
+        "endChar": 0
+      },
+      "revId": "09b85ae224b192d09d4266cbedd174814f24c54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a92df39f_84d1ec28",
+        "filename": "go/src/infra/build/siso/build/deps_gcc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-07-04T06:46:47Z",
+      "side": 1,
+      "message": "nit: why not use `dir` here?",
+      "range": {
+        "startLine": 73,
+        "startChar": 34,
+        "endLine": 73,
+        "endChar": 40
+      },
+      "revId": "09b85ae224b192d09d4266cbedd174814f24c54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
