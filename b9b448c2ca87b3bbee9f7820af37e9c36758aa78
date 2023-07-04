@@ -52,6 +52,24 @@
       "parentUuid": "971e8da5_0192ecfb",
       "revId": "b9b448c2ca87b3bbee9f7820af37e9c36758aa78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcc24471_36bee6d5",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-07-04T06:12:22Z",
+      "side": 1,
+      "message": "Ah, then need to check err below too? How to check from defer?\n\nhttps://source.chromium.org/search?q\u003ddefer%20close\u0026ss\u003dchromium%2Finfra%2Finfra:go%2Fsrc%2Finfra%2Fbuild%2Fsiso%2F\n\nneed to wrap in func() and use clog.Warningf?",
+      "parentUuid": "7fc6ecd4_fa6a0ba8",
+      "revId": "b9b448c2ca87b3bbee9f7820af37e9c36758aa78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
