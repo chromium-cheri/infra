@@ -1,0 +1,807 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de7419bf_baf09b63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T16:51:11Z",
+      "side": 1,
+      "message": "I am sorry for many comments.",
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9edb50cb_32372829",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/chromeos_gale.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T16:51:11Z",
+      "side": 1,
+      "message": "nit: no need logger as you can always access it to by import `log`",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 29
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a6e0f56_d36f8e20",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/chromeos_gale.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T16:51:11Z",
+      "side": 1,
+      "message": "maybe return the interface `RouterController` to restrict usage to interface?",
+      "range": {
+        "startLine": 38,
+        "startChar": 116,
+        "endLine": 38,
+        "endChar": 144
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb3a77b0_0a35f9ba",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T16:51:11Z",
+      "side": 1,
+      "message": "typo `duplicate`",
+      "range": {
+        "startLine": 16,
+        "startChar": 35,
+        "endLine": 16,
+        "endChar": 44
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb31f86c_f33206ca",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T16:51:11Z",
+      "side": 1,
+      "message": "I think we need replace first invalid then remove duplicates and then last is sorting. (that will guaranty that no duplicates are present includes invalids one.",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 14
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a514ed5d_e883a90b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T16:51:11Z",
+      "side": 1,
+      "message": "nit: just for readability\n```\nReturns:\n- true, nil: the file exists and its contents matches.\n- false, nil: the file does not exist.\n- false, \u003cerror\u003e: the file exist and its contents doesn\u0027t match.\n```",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 47
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "588f3a22_920f54f5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T16:51:11Z",
+      "side": 1,
+      "message": "`TestRemoteFileContentsMatch` i think `_` is not recommending in names, only generated code is exception from that.",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 33
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ba7414b_bbf827ed",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T16:51:11Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 111,
+        "startChar": 9,
+        "endLine": 111,
+        "endChar": 10
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bca0dd3_4895dbcc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/controller.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T16:51:11Z",
+      "side": 1,
+      "message": "please lower the error message https://github.com/go-lang-plugin-org/go-lang-idea-plugin/issues/2151",
+      "range": {
+        "startLine": 22,
+        "startChar": 27,
+        "endLine": 22,
+        "endChar": 37
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90ae3518_315c11c9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/controller.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T16:51:11Z",
+      "side": 1,
+      "message": "probably we need return error if we cannot detect device type properly?",
+      "range": {
+        "startLine": 34,
+        "startChar": 69,
+        "endLine": 34,
+        "endChar": 72
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65c8f5e7_431d0efd",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/controller.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T16:51:11Z",
+      "side": 1,
+      "message": "nit: please extract interface as separate file for quite finding it. (reason: it stay between methods which make confusion to find it)",
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c2ee3bc_d7241b16",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/controller.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T16:51:11Z",
+      "side": 1,
+      "message": "nit: please do not provide it if possible.",
+      "range": {
+        "startLine": 66,
+        "startChar": 31,
+        "endLine": 66,
+        "endChar": 48
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4377c1bf_13ed99a1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/controller.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T16:51:11Z",
+      "side": 1,
+      "message": "please reduce to interface of methods needed for usage.",
+      "range": {
+        "startLine": 66,
+        "startChar": 50,
+        "endLine": 66,
+        "endChar": 71
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba967316_013840be",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/controller.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T16:51:11Z",
+      "side": 1,
+      "message": "please convert it to switch where you can react based on type. i think it will be more readable.",
+      "range": {
+        "startLine": 73,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 2
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd8b8388_3248f763",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/router_host_access.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T16:51:11Z",
+      "side": 1,
+      "message": "Can we call something like `CheckPath` or `VerifyPath` as test clear?\n\nIf the taetPath is based on specific then maybe split the function to check of the file/Dir and provide option for revers check? Example:\n- PresentPath(ctx, path, reverse) bool, error\n- CheckDir(ctx, path, reverse) bool, error",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 9
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23084666_d93bdfac",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/router_host_access.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T16:51:11Z",
+      "side": 1,
+      "message": "that seems like extension of TestPath. Maybe we do not need special implementation or just create interface for specific usages for simplicity?",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 13
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8d917f7_43ee8c6e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/router_host_access.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T16:51:11Z",
+      "side": 1,
+      "message": "Can we rename to something like `ReadFile` or sothing else as cat is one of the options to read the file.",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 8
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc918890_de8149e7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/router_host_access.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T16:51:11Z",
+      "side": 1,
+      "message": "The function called only in one place so i think you can just create the struct direct where it needed.",
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c98afc91_bc3cd9c9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/router_host_access.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T16:51:11Z",
+      "side": 1,
+      "message": "please create separate interface to describe only Run method access to reduce the scope of the Access interface usage.",
+      "range": {
+        "startLine": 67,
+        "startChar": 44,
+        "endLine": 67,
+        "endChar": 65
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df6ca34c_0121b274",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/router_host_access.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T16:51:11Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 16
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d872ec00_c03b13ba",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/router_host_access.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T16:51:11Z",
+      "side": 1,
+      "message": "nit: i usually specifu first where error happened and then the error for readability of them. in this case it will be `test path: fail to run %q with %q`",
+      "range": {
+        "startLine": 118,
+        "startChar": 29,
+        "endLine": 118,
+        "endChar": 30
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f47aa38_02d0b75d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T16:51:11Z",
+      "side": 1,
+      "message": "please add `\"infra/cros/recovery/internal/log\"` to avoid getting logger",
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32365588_c1e30e1c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T16:51:11Z",
+      "side": 1,
+      "message": "nit: can we simplify and readable?\n```\nwifiRouterHost, err :\u003d activeHost(info)\nif err !\u003d nil {\n\treturn err\n}\nargs :\u003d info.GetActionArgs(ctx)\nstateString :\u003d args.AsString(ctx, \"state\", \"\")\nnewState, statePresent :\u003d tlw.WifiRouterHost_State_value[stateString]\nif !statePresent {\n\treturn errors.Reason(\"set state: unknown new state %q\", stateString).Err()\n}\nwifiRouterHost.State \u003d tlw.WifiRouterHost_State(newState)\n\n```",
+      "range": {
+        "startLine": 58,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 2
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9696192_ffc2858a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T16:51:11Z",
+      "side": 1,
+      "message": "please simplify the logic or add unittest for that.\n\nhonestly the logic is a little bit strange as i cannot fully understand. maybe it required refactoring.",
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9dbaafc_0b08016c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T16:51:11Z",
+      "side": 1,
+      "message": "nit: please use `GetWifiRouters()` for protos.",
+      "range": {
+        "startLine": 101,
+        "startChar": 17,
+        "endLine": 101,
+        "endChar": 28
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87fee861_2a5e7496",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T16:51:11Z",
+      "side": 1,
+      "message": "based on description unknow feature is always single then we can simpligy the code to \n```\n...\nfor _, router :\u003d range chromeos.GetWifiRouters() {\n\tif len(router.GetFeatures()) \u003d\u003d 0 || featuresAreUnknown {\n\t\tfeaturesAreUnknown \u003d true\n\t\tbreak\n\t} else if router.GetFeatures()[0]\u003d\u003d labapi.WifiRouterFeature_WIFI_ROUTER_FEATURE_UNKNOWN {\n\t        // If features aren\u0027t specified then no common features are expected.\n\t\tfeaturesAreUnknown \u003d true\n\t\tbreak\n\t}\n\tvar f []labapi.WifiRouterFeature\n\tfor _, feature :\u003d range router.GetFeatures() {\n\t\tif feature \u003d\u003d labapi.WifiRouterFeature_WIFI_ROUTER_FEATURE_INVALID {\n\t\t\tanyRouterHasInvalidFeature \u003d true\n\t\t} else {\n\t\t\tf :\u003d append(f, feature)\n\t\t}\n\t}\n\tallRouterFeatureSets \u003d append(allRouterFeatureSets, f)\n}\nif featuresAreUnknown {\n\tchromeos.WifiRouterFeatures \u003d []labapi.WifiRouterFeature{\n\t\tlabapi.WifiRouterFeature_WIFI_ROUTER_FEATURE_UNKNOWN,\n\t}\n\treturn nil\n}\n...\nif anyRouterHasInvalidFeature {\n\tcommonFeatures \u003d append(commonFeatures, labapi.WifiRouterFeature_WIFI_ROUTER_FEATURE_INVALID)\ncontroller.SortWifiRouterFeaturesByName(commonFeatures)\nchromeos.WifiRouterFeatures \u003d commonFeatures\n```",
+      "range": {
+        "startLine": 109,
+        "startChar": 2,
+        "endLine": 112,
+        "endChar": 3
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e35ff09_0bfb565c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T16:51:11Z",
+      "side": 1,
+      "message": "please add `If any router features are not specified then no common features are expected.`",
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e40e6754_6ddee38f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T16:51:11Z",
+      "side": 1,
+      "message": "please add `Incorrect detected or specified features are not blocking but expected to be presented in common list as flag of an issue on setup.`",
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca94c1ee_357185fc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T16:51:11Z",
+      "side": 1,
+      "message": "please use it from import. use from info only in special cases without when we cannot pass context",
+      "range": {
+        "startLine": 162,
+        "startChar": 1,
+        "endLine": 162,
+        "endChar": 24
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aebfb18_6129a457",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T16:51:11Z",
+      "side": 1,
+      "message": "in this case err is nil, so we need use `errors.Reason(\u0027identify router type: invalid type\u0027).Err()`",
+      "range": {
+        "startLine": 169,
+        "startChar": 9,
+        "endLine": 169,
+        "endChar": 29
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46214310_546f3063",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T16:51:11Z",
+      "side": 1,
+      "message": "nit: String is default interface will be called from args by formatter. not need to specify",
+      "range": {
+        "startLine": 171,
+        "startChar": 85,
+        "endLine": 171,
+        "endChar": 92
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46567f6c_1eee1128",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T16:51:11Z",
+      "side": 1,
+      "message": "please keep `info.GetActionArgs(ctx)` as separate line for readability",
+      "range": {
+        "startLine": 178,
+        "startChar": 24,
+        "endLine": 178,
+        "endChar": 47
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c93806e_f3f457f7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T16:51:11Z",
+      "side": 1,
+      "message": "to tell is argument provided use `args.Has(\"device_types\")` but if argument passed but empty and other cases then probably better check if we have list or not, then \n```\nif len(deviceTypesArgValue) \u003d\u003d 0 {\n     return errors.Reason(\"device type in list: list not provided\").Err\n}\n```",
+      "range": {
+        "startLine": 179,
+        "startChar": 4,
+        "endLine": 179,
+        "endChar": 30
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb8006b4_d880a640",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T16:51:11Z",
+      "side": 1,
+      "message": "just an idea to use map instead of list so check will be linniner.\n\nAnother ida check it during the parsing the value.in the loop so we do not need to store the values.",
+      "range": {
+        "startLine": 182,
+        "startChar": 1,
+        "endLine": 182,
+        "endChar": 46
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25dfa9da_2101046d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T16:51:11Z",
+      "side": 1,
+      "message": "can we provide names or types to make it more readable? \n\ni think question of long names can be resolved by provide only actual name. Eg. instead `WIFI_ROUTER_DEVICE_TYPE_ASUSWRT` we can just provide `ASUSWRT` and later on the road use the logic to get the type\n```\nv, ok :\u003d WifiRouterDeviceType_value[\"WIFI_ROUTER_DEVICE_TYPE_\"+strings.ToUpper(deviceType)]\n```\n\nthis way we can simplify check by compare to the data of the device type dirrectly.",
+      "range": {
+        "startLine": 183,
+        "startChar": 34,
+        "endLine": 183,
+        "endChar": 53
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca6e9fe3_b5b2fba7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T16:51:11Z",
+      "side": 1,
+      "message": "nit: please check it first at the beginning of this exec",
+      "range": {
+        "startLine": 194,
+        "startChar": 1,
+        "endLine": 198,
+        "endChar": 2
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d910160e_f1817852",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T16:51:11Z",
+      "side": 1,
+      "message": "please add details that reboot can take up-to 3-4 minutes.",
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
