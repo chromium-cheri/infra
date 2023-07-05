@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "460be373_8a4dd5d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-07-05T23:29:09Z",
+      "side": 1,
+      "message": "I think either the original claim was false or something changed, I used https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/cmd/mallet/internal/cmd/tasks/provision.go to reprovision, and after provision the output of `rootdev` back to normal.",
+      "parentUuid": "d0033a7e_0b819346",
+      "revId": "7ad0fba9adb72a7c6f519712e37f28894ff565fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a0c503b_8e167b0f",
