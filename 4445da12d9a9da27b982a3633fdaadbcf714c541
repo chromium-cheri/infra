@@ -1,0 +1,99 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "172d8596_c26cc6da",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1274,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-07-05T03:11:04Z",
+      "side": 1,
+      "message": "maxSymlinks?",
+      "range": {
+        "startLine": 1274,
+        "startChar": 22,
+        "endLine": 1274,
+        "endChar": 24
+      },
+      "revId": "4445da12d9a9da27b982a3633fdaadbcf714c541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6128c72c_a2cd1fbf",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-07-05T03:11:04Z",
+      "side": 1,
+      "message": "\u003e SA4006: this value of `fi` is never used\n\nPlease fix.",
+      "parentUuid": "664acc37_be57e599",
+      "range": {
+        "startLine": 549,
+        "startChar": 0,
+        "endLine": 549,
+        "endChar": 0
+      },
+      "revId": "4445da12d9a9da27b982a3633fdaadbcf714c541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "655c82e6_eb300bc5",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-07-05T03:11:04Z",
+      "side": 1,
+      "message": "\u003e SA4006: this value of `fi` is never used\n\nPlease fix.",
+      "parentUuid": "0b1934c1_4b4c9945",
+      "range": {
+        "startLine": 553,
+        "startChar": 0,
+        "endLine": 553,
+        "endChar": 0
+      },
+      "revId": "4445da12d9a9da27b982a3633fdaadbcf714c541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae887056_da7f05fc",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-07-05T03:11:04Z",
+      "side": 1,
+      "message": "\u003e SA4006: this value of `fi` is never used\n\nPlease fix.",
+      "parentUuid": "42863354_8d505ca1",
+      "range": {
+        "startLine": 571,
+        "startChar": 0,
+        "endLine": 571,
+        "endChar": 0
+      },
+      "revId": "4445da12d9a9da27b982a3633fdaadbcf714c541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
