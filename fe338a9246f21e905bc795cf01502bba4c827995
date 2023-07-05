@@ -16,6 +16,24 @@
       "message": "Why this is related to this issue?",
       "revId": "fe338a9246f21e905bc795cf01502bba4c827995",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d9f653c_2a4b0759",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-05T08:54:38Z",
+      "side": 1,
+      "message": "it requires xcode macosx sdk as subtree\nand without fix, it didn\u0027t work well.",
+      "parentUuid": "0e17b537_b41a0ed7",
+      "revId": "fe338a9246f21e905bc795cf01502bba4c827995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
