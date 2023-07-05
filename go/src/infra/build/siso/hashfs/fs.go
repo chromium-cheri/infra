@@ -708,6 +708,9 @@ func (hfs *HashFS) UpdateFromLocal(ctx context.Context, root string, inputs []st
 			return err
 		}
 		hfs.digester.compute(ctx, fullname, e)
+		if mtime.IsZero() {
+			continue
+		}
 		if !mtime.Equal(e.getMtime()) {
 			e.mu.Lock()
 			e.mtime = mtime
