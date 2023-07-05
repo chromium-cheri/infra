@@ -41,7 +41,7 @@ func newFilterExecutor(ctr managers.ContainerManager, req *api.Filter, container
 	return &FilterExecutor{Ctr: ctr, binaryName: req.Container.ServiceName, containerPath: req.Container.ContainerPath}, nil
 }
 
-func (ex *FilterExecutor) Execute(ctx context.Context, cmd string, resp *TestPlanResponse) error {
+func (ex *FilterExecutor) Execute(ctx context.Context, cmd string, resp *api.InternalTestplan) error {
 	if cmd == "run" {
 		return nil // Call the (running) binary inside the executing container.
 	} else if cmd == "init" {

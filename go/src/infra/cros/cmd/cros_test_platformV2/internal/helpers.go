@@ -14,24 +14,26 @@ import (
 	"go.chromium.org/chromiumos/config/go/test/api"
 )
 
-func translateRequest(req *api.CTPRequest2) *executor.TestPlanResponse {
-	internalStruct := &executor.TestPlanResponse{}
+func translateRequest(req *api.CTPRequest2) *api.InternalTestplan {
+	internalStruct := &api.InternalTestplan{}
 	hwReqs := hwRequirements(req)
-	internalStruct.SuiteMetadata = &executor.SuiteMetadata{
-		HWRequirements: hwReqs,
-		Builds:         []string{req.Build},
+	internalStruct.SuiteMetadata = &api.SuiteMetadata{
+		HwRequirements: hwReqs,
+		Channels:       []string{"dev"},
 		Pool:           "none",
 	}
 
 	return internalStruct
 }
 
-func hwRequirements(req *api.CTPRequest2) (hwReqs []*executor.HWRequirement) {
+func hwRequirements(req *api.CTPRequest2) (hwReqs []*api.HWRequirements) {
 	switch hw := req.Variant.(type) {
 	case *api.CTPRequest2_Board:
-		hwReq := &executor.HWRequirement{
-			Board: hw.Board,
+		fmt.Println(hw)
+		hwReq := &api.HWRequirements{
+			HwDefinition: []*api.SwarmingDefinition{},
 		}
+
 		hwReqs = append(hwReqs, hwReq)
 		return hwReqs
 	default:
