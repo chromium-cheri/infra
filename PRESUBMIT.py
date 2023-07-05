@@ -9,6 +9,7 @@ details on the presubmit API built into gcl.
 """
 
 import os
+import sys
 
 DISABLED_TESTS = [
     '.*appengine/chromium_status/tests/main_test.py',
@@ -159,8 +160,10 @@ def GoCheckers(input_api, output_api):
 
 def GoCheckGoModTidy(input_api, output_api):
   def is_interesting(p):
-    return p == 'DEPS' or p.endswith(('.go', 'go.mod', 'go.sum'))
+    #return p == 'DEPS' or
+    return p.endswith(('.go', 'go.mod', 'go.sum'))
 
+  print([f.AbsoluteLocalPath() for f in input_api.change.AffectedFiles(include_deletes=True)])
   run = any(
       is_interesting(f.LocalPath())
       for f in input_api.change.AffectedFiles(include_deletes=True))
@@ -266,6 +269,10 @@ def IgnoredPaths(input_api): # pragma: no cover
     if mode in ('!!', '??') and not path.endswith('.pyc')
   ]
 
+def IgnoredSubmodules(input_api): # pragma: no cover
+  config_output = input_api.subprocess.check_output(
+      ['git', 'config', '--file', '.gitmodules', '--get-regexp', 'path'], text=True)
+  return [line.split()[-1] for line in config_output.splitlines()]
 
 def PythonRootForPath(input_api, path):
   # For each path, walk up dirtories until find no more __init__.py
@@ -388,6 +395,7 @@ def PylintChecksForPython3(input_api, output_api, exclude):  # pragma: no cover
   files_to_skip += exclude
   files_to_skip += DISABLED_PROJECTS
   files_to_skip += IgnoredPaths(input_api)
+  files_to_skip += IgnoredSubmodules(input_api)
   files_to_skip += [
       r'.*_pb2\.py$',
 
