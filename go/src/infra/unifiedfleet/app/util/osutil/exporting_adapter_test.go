@@ -9,6 +9,7 @@ import (
 
 	"github.com/golang/protobuf/proto"
 	. "github.com/smartystreets/goconvey/convey"
+	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 
 	"infra/libs/skylab/inventory"
 	ufspb "infra/unifiedfleet/api/v1/models"
@@ -109,21 +110,24 @@ var lse = ufspb.MachineLSE{
 									Wificell:    true,
 									AntennaConn: chromeosLab.Wifi_CONN_CONDUCTIVE,
 									Router:      chromeosLab.Wifi_ROUTER_802_11AX,
-									// TODO: add valid enums when non Wifi_UNKNONW enum is available
-									// The UNKNONWN enum are testing periperal_wifi_features does not include "UNKNOWN" labels.
-									Features: []chromeosLab.Wifi_Feature{
-										chromeosLab.Wifi_UNKNOWN,
+									WifiRouterFeatures: []labapi.WifiRouterFeature{
+										labapi.WifiRouterFeature_WIFI_ROUTER_FEATURE_IEEE_802_11_N,
+										labapi.WifiRouterFeature_WIFI_ROUTER_FEATURE_IEEE_802_11_AC,
 									},
 									WifiRouters: []*chromeosLab.WifiRouter{
 										{
-											Features: []chromeosLab.WifiRouter_Feature{
-												chromeosLab.WifiRouter_UNKNOWN,
-												chromeosLab.WifiRouter_UNKNOWN,
+											Model: "gale",
+											SupportedFeatures: []labapi.WifiRouterFeature{
+												labapi.WifiRouterFeature_WIFI_ROUTER_FEATURE_IEEE_802_11_N,
+												labapi.WifiRouterFeature_WIFI_ROUTER_FEATURE_IEEE_802_11_AC,
 											},
 										},
 										{
-											Features: []chromeosLab.WifiRouter_Feature{
-												chromeosLab.WifiRouter_UNKNOWN,
+											Model: "OPENWRT[Ubiquiti_Unifi_6_Lite]",
+											SupportedFeatures: []labapi.WifiRouterFeature{
+												labapi.WifiRouterFeature_WIFI_ROUTER_FEATURE_IEEE_802_11_N,
+												labapi.WifiRouterFeature_WIFI_ROUTER_FEATURE_IEEE_802_11_AC,
+												labapi.WifiRouterFeature_WIFI_ROUTER_FEATURE_IEEE_802_11_AX,
 											},
 										},
 									},
@@ -552,6 +556,10 @@ common {
 			servo_type: "v3"
 			rpm_state: WORKING
 			peripheral_wifi_state: WORKING
+      wifi_router_features: WIFI_ROUTER_FEATURE_IEEE_802_11_N
+      wifi_router_features: WIFI_ROUTER_FEATURE_IEEE_802_11_AC
+      wifi_router_models: "gale"
+      wifi_router_models: "OPENWRT[Ubiquiti_Unifi_6_Lite]"
 			chameleon_state: WORKING
 			smart_usbhub: true
 			storage_state: HARDWARE_NORMAL,
