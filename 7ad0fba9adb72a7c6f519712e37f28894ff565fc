@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0033a7e_0b819346",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T21:06:01Z",
+      "side": 1,
+      "message": "I think provision won\u0027t work as verifier came from the point that provision will be stopped if this issues is detected.\n\nBAsed on offline chats only recovery by USB-sticks can restore the fs.",
+      "revId": "7ad0fba9adb72a7c6f519712e37f28894ff565fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a0c503b_8e167b0f",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 3225,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T21:06:01Z",
+      "side": 1,
+      "message": "let keep only `Quick provision OS` as second is the same and I plan to remove it if possible.",
+      "range": {
+        "startLine": 3224,
+        "startChar": 4,
+        "endLine": 3225,
+        "endChar": 26
+      },
+      "revId": "7ad0fba9adb72a7c6f519712e37f28894ff565fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
