@@ -664,7 +664,7 @@ class Support3ppApi(recipe_api.RecipeApi):
         cipd_pkg_name = get_cipd_pkg_name(
             [pkg_spec.upload.pkg_prefix, pkg_name])
         if cipd_pkg_name in self._loaded_specs:
-          if check_dup:
+          if check_dup and self._loaded_specs[cipd_pkg_name][1] != pkg_spec:
             raise DuplicatePackage(cipd_pkg_name)
         else:
           # Add package hash each time recipe loads a new package
