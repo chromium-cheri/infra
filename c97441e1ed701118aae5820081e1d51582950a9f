@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28d5bab2_737d0f57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T17:27:28Z",
+      "side": 1,
+      "message": "please split proto changes from other changes. if possible split cl to small logical changes for easier reading.",
+      "revId": "c97441e1ed701118aae5820081e1d51582950a9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
