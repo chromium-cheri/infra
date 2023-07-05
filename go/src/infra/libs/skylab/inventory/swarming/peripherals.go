@@ -165,7 +165,9 @@ func otherPeripheralsConverter(dims Dimensions, ls *inventory.SchedulableLabels)
 	for _, v := range p.GetPeripheralWifiFeatures() {
 		appendDim(dims, "label-peripheral_wifi_feature", strings.TrimPrefix(v.String(), "WIFI_ROUTER_FEATURE_"))
 	}
-
+	for _, v := range p.GetPeripheralWifiModels() {
+		appendDim(dims, "label-peripheral_wifi_model", v)
+	}
 }
 
 func otherPeripheralsReverter(ls *inventory.SchedulableLabels, d Dimensions) Dimensions {
@@ -302,5 +304,13 @@ func otherPeripheralsReverter(ls *inventory.SchedulableLabels, d Dimensions) Dim
 		}
 		delete(d, "label-peripheral_wifi_feature")
 	}
+
+	if peripheralWifiModels, ok := d["label-peripheral_wifi_model"]; ok {
+		for _, model := range peripheralWifiModels {
+			p.PeripheralWifiModels = append(p.PeripheralWifiModels, model)
+		}
+		delete(d, "label-peripheral_wifi_model")
+	}
+
 	return d
 }
