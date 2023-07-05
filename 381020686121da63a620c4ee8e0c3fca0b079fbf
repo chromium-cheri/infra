@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab7f0538_128fdf5a",
+        "filename": "go/src/infra/build/siso/build/tree_input.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-07-05T07:29:34Z",
+      "side": 0,
+      "message": "Oh, it was unblocked before uploading. Is there any reason why not waiting for `UploadAll`?",
+      "range": {
+        "startLine": 112,
+        "startChar": 1,
+        "endLine": 112,
+        "endChar": 16
+      },
+      "revId": "381020686121da63a620c4ee8e0c3fca0b079fbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "92cb7a0b_fd450eee",
         "filename": "go/src/infra/build/siso/build/tree_input.go",
         "patchSetId": 1
@@ -32,6 +55,24 @@
       "side": 0,
       "message": "once may not fit well.\nfor now, init is called for the first store to b.trees,\nand might not work well with ctx cancellation?\n\nif it has hundreds of missing, it may take time?",
       "parentUuid": "92cb7a0b_fd450eee",
+      "revId": "381020686121da63a620c4ee8e0c3fca0b079fbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60caeb2b_f9d43de3",
+        "filename": "go/src/infra/build/siso/build/tree_input.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-07-05T07:29:34Z",
+      "side": 0,
+      "message": "\u003e if it has hundreds of missing, it may take time?\n\nI was suggesting to use sync.Once for `UploadAll(ctx, st.ds)`. I\u0027m not sure if it is appropriate for this use case, though.",
+      "parentUuid": "fb1acd77_15ca4f56",
       "revId": "381020686121da63a620c4ee8e0c3fca0b079fbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
