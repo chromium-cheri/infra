@@ -14,23 +14,24 @@ import (
 	"go.chromium.org/chromiumos/config/go/test/api"
 )
 
-func translateRequest(req *api.CTPRequest2) *executor.TestPlanResponse {
-	internalStruct := &executor.TestPlanResponse{}
+func translateRequest(req *api.CTPv2Request) *api.InternalTestplan {
+	internalStruct := &api.InternalTestplan{}
 	hwReqs := hwRequirements(req)
-	internalStruct.SuiteMetadata = &executor.SuiteMetadata{
-		HWRequirements: hwReqs,
-		Builds:         []string{req.Build},
+	internalStruct.SuiteMetadata = &api.SuiteMetadata{
+		HwRequirements: hwReqs,
+		Channels:       []string{"dev"},
 		Pool:           "none",
 	}
 
 	return internalStruct
 }
 
-func hwRequirements(req *api.CTPRequest2) (hwReqs []*executor.HWRequirement) {
-	switch hw := req.Variant.(type) {
-	case *api.CTPRequest2_Board:
-		hwReq := &executor.HWRequirement{
-			Board: hw.Board,
+func hwRequirements(req *api.CTPv2Request) (hwReqs []*api.HWRequirements) {
+	switch hw := req.HwTargets.Targets.(type) {
+	case *api.HWTargets_LegacyHw:
+		fmt.Println(hw)
+		hwReq := &api.HWRequirements{
+			HwDefinition: []*api.SwarmingDefinition{},
 		}
 		hwReqs = append(hwReqs, hwReq)
 		return hwReqs
@@ -53,11 +54,20 @@ func createContainerManagerExecutor(ctx context.Context, cloud bool) (managers.C
 	return containerMgr, e
 }
 
-func buildExecutors(ctx context.Context, req *api.CTPRequest2, cloud bool) ([]executor.Executor, error) {
+func getBoardFromLegacy(req *api.HWTargets) string {
+	switch hw := req.Targets.(type) {
+	case *api.HWTargets_LegacyHw:
+		return hw.LegacyHw.Board[0]
+	default:
+		return ""
+	}
+}
+func buildExecutors(ctx context.Context, req *api.CTPv2Request, cloud bool) ([]executor.Executor, error) {
 	execs := []executor.Executor{}
 
 	// TODO finalize this mess.
-	containerMetadata, err := gcs.FetchImageData(ctx, req.GetBoard(), "release", "R111-1111-1")
+	board := getBoardFromLegacy(req.HwTargets)
+	containerMetadata, err := gcs.FetchImageData(ctx, board, "release", "R111-1111-1")
 
 	// First must always be the container Manager. All further executors will require the manager.
 	contMang, contExec := createContainerManagerExecutor(ctx, cloud)
