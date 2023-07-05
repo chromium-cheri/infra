@@ -1,0 +1,260 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4f3aabe_1f27440b",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_closing.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T17:26:36Z",
+      "side": 1,
+      "message": "please specify that is to update setup features and features of each independent router updated in the plan of the router.",
+      "revId": "a705ac00c8b963e28b6d3688cf0de0e83179d33f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c3278c3_7904228c",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T17:26:36Z",
+      "side": 1,
+      "message": "do we need the action to fail for not supported types?",
+      "revId": "a705ac00c8b963e28b6d3688cf0de0e83179d33f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9b54c29_89f236ed",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T17:26:36Z",
+      "side": 1,
+      "message": "1) is reboot is mandatory or by reason?\n2) do we need re-check device after reboot?",
+      "range": {
+        "startLine": 28,
+        "startChar": 3,
+        "endLine": 28,
+        "endChar": 19
+      },
+      "revId": "a705ac00c8b963e28b6d3688cf0de0e83179d33f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0483b6e4_1308c200",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T17:26:36Z",
+      "side": 1,
+      "message": "nit: please make it run once and skip metrics.",
+      "revId": "a705ac00c8b963e28b6d3688cf0de0e83179d33f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e77443a5_952d9631",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T17:26:36Z",
+      "side": 1,
+      "message": "same",
+      "revId": "a705ac00c8b963e28b6d3688cf0de0e83179d33f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9071d7d_1fbe89d8",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T17:26:36Z",
+      "side": 1,
+      "message": "probably we need provide list of type we support and fail even if type detected but not supported.",
+      "revId": "a705ac00c8b963e28b6d3688cf0de0e83179d33f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "427678e0_c663d83b",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T17:26:36Z",
+      "side": 1,
+      "message": "please add doc with details or lab-ops",
+      "revId": "a705ac00c8b963e28b6d3688cf0de0e83179d33f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc5a6a7c_84715d80",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T17:26:36Z",
+      "side": 1,
+      "message": "please add doc with details or lab-ops",
+      "revId": "a705ac00c8b963e28b6d3688cf0de0e83179d33f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85c8a5d4_f8a84d00",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T17:26:36Z",
+      "side": 1,
+      "message": "please add doc with details or lab-ops",
+      "revId": "a705ac00c8b963e28b6d3688cf0de0e83179d33f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b77e30be_2de34545",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T17:26:36Z",
+      "side": 1,
+      "message": "to be more clear and short: `\"Gale: Set model and features\"` rest detail can be added to docs.",
+      "range": {
+        "startLine": 95,
+        "startChar": 3,
+        "endLine": 95,
+        "endChar": 68
+      },
+      "revId": "a705ac00c8b963e28b6d3688cf0de0e83179d33f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fba1873_e3fc08f0",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T17:26:36Z",
+      "side": 1,
+      "message": "maybe `\"Gale: Provision to stable version\"`",
+      "range": {
+        "startLine": 118,
+        "startChar": 3,
+        "endLine": 118,
+        "endChar": 44
+      },
+      "revId": "a705ac00c8b963e28b6d3688cf0de0e83179d33f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "231e1985_f2566e11",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T17:26:36Z",
+      "side": 1,
+      "message": "do we want to clean up always to avoid issue with space?",
+      "revId": "a705ac00c8b963e28b6d3688cf0de0e83179d33f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd1146fc_e772a35b",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T17:26:36Z",
+      "side": 1,
+      "message": "same",
+      "revId": "a705ac00c8b963e28b6d3688cf0de0e83179d33f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8ad0129_f491e27e",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T17:26:36Z",
+      "side": 1,
+      "message": "Please add description of usage.\nnit: preferable keep all action with min generations as it make codemore complicated to support.",
+      "revId": "a705ac00c8b963e28b6d3688cf0de0e83179d33f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
