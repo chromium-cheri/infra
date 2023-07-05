@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b076f17_71ae308f",
+        "filename": "go/.gitignore",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-05T22:07:00Z",
+      "side": 1,
+      "message": "this one is probably stale... I suspect we can remove a bunch of these now? Maybe better to just do this as part of a `go work` rework of this stuff in go 1.21... assuming that works well for us.",
+      "revId": "ff5b5930028dfff8d91c9a8358cc8c811ef6f8d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
