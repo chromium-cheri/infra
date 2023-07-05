@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1064f48f_c903b93a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T23:40:01Z",
+      "side": 1,
+      "message": "hmm. that is interesting as it will mean that we can fix something faster and probably ask to remove verifier of provisioning. let see based on data we collet after the change.",
+      "parentUuid": "460be373_8a4dd5d9",
+      "revId": "7ad0fba9adb72a7c6f519712e37f28894ff565fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a0c503b_8e167b0f",
