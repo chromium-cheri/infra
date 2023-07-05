@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c93a287_4faffe83",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-07-05T08:55:59Z",
+      "side": 1,
+      "message": "Can you describe bit more? Is this for being aligned with Ninja?",
+      "revId": "f8afe060ff11df81e7b01550d0345c0c9b89892a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edd5e94b_1aa2de5b",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-07-05T08:55:59Z",
+      "side": 1,
+      "message": "It would be friendly to explain that zero mtime can be passed when restat\u003dtrue.",
+      "revId": "f8afe060ff11df81e7b01550d0345c0c9b89892a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
