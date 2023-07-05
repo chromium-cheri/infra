@@ -24,7 +24,7 @@ import (
 // GetDutState returns the DutState for the ChromeOS device.
 func GetDutState(ctx context.Context, id, hostname string) (*chromeosLab.DutState, error) {
 	if id != "" {
-		return state.GetDutState(ctx, id)
+		return state.GetDutStateACL(ctx, id)
 	}
 	dutStates, err := state.QueryDutStateByPropertyNames(ctx, map[string]string{"hostname": hostname}, false)
 	if err != nil {
@@ -48,6 +48,7 @@ func UpdateDutState(ctx context.Context, ds *chromeosLab.DutState) (*chromeosLab
 			return status.Errorf(codes.InvalidArgument, "dut state must not be null.")
 		}
 		// It's not ok that no such DUT (machine lse) exists in UFS.
+		// Should we be querying by adding ACL here?
 		machineLSE, err := inventory.GetMachineLSE(ctx, ds.GetHostname())
 		if err != nil {
 			return err
@@ -59,8 +60,9 @@ func UpdateDutState(ctx context.Context, ds *chromeosLab.DutState) (*chromeosLab
 
 		hc := &HistoryClient{}
 		// It's ok that no old dut state for this DUT exists before.
-		oldDS, _ := state.GetDutState(ctx, ds.GetId().GetValue())
+		oldDS, _ := state.GetDutStateACL(ctx, ds.GetId().GetValue())
 
+		// should updateDutStates be ACLed?
 		if _, err := state.UpdateDutStates(ctx, []*chromeosLab.DutState{ds}); err != nil {
 			return errors.Annotate(err, "Unable to update dut state for %s", ds.GetId().GetValue()).Err()
 		}
@@ -88,7 +90,7 @@ func UpdateDutStateWithMasks(ctx context.Context, maskSet map[string]bool, ds *c
 		}
 		hc := &HistoryClient{}
 		// It's ok that no old dut state for this DUT exists before.
-		newDs, _ := state.GetDutState(ctx, ds.GetId().GetValue())
+		newDs, _ := state.GetDutStateACL(ctx, ds.GetId().GetValue())
 		var oldDs *chromeosLab.DutState
 		if newDs == nil {
 			// If old dut state is empty then we initiate new one as we do not want just copy everything from provided one.
@@ -157,6 +159,7 @@ func UpdateDutStateWithMasks(ctx context.Context, maskSet map[string]bool, ds *c
 			// Update hostname always as it can change and better to update.
 			newDs.Hostname = ds.GetHostname()
 		}
+		// should updateDutStates be ACLed?
 		if _, err := state.UpdateDutStates(ctx, []*chromeosLab.DutState{newDs}); err != nil {
 			return errors.Annotate(err, "Unable to update dut state for %s", newDs.GetId().GetValue()).Err()
 		}
