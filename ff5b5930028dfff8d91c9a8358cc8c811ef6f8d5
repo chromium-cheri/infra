@@ -16,6 +16,24 @@
       "message": "this one is probably stale... I suspect we can remove a bunch of these now? Maybe better to just do this as part of a `go work` rework of this stuff in go 1.21... assuming that works well for us.",
       "revId": "ff5b5930028dfff8d91c9a8358cc8c811ef6f8d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6bc02ba_c3d4e0cf",
+        "filename": "go/.gitignore",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-05T23:14:08Z",
+      "side": 1,
+      "message": "Yeah.\n\n/.glide, .deps_repo_versions.json, /.vendor can definitely be removed.\n\n/.gocache and /.modcache can probably be moved inside /golang at this point since we aren\u0027t sharing them between infra and infra_internal anymore anyway.\n\n.tools_spec.json is still used.\n\nNote sure about the rest.",
+      "parentUuid": "4b076f17_71ae308f",
+      "revId": "ff5b5930028dfff8d91c9a8358cc8c811ef6f8d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
