@@ -16,6 +16,24 @@
       "message": "Please add git submoules to https://chromium.googlesource.com/infra/luci/luci-py/+/refs/heads/main too.",
       "revId": "5b3277e9469cb12e217faca486632ce58a98fc7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31a002a2_c8fe8e99",
+        "filename": "DEPS",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-07-05T15:24:31Z",
+      "side": 1,
+      "message": "luci only has cipd deps",
+      "parentUuid": "8d9ecdf5_2d3d08f3",
+      "revId": "5b3277e9469cb12e217faca486632ce58a98fc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
