@@ -9,6 +9,7 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
+	"path"
 	"path/filepath"
 	"runtime"
 	"sort"
@@ -241,18 +242,18 @@ func (s *StepDef) Binding(name string) string {
 	case "remote_wrapper":
 		return s.rule.RemoteWrapper
 	case "remote_command":
-		if s.rule.CommandPrefix == "" {
-			return ""
-		}
-		args0, _, ok := strings.Cut(s.rule.CommandPrefix, " ")
-		if !ok || args0 == "" {
+		// Python actions on Windows may use an absolute path at the first argument. e.g. C:/src/depot_tools/bootstrap-2@3_8_10_chromium_26_bin/python3/bin/python3.exe
+		// It needs to be replaced with `python3.exe` for remote execution.
+		args0 := stepArgs(s.edge)[0]
+		if args0 == "/bin/sh" {
+			// "/bin/sh" is specified by stepArgs().
 			return ""
 		}
 		args0 = strings.Trim(args0, `"`) // unquote
-		if strings.ContainsAny(args0, `/\`) {
+		if !path.IsAbs(args0) {
 			return ""
 		}
-		return args0
+		return path.Base(args0)
 	case "canonicalize_dir":
 		if s.rule.CanonicalizeDir {
 			return "true"
