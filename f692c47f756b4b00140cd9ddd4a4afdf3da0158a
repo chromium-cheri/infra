@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43060bbf_8105c31a",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1252,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-07-05T04:52:17Z",
+      "side": 1,
+      "message": "this is redundant?",
+      "range": {
+        "startLine": 1252,
+        "startChar": 6,
+        "endLine": 1252,
+        "endChar": 11
+      },
+      "revId": "f692c47f756b4b00140cd9ddd4a4afdf3da0158a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4015517_e06f6fe7",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1255,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-07-05T04:52:17Z",
+      "side": 1,
+      "message": "why not use `:\u003d` in L1256?",
+      "range": {
+        "startLine": 1253,
+        "startChar": 3,
+        "endLine": 1255,
+        "endChar": 16
+      },
+      "revId": "f692c47f756b4b00140cd9ddd4a4afdf3da0158a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
