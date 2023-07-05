@@ -74,6 +74,7 @@ peripherals: {
   working_bluetooth_btpeer: 3
   peripheral_wifi_state: 1
   peripheral_wifi_features: [0,2,99]
+  peripheral_wifi_models: ["gale", "OPENWRT[Ubiquti_Unfi_6_Lite]"]
   hmr_state: 1
 }
 os_type: 2
@@ -228,6 +229,7 @@ peripherals: {
   working_bluetooth_btpeer: 3
   peripheral_wifi_state: 1
   peripheral_wifi_features: [0,2,99]
+  peripheral_wifi_models: ["gale", "OPENWRT[Ubiquti_Unfi_6_Lite]"]
   hmr_state: 1
 }
 os_type: 2
@@ -376,6 +378,7 @@ var fullDimensions = Dimensions{
 	"label-lucidsleep":              {"True"},
 	"label-os_type":                 {"OS_TYPE_CROS"},
 	"label-peripheral_wifi_feature": {"UNKNOWN", "IEEE_802_11_A", "99"},
+	"label-peripheral_wifi_model":   {"gale", "OPENWRT[Ubiquti_Unfi_6_Lite]"},
 	"label-peripheral_wifi_state":   {"WORKING"},
 	"label-phase":                   {"PHASE_MP"},
 	"label-platform":                {"platformval"},
