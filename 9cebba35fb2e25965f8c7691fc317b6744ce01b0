@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f41d553_94ebb356",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T21:19:03Z",
+      "side": 1,
+      "message": "please add docs with details for lab-ops",
+      "revId": "9cebba35fb2e25965f8c7691fc317b6744ce01b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9ce4249_bffc61fb",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T21:19:03Z",
+      "side": 1,
+      "message": "qq: what is difference between fetch and update model? can it be done in one actions or maybe split to\n1) Fetch and update model\n2) update features\n\nthoughts?",
+      "range": {
+        "startLine": 189,
+        "startChar": 5,
+        "endLine": 190,
+        "endChar": 16
+      },
+      "revId": "9cebba35fb2e25965f8c7691fc317b6744ce01b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b045e144_c1b075ad",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-05T21:19:03Z",
+      "side": 1,
+      "message": "please add doc with details.",
+      "revId": "9cebba35fb2e25965f8c7691fc317b6744ce01b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
