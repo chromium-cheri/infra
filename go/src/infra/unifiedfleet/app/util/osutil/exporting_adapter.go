@@ -143,6 +143,13 @@ func setDutPeripherals(labels *inventory.SchedulableLabels, d *chromeosLab.Perip
 		for _, feature := range wifi.GetWifiRouterFeatures() {
 			p.PeripheralWifiFeatures = append(p.PeripheralWifiFeatures, inventory.WifiRouterFeature(feature.Number()))
 		}
+		for _, wifiRouter := range wifi.GetWifiRouters() {
+			routerModelForLabel := wifiRouter.Model
+			if routerModelForLabel == "" {
+				routerModelForLabel = "UNKNOWN"
+			}
+			p.PeripheralWifiModels = append(p.PeripheralWifiModels, routerModelForLabel)
+		}
 	}
 
 	if touch := d.GetTouch(); touch != nil {
