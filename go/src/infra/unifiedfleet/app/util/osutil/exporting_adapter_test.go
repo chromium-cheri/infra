@@ -115,6 +115,7 @@ var lse = ufspb.MachineLSE{
 									},
 									WifiRouters: []*chromeosLab.WifiRouter{
 										{
+											Model: "gale",
 											Features: []labapi.WifiRouterFeature{
 												labapi.WifiRouterFeature_WIFI_ROUTER_FEATURE_UNKNOWN,
 												labapi.WifiRouterFeature_WIFI_ROUTER_FEATURE_UNKNOWN,
@@ -551,6 +552,8 @@ common {
 			rpm_state: WORKING
 			peripheral_wifi_state: WORKING
       peripheral_wifi_features: WIFI_ROUTER_FEATURE_UNKNOWN
+			peripheral_wifi_models: "gale"
+      peripheral_wifi_models: "UNKNOWN"
 			chameleon_state: WORKING
 			smart_usbhub: true
 			storage_state: HARDWARE_NORMAL,
