@@ -70,6 +70,24 @@
       "parentUuid": "3f9609d6_20d175c0",
       "revId": "99581c428bcb3b278622a5a98219195600643cf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "748090f0_beb07234",
+        "filename": "3pp/parted/install.sh",
+        "patchSetId": 42
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-07-05T16:53:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fcd1c5f_b4f102c5",
+      "revId": "99581c428bcb3b278622a5a98219195600643cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
