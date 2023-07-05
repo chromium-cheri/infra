@@ -70,6 +70,30 @@
       },
       "revId": "27792cf9b0990053b3c581b94821ac4bd3f5420f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ed2041a_1ec060f0",
+        "filename": "go/src/infra/build/siso/build/tree_input.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-05T07:36:56Z",
+      "side": 1,
+      "message": "if missing files are not so many, uploading them concurrently may not take so much memory, and may not need to upload them when it calculates input root digest if other step already uploaded by that time.",
+      "parentUuid": "2be40501_14052c9c",
+      "range": {
+        "startLine": 122,
+        "startChar": 3,
+        "endLine": 122,
+        "endChar": 49
+      },
+      "revId": "27792cf9b0990053b3c581b94821ac4bd3f5420f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
