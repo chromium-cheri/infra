@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71e575ef_79605d3f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-05T09:02:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c93a287_4faffe83",
+      "revId": "f8afe060ff11df81e7b01550d0345c0c9b89892a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edd5e94b_1aa2de5b",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-07-05T08:55:59Z",
       "side": 1,
       "message": "It would be friendly to explain that zero mtime can be passed when restat\u003dtrue.",
+      "revId": "f8afe060ff11df81e7b01550d0345c0c9b89892a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbe0c416_34b37c19",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-05T09:02:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edd5e94b_1aa2de5b",
       "revId": "f8afe060ff11df81e7b01550d0345c0c9b89892a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
