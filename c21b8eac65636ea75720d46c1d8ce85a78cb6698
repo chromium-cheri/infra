@@ -16,6 +16,24 @@
       "message": "I don\u0027t think the CQ error is me - but double checking - is it?",
       "revId": "c21b8eac65636ea75720d46c1d8ce85a78cb6698",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fbddd04_a3858fef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2023-07-05T20:46:25Z",
+      "side": 1,
+      "message": "Don\u0027t think so. Someone also mentioned seeing pylint issues on their infra/infra.git CL in https://chat.google.com/room/AAAAXGgrwSo/zAq6gmAa17U. https://crbug.com/1462374 is theoretically on file for that.",
+      "parentUuid": "2b340203_72f8958b",
+      "revId": "c21b8eac65636ea75720d46c1d8ce85a78cb6698",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
