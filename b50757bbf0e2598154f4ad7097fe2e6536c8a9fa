@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "087f520f_4b178109",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2023-07-05T20:20:09Z",
+      "side": 1,
+      "message": "As I mentioned offline, it would still inevitably raise duplicated error when the 3pp.pb file in the /src/build gets updated, but the one in src/third_party/devtools-frontend-internal/ still points to the previous version.",
+      "range": {
+        "startLine": 19,
+        "startChar": 48,
+        "endLine": 20,
+        "endChar": 11
+      },
+      "revId": "b50757bbf0e2598154f4ad7097fe2e6536c8a9fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "990d4fbc_729f1e27",
