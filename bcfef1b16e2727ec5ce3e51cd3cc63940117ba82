@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "27130a73_61a4976d",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-06T03:19:18Z",
+      "side": 1,
+      "message": "may want to use args0 as is even if it is abs path but within exec root?\n(in this case, we need to use input_root_absolute_path)",
+      "parentUuid": "663c782d_b82fd34b",
+      "revId": "bcfef1b16e2727ec5ce3e51cd3cc63940117ba82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6152e595_25688e6c",
         "filename": "go/src/infra/build/siso/build/step.go",
         "patchSetId": 3
