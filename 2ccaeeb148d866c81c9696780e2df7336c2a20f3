@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a333723_f234e119",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-06T14:50:42Z",
+      "side": 1,
+      "message": "Just curious as to why the initial aggregation caused a rebuild rather than an insert in the first place. Wouldn\u0027t each \"backfill\" overwrite the previous aggregation? \n\nWhat\u0027s the plan for filter/unfiltered that will cause such a divide? 0.0",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 61
+      },
+      "revId": "2ccaeeb148d866c81c9696780e2df7336c2a20f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c38afb5e_2f708a9e",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/client.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-06T14:50:42Z",
+      "side": 1,
+      "message": "How come we don\u0027t need to take the avg of AVG_RUNTIME here anymore?",
+      "revId": "2ccaeeb148d866c81c9696780e2df7336c2a20f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05c80802_5e2d44f5",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/client.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-06T14:50:42Z",
+      "side": 1,
+      "message": "Awesome!",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 0
+      },
+      "revId": "2ccaeeb148d866c81c9696780e2df7336c2a20f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "629c2281_3fbbcc12",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/client.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-06T14:50:42Z",
+      "side": 1,
+      "message": "Why did you do this? Was the function just too big?",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 144
+      },
+      "revId": "2ccaeeb148d866c81c9696780e2df7336c2a20f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20d7b64d_c293d604",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/client.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-06T14:50:42Z",
+      "side": 1,
+      "message": "This needed?",
+      "revId": "2ccaeeb148d866c81c9696780e2df7336c2a20f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0c287c9_a0d24e2e",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/client.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-06T14:50:42Z",
+      "side": 1,
+      "message": "Don\u0027t need this comment anymore",
+      "range": {
+        "startLine": 344,
+        "startChar": 1,
+        "endLine": 345,
+        "endChar": 25
+      },
+      "revId": "2ccaeeb148d866c81c9696780e2df7336c2a20f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
