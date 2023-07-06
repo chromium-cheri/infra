@@ -3,6 +3,7 @@
 # found in the LICENSE file.
 """Parse output of local git commands into Gitile response format."""
 
+from builtins import object
 from collections import namedtuple
 from collections import defaultdict
 from datetime import datetime

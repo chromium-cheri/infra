@@ -5,13 +5,17 @@
 from __future__ import print_function
 from __future__ import absolute_import
 
+from future import standard_library
+standard_library.install_aliases()
+from builtins import str
+from builtins import range
 import atexit
 from datetime import datetime
 import functools
 import logging
 import os
 import pickle
-import Queue
+import queue
 import re
 import subprocess
 import sys
@@ -126,7 +130,7 @@ def RunTasks(tasks):  # pragma: no cover
 
   global TASK_QUEUE
   if not TASK_QUEUE:
-    TASK_QUEUE = Queue.Queue()
+    TASK_QUEUE = queue.Queue()
     for index in range(MAX_THREAD_NUMBER):
       thread = threading.Thread(target=Worker, name='worker_%s' % index)
       # Set as daemon, so no join is needed.
@@ -197,7 +201,7 @@ def GetFilterQuery(query,
   end_date = datetime.strptime(end_date, datetime_pattern)
 
   if property_values:
-    for cls_property, value in property_values.iteritems():
+    for cls_property, value in property_values.items():
       if isinstance(value, list):
         query = query.filter(cls_property.IN(value))
       else:

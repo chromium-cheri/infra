@@ -2,6 +2,8 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from builtins import zip
+from builtins import object
 from datetime import datetime
 import mock
 import os
