@@ -34,6 +34,24 @@
       "parentUuid": "8701f653_27522c61",
       "revId": "dec56b8681102044f59f92f919391575e3625a56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af30faee_b1ff00a6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-07-06T04:56:36Z",
+      "side": 1,
+      "message": "I think gn gen doesn\u0027t remove any files?",
+      "parentUuid": "310a4a48_d72573fe",
+      "revId": "dec56b8681102044f59f92f919391575e3625a56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
