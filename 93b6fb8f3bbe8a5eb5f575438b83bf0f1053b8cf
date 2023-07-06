@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "325c01ce_0fd5a42e",
+        "filename": "go/src/infra/cros/cmd/cros_test_platformV2/internal/helpers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2023-07-06T17:38:56Z",
+      "side": 1,
+      "message": "this needs more investigation, but I dont know offhand how to solve till I get a step further in the impl.. adjust w/ a comment",
+      "parentUuid": "cebec75a_52f0d71c",
+      "range": {
+        "startLine": 22,
+        "startChar": 28,
+        "endLine": 22,
+        "endChar": 31
+      },
+      "revId": "93b6fb8f3bbe8a5eb5f575438b83bf0f1053b8cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fef19c3_c2cfa2f6",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-06T17:09:24Z",
       "side": 1,
       "message": "should come from input?",
+      "range": {
+        "startLine": 23,
+        "startChar": 19,
+        "endLine": 23,
+        "endChar": 23
+      },
+      "revId": "93b6fb8f3bbe8a5eb5f575438b83bf0f1053b8cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83c480f6_29e46312",
+        "filename": "go/src/infra/cros/cmd/cros_test_platformV2/internal/helpers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2023-07-06T17:38:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fef19c3_c2cfa2f6",
       "range": {
         "startLine": 23,
         "startChar": 19,
@@ -87,6 +135,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca6795ac_3bdb1ae4",
+        "filename": "go/src/infra/cros/cmd/cros_test_platformV2/internal/helpers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2023-07-06T17:38:56Z",
+      "side": 1,
+      "message": "no, right now there is a race condition in the design where the test-finder is board dependent, but the suite is board agnostic. put a TODO on a resolution here",
+      "parentUuid": "10b5eb0d_80b530d1",
+      "range": {
+        "startLine": 60,
+        "startChar": 21,
+        "endLine": 60,
+        "endChar": 29
+      },
+      "revId": "93b6fb8f3bbe8a5eb5f575438b83bf0f1053b8cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa578285_5662cddb",
+        "filename": "go/src/infra/cros/cmd/cros_test_platformV2/internal/helpers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2023-07-06T17:38:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0d008d6_3fc758ab",
+      "revId": "93b6fb8f3bbe8a5eb5f575438b83bf0f1053b8cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64fecdf0_72f956d8",
@@ -101,6 +191,30 @@
       "side": 1,
       "message": "\u003e ineffectual assignment to err\n\nPlease fix.",
       "parentUuid": "7984d9b9_82a88259",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 0
+      },
+      "revId": "93b6fb8f3bbe8a5eb5f575438b83bf0f1053b8cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01b3467c_deeeef24",
+        "filename": "go/src/infra/cros/cmd/cros_test_platformV2/internal/helpers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2023-07-06T17:38:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64fecdf0_72f956d8",
       "range": {
         "startLine": 70,
         "startChar": 0,
