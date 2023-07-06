@@ -85,6 +85,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "913ee1c8_8bc209b3",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/client.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-06T19:07:26Z",
+      "side": 1,
+      "message": "Spoke with Struan offline about this. Honestly, I can see both ways working I think we just wait for feedback on which route to take here.",
+      "parentUuid": "3a0617ae_fc22850c",
+      "revId": "2ccaeeb148d866c81c9696780e2df7336c2a20f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "05c80802_5e2d44f5",
         "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/client.go",
         "patchSetId": 13
