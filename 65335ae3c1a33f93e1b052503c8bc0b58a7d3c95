@@ -16,6 +16,47 @@
       "message": "weird...",
       "revId": "65335ae3c1a33f93e1b052503c8bc0b58a7d3c95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a26c7371_16a64e88",
+        "filename": "go/bootstrap.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-06T01:09:36Z",
+      "side": 0,
+      "message": "It was more useful before all the refactorings :)",
+      "parentUuid": "42d7f440_2ff4bf03",
+      "revId": "65335ae3c1a33f93e1b052503c8bc0b58a7d3c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ac79cea_a8ca0749",
+        "filename": "go/bootstrap.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-06T01:09:36Z",
+      "side": 0,
+      "message": "Hm, this actually kicked out GOBIN entries, not GOROOT/bin. I guess I\u0027ll add more hacks to detect `.tools_spec.json` as a marker of bootstrapped infra go workspace.",
+      "range": {
+        "startLine": 429,
+        "startChar": 8,
+        "endLine": 429,
+        "endChar": 58
+      },
+      "revId": "65335ae3c1a33f93e1b052503c8bc0b58a7d3c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

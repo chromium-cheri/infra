@@ -33,6 +33,24 @@
       "message": "`os.path.join(os.path.dirname(INFRA_ROOT), \u0027golang\u0027)` too?",
       "revId": "81e05bbc1e388028568b74510aea2da5cc38b107",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88cc4fb5_66658af8",
+        "filename": "go/bootstrap.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-06T01:09:36Z",
+      "side": 1,
+      "message": "I\u0027d rather not. Now that infra.git can be its own gclient root, reaching out and deleting stuff outside of it is dangerous. Also it is not in any git repo, so it won\u0027t show up in \"git diff\".",
+      "parentUuid": "a7ff6776_478b29dd",
+      "revId": "81e05bbc1e388028568b74510aea2da5cc38b107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
