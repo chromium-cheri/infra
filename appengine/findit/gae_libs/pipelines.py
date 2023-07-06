@@ -91,6 +91,7 @@
       return None, {'test': 0.80}
 """
 
+from past.builtins import basestring
 import copy
 import logging
 import types
@@ -106,7 +107,7 @@ from libs import exceptions
 from libs.structured_object import StructuredObject
 
 _UNDEFINED_TYPE = object()
-_SUPPORTED_TYPES = (type(None), int, float, long, basestring, list, dict,
+_SUPPORTED_TYPES = (type(None), int, float, int, basestring, list, dict,
                     StructuredObject)
 _SUPPORTED_TYPE_NAMES = ', '.join([t.__name__ for t in _SUPPORTED_TYPES])
 
