@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce07895c_da7b8672",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-07-06T18:18:22Z",
+      "side": 1,
+      "message": "The biggest problem is having the array. To use a merge on an array would require excessive logic to unroll the array, check if the row already exists, and then conditionally replace/add it. If you look at the next CL in this chain you\u0027ll see how much easier it is when we don\u0027t have this array in the schema",
+      "parentUuid": "9a333723_f234e119",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 61
+      },
+      "revId": "2ccaeeb148d866c81c9696780e2df7336c2a20f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c38afb5e_2f708a9e",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-07-06T14:50:42Z",
       "side": 1,
       "message": "How come we don\u0027t need to take the avg of AVG_RUNTIME here anymore?",
+      "revId": "2ccaeeb148d866c81c9696780e2df7336c2a20f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a0617ae_fc22850c",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/client.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-07-06T18:18:22Z",
+      "side": 1,
+      "message": "AVG would give each variant an equal weight but if we run 1000 times on linux and it takes .1 seconds and run 1 time on windows and it takes 100 seconds it wouldn\u0027t do a good job of describing the test if we said the test took an average of ~50 seconds (in my opinion anyway, it\u0027s important we go with what people intuitively understand it as and not just my opinion so push back if you don\u0027t agree)",
+      "parentUuid": "c38afb5e_2f708a9e",
       "revId": "2ccaeeb148d866c81c9696780e2df7336c2a20f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -87,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8dd584d_736095ae",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/client.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-07-06T18:18:22Z",
+      "side": 1,
+      "message": "Yeah, I was also thinking I would need to break the filtered/unfiltered functions out here. I didn\u0027t need to though and having shorter, logically organized, functions is preferable so I left it",
+      "parentUuid": "629c2281_3fbbcc12",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 144
+      },
+      "revId": "2ccaeeb148d866c81c9696780e2df7336c2a20f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20d7b64d_c293d604",
@@ -104,6 +170,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5b1fb53_64ae98d4",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/client.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-07-06T18:18:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20d7b64d_c293d604",
+      "revId": "2ccaeeb148d866c81c9696780e2df7336c2a20f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0c287c9_a0d24e2e",
@@ -117,6 +201,30 @@
       "writtenOn": "2023-07-06T14:50:42Z",
       "side": 1,
       "message": "Don\u0027t need this comment anymore",
+      "range": {
+        "startLine": 344,
+        "startChar": 1,
+        "endLine": 345,
+        "endChar": 25
+      },
+      "revId": "2ccaeeb148d866c81c9696780e2df7336c2a20f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f167b2b3_6a0a0900",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/client.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-07-06T18:18:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0c287c9_a0d24e2e",
       "range": {
         "startLine": 344,
         "startChar": 1,
