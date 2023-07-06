@@ -34,6 +34,24 @@
       "parentUuid": "4b076f17_71ae308f",
       "revId": "ff5b5930028dfff8d91c9a8358cc8c811ef6f8d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3b77c24_912b3898",
+        "filename": "go/.gitignore",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-06T00:10:15Z",
+      "side": 1,
+      "message": "I\u0027ll do it my CL that modifies some other related stuff. Let\u0027s land this.",
+      "parentUuid": "c6bc02ba_c3d4e0cf",
+      "revId": "ff5b5930028dfff8d91c9a8358cc8c811ef6f8d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
