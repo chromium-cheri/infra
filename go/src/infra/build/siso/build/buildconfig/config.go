@@ -210,6 +210,7 @@ func (cfg *Config) Handle(ctx context.Context, handler string, bpath *build.Path
 
 	hctx := starlarkstruct.FromStringDict(starlark.String("ctx"), map[string]starlark.Value{
 		"actions": starCmdActions(ctx, cmd),
+		"flags":    starFlags(cfg.flags),
 		"fs":      starFS(ctx, cmd.HashFS.FileSystem(ctx, cmd.ExecRoot), bpath, cfg.fscache),
 	})
 	if log.V(1) {
