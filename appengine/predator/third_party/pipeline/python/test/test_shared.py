@@ -16,7 +16,10 @@
 
 """Shared code used by Pipeline API tests."""
 
-import StringIO
+from future import standard_library
+standard_library.install_aliases()
+from builtins import object
+import io
 import base64
 import cgi
 import datetime
@@ -82,7 +85,7 @@ def delete_tasks(task_list, queue_name='default'):
 def create_handler(handler_class, method, url, headers={}, input_body=''):
   """Creates a webapp.RequestHandler instance and request/response objects."""
   environ = {
-      'wsgi.input': StringIO.StringIO(input_body),
+      'wsgi.input': io.StringIO(input_body),
       'wsgi.errors': sys.stderr,
       'REQUEST_METHOD': method,
       'SCRIPT_NAME': '',
@@ -93,7 +96,7 @@ def create_handler(handler_class, method, url, headers={}, input_body=''):
   if method == 'GET':
     environ['PATH_INFO'], environ['QUERY_STRING'] = (
         (url.split('?', 1) + [''])[:2])
-  for name, value in headers.iteritems():
+  for name, value in headers.items():
     fixed_name = name.replace('-', '_').upper()
     environ['HTTP_' + fixed_name] = value
 
@@ -137,7 +140,7 @@ class TaskRunningMixin(object):
     headers = dict(task['headers'])
 
     environ = {
-        'wsgi.input': StringIO.StringIO(base64.b64decode(task['body'])),
+        'wsgi.input': io.StringIO(base64.b64decode(task['body'])),
         'wsgi.errors': sys.stderr,
         'REQUEST_METHOD': method,
         'SCRIPT_NAME': '',

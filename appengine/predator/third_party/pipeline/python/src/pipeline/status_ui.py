@@ -17,6 +17,8 @@
 """Status UI for Google App Engine Pipeline API."""
 from __future__ import absolute_import
 
+from builtins import str
+from builtins import object
 import logging
 import os
 import pkgutil
@@ -33,7 +35,7 @@ except ImportError:
 from . import util
 
 
-class _StatusUiHandler():
+class _StatusUiHandler(object):
   """Render the status UI."""
 
   _RESOURCE_MAP = {
@@ -102,7 +104,7 @@ class _StatusUiHandler():
     self.response.out.write(data or open(path, 'rb').read())
 
 
-class _BaseRpcHandler():
+class _BaseRpcHandler(object):
   """Base handler for JSON-RPC responses.
 
   Sub-classes should fill in the 'json_response' property. All exceptions will

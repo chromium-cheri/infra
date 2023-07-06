@@ -17,6 +17,14 @@
 """Google App Engine Pipeline API for complex, asynchronous workflows."""
 from __future__ import absolute_import
 
+from future import standard_library
+standard_library.install_aliases()
+from builtins import zip
+from builtins import str
+from builtins import range
+from past.builtins import basestring
+from builtins import object
+from future.utils import with_metaclass
 __all__ = [
     # Public API.
     'Error', 'PipelineSetupError', 'PipelineExistsError',
@@ -38,7 +46,7 @@ import re
 import sys
 import threading
 import time
-import urllib
+import urllib.request, urllib.parse, urllib.error
 import uuid
 
 import flask
@@ -331,7 +339,7 @@ class PipelineFuture(object):
       UnexpectedPipelineError when resolve_outputs is True and any of the output
       slots could not be retrived from the Datastore.
     """
-    for name, slot_key in already_defined.iteritems():
+    for name, slot_key in already_defined.items():
       if not isinstance(slot_key, db.Key):
         slot_key = db.Key(slot_key)
 
@@ -348,9 +356,9 @@ class PipelineFuture(object):
         slot._exists = True
 
     if resolve_outputs:
-      slot_key_dict = dict((s.key, s) for s in self._output_dict.itervalues())
-      all_slots = db.get(slot_key_dict.keys())
-      for slot, slot_record in zip(slot_key_dict.itervalues(), all_slots):
+      slot_key_dict = dict((s.key, s) for s in self._output_dict.values())
+      all_slots = db.get(list(slot_key_dict.keys()))
+      for slot, slot_record in zip(iter(slot_key_dict.values()), all_slots):
         if slot_record is None:
           raise UnexpectedPipelineError(
               'Inherited output named "%s" for pipeline class "%s" is '
@@ -392,7 +400,7 @@ class ClassProperty(object):
     return self.method(obj)
 
 
-class Pipeline(object):
+class Pipeline(with_metaclass(_PipelineMeta, object)):
   """A Pipeline function-object that performs operations and has a life cycle.
 
   Class properties (to be overridden by sub-classes):
@@ -423,8 +431,6 @@ class Pipeline(object):
     queue_name: The queue this pipeline runs on or None if unknown.
     current_attempt: The current attempt being tried for this pipeline.
   """
-
-  __metaclass__ = _PipelineMeta
 
   # To be set by sub-classes
   async = False
@@ -565,7 +571,7 @@ class Pipeline(object):
     pipeline_record = _pipeline_record
 
     # Support pipeline IDs and idempotence_keys that are not unicode.
-    if not isinstance(pipeline_id, unicode):
+    if not isinstance(pipeline_id, str):
       try:
         pipeline_id = pipeline_id.encode('utf-8')
       except UnicodeDecodeError:
@@ -652,7 +658,7 @@ class Pipeline(object):
     """
     if not idempotence_key:
       idempotence_key = uuid.uuid4().hex
-    elif not isinstance(idempotence_key, unicode):
+    elif not isinstance(idempotence_key, str):
       try:
         idempotence_key.encode('utf-8')
       except UnicodeDecodeError:
@@ -805,7 +811,7 @@ class Pipeline(object):
       if status_links:
         # Alphabeticalize the list.
         status_record.link_names = sorted(
-            db.Text(s) for s in status_links.iterkeys())
+            db.Text(s) for s in status_links.keys())
         status_record.link_urls = [
             db.Text(status_links[name]) for name in status_record.link_names]
 
@@ -850,7 +856,7 @@ class Pipeline(object):
       raise UnexpectedPipelineError(
           'May only call get_callback_url() method for asynchronous pipelines.')
     kwargs['pipeline_id'] = self._pipeline_key.name()
-    params = urllib.urlencode(sorted(kwargs.items()))
+    params = urllib.parse.urlencode(sorted(kwargs.items()))
     return '%s/callback?%s' % (self.base_path, params)
 
   def get_callback_task(self, *args, **kwargs):
@@ -981,7 +987,7 @@ The Pipeline API
           'been scheduled for execution.')
 
     ALLOWED = ('backoff_seconds', 'backoff_factor', 'max_attempts', 'target')
-    for name, value in kwargs.iteritems():
+    for name, value in kwargs.items():
       if name not in ALLOWED:
         raise TypeError('Unexpected keyword: %s=%r' % (name, value))
       setattr(self, name, value)
@@ -1060,7 +1066,7 @@ The Pipeline API
     # defined in the same file as the handler will get __module__ set to
     # __main__. Thus we need to find out its real fully qualified path.
     if cls.__module__ == '__main__':
-      for name, module in module_dict.items():
+      for name, module in list(module_dict.items()):
         if name == '__main__':
           continue
         try:
@@ -1259,7 +1265,7 @@ def _write_json_blob(encoded_value, pipeline_id=None):
   # Use posixpath to get a / even if we're running on windows somehow
   file_name = posixpath.join(*path_components)
   with cloudstorage.open(file_name, 'w', content_type='application/json') as f:
-    for start_index in xrange(0, len(encoded_value), _MAX_JSON_SIZE):
+    for start_index in range(0, len(encoded_value), _MAX_JSON_SIZE):
       end_index = start_index + _MAX_JSON_SIZE
       f.write(encoded_value[start_index:end_index])
 
@@ -1291,7 +1297,7 @@ def _dereference_args(pipeline_name, args, kwargs):
     UnexpectedPipelineError if an unknown parameter type was passed.
   """
   lookup_slots = set()
-  for arg in itertools.chain(args, kwargs.itervalues()):
+  for arg in itertools.chain(args, iter(kwargs.values())):
     if arg['type'] == 'slot':
       lookup_slots.add(db.Key(arg['slot_key']))
 
@@ -1313,7 +1319,7 @@ def _dereference_args(pipeline_name, args, kwargs):
       raise UnexpectedPipelineError('Unknown parameter type: %r' % current_arg)
 
   kwarg_dict = {}
-  for key, current_arg in kwargs.iteritems():
+  for key, current_arg in kwargs.items():
     if current_arg['type'] == 'slot':
       kwarg_dict[key] = slot_dict[db.Key(current_arg['slot_key'])]
     elif current_arg['type'] == 'value':
@@ -1379,7 +1385,7 @@ def _generate_args(pipeline, future, queue_name, base_path):
       arg_list.append({'type': 'value', 'value': current_arg})
 
   kwarg_dict = params['kwargs']
-  for name, current_arg in pipeline.kwargs.iteritems():
+  for name, current_arg in pipeline.kwargs.items():
     if isinstance(current_arg, PipelineFuture):
       current_arg = current_arg.default
     if isinstance(current_arg, Slot):
@@ -1396,7 +1402,7 @@ def _generate_args(pipeline, future, queue_name, base_path):
 
   output_slots = params['output_slots']
   output_slot_keys = set()
-  for name, slot in future._output_dict.iteritems():
+  for name, slot in future._output_dict.items():
     output_slot_keys.add(slot.key)
     output_slots[name] = str(slot.key)
 
@@ -1606,8 +1612,8 @@ class _PipelineContext(object):
     pipeline_keys_to_trigger = [
         _BarrierRecord.target.get_value_for_datastore(barrier)
         for barrier in barriers_to_trigger]
-    pipelines_to_trigger = dict(zip(
-        pipeline_keys_to_trigger, db.get(pipeline_keys_to_trigger)))
+    pipelines_to_trigger = dict(list(zip(
+        pipeline_keys_to_trigger, db.get(pipeline_keys_to_trigger))))
     task_list = []
     updated_barriers = []
     for barrier in barriers_to_trigger:
@@ -1795,7 +1801,7 @@ class _PipelineContext(object):
     # Adjust all pipeline output keys for this Pipeline to be children of
     # the _PipelineRecord, that way we can write them all and submit in a
     # single transaction.
-    for name, slot in pipeline.outputs._output_dict.iteritems():
+    for name, slot in pipeline.outputs._output_dict.items():
       slot.key = db.Key.from_path(
           *slot.key.to_path(), **dict(parent=pipeline._pipeline_key))
 
@@ -1812,7 +1818,7 @@ class _PipelineContext(object):
              _short_repr(pipeline_record.params)))
 
       entities_to_put = []
-      for name, slot in pipeline.outputs._output_dict.iteritems():
+      for name, slot in pipeline.outputs._output_dict.items():
         entities_to_put.append(_SlotRecord(
             key=slot.key,
             root_pipeline=pipeline._pipeline_key))
@@ -1851,7 +1857,7 @@ class _PipelineContext(object):
     task = txn()
     # Immediately mark the output slots as existing so they can be filled
     # by asynchronous pipelines or used in test mode.
-    for output_slot in pipeline.outputs._output_dict.itervalues():
+    for output_slot in pipeline.outputs._output_dict.values():
       output_slot._exists = True
     return task
 
@@ -1889,7 +1895,7 @@ class _PipelineContext(object):
       args_adjusted.append(value)
 
     kwargs_adjusted = {}
-    for name, arg in stage.kwargs.iteritems():
+    for name, arg in stage.kwargs.items():
       if isinstance(arg, PipelineFuture):
         arg = arg.default
       if isinstance(arg, Slot):
@@ -1931,7 +1937,7 @@ class _PipelineContext(object):
 
           last_sub_stage = yielded
           next_value = yielded.outputs
-          all_output_slots.update(next_value._output_dict.itervalues())
+          all_output_slots.update(iter(next_value._output_dict.values()))
         else:
           raise UnexpectedPipelineError(
               'Yielded a disallowed value: %r' % yielded)
@@ -1942,7 +1948,7 @@ class _PipelineContext(object):
         # may not happen at all. Missing outputs will be caught when they
         # are passed to the stage as inputs, or verified from the outside by
         # the test runner.
-        for slot_name, slot in last_sub_stage.outputs._output_dict.iteritems():
+        for slot_name, slot in last_sub_stage.outputs._output_dict.items():
           stage.outputs._output_dict[slot_name] = slot
           # Any inherited slots won't be checked for declaration.
           all_output_slots.remove(slot)
@@ -1969,7 +1975,7 @@ class _PipelineContext(object):
     # Enforce strict output usage at the top level.
     if root:
       found_outputs = set()
-      for slot in stage.outputs._output_dict.itervalues():
+      for slot in stage.outputs._output_dict.values():
         if slot.filled:
           found_outputs.add(slot.name)
         if slot.name == 'default':
@@ -2186,7 +2192,7 @@ class _PipelineContext(object):
         else:
           return
 
-      expected_outputs = set(caller_output._output_dict.iterkeys())
+      expected_outputs = set(caller_output._output_dict.keys())
       found_outputs = self.session_filled_output_names
       if expected_outputs != found_outputs:
         exception = SlotNotFilledError(
@@ -2249,7 +2255,7 @@ class _PipelineContext(object):
       # Here the generator has yielded nothing, and thus acts as a synchronous
       # function. We can skip the rest of the generator steps completely and
       # fill the default output slot to cause finalizing.
-      expected_outputs = set(caller_output._output_dict.iterkeys())
+      expected_outputs = set(caller_output._output_dict.keys())
       expected_outputs.remove('default')
       found_outputs = self.session_filled_output_names
       if expected_outputs != found_outputs:
@@ -2266,8 +2272,8 @@ class _PipelineContext(object):
 
     # Allocate any SlotRecords that do not yet exist.
     entities_to_put = []
-    for future in sub_stage_dict.itervalues():
-      for slot in future._output_dict.itervalues():
+    for future in sub_stage_dict.values():
+      for slot in future._output_dict.values():
         if not slot._exists:
           entities_to_put.append(_SlotRecord(
               key=slot.key, root_pipeline=root_pipeline_key))
@@ -2649,7 +2655,7 @@ class _PipelineContext(object):
 ################################################################################
 
 
-class _BarrierHandler():
+class _BarrierHandler(object):
   """Request handler for triggering barriers."""
 
   def post(self):
@@ -2664,7 +2670,7 @@ class _BarrierHandler():
     return flask.make_response()
 
 
-class _PipelineHandler():
+class _PipelineHandler(object):
   """Request handler for running pipelines."""
 
   def post(self):
@@ -2678,7 +2684,7 @@ class _PipelineHandler():
     return flask.make_response()
 
 
-class _FanoutAbortHandler():
+class _FanoutAbortHandler(object):
   """Request handler for fanning out abort notifications."""
 
   def post(self):
@@ -2692,7 +2698,7 @@ class _FanoutAbortHandler():
     return flask.make_response()
 
 
-class _FanoutHandler():
+class _FanoutHandler(object):
   """Request handler for fanning out pipeline children."""
 
   def post(self):
@@ -2733,7 +2739,7 @@ class _FanoutHandler():
           name='ae-pipeline-fan-out-' + child_pipeline.key().name()))
 
     batch_size = 100  # Limit of taskqueue API bulk add.
-    for i in xrange(0, len(all_tasks), batch_size):
+    for i in range(0, len(all_tasks), batch_size):
       batch = all_tasks[i:i+batch_size]
       try:
         taskqueue.Queue(context.queue_name).add(batch)
@@ -2743,7 +2749,7 @@ class _FanoutHandler():
     return flask.make_response()
 
 
-class _CleanupHandler():
+class _CleanupHandler(object):
   """Request handler for cleaning up a Pipeline."""
 
   def post(self):
@@ -2778,7 +2784,7 @@ class _CleanupHandler():
     return flask.make_response()
 
 
-class _CallbackHandler():
+class _CallbackHandler(object):
   """Receives asynchronous callback requests from humans or tasks."""
 
   def post(self):
@@ -3004,7 +3010,7 @@ def _get_internal_status(pipeline_key=None,
 
   # Fix the key names in parameters to match JavaScript style.
   for value_dict in itertools.chain(
-      output['args'], output['kwargs'].itervalues()):
+      output['args'], iter(output['kwargs'].values())):
     if 'slot_key' in value_dict:
       value_dict['slotKey'] = value_dict.pop('slot_key')
 
@@ -3035,7 +3041,7 @@ def _get_internal_status(pipeline_key=None,
       output['statusConsoleUrl'] = status_record.console_url
     if status_record.link_names:
       output['statusLinks'] = dict(
-          zip(status_record.link_names, status_record.link_urls))
+          list(zip(status_record.link_names, status_record.link_urls)))
 
   # Populate status-depenedent fields.
   if status in ('run', 'finalizing', 'done', 'retry'):
@@ -3183,7 +3189,7 @@ def get_status_tree(root_pipeline_id):
         # a particular _SlotRecord, so we can report which pipeline *should*
         # be the filler.
         child_outputs = child_pipeline_record.params['output_slots']
-        for output_slot_key in child_outputs.itervalues():
+        for output_slot_key in child_outputs.values():
           slot_filler_dict[db.Key(output_slot_key)] = child_pipeline_key
 
   output = {
@@ -3192,7 +3198,7 @@ def get_status_tree(root_pipeline_id):
     'pipelines': {},
   }
 
-  for pipeline_key in found_pipeline_dict.keys():
+  for pipeline_key in list(found_pipeline_dict.keys()):
     if pipeline_key not in valid_pipeline_keys:
       continue
     output['pipelines'][pipeline_key.name()] = _get_internal_status(
@@ -3202,7 +3208,7 @@ def get_status_tree(root_pipeline_id):
         barrier_dict=found_barrier_dict,
         status_dict=found_status_dict)
 
-  for slot_key, filler_pipeline_key in slot_filler_dict.iteritems():
+  for slot_key, filler_pipeline_key in slot_filler_dict.items():
     output['slots'][str(slot_key)] = _get_internal_slot(
         slot_key=slot_key,
         filler_pipeline_key=filler_pipeline_key,

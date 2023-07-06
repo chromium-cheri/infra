@@ -20,6 +20,11 @@ from __future__ import with_statement
 from __future__ import print_function
 from __future__ import absolute_import
 
+from future import standard_library
+standard_library.install_aliases()
+from builtins import str
+from builtins import range
+from builtins import object
 import base64
 import datetime
 import functools
@@ -28,8 +33,8 @@ import os
 import pickle
 import sys
 import unittest
-import urllib
-import urlparse
+import urllib.request, urllib.parse, urllib.error
+import urllib.parse
 
 # Fix up paths for running tests.
 sys.path.insert(0, '../src/')
@@ -406,7 +411,7 @@ class PipelineTest(TestBase):
     slot_dict = dict((s.key(), s) for s in slot_records)
     self.assertEquals(3, len(slot_dict))
 
-    for outputs in params['output_slots'].itervalues():
+    for outputs in params['output_slots'].values():
       slot_record = slot_dict[db.Key(outputs)]
       self.assertEquals(_SlotRecord.WAITING, slot_record.status)
 
@@ -415,7 +420,7 @@ class PipelineTest(TestBase):
                       lambda: stage.outputs.does_not_exist)
 
     # Verify that the slot existence has been set to true.
-    for slot in stage.outputs._output_dict.itervalues():
+    for slot in stage.outputs._output_dict.values():
       self.assertTrue(slot._exists)
 
     # Verify the enqueued task.
@@ -698,7 +703,7 @@ class PipelineTest(TestBase):
          'one': ['red'],
          'pipeline_id': ['banana'],
          'three': ['12345']},
-        urlparse.parse_qs(task.payload))
+        urllib.parse.parse_qs(task.payload))
     self.assertEquals('POST', task.method)
     self.assertEquals('my-name', task.name)
     self.assertEquals(now, test_shared.utc_to_local(task.eta))
@@ -1779,7 +1784,7 @@ class PipelineContextTest(TestBase):
     start_time = datetime.datetime.now()
     when_list = [
       start_time + datetime.timedelta(seconds=(30 * i))
-      for i in xrange(5)
+      for i in range(5)
     ]
     closure_when_list = list(when_list)
     def fake_gettime():
@@ -3137,7 +3142,7 @@ class NoTransactionPipeline(PublicPipeline):
         # If we are in non xg-transaction, we should be unable to write to 24
         # new entity groups (1 is used to read pipeline state).
         # Assumes the entity group limit is 25 (was previously 5).
-        for _ in xrange(24):
+        for _ in range(24):
           DummyKind().put()
         try:
           # Verify something is not wrong in the testbed and/or limits changed
@@ -3344,7 +3349,7 @@ class FanoutHandlerTest(test_shared.TaskRunningMixin, TestBase):
 
     after_record = db.get(stage._pipeline_key)
 
-    fanout_task['body'] = base64.b64encode(urllib.urlencode(
+    fanout_task['body'] = base64.b64encode(urllib.parse.urlencode(
         [('pipeline_key', str(after_record.fanned_out[0])),
          ('pipeline_key', str(after_record.fanned_out[1]))]))
     test_shared.delete_tasks(task_list)
@@ -3436,7 +3441,7 @@ class EchoNamedSync(pipeline.Pipeline):
     prefix = kwargs.get('prefix', '')
     if prefix:
       del kwargs['prefix']
-    for name, value in kwargs.iteritems():
+    for name, value in kwargs.items():
       self.fill(name, prefix + value)
 
 
@@ -3458,7 +3463,7 @@ class EchoNamedAsync(pipeline.Pipeline):
     prefix = kwargs.get('prefix', '')
     if prefix:
       del kwargs['prefix']
-    for name, value in kwargs.iteritems():
+    for name, value in kwargs.items():
       self.fill(name, prefix + value)
     self.complete()
 
@@ -3481,7 +3486,7 @@ class EchoNamedHalfAsync(pipeline.Pipeline):
     prefix = kwargs.get('prefix', '')
     if prefix:
       del kwargs['prefix']
-    for name, value in kwargs.iteritems():
+    for name, value in kwargs.items():
       self.fill(name, prefix + value)
     self.get_callback_task(params=kwargs).add()
 
@@ -3492,7 +3497,7 @@ class EchoNamedHalfAsync(pipeline.Pipeline):
     prefix = kwargs.get('prefix', '')
     if prefix:
       del kwargs['prefix']
-    for name, value in kwargs.iteritems():
+    for name, value in kwargs.items():
       self.fill(name, prefix + value)
     self.callback(**kwargs)
 
@@ -3510,7 +3515,7 @@ class FillAndPass(pipeline.Pipeline):
     for name in to_fill:
       self.fill(name, kwargs.pop(name))
     adjusted_kwargs = {}
-    for name, value in kwargs.iteritems():
+    for name, value in kwargs.items():
       adjusted_kwargs[name] = value
     if adjusted_kwargs:
       yield EchoNamedSync(**adjusted_kwargs)
@@ -3537,7 +3542,7 @@ class StrictChildGeneratorInheritsAll(pipeline.Pipeline):
   output_names = ['one', 'two', 'three', 'four']
 
   def run(self, **kwargs):
-    yield FillAndPassParticular(kwargs.keys(), **kwargs)
+    yield FillAndPassParticular(list(kwargs.keys()), **kwargs)
 
 
 class ConsumePartialChildrenStrict(pipeline.Pipeline):
@@ -3676,7 +3681,7 @@ class DoAfterList(pipeline.Pipeline):
 
   def run(self):
     job_list = []
-    for i in xrange(10):
+    for i in range(10):
       job = yield EchoNamedHalfAsync(
           one='red', two='blue', three='green', four='yellow')
       job_list.append(job)
@@ -4041,7 +4046,7 @@ class FunctionalTest(test_shared.TaskRunningMixin, TestBase):
 
   def testGeneratorNoChildren(self):
     """Tests when a generator pipeline yields no children."""
-    self.assertRaises(StopIteration, FillAndPass([]).run([]).next)
+    self.assertRaises(StopIteration, FillAndPass([]).run([]).__next__)
     stage = FillAndPass([])
     outputs = self.run_pipeline(stage)
     self.assertTrue(outputs.default.value is None)

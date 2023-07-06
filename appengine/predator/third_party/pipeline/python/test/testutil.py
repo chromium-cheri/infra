@@ -20,6 +20,7 @@
 # Code originally from:
 #   http://code.google.com/p/pubsubhubbub/source/browse/trunk/hub/testutil.py
 
+from builtins import object
 import logging
 import os
 import sys

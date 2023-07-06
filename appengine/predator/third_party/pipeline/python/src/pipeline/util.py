@@ -17,6 +17,7 @@
 """Utility functions for use with the Google App Engine Pipeline API."""
 from __future__ import absolute_import
 
+from builtins import str
 __all__ = ["for_name",
            "JsonEncoder",
            "JsonDecoder"]
