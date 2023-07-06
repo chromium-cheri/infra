@@ -119,6 +119,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e6f52982_24f8f64a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-07-06T17:08:47Z",
+      "side": 1,
+      "message": "On second thoughts maybe ACLing for all device of the same type (which is what I think it will be if we do `configurations`) might be a bad idea 😞.",
+      "parentUuid": "5cd3bc45_ed3e0e5b",
+      "revId": "7f43445e29db76a1e219b78ddf84460ad8ddfd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c6dcc42_9bb3b11c",
         "filename": "go/src/infra/unifiedfleet/app/controller/dut_state.go",
         "patchSetId": 1
