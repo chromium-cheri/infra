@@ -137,6 +137,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "43471118_11dbae65",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-07-06T17:15:43Z",
+      "side": 1,
+      "message": "that makes sense. adding a realms check to update based on `configuration.update` makes sense to me. mind cutting a bug for that? \n\nre your second message- i dont think configuration realms are per device type- we just used configuration permissions for device configs that are in realms based on the device type. if we are checking the realm of the MachineLSE with configuration permissions, that can give us the realm based granularity we have almost everywhere else in UFS",
+      "parentUuid": "e6f52982_24f8f64a",
+      "revId": "7f43445e29db76a1e219b78ddf84460ad8ddfd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c6dcc42_9bb3b11c",
         "filename": "go/src/infra/unifiedfleet/app/controller/dut_state.go",
         "patchSetId": 1
