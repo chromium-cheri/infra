@@ -121,9 +121,32 @@ $ (cd /path/to/package_index_cros/ && \
 )
 ```
 
+## Testing
+
+The package uses [`pytest`] for running unit tests via [`chromite/run_tests`]
+for an appropriate environment.
+
+You can run tests with the following command:
+
+```bash
+(outside)
+$ (cd /path/to/package_index_cros/ && \
+   python3 -m bin.run_tests --quickstart -- ./ \
+)
+
+# Or old way
+$ (cd /path/to/package_index_cros/ && \
+   ./test_main.py --quickstart -- ./ \
+)
+```
+
+Run `python3 -m bin.run_tests --help` for details.
+
 <!-- Links -->
 
+[`chromite/run_tests`]: https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:chromite/scripts/run_tests.py;drc=4a0812b7e59f4d166c6574c7f8a8d8c7b6bfe566
 [chromium checkout instructions]: https://chromium.googlesource.com/chromium/src/+/main/docs/linux/build_instructions.md#get-the-code
 [clangd]: go/clangd
 [`package_index`]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/cmd/package_index
 [`package_index_cros`]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/cmd/package_index_cros
+[`pytest`]: https://docs.pytest.org/en/latest
