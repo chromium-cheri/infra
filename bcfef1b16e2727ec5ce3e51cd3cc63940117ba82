@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b2480ea6_39e67b05",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-07-06T04:41:21Z",
+      "side": 1,
+      "message": "\u003e filepath.IsAbs ?\n\nUsing `input_root_absolute_path` explicitly sounds good.\n\n\u003e may want to use args0 as is even if it is abs path but within exec root?",
+      "parentUuid": "27130a73_61a4976d",
+      "revId": "bcfef1b16e2727ec5ce3e51cd3cc63940117ba82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6152e595_25688e6c",
         "filename": "go/src/infra/build/siso/build/step.go",
         "patchSetId": 3
@@ -49,6 +67,24 @@
       "writtenOn": "2023-07-06T03:11:48Z",
       "side": 1,
       "message": "filepath.Base ?",
+      "revId": "bcfef1b16e2727ec5ce3e51cd3cc63940117ba82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03498444_da8103d8",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-07-06T04:41:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6152e595_25688e6c",
       "revId": "bcfef1b16e2727ec5ce3e51cd3cc63940117ba82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
