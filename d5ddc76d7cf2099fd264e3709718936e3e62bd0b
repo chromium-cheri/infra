@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8e7d94b_85485977",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1560543
+      },
+      "writtenOn": "2023-07-06T14:18:23Z",
+      "side": 1,
+      "message": "I think we also need to address OWNERS issue with autorollers.\n\ne.g. https://chromium-review.googlesource.com/c/infra/infra/+/4663238 -\u003e go/src/go.chromium.org/luci didn\u0027t get OWNERS approval.\n\nInstead of doing \n\n   per-file DEPS\u003dchromium-autoroll@skia-public.iam.gserviceaccount.com\n\nwe could add all files, or list individual git modules. I think individual owners is probably better option, but makes adding new submodule + autoroller more inconvenient.",
+      "revId": "d5ddc76d7cf2099fd264e3709718936e3e62bd0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
