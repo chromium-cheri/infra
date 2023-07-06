@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ad124ec_6ac87866",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_closing.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2023-07-06T20:56:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57761f0e_04b6049d",
+      "revId": "16477a19d5614a9c6d72ff2020e9deea8fa29efa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee92c31b_2a2525fe",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "584691a8_a5ee442e",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_closing.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2023-07-06T20:56:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee92c31b_2a2525fe",
+      "revId": "16477a19d5614a9c6d72ff2020e9deea8fa29efa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d232f43_1c85e6d3",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-07-06T20:21:21Z",
       "side": 1,
       "message": "i think you need add new action here after `\"Failure count above threshold\"` to execute if for DUTs.",
+      "revId": "16477a19d5614a9c6d72ff2020e9deea8fa29efa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b02c04d_b8453be3",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_closing.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2023-07-06T20:56:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d232f43_1c85e6d3",
       "revId": "16477a19d5614a9c6d72ff2020e9deea8fa29efa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
