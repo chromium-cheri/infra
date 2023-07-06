@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68f0f603_57768ebb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-06T16:57:52Z",
+      "side": 1,
+      "message": "did not finished yet,\n\nplease split to proto|utils|execs",
+      "revId": "ce34a3caa6b52e79cca44c73b74387fbfeb16a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f832096_440c8c48",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-06T16:57:52Z",
+      "side": 1,
+      "message": "please group const if they are together like \n```\nconst (\n    //bal bla\n    CONST_1 \u003d \"ha\"\n    CONST_2 \u003d CONST_1 + \" ha\"\n)\n```\n\nPlease add description to consts to understand the reason. if the consts are single used somewhere they can be set as const inside the function to reduce the scope of the usage and bring close to implementation.",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 10
+      },
+      "revId": "ce34a3caa6b52e79cca44c73b74387fbfeb16a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8865781e_1718e067",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-06T16:57:52Z",
+      "side": 1,
+      "message": "can we do it inline function in buildModelName to simplify usage.\n Also regex can be moved out (as const) the function to be build once.",
+      "revId": "ce34a3caa6b52e79cca44c73b74387fbfeb16a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ed785c2_8f45c540",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-06T16:57:52Z",
+      "side": 1,
+      "message": "`fetchOpenWrtConfig` as in the wifirouter package and we only specify for which type we use this method",
+      "range": {
+        "startLine": 149,
+        "startChar": 5,
+        "endLine": 149,
+        "endChar": 26
+      },
+      "revId": "ce34a3caa6b52e79cca44c73b74387fbfeb16a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0b716e5_007075ee",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-06T16:57:52Z",
+      "side": 1,
+      "message": "please annotate",
+      "range": {
+        "startLine": 152,
+        "startChar": 14,
+        "endLine": 152,
+        "endChar": 17
+      },
+      "revId": "ce34a3caa6b52e79cca44c73b74387fbfeb16a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93ff80b2_3fe7a70b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-06T16:57:52Z",
+      "side": 1,
+      "message": "please annotate error with `errors.Annotate(err, \"open wrt fetch build info\").Err()`",
+      "range": {
+        "startLine": 212,
+        "startChar": 9,
+        "endLine": 212,
+        "endChar": 12
+      },
+      "revId": "ce34a3caa6b52e79cca44c73b74387fbfeb16a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12e90124_817fd599",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-06T16:57:52Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 223,
+        "startChar": 9,
+        "endLine": 223,
+        "endChar": 12
+      },
+      "revId": "ce34a3caa6b52e79cca44c73b74387fbfeb16a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5d6e3e9_99ad259b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-06T16:57:52Z",
+      "side": 1,
+      "message": "I think you can simplify the logic to make it more clear\n```\nif p :\u003d info.GetDut().GetProvisionedInfo(); p.GetCrosVersion() \u003d\u003d \"\" {\n\t\treturn errors.Reason(\"Dut.ProvisionedInfo.CrosVersion is empty\").Err()\n}\n```",
+      "range": {
+        "startLine": 236,
+        "startChar": 1,
+        "endLine": 246,
+        "endChar": 2
+      },
+      "revId": "ce34a3caa6b52e79cca44c73b74387fbfeb16a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
