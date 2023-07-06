@@ -2,6 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from builtins import object
 import collections
 
 
@@ -43,7 +44,7 @@ class Dependency(object):
 
   def ToDict(self):
     children_dict = {}
-    for path, child in self.children.iteritems():
+    for path, child in self.children.items():
       children_dict[path] = child.ToDict()
     return {
         'path': self.path,
