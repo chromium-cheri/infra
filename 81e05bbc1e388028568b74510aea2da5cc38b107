@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db7aa1aa_5c1820d8",
+        "filename": "go/bootstrap.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-06T00:57:53Z",
+      "side": 1,
+      "message": "nice",
+      "revId": "81e05bbc1e388028568b74510aea2da5cc38b107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7ff6776_478b29dd",
+        "filename": "go/bootstrap.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-06T00:57:53Z",
+      "side": 1,
+      "message": "`os.path.join(os.path.dirname(INFRA_ROOT), \u0027golang\u0027)` too?",
+      "revId": "81e05bbc1e388028568b74510aea2da5cc38b107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
