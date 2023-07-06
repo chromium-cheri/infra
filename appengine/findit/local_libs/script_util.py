@@ -2,6 +2,8 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 """This module contains util functions that local scripts can use."""
+from __future__ import print_function
+from __future__ import absolute_import
 
 import atexit
 from datetime import datetime
@@ -99,8 +101,8 @@ def Worker():  # pragma: no cover
     try:
       function(*args, **kwargs)
     except Exception:
-      print 'Caught exception in thread.'
-      print traceback.format_exc()
+      print('Caught exception in thread.')
+      print(traceback.format_exc())
       # Continue to process tasks in queue, in case every thread fails, the
       # main thread will be waiting forever.
       continue
@@ -148,7 +150,7 @@ def GetCommandOutput(command):
   # The lib is in predator/ root dir, and can be imported only when sys.path
   # gets set up.
   from libs.cache_decorator import Cached
-  from local_cache import LocalCache  # pylint: disable=W
+  from .local_cache import LocalCache  # pylint: disable=W
 
   @Cached(LocalCache(), namespace='Command-output')
   def CachedGetCommandOutput(command):
@@ -220,7 +222,7 @@ def EnsureDirExists(path):  # pragma: no cover
 def FlushResult(result, result_path, serializer=pickle,
                 print_path=False):  # pragma: no cover
   if print_path:
-    print '\nFlushing results to', result_path
+    print('\nFlushing results to', result_path)
 
   EnsureDirExists(result_path)
   with open(result_path, 'wb') as f:
