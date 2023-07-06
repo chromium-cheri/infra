@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c776c437_24bcebbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-07-06T14:11:27Z",
+      "side": 1,
+      "message": "approach overall lgtm but left some thoughts.\n\nit does seem like some update ACLs are needed, @anushruth@chromium.org is there a reason they aren\u0027t ACLed right now?",
+      "revId": "7f43445e29db76a1e219b78ddf84460ad8ddfd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41c43e68_4b8e5d1a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-07-06T14:11:27Z",
+      "side": 1,
+      "message": "nit: rm comment",
+      "revId": "7f43445e29db76a1e219b78ddf84460ad8ddfd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ca55ac5_493b4cf5",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-07-06T14:11:27Z",
+      "side": 1,
+      "message": "this actually seems like a legit concern- `UpdateDeviceRecovery` doesn\u0027t seem to have any ACLs",
+      "revId": "7f43445e29db76a1e219b78ddf84460ad8ddfd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c6dcc42_9bb3b11c",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-07-06T14:11:27Z",
+      "side": 1,
+      "message": "i dont think this should be ACLed, probably instead the update state needs to be ACLed\n\nseems like if this is ACLed and I dont have permissions to get the dut state, it would just result in weird behavior where we silently discard fields in the existing dut state",
+      "revId": "7f43445e29db76a1e219b78ddf84460ad8ddfd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc191a14_94cff9d6",
+        "filename": "go/src/infra/unifiedfleet/app/model/state/dut_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-07-06T14:11:27Z",
+      "side": 1,
+      "message": "this is referencing the MachineLSE bug- i would either make a general cleanup ticket to track, or refer to the DutState ticket that already exists",
+      "revId": "7f43445e29db76a1e219b78ddf84460ad8ddfd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
