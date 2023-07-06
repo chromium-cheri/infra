@@ -16,6 +16,23 @@
       "message": "Does this look fine now?",
       "revId": "221da107ed4668a73d654d70af4139ece9d4d22a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e244e41d_f0c4e61e",
+        "filename": "go/src/infra/build/siso/docs/starlark_config.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-06T07:32:18Z",
+      "side": 1,
+      "message": "add RemoteCommand in build/ninjabuild/step_config.go StepRule ?",
+      "revId": "221da107ed4668a73d654d70af4139ece9d4d22a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

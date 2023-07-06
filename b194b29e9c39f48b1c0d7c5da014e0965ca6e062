@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b58b865d_b83e128a",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-06T07:32:18Z",
+      "side": 0,
+      "message": "no need\n\ncase \"remote_command\":\n   return s.rule.RemoteCommand\n   \n?",
+      "revId": "b194b29e9c39f48b1c0d7c5da014e0965ca6e062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
