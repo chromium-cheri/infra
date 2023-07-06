@@ -29,23 +29,21 @@ import (
 func (r *goRun) ensureArgsValid(args []string) ([]string, error) {
 	// Scan the arguments.
 	var (
-		testArgIndex = -1
-		jsonFlagSeen = false
+		testArgSeen  bool
+		jsonFlagSeen bool
 	)
-	for i, t := range args {
+	for _, t := range args {
 		switch t {
 		case "test":
-			testArgIndex = i
+			testArgSeen = true
 		case "-json":
 			jsonFlagSeen = true
 		}
 	}
-	if testArgIndex != -1 && !jsonFlagSeen {
-		// If there's a 'test' argument and no '-json' flag, automatically add one.
-		args = append(args[:testArgIndex+1], append([]string{"-json"}, args[testArgIndex+1:]...)...)
-		return args, nil
-	}
-	if cmd := strings.Join(args, " "); !strings.Contains(cmd, "test") && !strings.Contains(cmd, "json") {
+	if testArgSeen && !jsonFlagSeen {
+		// If there's a standalone 'test' argument and no '-json' flag, don't proceed.
+		return nil, errors.Reason("Expected `go test` invocation to provide -json flag: %q", args).Err()
+	} else if cmd := strings.Join(args, " "); !strings.Contains(cmd, "test") && !strings.Contains(cmd, "json") {
 		// Since the command line doesn't even mention "test" nor "json", probably safe enough to fail here.
 		return nil, errors.Reason("Expected command to be an invocation of `go test -json` or equivalent: %q", args).Err()
 	}

@@ -35,11 +35,10 @@ func TestEnsureArgsValid(t *testing.T) {
 		So(err, ShouldBeNil)
 		So(validArgs, ShouldResemble, args)
 	})
-	Convey(`adds -json flag`, t, func() {
+	Convey(`reports missing -json flag`, t, func() {
 		args := strings.Split("go test infra/tools/result_adapter", " ")
-		validArgs, err := r.ensureArgsValid(args)
-		So(err, ShouldBeNil)
-		So(validArgs, ShouldResemble, strings.Split("go test -json infra/tools/result_adapter", " "))
+		_, err := r.ensureArgsValid(args)
+		So(err, ShouldErrLike, "Expected `go test` invocation to provide -json flag:")
 	})
 	Convey(`passes plausible command through as is`, t, func() {
 		args := strings.Split("GOROOT/src/run.bash -json", " ")
