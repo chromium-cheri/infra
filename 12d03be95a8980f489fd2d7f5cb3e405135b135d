@@ -16,6 +16,24 @@
       "message": "aside: interesting... is this syntax preferred for some reason?",
       "revId": "12d03be95a8980f489fd2d7f5cb3e405135b135d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d4a1f88_6b9df630",
+        "filename": "go/src/infra/tools/result_adapter/go.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-07-06T21:28:07Z",
+      "side": 1,
+      "message": "The behavior is equivalent and I think both styles are okay.\n\nFor context: I tend to slightly prefer \u0027var\u0027 to emphasize \"this is just a starting value, before some future code will update it be the real result\" as opposed to :\u003d which I use more often to hint \"this variable already holds a useful result that will be used later on\".\n\nI would\u0027ve kept it as is, but I ended up making too many changes and wanted to swap their odrer (testArg first, jsonFlag second) to be more consistent with the code below, and ended up switching from :\u003d to var.",
+      "parentUuid": "5b27815e_01af8e58",
+      "revId": "12d03be95a8980f489fd2d7f5cb3e405135b135d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
