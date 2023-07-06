@@ -52,6 +52,24 @@
       "parentUuid": "310a4a48_d72573fe",
       "revId": "dec56b8681102044f59f92f919391575e3625a56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "026e5b9c_2a4f97ae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-06T04:59:40Z",
+      "side": 1,
+      "message": "ah, not gn gen, but gn clean.",
+      "parentUuid": "af30faee_b1ff00a6",
+      "revId": "dec56b8681102044f59f92f919391575e3625a56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
