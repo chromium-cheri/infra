@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cce5226_239b2663",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-07-06T15:58:44Z",
+      "side": 1,
+      "message": "Thank you so much for the great review!",
+      "revId": "438f164484f0f2eac009df46273c21b816753039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05a163fc_7976bbbb",
@@ -14,6 +31,24 @@
       "writtenOn": "2023-07-06T08:13:31Z",
       "side": 1,
       "message": "need to define interface?\ngo/go-style/decisions#interfaces",
+      "revId": "438f164484f0f2eac009df46273c21b816753039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0b2f6f0_56ba9d51",
+        "filename": "go/src/infra/build/kajiya/actioncache/local.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-07-06T15:58:44Z",
+      "side": 1,
+      "message": "Thanks! I\u0027ll follow \"Do not define interfaces before they are used\" from that page. There is currently only one implementation.. so I agree, it\u0027s better to keep it simple and without the interfaces. :)",
+      "parentUuid": "05a163fc_7976bbbb",
       "revId": "438f164484f0f2eac009df46273c21b816753039",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -35,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e63252b_a4204212",
+        "filename": "go/src/infra/build/kajiya/actioncache/local.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-07-06T15:58:44Z",
+      "side": 1,
+      "message": "Good point.\n\nI simplified this and we just return the error directly now. The caller can then handle it as usually if checking err via os.IsNotExist and will return codes.NotFound to the client.\n\nI think this is the cleanest way to do it here.",
+      "parentUuid": "f349c048_e0f22137",
+      "revId": "438f164484f0f2eac009df46273c21b816753039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d8c14b8_75e009ba",
@@ -48,6 +101,24 @@
       "writtenOn": "2023-07-06T08:13:31Z",
       "side": 1,
       "message": "actioncache.NewLocalActionCache seems stutter.\n\ngo/go-style/decisions#repetition",
+      "revId": "438f164484f0f2eac009df46273c21b816753039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b03e692_021e70fb",
+        "filename": "go/src/infra/build/kajiya/actioncache/local.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-07-06T15:58:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d8c14b8_75e009ba",
       "revId": "438f164484f0f2eac009df46273c21b816753039",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "347a4844_505239e1",
+        "filename": "go/src/infra/build/kajiya/actioncache/local.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-07-06T15:58:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "291c91d9_d341ab0c",
+      "revId": "438f164484f0f2eac009df46273c21b816753039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15beadd8_35c98d17",
@@ -82,6 +171,24 @@
       "writtenOn": "2023-07-06T08:13:31Z",
       "side": 1,
       "message": "better to shard hash by directory (with prefix of hash or so?)",
+      "revId": "438f164484f0f2eac009df46273c21b816753039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1d17a1c_2c409e42",
+        "filename": "go/src/infra/build/kajiya/actioncache/local.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-07-06T15:58:44Z",
+      "side": 1,
+      "message": "Good idea. Done. (Also in CAS.)",
+      "parentUuid": "15beadd8_35c98d17",
       "revId": "438f164484f0f2eac009df46273c21b816753039",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +210,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7b00909_224c086d",
+        "filename": "go/src/infra/build/kajiya/actioncache/local.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-07-06T15:58:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "021e546c_c582cd1d",
+      "revId": "438f164484f0f2eac009df46273c21b816753039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69b3fb56_344211d8",
@@ -116,6 +241,24 @@
       "writtenOn": "2023-07-06T08:13:31Z",
       "side": 1,
       "message": "don\u0027t panic.\nreturn error instead",
+      "revId": "438f164484f0f2eac009df46273c21b816753039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e705a9a_7d792531",
+        "filename": "go/src/infra/build/kajiya/actioncache/local.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-07-06T15:58:44Z",
+      "side": 1,
+      "message": "That is great advice, not only for Go. 😊",
+      "parentUuid": "69b3fb56_344211d8",
       "revId": "438f164484f0f2eac009df46273c21b816753039",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -137,6 +280,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce7af249_ab57afa9",
+        "filename": "go/src/infra/build/kajiya/actioncache/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-07-06T15:58:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2a9cd77_49f5b587",
+      "revId": "438f164484f0f2eac009df46273c21b816753039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d49a5234_397a20b6",
@@ -150,6 +311,24 @@
       "writtenOn": "2023-07-06T08:13:31Z",
       "side": 1,
       "message": "you can use sys.Clonefile without using cgo?\nhttps://pkg.go.dev/golang.org/x/sys@v0.10.0/unix?GOOS\u003ddarwin#Clonefile",
+      "revId": "438f164484f0f2eac009df46273c21b816753039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54c933a7_86aa32d2",
+        "filename": "go/src/infra/build/kajiya/blobstore/fastcopy_darwin.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-07-06T15:58:44Z",
+      "side": 1,
+      "message": "Oh, that\u0027s so nice. I didn\u0027t know that. Thanks!",
+      "parentUuid": "d49a5234_397a20b6",
       "revId": "438f164484f0f2eac009df46273c21b816753039",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -171,6 +350,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "035ccfa1_05bcb89f",
+        "filename": "go/src/infra/build/kajiya/blobstore/io.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-07-06T15:58:44Z",
+      "side": 1,
+      "message": "Ahhhh.. this part of Go was a bit difficult to understand, but I get it now. Nice.\n\nThis article was helpful: https://eli.thegreenplace.net/2020/embedding-in-go-part-3-interfaces-in-structs/",
+      "parentUuid": "6dddd9c9_f62fff37",
+      "revId": "438f164484f0f2eac009df46273c21b816753039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83c26b13_0f667d60",
@@ -184,6 +381,24 @@
       "writtenOn": "2023-07-06T08:13:31Z",
       "side": 1,
       "message": "need to define interface?",
+      "revId": "438f164484f0f2eac009df46273c21b816753039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75ebb8f3_7df8e2b9",
+        "filename": "go/src/infra/build/kajiya/blobstore/local.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-07-06T15:58:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83c26b13_0f667d60",
       "revId": "438f164484f0f2eac009df46273c21b816753039",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -205,6 +420,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bd339de_59a600f1",
+        "filename": "go/src/infra/build/kajiya/blobstore/local.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-07-06T15:58:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52b37f97_43884775",
+      "revId": "438f164484f0f2eac009df46273c21b816753039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "694f5e5f_f6b3460f",
@@ -218,6 +451,24 @@
       "writtenOn": "2023-07-06T08:13:31Z",
       "side": 1,
       "message": "os.WriteFile(filepath.Join(dataDir, digest.Empty.Hash), nil, 0644)\n\n?",
+      "revId": "438f164484f0f2eac009df46273c21b816753039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4129e38c_988e8a02",
+        "filename": "go/src/infra/build/kajiya/blobstore/local.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-07-06T15:58:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "694f5e5f_f6b3460f",
       "revId": "438f164484f0f2eac009df46273c21b816753039",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -239,6 +490,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee4a7d05_7a6741a8",
+        "filename": "go/src/infra/build/kajiya/blobstore/local.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-07-06T15:58:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be80b341_d197bb38",
+      "revId": "438f164484f0f2eac009df46273c21b816753039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83b527cc_303dba4f",
@@ -252,6 +521,24 @@
       "writtenOn": "2023-07-06T08:13:31Z",
       "side": 1,
       "message": "f.Close() before return",
+      "revId": "438f164484f0f2eac009df46273c21b816753039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f20e281f_d950d75f",
+        "filename": "go/src/infra/build/kajiya/blobstore/local.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-07-06T15:58:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83b527cc_303dba4f",
       "revId": "438f164484f0f2eac009df46273c21b816753039",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -273,6 +560,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6217fda_4b4c4730",
+        "filename": "go/src/infra/build/kajiya/blobstore/local.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-07-06T15:58:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1eb65825_4b5cab50",
+      "revId": "438f164484f0f2eac009df46273c21b816753039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9eab73a_32a36cde",
@@ -286,6 +591,24 @@
       "writtenOn": "2023-07-06T08:13:31Z",
       "side": 1,
       "message": "f.Close() before return",
+      "revId": "438f164484f0f2eac009df46273c21b816753039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08d44efa_1d392997",
+        "filename": "go/src/infra/build/kajiya/blobstore/local.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-07-06T15:58:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9eab73a_32a36cde",
       "revId": "438f164484f0f2eac009df46273c21b816753039",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -307,6 +630,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "543570a8_4e1b1b07",
+        "filename": "go/src/infra/build/kajiya/blobstore/local.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-07-06T15:58:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b79a1d9f_a67c13b6",
+      "revId": "438f164484f0f2eac009df46273c21b816753039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce0c42b6_d3f3e01f",
@@ -324,6 +665,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f874d172_77260abd",
+        "filename": "go/src/infra/build/kajiya/blobstore/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-07-06T15:58:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce0c42b6_d3f3e01f",
+      "revId": "438f164484f0f2eac009df46273c21b816753039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2aa8a736_87df7959",
@@ -337,6 +696,24 @@
       "writtenOn": "2023-07-06T08:13:31Z",
       "side": 1,
       "message": "0755 ?",
+      "revId": "438f164484f0f2eac009df46273c21b816753039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d71e6a0_49315930",
+        "filename": "go/src/infra/build/kajiya/blobstore/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-07-06T15:58:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2aa8a736_87df7959",
       "revId": "438f164484f0f2eac009df46273c21b816753039",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -360,6 +737,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aa506d5f_7b4d9d5a",
+        "filename": "go/src/infra/build/kajiya/blobstore/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-07-06T15:58:44Z",
+      "side": 1,
+      "message": "I think this should work - WDYT, is this a good way to do it?",
+      "parentUuid": "2932dfba_0735c250",
+      "revId": "438f164484f0f2eac009df46273c21b816753039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bbbf2908_fee88115",
         "filename": "go/src/infra/build/kajiya/blobstore/service.go",
         "patchSetId": 2
@@ -371,6 +766,24 @@
       "writtenOn": "2023-07-06T08:13:31Z",
       "side": 1,
       "message": "fyi: RBE will return io.EOF if the digest content has been uploaded concurrently.",
+      "revId": "438f164484f0f2eac009df46273c21b816753039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fa03113_9b567f32",
+        "filename": "go/src/infra/build/kajiya/blobstore/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-07-06T15:58:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbbf2908_fee88115",
       "revId": "438f164484f0f2eac009df46273c21b816753039",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -392,6 +805,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff7e6d38_0ef0bbbe",
+        "filename": "go/src/infra/build/kajiya/blobstore/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-07-06T15:58:44Z",
+      "side": 1,
+      "message": "I think this should work with the defer() callback now.",
+      "parentUuid": "aff98c80_31403725",
+      "revId": "438f164484f0f2eac009df46273c21b816753039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03d4576d_06f86ad8",
@@ -405,6 +836,24 @@
       "writtenOn": "2023-07-06T08:13:31Z",
       "side": 1,
       "message": "0755 ?",
+      "revId": "438f164484f0f2eac009df46273c21b816753039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df55d1ae_5f70024f",
+        "filename": "go/src/infra/build/kajiya/execution/local.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-07-06T15:58:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03d4576d_06f86ad8",
       "revId": "438f164484f0f2eac009df46273c21b816753039",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -426,6 +875,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29b07ab2_cb87dcf1",
+        "filename": "go/src/infra/build/kajiya/execution/local.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-07-06T15:58:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b231691_f2a09cd7",
+      "revId": "438f164484f0f2eac009df46273c21b816753039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e556bed7_bf9f389c",
@@ -439,6 +906,24 @@
       "writtenOn": "2023-07-06T08:13:31Z",
       "side": 1,
       "message": "0755 ?",
+      "revId": "438f164484f0f2eac009df46273c21b816753039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a47812d0_36be8562",
+        "filename": "go/src/infra/build/kajiya/execution/local.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-07-06T15:58:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e556bed7_bf9f389c",
       "revId": "438f164484f0f2eac009df46273c21b816753039",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -460,6 +945,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "342ee0c1_3e975e62",
+        "filename": "go/src/infra/build/kajiya/execution/local.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-07-06T15:58:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fb82d3e_f6620116",
+      "revId": "438f164484f0f2eac009df46273c21b816753039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5773ac79_c486e489",
@@ -473,6 +976,24 @@
       "writtenOn": "2023-07-06T08:13:31Z",
       "side": 1,
       "message": "hmm, ignore platform container image?",
+      "revId": "438f164484f0f2eac009df46273c21b816753039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54046c8c_c2cb0f5f",
+        "filename": "go/src/infra/build/kajiya/execution/local.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-07-06T15:58:44Z",
+      "side": 1,
+      "message": "I added a TODO here to implement containerized execution (with Docker, maybe?).\n\nTechnically, REAPI allows the server to ignore the platform attributes:\n\n\u003e // The server MAY use the `value` of one or more properties to determine how\n\u003e // it sets up the execution environment, such as by making specific system\n\u003e // files available to the worker.\n\nOf course, the action might fail then, if it actually requires the container. Luckily it seems to work fine on Linux for Chromium. 😄",
+      "parentUuid": "5773ac79_c486e489",
       "revId": "438f164484f0f2eac009df46273c21b816753039",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -494,6 +1015,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e032806f_9d5503de",
+        "filename": "go/src/infra/build/kajiya/execution/local.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-07-06T15:58:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b8e7167_38c24797",
+      "revId": "438f164484f0f2eac009df46273c21b816753039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5dea4a3c_3b6175aa",
@@ -507,6 +1046,24 @@
       "writtenOn": "2023-07-06T08:13:31Z",
       "side": 1,
       "message": "unnecessary.\n\ndir :\u003d \u0026remote.Directory{}",
+      "revId": "438f164484f0f2eac009df46273c21b816753039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78fb7022_78d40bec",
+        "filename": "go/src/infra/build/kajiya/execution/local.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-07-06T15:58:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dea4a3c_3b6175aa",
       "revId": "438f164484f0f2eac009df46273c21b816753039",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
