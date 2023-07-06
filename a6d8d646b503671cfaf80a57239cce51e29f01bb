@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2f402ad_81c12646",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-07-06T01:32:25Z",
+      "side": 1,
+      "message": "Is it possible to set `glob_pattern` to `src/third_party/*/3pp.pb`? IIUC this should mitigate the problem.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 35
+      },
+      "revId": "a6d8d646b503671cfaf80a57239cce51e29f01bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
