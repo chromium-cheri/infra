@@ -16,6 +16,60 @@
       "message": "stepArgs is expensive.\n\nbetter to do it in build/step.go newCmd after it gets cmd.Args\nif it doesn\u0027t use s.rule ?",
       "revId": "62d5c4b20ac1e0836074d4caa24bde8144f04d98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2061d959_8ca48ce5",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-07-06T06:07:42Z",
+      "side": 1,
+      "message": "(Obsolete thread)",
+      "parentUuid": "b65bb209_3c8eb31e",
+      "revId": "62d5c4b20ac1e0836074d4caa24bde8144f04d98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f954afc_d141db8a",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-07-06T06:07:42Z",
+      "side": 1,
+      "message": "(Obsolete thread)",
+      "parentUuid": "b65bb209_3c8eb31e",
+      "revId": "62d5c4b20ac1e0836074d4caa24bde8144f04d98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b7a7aa7_67ff0dba",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-07-06T06:07:42Z",
+      "side": 1,
+      "message": "(Obsolete thread)",
+      "parentUuid": "b65bb209_3c8eb31e",
+      "revId": "62d5c4b20ac1e0836074d4caa24bde8144f04d98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
