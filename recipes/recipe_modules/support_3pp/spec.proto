@@ -354,6 +354,13 @@ message Spec {
   // (required) Upload describes how the built package should be uploaded to
   // CIPD.
   Upload upload = 2;
+
+  // (optional) The canonical path of this package under the base path src/. If
+  // this field is set to a non-empty string, the one in the path other than it
+  // will be ignored by the recipe.
+  // This field is designed to avoid one package being referred twice in
+  // different paths via submodules.
+  string canonical_path = 3;
 }
 
 enum Operator {

@@ -89,6 +89,8 @@
       "@@@STEP_LOG_LINE@glob@[CACHE]\\builder\\package_repo\\dir_deps\\dep\\3pp.pb@@@",
       "@@@STEP_LOG_LINE@glob@[CACHE]\\builder\\package_repo\\dir_fetch\\fetch_and_package\\3pp.pb@@@",
       "@@@STEP_LOG_LINE@glob@[CACHE]\\builder\\package_repo\\dir_tools\\already_uploaded\\3pp.pb@@@",
+      "@@@STEP_LOG_LINE@glob@[CACHE]\\builder\\package_repo\\dir_tools\\in_canonical_path\\3pp.pb@@@",
+      "@@@STEP_LOG_LINE@glob@[CACHE]\\builder\\package_repo\\dir_tools\\not_in_canonical_path\\3pp.pb@@@",
       "@@@STEP_LOG_LINE@glob@[CACHE]\\builder\\package_repo\\dir_tools\\pkg\\3pp.pb@@@",
       "@@@STEP_LOG_LINE@glob@[CACHE]\\builder\\package_repo\\dir_tools\\pkg_checkout\\3pp.pb@@@",
       "@@@STEP_LOG_LINE@glob@[CACHE]\\builder\\package_repo\\dir_tools\\pkg_override_and_no_latest\\3pp.pb@@@",
@@ -844,6 +846,92 @@
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
       "@@@STEP_TEXT@Hash calculated: deadbeef@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "[CACHE]\\builder\\package_repo\\dir_tools\\in_canonical_path\\3pp.pb",
+      "/path/to/tmp/"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]\\tmp_tmp_1"
+    },
+    "infra_step": true,
+    "luci_context": {
+      "realm": {
+        "name": "project:ci"
+      },
+      "resultdb": {
+        "current_invocation": {
+          "name": "invocations/build:8945511751514863184",
+          "update_token": "token"
+        },
+        "hostname": "rdbhost"
+      }
+    },
+    "name": "load package specs.read 'dir_tools\\\\in_canonical_path\\\\3pp.pb'",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@  create {@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@    source { url {@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@      download_url: \"https://some.internet.example.com\"@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@      version: \"1.1.2\"@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@    } }@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@    build {}@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@  }@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@  canonical_path: \"dir_tools/in_canonical_path\"@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@  @@@",
+      "@@@STEP_LOG_END@3pp.pb@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "[CACHE]\\builder\\package_repo\\dir_tools\\not_in_canonical_path\\3pp.pb",
+      "/path/to/tmp/"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]\\tmp_tmp_1"
+    },
+    "infra_step": true,
+    "luci_context": {
+      "realm": {
+        "name": "project:ci"
+      },
+      "resultdb": {
+        "current_invocation": {
+          "name": "invocations/build:8945511751514863184",
+          "update_token": "token"
+        },
+        "hostname": "rdbhost"
+      }
+    },
+    "name": "load package specs.read 'dir_tools\\\\not_in_canonical_path\\\\3pp.pb'",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@  create {@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@    source { url {@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@      download_url: \"https://some.internet.example.com\"@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@      version: \"1.1.2\"@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@    } }@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@    build {}@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@  }@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@  canonical_path: \"dir_tools/in_canonical_path\"@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@  @@@",
+      "@@@STEP_LOG_END@3pp.pb@@@"
     ]
   },
   {

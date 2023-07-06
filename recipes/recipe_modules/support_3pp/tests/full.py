@@ -417,6 +417,21 @@ def GenTests(api):
     pkg_name_override: "pkg"
   }
   '''
+
+  pkgs_dict['dir_tools/in_canonical_path'] = '''
+  create {
+    source { url {
+      download_url: "https://some.internet.example.com"
+      version: "1.1.2"
+    } }
+    build {}
+  }
+  canonical_path: "dir_tools/in_canonical_path"
+  '''
+
+  pkgs_dict['dir_tools/not_in_canonical_path'] = \
+      pkgs_dict['dir_tools/in_canonical_path']
+
   pkgs = sorted(pkgs_dict.items())
 
   def mk_name(*parts):
@@ -657,33 +672,28 @@ def GenTests(api):
   }
   upload { pkg_prefix: "pkg" }
   '''
-  yield (api.test('package-patch-changed')
-      + api.properties(GOOS='linux', GOARCH='amd64')
-      + api.properties(key_path=KEY_PATH)
-      + api.step_data(
+  yield (
+      api.test('package-patch-changed') +
+      api.properties(GOOS='linux', GOARCH='amd64') +
+      api.properties(key_path=KEY_PATH) + api.step_data(
           'find package specs',
-          api.file.glob_paths(['%s/3pp.pb' % pkg for pkg in ['tool1', 'tool2']]))
-      + api.step_data(
+          api.file.glob_paths(['%s/3pp.pb' % pkg for pkg in ['tool1', 'tool2']
+                              ])) +
+      api.step_data(
           mk_name("load package specs", "read 'tool1/3pp.pb'"),
-          api.file.read_text(tool1))
-      + api.step_data(
-          mk_name("load package specs", "read 'tool2/3pp.pb'"),
-          api.file.read_text(tool2))
+          api.file.read_text(tool1)) + api.step_data(
+              mk_name("load package specs", "read 'tool2/3pp.pb'"),
+              api.file.read_text(tool2)) +
+      api.step_data(
+          mk_name(
+              'building pkg/tool1', 'run installation', 'install.sh '
+              '[START_DIR]/3pp/wd/pkg/dep/linux-amd64/1.5.0-rc1/out '
+              '[START_DIR]/3pp/wd/pkg/dep/linux-amd64/1.5.0-rc1/deps_prefix'),)
       + api.step_data(
           mk_name(
-              'building pkg/tool1', 'run installation',
-              'install.sh '
+              'building pkg/tool2', 'run installation', 'install.sh '
               '[START_DIR]/3pp/wd/pkg/dep/linux-amd64/1.5.0-rc1/out '
-              '[START_DIR]/3pp/wd/pkg/dep/linux-amd64/1.5.0-rc1/deps_prefix'),
-        )
-      + api.step_data(
-          mk_name(
-              'building pkg/tool2', 'run installation',
-              'install.sh '
-              '[START_DIR]/3pp/wd/pkg/dep/linux-amd64/1.5.0-rc1/out '
-              '[START_DIR]/3pp/wd/pkg/dep/linux-amd64/1.5.0-rc1/deps_prefix'),
-        )
-  )
+              '[START_DIR]/3pp/wd/pkg/dep/linux-amd64/1.5.0-rc1/deps_prefix'),))
 
   # test for git tag movement.
   pkg = 'dir_deps/bottom_dep_git'
