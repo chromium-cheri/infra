@@ -46,6 +46,30 @@
       },
       "revId": "a6d8d646b503671cfaf80a57239cce51e29f01bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93c37ca3_5aaee874",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2023-07-06T18:30:18Z",
+      "side": 1,
+      "message": "It won\u0027t work for us as we have more 3pp packages than just `src/third_party/*/3pp.pb`.\nDoes support_3pp have any way to exclude certain dirs?",
+      "parentUuid": "e7b9d2f7_e3384602",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 35
+      },
+      "revId": "a6d8d646b503671cfaf80a57239cce51e29f01bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
