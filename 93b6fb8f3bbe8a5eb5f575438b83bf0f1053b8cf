@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0d008d6_3fc758ab",
+        "filename": "go/src/infra/cros/cmd/cros_test_platformV2/internal/helpers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2023-07-06T16:23:20Z",
+      "side": 1,
+      "message": "what if board is empty?",
+      "revId": "93b6fb8f3bbe8a5eb5f575438b83bf0f1053b8cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64fecdf0_72f956d8",
+        "filename": "go/src/infra/cros/cmd/cros_test_platformV2/internal/helpers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2023-07-06T16:23:20Z",
+      "side": 1,
+      "message": "\u003e ineffectual assignment to err\n\nPlease fix.",
+      "parentUuid": "7984d9b9_82a88259",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 0
+      },
+      "revId": "93b6fb8f3bbe8a5eb5f575438b83bf0f1053b8cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
