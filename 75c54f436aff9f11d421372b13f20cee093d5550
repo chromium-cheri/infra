@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cebfba6_030121f4",
+        "filename": "go/src/infra/unifiedfleet/app/config/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-07-06T20:09:42Z",
+      "side": 1,
+      "message": "@anushruth@chromium.org - this overlaps with the logic here: http://cs/h/chrome-internal/infra/infra_internal/codesearch/+/main:infra/go/src/infra/unifiedfleet/app/frontend/frontend.go?l\u003d56\n\nwonder if you think we could use this config there as well? feels like it would a) remove a hardcoded string + b) make it easier to add other universally available RPCs in the future",
+      "revId": "75c54f436aff9f11d421372b13f20cee093d5550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
