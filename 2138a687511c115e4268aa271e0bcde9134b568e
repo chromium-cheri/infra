@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bd5ca19_c8bf1976",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-07-06T21:17:46Z",
+      "side": 1,
+      "message": "Any test for this?",
+      "revId": "2138a687511c115e4268aa271e0bcde9134b568e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f59a76c_d18f6008",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-07-06T21:17:46Z",
+      "side": 1,
+      "message": "nit: could omit the Testhaus mention if this is not meant for Testhaus only",
+      "revId": "2138a687511c115e4268aa271e0bcde9134b568e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
