@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78a608f3_26c28f2d",
+        "filename": "go/src/infra/tools/result_adapter/go.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-06T21:29:02Z",
+      "side": 1,
+      "message": "eh... still kinda hokey, but butter than inserting -json. Can we trigger this only if `go` (or `go.exe`) is the first arg?",
+      "revId": "82d4a737c83546b1dbaa5c4f20c79a485fed4eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12bf477a_7fa6f098",
+        "filename": "go/src/infra/tools/result_adapter/go.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-06T21:29:02Z",
+      "side": 1,
+      "message": "perhaps keep a counter here of bad rows",
+      "revId": "82d4a737c83546b1dbaa5c4f20c79a485fed4eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91f509e0_477eb99d",
+        "filename": "go/src/infra/tools/result_adapter/go.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-06T21:29:02Z",
+      "side": 1,
+      "message": "then log it once here like:\n\n    Failed to parse NN rows. Expected the Go `test2json` output format.\n    Did you forget to pass `-json` to `go test`?",
+      "revId": "82d4a737c83546b1dbaa5c4f20c79a485fed4eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
