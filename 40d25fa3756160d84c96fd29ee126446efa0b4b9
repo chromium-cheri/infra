@@ -16,6 +16,24 @@
       "message": "wdty about adding last_updated or most_recent columns to all of these tables? Some kind of timestamp field that allows you to know what the most recent data is?",
       "revId": "40d25fa3756160d84c96fd29ee126446efa0b4b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8676bd1b_1c5879b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-06T23:05:19Z",
+      "side": 1,
+      "message": "Can totally be a separate CL.",
+      "parentUuid": "9d0e50ba_bed2ae0c",
+      "revId": "40d25fa3756160d84c96fd29ee126446efa0b4b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
