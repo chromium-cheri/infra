@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9095c100_e72e5376",
+        "filename": "go/src/infra/appengine/test-resources/sql/update_average_cores.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-06T23:10:14Z",
+      "side": 1,
+      "message": "I think you need something a bit more complicated than this to check how much of the current day/week has elapsed. You\u0027ll need to incorporate CURRENT_TIMESTAMP in here somehow.",
+      "revId": "399999288b7addf10cdae78bb7e2c517d1f252f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
