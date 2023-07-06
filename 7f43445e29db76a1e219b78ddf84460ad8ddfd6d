@@ -37,6 +37,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "39eea2f8_1b6f9b82",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-07-06T16:46:00Z",
+      "side": 1,
+      "message": "Missing implementation?",
+      "range": {
+        "startLine": 63,
+        "startChar": 20,
+        "endLine": 63,
+        "endChar": 34
+      },
+      "revId": "7f43445e29db76a1e219b78ddf84460ad8ddfd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3ca55ac5_493b4cf5",
         "filename": "go/src/infra/unifiedfleet/app/controller/dut_state.go",
         "patchSetId": 1
@@ -48,6 +71,24 @@
       "writtenOn": "2023-07-06T14:11:27Z",
       "side": 1,
       "message": "this actually seems like a legit concern- `UpdateDeviceRecovery` doesn\u0027t seem to have any ACLs",
+      "revId": "7f43445e29db76a1e219b78ddf84460ad8ddfd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cd3bc45_ed3e0e5b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-07-06T16:46:00Z",
+      "side": 1,
+      "message": "To add to the issue here. These APIs are not user facing, but meant to be hit by `recovery` / `repair` / `test` jobs. That doesn\u0027t mean they don\u0027t need ACLs. The question is what ACLs they should use. Right now we have `configurations` / `inventory` / `registration` / `network` (and `import`) [permissions](https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/unifiedfleet/app/util/realm.go;l\u003d58). We have mostly used `registration` and `inventory` permissions so far. I am leaning towards `configuration` check here. (IMO we should instead create state permissions, but that will be a lot of work. We only use configurations for device configs ATM). That way we can only give configuration ACLs to the service accounts for running the `autorepair`. Hopefully, we will redesign the recovery path someday to avoid this and be able to verify if dut is updating it\u0027s own field. Then, we wouldn\u0027t need this.\n\nWe should get the realm from machineLSE I think.",
+      "parentUuid": "3ca55ac5_493b4cf5",
       "revId": "7f43445e29db76a1e219b78ddf84460ad8ddfd6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
