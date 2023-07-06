@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b65bb209_3c8eb31e",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-06T00:57:08Z",
+      "side": 1,
+      "message": "stepArgs is expensive.\n\nbetter to do it in build/step.go newCmd after it gets cmd.Args\nif it doesn\u0027t use s.rule ?",
+      "revId": "62d5c4b20ac1e0836074d4caa24bde8144f04d98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
