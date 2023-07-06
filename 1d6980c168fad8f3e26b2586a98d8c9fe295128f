@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0321f621_bf918824",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1194,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-06T20:24:43Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7ede40db_60107726",
+      "range": {
+        "startLine": 1193,
+        "startChar": 4,
+        "endLine": 1194,
+        "endChar": 24
+      },
+      "revId": "1d6980c168fad8f3e26b2586a98d8c9fe295128f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54bc2257_1cc8cad5",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "The main difference here is that `Audit cellular modem` is allowed to fail, while `Is Modem Up` isn\u0027t. They\u0027re separated since we still want to upload logs during the audit if the cellular modem detection fails.\n\nIn the next CL there are some actions that should fail if `Cellular modem is up` fails and I\u0027d prefer to reuse the cached `Cellular modem is up` result in case it fails since it may be somewhat expensive.",
       "parentUuid": "54bc2257_1cc8cad5",
+      "range": {
+        "startLine": 1230,
+        "startChar": 4,
+        "endLine": 1230,
+        "endChar": 27
+      },
+      "revId": "1d6980c168fad8f3e26b2586a98d8c9fe295128f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f685e97_ae47ad4c",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-06T20:24:43Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4007098f_f0c87bf3",
       "range": {
         "startLine": 1230,
         "startChar": 4,
