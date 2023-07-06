@@ -118,6 +118,30 @@
       },
       "revId": "27792cf9b0990053b3c581b94821ac4bd3f5420f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dce30ae8_86c3a0ec",
+        "filename": "go/src/infra/build/siso/build/tree_input.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-06T01:42:57Z",
+      "side": 1,
+      "message": "well, both are performance optimizations.\n\nif subtree is large, better that one action uploads them and other actions wait for it.\nif subtree is small, better to work with the subtree as soon as digest is known.\n\nI think current patchset is good balance in the trade-off, but the former is more critical than the latter, so we may ignore the latter case?",
+      "parentUuid": "aac234f0_3023c4d4",
+      "range": {
+        "startLine": 122,
+        "startChar": 3,
+        "endLine": 122,
+        "endChar": 49
+      },
+      "revId": "27792cf9b0990053b3c581b94821ac4bd3f5420f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
