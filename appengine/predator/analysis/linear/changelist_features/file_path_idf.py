@@ -1,7 +1,9 @@
+from __future__ import division
 # Copyright 2017 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from past.utils import old_div
 import logging
 import math
 import os
@@ -14,7 +16,7 @@ from analysis.linear.feature import LinearlyScaled
 def LogRegressNomalize(value):
   """Uses log regress to normalize (-inf, inf) to [0, 1]."""
   value_exp = math.exp(value)
-  return value_exp / (value_exp + 1)
+  return old_div(value_exp, (value_exp + 1))
 
 
 def GetDocumentNumberForKeyword(keyword, inverted_index_table):
@@ -105,7 +107,7 @@ class FilePathIdfFeature(Feature):
         """Gets the maximum idf and the file path with the maximum idf."""
         file_paths = [
             os.path.join(frame_info.frame.dep_path, frame_info.frame.file_path)
-            for match in matches.itervalues()
+            for match in matches.values()
             for frame_info in match.frame_infos
         ]
         max_idf, max_idf_file_path = max(

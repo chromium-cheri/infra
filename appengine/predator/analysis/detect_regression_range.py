@@ -1,7 +1,9 @@
+from __future__ import division
 # Copyright 2016 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from past.utils import old_div
 import logging
 
 # Default value for the maximum number of versions to look back.
@@ -91,8 +93,8 @@ def GetSpikes(events, get_value, alpha=_DEFAULT_ALPHA,
 
     # Spikiness is basically relative increase. Add epsilon to both
     # numerator and denominator to avoid dividing by zero error.
-    spikiness = ((current_mean - previous_mean + _EPSILON) /
-                 (previous_mean + _EPSILON))
+    spikiness = (old_div((current_mean - previous_mean + _EPSILON),
+                 (previous_mean + _EPSILON)))
     logging.info('The spikiness of event %s is %s', repr(event), spikiness)
     if spikiness > threshold:
       spikes.append((previous_event, event))

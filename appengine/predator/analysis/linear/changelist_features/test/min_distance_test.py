@@ -1,7 +1,9 @@
+from __future__ import division
 # Copyright 2016 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from past.utils import old_div
 import mock
 
 from analysis.analysis_testcase import AnalysisTestCase
@@ -159,7 +161,7 @@ class MinDistanceTest(AnalysisTestCase):
                     'DistanceBetweenTouchedFileAndFrameInfos') as mock_distance:
       mock_distance.return_value = min_distance.Distance(distance, frame)
       self.assertEqual(
-          (_MAXIMUM - distance) / _MAXIMUM,
+          old_div((_MAXIMUM - distance), _MAXIMUM),
           min_distance.MinDistanceFeature(self._get_repository, _MAXIMUM)(
               report)(self._GetMockSuspect(), matches).value)
 

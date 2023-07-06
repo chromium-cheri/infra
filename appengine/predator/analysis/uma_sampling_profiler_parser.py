@@ -2,6 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from builtins import object
 from analysis import callstack_filters
 from analysis.stacktrace import CallStackBuffer
 from analysis.stacktrace import ProfilerStackFrame

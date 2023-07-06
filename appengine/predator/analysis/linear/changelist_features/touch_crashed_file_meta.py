@@ -110,7 +110,7 @@ class TouchCrashedFileMetaFeature(MetaFeature):
     dep_to_grouped_frame_infos = crash_util.IndexFramesWithCrashedGroup(
         report.stacktrace, self.CrashedGroupFactory, report.dependencies)
     features_given_report = {name: feature(report)
-                             for name, feature in self.iteritems()}
+                             for name, feature in self.items()}
 
     def FeatureValueGivenReport(suspect):
       """Function mapping suspect related data to its FeatureValue.
@@ -132,6 +132,6 @@ class TouchCrashedFileMetaFeature(MetaFeature):
 
       return MetaFeatureValue(
           self.name, {name: fx(suspect, matches)
-                      for name, fx in features_given_report.iteritems()})
+                      for name, fx in features_given_report.items()})
 
     return FeatureValueGivenReport

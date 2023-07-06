@@ -6,6 +6,8 @@
 
 """
 
+from past.builtins import basestring
+from builtins import object
 import collections
 import flask
 import jinja2
@@ -185,7 +187,7 @@ class BaseHandler(object):
 
       # Order the dictionary so that simple and small data comes first.
       ordered_data = collections.OrderedDict(
-          sorted(data.iteritems(), key=lambda k_v: _Compare(k_v[0], k_v[1])))
+          sorted(iter(data.items()), key=lambda k_v: _Compare(k_v[0], k_v[1])))
       return json.dumps(ordered_data, indent=2, default=str)
 
     if response_format == 'html' and template is not None:

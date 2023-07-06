@@ -1,7 +1,10 @@
+from __future__ import division
 # Copyright 2016 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from builtins import object
+from past.utils import old_div
 from collections import namedtuple
 import logging
 import math
@@ -24,7 +27,7 @@ def LinearlyScaled(value, maximum, minimum=0.0, offset=0.0):
     the value is greater than the maximum, we return 0. With intermediate
     values scaled linearly.
   """
-  delta = (maximum - max(minimum, min(maximum, value))) / (maximum - minimum)
+  delta = old_div((maximum - max(minimum, min(maximum, value))), (maximum - minimum))
   return delta + offset
 
 
@@ -57,7 +60,7 @@ def LogLinearlyScaled(value, maximum):
   if math.isinf(maximum) or value >= maximum:
     return lmath.LOG_ZERO
 
-  return lmath.log((maximum - min(maximum, value)) / maximum)
+  return lmath.log(old_div((maximum - min(maximum, value)), maximum))
 
 
 class ChangedFile(namedtuple('ChangedFile',
@@ -179,7 +182,7 @@ class MetaFeatureValue(MetaDict):
       return self._reason
 
     reasons = {}
-    for feature in self.itervalues():
+    for feature in self.values():
       if not feature.reason:
         continue
 
@@ -207,7 +210,7 @@ class MetaFeatureValue(MetaDict):
       return self._changed_files
 
     all_changed_files = {}
-    for feature in self.itervalues():
+    for feature in self.values():
       if not feature.changed_files:
         continue
 
@@ -223,7 +226,7 @@ class MetaFeatureValue(MetaDict):
               % (accumulated_changed_file.blame_url, changed_file.blame_url))
         accumulated_changed_file.reasons.extend(changed_file.reasons or [])
 
-    self._changed_files = all_changed_files.values()
+    self._changed_files = list(all_changed_files.values())
     self._changed_files.sort(key=lambda changed_file: changed_file.name)
     return self._changed_files
 
@@ -342,6 +345,6 @@ class WrapperMetaFeature(MetaFeature):
       all ``x``, ``y``, and for a feature f in fs, we have
       ``FeatureFunction(fs)(x)(y)[f.name] == f(x)(y)``.
     """
-    fxs = {name: f(x) for name, f in self.iteritems()}
+    fxs = {name: f(x) for name, f in self.items()}
     return lambda y: MetaFeatureValue(
-        self.name, {name: fx(y) for name, fx in fxs.iteritems()})
+        self.name, {name: fx(y) for name, fx in fxs.items()})

@@ -2,9 +2,11 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from future import standard_library
+standard_library.install_aliases()
 import json
 import logging
-import urllib
+import urllib.request, urllib.parse, urllib.error
 
 from google.appengine.ext import ndb
 
@@ -36,7 +38,7 @@ class CracasCrashAnalysis(ChromeCrashAnalysis):
              'magic_signature_1.name=\'%s\' AND '
              'custom_data.ChromeCrashProto.channel=\'%s\'') % (
                  product_name, self.signature, self.channel)
-    return _CRACAS_BASE_URL + '?' + urllib.urlencode(
+    return _CRACAS_BASE_URL + '?' + urllib.parse.urlencode(
         {'q': query}).replace('+', '%20')
 
   def ToJson(self):

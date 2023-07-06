@@ -120,7 +120,7 @@ class PredatorForClusterfuzz(PredatorApp):
   def MessageToTryBot(self, analysis):
     """Gets log to push to try bot topic."""
     regression_ranges = []
-    dep_rolls = (analysis.dependency_rolls.itervalues()
+    dep_rolls = (iter(analysis.dependency_rolls.values())
                  if analysis.dependency_rolls else [])
     for dep_roll in dep_rolls:
       repository = self._get_repository(dep_roll.repo_url)
