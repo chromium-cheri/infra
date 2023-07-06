@@ -15,6 +15,7 @@
 # limitations under the License.
 
 """Tests for common Pipelines."""
+from __future__ import absolute_import
 
 import logging
 import sys
@@ -26,7 +27,7 @@ sys.path.insert(0, '../src/')
 
 from pipeline import common
 from pipeline import pipeline
-import test_shared
+from . import test_shared
 from appengine_pipeline.test import testutil
 
 
@@ -69,7 +70,7 @@ class CommonTest(test_shared.TaskRunningMixin, unittest.TestCase):
     try:
       self.run_pipeline(common.AbortIfTrue(True, message='Forced an abort'))
       self.fail('Should have raised')
-    except pipeline.Abort, e:
+    except pipeline.Abort as e:
       self.assertEquals('Forced an abort', str(e))
 
   def testAbortIfTrue_DoNotAbort(self):

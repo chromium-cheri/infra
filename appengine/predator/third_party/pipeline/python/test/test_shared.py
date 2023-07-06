@@ -47,7 +47,7 @@ def get_tasks(queue_name='default'):
   """
   taskqueue_stub = apiproxy_stub_map.apiproxy.GetStub('taskqueue')
 
-  stub_globals = taskqueue_stub.GetTasks.func_globals
+  stub_globals = taskqueue_stub.GetTasks.__globals__
   old_format = stub_globals['_FormatEta']
   # Yes-- this is a vicious hack to have the task queue stub return the
   # ETA of tasks as datetime instances instead of text strings.

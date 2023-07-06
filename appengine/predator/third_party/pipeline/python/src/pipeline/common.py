@@ -15,6 +15,7 @@
 # limitations under the License.
 
 """Common Pipelines for easy reuse."""
+from __future__ import absolute_import
 
 import cgi
 import logging
@@ -23,7 +24,7 @@ import random
 from google.appengine.api import mail
 from google.appengine.api import taskqueue
 
-import pipeline
+from . import pipeline
 
 
 class Return(pipeline.Pipeline):
@@ -322,7 +323,7 @@ class Log(pipeline.Pipeline):
     return Log(logging.CRITICAL, *args, **kwargs)
 
   def run(self, level, message, *args):
-    Log._log_method.im_func(level, message, *args)
+    Log._log_method.__func__(level, message, *args)
 
 
 class Delay(pipeline.Pipeline):
@@ -416,7 +417,7 @@ class EmailToContinue(pipeline.Pipeline):
         'approve_url': cgi.escape(approve_url),
         'disapprove_url': cgi.escape(disapprove_url),
       }
-    EmailToContinue._email_message.im_func(**mail_args).send()
+    EmailToContinue._email_message.__func__(**mail_args).send()
 
   def run_test(self, **kwargs):
     self.run(**kwargs)
