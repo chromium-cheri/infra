@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff640629_108d1c3b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/runner.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-07-06T23:11:16Z",
+      "side": 1,
+      "message": "What is this for?",
+      "revId": "7c82e830a7dd4faa957a73348194ed6bf46bccab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "722f4d46_59add09b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/runner.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-07-06T23:11:16Z",
+      "side": 1,
+      "message": "Did you mean `Something`?",
+      "range": {
+        "startLine": 166,
+        "startChar": 4,
+        "endLine": 166,
+        "endChar": 11
+      },
+      "revId": "7c82e830a7dd4faa957a73348194ed6bf46bccab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
