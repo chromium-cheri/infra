@@ -660,6 +660,12 @@ class Support3ppApi(recipe_api.RecipeApi):
         except Exception as ex:
           raise BadParse('While adding %r: %r' % (spec_path_rel, str(ex)))
 
+        if pkg_spec.canonical_path and pkg_spec.canonical_path != spec_path_rel:
+          # The package defines the canonical path; compare it with the relative
+          # path currently working on. If they are not the same, ignore this
+          # package.
+          continue
+
         # CIPD package name, excluding the package_prefix and platform suffix
         cipd_pkg_name = get_cipd_pkg_name(
             [pkg_spec.upload.pkg_prefix, pkg_name])
