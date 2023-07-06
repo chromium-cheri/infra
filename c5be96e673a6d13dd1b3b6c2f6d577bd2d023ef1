@@ -16,6 +16,52 @@
       "message": "ping",
       "revId": "c5be96e673a6d13dd1b3b6c2f6d577bd2d023ef1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae359c69_c4464d50",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1311,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-07-06T02:33:44Z",
+      "side": 1,
+      "message": "space after \u0027:\u0027?",
+      "range": {
+        "startLine": 1311,
+        "startChar": 68,
+        "endLine": 1311,
+        "endChar": 69
+      },
+      "revId": "c5be96e673a6d13dd1b3b6c2f6d577bd2d023ef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd0e867e_6b56ef32",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1324,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-07-06T02:33:44Z",
+      "side": 1,
+      "message": "w?",
+      "range": {
+        "startLine": 1324,
+        "startChar": 65,
+        "endLine": 1324,
+        "endChar": 66
+      },
+      "revId": "c5be96e673a6d13dd1b3b6c2f6d577bd2d023ef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
