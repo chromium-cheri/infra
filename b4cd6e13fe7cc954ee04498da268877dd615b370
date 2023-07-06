@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e243bf84_f7e940c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-07-06T00:50:10Z",
+      "side": 1,
+      "message": "https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1462374\nwas triggered by:\nhttps://source.chromium.org/chromium/infra/infra/+/main:PRESUBMIT.py;l\u003d581;bpv\u003d1?q\u003dPRESUBMIT.\u0026ss\u003dchromium%2Finfra%2Finfra\n`only_changed\u003dTrue` tests everything unless explicitly listed in `files_to_skip`\n\nWhen there are Git submodules, even if their path is included in .gitignore files they do not show up in `git status --ignored` (called https://source.chromium.org/chromium/infra/infra/+/main:PRESUBMIT.py;l\u003d262;bpv\u003d1?q\u003dPRESUBMIT.\u0026ss\u003dchromium%2Finfra%2Finfra)\n\nSo presubmit pylint OnCommit was running pylint on all files including the submodule files.\n\n\nappengine also has the `git status --ignored` call https://source.chromium.org/chromium/infra/infra/+/main:appengine/PRESUBMIT.py;l\u003d100;bpv\u003d1\nbut it only ever runs on changed files.\n\nunsure if this is a bug in `git status`. but filed a bug with git folks",
+      "revId": "b4cd6e13fe7cc954ee04498da268877dd615b370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
