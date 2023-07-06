@@ -70,6 +70,30 @@
       },
       "revId": "a6d8d646b503671cfaf80a57239cce51e29f01bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca9b6cb9_75ad2730",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1196069
+      },
+      "writtenOn": "2023-07-06T19:01:40Z",
+      "side": 1,
+      "message": "By the way, I am also considering adding a canonical_path field, so that if it\u0027s set, and the textpb file is placed in a different folder, it would be ignored.",
+      "parentUuid": "93c37ca3_5aaee874",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 35
+      },
+      "revId": "a6d8d646b503671cfaf80a57239cce51e29f01bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
