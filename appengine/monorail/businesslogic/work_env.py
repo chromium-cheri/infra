@@ -2,7 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-"""WorkEnv is a context manager and API for high-level operations.
+"""WorkEnv is a context manager and API for high-level operations..
 
 A work environment is used by request handlers for the legacy UI, v1
 API, and v2 API.  The WorkEnvironment operations are a common code
