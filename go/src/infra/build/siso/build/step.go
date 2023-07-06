@@ -9,6 +9,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"fmt"
+	"path"
 	"path/filepath"
 	"strings"
 	"sync"
@@ -341,7 +342,6 @@ func newCmd(ctx context.Context, b *Builder, stepDef StepDef) *execute.Cmd {
 
 		Platform:        stepDef.Platform(),
 		RemoteWrapper:   stepDef.Binding("remote_wrapper"),
-		RemoteCommand:   stepDef.Binding("remote_command"),
 		RemoteInputs:    stepDef.RemoteInputs(),
 		REProxyConfig:   stepDef.REProxyConfig(),
 		CanonicalizeDir: stepDef.Binding("canonicalize_dir") != "",
@@ -351,6 +351,13 @@ func newCmd(ctx context.Context, b *Builder, stepDef StepDef) *execute.Cmd {
 		SkipCacheLookup: !b.reCacheEnableRead,
 		Timeout:         stepTimeout(ctx, stepDef.Binding("timeout")),
 		ActionSalt:      b.actionSalt,
+	}
+	// Python actions on Windows may use an absolute path at the first argument.
+	// e.g. C:/src/depot_tools/bootstrap-2@3_8_10_chromium_26_bin/python3/bin/python3.exe
+	// It needs to be replaced with `python3.exe` for remote execution.
+	args0 := strings.Trim(cmd.Args[0], `"`)
+	if path.IsAbs(args0) && args0 != "/bin/sh" {
+		cmd.RemoteCommand = path.Base(args0)
 	}
 	if experiments.Enabled("gvisor", "Force gVisor") {
 		if len(cmd.Platform) == 0 {
