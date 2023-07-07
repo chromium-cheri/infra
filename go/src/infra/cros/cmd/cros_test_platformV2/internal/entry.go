@@ -27,11 +27,16 @@ func Execute(inputPath string, cloud bool) (*api.TestSuite, error) {
 	executors, _ := buildExecutors(ctx, request, cloud)
 
 	InternalStruct := translateRequest(request)
-
 	// Run the same commands for each
 	for _, executor := range executors {
 		// For CTR, init = start Server async. For services it will be pull/prep container/launch
-		err := executor.Execute(ctx, "init", InternalStruct)
+		newIS, err := executor.Execute(ctx, "init", InternalStruct)
+
+		err = validateStruct(InternalStruct, newIS)
+		if err == nil {
+			InternalStruct = newIS
+		}
+
 		fmt.Println("Executing Executor Init.")
 		if err != nil {
 			fmt.Println("Error")
@@ -40,19 +45,30 @@ func Execute(inputPath string, cloud bool) (*api.TestSuite, error) {
 	// Run the same commands for each
 	for _, executor := range executors {
 		// Gcloud auth for CTR (kinda odd...). For services, it will be `call the service.`
-		err = executor.Execute(ctx, "run", InternalStruct)
+		newIS, err := executor.Execute(ctx, "run", InternalStruct)
 		if err != nil {
 			fmt.Println("Error")
+		}
+		err = validateStruct(InternalStruct, newIS)
+		if err == nil {
+			InternalStruct = newIS
 		}
 	}
 
 	// After all execs are run, stop them all. TODO, this probably needs to be a bit smarter defered.
 	for _, executor := range executors {
-		err := executor.Execute(ctx, "stop", InternalStruct)
+		newIS, err := executor.Execute(ctx, "stop", InternalStruct)
 		if err != nil {
 			fmt.Println("Error")
 		}
+		err = validateStruct(InternalStruct, newIS)
+		if err == nil {
+			InternalStruct = newIS
+		}
 	}
 	return nil, nil
+}
 
+func validateStruct(resp *api.InternalTestplan, newResp *api.InternalTestplan) error {
+	return nil
 }
