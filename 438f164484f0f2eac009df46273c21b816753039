@@ -841,6 +841,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0d74a3e_ba2591be",
+        "filename": "go/src/infra/build/kajiya/blobstore/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-07-07T06:49:37Z",
+      "side": 1,
+      "message": "I refactored this to call `s.cas.Put` instead.",
+      "parentUuid": "ff7e6d38_0ef0bbbe",
+      "revId": "438f164484f0f2eac009df46273c21b816753039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03d4576d_06f86ad8",

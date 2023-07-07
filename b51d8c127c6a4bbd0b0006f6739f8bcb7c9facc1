@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "981181d1_93d535d3",
+        "filename": "go/src/infra/build/kajiya/blobstore/service.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-07-07T06:49:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac10d676_6c2301df",
+      "revId": "b51d8c127c6a4bbd0b0006f6739f8bcb7c9facc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98c66b7f_3943bda0",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-07-07T04:02:55Z",
       "side": 1,
       "message": "tempFile \u003d nil\n?",
+      "revId": "b51d8c127c6a4bbd0b0006f6739f8bcb7c9facc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b240b506_6add81cd",
+        "filename": "go/src/infra/build/kajiya/blobstore/service.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-07-07T06:49:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98c66b7f_3943bda0",
       "revId": "b51d8c127c6a4bbd0b0006f6739f8bcb7c9facc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "480a8eba_1d16385b",
+        "filename": "go/src/infra/build/kajiya/execution/local.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-07-07T06:49:37Z",
+      "side": 1,
+      "message": "Ah, this is already correctly handled by the `executeCommand` function - if the command returns exit code \u003e 0, it is recorded in the ActionResult and err is nil. Only if something went wrong while spawning the command, the function will return an error value.\n\nI added a comment to explain this.",
+      "parentUuid": "853e48bf_49d8e878",
+      "revId": "b51d8c127c6a4bbd0b0006f6739f8bcb7c9facc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bea18f26_f41c7366",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-07-07T04:02:55Z",
       "side": 1,
       "message": "might want to save action cache for future request even if client abandoned the request?",
+      "revId": "b51d8c127c6a4bbd0b0006f6739f8bcb7c9facc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0050985a_64c82bb9",
+        "filename": "go/src/infra/build/kajiya/execution/service.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-07-07T06:49:37Z",
+      "side": 1,
+      "message": "Good idea. Fixed.",
+      "parentUuid": "bea18f26_f41c7366",
       "revId": "b51d8c127c6a4bbd0b0006f6739f8bcb7c9facc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
