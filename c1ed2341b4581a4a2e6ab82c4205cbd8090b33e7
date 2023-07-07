@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1cc4002_2afa960e",
+        "filename": "go/src/infra/appengine/test-resources/sql/update_average_cores.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-07T19:37:34Z",
+      "side": 1,
+      "message": "This needs to be updated as well",
+      "revId": "c1ed2341b4581a4a2e6ab82c4205cbd8090b33e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "626dba57_ccd33754",
+        "filename": "go/src/infra/appengine/test-resources/sql/update_average_cores.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-07T19:37:34Z",
+      "side": 1,
+      "message": "Not totally sure but I think you need to factor in timezone here (and in the weekly one as well)",
+      "revId": "c1ed2341b4581a4a2e6ab82c4205cbd8090b33e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "559a60e2_51597b31",
+        "filename": "go/src/infra/appengine/test-resources/sql/update_raw_metrics.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-07T19:37:34Z",
+      "side": 1,
+      "message": "timezone here as well (and in other places that you\u0027re doing the date exclusion)",
+      "revId": "c1ed2341b4581a4a2e6ab82c4205cbd8090b33e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
