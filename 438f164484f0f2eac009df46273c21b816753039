@@ -753,6 +753,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab539ba2_34d24277",
+        "filename": "go/src/infra/build/kajiya/blobstore/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-07T04:02:55Z",
+      "side": 1,
+      "message": "yeah",
+      "parentUuid": "aa506d5f_7b4d9d5a",
+      "revId": "438f164484f0f2eac009df46273c21b816753039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbbf2908_fee88115",
