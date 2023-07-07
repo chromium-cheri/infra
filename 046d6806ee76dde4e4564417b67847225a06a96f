@@ -1,0 +1,441 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5993b4e_77919cb9",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template_cros_vm_provision.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-07-07T00:03:19Z",
+      "side": 1,
+      "message": "nit: vm",
+      "range": {
+        "startLine": 22,
+        "startChar": 59,
+        "endLine": 22,
+        "endChar": 61
+      },
+      "revId": "046d6806ee76dde4e4564417b67847225a06a96f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dffb649_b3bc0581",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/vm_provision_lease_cmd.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-07-07T00:03:19Z",
+      "side": 1,
+      "message": "Why are we using hw state keeper for vm flow?",
+      "range": {
+        "startLine": 38,
+        "startChar": 12,
+        "endLine": 38,
+        "endChar": 29
+      },
+      "revId": "046d6806ee76dde4e4564417b67847225a06a96f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45f140f1_45a54d8a",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/vm_provision_lease_cmd.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-07-07T00:03:19Z",
+      "side": 1,
+      "message": "let\u0027s handle this being nil/empty before assigning",
+      "range": {
+        "startLine": 93,
+        "startChar": 26,
+        "endLine": 93,
+        "endChar": 41
+      },
+      "revId": "046d6806ee76dde4e4564417b67847225a06a96f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "351e1fb5_7dfd0338",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/vm_provision_lease_cmd.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-07-07T00:03:19Z",
+      "side": 1,
+      "message": "nit: missing docstring",
+      "range": {
+        "startLine": 112,
+        "startChar": 5,
+        "endLine": 112,
+        "endChar": 27
+      },
+      "revId": "046d6806ee76dde4e4564417b67847225a06a96f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20194de8_56b22db9",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/vm_provision_release_cmd.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-07-07T00:03:19Z",
+      "side": 1,
+      "message": "nit: comment notifying if this is deps or updates",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 37
+      },
+      "revId": "046d6806ee76dde4e4564417b67847225a06a96f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "365da6f0_a1cde884",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/vm_provision_release_cmd.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-07-07T00:03:19Z",
+      "side": 1,
+      "message": "For my understanding: Are we doing this so that multiple lease/release can be possible in a single run? Is that a real use-case?",
+      "range": {
+        "startLine": 53,
+        "startChar": 5,
+        "endLine": 53,
+        "endChar": 16
+      },
+      "revId": "046d6806ee76dde4e4564417b67847225a06a96f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26087009_19d99722",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/configs/supported_test_execution_configs.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-07-07T00:03:19Z",
+      "side": 1,
+      "message": "nit: update comment based on newly added command",
+      "range": {
+        "startLine": 124,
+        "startChar": 6,
+        "endLine": 124,
+        "endChar": 31
+      },
+      "revId": "046d6806ee76dde4e4564417b67847225a06a96f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dc33191_458e7e69",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/configs/supported_test_execution_configs.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-07-07T00:03:19Z",
+      "side": 1,
+      "message": "This is kind of confusing (not your fault) and hard to read. UpdateDutState can actually happen before ctrStop (there is no deps between these two). That way may be you can keep the previous style (dutRecycle). I am not feeling strongly about it though. So I would leave it up to you. (Just shared my thoughts).",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 29
+      },
+      "revId": "046d6806ee76dde4e4564417b67847225a06a96f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc9e6a80_d9835927",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/configs/supported_test_execution_configs.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-07-07T00:03:19Z",
+      "side": 1,
+      "message": "nit: dangling comment",
+      "range": {
+        "startLine": 205,
+        "startChar": 1,
+        "endLine": 205,
+        "endChar": 43
+      },
+      "revId": "046d6806ee76dde4e4564417b67847225a06a96f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aa61017_078044d5",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_vm_provision_executor.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-07-07T00:03:19Z",
+      "side": 1,
+      "message": "lets dump this in the common.constant file",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 11
+      },
+      "revId": "046d6806ee76dde4e4564417b67847225a06a96f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b50869b_bef4c359",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_vm_provision_executor.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-07-07T00:03:19Z",
+      "side": 1,
+      "message": "Opportunity to move lots of these hardcoded values to common.constants. That way one need not need to understand how this code works to change one of this value (assuming the constants are named properly stating what they control).",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 4
+      },
+      "revId": "046d6806ee76dde4e4564417b67847225a06a96f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "505f2b74_9df4e567",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_vm_provision_executor.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-07-07T00:03:19Z",
+      "side": 1,
+      "message": "vm provision request for leasing dut",
+      "range": {
+        "startLine": 156,
+        "startChar": 45,
+        "endLine": 156,
+        "endChar": 54
+      },
+      "revId": "046d6806ee76dde4e4564417b67847225a06a96f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0536d771_d20f6dd6",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_vm_provision_executor.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-07-07T00:03:19Z",
+      "side": 1,
+      "message": "nit: put comment above \"lease dut vm\"",
+      "range": {
+        "startLine": 170,
+        "startChar": 7,
+        "endLine": 170,
+        "endChar": 10
+      },
+      "revId": "046d6806ee76dde4e4564417b67847225a06a96f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "099cd738_e4608786",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_vm_provision_executor.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-07-07T00:03:19Z",
+      "side": 1,
+      "message": ":",
+      "range": {
+        "startLine": 179,
+        "startChar": 50,
+        "endLine": 179,
+        "endChar": 51
+      },
+      "revId": "046d6806ee76dde4e4564417b67847225a06a96f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "171aca5f_2d006fe2",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_vm_provision_executor.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-07-07T00:03:19Z",
+      "side": 1,
+      "message": "nit: invalid",
+      "range": {
+        "startLine": 183,
+        "startChar": 22,
+        "endLine": 183,
+        "endChar": 27
+      },
+      "revId": "046d6806ee76dde4e4564417b67847225a06a96f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0a53cae_2fe3a7b8",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_vm_provision_executor.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-07-07T00:03:19Z",
+      "side": 1,
+      "message": ":",
+      "range": {
+        "startLine": 183,
+        "startChar": 50,
+        "endLine": 183,
+        "endChar": 51
+      },
+      "revId": "046d6806ee76dde4e4564417b67847225a06a96f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "660556d0_0c244ccd",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_vm_provision_executor.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-07-07T00:03:19Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 183,
+        "startChar": 28,
+        "endLine": 183,
+        "endChar": 35
+      },
+      "revId": "046d6806ee76dde4e4564417b67847225a06a96f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60f9e294_e835f5c0",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_vm_provision_executor.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-07-07T00:03:19Z",
+      "side": 1,
+      "message": "\"vm provision request for releasing dut\"",
+      "range": {
+        "startLine": 250,
+        "startChar": 45,
+        "endLine": 250,
+        "endChar": 54
+      },
+      "revId": "046d6806ee76dde4e4564417b67847225a06a96f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a91a9757_b7c31495",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_vm_provision_executor.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-07-07T00:03:19Z",
+      "side": 1,
+      "message": "nit: lets use GetXYZ() here",
+      "range": {
+        "startLine": 308,
+        "startChar": 1,
+        "endLine": 317,
+        "endChar": 42
+      },
+      "revId": "046d6806ee76dde4e4564417b67847225a06a96f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
