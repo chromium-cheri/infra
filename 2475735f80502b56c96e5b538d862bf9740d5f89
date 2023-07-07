@@ -16,6 +16,24 @@
       "message": "hm, it feels like too specifically built for this single use case.\nHow often does this happen? If new submodules (containing 3pp specs) are rare, maybe we can add a support for excluding dirs to 3pp recipe?",
       "revId": "2475735f80502b56c96e5b538d862bf9740d5f89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ec1eea3_c1cbb6e2",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1196069
+      },
+      "writtenOn": "2023-07-07T18:13:19Z",
+      "side": 1,
+      "message": "I think it won\u0027t be too often, especially the cases where one submodule is double referred in the src/. I tend to believe it\u0027s a problem of the devtools-internal setup, but it has been there for a while and maybe I shouldn\u0027t ask them to modify for my case.\n\nThe previous idea is to avoid adding magic strings in the 3pp recipe, but if you are OK with it, I have no objection. Let me know if you\u0027d like to proceed to add a blacklist here.\n\nI did not think flags are supported in recipes, so the blacklist would be hardcoded. But I may want to confirm with you.",
+      "parentUuid": "9b72e1d0_8f66b0ab",
+      "revId": "2475735f80502b56c96e5b538d862bf9740d5f89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
