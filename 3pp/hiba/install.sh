@@ -1,0 +1,22 @@
+#!/bin/bash
+# Copyright 2023 The Chromium Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+set -e # Exit immediately if a command exits with a non-zero status.
+set -x # Print commands and their arguments as they are executed.
+set -o pipefail
+
+PREFIX="$1"
+DEPS="$2"
+
+git clone "https://github.com/openssh/openssh-portable.git"
+pushd .
+cd openssh-portable
+autoreconf
+./configure --with-ssl-dir="${DEPS}/include/openssl" >&2
+make
+popd
+./configure --prefix "$PREFIX" --with-opensshdir=openssh-portable
+make
+make install
