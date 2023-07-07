@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88780197_0b0e97bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1554177
+      },
+      "writtenOn": "2023-07-07T23:17:24Z",
+      "side": 1,
+      "message": "PTAL, thanks!",
+      "revId": "06141a0f18c48b89c1e946e7749855c61e31821c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d7dd3cf_02848f89",
@@ -41,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc1755ee_d9b9041d",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1554177
+      },
+      "writtenOn": "2023-07-07T23:17:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d7dd3cf_02848f89",
+      "range": {
+        "startLine": 201,
+        "startChar": 1,
+        "endLine": 208,
+        "endChar": 0
+      },
+      "revId": "06141a0f18c48b89c1e946e7749855c61e31821c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f640befd_9f5106ef",
@@ -54,6 +95,30 @@
       "writtenOn": "2023-07-07T17:12:45Z",
       "side": 1,
       "message": "It seems weird that you create a variable in between tests. Can you move it to the beginning of the function?\n\nAlso, please use a better name. emptySet of what? emptyHistogramSet and what is it for? (please add comments)",
+      "range": {
+        "startLine": 639,
+        "startChar": 1,
+        "endLine": 639,
+        "endChar": 32
+      },
+      "revId": "06141a0f18c48b89c1e946e7749855c61e31821c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d1b1c5f_af92b81c",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1554177
+      },
+      "writtenOn": "2023-07-07T23:17:24Z",
+      "side": 1,
+      "message": "moved and added a comment :)",
+      "parentUuid": "f640befd_9f5106ef",
       "range": {
         "startLine": 639,
         "startChar": 1,

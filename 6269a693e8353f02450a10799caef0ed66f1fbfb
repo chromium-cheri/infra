@@ -299,6 +299,30 @@
       },
       "revId": "6269a693e8353f02450a10799caef0ed66f1fbfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9efe79c5_32dfec3e",
+        "filename": "go/src/infra/tricium/functions/metrics/metrics_analyzer.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1554177
+      },
+      "writtenOn": "2023-07-07T23:17:24Z",
+      "side": 1,
+      "message": "discussed offline, the comment is needed with the current server side implementation.\n\nWeilun suggested instead of commenting the whole list of removed histograms, we should list the histograms that are covered by the CL-level obsoletion message. I think that\u0027s reasonable but I\u0027d rather not have the change in this refactor to make it more complicated. And we may also need to make server side change in that case.\n\nI\u0027ll think more about it and probably make the change in a separate CL.",
+      "parentUuid": "209bf1ab_b61fd96b",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 99
+      },
+      "revId": "6269a693e8353f02450a10799caef0ed66f1fbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
