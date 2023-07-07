@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5d698a5_7c1d6310",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1294186
+      },
+      "writtenOn": "2023-07-07T01:51:00Z",
+      "side": 1,
+      "message": "Very close! Looks a lot nicer now, thank you! 😊",
+      "revId": "6269a693e8353f02450a10799caef0ed66f1fbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1efd907_c34ea676",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1294186
+      },
+      "writtenOn": "2023-07-07T01:51:00Z",
+      "side": 1,
+      "message": "I\u0027m always confused by this variable. globalMessage is just too board. Let\u0027s change it to globalObsoleteTagAdded",
+      "range": {
+        "startLine": 189,
+        "startChar": 94,
+        "endLine": 189,
+        "endChar": 112
+      },
+      "revId": "6269a693e8353f02450a10799caef0ed66f1fbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "733cbefe_6da6bad8",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1294186
+      },
+      "writtenOn": "2023-07-07T01:51:00Z",
+      "side": 1,
+      "message": "Actually, if I added a global obsolete tag, this is not going to do anything as well, right?\n\nSo actually, we don\u0027t need to call this function at all if a global obsolete tag is added. The check shouldn\u0027t done in the caller of this function.",
+      "range": {
+        "startLine": 191,
+        "startChar": 1,
+        "endLine": 191,
+        "endChar": 93
+      },
+      "revId": "6269a693e8353f02450a10799caef0ed66f1fbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da3dbbce_da2fa29f",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1294186
+      },
+      "writtenOn": "2023-07-07T01:51:00Z",
+      "side": 1,
+      "message": "What if I say I\u0027m going to obsolete something using a global obsolete tag but I remove nothing?",
+      "range": {
+        "startLine": 191,
+        "startChar": 1,
+        "endLine": 191,
+        "endChar": 93
+      },
+      "revId": "6269a693e8353f02450a10799caef0ed66f1fbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6261981_81d03ac4",
+        "filename": "go/src/infra/tricium/functions/metrics/metrics_analyzer.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1294186
+      },
+      "writtenOn": "2023-07-07T01:51:00Z",
+      "side": 1,
+      "message": "Is there a test for the logic changes in this file?",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 42
+      },
+      "revId": "6269a693e8353f02450a10799caef0ed66f1fbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "377ad5ea_b39d3fea",
+        "filename": "go/src/infra/tricium/functions/metrics/metrics_analyzer.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1294186
+      },
+      "writtenOn": "2023-07-07T01:51:00Z",
+      "side": 1,
+      "message": "So, users would be warned if they remove anything even if they have added all the necessary tags?",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 99
+      },
+      "revId": "6269a693e8353f02450a10799caef0ed66f1fbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
