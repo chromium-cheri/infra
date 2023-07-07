@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5228efb2_a6387dda",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/chromeos_gale.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-07T01:30:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9edb50cb_32372829",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 29
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a6e0f56_d36f8e20",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-07-05T16:51:11Z",
       "side": 1,
       "message": "maybe return the interface `RouterController` to restrict usage to interface?",
+      "range": {
+        "startLine": 38,
+        "startChar": 116,
+        "endLine": 38,
+        "endChar": 144
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b98c5ce_da4ebd47",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/chromeos_gale.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-07T01:30:18Z",
+      "side": 1,
+      "message": "The interface restriction is handled by `NewRouterDeviceController`, I\u0027d prefer to keep this one as-is as it\u0027s not exported to avoid confusion.",
+      "parentUuid": "1a6e0f56_d36f8e20",
       "range": {
         "startLine": 38,
         "startChar": 116,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9ed3909_9cef3314",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-07T01:30:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb3a77b0_0a35f9ba",
+      "range": {
+        "startLine": 16,
+        "startChar": 35,
+        "endLine": 16,
+        "endChar": 44
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb31f86c_f33206ca",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-07-05T16:51:11Z",
       "side": 1,
       "message": "I think we need replace first invalid then remove duplicates and then last is sorting. (that will guaranty that no duplicates are present includes invalids one.",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 14
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95f3b01c_50601d27",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-07T01:30:18Z",
+      "side": 1,
+      "message": "This is actually intentional. This way invalid features are sorted to the bottom of the list (since invalid features would be numerically sorted at the bottom), making it more human-readable downstream since this order persists.",
+      "parentUuid": "eb31f86c_f33206ca",
       "range": {
         "startLine": 20,
         "startChar": 1,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2e7a114_e4e97ade",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-07T01:30:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a514ed5d_e883a90b",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 47
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "588f3a22_920f54f5",
@@ -146,6 +266,30 @@
       "writtenOn": "2023-07-05T16:51:11Z",
       "side": 1,
       "message": "`TestRemoteFileContentsMatch` i think `_` is not recommending in names, only generated code is exception from that.",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 33
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e25c2074_2391fac3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-07T01:30:18Z",
+      "side": 1,
+      "message": "There is an exception for tests, see \nhttps://g3doc.corp.google.com/go/g3doc/style/decisions.md?cl\u003dhead#underscores\n\nIntellij can generate function names like this for tests which saves time, I see no reason to alter it.",
+      "parentUuid": "588f3a22_920f54f5",
       "range": {
         "startLine": 17,
         "startChar": 5,
@@ -179,6 +323,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4f530f8_31543051",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-07T01:30:18Z",
+      "side": 1,
+      "message": "Tests allow this, see other comment.",
+      "parentUuid": "8ba7414b_bbf827ed",
+      "range": {
+        "startLine": 111,
+        "startChar": 9,
+        "endLine": 111,
+        "endChar": 10
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bca0dd3_4895dbcc",
@@ -192,6 +360,30 @@
       "writtenOn": "2023-07-05T16:51:11Z",
       "side": 1,
       "message": "please lower the error message https://github.com/go-lang-plugin-org/go-lang-idea-plugin/issues/2151",
+      "range": {
+        "startLine": 22,
+        "startChar": 27,
+        "endLine": 22,
+        "endChar": 37
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "437a1e98_b1346a7f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/controller.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-07T01:30:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bca0dd3_4895dbcc",
       "range": {
         "startLine": 22,
         "startChar": 27,
@@ -225,6 +417,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7940b3d9_2d8fd386",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/controller.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-07T01:30:18Z",
+      "side": 1,
+      "message": "This is done at the exec level so that we can save the device type as invalid for maintenance purposes.",
+      "parentUuid": "90ae3518_315c11c9",
+      "range": {
+        "startLine": 34,
+        "startChar": 69,
+        "endLine": 34,
+        "endChar": 72
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65c8f5e7_431d0efd",
@@ -238,6 +454,24 @@
       "writtenOn": "2023-07-05T16:51:11Z",
       "side": 1,
       "message": "nit: please extract interface as separate file for quite finding it. (reason: it stay between methods which make confusion to find it)",
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "125bed26_5086d14b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/controller.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-07T01:30:18Z",
+      "side": 1,
+      "message": "I\u0027d prefer to leave it where it is. It\u0027s already separated out into its own file and the two functions in this file are related to initializing/choosing the controller interface implementations, which IMO is where they belong. It is placed right above its common constructor, just like structs.",
+      "parentUuid": "65c8f5e7_431d0efd",
       "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -288,6 +522,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a794348b_064a0eda",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/controller.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-07T01:30:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4377c1bf_13ed99a1",
+      "range": {
+        "startLine": 66,
+        "startChar": 50,
+        "endLine": 66,
+        "endChar": 71
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7591f7e1_01b33e89",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/controller.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-07T01:30:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c2ee3bc_d7241b16",
+      "range": {
+        "startLine": 66,
+        "startChar": 31,
+        "endLine": 66,
+        "endChar": 48
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba967316_013840be",
@@ -301,6 +583,30 @@
       "writtenOn": "2023-07-05T16:51:11Z",
       "side": 1,
       "message": "please convert it to switch where you can react based on type. i think it will be more readable.",
+      "range": {
+        "startLine": 73,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 2
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a95f047_605409bc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/controller.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-07T01:30:18Z",
+      "side": 1,
+      "message": "Done. Moved this to the switch that was already there below.",
+      "parentUuid": "ba967316_013840be",
       "range": {
         "startLine": 73,
         "startChar": 1,
@@ -334,6 +640,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df7c9c70_2c2b0d52",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/router_host_access.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-07T01:30:18Z",
+      "side": 1,
+      "message": "It\u0027s called TestPath because it uses the `test` command as implemented in most shells. I want to keep it named as such to make it more flexible. Checking file/dir existence is just one of the many things you can do with it. Other functions can be build upon it, and are, such as FileExists.\n\nAlso, now that it lives under the new ssh package I think it\u0027s more important to make it clear which ssh command it is running.",
+      "parentUuid": "cd8b8388_3248f763",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 9
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23084666_d93bdfac",
@@ -357,6 +687,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e6edb19_e052b05b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/router_host_access.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-07T01:30:18Z",
+      "side": 1,
+      "message": "I\u0027ve refactored this with the new ssh package to make it clear that it is calling the `test` command. It\u0027s a shortcut for calling this command with the `-f` flag so users don\u0027t have to remember/pass the flag each time for such a basic common operation.",
+      "parentUuid": "23084666_d93bdfac",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 13
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8d917f7_43ee8c6e",
@@ -370,6 +724,30 @@
       "writtenOn": "2023-07-05T16:51:11Z",
       "side": 1,
       "message": "Can we rename to something like `ReadFile` or sothing else as cat is one of the options to read the file.",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 8
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5be4ed13_a97b2327",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/router_host_access.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-07T01:30:18Z",
+      "side": 1,
+      "message": "No, I want it to be clear that this command runs the `cat` command over ssh. With the new function refactor and moving it to an ssh package I think it\u0027s more clear.",
+      "parentUuid": "f8d917f7_43ee8c6e",
       "range": {
         "startLine": 48,
         "startChar": 1,
@@ -420,6 +798,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3822d587_497e35be",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/router_host_access.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-07T01:30:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c98afc91_bc3cd9c9",
+      "range": {
+        "startLine": 67,
+        "startChar": 44,
+        "endLine": 67,
+        "endChar": 65
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9843d63c_256d0376",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/router_host_access.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-07T01:30:18Z",
+      "side": 1,
+      "message": "In later CLs, this constructor becomes more complex so I\u0027d prefer to leave it as-is here.",
+      "parentUuid": "bc918890_de8149e7",
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df6ca34c_0121b274",
@@ -433,6 +853,30 @@
       "writtenOn": "2023-07-05T16:51:11Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 16
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06d15a75_9336e08c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/router_host_access.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-07T01:30:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df6ca34c_0121b274",
       "range": {
         "startLine": 69,
         "startChar": 2,
@@ -468,6 +912,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "12c55c97_918e80fc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/router_host_access.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-07T01:30:18Z",
+      "side": 1,
+      "message": "I did notice that around the codebase though it seems awkward to me. The way I\u0027ve written errors reflects how it\u0027s done in other ChromeOS repos. Do the stack traces not get bubbled up in this project that would provide that context?",
+      "parentUuid": "d872ec00_c03b13ba",
+      "range": {
+        "startLine": 118,
+        "startChar": 29,
+        "endLine": 118,
+        "endChar": 30
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f47aa38_02d0b75d",
         "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
         "patchSetId": 9
@@ -479,6 +947,24 @@
       "writtenOn": "2023-07-05T16:51:11Z",
       "side": 1,
       "message": "please add `\"infra/cros/recovery/internal/log\"` to avoid getting logger",
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21e8b28d_e27fd20e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-07T01:30:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f47aa38_02d0b75d",
       "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -496,6 +982,30 @@
       "writtenOn": "2023-07-05T16:51:11Z",
       "side": 1,
       "message": "nit: can we simplify and readable?\n```\nwifiRouterHost, err :\u003d activeHost(info)\nif err !\u003d nil {\n\treturn err\n}\nargs :\u003d info.GetActionArgs(ctx)\nstateString :\u003d args.AsString(ctx, \"state\", \"\")\nnewState, statePresent :\u003d tlw.WifiRouterHost_State_value[stateString]\nif !statePresent {\n\treturn errors.Reason(\"set state: unknown new state %q\", stateString).Err()\n}\nwifiRouterHost.State \u003d tlw.WifiRouterHost_State(newState)\n\n```",
+      "range": {
+        "startLine": 58,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 2
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "509b51ba_b1e6e948",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-07T01:30:18Z",
+      "side": 1,
+      "message": "It\u0027s not a string, it\u0027s an int. IMO it\u0027s easier (and technically faster) to use the enum integral value rather than its string form. I prefer the method I implemented as it allows us on the config side to use the enum generated from the proto.",
+      "parentUuid": "32365588_c1e30e1c",
       "range": {
         "startLine": 58,
         "startChar": 1,
@@ -536,6 +1046,30 @@
       "writtenOn": "2023-07-05T16:51:11Z",
       "side": 1,
       "message": "nit: please use `GetWifiRouters()` for protos.",
+      "range": {
+        "startLine": 101,
+        "startChar": 17,
+        "endLine": 101,
+        "endChar": 28
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6061024_28c4513a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-07T01:30:18Z",
+      "side": 1,
+      "message": "What\u0027s the benefit of doing this over accessing it directly? It generates the structs so that this is supported.",
+      "parentUuid": "d9dbaafc_0b08016c",
       "range": {
         "startLine": 101,
         "startChar": 17,
@@ -626,6 +1160,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d23928cb_0105467e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-07T01:30:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca94c1ee_357185fc",
+      "range": {
+        "startLine": 162,
+        "startChar": 1,
+        "endLine": 162,
+        "endChar": 24
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3aebfb18_6129a457",
@@ -639,6 +1197,30 @@
       "writtenOn": "2023-07-05T16:51:11Z",
       "side": 1,
       "message": "in this case err is nil, so we need use `errors.Reason(\u0027identify router type: invalid type\u0027).Err()`",
+      "range": {
+        "startLine": 169,
+        "startChar": 9,
+        "endLine": 169,
+        "endChar": 29
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a84aed9e_b9127b9f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-07T01:30:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3aebfb18_6129a457",
       "range": {
         "startLine": 169,
         "startChar": 9,
@@ -672,6 +1254,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d95a7d4d_c85d00ae",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-07T01:30:18Z",
+      "side": 1,
+      "message": "Done, I was wondering how that worked.",
+      "parentUuid": "46214310_546f3063",
+      "range": {
+        "startLine": 171,
+        "startChar": 85,
+        "endLine": 171,
+        "endChar": 92
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46567f6c_1eee1128",
@@ -685,6 +1291,30 @@
       "writtenOn": "2023-07-05T16:51:11Z",
       "side": 1,
       "message": "please keep `info.GetActionArgs(ctx)` as separate line for readability",
+      "range": {
+        "startLine": 178,
+        "startChar": 24,
+        "endLine": 178,
+        "endChar": 47
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2081ac66_4299d025",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-07T01:30:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46567f6c_1eee1128",
       "range": {
         "startLine": 178,
         "startChar": 24,
@@ -787,6 +1417,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18027f1a_ff2e557b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-07T01:30:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca6e9fe3_b5b2fba7",
+      "range": {
+        "startLine": 194,
+        "startChar": 1,
+        "endLine": 198,
+        "endChar": 2
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d910160e_f1817852",
@@ -800,6 +1454,24 @@
       "writtenOn": "2023-07-05T16:51:11Z",
       "side": 1,
       "message": "please add details that reboot can take up-to 3-4 minutes.",
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c607a767_b17a5661",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-07T01:30:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d910160e_f1817852",
       "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
