@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddb5392c_adfc7b09",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1554177
+      },
+      "writtenOn": "2023-07-07T07:14:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1efd907_c34ea676",
+      "range": {
+        "startLine": 189,
+        "startChar": 94,
+        "endLine": 189,
+        "endChar": 112
+      },
+      "revId": "6269a693e8353f02450a10799caef0ed66f1fbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "733cbefe_6da6bad8",
@@ -87,6 +111,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42727d87_71d7edf5",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1554177
+      },
+      "writtenOn": "2023-07-07T07:14:53Z",
+      "side": 1,
+      "message": "It\u0027s possible that `obsoletedWithoutRemovalHistograms` is non empty even if a global obsoletion tag is added.\n\ne.g. \nOBSOLETE_HISTOGRAMS\u003dblah blah\nOBSOLETE_HISTOGRM[hist.1]\u003dreplaced by blah\n\nbut hist.1 wasn\u0027t removed in the CL.",
+      "parentUuid": "733cbefe_6da6bad8",
+      "range": {
+        "startLine": 191,
+        "startChar": 1,
+        "endLine": 191,
+        "endChar": 93
+      },
+      "revId": "6269a693e8353f02450a10799caef0ed66f1fbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "505b1010_dc527c93",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1554177
+      },
+      "writtenOn": "2023-07-07T07:14:53Z",
+      "side": 1,
+      "message": "I thought about it and reasoned it\u0027s not likely to happen and when it happens it won\u0027t do any damage so decided I\u0027d skip the check. But on second thought, it\u0027s good to have even just for the sake of keeping things consistent i.e. no obsoletion tag if no histogram is removed. added :)",
+      "parentUuid": "da3dbbce_da2fa29f",
+      "range": {
+        "startLine": 191,
+        "startChar": 1,
+        "endLine": 191,
+        "endChar": 93
+      },
+      "revId": "6269a693e8353f02450a10799caef0ed66f1fbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6261981_81d03ac4",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "adcfb027_c621c838",
+        "filename": "go/src/infra/tricium/functions/metrics/metrics_analyzer.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1554177
+      },
+      "writtenOn": "2023-07-07T07:14:53Z",
+      "side": 1,
+      "message": "unfortunately we don\u0027t have unit tests for this file :( if you run `make test` some tests will run, but you\u0027ll need to manually check if the generated results make sense (that\u0027s what I did). It\u0027s not ideal, we should probably at least have an expected output file to compare to. But I think I\u0027ll leave it to another CL.\n\nBut this reminded me I can add tests for `analyzeCommitMessage` which kinda helps... added!",
+      "parentUuid": "b6261981_81d03ac4",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 42
+      },
+      "revId": "6269a693e8353f02450a10799caef0ed66f1fbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "377ad5ea_b39d3fea",
@@ -123,6 +219,30 @@
       "writtenOn": "2023-07-07T01:51:00Z",
       "side": 1,
       "message": "So, users would be warned if they remove anything even if they have added all the necessary tags?",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 99
+      },
+      "revId": "6269a693e8353f02450a10799caef0ed66f1fbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a4696d0_9cea24fb",
+        "filename": "go/src/infra/tricium/functions/metrics/metrics_analyzer.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1554177
+      },
+      "writtenOn": "2023-07-07T07:14:53Z",
+      "side": 1,
+      "message": "right, they\u0027ll always get an INFO level tricium message listing all the histograms they removed in the CL. The list is also used on the server side to apply the global obsoletion messages to all histograms removed in the CL.",
+      "parentUuid": "377ad5ea_b39d3fea",
       "range": {
         "startLine": 96,
         "startChar": 4,
