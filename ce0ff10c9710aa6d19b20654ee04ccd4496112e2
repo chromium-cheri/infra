@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2052b51a_548c39d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-07-07T07:15:20Z",
+      "side": 1,
+      "message": "All done, PTAL and feel free to auto-submit if it looks good. I tested this version again with Bazel on my Mac and it works well :D",
+      "revId": "ce0ff10c9710aa6d19b20654ee04ccd4496112e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
