@@ -16,6 +16,108 @@
       "message": "All done, PTAL and feel free to auto-submit if it looks good. I tested this version again with Bazel on my Mac and it works well :D",
       "revId": "ce0ff10c9710aa6d19b20654ee04ccd4496112e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f84aa52_2baee80b",
+        "filename": "go/src/infra/build/kajiya/actioncache/local.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-07T08:48:31Z",
+      "side": 1,
+      "message": "%02x\n?",
+      "revId": "ce0ff10c9710aa6d19b20654ee04ccd4496112e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75214a6d_d84b0779",
+        "filename": "go/src/infra/build/kajiya/blobstore/local.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-07T08:48:31Z",
+      "side": 1,
+      "message": "%02x ?",
+      "revId": "ce0ff10c9710aa6d19b20654ee04ccd4496112e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03489ccb_c105ddb7",
+        "filename": "go/src/infra/build/kajiya/blobstore/local.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-07T08:48:31Z",
+      "side": 1,
+      "message": "[]byte{} can be nil?",
+      "revId": "ce0ff10c9710aa6d19b20654ee04ccd4496112e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1a966c7_47e998ae",
+        "filename": "go/src/infra/build/kajiya/blobstore/local.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-07T08:48:31Z",
+      "side": 1,
+      "message": "better to include d (and digest.Empty) ?",
+      "revId": "ce0ff10c9710aa6d19b20654ee04ccd4496112e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70f9bd37_b1b3cefd",
+        "filename": "go/src/infra/build/kajiya/blobstore/local.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-07T08:48:31Z",
+      "side": 1,
+      "message": "when err !\u003d nil, may not be able to call Close?",
+      "revId": "ce0ff10c9710aa6d19b20654ee04ccd4496112e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b866f917_18e29b87",
+        "filename": "go/src/infra/build/kajiya/execution/local.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-07T08:48:31Z",
+      "side": 1,
+      "message": "use errors.As ?\nhttps://pkg.go.dev/errors",
+      "revId": "ce0ff10c9710aa6d19b20654ee04ccd4496112e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
