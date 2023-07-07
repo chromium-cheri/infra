@@ -159,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64db6bf8_454367ab",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1294186
+      },
+      "writtenOn": "2023-07-07T17:12:45Z",
+      "side": 1,
+      "message": "ACK, thanks!",
+      "parentUuid": "42727d87_71d7edf5",
+      "range": {
+        "startLine": 191,
+        "startChar": 1,
+        "endLine": 191,
+        "endChar": 93
+      },
+      "revId": "6269a693e8353f02450a10799caef0ed66f1fbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6261981_81d03ac4",
@@ -243,6 +267,30 @@
       "side": 1,
       "message": "right, they\u0027ll always get an INFO level tricium message listing all the histograms they removed in the CL. The list is also used on the server side to apply the global obsoletion messages to all histograms removed in the CL.",
       "parentUuid": "377ad5ea_b39d3fea",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 99
+      },
+      "revId": "6269a693e8353f02450a10799caef0ed66f1fbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "209bf1ab_b61fd96b",
+        "filename": "go/src/infra/tricium/functions/metrics/metrics_analyzer.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1294186
+      },
+      "writtenOn": "2023-07-07T17:12:45Z",
+      "side": 1,
+      "message": "What do you mean by the server side? Can server side access Tricium comments for a cl?\n\nAlso, as I mentioned previously that, I\u0027m a bit afraid these Tricium comments might have false negative or false positive. The safest way to determine what has been changed from a cl on the server side is to have the server expand all histograms before and after the cl.\n\nGiven that:\n1. This piece of information is already included in other comments\n2. This piece of information isn\u0027t going to help if the other comment were to have false negative.\n\nI think we can just remove it. (Maybe I\u0027m just not sure how the server side is going to use this message though.)",
+      "parentUuid": "8a4696d0_9cea24fb",
       "range": {
         "startLine": 96,
         "startChar": 4,
