@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50ccb5d2_9b140c19",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-07-07T17:18:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41c43e68_4b8e5d1a",
+      "revId": "7f43445e29db76a1e219b78ddf84460ad8ddfd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39eea2f8_1b6f9b82",
@@ -153,6 +171,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d52e3ea_6f274198",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-07-07T17:18:04Z",
+      "side": 1,
+      "message": "Created http://b/290367527\n\nAssigned to you Anu, but we can discuss Monday to see who has bandwidth",
+      "parentUuid": "43471118_11dbae65",
+      "revId": "7f43445e29db76a1e219b78ddf84460ad8ddfd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c6dcc42_9bb3b11c",
@@ -170,6 +206,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41321dc8_3943b991",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-07-07T17:18:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c6dcc42_9bb3b11c",
+      "revId": "7f43445e29db76a1e219b78ddf84460ad8ddfd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc191a14_94cff9d6",
@@ -183,6 +237,24 @@
       "writtenOn": "2023-07-06T14:11:27Z",
       "side": 1,
       "message": "this is referencing the MachineLSE bug- i would either make a general cleanup ticket to track, or refer to the DutState ticket that already exists",
+      "revId": "7f43445e29db76a1e219b78ddf84460ad8ddfd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a53116e8_42937f88",
+        "filename": "go/src/infra/unifiedfleet/app/model/state/dut_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-07-07T17:18:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc191a14_94cff9d6",
       "revId": "7f43445e29db76a1e219b78ddf84460ad8ddfd6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
