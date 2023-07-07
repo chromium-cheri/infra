@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fb8b4e3_a26168d0",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-07-07T21:27:17Z",
+      "side": 1,
+      "message": "I think you need to set a @Subdir otherwise this will end up in... well, actually, I have no idea what will happen with `cc/${os\u003dwindows}`.",
+      "range": {
+        "startLine": 380,
+        "startChar": 2,
+        "endLine": 380,
+        "endChar": 62
+      },
+      "revId": "42f527eaa33769afa7954111ff3f1ec100c9295e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6ef0b30_58781ebc",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-07-07T21:27:17Z",
+      "side": 1,
+      "message": "nit: we usually keep these step names lowercase (at least the first letter). same for \"Select XCode\" below.",
+      "range": {
+        "startLine": 428,
+        "startChar": 35,
+        "endLine": 428,
+        "endChar": 36
+      },
+      "revId": "42f527eaa33769afa7954111ff3f1ec100c9295e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df0d1757_696c9175",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-07-07T21:27:17Z",
+      "side": 1,
+      "message": "is user swarming a sudoer on the macs?",
+      "range": {
+        "startLine": 431,
+        "startChar": 43,
+        "endLine": 431,
+        "endChar": 47
+      },
+      "revId": "42f527eaa33769afa7954111ff3f1ec100c9295e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
