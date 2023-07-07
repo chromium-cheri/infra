@@ -38,7 +38,11 @@ func newFilterExecutor(ctr managers.ContainerManager, req *api.CTPFilter, contai
 			return nil, err
 		}
 	}
-	return &FilterExecutor{Ctr: ctr, binaryName: req.Container.Name, containerPath: req.Container.Digest}, nil
+
+	path := fmt.Sprintf("%s/%s/%s@%s", "us-docker.pkg.dev", "cros-registry/test-services", req.Container.Name, req.Container.Digest)
+	fmt.Printf("Container path: %s\n\n", path)
+
+	return &FilterExecutor{Ctr: ctr, binaryName: req.Container.Name, containerPath: path}, nil
 }
 
 func (ex *FilterExecutor) Execute(ctx context.Context, cmd string, resp *api.InternalTestplan) error {
@@ -96,11 +100,9 @@ func (ex *FilterExecutor) init() error {
 	}
 	ex.conn = conn
 
-	// Current question: How do we know how to make a connection to the client?
-	// Abstract client interface? Has to be...
-	// Below is an example of making a conn to TestFinder...
-	testClient := api.NewTestFinderServiceClient(conn)
-	if testClient == nil {
+	// TODO once skia rolls, move this over to api.NewGenericFilterServiceClient(conn)
+	filterClient := api.NewTestFinderServiceClient(conn)
+	if filterClient == nil {
 		return fmt.Errorf("testFinderServiceClient is nil")
 	}
 

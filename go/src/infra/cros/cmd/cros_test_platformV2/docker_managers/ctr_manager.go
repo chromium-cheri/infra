@@ -112,7 +112,7 @@ func (ex *CtrManager) StartManager(ctx context.Context, foo string) (err error) 
 	}
 
 	// Step 5. Auth
-	dockerKeyFileLocation := "TODO"
+	dockerKeyFileLocation := "/creds/service_accounts/skylab-drone.json"
 	_, err = ex.gcloudAuth(ctx, dockerKeyFileLocation)
 	if err != nil {
 		return errors.Annotate(err, "error during gcloud cmd: ").Err()
@@ -393,13 +393,14 @@ func (ex *CtrManager) gcloudAuth(
 	ctx context.Context,
 	dockerFileLocation string) (*testapi.LoginRegistryResponse, error) {
 	fmt.Println("Authing")
-	step, ctx := build.StartStep(ctx, fmt.Sprintf("CrosToolRunner: Auth Gcloud with user %s", Username))
+	fmt.Printf("CrosToolRunner: Auth Gcloud with user %s", Username)
 	var err error
-	defer func() { step.End(err) }()
+	fmt.Println("Authing2")
 
 	if ex.CtrClient == nil {
 		return nil, fmt.Errorf("Ctr client not found. Please start the server if not done already.")
 	}
+	fmt.Println("Authing3")
 
 	extension := testapi.LoginRegistryExtensions{}
 	if dockerFileLocation != "" {
@@ -407,17 +408,19 @@ func (ex *CtrManager) gcloudAuth(
 			GcloudAuthServiceAccountArgs: []string{"--key-file",
 				dockerFileLocation}}
 	}
+	fmt.Println("Authing4")
 
 	loginReq := testapi.LoginRegistryRequest{Username: Username, Password: Password, Registry: ImageRegistry, Extensions: &extension}
-	common.WriteProtoToStepLog(ctx, step, &loginReq, "LoginRegistryRequest")
+	fmt.Println("Authin5")
 
 	// Login
 	resp, err := ex.CtrClient.LoginRegistry(ctx, &loginReq, grpc.EmptyCallOption{})
 	if err != nil {
+		fmt.Printf("error in gcloud auth: %s", err)
 		return nil, errors.Annotate(err, "error in gcloud auth: ").Err()
 	}
+	fmt.Println("Authing6")
 
-	common.WriteProtoToStepLog(ctx, step, resp, "LoginRegistryResponse")
-	log.Printf("Successfully logged in!")
+	log.Printf("!Successfully logged in!")
 	return resp, nil
 }
