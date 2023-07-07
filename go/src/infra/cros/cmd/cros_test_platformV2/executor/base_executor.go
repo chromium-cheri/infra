@@ -6,14 +6,13 @@ package executor
 
 import (
 	"context"
-
-	"go.chromium.org/chromiumos/config/go/test/api"
+	"infra/cros/cmd/cros_test_platformV2/interfaces"
 )
 
 type Executor interface {
 
 	// Execute runs the exector
-	Execute(context.Context, string, *api.InternalTestplan) error
+	Execute(context.Context, string, *interfaces.InternalComm) error
 
 	// Response
 }

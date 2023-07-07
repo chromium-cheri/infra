@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"infra/cros/cmd/cros_test_platformV2/containers"
 	managers "infra/cros/cmd/cros_test_platformV2/docker_managers"
+	"infra/cros/cmd/cros_test_platformV2/interfaces"
 	"infra/cros/cmd/cros_test_runner/common"
 
 	buildapi "go.chromium.org/chromiumos/config/go/build/api"
@@ -26,6 +27,8 @@ type FilterExecutor struct {
 
 	binaryName    string
 	containerPath string
+
+	client testapi.GenericFilterServiceClient
 }
 
 func newFilterExecutor(ctr managers.ContainerManager, req *api.CTPFilter, containerMetadata map[string]*buildapi.ContainerImageInfo) (*FilterExecutor, error) {
@@ -38,11 +41,16 @@ func newFilterExecutor(ctr managers.ContainerManager, req *api.CTPFilter, contai
 			return nil, err
 		}
 	}
-	return &FilterExecutor{Ctr: ctr, binaryName: req.Container.Name, containerPath: req.Container.Digest}, nil
+
+	path := fmt.Sprintf("%s/%s/%s@%s", "us-docker.pkg.dev", "cros-registry/test-services", req.Container.Name, req.Container.Digest)
+	fmt.Printf("Container path: %s\n\n", path)
+
+	return &FilterExecutor{Ctr: ctr, binaryName: req.Container.Name, containerPath: path}, nil
 }
 
-func (ex *FilterExecutor) Execute(ctx context.Context, cmd string, resp *api.InternalTestplan) error {
+func (ex *FilterExecutor) Execute(ctx context.Context, cmd string, resp *interfaces.InternalComm) error {
 	if cmd == "run" {
+		ex.run(resp)
 		return nil // Call the (running) binary inside the executing container.
 	} else if cmd == "init" {
 		fmt.Println("FILTER INIT!")
@@ -54,8 +62,12 @@ func (ex *FilterExecutor) Execute(ctx context.Context, cmd string, resp *api.Int
 	}
 	return fmt.Errorf("invalid command given: %s\n", cmd)
 }
-func (ex *FilterExecutor) run() error {
-	// Call binary, put the resp in ex.resp = ...
+func (ex *FilterExecutor) run(req *interfaces.InternalComm) error {
+	resp, err := ex.client.Execute(context.Background(), req.Internal)
+	if err != nil {
+		return fmt.Errorf("err running filter: %s", err)
+	}
+	req.Internal = resp
 	return nil
 }
 
@@ -96,13 +108,11 @@ func (ex *FilterExecutor) init() error {
 	}
 	ex.conn = conn
 
-	// Current question: How do we know how to make a connection to the client?
-	// Abstract client interface? Has to be...
-	// Below is an example of making a conn to TestFinder...
-	testClient := api.NewTestFinderServiceClient(conn)
-	if testClient == nil {
-		return fmt.Errorf("testFinderServiceClient is nil")
+	filterClient := api.NewGenericFilterServiceClient(conn)
+	if filterClient == nil {
+		return fmt.Errorf("could not connect to GenericFilterClient: %s", err)
 	}
+	ex.client = filterClient
 
 	return nil
 
