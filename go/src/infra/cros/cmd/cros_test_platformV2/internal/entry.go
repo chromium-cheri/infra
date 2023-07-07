@@ -7,6 +7,7 @@ package internal
 import (
 	"context"
 
+	"infra/cros/cmd/cros_test_platformV2/interfaces"
 	parsers "infra/cros/cmd/cros_test_platformV2/tools"
 
 	"fmt"
@@ -22,16 +23,18 @@ func Execute(inputPath string, cloud bool) (*api.TestSuite, error) {
 	}
 	ctx := context.Background()
 
+	internalPlan := &interfaces.InternalComm{}
+
 	// Build Exectors. Right now do CTRv2 + Both filters.
 	// Note: the filter impls are currently nil.
 	executors, _ := buildExecutors(ctx, request, cloud)
 
 	InternalStruct := translateRequest(request)
-
+	internalPlan.Internal = InternalStruct
 	// Run the same commands for each
 	for _, executor := range executors {
 		// For CTR, init = start Server async. For services it will be pull/prep container/launch
-		err := executor.Execute(ctx, "init", InternalStruct)
+		err := executor.Execute(ctx, "init", internalPlan)
 		fmt.Println("Executing Executor Init.")
 		if err != nil {
 			fmt.Println("Error")
@@ -40,7 +43,7 @@ func Execute(inputPath string, cloud bool) (*api.TestSuite, error) {
 	// Run the same commands for each
 	for _, executor := range executors {
 		// Gcloud auth for CTR (kinda odd...). For services, it will be `call the service.`
-		err = executor.Execute(ctx, "run", InternalStruct)
+		err = executor.Execute(ctx, "run", internalPlan)
 		if err != nil {
 			fmt.Println("Error")
 		}
@@ -48,7 +51,7 @@ func Execute(inputPath string, cloud bool) (*api.TestSuite, error) {
 
 	// After all execs are run, stop them all. TODO, this probably needs to be a bit smarter defered.
 	for _, executor := range executors {
-		err := executor.Execute(ctx, "stop", InternalStruct)
+		err := executor.Execute(ctx, "stop", internalPlan)
 		if err != nil {
 			fmt.Println("Error")
 		}
