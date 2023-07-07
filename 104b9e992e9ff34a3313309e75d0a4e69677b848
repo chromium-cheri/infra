@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "801adb95_9c51739d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-07-07T00:05:25Z",
+      "side": 1,
+      "message": "Tested this again today (2023-07-06), still getting the same error when using result_adapter built at (a rebased version of) this CL:\n\n```\n$ cat pkg_test.go \npackage pkg\n\nimport \"testing\"\n\nfunc TestHello世(t *testing.T) {\n\tt.Log(\"...\")\n\tt.Run(\"界\", func(t *testing.T) { t.Log(\"...\") })\n}\n\n$ rdb stream -new -realm\u003d\u0027golang:try\u0027 -- /tmp/result_adapter_with_cl_4605518 go -- go test -json\n...\n[W2023-07-06T19:43:10.912679-04:00 69965 0 encoding.go:226] prpc: responding with InvalidArgument error (HTTP 400): test_id: does not match ^[[:print:]]{1,512}$\nRPC failed permanently: rpc error: code \u003d InvalidArgument desc \u003d test_id: does not match ^[[:print:]]{1,512}$ {\"host\":\"localhost:51808\", \"method\":\"ReportTestResults\", \"service\":\"luci.resultsink.v1.Sink\"}\nresult_adapter: rpc error: code \u003d InvalidArgument desc \u003d test_id: does not match ^[[:print:]]{1,512}$\n...\nrdb-stream: finalized invocation - https://luci-milo.appspot.com/ui/inv/u-dmitshur-2023-07-06-23-43-00-9bad8a7e3c8232fa\n```\n\n(It works without error when using result_adapter built without this CL, e.g., see https://luci-milo.appspot.com/ui/inv/u-dmitshur-2023-07-06-23-35-00-430ffd2cb25a47ba/test-results.)\n\n@mwarton@google.com Let me know if you\u0027re not able to reproduce or if you think the error is coming from something other than ResultDB as I understand it to be. Thanks.",
+      "revId": "104b9e992e9ff34a3313309e75d0a4e69677b848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f72a3ec2_25beaa3b",
         "filename": "go/src/infra/tools/result_adapter/go.go",
         "patchSetId": 1
@@ -38,6 +55,30 @@
       "side": 1,
       "message": "Should it be here, or one level up? e.g. whatever consumes the result of `id()` in result_adapter? Presumably we should normalize the same way regardless of test result source.",
       "parentUuid": "f72a3ec2_25beaa3b",
+      "range": {
+        "startLine": 171,
+        "startChar": 44,
+        "endLine": 171,
+        "endChar": 48
+      },
+      "revId": "104b9e992e9ff34a3313309e75d0a4e69677b848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "728e555d_cc60d317",
+        "filename": "go/src/infra/tools/result_adapter/go.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-07-07T00:05:25Z",
+      "side": 1,
+      "message": "Thanks for the suggestion.\n\nThe \u0027go test\u0027 command itself already rewrites sub-test names (e.g., spaces become underscores, non-printable runes get quoted, etc., see https://cs.opensource.google/go/go/+/master:src/testing/match.go;l\u003d284-286;drc\u003de4a2c38af5bdae12591004c3d35762d23da7a9bd) and tries to avoid basic cases of equal sub-test names by adding suffixes:\n\n```\n\u003d\u003d\u003d RUN   Test1\n\u003d\u003d\u003d RUN   Test1/A\n    prog_test.go:18: this was sub-test \"A\"\n\u003d\u003d\u003d RUN   Test1/A#01\n    prog_test.go:18: this was sub-test \"A\"\n```\n\nI took a quick look at whether anything in cmd/go stops sub-test names from looking identical visually but differing only in Unicode normalization, and that\u0027s not the case today:\n\n```\n\u003d\u003d\u003d RUN   Test2\n\u003d\u003d\u003d RUN   Test2/Å\n    prog_test.go:25: this was sub-test \"\\u00c5\"\n\u003d\u003d\u003d RUN   Test2/Å\n    prog_test.go:25: this was sub-test \"A\\u030a\"\n```\n\n(https://go.dev/play/p/xut7W4Cp4p_g)\n\nAt least for the purpose of the go command, maybe eventually it\u0027ll move in one of these possible directions:\n• begin to reject subtest names if norm.NFC.IsNormalString or norm.NFKC.IsNormalString or so reports false\n• begin to normalize and add suffixes to disambiguate\n• wait for proposal https://go.dev/issue/27896 and related ones (https://go.dev/issue/27896#issuecomment-425165070) to tackle this too\n• do nothing—i.e., outsource the ambiguity to human Go developers writing sub-test names\n\nSimilarly here, maybe result_adapter can do something, but maybe it\u0027s fine for it to just consider it out of scope and let the remote ResultDB call fail if there\u0027s unexpected normalization. Given how unlikely it is to happen, I\u0027m fine with this being a future bug.\n\nIn any case, I prefer to keep this CL as close as possible to a pure revert of crrev.com/c/4549680 and I\u0027ll consider this out of scope. Thanks again.",
+      "parentUuid": "31a4c942_786c69f2",
       "range": {
         "startLine": 171,
         "startChar": 44,
