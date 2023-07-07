@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd08e79d_c6e31e66",
+        "filename": "go/src/infra/build/kajiya/actioncache/local.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-07-07T09:23:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f84aa52_2baee80b",
+      "revId": "ce0ff10c9710aa6d19b20654ee04ccd4496112e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75214a6d_d84b0779",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-07-07T08:48:31Z",
       "side": 1,
       "message": "%02x ?",
+      "revId": "ce0ff10c9710aa6d19b20654ee04ccd4496112e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e324b05b_b5771cf2",
+        "filename": "go/src/infra/build/kajiya/blobstore/local.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-07-07T09:23:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75214a6d_d84b0779",
       "revId": "ce0ff10c9710aa6d19b20654ee04ccd4496112e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec7c4999_57909b07",
+        "filename": "go/src/infra/build/kajiya/blobstore/local.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-07-07T09:23:42Z",
+      "side": 1,
+      "message": "Ah, OK! I\u0027m still getting used to the type system, where a `[]byte` can be `nil` and then you can still use it as usual without having to initialize it.. :)",
+      "parentUuid": "03489ccb_c105ddb7",
+      "revId": "ce0ff10c9710aa6d19b20654ee04ccd4496112e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1a966c7_47e998ae",
@@ -82,6 +136,24 @@
       "writtenOn": "2023-07-07T08:48:31Z",
       "side": 1,
       "message": "better to include d (and digest.Empty) ?",
+      "revId": "ce0ff10c9710aa6d19b20654ee04ccd4496112e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8ebdb80_bb49e97e",
+        "filename": "go/src/infra/build/kajiya/blobstore/local.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-07-07T09:23:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1a966c7_47e998ae",
       "revId": "ce0ff10c9710aa6d19b20654ee04ccd4496112e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8754f582_5b05f8ef",
+        "filename": "go/src/infra/build/kajiya/blobstore/local.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-07-07T09:23:42Z",
+      "side": 1,
+      "message": "Oh, that\u0027s true. In that case it\u0027s fine not to call Close!",
+      "parentUuid": "70f9bd37_b1b3cefd",
+      "revId": "ce0ff10c9710aa6d19b20654ee04ccd4496112e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b866f917_18e29b87",
@@ -116,6 +206,24 @@
       "writtenOn": "2023-07-07T08:48:31Z",
       "side": 1,
       "message": "use errors.As ?\nhttps://pkg.go.dev/errors",
+      "revId": "ce0ff10c9710aa6d19b20654ee04ccd4496112e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9dd1a3b_e8e06b94",
+        "filename": "go/src/infra/build/kajiya/execution/local.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-07-07T09:23:42Z",
+      "side": 1,
+      "message": "Ah, nice. Thanks.",
+      "parentUuid": "b866f917_18e29b87",
       "revId": "ce0ff10c9710aa6d19b20654ee04ccd4496112e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
