@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82813e22_331cfba6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-07-07T00:29:25Z",
+      "side": 1,
+      "message": "I checked the unit test before and found out that my previous test has covered this case (https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/tools/result_adapter/cros_test_result_test.go;l\u003d206-233).\n\nActually this CL is more for the refactoring because my previous impl has already mapped the SKIP + expected correctly. That\u0027s why my previous unit test can cover this change.",
+      "parentUuid": "6bd5ca19_c8bf1976",
+      "revId": "2138a687511c115e4268aa271e0bcde9134b568e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f59a76c_d18f6008",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-07-06T21:17:46Z",
       "side": 1,
       "message": "nit: could omit the Testhaus mention if this is not meant for Testhaus only",
+      "revId": "2138a687511c115e4268aa271e0bcde9134b568e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ecc0825_4ce1d48a",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-07-07T00:29:25Z",
+      "side": 1,
+      "message": "The comment is useful here to help developers understand the mapping and this adapter is only used for Testhaus, so I think it\u0027s fine here.",
+      "parentUuid": "1f59a76c_d18f6008",
       "revId": "2138a687511c115e4268aa271e0bcde9134b568e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
