@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "697d0df9_b22699ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2023-07-07T23:05:36Z",
+      "side": 1,
+      "message": "LED TESTING:\n\nSuite Exemption Case:\nhttps://luci-milo.appspot.com/raw/build/logs.chromium.org/chromeos/led/juahurta_google.com/c10dd13bcfe8d62f3a19e5e30f9c7ac8a151473dc30cbc10d309c34e2133c985/+/build.proto?server\u003dchromeos-swarming.appspot.com\n\nPrivate Pool Case:\nhttps://luci-milo.appspot.com/raw/build/logs.chromium.org/chromeos/led/juahurta_google.com/7b37353150c0fd6af69ce9eb67d94ca3a9ad2f412c4b94492f682e56e3284efa/+/build.proto?server\u003dchromeos-swarming.appspot.com\n\n\u003cR117 Case:\nhttps://luci-milo.appspot.com/raw/build/logs.chromium.org/chromeos/led/juahurta_google.com/1211594d2de714dc1b13248454d0e4b99076a3b5e0b91a8a4d08101a3a51c44c/+/build.proto?server\u003dchromeos-swarming.appspot.com\n\n\"Control\" R117 Shared Pool Case:\nhttps://luci-milo.appspot.com/raw/build/logs.chromium.org/chromeos/led/juahurta_google.com/cd193bf365f4702b9234410f29de19924fbd39e0c26b1350d12746152a8f62f8/+/build.proto?server\u003dchromeos-swarming.appspot.com",
+      "revId": "ab231dacfce303164925489a552d7c78b04c9d12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
