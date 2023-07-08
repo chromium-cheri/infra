@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8ed01a1_09c6e002",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1294186
+      },
+      "writtenOn": "2023-07-08T01:46:29Z",
+      "side": 1,
+      "message": "LGTM % an optional comment, thanks! 😊",
+      "revId": "daa231ad4c70029c8713fa0a4a522eb750e7daf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc7043a5_d8ddcc7b",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1294186
+      },
+      "writtenOn": "2023-07-08T01:46:29Z",
+      "side": 1,
+      "message": "%optional: For all these messages, I\u0027d say we should check it to WARNING instead of ERROR. This is because it\u0027s known that there are some cases where the Tricium can\u0027t handle right now, e.g. histogram suffixes.",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 29
+      },
+      "revId": "daa231ad4c70029c8713fa0a4a522eb750e7daf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
