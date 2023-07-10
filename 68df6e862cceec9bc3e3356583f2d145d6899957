@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77cceb74_5f195d91",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-07-10T18:27:52Z",
+      "side": 1,
+      "message": "nit: missing docstring, should be private function",
+      "range": {
+        "startLine": 469,
+        "startChar": 5,
+        "endLine": 469,
+        "endChar": 30
+      },
+      "revId": "68df6e862cceec9bc3e3356583f2d145d6899957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "540f0485_17b2e330",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-07-10T18:27:52Z",
+      "side": 1,
+      "message": "nit: GetHostType()",
+      "range": {
+        "startLine": 481,
+        "startChar": 34,
+        "endLine": 481,
+        "endChar": 42
+      },
+      "revId": "68df6e862cceec9bc3e3356583f2d145d6899957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8da34f48_995a23a3",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-07-10T18:27:52Z",
+      "side": 1,
+      "message": "move this to common.constants",
+      "range": {
+        "startLine": 496,
+        "startChar": 27,
+        "endLine": 496,
+        "endChar": 53
+      },
+      "revId": "68df6e862cceec9bc3e3356583f2d145d6899957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
