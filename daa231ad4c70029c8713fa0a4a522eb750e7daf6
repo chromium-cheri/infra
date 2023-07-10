@@ -63,6 +63,30 @@
       },
       "revId": "daa231ad4c70029c8713fa0a4a522eb750e7daf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d86fa71e_0d190622",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1294186
+      },
+      "writtenOn": "2023-07-10T17:32:21Z",
+      "side": 1,
+      "message": "FWIW, Make sure you update the server side if it\u0027s needed.",
+      "parentUuid": "b38398ce_4686da82",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 29
+      },
+      "revId": "daa231ad4c70029c8713fa0a4a522eb750e7daf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
