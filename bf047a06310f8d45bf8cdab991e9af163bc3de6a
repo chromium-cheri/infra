@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c599c114_eb3a816c",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1034,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-10T03:14:11Z",
+      "side": 1,
+      "message": "no need to be hardlinked, but just use hardlink for faster copy.\n\nso,\n- siso will remove hardlink and creates a copy\n- ninja will do either\n  - noticed dest file is newer than src, do nothing\n  - noticed dest mtime doesn\u0027t match with one in .ninja_log, so run copy rule again\n    i.e. `ln -f ${in} ${out} 2\u003e/dev/null || (rm -rf ${out} \u0026\u0026 cp -af ${in} ${out})`",
+      "parentUuid": "79689ce2_d620af03",
+      "revId": "bf047a06310f8d45bf8cdab991e9af163bc3de6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "169b9081_26d77431",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-07-10T02:55:10Z",
       "side": 1,
       "message": "Is there any chance that `now` at L679 is different from others?",
+      "range": {
+        "startLine": 705,
+        "startChar": 18,
+        "endLine": 705,
+        "endChar": 29
+      },
+      "revId": "bf047a06310f8d45bf8cdab991e9af163bc3de6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a10b9c4_aeb0a682",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-10T03:14:11Z",
+      "side": 1,
+      "message": "when flush failed to set mtime to the file?",
+      "parentUuid": "169b9081_26d77431",
       "range": {
         "startLine": 705,
         "startChar": 18,
