@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b04e781d_57f67a97",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-07-10T22:35:01Z",
+      "side": 0,
+      "message": "I removed the field `hostname` as the host name is a built in field for all metrics, so we don\u0027t need to create our own one.",
+      "revId": "b0e0e71248b88d06e52755775286285db52b1e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
