@@ -9,6 +9,7 @@ import { act } from 'react-dom/test-utils';
 import { Button } from '@mui/material';
 import * as Resources from '../../api/resources';
 import { MetricsContext, MetricsContextProvider } from './MetricsContext';
+import { formatDate } from '../../utils/formatUtils';
 
 const TestingComponent = () => {
   const { api, params, tests, lastPage, isLoading } = useContext(MetricsContext);
@@ -31,48 +32,49 @@ const TestingComponent = () => {
       <div>{'variant-totalRuntime-' + tests[0]?.variants[0].metrics.get(Resources.MetricType.TOTAL_RUNTIME)}</div>
       <div>{'variant-avgCores-' + tests[0]?.variants[0].metrics.get(Resources.MetricType.AVG_CORES)}</div>
       <div>{'isLoading-' + isLoading}</div>
-      <Button data-testid='buttonPage' onClick={() => api.setPage(20)}>{'paramsPage-' + params.page}</Button>
-      <Button data-testid='buttonRowsPerPage' onClick={() => api.setRowsPerPage(20)}>{'paramsRowsPerPage-' + params.rowsPerPage}</Button>
-      <Button data-testid='buttonFilter' onClick={() => api.setFilter('newFilt')}>{'paramsFilt-' + params.filter}</Button>
-      <Button data-testid='buttonDate' onClick={() => api.setDate('newDate')}>{'paramsDate-' + params.date}</Button>
-      <Button data-testid='buttonPeriod' onClick={() => api.setPeriod(Resources.Period.WEEK)}>{'paramsPeriod-' + params.period}</Button>
-      <Button data-testid='buttonSort' onClick={() => api.setSort(Resources.SortType.SORT_NUM_RUNS)}>{'paramsSort-' + params.sort}</Button>
-      <Button data-testid='buttonAscending' onClick={() => api.setAscending(false)}>{'paramsAscending-' + params.ascending}</Button>
+      <Button data-testid='buttonPage' onClick={() => api.updatePage(20)}>{'paramsPage-' + params.page}</Button>
+      <Button data-testid='buttonRowsPerPage' onClick={() => api.updateRowsPerPage(20)}>{'paramsRowsPerPage-' + params.rowsPerPage}</Button>
+      <Button data-testid='buttonFilter' onClick={() => api.updateFilter('newFilt')}>{'paramsFilt-' + params.filter}</Button>
+      <Button data-testid='buttonDate' onClick={() => api.updateDate(new Date())}>{'paramsDate-' + params.date}</Button>
+      <Button data-testid='buttonPeriod' onClick={() => api.updatePeriod(Resources.Period.WEEK)}>{'paramsPeriod-' + params.period}</Button>
+      <Button data-testid='buttonSort' onClick={() => api.updateSort(Resources.SortType.SORT_NUM_RUNS)}>{'paramsSort-' + params.sort}</Button>
+      <Button data-testid='buttonAscending' onClick={() => api.updateAscending(false)}>{'paramsAscending-' + params.ascending}</Button>
     </>
   );
 };
 
-const mockMetricsWithData: Map<string, Resources.TestMetricsArray> =
-  new Map<string, Resources.TestMetricsArray>(
-      Object.entries(
-          {
-            '2012-01-02': {
-              'data': [
-                {
-                  metricType: 'NUM_RUNS' as Resources.MetricType,
-                  metricValue: 2,
-                },
-                {
-                  metricType: 'NUM_FAILURES' as Resources.MetricType,
-                  metricValue: 3,
-                },
-                {
-                  metricType: 'AVG_RUNTIME' as Resources.MetricType,
-                  metricValue: 4,
-                },
-                {
-                  metricType: 'TOTAL_RUNTIME' as Resources.MetricType,
-                  metricValue: 5,
-                },
-                {
-                  metricType: 'AVG_CORES' as Resources.MetricType,
-                  metricValue: 6,
-                },
-              ],
-            },
-          },
-      ),
-  );
+const milisecondsPerDay = 86400000;
+
+function createMockMetrics(): Map<string, Resources.TestMetricsArray> {
+  const mockMetric = new Map<string, Resources.TestMetricsArray>();
+  for (let x = 4; x >= 0; x --) {
+    mockMetric.set(formatDate(new Date(Date.now() - (milisecondsPerDay * x))), {
+      'data': [
+        {
+          metricType: 'NUM_RUNS' as Resources.MetricType,
+          metricValue: 2,
+        },
+        {
+          metricType: 'NUM_FAILURES' as Resources.MetricType,
+          metricValue: 3,
+        },
+        {
+          metricType: 'AVG_RUNTIME' as Resources.MetricType,
+          metricValue: 4,
+        },
+        {
+          metricType: 'TOTAL_RUNTIME' as Resources.MetricType,
+          metricValue: 5,
+        },
+        {
+          metricType: 'AVG_CORES' as Resources.MetricType,
+          metricValue: 6,
+        },
+      ],
+    })
+  }
+  return mockMetric;
+}
 
 describe('<MetricsContext />', () => {
   it('populate tests/lastPage correctly', async () => {
@@ -82,12 +84,12 @@ describe('<MetricsContext />', () => {
           testId: '12',
           testName: 'A',
           fileName: 'A',
-          metrics: mockMetricsWithData,
+          metrics: createMockMetrics(),
           variants: [
             {
               suite: 'suite',
               builder: 'builder',
-              metrics: mockMetricsWithData,
+              metrics: createMockMetrics(),
             },
           ],
         },
@@ -100,6 +102,10 @@ describe('<MetricsContext />', () => {
             <TestingComponent/>
           </MetricsContextProvider>,
       );
+    });
+    // removed mount loading, so to trigger initial load, we need to update something
+    await act(async () => {
+      fireEvent.click(screen.getByTestId('buttonRowsPerPage'));
     });
     expect(screen.getByText('id-12')).toBeInTheDocument();
     expect(screen.getByText('testName-A')).toBeInTheDocument();
@@ -126,12 +132,12 @@ describe('<MetricsContext />', () => {
           testId: '12',
           testName: 'A',
           fileName: 'A',
-          metrics: mockMetricsWithData,
+          metrics: createMockMetrics(),
           variants: [
             {
               suite: 'suite',
               builder: 'builder',
-              metrics: mockMetricsWithData,
+              metrics: createMockMetrics(),
             },
           ],
         },
@@ -146,13 +152,13 @@ describe('<MetricsContext />', () => {
       );
     });
     await act(async () => {
-      fireEvent.click(screen.getByTestId('buttonPage'));
       fireEvent.click(screen.getByTestId('buttonRowsPerPage'));
       fireEvent.click(screen.getByTestId('buttonFilter'));
       fireEvent.click(screen.getByTestId('buttonDate'));
       fireEvent.click(screen.getByTestId('buttonPeriod'));
       fireEvent.click(screen.getByTestId('buttonSort'));
       fireEvent.click(screen.getByTestId('buttonAscending'));
+      fireEvent.click(screen.getByTestId('buttonPage'));
     });
     expect(screen.getByText('paramsPage-20')).toBeInTheDocument();
     expect(screen.getByText('paramsRowsPerPage-20')).toBeInTheDocument();
