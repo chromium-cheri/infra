@@ -14,7 +14,9 @@ import (
 	"go.chromium.org/luci/gae/service/datastore"
 
 	chromeosLab "infra/unifiedfleet/api/v1/models/chromeos/lab"
+	"infra/unifiedfleet/app/config"
 	ufsds "infra/unifiedfleet/app/model/datastore"
+	"infra/unifiedfleet/app/util"
 )
 
 func mockDutState(id string) *chromeosLab.DutState {
@@ -22,6 +24,15 @@ func mockDutState(id string) *chromeosLab.DutState {
 		Id:       &chromeosLab.ChromeOSDeviceID{Value: id},
 		Hostname: fmt.Sprintf("hostname-%s", id),
 		Servo:    chromeosLab.PeripheralState_NOT_CONNECTED,
+	}
+}
+
+func mockDutStateWithRealm(id string, realm string) *chromeosLab.DutState {
+	return &chromeosLab.DutState{
+		Id:       &chromeosLab.ChromeOSDeviceID{Value: id},
+		Hostname: fmt.Sprintf("hostname-%s", id),
+		Servo:    chromeosLab.PeripheralState_NOT_CONNECTED,
+		Realm:    realm,
 	}
 }
 
@@ -95,4 +106,87 @@ func TestDeleteDutState(t *testing.T) {
 			So(resp.Failed(), ShouldHaveLength, 1)
 		})
 	})
+}
+
+func TesteGetDutStateACL(t *testing.T) {
+	t.Parallel()
+	// manually turn on config
+	alwaysUseACLConfig := config.Config{
+		ExperimentalAPI: &config.ExperimentalAPI{
+			GetDutStateACL: 99,
+		},
+	}
+
+	ctx := gaetesting.TestingContextWithAppID("go-test")
+	ctx = config.Use(ctx, &alwaysUseACLConfig)
+
+	dutState1 := mockDutStateWithRealm("dut-state-1", util.BrowserLabAdminRealm)
+	UpdateDutState(ctx, dutState1)
+
+	dutState2 := mockDutStateWithRealm("dut-state-2", util.SatLabInternalUserRealm)
+	UpdateDutState(ctx, dutState2)
+	
+	Convey("GetDutStateACL", t, func()){
+		Convey("GetDutStateACL - no user", func()) {
+			resp, err := GetDutStateACL(ctx, "dut-state-1")
+			So(err, ShouldNotBeNil)
+			So(err, ShouldErrLike, "Internal")
+			So(resp, ShouldBeNil)
+		}
+		Convey("GetMachineLSEACL - no perms", func() {
+			userCtx := mockUser(ctx, "nombre@chromium.org")
+			resp, err := GetDutStateACL(userCtx, "dut-state-1")
+			So(err, ShouldNotBeNil)
+			So(err, ShouldErrLike, "PermissionDenied")
+			So(resp, ShouldBeNil)
+		}
+		Convey("GetMachineLSEACL - missing perms", func() {
+			userCtx := mockUser(ctx, "nombre@chromium.org")
+			mockRealmPerms(userCtx, util.BrowserLabAdminRealm, util.RegistrationsList)
+			mockRealmPerms(userCtx, util.BrowserLabAdminRealm, util.RegistrationsGet)
+			mockRealmPerms(userCtx, util.BrowserLabAdminRealm, util.RegistrationsDelete)
+			mockRealmPerms(userCtx, util.BrowserLabAdminRealm, util.RegistrationsCreate)
+			mockRealmPerms(userCtx, util.BrowserLabAdminRealm, util.InventoriesList)
+			mockRealmPerms(userCtx, util.BrowserLabAdminRealm, util.InventoriesDelete)
+			mockRealmPerms(userCtx, util.BrowserLabAdminRealm, util.InventoriesCreate)
+			resp, err := GetDutStateACL(userCtx, "dut-state-1")
+			So(err, ShouldNotBeNil)
+			So(err, ShouldErrLike, "PermissionDenied")
+			So(resp, ShouldBeNil)
+		}
+		Convey("GetMachineLSEACL - missing realms", func() {
+			userCtx := mockUser(ctx, "nombre@chromium.org")
+			mockRealmPerms(userCtx, util.AtlLabAdminRealm, util.InventoriesGet)
+			mockRealmPerms(userCtx, util.AtlLabChromiumAdminRealm, util.InventoriesGet)
+			mockRealmPerms(userCtx, util.AcsLabAdminRealm, util.InventoriesGet)
+			mockRealmPerms(userCtx, util.AtlLabAdminRealm, util.InventoriesGet)
+			mockRealmPerms(userCtx, util.SatLabInternalUserRealm, util.InventoriesGet)
+			resp, err := GetDutStateACL(userCtx, "dut-state-1")
+			So(err, ShouldNotBeNil)
+			So(err, ShouldErrLike, "PermissionDenied")
+			So(resp, ShouldBeNil)
+			// 2nd dut-state of different realm
+			user2Ctx := mokcUser(ctx, "name@chromium.org")
+			mockRealmPerms(user2Ctx, util.BrowserLabAdminRealm, util.InventoriesGet)
+			resp, err = GetDutStateACL(user2Ctx, "dut-state-2")
+			So(err, ShouldNotBeNil)
+			So(err, ShouldErrLike, "PermissionDenied")
+			So(resp, ShouldBeNil)
+		}
+		Convey("GetMachineLSEACL - happy path", func() {
+			userCtx := mockUser(ctx, "nombre@chromium.org")
+			mockRealmPerms(userCtx, util.BrowserLabAdminRealm, util.InventoriesGet)
+			resp, err := GetDutStateACL(userCtx, "dut-state-1")
+			So(err, ShouldBeNil)
+			So(resp, ShouldNotBeNil)
+			So(resp, ShouldResembleProto, machineLSE1)
+			// 2nd dut-state of different realm
+			user2Ctx := mokcUser(ctx, "name@chromium.org")
+			mockRealmPerms(user2Ctx, util.SatLabInternalUserRealm, util.InventoriesGet)
+			resp, err := GetDutStateACL(userCtx, "dut-state-2")
+			So(err, ShouldBeNil)
+			So(resp, ShouldNotBeNil)
+			So(resp, ShouldResembleProto, machineLSE1)
+		}
+	}
 }
