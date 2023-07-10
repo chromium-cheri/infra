@@ -34,6 +34,24 @@
       "parentUuid": "c8759b21_1cf6fef5",
       "revId": "56553f09a831dc8e76144f1e820c27f0adaa0ff7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40f30917_27b03b94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1504745
+      },
+      "writtenOn": "2023-07-10T23:16:15Z",
+      "side": 1,
+      "message": "...the CI on call review.\n\nGerrit errored out with a 404 when typing that--very weird that it submitted that?",
+      "parentUuid": "621db5d8_df8f402f",
+      "revId": "56553f09a831dc8e76144f1e820c27f0adaa0ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
