@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9c5d1bc_89ba3270",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2023-07-10T21:57:15Z",
+      "side": 1,
+      "message": "LED TESTING\n\nExemption Test:\nhttps://luci-milo.appspot.com/raw/build/logs.chromium.org/chromeos/led/juahurta_google.com/a3965b9d1b0f52e9c7899295db187632b9ebaf28eb935d966259beb9a743882e/+/build.proto?server\u003dchromeos-swarming.appspot.com\n\nPassed: http://screen/5Z8A5pUkhC3Gurz\n\nPrivate Pool Test:\nhttps://luci-milo.appspot.com/raw/build/logs.chromium.org/chromeos/led/juahurta_google.com/f2b8e0648b5cbe5fdb04ad900387137bc007aa3703aab1285b77d4760781b859/+/build.proto?server\u003dchromeos-swarming.appspot.com\n\nPassed: http://screen/3MV3VeWno8ovhwM\n\nMilestone \u003c117 Test:\nhttps://luci-milo.appspot.com/raw/build/logs.chromium.org/chromeos/led/juahurta_google.com/859b315b66643f3c42e8e3424801694a6c70d6a8ed70e22359f4dab17fce4b29/+/build.proto?server\u003dchromeos-swarming.appspot.com\n\npassed: http://screen/4erMnffubsW7FZv\n\n\"Control\" Test(R117 \u0026 in Shared Pool):\nhttps://luci-milo.appspot.com/raw/build/logs.chromium.org/chromeos/led/juahurta_google.com/e2e001ca56e8dda098e35fdb7da6960712c0cba62ccf5b0e8e309184e7248cee/+/build.proto?server\u003dchromeos-swarming.appspot.com\n\nPassed: http://screen/86jaSt8W44RST6a",
+      "revId": "11d079b73c4dbc2f985a554e15e8c9af0527727b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
