@@ -82,6 +82,7 @@ DISABLED_PROJECTS = [
 # List of third_party direcories.
 THIRD_PARTY_DIRS = [
   'appengine/third_party',
+  'go/src/vendor',
 ]
 
 # List of directories to jshint.
