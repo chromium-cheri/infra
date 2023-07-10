@@ -390,7 +390,7 @@ ORDER BY ` + sortMetric + ` ` + sortDirection
 	q.Parameters = []bigquery.QueryParameter{
 		{Name: "dates", Value: dates},
 		{Name: "component", Value: req.Component},
-		{Name: "parent", Value: req.ParentId},
+		{Name: "parent", Value: req.ParentIds[0]},
 		{Name: "string_filter", Value: string_filter},
 	}
 
