@@ -87,6 +87,30 @@
       },
       "revId": "daa231ad4c70029c8713fa0a4a522eb750e7daf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91cf9db5_8ae1113d",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1554177
+      },
+      "writtenOn": "2023-07-10T17:54:45Z",
+      "side": 1,
+      "message": "thanks for the reminder :) I think no server side change is needed here.",
+      "parentUuid": "d86fa71e_0d190622",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 29
+      },
+      "revId": "daa231ad4c70029c8713fa0a4a522eb750e7daf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
