@@ -33,6 +33,24 @@ codec_map = {
 }
 
 
+codecs_guess = [
+    'utf-8', 'utf-16', 'utf-16-be', 'utf-16-le', 'utf32', 'utf-32-be',
+    'utf-32-le'
+]
+
+
+class BytesEncoder(json.JSONEncoder):
+
+  def default(self, obj):
+    if isinstance(obj, bytes):
+      for guess in codecs_guess:
+        try:
+          return obj.decode(guess)
+        except UnicodeDecodeError:
+          pass
+    return json.JSONEncoder.default(self, obj)
+
+
 def main(argv):
   """Runs the given powershell command and writes all the logs to stdout """
   # Ensure we are running on windows. Until MS releases powershell for other
@@ -70,7 +88,7 @@ def main(argv):
   iput = parser.parse_args(argv[1:])
   logs = exec_ps(
       iput.command, iput.logs, args=iput.args, ret_codes=iput.ret_codes)
-  print(json.dumps(logs))
+  print(json.dumps(logs, cls=BytesEncoder))
 
 
 def ensure_logs(logs):
