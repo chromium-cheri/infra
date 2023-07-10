@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfa886e2_06bbb468",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/modem.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-07-10T22:06:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "376bbc75_161cc6ed",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 10
+      },
+      "revId": "06dbfdf363b4f596928f150066116a0399254e54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "733aadff_d846da2a",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae6e70e0_09e45a24",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/modem.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-07-10T22:06:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "733aadff_d846da2a",
+      "revId": "06dbfdf363b4f596928f150066116a0399254e54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43479cf3_744a243d",
@@ -54,6 +96,24 @@
       "writtenOn": "2023-07-02T18:34:53Z",
       "side": 1,
       "message": "please collect required data during the time of the action as timeout will cancel context and any execution by ssh won\u0027t work.",
+      "revId": "06dbfdf363b4f596928f150066116a0399254e54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "135cdfbd_328801d3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-07-10T22:06:01Z",
+      "side": 1,
+      "message": "Reduced the context deadline to make sure there is always time at the end for the deferred statement.",
+      "parentUuid": "43479cf3_744a243d",
       "revId": "06dbfdf363b4f596928f150066116a0399254e54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
