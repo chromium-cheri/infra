@@ -226,6 +226,25 @@ func (hfs *HashFS) Stat(ctx context.Context, root, fname string) (FileInfo, erro
 	return FileInfo{root: root, fname: fname, e: e}, nil
 }
 
+// IsUpToDate returns true if root/fname has the same state with local disk.
+func (hfs *HashFS) IsUpToDate(ctx context.Context, root, fname string) bool {
+	hfi, err := hfs.Stat(ctx, root, fname)
+	if err != nil {
+		return false
+	}
+	fi, err := os.Lstat(filepath.Join(root, fname))
+	if err != nil {
+		return false
+	}
+	if hfi.Mode()&fs.ModeType != fi.Mode()&fs.ModeType {
+		return false
+	}
+	if (hfi.Mode()&0111 != 0) != (fi.Mode()&0111 != 0) {
+		return false
+	}
+	return hfi.ModTime().Equal(fi.ModTime())
+}
+
 // ReadDir returns directory entries of root/name.
 func (hfs *HashFS) ReadDir(ctx context.Context, root, name string) (dents []DirEntry, err error) {
 	ctx, span := trace.NewSpan(ctx, "read-dir")

@@ -47,10 +47,18 @@ func (b *Builder) checkUpToDate(ctx context.Context, step *Step) bool {
 		return false
 	}
 	if inmtime.After(outmtime) {
-		clog.Infof(ctx, "need: in:%s > out:%s %s: in:%s out:%s", lastIn, out0, inmtime.Sub(outmtime), inmtime, outmtime)
-		span.SetAttr("run-reason", "dirty")
-		fmt.Fprintf(b.explainWriter, "output %s older than most recent input %s: out:%s in:+%s\n", outname, lastInName, outmtime.Format(time.RFC3339), inmtime.Sub(outmtime))
-		return false
+		if step.cmd.Restat && outputIsUpToDate(ctx, b, step.cmd) {
+			// when restat=1, step command may not update mtime
+			// of outputs.
+			// we can consider output is clean if mtime is matched
+			// with recorded one.
+			clog.Infof(ctx, "restat: all output clean")
+		} else {
+			clog.Infof(ctx, "need: in:%s > out:%s %s: in:%s out:%s", lastIn, out0, inmtime.Sub(outmtime), inmtime, outmtime)
+			span.SetAttr("run-reason", "dirty")
+			fmt.Fprintf(b.explainWriter, "output %s older than most recent input %s: out:%s in:+%s\n", outname, lastInName, outmtime.Format(time.RFC3339), inmtime.Sub(outmtime))
+			return false
+		}
 	}
 	if !generator && !bytes.Equal(cmdhash, step.cmd.CmdHash) {
 		clog.Infof(ctx, "need: cmdhash differ %q -> %q", hex.EncodeToString(cmdhash), hex.EncodeToString(step.cmd.CmdHash))
@@ -118,6 +126,15 @@ func outputMtime(ctx context.Context, b *Builder, cmd *execute.Cmd) (string, tim
 		outmtime = time.Time{}
 	}
 	return out0, outmtime, outcmdhash
+}
+
+func outputIsUpToDate(ctx context.Context, b *Builder, cmd *execute.Cmd) bool {
+	for _, out := range cmd.Outputs {
+		if !b.hashFS.IsUpToDate(ctx, b.path.ExecRoot, out) {
+			return false
+		}
+	}
+	return true
 }
 
 // inputMtime returns the last modified input and its modified timestamp.
