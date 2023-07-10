@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c62157b4_045280a1",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/request_task_set.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2023-07-10T20:08:52Z",
+      "side": 1,
+      "message": "Done. I forgot to remove those from testing. Ive added a new error for better visibility if an error comes up.",
+      "parentUuid": "85f748ae_da9fcafc",
+      "range": {
+        "startLine": 156,
+        "startChar": 9,
+        "endLine": 156,
+        "endChar": 11
+      },
+      "revId": "886b6900ced145843481b225b4caac0373ca2b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9cda1329_762a7527",
@@ -38,6 +62,30 @@
       "side": 1,
       "message": "\u003e S1009: should omit nil check; len() for []string is defined as zero\n\nPlease fix.",
       "parentUuid": "852d7e3e_ba9b460d",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 0
+      },
+      "revId": "886b6900ced145843481b225b4caac0373ca2b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "445e71fa_cc6dcf22",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/request_task_set.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2023-07-10T20:08:52Z",
+      "side": 1,
+      "message": "Got tripped up with the `FindStringSubmatch()` docs. it said it returns a nil value which made me put that in cause len(nil) is an err. it returns []string{}. fixed.",
+      "parentUuid": "9cda1329_762a7527",
       "range": {
         "startLine": 164,
         "startChar": 0,
@@ -71,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51e7fe31_163520a8",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/suite_limits.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2023-07-10T20:08:52Z",
+      "side": 1,
+      "message": "Yeah the goal is that if a pool value isn\u0027t found then assume it\u0027s in the shared pool.  The err comes from a function added in this change. Given the loose nature of tests requests i figured it\u0027s unlikely that a test would come in with no pool but wasn\u0027t confident that it was impossible.",
+      "parentUuid": "bc2fcb15_6c278a20",
+      "range": {
+        "startLine": 202,
+        "startChar": 5,
+        "endLine": 202,
+        "endChar": 14
+      },
+      "revId": "886b6900ced145843481b225b4caac0373ca2b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd3002ef_bd8a3466",
@@ -84,6 +156,30 @@
       "writtenOn": "2023-07-10T19:01:05Z",
       "side": 1,
       "message": "nit: make a unit-testable helper func e.g. `isQuotaPool(pool string) bool`\n\n(ok I know this code doesn\u0027t really have unit tests but it would help break up the logic and shorten the function)",
+      "range": {
+        "startLine": 203,
+        "startChar": 5,
+        "endLine": 203,
+        "endChar": 121
+      },
+      "revId": "886b6900ced145843481b225b4caac0373ca2b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d189cb11_dbc16f18",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/suite_limits.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2023-07-10T20:08:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd3002ef_bd8a3466",
       "range": {
         "startLine": 203,
         "startChar": 5,
