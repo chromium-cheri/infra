@@ -16,6 +16,24 @@
       "message": "Why are there gitlinks in the commit? Are they necessary to uprev a package?",
       "revId": "ad13a5dad000061d12b02563530aa7a0b70790b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c9298da_745ecb9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2023-07-10T18:46:42Z",
+      "side": 1,
+      "message": "Worked with some LUCI folk and we think they have been a quick disconnect between my local superproject and the main branch. Should be all resolved now.",
+      "parentUuid": "f9015bfd_60295de9",
+      "revId": "ad13a5dad000061d12b02563530aa7a0b70790b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
