@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79689ce2_d620af03",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1034,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-07-10T02:55:10Z",
+      "side": 1,
+      "message": "What happens after removing a hardlink and the bot switches back to Ninja build?",
+      "revId": "bf047a06310f8d45bf8cdab991e9af163bc3de6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "169b9081_26d77431",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-07-10T02:55:10Z",
+      "side": 1,
+      "message": "Is there any chance that `now` at L679 is different from others?",
+      "range": {
+        "startLine": 705,
+        "startChar": 18,
+        "endLine": 705,
+        "endChar": 29
+      },
+      "revId": "bf047a06310f8d45bf8cdab991e9af163bc3de6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
