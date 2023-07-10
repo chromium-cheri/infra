@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "339bc57b_63366382",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1034,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-07-10T03:17:41Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "c599c114_eb3a816c",
+      "revId": "bf047a06310f8d45bf8cdab991e9af163bc3de6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "169b9081_26d77431",
