@@ -1,0 +1,760 @@
+{
+  "testSuites": [
+    {
+      "name": ",",
+      "testCasesMetadata": {
+        "values": [
+          {
+            "testCase": {
+              "id": {
+                "value": "tauto.tast.wificell-perf-stable"
+              },
+              "name": "tast.wificell-perf-stable",
+              "tags": [
+                {
+                  "value": "suite:wifi_perf"
+                }
+              ]
+            },
+            "testCaseExec": {
+              "testHarness": {
+                "tauto": {}
+              }
+            },
+            "testCaseInfo": {
+              "owners": [
+                {
+                  "email": "tauto-core@google.com"
+                }
+              ],
+              "bugComponent": {
+                "value": "b:1034523"
+              },
+              "criteria": {
+                "value": "Tauto wrapper for specified tast tests"
+              }
+            }
+          },
+          {
+            "testCase": {
+              "id": {
+                "value": "tauto.tast.category-kernel"
+              },
+              "name": "tast.category-kernel",
+              "tags": [
+                {
+                  "value": "suite:bvt-tast-cq-kernel"
+                },
+                {
+                  "value": "suite:bvt-tast-cq-cft-kernel"
+                }
+              ],
+              "dependencies": [
+                {
+                  "value": "servo_state:WORKING"
+                }
+              ]
+            },
+            "testCaseExec": {
+              "testHarness": {
+                "tauto": {}
+              }
+            },
+            "testCaseInfo": {
+              "owners": [
+                {
+                  "email": "tauto-core@google.com"
+                }
+              ],
+              "bugComponent": {
+                "value": "b:1034523"
+              },
+              "criteria": {
+                "value": "Tauto wrapper for specified tast tests"
+              }
+            }
+          },
+          {
+            "testCase": {
+              "id": {
+                "value": "tauto.network_WiFi_Perf.vht80"
+              },
+              "name": "network_WiFi_Perf.vht80",
+              "tags": [
+                {
+                  "value": "suite:wifi_perf"
+                },
+                {
+                  "value": "suite:wifi_perf_openwrt"
+                }
+              ],
+              "dependencies": [
+                {
+                  "value": "wificell"
+                }
+              ]
+            },
+            "testCaseExec": {
+              "testHarness": {
+                "tauto": {}
+              }
+            },
+            "testCaseInfo": {
+              "owners": [
+                {
+                  "email": "chromeos-wifi-champs@google.com"
+                }
+              ],
+              "requirements": [
+                {
+                  "value": "wifi-proc-0009-v01"
+                },
+                {
+                  "value": "wifi-proc-0012-v01"
+                },
+                {
+                  "value": "wifi-proc-0013-v01"
+                },
+                {
+                  "value": "wifi-proc-0016-v01"
+                },
+                {
+                  "value": "wifi-proc-0020-v01"
+                },
+                {
+                  "value": "wifi-proc-0009-v01"
+                },
+                {
+                  "value": "wifi-proc-0012-v01"
+                },
+                {
+                  "value": "wifi-proc-0013-v01"
+                },
+                {
+                  "value": "wifi-proc-0016-v01"
+                },
+                {
+                  "value": "wifi-proc-0020-v01"
+                }
+              ],
+              "bugComponent": {
+                "value": "b:893827"
+              },
+              "criteria": {
+                "value": "Measure and verify the maximal receiving and transmitting throughput on a DUT"
+              },
+              "hwAgnostic": {}
+            }
+          },
+          {
+            "testCase": {
+              "id": {
+                "value": "tauto.network_WiFi_Perf.ht20"
+              },
+              "name": "network_WiFi_Perf.ht20",
+              "tags": [
+                {
+                  "value": "suite:wifi_perf"
+                },
+                {
+                  "value": "suite:wifi_perf_openwrt"
+                }
+              ],
+              "dependencies": [
+                {
+                  "value": "wificell"
+                }
+              ]
+            },
+            "testCaseExec": {
+              "testHarness": {
+                "tauto": {}
+              }
+            },
+            "testCaseInfo": {
+              "owners": [
+                {
+                  "email": "chromeos-wifi-champs@google.com"
+                }
+              ],
+              "requirements": [
+                {
+                  "value": "wifi-proc-0009-v01"
+                },
+                {
+                  "value": "wifi-proc-0012-v01"
+                },
+                {
+                  "value": "wifi-proc-0013-v01"
+                },
+                {
+                  "value": "wifi-proc-0016-v01"
+                },
+                {
+                  "value": "wifi-proc-0020-v01"
+                }
+              ],
+              "bugComponent": {
+                "value": "b:893827"
+              },
+              "criteria": {
+                "value": "Measure and verify the maximal receiving and transmitting throughput on a DUT"
+              },
+              "hwAgnostic": {}
+            }
+          },
+          {
+            "testCase": {
+              "id": {
+                "value": "tauto.network_WiFi_Perf.vht40_aes"
+              },
+              "name": "network_WiFi_Perf.vht40_aes",
+              "tags": [
+                {
+                  "value": "suite:wifi_perf"
+                },
+                {
+                  "value": "suite:wifi_perf_openwrt"
+                }
+              ],
+              "dependencies": [
+                {
+                  "value": "wificell"
+                }
+              ]
+            },
+            "testCaseExec": {
+              "testHarness": {
+                "tauto": {}
+              }
+            },
+            "testCaseInfo": {
+              "owners": [
+                {
+                  "email": "chromeos-wifi-champs@google.com"
+                }
+              ],
+              "requirements": [
+                {
+                  "value": "wifi-tput-0013-v01"
+                },
+                {
+                  "value": "wifi-tput-0014-v01"
+                },
+                {
+                  "value": "wifi-tput-0015-v01"
+                },
+                {
+                  "value": "wifi-tput-0042-v01"
+                },
+                {
+                  "value": "wifi-tput-0043-v01"
+                },
+                {
+                  "value": "wifi-tput-0044-v01"
+                },
+                {
+                  "value": "wifi-proc-0009-v01"
+                },
+                {
+                  "value": "wifi-proc-0012-v01"
+                },
+                {
+                  "value": "wifi-proc-0013-v01"
+                },
+                {
+                  "value": "wifi-proc-0016-v01"
+                },
+                {
+                  "value": "wifi-proc-0020-v01"
+                }
+              ],
+              "bugComponent": {
+                "value": "b:893827"
+              },
+              "criteria": {
+                "value": "Measure and verify the maximal receiving and transmitting throughput on a DUT"
+              },
+              "hwAgnostic": {}
+            }
+          },
+          {
+            "testCase": {
+              "id": {
+                "value": "tauto.network_WiFi_Perf.vht20_aes"
+              },
+              "name": "network_WiFi_Perf.vht20_aes",
+              "tags": [
+                {
+                  "value": "suite:wifi_perf"
+                },
+                {
+                  "value": "suite:wifi_perf_openwrt"
+                }
+              ],
+              "dependencies": [
+                {
+                  "value": "wificell"
+                }
+              ]
+            },
+            "testCaseExec": {
+              "testHarness": {
+                "tauto": {}
+              }
+            },
+            "testCaseInfo": {
+              "owners": [
+                {
+                  "email": "chromeos-wifi-champs@google.com"
+                }
+              ],
+              "requirements": [
+                {
+                  "value": "wifi-tput-0010-v01"
+                },
+                {
+                  "value": "wifi-tput-0011-v01"
+                },
+                {
+                  "value": "wifi-tput-0012-v01"
+                },
+                {
+                  "value": "wifi-tput-0039-v01"
+                },
+                {
+                  "value": "wifi-tput-0040-v01"
+                },
+                {
+                  "value": "wifi-tput-0041-v01"
+                },
+                {
+                  "value": "wifi-proc-0009-v01"
+                },
+                {
+                  "value": "wifi-proc-0012-v01"
+                },
+                {
+                  "value": "wifi-proc-0013-v01"
+                },
+                {
+                  "value": "wifi-proc-0016-v01"
+                },
+                {
+                  "value": "wifi-proc-0020-v01"
+                }
+              ],
+              "bugComponent": {
+                "value": "b:893827"
+              },
+              "criteria": {
+                "value": "Measure and verify the maximal receiving and transmitting throughput on a DUT"
+              },
+              "hwAgnostic": {}
+            }
+          },
+          {
+            "testCase": {
+              "id": {
+                "value": "tauto.network_WiFi_Perf.vht20"
+              },
+              "name": "network_WiFi_Perf.vht20",
+              "tags": [
+                {
+                  "value": "suite:wifi_perf"
+                },
+                {
+                  "value": "suite:wifi_perf_openwrt"
+                }
+              ],
+              "dependencies": [
+                {
+                  "value": "wificell"
+                }
+              ]
+            },
+            "testCaseExec": {
+              "testHarness": {
+                "tauto": {}
+              }
+            },
+            "testCaseInfo": {
+              "owners": [
+                {
+                  "email": "chromeos-wifi-champs@google.com"
+                }
+              ],
+              "requirements": [
+                {
+                  "value": "wifi-proc-0009-v01"
+                },
+                {
+                  "value": "wifi-proc-0012-v01"
+                },
+                {
+                  "value": "wifi-proc-0013-v01"
+                },
+                {
+                  "value": "wifi-proc-0016-v01"
+                },
+                {
+                  "value": "wifi-proc-0020-v01"
+                }
+              ],
+              "bugComponent": {
+                "value": "b:893827"
+              },
+              "criteria": {
+                "value": "Measure and verify the maximal receiving and transmitting throughput on a DUT"
+              },
+              "hwAgnostic": {}
+            }
+          },
+          {
+            "testCase": {
+              "id": {
+                "value": "tauto.network_WiFi_Perf.vht80_pmf"
+              },
+              "name": "network_WiFi_Perf.vht80_pmf",
+              "tags": [
+                {
+                  "value": "suite:wifi_perf"
+                },
+                {
+                  "value": "suite:wifi_perf_openwrt"
+                }
+              ],
+              "dependencies": [
+                {
+                  "value": "wificell"
+                }
+              ]
+            },
+            "testCaseExec": {
+              "testHarness": {
+                "tauto": {}
+              }
+            },
+            "testCaseInfo": {
+              "owners": [
+                {
+                  "email": "chromeos-wifi-champs@google.com"
+                }
+              ],
+              "requirements": [
+                {
+                  "value": "wifi-gen-0006-v01"
+                },
+                {
+                  "value": "wifi-tput-0016-v01"
+                },
+                {
+                  "value": "wifi-tput-0017-v01"
+                },
+                {
+                  "value": "wifi-tput-0018-v01"
+                },
+                {
+                  "value": "wifi-tput-0045-v01"
+                },
+                {
+                  "value": "wifi-tput-0046-v01"
+                },
+                {
+                  "value": "wifi-tput-0047-v01"
+                },
+                {
+                  "value": "wifi-proc-0009-v01"
+                },
+                {
+                  "value": "wifi-proc-0012-v01"
+                },
+                {
+                  "value": "wifi-proc-0013-v01"
+                },
+                {
+                  "value": "wifi-proc-0016-v01"
+                },
+                {
+                  "value": "wifi-proc-0020-v01"
+                }
+              ],
+              "bugComponent": {
+                "value": "b:893827"
+              },
+              "criteria": {
+                "value": "Measure and verify the maximal receiving and transmitting throughput on a DUT"
+              },
+              "hwAgnostic": {}
+            }
+          },
+          {
+            "testCase": {
+              "id": {
+                "value": "tauto.network_WiFi_Perf.ht20_aes"
+              },
+              "name": "network_WiFi_Perf.ht20_aes",
+              "tags": [
+                {
+                  "value": "suite:wifi_perf"
+                },
+                {
+                  "value": "suite:wifi_perf_openwrt"
+                }
+              ],
+              "dependencies": [
+                {
+                  "value": "wificell"
+                }
+              ]
+            },
+            "testCaseExec": {
+              "testHarness": {
+                "tauto": {}
+              }
+            },
+            "testCaseInfo": {
+              "owners": [
+                {
+                  "email": "chromeos-wifi-champs@google.com"
+                }
+              ],
+              "requirements": [
+                {
+                  "value": "wifi-tput-0002-v01"
+                },
+                {
+                  "value": "wifi-tput-0003-v01"
+                },
+                {
+                  "value": "wifi-tput-0004-v01"
+                },
+                {
+                  "value": "wifi-tput-0031-v01"
+                },
+                {
+                  "value": "wifi-tput-0032-v01"
+                },
+                {
+                  "value": "wifi-tput-0033-v01"
+                },
+                {
+                  "value": "wifi-proc-0009-v01"
+                },
+                {
+                  "value": "wifi-proc-0012-v01"
+                },
+                {
+                  "value": "wifi-proc-0013-v01"
+                },
+                {
+                  "value": "wifi-proc-0016-v01"
+                },
+                {
+                  "value": "wifi-proc-0020-v01"
+                }
+              ],
+              "bugComponent": {
+                "value": "b:893827"
+              },
+              "criteria": {
+                "value": "Measure and verify the maximal receiving and transmitting throughput on a DUT"
+              },
+              "hwAgnostic": {}
+            }
+          },
+          {
+            "testCase": {
+              "id": {
+                "value": "tauto.network_WiFi_Perf.vht40"
+              },
+              "name": "network_WiFi_Perf.vht40",
+              "tags": [
+                {
+                  "value": "suite:wifi_perf"
+                },
+                {
+                  "value": "suite:wifi_perf_openwrt"
+                }
+              ],
+              "dependencies": [
+                {
+                  "value": "wificell"
+                }
+              ]
+            },
+            "testCaseExec": {
+              "testHarness": {
+                "tauto": {}
+              }
+            },
+            "testCaseInfo": {
+              "owners": [
+                {
+                  "email": "chromeos-wifi-champs@google.com"
+                }
+              ],
+              "requirements": [
+                {
+                  "value": "wifi-proc-0009-v01"
+                },
+                {
+                  "value": "wifi-proc-0012-v01"
+                },
+                {
+                  "value": "wifi-proc-0013-v01"
+                },
+                {
+                  "value": "wifi-proc-0016-v01"
+                },
+                {
+                  "value": "wifi-proc-0020-v01"
+                }
+              ],
+              "bugComponent": {
+                "value": "b:893827"
+              },
+              "criteria": {
+                "value": "Measure and verify the maximal receiving and transmitting throughput on a DUT"
+              },
+              "hwAgnostic": {}
+            }
+          },
+          {
+            "testCase": {
+              "id": {
+                "value": "tauto.network_WiFi_Perf.ht40_aes"
+              },
+              "name": "network_WiFi_Perf.ht40_aes",
+              "tags": [
+                {
+                  "value": "suite:wifi_perf"
+                },
+                {
+                  "value": "suite:wifi_perf_openwrt"
+                }
+              ],
+              "dependencies": [
+                {
+                  "value": "wificell"
+                }
+              ]
+            },
+            "testCaseExec": {
+              "testHarness": {
+                "tauto": {}
+              }
+            },
+            "testCaseInfo": {
+              "owners": [
+                {
+                  "email": "chromeos-wifi-champs@google.com"
+                }
+              ],
+              "requirements": [
+                {
+                  "value": "wifi-tput-0007-v01"
+                },
+                {
+                  "value": "wifi-tput-0008-v01"
+                },
+                {
+                  "value": "wifi-tput-0009-v01"
+                },
+                {
+                  "value": "wifi-tput-0036-v01"
+                },
+                {
+                  "value": "wifi-tput-0037-v01"
+                },
+                {
+                  "value": "wifi-tput-0038-v01"
+                },
+                {
+                  "value": "wifi-proc-0009-v01"
+                },
+                {
+                  "value": "wifi-proc-0012-v01"
+                },
+                {
+                  "value": "wifi-proc-0013-v01"
+                },
+                {
+                  "value": "wifi-proc-0016-v01"
+                },
+                {
+                  "value": "wifi-proc-0020-v01"
+                }
+              ],
+              "bugComponent": {
+                "value": "b:893827"
+              },
+              "criteria": {
+                "value": "Measure and verify the maximal receiving and transmitting throughput on a DUT"
+              },
+              "hwAgnostic": {}
+            }
+          },
+          {
+            "testCase": {
+              "id": {
+                "value": "tauto.network_WiFi_Perf.ht40"
+              },
+              "name": "network_WiFi_Perf.ht40",
+              "tags": [
+                {
+                  "value": "suite:wifi_perf"
+                },
+                {
+                  "value": "suite:wifi_perf_openwrt"
+                }
+              ],
+              "dependencies": [
+                {
+                  "value": "wificell"
+                }
+              ]
+            },
+            "testCaseExec": {
+              "testHarness": {
+                "tauto": {}
+              }
+            },
+            "testCaseInfo": {
+              "owners": [
+                {
+                  "email": "chromeos-wifi-champs@google.com"
+                }
+              ],
+              "requirements": [
+                {
+                  "value": "wifi-proc-0009-v01"
+                },
+                {
+                  "value": "wifi-proc-0012-v01"
+                },
+                {
+                  "value": "wifi-proc-0013-v01"
+                },
+                {
+                  "value": "wifi-proc-0016-v01"
+                },
+                {
+                  "value": "wifi-proc-0020-v01"
+                }
+              ],
+              "bugComponent": {
+                "value": "b:893827"
+              },
+              "criteria": {
+                "value": "Measure and verify the maximal receiving and transmitting throughput on a DUT"
+              },
+              "hwAgnostic": {}
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
+
