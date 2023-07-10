@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7341a839_5cdb4c5a",
+        "filename": "3pp/puppet-agent/source.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2023-07-10T22:31:09Z",
+      "side": 1,
+      "message": "7.25.0",
+      "revId": "08f469df0dee3cdd655834600d8c03b54f563a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a50d97c_42288047",
+        "filename": "3pp/puppet-agent/source.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2023-07-10T22:31:09Z",
+      "side": 1,
+      "message": "7.24.0",
+      "revId": "08f469df0dee3cdd655834600d8c03b54f563a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
