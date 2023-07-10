@@ -312,10 +312,20 @@ func configBuildbucketTags(tags []*pb.StringPair, buildbucketInfo *artifactpb.Bu
 		return tags
 	}
 
-	return AppendTags(
+	buildbucketBuilder := buildbucketInfo.GetBuilder()
+	if buildbucketBuilder != nil {
+		tags = AppendTags(
+			tags, "buildbucket_builder", buildbucketBuilder.GetBucket())
+	}
+
+	tags = AppendTags(
 		tags,
 		"ancestor_buildbucket_ids",
-		strings.Trim(strings.Join(strings.Fields(fmt.Sprint(buildbucketInfo.GetAncestorIds())), ","), "[]"))
+		strings.Trim(
+			strings.Join(strings.Fields(
+				fmt.Sprint(buildbucketInfo.GetAncestorIds())), ","),
+			"[]"))
+	return tags
 }
 
 // configMultiDUTTags configs test result tags based on the multi-DUT testing.
