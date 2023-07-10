@@ -1,0 +1,97 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85f748ae_da9fcafc",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/request_task_set.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-07-10T19:01:05Z",
+      "side": 1,
+      "message": "standard practice is to return nil-values for all return values that aren\u0027t the error message--maybe customize the error message for each of the three error scenarios if you need to differentiate them?",
+      "range": {
+        "startLine": 156,
+        "startChar": 9,
+        "endLine": 156,
+        "endChar": 11
+      },
+      "revId": "886b6900ced145843481b225b4caac0373ca2b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cda1329_762a7527",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/request_task_set.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-07-10T19:01:05Z",
+      "side": 1,
+      "message": "\u003e S1009: should omit nil check; len() for []string is defined as zero\n\nPlease fix.",
+      "parentUuid": "852d7e3e_ba9b460d",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 0
+      },
+      "revId": "886b6900ced145843481b225b4caac0373ca2b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc2fcb15_6c278a20",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/suite_limits.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-07-10T19:01:05Z",
+      "side": 1,
+      "message": "do we want to silently swallow errors here? Standard practice would be to have an `if err !\u003d nil { ... }` block followed by the check for check for `isSharedPool`.",
+      "range": {
+        "startLine": 202,
+        "startChar": 5,
+        "endLine": 202,
+        "endChar": 14
+      },
+      "revId": "886b6900ced145843481b225b4caac0373ca2b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd3002ef_bd8a3466",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/suite_limits.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-07-10T19:01:05Z",
+      "side": 1,
+      "message": "nit: make a unit-testable helper func e.g. `isQuotaPool(pool string) bool`\n\n(ok I know this code doesn\u0027t really have unit tests but it would help break up the logic and shorten the function)",
+      "range": {
+        "startLine": 203,
+        "startChar": 5,
+        "endLine": 203,
+        "endChar": 121
+      },
+      "revId": "886b6900ced145843481b225b4caac0373ca2b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
