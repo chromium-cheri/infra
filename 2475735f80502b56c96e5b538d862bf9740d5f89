@@ -106,6 +106,24 @@
       "parentUuid": "d9764d23_31a0fff4",
       "revId": "2475735f80502b56c96e5b538d862bf9740d5f89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c219df06_d01e409e",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-11T19:18:55Z",
+      "side": 1,
+      "message": "It would; this is what Chenlin was mentioning about submodules - instead of just scanning the root of src, we would also indicate to scan the root of src/build.\n\nThe theory is that:\n  * git is very fast at scanning a single repo\n  * it is a reasonable amount of configuration to indicate which repo(s) should be scanned (still O(1) with the number of 3pp packages being added).",
+      "parentUuid": "6c5651fc_5db9e151",
+      "revId": "2475735f80502b56c96e5b538d862bf9740d5f89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
