@@ -52,6 +52,24 @@
       "parentUuid": "621db5d8_df8f402f",
       "revId": "56553f09a831dc8e76144f1e820c27f0adaa0ff7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5be86849_16969c1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2023-07-11T01:18:53Z",
+      "side": 1,
+      "message": "Adding jackneus@, expert on `cros try` to review. But I don\u0027t have an issue with allowing http(s) as a prefix (allowing copy and paste of the exact URL seems most convenient).",
+      "parentUuid": "40f30917_27b03b94",
+      "revId": "56553f09a831dc8e76144f1e820c27f0adaa0ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
