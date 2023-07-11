@@ -16,6 +16,52 @@
       "message": "FYI. Also, this is my first-ever golang program, so I probably messed up with every single golang practice...",
       "revId": "e73f0bee6a14b61fd3fb2b9d321907f27462473b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9e2fe66_cae6cc96",
+        "filename": "go/src/infra/cros/cmd/cros_test_platformV2/wip/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2023-07-11T19:00:41Z",
+      "side": 1,
+      "message": "do not populate provision info. I will be adding a new field to HWRequirements for `SwarmingLabels`, which is what you\u0027ll be populating",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 56
+      },
+      "revId": "e73f0bee6a14b61fd3fb2b9d321907f27462473b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d67a6fc_e22d5850",
+        "filename": "go/src/infra/cros/cmd/cros_test_platformV2/wip/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2023-07-11T19:00:41Z",
+      "side": 1,
+      "message": "note: you will be given an `InternalTestplan` with `SuiteMetadata` populated.\n\nNote2: I am going to add a new field to `InternalTestplan` to contain the suitename for you to construct your req with... (I will resolve the second, then you should have clarity for the first)",
+      "range": {
+        "startLine": 55,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 35
+      },
+      "revId": "e73f0bee6a14b61fd3fb2b9d321907f27462473b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
