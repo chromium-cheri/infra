@@ -50,6 +50,19 @@ type sourceSpec struct {
 	rebase bool
 }
 
+// asURL returns a URL string for the sourceSpec.
+func (s *sourceSpec) asURL() string {
+	switch {
+	case s.commit != nil && s.change != nil:
+		panic("sourceSpec has both a change and a commit")
+	case s.commit != nil && s.change == nil:
+		return fmt.Sprintf("https://%s/%s/+/%s", s.commit.Host, s.commit.Project, s.commit.Id)
+	case s.commit == nil && s.change != nil:
+		return fmt.Sprintf("https://%s/c/%s/+/%d/%d", s.change.Host, s.change.Project, s.change.Change, s.change.Patchset)
+	}
+	panic("no commit or change in sourceSpec")
+}
+
 // fetchRepo fetches a repository according to src and places it at dst.
 func fetchRepo(ctx context.Context, src *sourceSpec, dst string) (err error) {
 	step, ctx := build.StartStep(ctx, "fetch "+src.project)
@@ -150,7 +163,7 @@ func fetchDependencies(ctx context.Context, spec *buildSpec, modules []module) (
 	var errs []error
 	for _, m := range modules {
 		dlCmd := spec.goCmd(ctx, m.RootDir, "mod", "download")
-		err := runCommandAsStep(ctx, fmt.Sprintf("fetch %q dependencies", m.Path), dlCmd, true)
+		err := cmdStepRun(ctx, fmt.Sprintf("fetch %q dependencies", m.Path), dlCmd, true)
 		errs = append(errs, err)
 	}
 	return errors.Join(errs...)
@@ -192,7 +205,7 @@ func refFromChange(change *bbpb.GerritChange) string {
 }
 
 func runGit(ctx context.Context, stepName string, args ...string) (err error) {
-	return runCommandAsStep(ctx, stepName, exec.CommandContext(ctx, "git", args...), true)
+	return cmdStepRun(ctx, stepName, exec.CommandContext(ctx, "git", args...), true)
 }
 
 // sourceForBranch produces a sourceSpec representing the tip of a branch for a project.
