@@ -171,6 +171,98 @@
       },
       "revId": "01a0203d76afad24246f61d48d60bcccbe88f1d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bff0965_50f19c48",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1151126
+      },
+      "writtenOn": "2023-07-11T05:38:27Z",
+      "side": 1,
+      "message": "I prefer to follow\nhttps://en.wikipedia.org/wiki/Colon_(punctuation)#:~:text\u003dIn%20modern%20English%2Dlanguage%20printing%2C%20no%20space%20is%20placed%20before%20a%20colon%20and%20a%20single%20space%20is%20placed%20after%20it.",
+      "range": {
+        "startLine": 495,
+        "startChar": 49,
+        "endLine": 495,
+        "endChar": 50
+      },
+      "revId": "01a0203d76afad24246f61d48d60bcccbe88f1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebf91ac8_b0948ed1",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1151126
+      },
+      "writtenOn": "2023-07-11T05:38:27Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 565,
+        "startChar": 53,
+        "endLine": 565,
+        "endChar": 54
+      },
+      "revId": "01a0203d76afad24246f61d48d60bcccbe88f1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ee60771_06748ae5",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1151126
+      },
+      "writtenOn": "2023-07-11T05:38:27Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 583,
+        "startChar": 49,
+        "endLine": 583,
+        "endChar": 50
+      },
+      "revId": "01a0203d76afad24246f61d48d60bcccbe88f1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88f9aff9_bfc7813e",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1151126
+      },
+      "writtenOn": "2023-07-11T05:38:27Z",
+      "side": 1,
+      "message": "Why it is fine to set 0 here?",
+      "range": {
+        "startLine": 255,
+        "startChar": 26,
+        "endLine": 255,
+        "endChar": 27
+      },
+      "revId": "01a0203d76afad24246f61d48d60bcccbe88f1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
