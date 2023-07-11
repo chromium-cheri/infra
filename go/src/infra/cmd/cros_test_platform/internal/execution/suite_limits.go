@@ -22,7 +22,7 @@ import (
 const (
 	hour                             = 60 * 60
 	day                              = 24 * hour
-	suiteTestExecutionMaximumSeconds = 3
+	suiteTestExecutionMaximumSeconds = 3 * hour
 	dutPoolQuota                     = "DUT_POOL_QUOTA"
 	managedPoolQuota                 = "MANAGED_POOL_QUOTA"
 	quota                            = "quota"
@@ -51,28 +51,6 @@ func cancelExceededTests(ctx context.Context, client trservice.Client, taskSetNa
 	}
 
 	return err
-}
-
-func checkForExceptionNoLogging(taskSetName string) bool {
-	// Iterate through the exceptions list.
-	for _, exception := range exceptions {
-
-		// Continue early if current exception doesn't apply.
-		if !strings.HasSuffix(taskSetName, exception.suiteName) {
-			continue
-		}
-
-		// Exception has expired but has not been removed from the list. Explain
-		// the failure in the summary markdown.
-		if exception.expiration.Before(time.Now()) {
-			return false
-		}
-		// Active exception found.
-		return true
-	}
-
-	// No Exception Found
-	return false
 }
 
 // checkForException iterates through the exceptions list to see if we should
