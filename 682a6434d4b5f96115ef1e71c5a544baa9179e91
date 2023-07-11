@@ -16,6 +16,29 @@
       "message": "The exemption logging wasn\u0027t covering the full suite of possible exemptions. This will make it so that the recipe logging is consistent across all possible SuiteLimit exemption.\n\nLED TEST:\nhttps://luci-milo.appspot.com/raw/build/logs.chromium.org/chromeos/led/juahurta_google.com/5187ed040bfcf5513f8399a3cd7f42a0f9e354f07f9ff01bd2fb16f7e9b7d35e/+/build.proto?server\u003dchromeos-swarming.appspot.com",
       "revId": "682a6434d4b5f96115ef1e71c5a544baa9179e91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13eb0ba0_0243e2f3",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/suite_limits.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-07-11T17:56:24Z",
+      "side": 1,
+      "message": "nit: docstring",
+      "range": {
+        "startLine": 34,
+        "startChar": 5,
+        "endLine": 34,
+        "endChar": 24
+      },
+      "revId": "682a6434d4b5f96115ef1e71c5a544baa9179e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
