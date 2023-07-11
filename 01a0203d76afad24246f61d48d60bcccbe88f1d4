@@ -129,6 +129,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "762e1176_a74d45e1",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-07-11T05:47:01Z",
+      "side": 1,
+      "message": "At glance, it\u0027s not obvious what is the difference from `mtime`. \n\nSo please consider moving this field next to `mtime` and elaborate why these fields need to be stored separately. (basically the reason in this CL description.)",
+      "range": {
+        "startLine": 842,
+        "startChar": 1,
+        "endLine": 845,
+        "endChar": 0
+      },
+      "revId": "01a0203d76afad24246f61d48d60bcccbe88f1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "257d13fa_5c46ccbe",
         "filename": "go/src/infra/build/siso/hashfs/fs.go",
         "patchSetId": 1
