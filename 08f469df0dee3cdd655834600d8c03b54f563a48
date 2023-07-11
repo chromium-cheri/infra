@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f01266d0_654c1ef5",
+        "filename": "3pp/puppet-agent/fetch.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1546477
+      },
+      "writtenOn": "2023-07-11T15:35:41Z",
+      "side": 1,
+      "message": "fetch.py is the preferred way, this script is sorta hacky. I\u0027m trying to get clarity how to do this the proper way in fetch.py, this was the only example I could find. Hoping whoever reviews this CL has some input (Robbie maybe?).",
+      "parentUuid": "7037d694_0c8aa79c",
+      "revId": "08f469df0dee3cdd655834600d8c03b54f563a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a37c62ee_203f625b",
         "filename": "3pp/puppet-agent/fetch.py",
         "patchSetId": 7
@@ -31,6 +49,30 @@
       "writtenOn": "2023-07-11T13:25:32Z",
       "side": 1,
       "message": "python3?",
+      "range": {
+        "startLine": 1,
+        "startChar": 7,
+        "endLine": 1,
+        "endChar": 11
+      },
+      "revId": "08f469df0dee3cdd655834600d8c03b54f563a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9b32dd5_68b8906f",
+        "filename": "3pp/puppet-agent/fetch.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1546477
+      },
+      "writtenOn": "2023-07-11T15:35:41Z",
+      "side": 1,
+      "message": "Thanks, what I get for copy/pasting the copyright",
+      "parentUuid": "a37c62ee_203f625b",
       "range": {
         "startLine": 1,
         "startChar": 7,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e588081f_9ac98813",
+        "filename": "3pp/puppet-agent/source.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1546477
+      },
+      "writtenOn": "2023-07-11T15:35:41Z",
+      "side": 1,
+      "message": "Updated.",
+      "parentUuid": "ed48e64c_61c96171",
+      "revId": "08f469df0dee3cdd655834600d8c03b54f563a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7341a839_5cdb4c5a",
@@ -75,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e1de2b1_3fd8f918",
+        "filename": "3pp/puppet-agent/source.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1546477
+      },
+      "writtenOn": "2023-07-11T15:35:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7341a839_5cdb4c5a",
+      "revId": "08f469df0dee3cdd655834600d8c03b54f563a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a50d97c_42288047",
@@ -88,6 +166,24 @@
       "writtenOn": "2023-07-10T22:31:09Z",
       "side": 1,
       "message": "7.24.0",
+      "revId": "08f469df0dee3cdd655834600d8c03b54f563a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63a1676a_a5a783d5",
+        "filename": "3pp/puppet-agent/source.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1546477
+      },
+      "writtenOn": "2023-07-11T15:35:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a50d97c_42288047",
       "revId": "08f469df0dee3cdd655834600d8c03b54f563a48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
