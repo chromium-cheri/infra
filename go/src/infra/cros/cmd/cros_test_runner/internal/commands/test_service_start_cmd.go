@@ -1,7 +1,7 @@
 package commands
 
 import (
-	"infra/cros/cmd/cros_test_runner/internal/interfaces"
+	"infra/cros/cmd/common_lib/interfaces"
 )
 
 // TestServiceStartCmd represents test service start cmd.

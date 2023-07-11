@@ -8,7 +8,7 @@ import (
 	"context"
 	"testing"
 
-	"infra/cros/cmd/cros_test_runner/internal/tools/crostoolrunner"
+	"infra/cros/cmd/common_lib/tools/crostoolrunner"
 
 	. "github.com/smartystreets/goconvey/convey"
 	"go.chromium.org/chromiumos/config/go/test/api"

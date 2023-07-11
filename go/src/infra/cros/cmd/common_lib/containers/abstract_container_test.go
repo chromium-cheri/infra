@@ -7,8 +7,8 @@ package containers
 import (
 	"context"
 	"fmt"
-	"infra/cros/cmd/cros_test_runner/internal/interfaces"
-	"infra/cros/cmd/cros_test_runner/internal/tools/crostoolrunner"
+	"infra/cros/cmd/common_lib/interfaces"
+	"infra/cros/cmd/common_lib/tools/crostoolrunner"
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
