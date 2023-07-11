@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1305d6ad_e601959b",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-07-11T01:09:25Z",
+      "side": 1,
+      "message": "optional: usually prefer not to modify the input unless it\u0027s not returning a ret val though it might not matter here.",
+      "revId": "4d26687c887c3f8491adfafe1fc5d199ca40a381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a73ad38_8dbfae21",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-07-11T01:09:25Z",
+      "side": 1,
+      "message": "nit: just return directly here?",
+      "revId": "4d26687c887c3f8491adfafe1fc5d199ca40a381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
