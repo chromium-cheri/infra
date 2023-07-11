@@ -13,7 +13,6 @@ import (
 	"os"
 	"strings"
 
-	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/client/cmd/swarming/swarmingimpl"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/luciexe/build"
@@ -66,8 +65,7 @@ func checkForPrebuiltGo(ctx context.Context, src *sourceSpec) (digest string, er
 	step, ctx := build.StartStep(ctx, "check for prebuilt go")
 	defer func() {
 		// Any failure in this function is an infrastructure failure.
-		err = build.AttachStatus(err, bbpb.Status_INFRA_FAILURE, nil)
-		step.End(err)
+		step.End(infraWrap(err))
 	}()
 
 	id, err := src.prebuiltID()
@@ -94,8 +92,7 @@ func fetchGoFromCAS(ctx context.Context, spec *buildSpec, digest, goroot string)
 	step, ctx := build.StartStep(ctx, "fetch prebuilt go")
 	defer func() {
 		// Any failure in this function is an infrastructure failure.
-		err = build.AttachStatus(err, bbpb.Status_INFRA_FAILURE, nil)
-		step.End(err)
+		step.End(infraWrap(err))
 	}()
 
 	// Create a file to write out structured results.
@@ -117,7 +114,7 @@ func fetchGoFromCAS(ctx context.Context, spec *buildSpec, digest, goroot string)
 		"-digest", digest,
 		"-dump-json", jsonDump.Name(),
 	)
-	if err := runCommandAsStep(ctx, "cas download", cmd, true); err != nil {
+	if err := cmdStepRun(ctx, "cas download", cmd, true); err != nil {
 		var dlr struct {
 			Result string `json:"result"`
 		}
@@ -137,8 +134,7 @@ func uploadGoToCAS(ctx context.Context, spec *buildSpec, src *sourceSpec, goroot
 	step, ctx := build.StartStep(ctx, "upload prebuilt go")
 	defer func() {
 		// Any failure in this function is an infrastructure failure.
-		err = build.AttachStatus(err, bbpb.Status_INFRA_FAILURE, nil)
-		step.End(err)
+		step.End(infraWrap(err))
 	}()
 
 	// Collect the paths that we'll be archiving.
@@ -173,7 +169,7 @@ func uploadGoToCAS(ctx context.Context, spec *buildSpec, src *sourceSpec, goroot
 		"-dump-digest", digestFile.Name(),
 	}
 	cmd := spec.toolCmd(ctx, "cas", append(args, pathArgs...)...)
-	if err := runCommandAsStep(ctx, "cas archive", cmd, true); err != nil {
+	if err := cmdStepRun(ctx, "cas archive", cmd, true); err != nil {
 		return err
 	}
 
