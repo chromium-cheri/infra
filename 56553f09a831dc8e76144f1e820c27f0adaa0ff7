@@ -106,6 +106,24 @@
       "parentUuid": "a3f532f7_767589e0",
       "revId": "56553f09a831dc8e76144f1e820c27f0adaa0ff7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "166f7c74_57b48702",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1222289
+      },
+      "writtenOn": "2023-07-11T18:34:04Z",
+      "side": 1,
+      "message": "Then let\u0027s move ahead with this change as-is and we\u0027ll do a follow-up if we also want to accept http, https, and patchsets.",
+      "parentUuid": "882fd534_fbf621fa",
+      "revId": "56553f09a831dc8e76144f1e820c27f0adaa0ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
