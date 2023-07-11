@@ -33,6 +33,24 @@
       "message": "Have you considered setting the compression to lower than the default amount? We have been using compression level 0 for years on our unpacked ISOs in CIPD",
       "revId": "d1f58e9fe2efcfb43e4c833704d934e5fc53b77a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc664097_1b38437b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-07-11T21:44:38Z",
+      "side": 1,
+      "message": "Yes, But that means we have to make it optional in config. Can\u0027t set no compression WIB wide",
+      "parentUuid": "d96c3339_66287e03",
+      "revId": "d1f58e9fe2efcfb43e4c833704d934e5fc53b77a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
