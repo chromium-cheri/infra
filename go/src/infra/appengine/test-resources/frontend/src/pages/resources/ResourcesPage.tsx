@@ -3,17 +3,17 @@
 // found in the LICENSE file.
 
 import { Paper } from '@mui/material';
-import ResourcesTable from '../../features/resources/ResourcesTable';
 import { MetricsContextProvider } from '../../features/context/MetricsContext';
 import ResourcesToolbar from '../../features/resources/ResourcesToolbar';
 import ResourcesSearchParams from '../../features/resources/ResourcesSearchParams';
+import ResourcesTableToggler from '../../features/resources/ResourcesTableToggler';
 
 function ResourcesPage() {
   return (
     <MetricsContextProvider>
       <ResourcesToolbar/>
       <Paper sx={{ margin: '10px 20px' }}>
-        <ResourcesTable/>
+        <ResourcesTableToggler/>
       </Paper>
       <ResourcesSearchParams/>
     </MetricsContextProvider>

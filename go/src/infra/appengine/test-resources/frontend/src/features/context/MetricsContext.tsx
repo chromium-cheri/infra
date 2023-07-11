@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import { createContext, useCallback, useEffect, useState } from 'react';
+import { createContext, useState } from 'react';
 import { MetricType, Period, SortType, TestMetricsArray, fetchTestMetrics } from '../../api/resources';
 import { formatDate } from '../../utils/formatUtils';
 
@@ -15,13 +15,15 @@ export interface Test {
   testName: string,
   fileName: string,
   metrics: Map<MetricType, number>,
-  variants: TestVariant[]
+  timelineViewMetrics: Map<string, number>;
+  variants: TestVariant[],
 }
 
 export interface TestVariant {
   suite: string,
   builder: string,
-  metrics: Map<MetricType, number>
+  metrics: Map<MetricType, number>,
+  timelineViewMetrics: Map<string, number>,
 }
 
 export interface MetricsContextValue {
@@ -30,13 +32,14 @@ export interface MetricsContextValue {
   isLoading: boolean,
   api: Api,
   params: Params,
+  isTimelineView: boolean
 }
 
 export interface Params {
   page: number,
   rowsPerPage: number,
   filter: string,
-  date: string,
+  date: Date,
   period: Period,
   sort: SortType,
   ascending: boolean,
@@ -44,15 +47,16 @@ export interface Params {
 
 export interface Api {
   // Page navigation
-  setPage: (page: number) => void,
-  setRowsPerPage: (rowsPerPage: number) => void,
+  updatePage: (page: number) => void,
+  updateRowsPerPage: (rowsPerPage: number) => void,
 
   // Test selection-related APIs
-  setFilter: (filter: string) => void,
-  setDate: (date: string) => void,
-  setPeriod: (period: Period) => void,
-  setSort: (sort: SortType) => void,
-  setAscending: (ascending: boolean) => void,
+  updateFilter: (filter: string) => void,
+  updateDate: (date: Date) => void,
+  updatePeriod: (period: Period) => void,
+  updateSort: (sort: SortType) => void,
+  updateAscending: (ascending: boolean) => void,
+  updateTimelineView: (timelineView: boolean) => void,
 }
 
 export const MetricsContext = createContext<MetricsContextValue>(
@@ -60,28 +64,50 @@ export const MetricsContext = createContext<MetricsContextValue>(
       tests: [],
       lastPage: true,
       api: {
-        setPage: () => {/**/},
-        setRowsPerPage: () => {/**/},
-        setFilter: () => {/**/},
-        setDate: () => {/**/},
-        setPeriod: () => {/**/},
-        setSort: () => {/**/},
-        setAscending: () => {/**/},
+        updatePage: () => {/**/},
+        updateRowsPerPage: () => {/**/},
+        updateFilter: () => {/**/},
+        updateDate: () => {/**/},
+        updatePeriod: () => {/**/},
+        updateSort: () => {/**/},
+        updateAscending: () => {/**/},
+        updateTimelineView: () => {/**/},
       },
       params: {
         page: 0,
         rowsPerPage: 0,
         filter: '',
-        date: '',
+        date: new Date(),
         period: Period.DAY,
         sort: SortType.SORT_NAME,
         ascending: true,
       },
       isLoading: false,
+      isTimelineView: false,
     },
 );
 
-export function createMetricsMap(metrics: Map<string, TestMetricsArray>): Map<MetricType, number> {
+export function createTimelineViewMetrics(metrics: Map<string, TestMetricsArray>): Map<string, number> {
+  const computedMetricsMap = new Map<string, number>();
+  let fixedMetricsMap = metrics;
+
+  if (new Map<string, TestMetricsArray>(Object.entries(metrics)).size !== 0) {
+    fixedMetricsMap = new Map<string, TestMetricsArray>(Object.entries(metrics));
+  }
+  fixedMetricsMap.forEach((data, date) => {
+    let avgRuntime = 0;
+    // Obtain avg_runtime metric
+    data.data.forEach((metric) => {
+      if (metric.metricType === MetricType.AVG_RUNTIME) {
+        avgRuntime = metric.metricValue;
+      }
+    });
+    computedMetricsMap.set(date, avgRuntime);
+  });
+  return computedMetricsMap;
+}
+
+export function createMetricsMap(metrics: Map<string, TestMetricsArray>, date: Date): Map<MetricType, number> {
   let numRuns = 0;
   let numFailures = 0;
   let avgRuntime = 0;
@@ -96,39 +122,37 @@ export function createMetricsMap(metrics: Map<string, TestMetricsArray>): Map<Me
   if (new Map<string, TestMetricsArray>(Object.entries(metrics)).size !== 0) {
     fixedMetricsMap = new Map<string, TestMetricsArray>(Object.entries(metrics));
   }
-  // We are just accessing the singular object in the map. But because it's a map
-  // we "loop" anyways.
-  fixedMetricsMap.forEach((data) => {
-    data.data.forEach((metric) => {
-      let metricType: MetricType = metric.metricType;
-      let metricValue: number = metric.metricValue;
-      if (metricValue === undefined) {
-        metricValue = 0;
-      }
-      if (metricType === undefined) {
-        metricType = 'NUM_RUNS' as MetricType;
-      }
-      switch (metricType) {
-        case MetricType.NUM_RUNS:
-          numRuns += metricValue;
-          break;
-        case MetricType.NUM_FAILURES:
-          numFailures += metricValue;
-          break;
-        case MetricType.AVG_RUNTIME:
-          avgRuntime += metricValue;
-          break;
-        case MetricType.TOTAL_RUNTIME:
-          totalRuntime += metricValue;
-          break;
-        case MetricType.AVG_CORES:
-          avgCores += metricValue;
-          break;
-        default:
-          throw new Error('No metric type found for data - ' + String(metricType));
-      }
-    });
+  // Access the date we need  directly
+  fixedMetricsMap.get(formatDate(date))?.data.forEach((metric) => {
+    let metricType: MetricType = metric.metricType;
+    let metricValue: number = metric.metricValue;
+    if (metricValue === undefined) {
+      metricValue = 0;
+    }
+    if (metricType === undefined) {
+      metricType = 'NUM_RUNS' as MetricType;
+    }
+    switch (metricType) {
+      case MetricType.NUM_RUNS:
+        numRuns += metricValue;
+        break;
+      case MetricType.NUM_FAILURES:
+        numFailures += metricValue;
+        break;
+      case MetricType.AVG_RUNTIME:
+        avgRuntime += metricValue;
+        break;
+      case MetricType.TOTAL_RUNTIME:
+        totalRuntime += metricValue;
+        break;
+      case MetricType.AVG_CORES:
+        avgCores += metricValue;
+        break;
+      default:
+        throw new Error('No metric type found for data - ' + String(metricType));
+    }
   });
+
   return new Map<MetricType, number>(
       [
         [MetricType.NUM_RUNS, numRuns],
@@ -143,24 +167,39 @@ export function createMetricsMap(metrics: Map<string, TestMetricsArray>): Map<Me
 export const MetricsContextProvider = ({ children } : MetricsContextProviderProps) => {
   const [tests, setTests] = useState<Test[]>([]);
   const [lastPage, setLastPage] = useState(false);
-  const [page, setPage] = useState(0);
-  const [rowsPerPage, setRowsPerPage] = useState(50);
-  const [filter, setFilter] = useState('');
-  const [date, setDate] = useState(formatDate(new Date()));
-  const [period, setPeriod] = useState(Period.DAY);
-  const [sort, setSort] = useState(SortType.SORT_NAME);
-  const [ascending, setAscending] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
+  let [isTimelineView, setTimelineView] = useState(false);
+  let [page, setPage] = useState(0);
+  let [rowsPerPage, setRowsPerPage] = useState(50);
+  let [filter, setFilter] = useState('');
+  // Sets date to yesterday
+  let [date, setDate] = useState(new Date(Date.now() - 86400000));
+  let [period, setPeriod] = useState(Period.DAY);
+  let [sort, setSort] = useState(SortType.SORT_NAME);
+  let [ascending, setAscending] = useState(true);
 
   let loadingCount = 0;
 
-  const fetchTestMetricsHelper = useCallback(() => {
+  function computeDates(): string[] {
+    const computedDates = [] as string[];
+    if (isTimelineView) {
+      for (let x = 4; x >= 0; x--) {
+        const newDate = formatDate(new Date(new Date().setDate(new Date(date).getDate() - (x * (period === Period.DAY ? 1 : 7)))));
+        computedDates.push(newDate);
+      }
+    } else {
+      computedDates.push(formatDate(new Date(new Date().setDate(new Date(date).getDate()))));
+    }
+    return computedDates;
+  }
+
+  function fetchTestMetricsHelper() {
     setIsLoading(true);
     loadingCount++;
     return fetchTestMetrics({
       'component': 'Blink',
       'period': Number(period) as Period,
-      'dates': [date],
+      'dates': computeDates(),
       'metrics': [
         MetricType.NUM_RUNS,
         MetricType.AVG_RUNTIME,
@@ -184,14 +223,16 @@ export const MetricsContextProvider = ({ children } : MetricsContextProviderProp
             testVariants.push({
               suite: testVariant.suite,
               builder: testVariant.builder,
-              metrics: createMetricsMap(testVariant.metrics),
+              metrics: createMetricsMap(testVariant.metrics, date),
+              timelineViewMetrics: isTimelineView ? createTimelineViewMetrics(testVariant.metrics): new Map<string, number>(),
             });
           }
           const newTest: Test = {
             testId: testDateMetricData.testId,
             testName: testDateMetricData.testName,
             fileName: testDateMetricData.fileName,
-            metrics: createMetricsMap(metrics),
+            metrics: createMetricsMap(metrics, date),
+            timelineViewMetrics: isTimelineView ? createTimelineViewMetrics(metrics) : new Map<string, number>(),
             variants: testVariants,
           };
           tests.push(newTest);
@@ -206,26 +247,65 @@ export const MetricsContextProvider = ({ children } : MetricsContextProviderProp
       setIsLoading(loadingCount !== 0);
       throw error;
     });
-  }, [page, rowsPerPage, filter, date, period, sort, ascending]);
-
-  useEffect(() => {
-    fetchTestMetricsHelper();
-  }, [fetchTestMetricsHelper]);
+  }
 
   const api: Api = {
-    setPage,
-    setRowsPerPage,
-    setFilter,
-    setDate,
-    setPeriod,
-    setSort,
-    setAscending,
+    updatePage: (newPage: number) => {
+      page = newPage;
+      fetchTestMetricsHelper();
+      setPage(newPage);
+    },
+    updateRowsPerPage: (newRowsPerPage: number) => {
+      rowsPerPage = newRowsPerPage;
+      fetchTestMetricsHelper();
+      setRowsPerPage(newRowsPerPage);
+    },
+    updateFilter: (newFilter: string) => {
+      page = 0;
+      filter = newFilter;
+      fetchTestMetricsHelper();
+      setFilter(newFilter);
+      setPage(0);
+    },
+    updateDate: (newDate: Date) => {
+      date = newDate;
+      page = 0;
+      fetchTestMetricsHelper();
+      setDate(newDate);
+      setPage(0);
+    },
+    updatePeriod: (newPeriod: Period) => {
+      period = newPeriod;
+      page = 0;
+      fetchTestMetricsHelper();
+      setPeriod(newPeriod);
+      setPage(0);
+    },
+    updateSort: (newSort: SortType) => {
+      sort = newSort;
+      page = 0;
+      fetchTestMetricsHelper();
+      setSort(newSort);
+      setPage(0);
+    },
+    updateAscending: (newAscending: boolean) => {
+      ascending = newAscending;
+      page = 0;
+      fetchTestMetricsHelper();
+      setAscending(newAscending);
+      setPage(0);
+    },
+    updateTimelineView: (newTimelineview: boolean) => {
+      isTimelineView = newTimelineview;
+      setTimelineView(newTimelineview);
+      fetchTestMetricsHelper();
+    },
   };
 
   const params: Params = { page, rowsPerPage, filter, date, period, sort, ascending };
 
   return (
-    <MetricsContext.Provider value={{ tests, lastPage, isLoading, api, params }}>
+    <MetricsContext.Provider value={{ tests, lastPage, isLoading, api, params, isTimelineView }}>
       { children }
     </MetricsContext.Provider>
   );
