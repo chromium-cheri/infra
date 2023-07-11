@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ff1eccc_fbea541c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-07-11T05:37:53Z",
+      "side": 1,
+      "message": "This is so complex specification...",
+      "revId": "01a0203d76afad24246f61d48d60bcccbe88f1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20cb87e0_0fc9e175",
+        "filename": "go/src/infra/build/siso/build/mtimecheck.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-07-11T05:37:53Z",
+      "side": 1,
+      "message": "please add a comment about `errDirty`.",
+      "revId": "01a0203d76afad24246f61d48d60bcccbe88f1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebf5a39c_703309ff",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-07-11T05:37:53Z",
+      "side": 1,
+      "message": "Can you explain about `updatedTime`, too?",
+      "range": {
+        "startLine": 705,
+        "startChar": 0,
+        "endLine": 707,
+        "endChar": 0
+      },
+      "revId": "01a0203d76afad24246f61d48d60bcccbe88f1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64af5752_dcf59529",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-07-11T05:37:53Z",
+      "side": 1,
+      "message": "It\u0027s better to mention that zero mtime is given when `restat\u003dtrue` to take mtime from local file. \nOr `UpdateFromLocal` can take `restat bool` to be more explicit.",
+      "range": {
+        "startLine": 716,
+        "startChar": 2,
+        "endLine": 716,
+        "endChar": 22
+      },
+      "revId": "01a0203d76afad24246f61d48d60bcccbe88f1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64dbb006_76bad17d",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-07-11T05:37:53Z",
+      "side": 1,
+      "message": "Don\u0027t you need take mutex lock anymore?",
+      "range": {
+        "startLine": 722,
+        "startChar": 3,
+        "endLine": 722,
+        "endChar": 18
+      },
+      "revId": "01a0203d76afad24246f61d48d60bcccbe88f1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c86845da_5473d145",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-07-11T05:37:53Z",
+      "side": 1,
+      "message": "Please add a comment for this.\n\ne.g. \n```\nMark as updated except when restat\u003d1 and file mtime hasn\u0027t changed.\n```",
+      "range": {
+        "startLine": 726,
+        "startChar": 2,
+        "endLine": 726,
+        "endChar": 53
+      },
+      "revId": "01a0203d76afad24246f61d48d60bcccbe88f1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "257d13fa_5c46ccbe",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-07-11T05:37:53Z",
+      "side": 1,
+      "message": "has been updated",
+      "range": {
+        "startLine": 846,
+        "startChar": 33,
+        "endLine": 846,
+        "endChar": 43
+      },
+      "revId": "01a0203d76afad24246f61d48d60bcccbe88f1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0df7d2fe_b8d63c05",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1471,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-07-11T05:37:53Z",
+      "side": 1,
+      "message": "has been updated",
+      "range": {
+        "startLine": 1471,
+        "startChar": 34,
+        "endLine": 1471,
+        "endChar": 44
+      },
+      "revId": "01a0203d76afad24246f61d48d60bcccbe88f1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
