@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f1dec14_c99a7df8",
+        "filename": "go/src/infra/build/siso/build/mtimecheck.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-11T06:22:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20cb87e0_0fc9e175",
+      "revId": "01a0203d76afad24246f61d48d60bcccbe88f1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebf5a39c_703309ff",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-07-11T05:37:53Z",
       "side": 1,
       "message": "Can you explain about `updatedTime`, too?",
+      "range": {
+        "startLine": 705,
+        "startChar": 0,
+        "endLine": 707,
+        "endChar": 0
+      },
+      "revId": "01a0203d76afad24246f61d48d60bcccbe88f1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a09cc515_7063599f",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-11T06:22:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebf5a39c_703309ff",
       "range": {
         "startLine": 705,
         "startChar": 0,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d59b5889_ebfc5648",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-11T06:22:44Z",
+      "side": 1,
+      "message": "already mentioned on doc comment?",
+      "parentUuid": "64af5752_dcf59529",
+      "range": {
+        "startLine": 716,
+        "startChar": 2,
+        "endLine": 716,
+        "endChar": 22
+      },
+      "revId": "01a0203d76afad24246f61d48d60bcccbe88f1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64dbb006_76bad17d",
@@ -94,6 +160,30 @@
       "writtenOn": "2023-07-11T05:37:53Z",
       "side": 1,
       "message": "Don\u0027t you need take mutex lock anymore?",
+      "range": {
+        "startLine": 722,
+        "startChar": 3,
+        "endLine": 722,
+        "endChar": 18
+      },
+      "revId": "01a0203d76afad24246f61d48d60bcccbe88f1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e213884_69aaff05",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-11T06:22:44Z",
+      "side": 1,
+      "message": "no, because it is not visible for other goroutine until it is stored in hfs.directory.",
+      "parentUuid": "64dbb006_76bad17d",
       "range": {
         "startLine": 722,
         "startChar": 3,
@@ -127,6 +217,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc5cc679_5474f83b",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-11T06:22:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c86845da_5473d145",
+      "range": {
+        "startLine": 726,
+        "startChar": 2,
+        "endLine": 726,
+        "endChar": 53
+      },
+      "revId": "01a0203d76afad24246f61d48d60bcccbe88f1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "762e1176_a74d45e1",
@@ -140,6 +254,30 @@
       "writtenOn": "2023-07-11T05:47:01Z",
       "side": 1,
       "message": "At glance, it\u0027s not obvious what is the difference from `mtime`. \n\nSo please consider moving this field next to `mtime` and elaborate why these fields need to be stored separately. (basically the reason in this CL description.)",
+      "range": {
+        "startLine": 842,
+        "startChar": 1,
+        "endLine": 845,
+        "endChar": 0
+      },
+      "revId": "01a0203d76afad24246f61d48d60bcccbe88f1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8326ff58_fbe518da",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-11T06:22:44Z",
+      "side": 1,
+      "message": "don\u0027t want to move close to mtime (for mutex hat).\n\nadded comment.",
+      "parentUuid": "762e1176_a74d45e1",
       "range": {
         "startLine": 842,
         "startChar": 1,
@@ -173,6 +311,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "930e04c5_1959ca59",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-11T06:22:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "257d13fa_5c46ccbe",
+      "range": {
+        "startLine": 846,
+        "startChar": 33,
+        "endLine": 846,
+        "endChar": 43
+      },
+      "revId": "01a0203d76afad24246f61d48d60bcccbe88f1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0df7d2fe_b8d63c05",
@@ -186,6 +348,30 @@
       "writtenOn": "2023-07-11T05:37:53Z",
       "side": 1,
       "message": "has been updated",
+      "range": {
+        "startLine": 1471,
+        "startChar": 34,
+        "endLine": 1471,
+        "endChar": 44
+      },
+      "revId": "01a0203d76afad24246f61d48d60bcccbe88f1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6ce99a4_365fb954",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1471,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-11T06:22:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0df7d2fe_b8d63c05",
       "range": {
         "startLine": 1471,
         "startChar": 34,
@@ -219,6 +405,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e2d1fb8_9f9471d6",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-11T06:22:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bff0965_50f19c48",
+      "range": {
+        "startLine": 495,
+        "startChar": 49,
+        "endLine": 495,
+        "endChar": 50
+      },
+      "revId": "01a0203d76afad24246f61d48d60bcccbe88f1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebf91ac8_b0948ed1",
@@ -232,6 +442,30 @@
       "writtenOn": "2023-07-11T05:38:27Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 565,
+        "startChar": 53,
+        "endLine": 565,
+        "endChar": 54
+      },
+      "revId": "01a0203d76afad24246f61d48d60bcccbe88f1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6c6c70c_b9ae8613",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-11T06:22:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebf91ac8_b0948ed1",
       "range": {
         "startLine": 565,
         "startChar": 53,
@@ -265,6 +499,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fde0da64_74ce7970",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-11T06:22:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ee60771_06748ae5",
+      "range": {
+        "startLine": 583,
+        "startChar": 49,
+        "endLine": 583,
+        "endChar": 50
+      },
+      "revId": "01a0203d76afad24246f61d48d60bcccbe88f1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88f9aff9_bfc7813e",
@@ -278,6 +536,30 @@
       "writtenOn": "2023-07-11T05:38:27Z",
       "side": 1,
       "message": "Why it is fine to set 0 here?",
+      "range": {
+        "startLine": 255,
+        "startChar": 26,
+        "endLine": 255,
+        "endChar": 27
+      },
+      "revId": "01a0203d76afad24246f61d48d60bcccbe88f1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0881917c_745556b9",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-11T06:22:44Z",
+      "side": 1,
+      "message": "UpdatedTime includes seconds parts (i.e. full unix nano secs)",
+      "parentUuid": "88f9aff9_bfc7813e",
       "range": {
         "startLine": 255,
         "startChar": 26,
