@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dab8dcad_edf0fe11",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-07-11T01:19:02Z",
+      "side": 1,
+      "message": "Does it modify the tags? Though other func seems already using this pattern.",
+      "parentUuid": "3030cd71_30c7a21f",
+      "revId": "4d26687c887c3f8491adfafe1fc5d199ca40a381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4a73ad38_8dbfae21",
         "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
         "patchSetId": 1
