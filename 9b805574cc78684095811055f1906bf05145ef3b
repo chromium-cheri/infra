@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5492db6_2cc06030",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-07-11T06:32:16Z",
+      "side": 1,
+      "message": "Do you mean `as`?",
+      "range": {
+        "startLine": 704,
+        "startChar": 114,
+        "endLine": 704,
+        "endChar": 117
+      },
+      "revId": "9b805574cc78684095811055f1906bf05145ef3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

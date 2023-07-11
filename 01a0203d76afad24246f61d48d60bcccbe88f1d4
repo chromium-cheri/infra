@@ -147,6 +147,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12057ed7_8b8de5f5",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-07-11T06:32:16Z",
+      "side": 1,
+      "message": "I see. I thought it\u0027s better to elaborate around the actual logic.\n\n\u003e UpdateFromLocal can take restat bool to be more explicit.\n\nWDYT about this? \nIt might be easier to understand to pass `restat` flag rather than checking zero.",
+      "parentUuid": "d59b5889_ebfc5648",
+      "range": {
+        "startLine": 716,
+        "startChar": 2,
+        "endLine": 716,
+        "endChar": 22
+      },
+      "revId": "01a0203d76afad24246f61d48d60bcccbe88f1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64dbb006_76bad17d",
@@ -278,6 +302,30 @@
       "side": 1,
       "message": "don\u0027t want to move close to mtime (for mutex hat).\n\nadded comment.",
       "parentUuid": "762e1176_a74d45e1",
+      "range": {
+        "startLine": 842,
+        "startChar": 1,
+        "endLine": 845,
+        "endChar": 0
+      },
+      "revId": "01a0203d76afad24246f61d48d60bcccbe88f1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cd80a3a_30825fc8",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-07-11T06:32:16Z",
+      "side": 1,
+      "message": "Oh, I didn\u0027t know about http://go/gotip/episodes/11. \nHmm...",
+      "parentUuid": "8326ff58_fbe518da",
       "range": {
         "startLine": 842,
         "startChar": 1,
