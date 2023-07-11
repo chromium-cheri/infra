@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26e5c505_a14d6e6d",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-07-11T04:42:25Z",
+      "side": 1,
+      "message": "The AppendTags implementation is here:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/tools/result_adapter/util.go?q\u003dAppendTags\u0026type\u003dcs\n\ni.e. under the hood, AppendTags wraps golang\u0027s `append`.\n\n`slice \u003d append(slice, item)` is idiomatic go [1], so this seems like perfectly fine go code to me.\n\nIf you are asking about the internals of `append`, yes, if `len(tags) \u003c cap(tags)`, the new item may be added to the underlying buffer of `tags`, but this effect is generally not observable to the caller unless they are returned the new slice (i.e. assign the result of `append`). This is because when we pass a slice, we pass the value of its length and capacity, but a reference to the underlying buffer. See [2] for more.\n\n[1] https://go.dev/tour/moretypes/15\n[2] https://go.dev/blog/slices-intro",
+      "parentUuid": "dab8dcad_edf0fe11",
+      "revId": "4d26687c887c3f8491adfafe1fc5d199ca40a381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a73ad38_8dbfae21",
