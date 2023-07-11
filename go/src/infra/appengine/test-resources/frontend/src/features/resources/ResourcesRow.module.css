@@ -3,14 +3,8 @@
 // found in the LICENSE file.
 */
 
-.tableRow {
-}
-
-.tableRow .titleCell {
+.expandButton {
     padding: 0px;
-}
-
-.tableRow .titleCell .btn{
-    padding: 0px;
+    margin-left: -16px;
     min-width: 0px;
 }
