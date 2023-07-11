@@ -17,6 +17,16 @@ const mockMetrics: Map<MetricType, number> = new Map<MetricType, number>(
     ],
 );
 
+const mockTimelineMetrics: Map<string, number> = new Map<string, number>(
+    [
+        ['2023-01-02', 5],
+        ['2023-01-03', 5],
+        ['2023-01-04', 5],
+        ['2023-01-05', 5],
+        ['2023-01-06', 5],
+    ]
+);
+
 const test: Test = {
   testId: 'testId',
   testName: 'testName',
@@ -27,13 +37,17 @@ const test: Test = {
       suite: 'suite',
       builder: 'builder',
       metrics: mockMetrics,
+      timelineViewMetrics: mockTimelineMetrics,
     },
     {
       suite: 'suite',
       builder: 'builder',
       metrics: mockMetrics,
+      timelineViewMetrics: mockTimelineMetrics,
     },
   ],
+  timelineViewMetrics: mockTimelineMetrics,
+
 };
 
 const resoucresRowProps: ResourcesRowProps = {

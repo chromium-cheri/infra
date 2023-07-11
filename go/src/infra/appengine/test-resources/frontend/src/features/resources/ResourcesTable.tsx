@@ -18,6 +18,16 @@ import { MetricsContext } from '../context/MetricsContext';
 import ResourcesRow from './ResourcesRow';
 import styles from './ResourcesTable.module.css';
 
+export function tableMessageBoard(message: string) {
+  return (
+    <TableRow>
+      <TableCell colSpan={7} align="center" className={styles.tableCellNoData}>
+        {message}
+      </TableCell>
+    </TableRow>
+  );
+}
+
 function ResourcesTable() {
   const { tests, lastPage, isLoading, api, params } = useContext(MetricsContext);
 
@@ -25,24 +35,24 @@ function ResourcesTable() {
       _: React.MouseEvent<HTMLButtonElement> | null,
       newPage: number,
   ) => {
-    api.setPage(newPage);
+    api.updatePage(newPage);
   };
   const handleChangeRowsPerPage = (
       event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
-    api.setRowsPerPage(Number(event.target.value));
+    api.updateRowsPerPage(Number(event.target.value));
   };
 
   const handleButtonClick = (event) => {
     if (Number(params.sort) as SortType === event as SortType) {
       if (params.ascending ) {
-        api.setAscending(false);
+        api.updateAscending(false);
       } else {
-        api.setAscending(true);
+        api.updateAscending(true);
       }
     } else {
-      api.setSort(event);
-      api.setAscending(true);
+      api.updateSort(event);
+      api.updateAscending(true);
     }
   };
 
@@ -62,16 +72,6 @@ function ResourcesTable() {
           <ArrowUpwardIcon className={params.sort === sortType ? styles.icon : styles.iconNoShow}/>
         }
       </Button>
-    );
-  }
-
-  function tableMessageBoard(message: string) {
-    return (
-      <TableRow>
-        <TableCell colSpan={7} align="center" className={styles.tableCellNoData}>
-          {message}
-        </TableCell>
-      </TableRow>
     );
   }
 

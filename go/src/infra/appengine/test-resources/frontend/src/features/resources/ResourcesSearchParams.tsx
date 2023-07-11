@@ -5,6 +5,7 @@
 import { useCallback, useContext, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { MetricsContext } from '../context/MetricsContext';
+import { formatDate } from '../../utils/formatUtils';
 
 export const PAGE = 'page';
 export const ROWS_PER_PAGE = 'rows';
@@ -14,7 +15,7 @@ export const PERIOD = 'period';
 export const SORT_BY = 'sort';
 export const ASCENDING = 'asc';
 
-function ResourcesParamControls() {
+function ResourcesSearchParams() {
   const { params } = useContext(MetricsContext);
 
   const [search, setSearchParams] = useSearchParams();
@@ -23,7 +24,7 @@ function ResourcesParamControls() {
     search.set(PAGE, String(params.page));
     search.set(ROWS_PER_PAGE, String(params.rowsPerPage));
     search.set(FILTER, params.filter);
-    search.set(DATE, params.date);
+    search.set(DATE, formatDate(params.date));
     search.set(PERIOD, String(params.period));
     search.set(SORT_BY, String(params.sort));
     search.set(ASCENDING, String(params.ascending));
@@ -37,4 +38,4 @@ function ResourcesParamControls() {
   return (<></>);
 }
 
-export default ResourcesParamControls;
+export default ResourcesSearchParams;
