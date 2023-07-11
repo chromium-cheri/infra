@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83e134f6_257249ad",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-07-11T04:52:56Z",
+      "side": 1,
+      "message": "Looks like I updated the patch at the same time as Patrick updated the comment.\n\nI think Jason is suggesting that we should probably not modify the `tags` input. Although the `tags` slice is a copy of the original slice when it\u0027s passed into the function, the original one and the copied one are linked to the same underlying array. If the copied one changes, then the underlying array will also changes. The `AppendTags` func should be fine since it\u0027s just a wrapper of the builtin `append` func.\n\nThus, I create a new `newTags` slice inside the function and copy the content of the `tags` input to the new one.\n\nLet me know if either of you have any concern or any other suggestion. Thanks.",
+      "parentUuid": "26e5c505_a14d6e6d",
+      "revId": "4d26687c887c3f8491adfafe1fc5d199ca40a381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a73ad38_8dbfae21",
@@ -85,6 +103,24 @@
       "writtenOn": "2023-07-11T01:09:25Z",
       "side": 1,
       "message": "nit: just return directly here?",
+      "revId": "4d26687c887c3f8491adfafe1fc5d199ca40a381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fd0ef68_c74563ea",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-07-11T04:52:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a73ad38_8dbfae21",
       "revId": "4d26687c887c3f8491adfafe1fc5d199ca40a381",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
