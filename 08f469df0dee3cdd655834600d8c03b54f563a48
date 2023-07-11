@@ -3,6 +3,63 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7037d694_0c8aa79c",
+        "filename": "3pp/puppet-agent/fetch.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2023-07-11T13:25:32Z",
+      "side": 1,
+      "message": "Why not use this script for all OSes?",
+      "revId": "08f469df0dee3cdd655834600d8c03b54f563a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a37c62ee_203f625b",
+        "filename": "3pp/puppet-agent/fetch.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2023-07-11T13:25:32Z",
+      "side": 1,
+      "message": "python3?",
+      "range": {
+        "startLine": 1,
+        "startChar": 7,
+        "endLine": 1,
+        "endChar": 11
+      },
+      "revId": "08f469df0dee3cdd655834600d8c03b54f563a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed48e64c_61c96171",
+        "filename": "3pp/puppet-agent/source.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2023-07-11T13:25:32Z",
+      "side": 1,
+      "message": "Maybe call it something more closely related to what it does (pull down the mac installer)?",
+      "revId": "08f469df0dee3cdd655834600d8c03b54f563a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7341a839_5cdb4c5a",
         "filename": "3pp/puppet-agent/source.sh",
         "patchSetId": 7
