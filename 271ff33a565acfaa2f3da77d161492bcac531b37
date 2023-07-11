@@ -34,6 +34,23 @@
       "parentUuid": "33ba2fe1_05a1170e",
       "revId": "271ff33a565acfaa2f3da77d161492bcac531b37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a02c88f_a38f0160",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1546477
+      },
+      "writtenOn": "2023-07-11T17:47:40Z",
+      "side": 1,
+      "message": "I\u0027d like to figure out how to integrate the installers_mac into fetch.py but I\u0027m not sure how to do this as there are multiple files I want to package up in CIPD for the mac package.",
+      "revId": "271ff33a565acfaa2f3da77d161492bcac531b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
