@@ -70,6 +70,24 @@
       "parentUuid": "bd76f43f_ae1d203f",
       "revId": "2475735f80502b56c96e5b538d862bf9740d5f89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9764d23_31a0fff4",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-11T17:28:43Z",
+      "side": 1,
+      "message": "Yes, specifically, the invocation can be\n\n    git -C /path/to/repo ls-files \u0027**/3pp.pb\u0027\n    \nDoing this on infra.git on my laptop gives:\n\n    $ time git ls-files \u0027**/3pp.pb\u0027 | wc -l\n    108\n    git ls-files \u0027**/3pp.pb\u0027  0.01s user 0.01s system 86% cpu 0.019 total\n    wc -l  0.00s user 0.00s system 26% cpu 0.017 total\n\nAnd on chromium/src:\n\n    time git ls-files \u0027**/3pp.pb\u0027 | wc -l\n    206\n    git ls-files \u0027**/3pp.pb\u0027  0.22s user 0.05s system 64% cpu 0.410 total\n    wc -l  0.00s user 0.00s system 1% cpu 0.409 total",
+      "parentUuid": "834257aa_66633d12",
+      "revId": "2475735f80502b56c96e5b538d862bf9740d5f89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
