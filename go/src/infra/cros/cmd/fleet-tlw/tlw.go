@@ -13,7 +13,6 @@ import (
 	"net/url"
 	"os"
 	"strconv"
-	"strings"
 	"time"
 
 	"go.chromium.org/chromiumos/config/go/api/test/tls"
@@ -28,6 +27,7 @@ import (
 	"golang.org/x/crypto/ssh"
 
 	"infra/cros/cmd/fleet-tlw/internal/cache"
+	"infra/cros/internal/env"
 	"infra/libs/lro"
 	"infra/libs/sshpool"
 	ufsapi "infra/unifiedfleet/api/v1/rpc"
@@ -217,7 +217,24 @@ func (s *tlwServer) cache(ctx context.Context, parsedURL *url.URL, dutName, opNa
 		return
 	}
 
-	u := fmt.Sprintf("%s/download/%s", strings.TrimSuffix(cs, "/"), path)
+	u_stid := ""
+	if stid := env.GetSwarmingTaskID(); len(stid) != 0 {
+		u_stid = "swarming/" + stid
+	}
+
+	u_bbid := ""
+	if bbid := env.GetBuildBucketID(); len(bbid) != 0 {
+		u_bbid = "bbid/" + bbid
+	}
+
+	u, err := url.JoinPath(cs, u_stid, u_bbid, "download", path)
+	if err != nil {
+		log.Printf("CacheForDut: failed to join URL paths: %s", err)
+		if err := s.lroMgr.SetError(opName, status.New(codes.Aborted, err.Error())); err != nil {
+			log.Printf("CacheForDut: failed to set error on %s: %s", opName, err)
+		}
+		return
+	}
 	log.Printf("CacheForDut: result URL: %s", u)
 	if err := s.lroMgr.SetResult(opName, &tls.CacheForDutResponse{Url: u}); err != nil {
 		log.Printf("CacheForDut: failed to set result on %s: %s", opName, err)
