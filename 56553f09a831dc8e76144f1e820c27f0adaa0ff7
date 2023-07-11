@@ -70,6 +70,24 @@
       "parentUuid": "40f30917_27b03b94",
       "revId": "56553f09a831dc8e76144f1e820c27f0adaa0ff7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3f532f7_767589e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-07-11T12:27:21Z",
+      "side": 1,
+      "message": "gredelston@ (original author) might have an opinion (with a lot of stuff in `cros try` we were going for parity with `cros tryjob`). I don\u0027t see a problem with either of these suggestions, though we\u0027d have to check to see if we need further support for patchsets",
+      "parentUuid": "5be86849_16969c1d",
+      "revId": "56553f09a831dc8e76144f1e820c27f0adaa0ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
