@@ -88,6 +88,24 @@
       "parentUuid": "5be86849_16969c1d",
       "revId": "56553f09a831dc8e76144f1e820c27f0adaa0ff7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "882fd534_fbf621fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1504745
+      },
+      "writtenOn": "2023-07-11T18:25:02Z",
+      "side": 1,
+      "message": "I talked to gredelston on Monday (and he informed me he was OoO, so I\u0027m not going to bug him again), and he was fine with the digit extension and said: \"File a go/cros-try-bug or just send your patch to the CI oncaller (go/cros-ci-oncall)\"\n\nWe did not discuss anything about https?://, because I was mostly reporting the bug and not about possible extensions.",
+      "parentUuid": "a3f532f7_767589e0",
+      "revId": "56553f09a831dc8e76144f1e820c27f0adaa0ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
