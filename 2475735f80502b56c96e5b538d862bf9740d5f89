@@ -124,6 +124,24 @@
       "parentUuid": "6c5651fc_5db9e151",
       "revId": "2475735f80502b56c96e5b538d862bf9740d5f89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2f419b3_214e7758",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1196069
+      },
+      "writtenOn": "2023-07-11T20:02:31Z",
+      "side": 1,
+      "message": "Emmm, I noticed that chromium does not use the same submodule concept (.gitsubmodule file) as git expected. So git ls-files greps everything even within the submodules.\n\n```\nzijiehe@zijiehe.c.googlers.com - Tue Jul 11-19:59:45:~/chromium/chromium/src$ time find . -name \u00273pp.pb\u0027 | wc -l\n205\n\nreal\t0m5.476s\nuser\t0m1.864s\nsys\t0m3.595s\nzijiehe@zijiehe.c.googlers.com - Tue Jul 11-20:00:04:~/chromium/chromium/src$ time git ls-files \u0027**/3pp.pb\u0027  | wc -l\n205\n\nreal\t0m0.199s\nuser\t0m0.170s\nsys\t0m0.035s\n```\n\nIt\u0027s much faster than going through the file system, but it cannot solve the issue I am trying to resolve.",
+      "parentUuid": "c219df06_d01e409e",
+      "revId": "2475735f80502b56c96e5b538d862bf9740d5f89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
