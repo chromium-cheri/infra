@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "bceffbe8_dccf8c44",
+        "filename": "go/src/infra/build/siso/toolsupport/msvcutil/scandepsparams.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-12T03:24:43Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "82fd6a25_a5093143",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 33
+      },
+      "revId": "a484acb1ca49c1a054dbc4fcaa395f11783457bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "64618358_276b2f02",
         "filename": "go/src/infra/build/siso/toolsupport/msvcutil/scandepsparams.go",
         "patchSetId": 1
