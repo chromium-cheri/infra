@@ -16,6 +16,24 @@
       "message": "IIUC, this is actually bundling together many different versions into the same CIPD package, but other platforms only have one... is this a good idea? Should we instead track these as separate 3pp packages like \u0027puppet-agent-macos10.14\u0027, \u0027puppet-agent-macos11\u0027, etc. which package a single appropriate version for that OS version?\n\nOr do we need to consider extending 3pp a bit here to differentiate by OS version?",
       "revId": "0b587b2ce73c771708756b15b9f56cb376f92d17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26fc0793_0862e791",
+        "filename": "3pp/puppet-agent/fetch.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1546477
+      },
+      "writtenOn": "2023-07-12T21:28:52Z",
+      "side": 1,
+      "message": "Correct, I\u0027m not aware of how to differentiate by OS version and I didn\u0027t think multiple CIPD packages was a good alternative either, so we bundled them all together. If 3pp would have this capability I think that might be a plus, but defer to @jmpittman@google.com. What are your thoughts and preference?",
+      "parentUuid": "31471048_0d519232",
+      "revId": "0b587b2ce73c771708756b15b9f56cb376f92d17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
