@@ -152,20 +152,22 @@ class RecipesRepo(object):
     return self._recipes_py
 
   def checkout_cl(self, base):
-    """Sync the repo the CL that triggered this build.
+    """Sync the repo to the CL that triggered this build.
+
+    Checkout base, checkout the triggering change, then rebase it on the base.
 
     Assumes this repo is the repo for the CL.
     """
     assert self._cl_revision
-    self.checkout(base, 'checkout base for cherry-pick')
+    self.checkout(base, 'checkout base for rebasing')
+    self._api.git('branch', 'base')
     with self._api.context(cwd=self.root):
+      self._api.git('checkout', self._cl_revision, name='checkout CL')
+      self._api.git('branch', 'cl')
       try:
-        self._api.git(
-            'cherry-pick',
-            self._cl_revision,
-            name='cherry-pick CL onto %s' % base)
+        self._api.git('rebase', 'base', 'cl', name=f'rebase CL onto {base}')
       except self._api.step.StepFailure:
-        self._api.git('cherry-pick', '--abort')
+        self._api.git('rebase', '--abort')
         raise
 
   def checkout_default_ref(self):
@@ -175,8 +177,13 @@ class RecipesRepo(object):
   def checkout(self, checkout_ref, step_name):
     """Check out the specified ref."""
     with self._api.context(cwd=self.root):
-      # Clean out those stale pyc's!
-      self._api.git('clean', '-xf')
+      with self._api.step.nest('clean'):
+        # Remove any existing 'base' or 'cl' branches.
+        self._api.git('branch', '-D', 'base', name='rm branch base',
+                      ok_ret='any')
+        self._api.git('branch', '-D', 'cl', name='rm branch cl', ok_ret='any')
+        # Clean out those stale pyc's!
+        self._api.git('clean', '-xf')
       return self._api.git('checkout', '-f', checkout_ref, name=step_name)
 
   def clear_diffs(self, step_name):
@@ -619,7 +626,7 @@ def GenTests(api):
               'find last non-crashing upstream revision'
               '.get upstream base revision',
               stdout=api.raw_io.output_text('deadbeef')) +
-         api.step_data('cherry-pick CL onto deadbeef', retcode=1))
+         api.step_data('rebase CL onto deadbeef', retcode=1))
 
   # None of the ancestor commits of the upstream repo's main branch are
   # compatible with the downstream repo (they all cause crashes).

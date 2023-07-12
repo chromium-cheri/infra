@@ -414,6 +414,62 @@
     ]
   },
   {
+    "cmd": [],
+    "name": "clean"
+  },
+  {
+    "cmd": [
+      "git",
+      "branch",
+      "-D",
+      "base"
+    ],
+    "cwd": "[CACHE]/builder/recipe_engine/recipe_engine",
+    "infra_step": true,
+    "luci_context": {
+      "realm": {
+        "name": "project:try"
+      },
+      "resultdb": {
+        "current_invocation": {
+          "name": "invocations/build:8945511751514863184",
+          "update_token": "token"
+        },
+        "hostname": "rdbhost"
+      }
+    },
+    "name": "clean.rm branch base",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "git",
+      "branch",
+      "-D",
+      "cl"
+    ],
+    "cwd": "[CACHE]/builder/recipe_engine/recipe_engine",
+    "infra_step": true,
+    "luci_context": {
+      "realm": {
+        "name": "project:try"
+      },
+      "resultdb": {
+        "current_invocation": {
+          "name": "invocations/build:8945511751514863184",
+          "update_token": "token"
+        },
+        "hostname": "rdbhost"
+      }
+    },
+    "name": "clean.rm branch cl",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
     "cmd": [
       "git",
       "clean",
@@ -433,7 +489,10 @@
         "hostname": "rdbhost"
       }
     },
-    "name": "git clean"
+    "name": "clean.git clean",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
   },
   {
     "cmd": [
@@ -581,6 +640,65 @@
     ]
   },
   {
+    "cmd": [],
+    "name": "find last non-crashing upstream revision.clean",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "git",
+      "branch",
+      "-D",
+      "base"
+    ],
+    "cwd": "[CACHE]/builder/recipe_engine/recipe_engine",
+    "infra_step": true,
+    "luci_context": {
+      "realm": {
+        "name": "project:try"
+      },
+      "resultdb": {
+        "current_invocation": {
+          "name": "invocations/build:8945511751514863184",
+          "update_token": "token"
+        },
+        "hostname": "rdbhost"
+      }
+    },
+    "name": "find last non-crashing upstream revision.clean.rm branch base",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "git",
+      "branch",
+      "-D",
+      "cl"
+    ],
+    "cwd": "[CACHE]/builder/recipe_engine/recipe_engine",
+    "infra_step": true,
+    "luci_context": {
+      "realm": {
+        "name": "project:try"
+      },
+      "resultdb": {
+        "current_invocation": {
+          "name": "invocations/build:8945511751514863184",
+          "update_token": "token"
+        },
+        "hostname": "rdbhost"
+      }
+    },
+    "name": "find last non-crashing upstream revision.clean.rm branch cl",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
     "cmd": [
       "git",
       "clean",
@@ -600,9 +718,9 @@
         "hostname": "rdbhost"
       }
     },
-    "name": "find last non-crashing upstream revision.git clean",
+    "name": "find last non-crashing upstream revision.clean.git clean",
     "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@1@@@"
+      "@@@STEP_NEST_LEVEL@2@@@"
     ]
   },
   {
@@ -713,6 +831,62 @@
     "name": "save post-train downstream diff"
   },
   {
+    "cmd": [],
+    "name": "clean (2)"
+  },
+  {
+    "cmd": [
+      "git",
+      "branch",
+      "-D",
+      "base"
+    ],
+    "cwd": "[CACHE]/builder/recipe_engine/recipe_engine",
+    "infra_step": true,
+    "luci_context": {
+      "realm": {
+        "name": "project:try"
+      },
+      "resultdb": {
+        "current_invocation": {
+          "name": "invocations/build:8945511751514863184",
+          "update_token": "token"
+        },
+        "hostname": "rdbhost"
+      }
+    },
+    "name": "clean (2).rm branch base",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "git",
+      "branch",
+      "-D",
+      "cl"
+    ],
+    "cwd": "[CACHE]/builder/recipe_engine/recipe_engine",
+    "infra_step": true,
+    "luci_context": {
+      "realm": {
+        "name": "project:try"
+      },
+      "resultdb": {
+        "current_invocation": {
+          "name": "invocations/build:8945511751514863184",
+          "update_token": "token"
+        },
+        "hostname": "rdbhost"
+      }
+    },
+    "name": "clean (2).rm branch cl",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
     "cmd": [
       "git",
       "clean",
@@ -732,7 +906,10 @@
         "hostname": "rdbhost"
       }
     },
-    "name": "git clean (2)"
+    "name": "clean (2).git clean",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
   },
   {
     "cmd": [
@@ -755,12 +932,34 @@
         "hostname": "rdbhost"
       }
     },
-    "name": "checkout base for cherry-pick"
+    "name": "checkout base for rebasing"
   },
   {
     "cmd": [
       "git",
-      "cherry-pick",
+      "branch",
+      "base"
+    ],
+    "cwd": "[CACHE]/builder/recipe_engine/recipe_engine",
+    "infra_step": true,
+    "luci_context": {
+      "realm": {
+        "name": "project:try"
+      },
+      "resultdb": {
+        "current_invocation": {
+          "name": "invocations/build:8945511751514863184",
+          "update_token": "token"
+        },
+        "hostname": "rdbhost"
+      }
+    },
+    "name": "git branch"
+  },
+  {
+    "cmd": [
+      "git",
+      "checkout",
       "deadbeef"
     ],
     "cwd": "[CACHE]/builder/recipe_engine/recipe_engine",
@@ -777,7 +976,52 @@
         "hostname": "rdbhost"
       }
     },
-    "name": "cherry-pick CL onto deadbeef",
+    "name": "checkout CL"
+  },
+  {
+    "cmd": [
+      "git",
+      "branch",
+      "cl"
+    ],
+    "cwd": "[CACHE]/builder/recipe_engine/recipe_engine",
+    "infra_step": true,
+    "luci_context": {
+      "realm": {
+        "name": "project:try"
+      },
+      "resultdb": {
+        "current_invocation": {
+          "name": "invocations/build:8945511751514863184",
+          "update_token": "token"
+        },
+        "hostname": "rdbhost"
+      }
+    },
+    "name": "git branch (2)"
+  },
+  {
+    "cmd": [
+      "git",
+      "rebase",
+      "base",
+      "cl"
+    ],
+    "cwd": "[CACHE]/builder/recipe_engine/recipe_engine",
+    "infra_step": true,
+    "luci_context": {
+      "realm": {
+        "name": "project:try"
+      },
+      "resultdb": {
+        "current_invocation": {
+          "name": "invocations/build:8945511751514863184",
+          "update_token": "token"
+        },
+        "hostname": "rdbhost"
+      }
+    },
+    "name": "rebase CL onto deadbeef",
     "~followup_annotations": [
       "@@@STEP_EXCEPTION@@@"
     ]
@@ -785,7 +1029,7 @@
   {
     "cmd": [
       "git",
-      "cherry-pick",
+      "rebase",
       "--abort"
     ],
     "cwd": "[CACHE]/builder/recipe_engine/recipe_engine",
@@ -802,7 +1046,63 @@
         "hostname": "rdbhost"
       }
     },
-    "name": "git cherry-pick"
+    "name": "git rebase"
+  },
+  {
+    "cmd": [],
+    "name": "clean (3)"
+  },
+  {
+    "cmd": [
+      "git",
+      "branch",
+      "-D",
+      "base"
+    ],
+    "cwd": "[CACHE]/builder/recipe_engine/recipe_engine",
+    "infra_step": true,
+    "luci_context": {
+      "realm": {
+        "name": "project:try"
+      },
+      "resultdb": {
+        "current_invocation": {
+          "name": "invocations/build:8945511751514863184",
+          "update_token": "token"
+        },
+        "hostname": "rdbhost"
+      }
+    },
+    "name": "clean (3).rm branch base",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "git",
+      "branch",
+      "-D",
+      "cl"
+    ],
+    "cwd": "[CACHE]/builder/recipe_engine/recipe_engine",
+    "infra_step": true,
+    "luci_context": {
+      "realm": {
+        "name": "project:try"
+      },
+      "resultdb": {
+        "current_invocation": {
+          "name": "invocations/build:8945511751514863184",
+          "update_token": "token"
+        },
+        "hostname": "rdbhost"
+      }
+    },
+    "name": "clean (3).rm branch cl",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
   },
   {
     "cmd": [
@@ -824,7 +1124,10 @@
         "hostname": "rdbhost"
       }
     },
-    "name": "git clean (3)"
+    "name": "clean (3).git clean",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
   },
   {
     "cmd": [
@@ -847,12 +1150,34 @@
         "hostname": "rdbhost"
       }
     },
-    "name": "checkout base for cherry-pick (2)"
+    "name": "checkout base for rebasing (2)"
   },
   {
     "cmd": [
       "git",
-      "cherry-pick",
+      "branch",
+      "base"
+    ],
+    "cwd": "[CACHE]/builder/recipe_engine/recipe_engine",
+    "infra_step": true,
+    "luci_context": {
+      "realm": {
+        "name": "project:try"
+      },
+      "resultdb": {
+        "current_invocation": {
+          "name": "invocations/build:8945511751514863184",
+          "update_token": "token"
+        },
+        "hostname": "rdbhost"
+      }
+    },
+    "name": "git branch (3)"
+  },
+  {
+    "cmd": [
+      "git",
+      "checkout",
       "deadbeef"
     ],
     "cwd": "[CACHE]/builder/recipe_engine/recipe_engine",
@@ -869,7 +1194,52 @@
         "hostname": "rdbhost"
       }
     },
-    "name": "cherry-pick CL onto refs/remotes/origin/main"
+    "name": "checkout CL (2)"
+  },
+  {
+    "cmd": [
+      "git",
+      "branch",
+      "cl"
+    ],
+    "cwd": "[CACHE]/builder/recipe_engine/recipe_engine",
+    "infra_step": true,
+    "luci_context": {
+      "realm": {
+        "name": "project:try"
+      },
+      "resultdb": {
+        "current_invocation": {
+          "name": "invocations/build:8945511751514863184",
+          "update_token": "token"
+        },
+        "hostname": "rdbhost"
+      }
+    },
+    "name": "git branch (4)"
+  },
+  {
+    "cmd": [
+      "git",
+      "rebase",
+      "base",
+      "cl"
+    ],
+    "cwd": "[CACHE]/builder/recipe_engine/recipe_engine",
+    "infra_step": true,
+    "luci_context": {
+      "realm": {
+        "name": "project:try"
+      },
+      "resultdb": {
+        "current_invocation": {
+          "name": "invocations/build:8945511751514863184",
+          "update_token": "token"
+        },
+        "hostname": "rdbhost"
+      }
+    },
+    "name": "rebase CL onto refs/remotes/origin/main"
   },
   {
     "cmd": [
