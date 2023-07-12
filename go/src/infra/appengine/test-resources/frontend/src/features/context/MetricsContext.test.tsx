@@ -53,6 +53,135 @@ const mockMetricsWithData: Map<string, Resources.TestMetricsArray> =
       ),
   );
 
+const mockMetricsWithDataTimeline: Map<string, Resources.TestMetricsArray> =
+  new Map<string, Resources.TestMetricsArray>(
+      Object.entries(
+          {
+            '2012-01-02': {
+              'data': [
+                {
+                  metricType: 'NUM_RUNS' as Resources.MetricType,
+                  metricValue: 2,
+                },
+                {
+                  metricType: 'NUM_FAILURES' as Resources.MetricType,
+                  metricValue: 3,
+                },
+                {
+                  metricType: 'AVG_RUNTIME' as Resources.MetricType,
+                  metricValue: 4,
+                },
+                {
+                  metricType: 'TOTAL_RUNTIME' as Resources.MetricType,
+                  metricValue: 5,
+                },
+                {
+                  metricType: 'AVG_CORES' as Resources.MetricType,
+                  metricValue: 6,
+                },
+              ],
+            },
+            '2012-01-03': {
+              'data': [
+                {
+                  metricType: 'NUM_RUNS' as Resources.MetricType,
+                  metricValue: 2,
+                },
+                {
+                  metricType: 'NUM_FAILURES' as Resources.MetricType,
+                  metricValue: 3,
+                },
+                {
+                  metricType: 'AVG_RUNTIME' as Resources.MetricType,
+                  metricValue: 4,
+                },
+                {
+                  metricType: 'TOTAL_RUNTIME' as Resources.MetricType,
+                  metricValue: 5,
+                },
+                {
+                  metricType: 'AVG_CORES' as Resources.MetricType,
+                  metricValue: 6,
+                },
+              ],
+            },
+            '2012-01-04': {
+              'data': [
+                {
+                  metricType: 'NUM_RUNS' as Resources.MetricType,
+                  metricValue: 2,
+                },
+                {
+                  metricType: 'NUM_FAILURES' as Resources.MetricType,
+                  metricValue: 3,
+                },
+                {
+                  metricType: 'AVG_RUNTIME' as Resources.MetricType,
+                  metricValue: 4,
+                },
+                {
+                  metricType: 'TOTAL_RUNTIME' as Resources.MetricType,
+                  metricValue: 5,
+                },
+                {
+                  metricType: 'AVG_CORES' as Resources.MetricType,
+                  metricValue: 6,
+                },
+              ],
+            },
+            '2012-01-05': {
+              'data': [
+                {
+                  metricType: 'NUM_RUNS' as Resources.MetricType,
+                  metricValue: 2,
+                },
+                {
+                  metricType: 'NUM_FAILURES' as Resources.MetricType,
+                  metricValue: 3,
+                },
+                {
+                  metricType: 'AVG_RUNTIME' as Resources.MetricType,
+                  metricValue: 4,
+                },
+                {
+                  metricType: 'TOTAL_RUNTIME' as Resources.MetricType,
+                  metricValue: 5,
+                },
+                {
+                  metricType: 'AVG_CORES' as Resources.MetricType,
+                  metricValue: 6,
+                },
+              ],
+            },
+            '2012-01-06': {
+              'data': [
+                {
+                  metricType: 'NUM_RUNS' as Resources.MetricType,
+                  metricValue: 2,
+                },
+                {
+                  metricType: 'NUM_FAILURES' as Resources.MetricType,
+                  metricValue: 3,
+                },
+                {
+                  metricType: 'AVG_RUNTIME' as Resources.MetricType,
+                  metricValue: 4,
+                },
+                {
+                  metricType: 'TOTAL_RUNTIME' as Resources.MetricType,
+                  metricValue: 5,
+                },
+                {
+                  metricType: 'AVG_CORES' as Resources.MetricType,
+                  metricValue: 6,
+                },
+              ],
+            },
+          },
+      ),
+  );
+
+
 describe('MetricsContext rendering for test snapshot', () => {
   it('populate tests correctly', async () => {
     jest.spyOn(Resources, 'fetchTestMetrics').mockResolvedValue({
@@ -107,6 +236,37 @@ describe('MetricsContext rendering for test snapshot', () => {
     expect(screen.getByText('variant-avgRuntime-4')).toBeInTheDocument();
     expect(screen.getByText('variant-totalRuntime-5')).toBeInTheDocument();
     expect(screen.getByText('variant-avgCores-6')).toBeInTheDocument();
+  });
+});
+
+describe('MetricsContext rendering for test timeline', () => {
+  it('populate tests correctly', async () => {
+    jest.spyOn(Resources, 'fetchTestMetrics').mockResolvedValue({
+      tests: [
+        {
+          testId: '12',
+          testName: 'A',
+          fileName: 'A',
+          metrics: mockMetricsWithDataTimeline,
+          variants: [
+            {
+              suite: 'suite',
+              builder: 'builder',
+              metrics: mockMetricsWithDataTimeline,
+            },
+          ],
+        },
+      ],
+      lastPage: true,
+    });
+    await contextRender((value) => (
+      <>
+        <div>id-{value.data[0]?.timelineViewMetrics.get('2012-01-06')}</div>
+        <div>datesWithDataSize-{value.datesWithData.length}</div>
+      </>
+    ), { props: { timelineView: true } });
+    expect(screen.getByText('id-4')).toBeInTheDocument();
+    expect(screen.getByText('datesWithDataSize-5')).toBeInTheDocument();
   });
 });
 

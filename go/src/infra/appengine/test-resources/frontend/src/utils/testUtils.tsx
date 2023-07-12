@@ -14,6 +14,8 @@ export interface OptionalContext {
   isLoading?: boolean,
   api?: OptionalApi,
   params?: Params,
+  isTimelineView?: boolean,
+  datesWithData?: string[],
 }
 
 export interface OptionalApi {
@@ -38,6 +40,7 @@ const defaultApi: Api = {
   updatePeriod: () => {/**/},
   updateSort: () => {/**/},
   updateAscending: () => {/**/},
+  updateTimelineView: () => {/**/},
 };
 
 const defaultParams: Params = {
@@ -48,6 +51,7 @@ const defaultParams: Params = {
   period: Period.DAY,
   sort: SortType.SORT_NAME,
   ascending: true,
+  timelineView: false,
 };
 
 export function renderWithContext(
@@ -65,6 +69,7 @@ export function renderWithContext(
       updatePeriod: opts.api?.updatePeriod || defaultApi.updatePeriod,
       updateSort: opts.api?.updateSort || defaultApi.updateSort,
       updateAscending: opts.api?.updateAscending || defaultApi.updateAscending,
+      updateTimelineView: opts.api?.updateTimelineView || defaultApi.updateTimelineView,
     },
     params: {
       page: opts.params?.page || defaultParams.page,
@@ -74,8 +79,10 @@ export function renderWithContext(
       period: opts.params?.period || defaultParams.period,
       sort: opts.params?.sort || defaultParams.sort,
       ascending: opts.params?.ascending || defaultParams.ascending,
+      timelineView: opts.params?.timelineView || defaultParams.timelineView,
     },
     isLoading: opts.isLoading || true,
+    datesWithData: opts.datesWithData || [],
   };
   render(
       <BrowserRouter>

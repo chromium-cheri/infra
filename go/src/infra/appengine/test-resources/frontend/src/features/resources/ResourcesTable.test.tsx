@@ -3,8 +3,8 @@
 // found in the LICENSE file.
 
 import { screen } from '@testing-library/react';
-import { Test } from '../context/MetricsContext';
-import { MetricType } from '../../api/resources';
+import { Params, Test } from '../context/MetricsContext';
+import { MetricType, Period, SortType } from '../../api/resources';
 import { renderWithContext } from '../../utils/testUtils';
 import ResourcesTable from './ResourcesTable';
 
@@ -23,6 +23,7 @@ const tests: Test[] = [{
   name: 'testName',
   fileName: 'fileName',
   metrics: mockMetrics,
+  timelineViewMetrics: new Map<string, number>(),
   isLeaf: false,
   nodes: [
     {
@@ -30,6 +31,7 @@ const tests: Test[] = [{
       name: 'suite',
       subname: 'builder',
       metrics: mockMetrics,
+      timelineViewMetrics: new Map<string, number>(),
       isLeaf: true,
       nodes: [],
     },
@@ -38,6 +40,7 @@ const tests: Test[] = [{
       name: 'suite',
       subname: 'builder',
       metrics: mockMetrics,
+      timelineViewMetrics: new Map<string, number>(),
       isLeaf: true,
       nodes: [],
     },
@@ -45,7 +48,7 @@ const tests: Test[] = [{
 }];
 
 describe('when rendering the ResourcesTable', () => {
-  it('should render the TableContainer', () => {
+  it('should render the TableContainer with snapshot view', () => {
     renderWithContext(<ResourcesTable/>, { data: tests });
     expect(screen.getByTestId('tableBody')).toBeInTheDocument();
     expect(screen.getByText('Test Suite')).toBeInTheDocument();
@@ -54,6 +57,22 @@ describe('when rendering the ResourcesTable', () => {
     expect(screen.getByText('Avg Runtime')).toBeInTheDocument();
     expect(screen.getByText('Total Runtime')).toBeInTheDocument();
     expect(screen.getByText('Avg Cores')).toBeInTheDocument();
+  });
+  it('should render the TableContainer with timeline view', () => {
+    const params: Params = {
+      page: 0,
+      rowsPerPage: 25,
+      filter: '',
+      date: new Date(),
+      period: Period.DAY,
+      sort: SortType.SORT_AVG_CORES,
+      ascending: true,
+      timelineView: true,
+    };
+    renderWithContext(<ResourcesTable/>, { data: tests, params: params, datesWithData: ['1', '2'] });
+    expect(screen.getByTestId('tableBody')).toBeInTheDocument();
+    expect(screen.getByText('Test Suite')).toBeInTheDocument();
+    expect(screen.getAllByTestId('timelineHeader')).toHaveLength(2);
   });
 });
 

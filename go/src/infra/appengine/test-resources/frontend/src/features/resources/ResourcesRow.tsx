@@ -1,34 +1,50 @@
 // Copyright 2023 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-import { useState } from 'react';
+import { useContext, useState } from 'react';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import { IconButton, TableCell, TableRow } from '@mui/material';
 import { formatNumber, formatTime } from '../../utils/formatUtils';
 import { MetricType } from '../../api/resources';
-import { Node } from '../context/MetricsContext';
+import { Node, MetricsContext } from '../context/MetricsContext';
 
 export interface ResourcesRowProps {
   data: Node,
   depth: number,
 }
 
-// Display the metrics in TableCell Format
-export function displayMetrics(metrics: Map<MetricType, number>) {
-  return (
-    <>
-      <TableCell data-testid="tableCell" align="right">{formatNumber(metrics.get(MetricType.NUM_RUNS) || 0)}</TableCell>
-      <TableCell data-testid="tableCell" align="right">{formatNumber(metrics.get(MetricType.NUM_FAILURES) || 0)}</TableCell>
-      <TableCell data-testid="tableCell" align="right">{formatTime(metrics.get(MetricType.AVG_RUNTIME) || 0)}</TableCell>
-      <TableCell data-testid="tableCell" align="right">{formatTime(metrics.get(MetricType.TOTAL_RUNTIME) || 0)}</TableCell>
-      <TableCell data-testid="tableCell" align="right">{formatNumber(metrics.get(MetricType.AVG_CORES) || 0)}</TableCell>
-    </>
-  );
-}
-
 function ResourcesRow(props: ResourcesRowProps) {
+  const { params, datesWithData } = useContext(MetricsContext);
   const [isOpen, setIsOpen] = useState(false);
   const rotate = isOpen ? 'rotate(0deg)' : 'rotate(270deg)';
+
+  function displayMetrics(metrics: Map<MetricType, number>) {
+    if (params.timelineView) {
+      datesWithData.sort();
+      const bodyArr = [] as JSX.Element[];
+      datesWithData.forEach((date) => {
+        bodyArr.push(
+            <TableCell key={date} component="th" align="right" data-testid="timelineTest">
+              {formatNumber(Number(props.data.timelineViewMetrics.get(date)))}
+            </TableCell>,
+        );
+      });
+      return (
+        <>
+          { bodyArr }
+        </>
+      );
+    }
+    return (
+      <>
+        <TableCell data-testid="tableCell" align="right">{formatNumber(metrics.get(MetricType.NUM_RUNS) || 0)}</TableCell>
+        <TableCell data-testid="tableCell" align="right">{formatNumber(metrics.get(MetricType.NUM_FAILURES) || 0)}</TableCell>
+        <TableCell data-testid="tableCell" align="right">{formatTime(metrics.get(MetricType.AVG_RUNTIME) || 0)}</TableCell>
+        <TableCell data-testid="tableCell" align="right">{formatTime(metrics.get(MetricType.TOTAL_RUNTIME) || 0)}</TableCell>
+        <TableCell data-testid="tableCell" align="right">{formatNumber(metrics.get(MetricType.AVG_CORES) || 0)}</TableCell>
+      </>
+    );
+  }
   return (
     <>
       <TableRow
