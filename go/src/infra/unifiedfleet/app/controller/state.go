@@ -1,4 +1,4 @@
-// Copyright 2020 The Chromium OS Authors. All rights reserved.
+// Copyright 2020 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -54,6 +54,10 @@ func UpdateState(ctx context.Context, stateRecord *ufspb.StateRecord) (*ufspb.St
 		if err != nil {
 			logging.Errorf(ctx, "Failed to update ResourceState: GetMachineLSE %s failed: %s", name, err)
 		} else {
+			if err := util.CheckPermission(ctx, util.ConfigurationsUpdate, lse.GetRealm()); err != nil {
+				return err
+			}
+
 			// Copy for logging
 			oldMachinelseCopy := proto.Clone(lse).(*ufspb.MachineLSE)
 			lse.ResourceState = stateRecord.GetState()

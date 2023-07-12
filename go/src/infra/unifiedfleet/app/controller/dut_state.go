@@ -21,6 +21,7 @@ import (
 	"infra/unifiedfleet/app/config"
 	"infra/unifiedfleet/app/model/inventory"
 	"infra/unifiedfleet/app/model/state"
+	"infra/unifiedfleet/app/util"
 )
 
 // GetDutState returns the DutState for the ChromeOS device.
@@ -98,6 +99,10 @@ func UpdateDutState(ctx context.Context, ds *chromeosLab.DutState) (*chromeosLab
 		// It's not ok that no such DUT (machine lse) exists in UFS.
 		machineLSE, err := inventory.GetMachineLSE(ctx, ds.GetHostname())
 		if err != nil {
+			return err
+		}
+
+		if err := util.CheckPermission(ctx, util.ConfigurationsUpdate, machineLSE.GetRealm()); err != nil {
 			return err
 		}
 
