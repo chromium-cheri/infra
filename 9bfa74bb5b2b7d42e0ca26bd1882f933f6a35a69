@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c42ce2d9_5e68b11b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111977
+      },
+      "writtenOn": "2023-07-12T20:39:51Z",
+      "side": 1,
+      "message": "bpastene: do you know if something went wrong and prevented this CL from being reported by Git Watcher in the associated bug? I also don\u0027t remember what needs to be rolled where for the bot to start using the new code anymore :/",
+      "revId": "9bfa74bb5b2b7d42e0ca26bd1882f933f6a35a69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
