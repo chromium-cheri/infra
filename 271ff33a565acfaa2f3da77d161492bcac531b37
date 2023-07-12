@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83240248_5b602a15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1546477
+      },
+      "writtenOn": "2023-07-12T17:30:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a02c88f_a38f0160",
+      "revId": "271ff33a565acfaa2f3da77d161492bcac531b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea70fe24_15b62b71",
@@ -66,6 +84,24 @@
       "writtenOn": "2023-07-12T05:20:49Z",
       "side": 1,
       "message": "Is there any reason this script can\u0027t be merged into fetch.py?",
+      "revId": "271ff33a565acfaa2f3da77d161492bcac531b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5eeff1e_21c8c882",
+        "filename": "3pp/puppet-agent/installers_mac.sh",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1546477
+      },
+      "writtenOn": "2023-07-12T17:30:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea70fe24_15b62b71",
       "revId": "271ff33a565acfaa2f3da77d161492bcac531b37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
