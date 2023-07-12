@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4a5bf49_bc40bdb6",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-12T17:36:17Z",
+      "side": 1,
+      "message": "I think we need to make sure we\u0027ve checked out e.g. FETCH_HEAD or something so we\u0027re not accidentally on a branch we\u0027re trying to delete?",
+      "revId": "bc806d14b70520cea444b51bfa18f584fefc6491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
