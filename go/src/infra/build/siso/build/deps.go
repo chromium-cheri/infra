@@ -52,6 +52,7 @@ func depsFastStep(ctx context.Context, b *Builder, step *Step) (*Step, error) {
 	if err != nil {
 		return nil, fmt.Errorf("failed to get fast deps log (deps=%q): %v", step.cmd.Deps, err)
 	}
+	clog.Infof(ctx, "deps=%q depsIns=%d", step.cmd.Deps, len(depsIns))
 	newCmd, err := ds.DepsFastCmd(ctx, b, step.cmd)
 	if err != nil {
 		return nil, err
