@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9d693d5c_fbd611a4",
+        "filename": "3pp/puppet-agent/fetch.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-07-12T14:40:22Z",
+      "side": 1,
+      "message": "See https://source.chromium.org/chromium/infra/infra/+/main:recipes/recipe_modules/support_3pp/spec.proto;l\u003d451\n\nGenerally for fetch script, `latest` will print the latest version, and `get_url` will return url, ext, name in json (both ext and name is optional).\n\nSo you can also use this script for mac.",
+      "parentUuid": "f01266d0_654c1ef5",
+      "revId": "08f469df0dee3cdd655834600d8c03b54f563a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a37c62ee_203f625b",
         "filename": "3pp/puppet-agent/fetch.py",
         "patchSetId": 7
