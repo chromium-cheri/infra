@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c4c8afe_961f5448",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1356118
+      },
+      "writtenOn": "2023-07-12T00:46:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1837b072_21bbb03a",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 54
+      },
+      "revId": "e89d9322bf9806eac4aac5fff82b61c442ff005c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78917122_1ba3e0c2",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-06-17T08:16:10Z",
       "side": 1,
       "message": "not cherry-pick any more?",
+      "range": {
+        "startLine": 160,
+        "startChar": 43,
+        "endLine": 160,
+        "endChar": 49
+      },
+      "revId": "e89d9322bf9806eac4aac5fff82b61c442ff005c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ec3d324_f779251d",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1356118
+      },
+      "writtenOn": "2023-07-12T00:46:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78917122_1ba3e0c2",
       "range": {
         "startLine": 160,
         "startChar": 43,
