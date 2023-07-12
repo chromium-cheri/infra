@@ -16,6 +16,24 @@
       "message": "unrelated change, but this prevents the tool from spitting out:\n\n```\nsysctl: unknown oid \u0027sysctl.proc_translated\u0027\n```\n\nevery time I run it on mac 😊",
       "revId": "c75cd64ca8f5fe4e21e09c8b8b85f5938a52596a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e311906_e65cad79",
+        "filename": "infra/tools/dockerbuild/build_platform.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-07-12T05:12:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "73a38530_a607ed56",
+      "revId": "c75cd64ca8f5fe4e21e09c8b8b85f5938a52596a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
