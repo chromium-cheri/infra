@@ -90,6 +90,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eb56646_72a00695",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-07-12T00:12:22Z",
+      "side": 1,
+      "message": "Thanks. Yes, I generally prefer functional style unless it\u0027s not applicable to make it easier to reason about. Since it\u0027s using `append` seems like it\u0027s allocating a new array if the slice is full which won\u0027t be visible by the caller.",
+      "parentUuid": "83e134f6_257249ad",
+      "revId": "4d26687c887c3f8491adfafe1fc5d199ca40a381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a73ad38_8dbfae21",
