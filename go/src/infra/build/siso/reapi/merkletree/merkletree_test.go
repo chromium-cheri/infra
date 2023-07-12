@@ -475,6 +475,11 @@ func TestBuildWithSubTree(t *testing.T) {
 		},
 		{
 			ent: Entry{
+				Name: ".",
+			},
+		},
+		{
+			ent: Entry{
 				Name: "base/base.h",
 				Data: digest.FromBytes("base.h", []byte("base.h")),
 			},
