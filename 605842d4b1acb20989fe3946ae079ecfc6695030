@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89275c78_e82835e6",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-12T21:05:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3868bf0b_3330ce4b",
+      "revId": "605842d4b1acb20989fe3946ae079ecfc6695030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ec063b5_8e69046c",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-07-12T18:11:42Z",
       "side": 1,
       "message": "Maybe consider datesToShow and put it below data",
+      "revId": "605842d4b1acb20989fe3946ae079ecfc6695030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b70c4a3e_ee4b043b",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-12T21:05:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ec063b5_8e69046c",
       "revId": "605842d4b1acb20989fe3946ae079ecfc6695030",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a24f802_5c87a775",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-12T21:05:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3b041cd_6d16f765",
+      "revId": "605842d4b1acb20989fe3946ae079ecfc6695030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e482e657_42a95439",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-07-12T18:11:42Z",
       "side": 1,
       "message": "This should match the default value for setDate",
+      "revId": "605842d4b1acb20989fe3946ae079ecfc6695030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1358964e_b0ae5aaf",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-12T21:05:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e482e657_42a95439",
       "revId": "605842d4b1acb20989fe3946ae079ecfc6695030",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7656b1df_4dbe8722",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-12T21:05:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f3d1689_936faf35",
+      "revId": "605842d4b1acb20989fe3946ae079ecfc6695030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93213ee6_7df6313e",
@@ -103,6 +193,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "496a8e25_60179c46",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-12T21:05:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93213ee6_7df6313e",
+      "revId": "605842d4b1acb20989fe3946ae079ecfc6695030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f88d8a8_a64a05b7",
@@ -116,6 +224,24 @@
       "writtenOn": "2023-07-12T18:11:42Z",
       "side": 1,
       "message": "This shouldn\u0027t be needed. Compute dates should be in sorted order already",
+      "revId": "605842d4b1acb20989fe3946ae079ecfc6695030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83c7a83c_911e3c3a",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-12T21:05:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f88d8a8_a64a05b7",
       "revId": "605842d4b1acb20989fe3946ae079ecfc6695030",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -139,6 +265,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "69a65c96_7df15384",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-12T21:05:18Z",
+      "side": 1,
+      "message": "When I had it like above, nothing surfaced on the front end. Even with \n\n```\n{ datesWithData.map((date) \u003d\u003e (\n  \u003cp\u003eTesting{date}\u003cp/\u003e\n) }\n```",
+      "parentUuid": "bc025c5a_6869861a",
+      "revId": "605842d4b1acb20989fe3946ae079ecfc6695030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "65a61b8c_70494539",
         "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesTable.tsx",
         "patchSetId": 2
@@ -150,6 +294,24 @@
       "writtenOn": "2023-07-12T18:11:42Z",
       "side": 1,
       "message": "Same thing here as with the rows.",
+      "revId": "605842d4b1acb20989fe3946ae079ecfc6695030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "159c51b3_c883afea",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesTable.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-12T21:05:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65a61b8c_70494539",
       "revId": "605842d4b1acb20989fe3946ae079ecfc6695030",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -167,6 +329,24 @@
       "writtenOn": "2023-07-12T18:11:42Z",
       "side": 1,
       "message": "Can you just call this _ without a type?",
+      "revId": "605842d4b1acb20989fe3946ae079ecfc6695030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e18b3a40_a160489e",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesToolbar.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-12T21:05:18Z",
+      "side": 1,
+      "message": "Nope, we need two arguments for onChange",
+      "parentUuid": "411a5854_0e9f0efa",
       "revId": "605842d4b1acb20989fe3946ae079ecfc6695030",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
