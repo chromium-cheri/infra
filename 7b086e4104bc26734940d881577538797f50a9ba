@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66fefaaa_26f7049f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111977
+      },
+      "writtenOn": "2023-07-12T09:19:08Z",
+      "side": 1,
+      "message": "danakj: I\u0027m not sure if M116 is capable of running build_rust.py in the bot so I\u0027ve chosen to go with M117. There haven\u0027t been new M115 tarballs available to packagers since July 6.",
+      "revId": "7b086e4104bc26734940d881577538797f50a9ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
