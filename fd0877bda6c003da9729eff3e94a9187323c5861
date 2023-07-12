@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74b76504_e4ce6948",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-07-12T22:43:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5bdcf0f_ca1238ab",
+      "revId": "fd0877bda6c003da9729eff3e94a9187323c5861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07506b15_3b621cfe",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-07-12T17:52:21Z",
       "side": 1,
       "message": "I think it\u0027s fine. The check takes, what, 500ms? Doesn\u0027t matter compared to the 2 minutes to run make.bash.",
+      "range": {
+        "startLine": 601,
+        "startChar": 1,
+        "endLine": 603,
+        "endChar": 26
+      },
+      "revId": "fd0877bda6c003da9729eff3e94a9187323c5861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45273c7b_d4a2fea3",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-07-12T22:43:54Z",
+      "side": 1,
+      "message": "this will actually download from RBE-CAS, which takes a few seconds (2-5 seconds, IIRC). perhaps not worth worrying about?\n\nAFAIK there\u0027s no way to ask RBE-CAS directly. perhaps there\u0027s an RPC I can make?",
+      "parentUuid": "07506b15_3b621cfe",
       "range": {
         "startLine": 601,
         "startChar": 1,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "401be6a0_0b13470d",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-07-12T22:43:54Z",
+      "side": 1,
+      "message": "my bad. I was previously depending on the old jsonpb package which notably *doesn\u0027t* have a Marshal function.",
+      "parentUuid": "465f70e2_58cc55b4",
+      "revId": "fd0877bda6c003da9729eff3e94a9187323c5861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee0752cb_c45c078a",
@@ -71,6 +131,24 @@
       "writtenOn": "2023-07-12T17:52:21Z",
       "side": 1,
       "message": "IIRC there\u0027s a client library we could use if we wanted?",
+      "revId": "fd0877bda6c003da9729eff3e94a9187323c5861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9b34365_88fc60c4",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-07-12T22:43:54Z",
+      "side": 1,
+      "message": "indeed, though I\u0027d prefer to shell out in this case (even though I agree it seems silly). the main issue is pulling out ResultDB information from LUCI_CONTEXT, which the CLI knows how to do, but I\u0027m reluctant to hard-code. (there\u0027s no lucictx.GetResultDB, probably because there hasn\u0027t been a user for it yet...)\n\nI think we should revisit this in the context of testing. I left a TODO.\n\nsome additional context:\n\nall these tools exist IIRC because writing direct API calls from recipes is a pain, and it allows for shifting the more complex logic to Go. but we\u0027re already in Go, so it would probably be worthwhile putting in some work to move this functionality into just regular Go APIs.\n\nalso it\u0027s in principle kinda nice that in theory someone could just execute the commands listed in the steps and it would just work. but I\u0027m not sure if there\u0027s real long-term value there.",
+      "parentUuid": "ee0752cb_c45c078a",
       "revId": "fd0877bda6c003da9729eff3e94a9187323c5861",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -94,6 +172,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a15ffc3_21348f3c",
+        "filename": "go/src/infra/experimental/golangbuild/runners.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-07-12T22:43:54Z",
+      "side": 1,
+      "message": "yeah, sorry about that. churn was the main reason I didn\u0027t shuffle things around, but I had the same thought when implementing it.\n\nwould you prefer if I shuffled functions so they\u0027re closer to their (only) uses? I can also do it in a follow-up.",
+      "parentUuid": "ba9b9737_b7ec7523",
+      "revId": "fd0877bda6c003da9729eff3e94a9187323c5861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f717b48d_0735c8b9",
         "filename": "go/src/infra/experimental/golangbuild/runners.go",
         "patchSetId": 3
@@ -105,6 +201,30 @@
       "writtenOn": "2023-07-12T17:52:21Z",
       "side": 1,
       "message": "What\u0027s wrong with the proto? Can\u0027t add the method below?",
+      "range": {
+        "startLine": 146,
+        "startChar": 5,
+        "endLine": 146,
+        "endChar": 14
+      },
+      "revId": "fd0877bda6c003da9729eff3e94a9187323c5861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90706d1a_7e96e256",
+        "filename": "go/src/infra/experimental/golangbuild/runners.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-07-12T22:43:54Z",
+      "side": 1,
+      "message": "that (it would have to be a function) and proto structs break comparability, so noSharding doesn\u0027t quite work.\n\nI left it as-is but I don\u0027t really feel strongly either way.",
+      "parentUuid": "f717b48d_0735c8b9",
       "range": {
         "startLine": 146,
         "startChar": 5,
