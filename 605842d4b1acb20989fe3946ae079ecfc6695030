@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3868bf0b_3330ce4b",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-12T18:11:42Z",
+      "side": 1,
+      "message": "This can be combined with the one below by using Map\u003cstring, Map\u003cMetricType, number\u003e\u003e",
+      "revId": "605842d4b1acb20989fe3946ae079ecfc6695030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ec063b5_8e69046c",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-12T18:11:42Z",
+      "side": 1,
+      "message": "Maybe consider datesToShow and put it below data",
+      "revId": "605842d4b1acb20989fe3946ae079ecfc6695030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3b041cd_6d16f765",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-12T18:11:42Z",
+      "side": 1,
+      "message": "I think this can be reduced to something like:\n\n```\nmetricsMap \u003d new Map\u003cstring, ...\u003e\nmetrics.forEach((date, metricsArray) \u003d\u003e {\n  const map \u003d new Map\u003cMetricType, number\u003e\n  metricsArray.forEach((metricType, number) \u003d\u003e {\n    map.set(metricType, number);\n  }\n  metricsMap.set(date, map);\n}\n```",
+      "revId": "605842d4b1acb20989fe3946ae079ecfc6695030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e482e657_42a95439",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-12T18:11:42Z",
+      "side": 1,
+      "message": "This should match the default value for setDate",
+      "revId": "605842d4b1acb20989fe3946ae079ecfc6695030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f3d1689_936faf35",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-12T18:11:42Z",
+      "side": 1,
+      "message": "This should be extracted as a separate function outside of this component. It should be a pure function, so something like\n\n```\nfunction computeDates(date: Date, period: Period, periodsBefore: number): string[] {\n  ...\n}\n```\nI have something very similar here: https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/appengine/statsui/frontend/src/utils/dateUtils.ts;l\u003d31\n\nin fetchTestMetricsHelper,\n```\nloadingCount++;\nconst datesToFetch \u003d computeDates(...);\n...\n      loadingCount--;\n      setDatesToShow(datesToFetch);\n```",
+      "revId": "605842d4b1acb20989fe3946ae079ecfc6695030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93213ee6_7df6313e",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-12T18:11:42Z",
+      "side": 1,
+      "message": "Don\u0027t need to create a new date.\n```\nconst newDate \u003d new Date(date).setDate(date.getDate() - (...));\ncomputedDates.push(newDate);\n```",
+      "revId": "605842d4b1acb20989fe3946ae079ecfc6695030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f88d8a8_a64a05b7",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-12T18:11:42Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be needed. Compute dates should be in sorted order already",
+      "revId": "605842d4b1acb20989fe3946ae079ecfc6695030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc025c5a_6869861a",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesRow.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-12T18:11:42Z",
+      "side": 1,
+      "message": "```\n{ datesWithData.map((date) \u003d\u003e (\n  \u003cTableCell ...\u003e\n) }\n```",
+      "revId": "605842d4b1acb20989fe3946ae079ecfc6695030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65a61b8c_70494539",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesTable.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-12T18:11:42Z",
+      "side": 1,
+      "message": "Same thing here as with the rows.",
+      "revId": "605842d4b1acb20989fe3946ae079ecfc6695030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "411a5854_0e9f0efa",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesToolbar.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-12T18:11:42Z",
+      "side": 1,
+      "message": "Can you just call this _ without a type?",
+      "revId": "605842d4b1acb20989fe3946ae079ecfc6695030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
