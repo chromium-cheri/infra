@@ -34,6 +34,24 @@
       "parentUuid": "98aded55_95454bdf",
       "revId": "8c485f3e91f4b7f84e370b7c2958815cbaf2c28f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0be037ac_52b29ba6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-12T18:04:40Z",
+      "side": 1,
+      "message": "Yes, qscheduler tests are executed by infra try builders. Once this CL lands, qscheduler-swarming-dev will also be automatically updated I\u0027ll verify it doesn\u0027t crash.",
+      "parentUuid": "28e4f007_5210ff8a",
+      "revId": "8c485f3e91f4b7f84e370b7c2958815cbaf2c28f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
