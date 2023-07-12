@@ -34,6 +34,24 @@
       "parentUuid": "c42ce2d9_5e68b11b",
       "revId": "9bfa74bb5b2b7d42e0ca26bd1882f933f6a35a69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f8f36f7_d756b3d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111977
+      },
+      "writtenOn": "2023-07-12T21:29:42Z",
+      "side": 1,
+      "message": "\u003e As for rolling, for this particular bot + recipe, it should be ~instant. ie: https://chrome-infra-packages.appspot.com/p/infra/recipe_bundles/chromium.googlesource.com/infra/infra/+/refs/heads/main is currently tagged with git revs past this CL, so the next regularly-scheduled build should have this CL\n\nErm, this is slightly embarassing: I apparently fixed the Build From Tarball recipe/bot, not the publish tarball ones 😄 I\u0027ll send another CL fixing the right thing now.",
+      "parentUuid": "01b287bc_f4c60c30",
+      "revId": "9bfa74bb5b2b7d42e0ca26bd1882f933f6a35a69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
