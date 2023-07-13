@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c5ff1e8_748448c9",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-07-13T00:27:07Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "23f4ae9d_e54f118f",
+      "range": {
+        "startLine": 469,
+        "startChar": 5,
+        "endLine": 469,
+        "endChar": 30
+      },
+      "revId": "68df6e862cceec9bc3e3356583f2d145d6899957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "540f0485_17b2e330",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "I don\u0027t think it is needed here (short-circuit OR operator will not evaluate RHS if LHS is true, thus imagePath is guaranteed to be not-nil in this part of the expression).\n\nThat said, I assume you are saying this is because you have a local convention of using Get...() everywhere even if it is not strictly needed, so I have updated all proto accesses (here and below).",
       "parentUuid": "540f0485_17b2e330",
+      "range": {
+        "startLine": 481,
+        "startChar": 34,
+        "endLine": 481,
+        "endChar": 42
+      },
+      "revId": "68df6e862cceec9bc3e3356583f2d145d6899957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7b01862_d8d21461",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-07-13T00:27:07Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "2b629530_bf965a3b",
       "range": {
         "startLine": 481,
         "startChar": 34,
