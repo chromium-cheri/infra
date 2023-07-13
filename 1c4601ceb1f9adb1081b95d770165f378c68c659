@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7ce80b9_e5dc1a6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2023-07-13T20:57:37Z",
+      "side": 1,
+      "message": "Exception list will move to protos to make this process less release based.",
+      "revId": "1c4601ceb1f9adb1081b95d770165f378c68c659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
