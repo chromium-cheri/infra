@@ -1,0 +1,51 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22c301f2_82fa8078",
+        "filename": "go/src/infra/cros/internal/generator/generator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2023-07-13T19:50:01Z",
+      "side": 1,
+      "message": "Did the presubmits have you change the year?",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "6c31d718bd71dfb93ac6771a8fc7aebfdffff21d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75a9963e_3fb2b670",
+        "filename": "go/src/infra/cros/internal/generator/generator_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1099,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2023-07-13T19:50:01Z",
+      "side": 1,
+      "message": "\u003e Nit: Please avoid \u0027master\u0027. Suggested replacements include \u0027main\u0027 and \u0027primary\u0027 and \u0027producer\u0027. Reach out to community@chromium.org if you have questions.\n\nPlease fix.",
+      "parentUuid": "802bca1f_dcdde558",
+      "range": {
+        "startLine": 1099,
+        "startChar": 92,
+        "endLine": 1099,
+        "endChar": 98
+      },
+      "revId": "6c31d718bd71dfb93ac6771a8fc7aebfdffff21d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
