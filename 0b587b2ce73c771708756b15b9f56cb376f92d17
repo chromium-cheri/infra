@@ -34,6 +34,24 @@
       "parentUuid": "31471048_0d519232",
       "revId": "0b587b2ce73c771708756b15b9f56cb376f92d17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f0ea9ab_70035f78",
+        "filename": "3pp/puppet-agent/fetch.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2023-07-13T04:23:52Z",
+      "side": 1,
+      "message": "It is currently unclear if we really need different versions per OS or why Puppet Labs has chosen to do so, but we almost definitely need it per architecture. However, I do feel they should, at the least, all be separate instances of a package with tags for version in the same way that something like xcode has one package path, but different tagged versions at that path in cipd.\n\nTracking separate packages is probably the easiest thing to do, but I feel it may be inevitable to, as Robbie said, \"consider extending 3pp a bit here to differentiate by OS version.\"",
+      "parentUuid": "26fc0793_0862e791",
+      "revId": "0b587b2ce73c771708756b15b9f56cb376f92d17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
