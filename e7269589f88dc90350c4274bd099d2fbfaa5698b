@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "543e29a6_86d93b7a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_state_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-07-13T17:13:20Z",
+      "side": 1,
+      "message": "since we change realm now too when `UpdateDutState`",
+      "revId": "e7269589f88dc90350c4274bd099d2fbfaa5698b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
