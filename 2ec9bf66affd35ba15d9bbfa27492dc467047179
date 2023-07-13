@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dc98560_d9a4c26e",
+        "filename": "build/images/deterministic/fleet-caching-backend/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-13T22:54:43Z",
+      "side": 1,
+      "message": "I would recommend not doing this; in general it blocks large scale refactoring efforts which need to touch across many files. Gerrit and git cl will always prefer the owners in this file before trying to suggest owners from parent directories.",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 12
+      },
+      "revId": "2ec9bf66affd35ba15d9bbfa27492dc467047179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
