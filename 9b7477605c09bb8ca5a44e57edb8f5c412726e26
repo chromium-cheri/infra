@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc52cdc9_426e43a8",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/docker/Dockerfile",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-13T22:56:12Z",
+      "side": 1,
+      "message": "wow, that\u0027s a heavy base dependency :/",
+      "revId": "9b7477605c09bb8ca5a44e57edb8f5c412726e26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
