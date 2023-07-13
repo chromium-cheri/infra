@@ -14,7 +14,6 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
-	"go.chromium.org/luci/server/auth"
 	"google.golang.org/genproto/protobuf/field_mask"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
@@ -1171,7 +1170,7 @@ func validateUpdateRecoveryData(ctx context.Context, hostname string) error {
 	}
 
 	if err := util.CheckPermission(ctx, util.ConfigurationsUpdate, lse.GetRealm()); err != nil {
-		logging.Infof(ctx, "User %s missing permission in realm %s for UpdateRecoveryData", auth.CurrentIdentity(ctx), lse.GetRealm())
+		return err
 	}
 
 	return nil
@@ -1234,7 +1233,7 @@ func validateUpdateTestData(ctx context.Context, hostname string) error {
 	}
 
 	if err := util.CheckPermission(ctx, util.ConfigurationsUpdate, lse.GetRealm()); err != nil {
-		logging.Infof(ctx, "User %s missing permission in realm %s for UpdateTestData", auth.CurrentIdentity(ctx), lse.GetRealm())
+		return err
 	}
 
 	return nil
