@@ -121,6 +121,9 @@ type Options struct {
 	// otherwise, builder will start many steps, so hard to
 	// test !hasReady before b.failuresAllowed.
 	UnitTest bool
+
+	// RemoteLimit limits the number of remote actions that can run in parallel.
+	RemoteLimit int
 }
 
 var experiments Experiments
@@ -243,6 +246,9 @@ func New(ctx context.Context, graph Graph, opts Options) (*Builder, error) {
 	localLimit := numCPU
 	rewrapLimit := limitForREWrapper(ctx, numCPU)
 	remoteLimit := remoteLimitFactor * numCPU
+	if opts.RemoteLimit > 0 {
+		remoteLimit = opts.RemoteLimit
+	}
 	// on many cores machine, it would hit default max thread limit = 10000
 	// usually, it would require 1/3 threads of stepLimit (cache miss case?)
 	maxThreads := stepLimit / 3
