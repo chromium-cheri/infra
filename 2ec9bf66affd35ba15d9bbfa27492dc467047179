@@ -22,6 +22,30 @@
       },
       "revId": "2ec9bf66affd35ba15d9bbfa27492dc467047179",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aa0d175_1dcbad47",
+        "filename": "build/images/deterministic/fleet-caching-backend/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-07-13T23:06:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dc98560_d9a4c26e",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 12
+      },
+      "revId": "2ec9bf66affd35ba15d9bbfa27492dc467047179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
