@@ -1,0 +1,15 @@
+{
+  "suiteInfo": {
+    "suiteRequest": {
+      "testSuite": {
+        "name": "suite2",
+        "testCaseTagCriteria": {
+          "tags": [
+            "suite:wifi_perf"
+          ]
+        }
+      }
+    },
+    "suiteMetadata": {}
+  }
+}
