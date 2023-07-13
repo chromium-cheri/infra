@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6e6922c_6e931b4f",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-13T09:05:38Z",
+      "side": 1,
+      "message": "no need to have hard limit?",
+      "revId": "d24285e92a12d3fb41710f77f7eb57bbea371c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d41021d2_0f854637",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-13T09:05:38Z",
+      "side": 1,
+      "message": "better to mention\n - non-positive will use default value\n - default uses reasonable enough large, so usually no need to set this.\n - larger value may have risk of crash (too many goroutines etc) or slower due to contentions.\n - may need to set smaller value when reproxy doesn\u0027t work well.\n \n ?",
+      "revId": "d24285e92a12d3fb41710f77f7eb57bbea371c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
