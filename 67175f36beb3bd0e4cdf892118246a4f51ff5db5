@@ -16,6 +16,24 @@
       "message": "this will cap for reproxy and native remote only, not rewrapper.\n\nWAI?\n\nneed to document in flag?",
       "revId": "67175f36beb3bd0e4cdf892118246a4f51ff5db5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12768464_32218284",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-07-13T07:51:54Z",
+      "side": 1,
+      "message": "Ok, let\u0027s set `rewrapLimit`, too.",
+      "parentUuid": "dc33c7ec_102c1d43",
+      "revId": "67175f36beb3bd0e4cdf892118246a4f51ff5db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
