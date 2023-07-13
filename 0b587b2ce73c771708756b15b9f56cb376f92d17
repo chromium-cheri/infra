@@ -70,6 +70,24 @@
       "parentUuid": "6f0ea9ab_70035f78",
       "revId": "0b587b2ce73c771708756b15b9f56cb376f92d17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c4e9202_8a38fe37",
+        "filename": "3pp/puppet-agent/fetch.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-13T05:51:37Z",
+      "side": 1,
+      "message": "So a couple things are jumping out at me with this as it\u0027s currently written:\n  * I think that we should do the hdiutil dance in 3pp here to extract the .pkg xar from the mac images. This will make usages of this package on mac equivalent to other platforms (e.g. cipd ensure \u0026\u0026 install \u003cthing\u003e), leading to less possible points of failure\n  * I would recommend a separate install script for windows, and this should be selected in 3pp.pb (not running the same script for all platforms, but only doing something on windows after checking the envvar).\n  * I would really recommend that we find some scheme to get one cipd instance \u003d\u003d one installer - I\u0027m not excited about having to know that 7.25.0 contains the 7.9.0 installer, but just for some platforms. I\u0027m not sure what the best way to accomplish this is, but I think it\u0027s something we need to figure out.\n\ne.g. If there is a security flaw, can 7.9.1 be released for 10.14? If so, we should be able to package that... with the scheme in this CL it would go into a package with the version 7.25.0, so we would have to add a patch version, and know that we need 7.25.0.chromium1 (for example) in order to get 7.9.1.... 😱",
+      "parentUuid": "3c50cf9d_d96928c3",
+      "revId": "0b587b2ce73c771708756b15b9f56cb376f92d17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
