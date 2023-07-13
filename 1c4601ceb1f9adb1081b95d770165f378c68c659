@@ -16,6 +16,24 @@
       "message": "Exception list will move to protos to make this process less release based.",
       "revId": "1c4601ceb1f9adb1081b95d770165f378c68c659",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1ec6a20_2b50ae08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2023-07-13T20:58:00Z",
+      "side": 1,
+      "message": "protos and infraconfig",
+      "parentUuid": "c7ce80b9_e5dc1a6c",
+      "revId": "1c4601ceb1f9adb1081b95d770165f378c68c659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
