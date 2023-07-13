@@ -134,6 +134,24 @@ func (c *Client) ListComponents(ctx context.Context, req *api.ListComponentsRequ
 
 // Fetches requested metrics for the provided days and filters
 func (c *Client) FetchMetrics(ctx context.Context, req *api.FetchTestMetricsRequest) (*api.FetchTestMetricsResponse, error) {
+	q, err := c.createFetchMetricsQuery(req)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to parse the request into a query").Err()
+	}
+
+	job, err := q.Run(ctx)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to run start the query").Err()
+	}
+	it, err := job.Read(ctx)
+	if err != nil {
+		return nil, errors.Annotate(err, "the query failed to complete").Err()
+	}
+
+	return c.readFetchTestMetricsResponse(it, req)
+}
+
+func (c *Client) createFetchMetricsQuery(req *api.FetchTestMetricsRequest) (*bigquery.Query, error) {
 	dates, err := bqToDateArray(req.GetDates())
 	if err != nil {
 		return nil, err
@@ -214,17 +232,7 @@ LIMIT @page_size OFFSET @page_offset`
 		{Name: "component", Value: req.Component},
 		{Name: "string_filter", Value: string_filter},
 	}
-
-	job, err := q.Run(ctx)
-	if err != nil {
-		return nil, errors.Annotate(err, "failed to run start the query").Err()
-	}
-	it, err := job.Read(ctx)
-	if err != nil {
-		return nil, errors.Annotate(err, "the query failed to complete").Err()
-	}
-
-	return c.readFetchTestMetricsResponse(it, req)
+	return q, nil
 }
 
 func (*Client) readFetchTestMetricsResponse(it *bigquery.RowIterator, req *api.FetchTestMetricsRequest) (*api.FetchTestMetricsResponse, error) {
@@ -323,7 +331,7 @@ func (*Client) readFetchTestMetricsResponse(it *bigquery.RowIterator, req *api.F
 	return response, nil
 }
 
-func (c *Client) fetchFilteredDirectoryMetrics(ctx context.Context, req *api.FetchDirectoryMetricsRequest) (*api.FetchDirectoryMetricsResponse, error) {
+func (c *Client) createFilteredDirectoryQuery(req *api.FetchDirectoryMetricsRequest) (*bigquery.Query, error) {
 	dates, err := bqToDateArray(req.GetDates())
 	if err != nil {
 		return nil, err
@@ -419,20 +427,10 @@ ORDER BY ` + sortMetric + ` ` + sortDirection
 		{Name: "parent", Value: req.ParentId},
 		{Name: "string_filter", Value: string_filter},
 	}
-
-	job, err := q.Run(ctx)
-	if err != nil {
-		return nil, err
-	}
-	it, err := job.Read(ctx)
-	if err != nil {
-		return nil, err
-	}
-
-	return c.readFetchDirectoryMetricsResponse(it, req)
+	return q, nil
 }
 
-func (c *Client) fetchUnfilteredDirectoryMetrics(ctx context.Context, req *api.FetchDirectoryMetricsRequest) (*api.FetchDirectoryMetricsResponse, error) {
+func (c *Client) createUnfilteredDirectoryQuery(req *api.FetchDirectoryMetricsRequest) (*bigquery.Query, error) {
 	dates, err := bqToDateArray(req.GetDates())
 	if err != nil {
 		return nil, err
@@ -483,16 +481,7 @@ ORDER BY ` + sortMetric + ` ` + sortDirection
 		{Name: "parent", Value: req.ParentId},
 	}
 
-	job, err := q.Run(ctx)
-	if err != nil {
-		return nil, err
-	}
-	it, err := job.Read(ctx)
-	if err != nil {
-		return nil, err
-	}
-
-	return c.readFetchDirectoryMetricsResponse(it, req)
+	return q, nil
 }
 
 func (*Client) readFetchDirectoryMetricsResponse(it *bigquery.RowIterator, req *api.FetchDirectoryMetricsRequest) (*api.FetchDirectoryMetricsResponse, error) {
@@ -547,11 +536,27 @@ func (*Client) readFetchDirectoryMetricsResponse(it *bigquery.RowIterator, req *
 // directory node. A directory node represents a directory or file and the
 // metrics are the combined metrics of the tests in these locations
 func (c *Client) FetchDirectoryMetrics(ctx context.Context, req *api.FetchDirectoryMetricsRequest) (*api.FetchDirectoryMetricsResponse, error) {
+	var q *bigquery.Query
+	var err error
 	if req.Filter == "" {
-		return c.fetchUnfilteredDirectoryMetrics(ctx, req)
+		q, err = c.createUnfilteredDirectoryQuery(req)
 	} else {
-		return c.fetchFilteredDirectoryMetrics(ctx, req)
+		q, err = c.createFilteredDirectoryQuery(req)
 	}
+	if err != nil {
+		return nil, err
+	}
+
+	job, err := q.Run(ctx)
+	if err != nil {
+		return nil, err
+	}
+	it, err := job.Read(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	return c.readFetchDirectoryMetricsResponse(it, req)
 }
 
 // Updates the summary tables between the days in the provided
