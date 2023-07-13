@@ -52,6 +52,24 @@
       "parentUuid": "26fc0793_0862e791",
       "revId": "0b587b2ce73c771708756b15b9f56cb376f92d17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c50cf9d_d96928c3",
+        "filename": "3pp/puppet-agent/fetch.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2023-07-13T04:29:29Z",
+      "side": 1,
+      "message": "I will add that the MacOps/gMac team actually keeps puppet source in google3 and builds/packages it all from source. We will eventually want to do the same. I am not sure if that changes anything here in anyone\u0027s mind about what this CL is doing.",
+      "parentUuid": "6f0ea9ab_70035f78",
+      "revId": "0b587b2ce73c771708756b15b9f56cb376f92d17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
