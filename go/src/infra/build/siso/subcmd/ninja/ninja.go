@@ -153,6 +153,29 @@ func (c *ninjaCmdRun) run(ctx context.Context) (err error) {
 	ctx, cancel := context.WithCancel(ctx)
 	defer signals.HandleInterrupt(cancel)()
 
+	var targets []string
+	for {
+		args := c.Flags.Args()
+		if len(args) == 0 {
+			break
+		}
+		var i int
+		for i = 0; i < len(args); i++ {
+			arg := args[i]
+			if !strings.HasPrefix(arg, "-") {
+				targets = append(targets, arg)
+				continue
+			}
+			err = c.Flags.Parse(args[i:])
+			if err != nil {
+				return err
+			}
+			break
+		}
+		if i == len(args) {
+			break
+		}
+	}
 	if c.debugMode.check() {
 		return nil
 	}
@@ -314,7 +337,6 @@ func (c *ninjaCmdRun) run(ctx context.Context) (err error) {
 		}
 		flags[name] = f.Value.String()
 	})
-	targets := c.Flags.Args()
 	flags["targets"] = strings.Join(targets, " ")
 	lastTargetsFile := ".siso_last_targets"
 	sameTargets := checkTargets(ctx, lastTargetsFile, targets)
@@ -566,7 +588,7 @@ func (c *ninjaCmdRun) run(ctx context.Context) (err error) {
 			}
 		}
 		os.Remove(failedTargetsFile)
-		err = doBuild(ctx, graph, bopts, c.Flags.Args()...)
+		err = doBuild(ctx, graph, bopts, targets...)
 		if errors.Is(err, build.ErrManifestModified) {
 			if c.dryRun {
 				return nil
