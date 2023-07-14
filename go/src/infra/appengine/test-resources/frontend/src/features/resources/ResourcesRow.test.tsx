@@ -31,7 +31,7 @@ describe('when rendering the ResourcesRow', () => {
     const { getByTestId } = render(
         <table>
           <tbody>
-            <ResourcesRow data={test} depth={0}/>
+            <ResourcesRow data={test} ctx={[]} depth={0}/>
           </tbody>
         </table>,
     );
@@ -68,7 +68,7 @@ describe('when rendering the ResourcesRow', () => {
     const { getByTestId } = render(
         <table>
           <tbody>
-            <ResourcesRow data={test} depth={0}/>
+            <ResourcesRow data={test} ctx={[]} depth={0}/>
           </tbody>
         </table>,
     );

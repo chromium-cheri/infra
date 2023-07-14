@@ -108,7 +108,7 @@ function ResourcesTable() {
           <TableBody data-testid="tableBody">
             {data.length > 0 ?
              data.map(
-                 (row) => <ResourcesRow key={row.id} data={row} depth={0}/>,
+                 (row) => <ResourcesRow key={row.id} data={row} ctx={data} depth={0}/>,
              ) : tableMessageBoard(isLoading ? 'Loading...' : 'No data available')}
           </TableBody>
           <TableFooter>

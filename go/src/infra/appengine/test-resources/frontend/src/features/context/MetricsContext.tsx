@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 
 import { createContext, useEffect, useState } from 'react';
-import { MetricType, Period, SortType, TestMetricsArray, fetchTestMetrics } from '../../api/resources';
+import { FetchDirectoryMetricsRequest, MetricType, Period, SortType, TestMetricsArray, fetchDirectoryMetrics, fetchTestMetrics } from '../../api/resources';
 import { formatDate } from '../../utils/formatUtils';
 
 type MetricsContextProviderProps = {
@@ -17,7 +17,15 @@ export interface Node {
   subname?: string,
   metrics: Map<MetricType, number>,
   isLeaf: boolean,
+  onExpand?: (data: Node[], node: Node) => void,
   nodes: Node[]
+}
+
+// This node is for a file system path, which may be a directory or file
+// A directory may contain multiple files. A file may contain multiple tests.
+export interface Path extends Node {
+  path: string,
+  loaded: boolean,
 }
 
 // This node is for a single test, which may have multiple variants
@@ -145,6 +153,48 @@ export function createMetricsMap(metrics: Map<string, TestMetricsArray>): Map<Me
   );
 }
 
+function fetchDirectoryData(
+    component: string,
+    period: Period,
+    dates: Date[],
+    parentId: string,
+    metrics: MetricType[],
+    filter: string,
+    sort: { metric: SortType, ascending: boolean },
+    successCallback: (data: Node[]) => void,
+    failureCallback: (error: any) => void,
+    loadNodeCallback: (data: Node[], node: Node) => void,
+) {
+  const req: FetchDirectoryMetricsRequest = {
+    component: component,
+    period: period,
+    dates: dates.map((x) => formatDate(x)),
+    parent_id: parentId,
+    metrics: metrics,
+    filter: filter,
+    sort: { metric: sort.metric, ascending: sort.ascending },
+  };
+  fetchDirectoryMetrics(req).then((resp) => {
+    const data: Node[] = [];
+    if (resp.node !== undefined) {
+      for (const node of resp.node) {
+        const path: Path = {
+          id: node.id,
+          path: node.id,
+          name: node.name,
+          metrics: createMetricsMap(node.metrics),
+          isLeaf: false,
+          onExpand: loadNodeCallback,
+          loaded: false,
+          nodes: [],
+        };
+        data.push(path);
+      }
+    }
+    successCallback(data);
+  }).catch(failureCallback);
+}
+
 export const MetricsContextProvider = (props : MetricsContextProviderProps) => {
   const [data, setData] = useState<Node[]>([]);
   const [lastPage, setLastPage] = useState(false);
@@ -158,6 +208,43 @@ export const MetricsContextProvider = (props : MetricsContextProviderProps) => {
   let [ascending, setAscending] = useState(true);
 
   let loadingCount = 0;
+
+  const metrics = [MetricType.NUM_RUNS, MetricType.AVG_RUNTIME, MetricType.TOTAL_RUNTIME, MetricType.NUM_FAILURES];
+  function handleLoadError(error: any) {
+    loadingCount--;
+    setIsLoading(loadingCount !== 0);
+    throw error;
+  }
+  function loadPath(data: Node[], node: Node) {
+    const path = node as Path;
+    if (path.loaded) {
+      return;
+    }
+    fetchDirectoryData(
+        'Blink', period, [date], path.path, metrics, filter, { metric: sort, ascending: ascending },
+        (val: Node[]) => {
+          path.loaded = true;
+          path.nodes = val;
+          // Tells react to update consumers by changing the data object.
+          console.log('setting node', node);
+          setData([...data]);
+        },
+        handleLoadError, loadPath,
+    );
+  }
+  function load() {
+    setIsLoading(true);
+    loadingCount++;
+    fetchDirectoryData(
+        'Blink', period, [date], '/', metrics, filter, { metric: sort, ascending: ascending },
+        (data: Node[]) => {
+          loadingCount--;
+          setIsLoading(loadingCount !== 0);
+          setData(data);
+        },
+        handleLoadError, loadPath,
+    );
+  }
 
   function fetchTestMetricsHelper() {
     setIsLoading(true);
@@ -205,7 +292,7 @@ export const MetricsContextProvider = (props : MetricsContextProviderProps) => {
           tests.push(newTest);
         }
       }
-      setData(tests);
+      // setData(tests);
       setLastPage(resp.lastPage);
       loadingCount--;
       setIsLoading(loadingCount !== 0);
@@ -217,7 +304,8 @@ export const MetricsContextProvider = (props : MetricsContextProviderProps) => {
   }
 
   useEffect(() => {
-    fetchTestMetricsHelper();
+    // fetchTestMetricsHelper();
+    load();
   // Adding this because we don't want a dependency on api
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

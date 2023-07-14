@@ -110,6 +110,75 @@ describe('MetricsContext rendering for test snapshot', () => {
   });
 });
 
+describe('MetricsContext for directory snapshot', () => {
+  it('populate directories correctly', async () => {
+    jest.spyOn(Resources, 'fetchDirectoryMetrics').mockResolvedValue({
+      node: [
+        {
+          id: '//',
+          type: Resources.DirectoryNodeType.DIRECTORY,
+          name: '/',
+          metrics: mockMetricsWithData,
+        },
+      ],
+    });
+    await contextRender((value) => {
+      return (
+        <>
+          <div data-testid="id">{value.data[0]?.id}</div>
+          <div data-testid="name">{value.data[0]?.name}</div>
+          <div data-testid="leaf">{value.data[0]?.isLeaf.toString()}</div>
+        </>
+      );
+    });
+    expect(screen.getByTestId('id')).toHaveTextContent('//');
+    expect(screen.getByTestId('name')).toHaveTextContent('/');
+    expect(screen.getByTestId('leaf')).toHaveTextContent('false');
+  });
+/*
+  it('dynamically loads sub directories', async () => {
+    jest.spyOn(Resources, 'fetchDirectoryMetrics').mockResolvedValueOnce({
+      node: [
+        {
+          id: '//',
+          type: Resources.DirectoryNodeType.DIRECTORY,
+          name: '/',
+          metrics: mockMetricsWithData,
+        },
+      ],
+    });
+    await contextRender((value) => {
+      return (
+        <>
+          <div data-testid="load" onClick={() => value.data[0]?.asyncLoad?.(value.data[0])}>load</div>
+          <div data-testid="id">{value.data[0]?.id}</div>
+          <div data-testid="name">{value.data[0]?.name}</div>
+          <div data-testid="sub-id">{value.data[0]?.nodes[0]?.id}</div>
+          <div data-testid="sub-name">{value.data[0]?.nodes[0]?.name}</div>
+          <div data-testid="sub-leaf">{value.data[0]?.nodes[0]?.isLeaf.toString()}</div>
+        </>
+      );
+    });
+    jest.spyOn(Resources, 'fetchDirectoryMetrics').mockResolvedValueOnce({
+      node: [
+        {
+          id: '//foo',
+          type: Resources.DirectoryNodeType.FILENAME,
+          name: 'foo',
+          metrics: mockMetricsWithData,
+        },
+      ],
+    });
+    await act(async () => {
+      fireEvent.click(screen.getByTestId('load'));
+    });
+    expect(screen.getByTestId('sub-id')).toHaveTextContent('//foo');
+    expect(screen.getByTestId('sub-name')).toHaveTextContent('foo');
+    expect(screen.getByTestId('sub-leaf')).toHaveTextContent('false');
+  });
+*/
+});
+
 describe('MetricsContext params', () => {
   beforeEach(() => {
     jest.spyOn(Resources, 'fetchTestMetrics').mockResolvedValue({

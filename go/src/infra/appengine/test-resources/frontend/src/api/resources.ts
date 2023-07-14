@@ -89,9 +89,9 @@ export const prpcClient = {
     });
     const text = await response.text();
     if (text.startsWith(')]}\'')) {
-      return JSON.parse(text.substr(4));
+      return JSON.parse(text.substring(4));
     } else {
-      return JSON.parse(text);
+      throw text;
     }
   },
 };
@@ -103,6 +103,43 @@ export async function fetchTestMetrics(
       'test_resources.Stats',
       'FetchTestMetrics',
       fetchTestMetricsRequest,
+  );
+  return resp;
+}
+
+export interface FetchDirectoryMetricsRequest {
+  component: string,
+  period: Period,
+  dates: string[],
+  parent_id: string,
+  metrics: MetricType[],
+  filter?: string,
+  sort: SortBy,
+}
+
+export enum DirectoryNodeType {
+  DIRECTORY = 0,
+  FILENAME = 1,
+}
+
+export interface DirectoryNode {
+  id: string,
+  type: DirectoryNodeType,
+  name: string,
+  metrics: Map<string, TestMetricsArray>
+}
+
+export interface FetchDirectoryMetricsResponse {
+  node: DirectoryNode[],
+}
+
+export async function fetchDirectoryMetrics(
+    request: FetchDirectoryMetricsRequest,
+): Promise<FetchDirectoryMetricsResponse> {
+  const resp: FetchDirectoryMetricsResponse = await prpcClient.call(
+      'test_resources.Stats',
+      'FetchDirectoryMetrics',
+      request,
   );
   return resp;
 }

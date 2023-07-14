@@ -10,6 +10,7 @@ import { Node } from '../context/MetricsContext';
 
 export interface ResourcesRowProps {
   data: Node,
+  ctx: Node[],
   depth: number,
 }
 
@@ -29,6 +30,14 @@ export function displayMetrics(metrics: Map<MetricType, number>) {
 function ResourcesRow(props: ResourcesRowProps) {
   const [isOpen, setIsOpen] = useState(false);
   const rotate = isOpen ? 'rotate(0deg)' : 'rotate(270deg)';
+
+  function handleOpenClick() {
+    if (!isOpen && props.data.onExpand !== undefined) {
+      props.data.onExpand(props.ctx, props.data);
+    }
+    setIsOpen(!isOpen);
+  }
+
   return (
     <>
       <TableRow
@@ -40,12 +49,12 @@ function ResourcesRow(props: ResourcesRowProps) {
           colSpan={props.data.subname === undefined ? 2 : 1}
           sx={{ paddingLeft: props.depth * 2 + 2, whiteSpace: 'nowrap' }}>
           {
-            props.data.isLeaf ? null : (
+            props.data. isLeaf ? null : (
               <IconButton
                 data-testid={'clickButton-' + props.data.id}
                 color="primary"
                 size="small"
-                onClick={() => setIsOpen(!isOpen)}
+                onClick={handleOpenClick}
                 style={{ transform: rotate }}
                 sx={{ margin: 0, padding: 0, ml: -2 }}
               >
@@ -63,7 +72,7 @@ function ResourcesRow(props: ResourcesRowProps) {
       {
         isOpen && props.data.nodes.length > 0 ? (
           props.data.nodes.map(
-              (row) => <ResourcesRow key={row.id} data={row} depth={props.depth + 1} />,
+              (row) => <ResourcesRow key={row.id} data={row} ctx={props.ctx} depth={props.depth + 1} />,
           )
         ) : null
       }
