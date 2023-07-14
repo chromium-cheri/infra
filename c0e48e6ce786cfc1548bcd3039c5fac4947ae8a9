@@ -16,6 +16,24 @@
       "message": "this is deps\u003ddepfile\n\nhttps://chromium.googlesource.com/infra/infra/+/refs/heads/main/go/src/infra/build/siso/build/ninjabuild/step_config.go#202",
       "revId": "c0e48e6ce786cfc1548bcd3039c5fac4947ae8a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf80aac7_ff212446",
+        "filename": "go/src/infra/build/siso/docs/starlark_config.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-07-14T05:50:09Z",
+      "side": 0,
+      "message": "Oh, this is a valid parameter.\n\nThen, Rust steps need to use `depfile` instead of `none`?\nhttps://chromium-review.googlesource.com/c/chromium/src/+/4678717",
+      "parentUuid": "3d04afc6_10827cf1",
+      "revId": "c0e48e6ce786cfc1548bcd3039c5fac4947ae8a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

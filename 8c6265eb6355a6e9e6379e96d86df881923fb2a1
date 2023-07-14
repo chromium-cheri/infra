@@ -16,6 +16,24 @@
       "message": "we can\u0027t set depfile via starlark.",
       "revId": "8c6265eb6355a6e9e6379e96d86df881923fb2a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8869b1ad_5123e4e0",
+        "filename": "go/src/infra/build/siso/docs/starlark_config.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-07-14T05:50:09Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6323677b_6f72ea43",
+      "revId": "8c6265eb6355a6e9e6379e96d86df881923fb2a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
