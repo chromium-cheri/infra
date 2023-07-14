@@ -306,6 +306,24 @@ func (c *ninjaCmdRun) run(ctx context.Context) (err error) {
 	if c.configFilename == "" {
 		return err
 	}
+	var targets []string
+	for {
+		args := c.Flags.Args()
+		if len(args) == 0 {
+			break
+		}
+		for i, arg := range args {
+			if !strings.HasPrefix(arg, "-") {
+				targets = append(targets, arg)
+				continue
+			}
+			err = c.Flags.Parse(args[i:])
+			if err != nil {
+				return err
+			}
+			break
+		}
+	}
 	flags := make(map[string]string)
 	c.Flags.Visit(func(f *flag.Flag) {
 		name := f.Name
@@ -314,7 +332,6 @@ func (c *ninjaCmdRun) run(ctx context.Context) (err error) {
 		}
 		flags[name] = f.Value.String()
 	})
-	targets := c.Flags.Args()
 	flags["targets"] = strings.Join(targets, " ")
 	lastTargetsFile := ".siso_last_targets"
 	sameTargets := checkTargets(ctx, lastTargetsFile, targets)
