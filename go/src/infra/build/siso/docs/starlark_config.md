@@ -180,8 +180,8 @@ to register handlers and step configs.
           * `deps`: deps overrides
              * `gcc`: use `gcc -M`
              * `msvc`: use `clang-cl /showIncludes`
-             * `depfile`: depfile variable of the step
              * `none`: ignore deps variable in ninja
+          * `depfile`: depfile variable of the step
           * `output_local`: force download/outputs to local disk
           * `ignore_extra_input_pattern`: regexp to allow if it is used,
              but not listed in inputs.
