@@ -34,6 +34,24 @@
       "parentUuid": "3d04afc6_10827cf1",
       "revId": "c0e48e6ce786cfc1548bcd3039c5fac4947ae8a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a37db61_2ddbf219",
+        "filename": "go/src/infra/build/siso/docs/starlark_config.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-14T05:56:09Z",
+      "side": 0,
+      "message": "maybe not?\nhttps://chromium.googlesource.com/infra/infra/+/refs/heads/main/go/src/infra/build/siso/build/deps_depfile.go#39",
+      "parentUuid": "bf80aac7_ff212446",
+      "revId": "c0e48e6ce786cfc1548bcd3039c5fac4947ae8a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
