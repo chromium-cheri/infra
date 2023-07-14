@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c33fb34d_ab848c65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-07-14T18:05:44Z",
+      "side": 1,
+      "message": "LGTM\nPlease don\u0027t submit till we push UFS and verify. Will be tricky to push if you submit",
+      "revId": "e35a1d8bc7860e75fc25d896857d2ac305dc8381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dac65ad4_d3789cf4",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-07-14T18:05:44Z",
+      "side": 1,
+      "message": "No annotation?",
+      "range": {
+        "startLine": 106,
+        "startChar": 3,
+        "endLine": 106,
+        "endChar": 13
+      },
+      "revId": "e35a1d8bc7860e75fc25d896857d2ac305dc8381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b912a6d2_c0eaa511",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-07-14T18:05:44Z",
+      "side": 1,
+      "message": "No annotation?",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 14
+      },
+      "revId": "e35a1d8bc7860e75fc25d896857d2ac305dc8381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
