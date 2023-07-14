@@ -33,6 +33,24 @@
       "message": "I don\u0027t think this is how filtering should work. So for example, if I filter by `linux-rel browser_tests`\nwhat I actually want is:\n```\nAND(\n  REGEXP_CONTAINS(CONCAT(test_name, \u0027 \u0027, file_name, \u0027 \u0027, builder, \u0027 \u0027, test_suite), @filter1) AND\n  REGEXP_CONTAINS(CONCAT(test_name, \u0027 \u0027, file_name, \u0027 \u0027, builder, \u0027 \u0027, test_suite), @filter2)\n)\n```\nwhere filter1 \u003d linux-rel and filter2 \u003d browser_tests",
       "revId": "363361b16b4667fec165cac159315295de617216",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "769ffd1f_ad46ba99",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/client_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-07-14T19:58:35Z",
+      "side": 1,
+      "message": "I think this effectively does that though because string_filter is `linux-rel|browser_tests` which evaluates to true if any of those fields contain linux-rel or browser_tests. But this proposed way will have a variable length which would require either an odd unnesting or dangerous sanitizing and constructing the where clause. I might be missing what advantage this would have",
+      "parentUuid": "5829da53_f170863f",
+      "revId": "363361b16b4667fec165cac159315295de617216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
