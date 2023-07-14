@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e57702b_6cce22b7",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-07-14T03:37:57Z",
+      "side": 1,
+      "message": "This is a minor improvement. \nWhen you re-parse the remaining flags, you can move non flag args (called targets here) to the last so that the flagset can keep them internally. So you can get rid of `targets`.\n\ne.g.\n```\nc.Flags.Parse([-foo foo target -bar bar])\nc.Flags.Args() # \u003d\u003e [target -bar bar]\nc.Flags.Parse([-bar bar target])\nc.Flags.Args() # \u003d\u003e [target]\n```",
+      "range": {
+        "startLine": 169,
+        "startChar": 9,
+        "endLine": 169,
+        "endChar": 32
+      },
+      "revId": "2ce60a6a86e3b350b36f336f84733d42cd8157c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
