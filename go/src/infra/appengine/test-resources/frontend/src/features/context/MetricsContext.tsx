@@ -2,10 +2,11 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import { createContext, useEffect, useReducer, useState } from 'react';
+import { createContext, useContext, useEffect, useReducer, useState } from 'react';
 import { FetchTestMetricsResponse, MetricType, Period, SortType } from '../../api/resources';
 import { formatDate } from '../../utils/formatUtils';
 import { dataReducer, loadTestMetrics } from './LoadMetrics';
+import { ComponentContext } from './ComponentContext';
 
 type MetricsContextProviderProps = {
   page?: number,
@@ -118,6 +119,7 @@ function loadingCountReducer(state: LoadingState, action: LoadingAction): Loadin
 }
 
 export const MetricsContextProvider = (props : MetricsContextProviderProps) => {
+  const { component } = useContext(ComponentContext);
   const [page, setPage] = useState(props.page || 0);
   const [rowsPerPage, setRowsPerPage] = useState(50);
   const [filter, setFilter] = useState('');
@@ -142,6 +144,7 @@ export const MetricsContextProvider = (props : MetricsContextProviderProps) => {
   function load(params: Params) {
     loadingDispatch({ type: 'start' });
     loadTestMetrics(
+        component,
         params,
         (response: FetchTestMetricsResponse, fetchedDates: string[]) => {
           dataDispatch({ type: 'merge_test', tests: response.tests });
@@ -158,7 +161,7 @@ export const MetricsContextProvider = (props : MetricsContextProviderProps) => {
     load(params);
   // Adding this because we don't want a dependency on api
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [component]);
 
   const api: Api = {
     updatePage: (newPage: number) => {

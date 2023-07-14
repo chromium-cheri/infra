@@ -2,8 +2,10 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
+import { act } from 'react-dom/test-utils';
 import App from './App';
+import { renderWithComponentContext } from './utils/testUtils';
 
 jest.mock('./components/NavBar', () => {
   const LandingPage = () => <div data-testid="Navbar" />;
@@ -11,8 +13,10 @@ jest.mock('./components/NavBar', () => {
 });
 
 describe('when rendering the application', () => {
-  it('should render the navbar component', () => {
-    render(<App />);
+  it('should render the navbar component', async () => {
+    await act(async () => {
+      renderWithComponentContext(<App />, {});
+    });
     expect(screen.getByTestId('Navbar')).toBeInTheDocument();
   });
 });

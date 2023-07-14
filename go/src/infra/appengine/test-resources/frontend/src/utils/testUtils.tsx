@@ -7,6 +7,7 @@ import { BrowserRouter } from 'react-router-dom';
 import { ReactElement } from 'react';
 import { MetricsContext, Api, Node, MetricsContextValue, Params } from '../features/context/MetricsContext';
 import { Period, SortType } from '../api/resources';
+import { ComponentApi, ComponentContext, ComponentContextValue } from '../features/context/ComponentContext';
 
 export interface OptionalContext {
   data?: Node[],
@@ -90,5 +91,37 @@ export function renderWithContext(
           {ui}
         </MetricsContext.Provider>
       </BrowserRouter>,
+  );
+}
+
+export interface OptionalComponentContext {
+  component?: string,
+  allComponents?: string[],
+  componentApi?: OptionalComponentApi,
+}
+
+const defaultComponentApi: ComponentApi = {
+  updateComponent: () => {/**/},
+};
+
+export interface OptionalComponentApi {
+  updateComponent: (component: string) => void,
+}
+
+export function renderWithComponentContext(
+    ui: ReactElement,
+    opts: OptionalComponentContext,
+) {
+  const ctx : ComponentContextValue = {
+    component: opts.component || '',
+    allComponents: opts.allComponents || [],
+    componentApi: {
+      updateComponent: opts.componentApi?.updateComponent || defaultComponentApi.updateComponent,
+    },
+  };
+  render(
+      <ComponentContext.Provider value= {ctx}>
+        {ui}
+      </ComponentContext.Provider>,
   );
 }

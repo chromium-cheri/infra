@@ -73,6 +73,10 @@ export interface FetchTestMetricsRequest {
   sort: SortBy,
 }
 
+export interface ListComponentsResponse {
+  components: string[],
+}
+
 export const prpcClient = {
   call: async function <Type>(
       service: string,
@@ -96,6 +100,21 @@ export const prpcClient = {
     }
   },
 };
+
+export async function listComponents(): Promise<ListComponentsResponse> {
+  // Leaving this code commented out because backend call not suported yet.
+  /*
+  const resp: ListComponentsResponse = await prpcClient.call(
+    'test_resources.Stats',
+    'ListComponents',
+    {},
+  );
+   return resp;
+  */
+  return {
+    components: ['Blink', 'Test', 'Build', 'UI>GFX', 'Fuchsia', 'IO>USB'],
+  };
+}
 
 export async function fetchTestMetrics(
     fetchTestMetricsRequest: FetchTestMetricsRequest,
