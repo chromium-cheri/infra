@@ -22,6 +22,30 @@
       },
       "revId": "2ce60a6a86e3b350b36f336f84733d42cd8157c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09b52714_63577acd",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-14T04:10:27Z",
+      "side": 1,
+      "message": "how to stop the loop?",
+      "parentUuid": "4e57702b_6cce22b7",
+      "range": {
+        "startLine": 169,
+        "startChar": 9,
+        "endLine": 169,
+        "endChar": 32
+      },
+      "revId": "2ce60a6a86e3b350b36f336f84733d42cd8157c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
