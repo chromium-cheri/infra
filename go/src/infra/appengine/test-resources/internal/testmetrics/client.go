@@ -134,6 +134,24 @@ func (c *Client) ListComponents(ctx context.Context, req *api.ListComponentsRequ
 
 // Fetches requested metrics for the provided days and filters
 func (c *Client) FetchMetrics(ctx context.Context, req *api.FetchTestMetricsRequest) (*api.FetchTestMetricsResponse, error) {
+	q, err := c.createFetchMetricsQuery(req)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to parse the request into a query").Err()
+	}
+
+	job, err := q.Run(ctx)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to run start the query").Err()
+	}
+	it, err := job.Read(ctx)
+	if err != nil {
+		return nil, errors.Annotate(err, "the query failed to complete").Err()
+	}
+
+	return c.readFetchTestMetricsResponse(it, req)
+}
+
+func (c *Client) createFetchMetricsQuery(req *api.FetchTestMetricsRequest) (*bigquery.Query, error) {
 	dates, err := bqToDateArray(req.GetDates())
 	if err != nil {
 		return nil, err
@@ -171,16 +189,19 @@ func (c *Client) FetchMetrics(ctx context.Context, req *api.FetchTestMetricsRequ
 		sortDirection = "DESC"
 	}
 
-	string_filter := strings.Join(strings.Split(req.Filter, " "), "|")
 	filter := ""
-	if string_filter != "" {
-		filter = `
-	# If it matches the parent ID display everything
-	AND (REGEXP_CONTAINS(test_name, @string_filter) OR
-	REGEXP_CONTAINS(file_name, @string_filter) OR
-	# Only display variant matches if the variant is what matches
-	REGEXP_CONTAINS(builder, @string_filter) OR
-	REGEXP_CONTAINS(test_suite, @string_filter))`
+	string_filter := ""
+	if req.Filter != "" {
+		parts := strings.Split(req.Filter, " ")
+		for i := range parts {
+			parts[i] = "(?=" + parts[i] + ")"
+		}
+		string_filter = strings.Join(parts, "")
+		filter = ""
+		if string_filter != "" {
+			filter = `
+	AND REGEXP_CONTAINS(CONCAT(test_name, ' ', file_name, ' ', builder, ' ', test_suite), @string_filter)`
+		}
 	}
 
 	query := `
@@ -214,17 +235,7 @@ LIMIT @page_size OFFSET @page_offset`
 		{Name: "component", Value: req.Component},
 		{Name: "string_filter", Value: string_filter},
 	}
-
-	job, err := q.Run(ctx)
-	if err != nil {
-		return nil, errors.Annotate(err, "failed to run start the query").Err()
-	}
-	it, err := job.Read(ctx)
-	if err != nil {
-		return nil, errors.Annotate(err, "the query failed to complete").Err()
-	}
-
-	return c.readFetchTestMetricsResponse(it, req)
+	return q, nil
 }
 
 func (*Client) readFetchTestMetricsResponse(it *bigquery.RowIterator, req *api.FetchTestMetricsRequest) (*api.FetchTestMetricsResponse, error) {
@@ -323,7 +334,7 @@ func (*Client) readFetchTestMetricsResponse(it *bigquery.RowIterator, req *api.F
 	return response, nil
 }
 
-func (c *Client) fetchFilteredDirectoryMetrics(ctx context.Context, req *api.FetchDirectoryMetricsRequest) (*api.FetchDirectoryMetricsResponse, error) {
+func (c *Client) createFilteredDirectoryQuery(req *api.FetchDirectoryMetricsRequest) (*bigquery.Query, error) {
 	dates, err := bqToDateArray(req.GetDates())
 	if err != nil {
 		return nil, err
@@ -367,7 +378,15 @@ func (c *Client) fetchFilteredDirectoryMetrics(ctx context.Context, req *api.Fet
 		sortDirection = "DESC"
 	}
 
-	string_filter := strings.Join(strings.Split(req.Filter, " "), "|")
+	// Use look aheads to and the search terms
+	string_filter := ""
+	if req.Filter != "" {
+		parts := strings.Split(req.Filter, " ")
+		for i := range parts {
+			parts[i] = "(?=.*" + parts[i] + ".*)"
+		}
+		string_filter = strings.Join(parts, "")
+	}
 
 	query := `
 WITH
@@ -383,12 +402,7 @@ test_summaries AS (
 		AND file_name IS NOT NULL
 		AND component = @component
 		-- Apply the requested filter
-		AND (
-			REGEXP_CONTAINS(builder, @string_filter) OR
-			REGEXP_CONTAINS(test_suite, @string_filter) OR
-			REGEXP_CONTAINS(test_name, @string_filter) OR
-			REGEXP_CONTAINS(file_name, @string_filter)
-		)
+		AND REGEXP_CONTAINS(CONCAT(test_name, ' ', file_name, ' ', builder, ' ', test_suite), @string_filter)
 	GROUP BY file_name, date, test_id
 )
 SELECT
@@ -419,20 +433,10 @@ ORDER BY ` + sortMetric + ` ` + sortDirection
 		{Name: "parent", Value: req.ParentId},
 		{Name: "string_filter", Value: string_filter},
 	}
-
-	job, err := q.Run(ctx)
-	if err != nil {
-		return nil, err
-	}
-	it, err := job.Read(ctx)
-	if err != nil {
-		return nil, err
-	}
-
-	return c.readFetchDirectoryMetricsResponse(it, req)
+	return q, nil
 }
 
-func (c *Client) fetchUnfilteredDirectoryMetrics(ctx context.Context, req *api.FetchDirectoryMetricsRequest) (*api.FetchDirectoryMetricsResponse, error) {
+func (c *Client) createUnfilteredDirectoryQuery(req *api.FetchDirectoryMetricsRequest) (*bigquery.Query, error) {
 	dates, err := bqToDateArray(req.GetDates())
 	if err != nil {
 		return nil, err
@@ -483,16 +487,7 @@ ORDER BY ` + sortMetric + ` ` + sortDirection
 		{Name: "parent", Value: req.ParentId},
 	}
 
-	job, err := q.Run(ctx)
-	if err != nil {
-		return nil, err
-	}
-	it, err := job.Read(ctx)
-	if err != nil {
-		return nil, err
-	}
-
-	return c.readFetchDirectoryMetricsResponse(it, req)
+	return q, nil
 }
 
 func (*Client) readFetchDirectoryMetricsResponse(it *bigquery.RowIterator, req *api.FetchDirectoryMetricsRequest) (*api.FetchDirectoryMetricsResponse, error) {
@@ -547,11 +542,27 @@ func (*Client) readFetchDirectoryMetricsResponse(it *bigquery.RowIterator, req *
 // directory node. A directory node represents a directory or file and the
 // metrics are the combined metrics of the tests in these locations
 func (c *Client) FetchDirectoryMetrics(ctx context.Context, req *api.FetchDirectoryMetricsRequest) (*api.FetchDirectoryMetricsResponse, error) {
+	var q *bigquery.Query
+	var err error
 	if req.Filter == "" {
-		return c.fetchUnfilteredDirectoryMetrics(ctx, req)
+		q, err = c.createUnfilteredDirectoryQuery(req)
 	} else {
-		return c.fetchFilteredDirectoryMetrics(ctx, req)
+		q, err = c.createFilteredDirectoryQuery(req)
 	}
+	if err != nil {
+		return nil, err
+	}
+
+	job, err := q.Run(ctx)
+	if err != nil {
+		return nil, err
+	}
+	it, err := job.Read(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	return c.readFetchDirectoryMetricsResponse(it, req)
 }
 
 // Updates the summary tables between the days in the provided
