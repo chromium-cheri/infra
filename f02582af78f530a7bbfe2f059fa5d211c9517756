@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14ed1a7f_aa638d3a",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesSearchParams.test.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-14T05:31:59Z",
+      "side": 0,
+      "message": "This test was actually testing TestingComponent, and had nothing to do with ResourcesParamControls. In fact, I\u0027m pretty sure you could remove ResourcesParamControls from the render completely and the test would still pass. \n\nWhen writing tests, it\u0027s always a good idea to break something in whatever function/component you\u0027re testing just to make sure that your test can actually fail.",
+      "revId": "f02582af78f530a7bbfe2f059fa5d211c9517756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
