@@ -109,6 +109,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a638c3d2_3bac4e1e",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-07-14T17:28:01Z",
+      "side": 1,
+      "message": "\u003e but in that case we\u0027re paying the cost for every build where the toolchain does exist; presumably failing to download it is still cheap.\n\nthat\u0027s true, but this is happening in the \"coordinator\" build, so we\u0027ll do this twice: once in the coordinator, once in the test builds.\n\nagain, it\u0027s probably fine. I\u0027ll change the TODO.",
+      "parentUuid": "ec407a35_27042978",
+      "range": {
+        "startLine": 601,
+        "startChar": 1,
+        "endLine": 603,
+        "endChar": 26
+      },
+      "revId": "fd0877bda6c003da9729eff3e94a9187323c5861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "465f70e2_58cc55b4",
         "filename": "go/src/infra/experimental/golangbuild/main.go",
         "patchSetId": 3
