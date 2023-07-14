@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d74ffc86_4c29acec",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-07-14T01:56:24Z",
+      "side": 1,
+      "message": "I guess it\u0027s fine when specifying the limit manually. Otherwise, we can\u0027t experiment large limits.",
+      "parentUuid": "a6e6922c_6e931b4f",
+      "revId": "d24285e92a12d3fb41710f77f7eb57bbea371c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d41021d2_0f854637",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-07-13T09:05:38Z",
       "side": 1,
       "message": "better to mention\n - non-positive will use default value\n - default uses reasonable enough large, so usually no need to set this.\n - larger value may have risk of crash (too many goroutines etc) or slower due to contentions.\n - may need to set smaller value when reproxy doesn\u0027t work well.\n \n ?",
+      "revId": "d24285e92a12d3fb41710f77f7eb57bbea371c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b513cdb9_40d4163e",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-07-14T01:56:24Z",
+      "side": 1,
+      "message": "\u003e non-positive will use default value\n\u003e default uses reasonable enough large, so usually no need to set this.\n\ndone\n\n\u003e larger value may have risk of crash (too many goroutines etc) or slower due to contentions.\n\u003e may need to set smaller value when reproxy doesn\u0027t work well.\n\nWe aren\u0027t clear about good/bad effects of this, and how we should use it.\nTo be honest, I feel it\u0027s too much to include this kind of advice.",
+      "parentUuid": "d41021d2_0f854637",
       "revId": "d24285e92a12d3fb41710f77f7eb57bbea371c98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
