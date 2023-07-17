@@ -29,12 +29,13 @@ export function computeDates(params: Params): string[] {
 
 export function loadTestMetrics(
     params: Params,
+    component: string,
     successCallback: (response: FetchTestMetricsResponse, fetchedDates: string[]) => void,
     failureCallback: (erorr: any) => void,
 ) {
   const datesToFetch = computeDates(params);
   const request: FetchTestMetricsRequest = {
-    component: 'Blink',
+    component: component,
     period: params.period,
     dates: datesToFetch,
     metrics: [
@@ -128,12 +129,13 @@ export function dataReducer(state: Node[], action: DataAction): Node[] {
 export function loadDirectoryMetrics(
     params: Params,
     parentId: string,
+    component: string,
     successCallback: (response: FetchDirectoryMetricsResponse, fetchedDates: string[]) => void,
     failureCallback: (erorr: any) => void,
 ) {
   const datesToFetch = computeDates(params);
   const request: FetchDirectoryMetricsRequest = {
-    component: 'Blink',
+    component: component,
     period: params.period,
     dates: datesToFetch,
     parent_ids: [parentId],
