@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+import { formatDate } from '../utils/formatUtils';
 import {
   FetchTestMetricsResponse,
   MetricType,
@@ -96,7 +97,7 @@ describe('fetchTestMetrics', () => {
           'filter': 'filter',
           'page_offset': 0,
           'page_size': 0,
-          'sort': { metric: SortType.SORT_NAME, ascending: true },
+          'sort': { metric: SortType.SORT_NAME, ascending: true, sort_date: formatDate(new Date()) },
         },
     );
 
@@ -150,7 +151,7 @@ describe('fetchDirectoryMetrics', () => {
             MetricType.NUM_FAILURES,
           ],
           'filter': 'filter',
-          'sort': { metric: SortType.SORT_NAME, ascending: true },
+          'sort': { metric: SortType.SORT_NAME, ascending: true, sort_date: formatDate(new Date()) },
         },
     );
     expect(resp).toEqual(data);
