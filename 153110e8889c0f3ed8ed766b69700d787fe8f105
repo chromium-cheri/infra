@@ -22,6 +22,30 @@
       },
       "revId": "153110e8889c0f3ed8ed766b69700d787fe8f105",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e9149a8_7f8a22d8",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-07-17T19:31:17Z",
+      "side": 1,
+      "message": "correction *\"The reason being, any testplan changes in GS bucket will Not reflected\"",
+      "parentUuid": "4318edba_98b50d2c",
+      "range": {
+        "startLine": 80,
+        "startChar": 24,
+        "endLine": 80,
+        "endChar": 33
+      },
+      "revId": "153110e8889c0f3ed8ed766b69700d787fe8f105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
