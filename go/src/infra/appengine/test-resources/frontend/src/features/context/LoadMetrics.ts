@@ -50,6 +50,7 @@ export function loadTestMetrics(
     sort: {
       metric: params.sort,
       ascending: params.ascending,
+      sort_date: params.sortDate,
     },
   };
   fetchTestMetrics(request).then((response) => {
@@ -148,6 +149,7 @@ export function loadDirectoryMetrics(
     sort: {
       metric: params.sort,
       ascending: params.ascending,
+      sort_date: params.sortDate,
     },
   };
   fetchDirectoryMetrics(request).then((response) => {
