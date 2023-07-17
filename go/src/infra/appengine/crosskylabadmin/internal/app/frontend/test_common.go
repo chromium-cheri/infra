@@ -16,6 +16,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/logging/gologger"
 	"go.chromium.org/luci/gae/service/datastore"
+	"google.golang.org/grpc"
 	"google.golang.org/protobuf/types/known/durationpb"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
@@ -24,6 +25,8 @@ import (
 	"infra/appengine/crosskylabadmin/internal/app/config"
 	"infra/appengine/crosskylabadmin/internal/ufs"
 	"infra/libs/git"
+	models "infra/unifiedfleet/api/v1/models"
+	ufsAPI "infra/unifiedfleet/api/v1/rpc"
 )
 
 type testFixture struct {
@@ -61,6 +64,7 @@ func newTestFixtureWithContext(c context.Context, t *testing.T) (testFixture, fu
 	}
 	tf.MockBotTasksCursor = mock.NewMockBotTasksCursor(mc)
 	tf.Inventory = &ServerImpl{}
+	tf.UFS = &fakeUFSClient{}
 
 	validate := func() {
 		mc.Finish()
@@ -183,4 +187,18 @@ func BotForDUT(id string, state string, dims string) *swarming.SwarmingRpcsBotIn
 		BotId:      fmt.Sprintf("bot_%s", id),
 		Dimensions: sdims,
 	}
+}
+
+type fakeUFSClient struct{}
+
+func (uc *fakeUFSClient) GetMachineLSE(context.Context, *ufsAPI.GetMachineLSERequest, ...grpc.CallOption) (*models.MachineLSE, error) {
+	panic("GetMachineLSE")
+}
+
+func (uc *fakeUFSClient) GetDeviceData(context.Context, *ufsAPI.GetDeviceDataRequest, ...grpc.CallOption) (*ufsAPI.GetDeviceDataResponse, error) {
+	panic("GetDeviceData")
+}
+
+func (uc *fakeUFSClient) GetDUTsForLabstation(context.Context, *ufsAPI.GetDUTsForLabstationRequest, ...grpc.CallOption) (*ufsAPI.GetDUTsForLabstationResponse, error) {
+	panic("GetDUTsForLabstation")
 }
