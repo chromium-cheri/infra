@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4318edba_98b50d2c",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-07-17T19:24:45Z",
+      "side": 1,
+      "message": "Any reason for testplan to be a \"config\" folder? Can this be any path? I believe we should use a different flag to run from local vs from cloud.\nThe reason being, any testplan changes in GS bucket will bot reflected",
+      "range": {
+        "startLine": 80,
+        "startChar": 24,
+        "endLine": 80,
+        "endChar": 33
+      },
+      "revId": "153110e8889c0f3ed8ed766b69700d787fe8f105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
