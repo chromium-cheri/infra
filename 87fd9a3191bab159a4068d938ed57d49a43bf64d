@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac036b40_f8e88da8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-07-17T20:59:36Z",
+      "side": 1,
+      "message": "I wasn\u0027t sure if \"a\u003d\u003db\u003d\u003dc\" syntax was possibly trying to say something something other than for \"a \u003d\u003d c and b \u003d\u003d c\". Thanks for clarifying that\u0027s what it is.",
+      "parentUuid": "0400dbd9_f760f6e1",
+      "range": {
+        "startLine": 10,
+        "startChar": 10,
+        "endLine": 10,
+        "endChar": 33
+      },
+      "revId": "87fd9a3191bab159a4068d938ed57d49a43bf64d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e031cfda_47c0783a",
@@ -79,6 +103,81 @@
       "side": 1,
       "message": "https://ci.chromium.org/ui/p/golang/builders/ci/gotip-linux-386/b8775298362256516209/overview for example; I\u0027m hoping the \"no such tool\" stuff goes away.",
       "parentUuid": "e031cfda_47c0783a",
+      "revId": "87fd9a3191bab159a4068d938ed57d49a43bf64d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b6a2ebf_3b7a7169",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-07-17T20:59:36Z",
+      "side": 1,
+      "message": "I see.\n\nMaybe on GOOS\u003dlinux it\u0027s viable to test GOARCH\u003d386 both with GOHOSTARCH\u003d386 and with GOHOSTARCH\u003damd64, but perhaps something needs fixing for the latter to work. Switching to testing with GOHOSTARCH\u003d386 instead (like x/build does) seems fine.",
+      "parentUuid": "6dcce014_7ce237b5",
+      "revId": "87fd9a3191bab159a4068d938ed57d49a43bf64d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a83b6154_8640a421",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-07-17T20:59:36Z",
+      "side": 1,
+      "message": "I pointed out a concern, but I think it\u0027s fine to proceed however you decide resolve it, and generally figure the optimal way to handle this by making forward progress. I can look again if helpful. Thanks.",
+      "revId": "87fd9a3191bab159a4068d938ed57d49a43bf64d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13ccab90_91052253",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-07-17T20:59:36Z",
+      "side": 1,
+      "message": "Delete these if they\u0027re left unused.",
+      "range": {
+        "startLine": 296,
+        "startChar": 0,
+        "endLine": 308,
+        "endChar": 1
+      },
+      "revId": "87fd9a3191bab159a4068d938ed57d49a43bf64d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cdd1b3e_b673733e",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-07-17T20:59:36Z",
+      "side": 1,
+      "message": "I\u0027m confident it\u0027s fine for golangbuild to stop setting GOHOSTARCH/GOHOSTOS for purpose of running tests and rely on the config to do that (or have tests fail otherwise).\n\nI\u0027m less sure we can rely on the config for to maintain the property that a prebuilt toolchain with an ID \"{os}-{host}-{rev}\" is built with GOHOSTOS\u003d{os} and GOHOSTARCH\u003d{arch}. At least I don\u0027t think you intended to change that invariant in this CL (otherwise I\u0027d expect it to be explicitly mentioned and documented, etc.).\n\nSo maybe this make.bash call needs something in case the environment will not produce the intended toolchain: either forcibly set GOHOST{ARCH,OS} just here, or error out? Needing different environments for build vs test seems unfortunate, but maybe it\u0027s sufficiently justified. What do you think?",
       "revId": "87fd9a3191bab159a4068d938ed57d49a43bf64d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
