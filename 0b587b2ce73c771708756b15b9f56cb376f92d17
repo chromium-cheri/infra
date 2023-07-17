@@ -106,6 +106,24 @@
       "parentUuid": "6c4e9202_8a38fe37",
       "revId": "0b587b2ce73c771708756b15b9f56cb376f92d17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbb3ee90_5b5166e4",
+        "filename": "3pp/puppet-agent/fetch.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1546477
+      },
+      "writtenOn": "2023-07-17T17:22:32Z",
+      "side": 1,
+      "message": "Chatted with Pittman, we are going to remove the Linux \u0026 Mac installers from this package for now.",
+      "parentUuid": "f1bc56e6_bfd42f05",
+      "revId": "0b587b2ce73c771708756b15b9f56cb376f92d17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
