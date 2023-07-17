@@ -5,11 +5,16 @@
 package run
 
 import (
+	"bytes"
 	"context"
 	"fmt"
+	"io"
 	"os"
 	"path"
 	"strconv"
+	"time"
+
+	"cloud.google.com/go/storage"
 
 	"github.com/golang/protobuf/jsonpb"
 	"github.com/googleapis/gax-go/v2"
@@ -71,7 +76,13 @@ func (c *run) innerRun(a subcommands.Application, positionalArgs []string, env s
 		tp = builder.TestPlanForSuites([]string{c.suite})
 	} else if c.test != "" {
 		tp = builder.TestPlanForTests(c.testArgs, c.harness, []string{c.test})
-	} else {
+	} else if c.testplan != "" {
+		fmt.Printf("Fetching testplan...\n")
+		var w bytes.Buffer
+		err = downloadTestPlan(&w, site.GetGCSImageBucket(), c.testplan)
+		if err != nil {
+			return err
+		}
 		tp, err = readTestPlan(c.testplan)
 		if err != nil {
 			return err
@@ -247,6 +258,44 @@ type BuildbucketClient interface {
 type MoblabClient interface {
 	StageBuild(ctx context.Context, req *moblabpb.StageBuildRequest, opts ...gax.CallOption) (*moblab.StageBuildOperation, error)
 	CheckBuildStageStatus(ctx context.Context, req *moblabpb.CheckBuildStageStatusRequest, opts ...gax.CallOption) (*moblabpb.CheckBuildStageStatusResponse, error)
+}
+
+// Downloads specified testplan from bucket to remote access container
+func downloadTestPlan(w io.Writer, bucket, testplan string) error {
+	object := "testplans/" + testplan
+	destFileName := "/config/" + testplan
+	ctx := context.Background()
+	client, err := storage.NewClient(ctx, option.WithCredentialsFile(site.GetServiceAccountPath()))
+	if err != nil {
+		return fmt.Errorf("storage.NewClient: %w", err)
+	}
+	defer client.Close()
+
+	ctx, cancel := context.WithTimeout(ctx, time.Second*50)
+	defer cancel()
+
+	rc, err := client.Bucket(bucket).Object(object).NewReader(ctx)
+	if err != nil {
+		return fmt.Errorf("%q Error: %w", object, err)
+	}
+	defer rc.Close()
+
+	f, err := os.Create(destFileName)
+	if err != nil {
+		return fmt.Errorf("os.Create: %w", err)
+	}
+
+	if _, err := io.Copy(f, rc); err != nil {
+		return fmt.Errorf("io.Copy: %w", err)
+	}
+
+	if err = f.Close(); err != nil {
+		return fmt.Errorf("f.Close: %w", err)
+	}
+
+	fmt.Fprintf(w, "Blob %v downloaded to local file %v\n", object, destFileName)
+
+	return nil
 }
 
 // JSONPBUnmarshaler unmarshals JSON into proto messages.
