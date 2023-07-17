@@ -133,7 +133,7 @@ export function loadDirectoryMetrics(
 ) {
   const datesToFetch = computeDates(params);
   const request: FetchDirectoryMetricsRequest = {
-    component: 'Blink',
+    component: ['Blink'],
     period: params.period,
     dates: datesToFetch,
     parent_ids: [parentId],
