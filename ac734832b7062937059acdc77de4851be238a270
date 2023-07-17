@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48c489a9_6a99b6b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-17T23:55:56Z",
+      "side": 1,
+      "message": "e here",
+      "revId": "ac734832b7062937059acdc77de4851be238a270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5559343_f02f3940",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/components/NavBar.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-17T23:55:56Z",
+      "side": 1,
+      "message": "It looks like the right way to do this is:\n```\n\u003cBox sx\u003d{{ minWidth: 120 }}\u003e\n  \u003cFormControl fullWidth\u003e\n    \u003cSelect ...\n```",
+      "revId": "ac734832b7062937059acdc77de4851be238a270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef63b579_ba2420c5",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/components/ComponentParams.test.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-17T23:55:56Z",
+      "side": 1,
+      "message": "this variable should just be call ctx or context, not opts",
+      "revId": "ac734832b7062937059acdc77de4851be238a270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "003aa717_d0afefb1",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/LoadMetrics.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-17T23:55:56Z",
+      "side": 1,
+      "message": "I think component should go before params in the arg order.",
+      "revId": "ac734832b7062937059acdc77de4851be238a270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0cef721_9dd5b201",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/LoadMetrics.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-17T23:55:56Z",
+      "side": 1,
+      "message": "Same here. This should be the first item in the args",
+      "revId": "ac734832b7062937059acdc77de4851be238a270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
