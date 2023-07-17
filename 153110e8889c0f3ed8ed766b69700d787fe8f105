@@ -46,6 +46,30 @@
       },
       "revId": "153110e8889c0f3ed8ed766b69700d787fe8f105",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6814790b_0ebef105",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-07-17T20:13:00Z",
+      "side": 1,
+      "message": "/config \u003d\u003d ~ on the remote access container. Just checking if tp already exists locally. While developing other features, I\u0027ve found that sometimes using \"~\" doesn\u0027t work as expected but \"/config\" always produces expected behavior.\n\nnow will always pull latest changes from gcs",
+      "parentUuid": "0e9149a8_7f8a22d8",
+      "range": {
+        "startLine": 80,
+        "startChar": 24,
+        "endLine": 80,
+        "endChar": 33
+      },
+      "revId": "153110e8889c0f3ed8ed766b69700d787fe8f105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
