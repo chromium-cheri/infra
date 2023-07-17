@@ -46,6 +46,12 @@ function ResourcesTable() {
     }
   };
 
+  const handleSortDate = (date) => {
+    if (date !== params.sortDate) {
+      api.updateSortDate(date);
+    }
+  };
+
   function sortableColumnLabel(sortType: SortType, colName: string) {
     return (
       <Button
@@ -61,6 +67,21 @@ function ResourcesTable() {
           <ArrowUpwardIcon className={params.sort === sortType ? styles.icon : styles.iconNoShow}/> :
           <ArrowDownwardIcon className={params.sort === sortType ? styles.icon : styles.iconNoShow}/>
         }
+      </Button>
+    );
+  }
+
+  function sortableDateColumn(date: string) {
+    return (
+      <Button
+        className={styles.filterButtonText}
+        onClick={() => {
+          handleSortDate(date);
+        }
+        }
+      >
+        {date}
+        <ArrowDownwardIcon className={params.sortDate === date ? styles.icon : styles.iconNoShow}/>
       </Button>
     );
   }
@@ -81,7 +102,7 @@ function ResourcesTable() {
       datesToShow.forEach((date) => {
         headerArr.push(
             <TableCell key={date} component="th" align="right" data-testid="timelineHeader">
-              {date}
+              {sortableDateColumn(date)}
             </TableCell>,
         );
       });

@@ -62,6 +62,7 @@ export interface Params {
   period: Period,
   sort: SortType,
   ascending: boolean,
+  sortDate: string,
   timelineView: boolean,
   directoryView: boolean,
 }
@@ -77,6 +78,7 @@ export interface Api {
     updatePeriod: (period: Period) => void,
     updateSort: (sort: SortType) => void,
     updateAscending: (ascending: boolean) => void,
+    updateSortDate: (date: string) => void,
 
     updateTimelineView: (timelineView: boolean) => void,
     updateDirectoryView: (directoryView: boolean) => void,
@@ -95,6 +97,7 @@ export const MetricsContext = createContext<MetricsContextValue>(
         updatePeriod: () => {/**/},
         updateSort: () => {/**/},
         updateAscending: () => {/**/},
+        updateSortDate: () => {/**/},
         updateTimelineView: () => {/**/},
         updateDirectoryView: () => {/**/},
       },
@@ -106,6 +109,7 @@ export const MetricsContext = createContext<MetricsContextValue>(
         period: Period.DAY,
         sort: SortType.SORT_NAME,
         ascending: true,
+        sortDate: formatDate(new Date()),
         timelineView: false,
         directoryView: false,
       },
@@ -144,10 +148,11 @@ export const MetricsContextProvider = (props : MetricsContextProviderProps) => {
   const [period, setPeriod] = useState(Period.DAY);
   const [sort, setSort] = useState(SortType.SORT_TOTAL_RUNTIME);
   const [ascending, setAscending] = useState(false);
+  const [sortDate, setSortDate] = useState(formatDate(date));
   const [timelineView, setTimelineView] = useState(props.timelineView || false);
   const [directoryView, setDirectoryView] = useState(false);
 
-  const params: Params = { page, rowsPerPage, filter, date, period, sort, ascending, timelineView, directoryView };
+  const params: Params = { page, rowsPerPage, filter, date, period, sort, ascending, sortDate, timelineView, directoryView };
 
   const [data, dataDispatch] = useReducer(dataReducer, []);
   const [lastPage, setLastPage] = useState(false);
@@ -264,6 +269,11 @@ export const MetricsContextProvider = (props : MetricsContextProviderProps) => {
       params.page = 0;
       setAscending(params.ascending);
       setPage(params.page);
+      load(params);
+    },
+    updateSortDate: (newDate: string) => {
+      params.sortDate = newDate;
+      setSortDate(params.sortDate);
       load(params);
     },
     updateTimelineView: (newTimelineView: boolean) => {
