@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3c788be_6e457bf4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-07-17T19:34:23Z",
+      "side": 1,
+      "message": "Is this the same as \"relies on GO{HOST,}ARCH \u003d\u003d 386\" or it trying to say something else?",
+      "range": {
+        "startLine": 10,
+        "startChar": 10,
+        "endLine": 10,
+        "endChar": 33
+      },
+      "revId": "87fd9a3191bab159a4068d938ed57d49a43bf64d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e031cfda_47c0783a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-07-17T19:34:23Z",
+      "side": 1,
+      "message": "Asking to understand a bit better: what goes wrong on linux-386 builds if GOHOSTARCH is set to amd64?",
+      "revId": "87fd9a3191bab159a4068d938ed57d49a43bf64d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
