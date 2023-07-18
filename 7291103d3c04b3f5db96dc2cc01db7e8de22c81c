@@ -16,6 +16,24 @@
       "message": "This seems to be breaking typescript build: https://logs.chromium.org/logs/infra-internal/buildbucket/cr-buildbucket/8775208895005960433/+/u/cloudbuildhelper_upload_test-resources/stdout",
       "revId": "7291103d3c04b3f5db96dc2cc01db7e8de22c81c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58dcf226_93f85241",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-18T19:23:19Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/infra/+/4697493 CL to fix this",
+      "parentUuid": "4a9d5547_a2b7e94b",
+      "revId": "7291103d3c04b3f5db96dc2cc01db7e8de22c81c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
