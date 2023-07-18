@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5c79c5a_32771581",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-18T21:58:08Z",
+      "side": 1,
+      "message": "i think we need remove 1 minutes from `waitTimeout` to be sure the action will finish earlier and then we have time to run defer for 15 seconds. manipulate context in this case only made code less readable.\n\np.s.: probably also check what is the time giving to action. which need to be enough for execution (wait_connected_timeout+1Minute)",
+      "range": {
+        "startLine": 212,
+        "startChar": 1,
+        "endLine": 216,
+        "endChar": 2
+      },
+      "revId": "5a026356b915652ac96b4c2cda92c1989cbadf39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
