@@ -46,6 +46,30 @@
       },
       "revId": "9d5f1e5bb797add3875996127b119e4eec7b627e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "624b3555_ff8bd202",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/components/dut/utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-07-18T21:22:16Z",
+      "side": 1,
+      "message": "So do we expect user to run satlab CLI as root\n`sudo satlab update dutstate ...\" ?",
+      "parentUuid": "52aad2cf_f45e3957",
+      "range": {
+        "startLine": 59,
+        "startChar": 5,
+        "endLine": 61,
+        "endChar": 7
+      },
+      "revId": "9d5f1e5bb797add3875996127b119e4eec7b627e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
