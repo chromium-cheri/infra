@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "620d160f_5b3ed937",
+        "filename": "go/src/infra/appengine/test-resources/sql/validation/total_runtime_swarming_time_corr.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-18T00:05:18Z",
+      "side": 1,
+      "message": "Should we be looking at correlation on a builder/test_suite basis?",
+      "revId": "5b1a7c3911d822575c6ad5da06a099ba68dd2887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
