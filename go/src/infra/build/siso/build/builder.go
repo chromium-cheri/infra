@@ -426,12 +426,12 @@ func (b *Builder) Build(ctx context.Context, name string, args ...string) (err e
 		HashFS: b.hashFS,
 	}
 	sched := newScheduler(ctx, schedOpts)
+	b.stats = sched.stats
 	err = schedule(ctx, sched, b.graph, args...)
 	if err != nil {
 		return err
 	}
 	b.plan = sched.plan
-	b.stats = sched.stats
 
 	stat := b.Stats()
 	if stat.Total == 0 {
