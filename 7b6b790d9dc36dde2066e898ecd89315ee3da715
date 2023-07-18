@@ -16,6 +16,24 @@
       "message": "Feels strange that this also tests for filter. Is it just to make sure that filter doesn\u0027t also break?",
       "revId": "7b6b790d9dc36dde2066e898ecd89315ee3da715",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d99c3677_ef8d9d2c",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/client_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-07-18T17:28:18Z",
+      "side": 1,
+      "message": "This supports the user input whereas the file_names is more targeted as supported the api. If a user wants to look at any files that have a substring in them this will still support that so I figure it\u0027s preferable to leave in",
+      "parentUuid": "a413cb95_df96d09c",
+      "revId": "7b6b790d9dc36dde2066e898ecd89315ee3da715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
