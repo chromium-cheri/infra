@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1dad9a6_a04a3af8",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/api/resources.test.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-18T17:53:12Z",
+      "side": 1,
+      "message": "don\u0027t need to use formatDate here I think. Just pass in a string. \u00272012-01-02\u0027 or something.\n\nGenerally, it\u0027s bad practice to use any data in tests that change every time you run the test. Since Date() uses the current time, it will be different every time the test is run. Here you can just skip formatDate completely and use a string, but if you absolutely need to use a Date() object, pass in a timestamp like `new Date(\u00272012-01-02\u0027)` so that the date doesn\u0027t change.",
+      "revId": "c7f3b9eff5e2fc613fb8e44e4c04ac9def4204dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59be5ff6_5c266072",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-18T17:53:12Z",
+      "side": 1,
+      "message": "I think SortDate will need to change every time updateDate is called, and a test should be added to test this behavior.\n\nAnd also need to change SortDate when switching from timeline to snapshot view",
+      "revId": "c7f3b9eff5e2fc613fb8e44e4c04ac9def4204dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b2f76a3_958ed475",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesTable.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-18T17:53:12Z",
+      "side": 1,
+      "message": "Why doesn\u0027t this do ascending/descending?",
+      "revId": "c7f3b9eff5e2fc613fb8e44e4c04ac9def4204dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
