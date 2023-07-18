@@ -135,7 +135,7 @@ export function loadDirectoryMetrics(
 ) {
   const datesToFetch = computeDates(params);
   const request: FetchDirectoryMetricsRequest = {
-    component: component,
+    component: [component],
     period: params.period,
     dates: datesToFetch,
     parent_ids: [parentId],
