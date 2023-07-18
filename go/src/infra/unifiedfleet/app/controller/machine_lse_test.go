@@ -233,6 +233,20 @@ func TestCreateMachineLSE(t *testing.T) {
 			So(err.Error(), ShouldContainSubstring, "chrome perf DUTs has to have prefix")
 		})
 
+		Convey("Create new machineLSE ChromePerf DUT with matched pools", func() {
+			machine1 := &ufspb.Machine{
+				Name: "chrome-perf-asset4",
+			}
+			_, merr := registration.CreateMachine(ctx, machine1)
+			So(merr, ShouldBeNil)
+
+			dut := mockDutMachineLSE("chrome-perf-dut4")
+			dut.Machines = []string{"chrome-perf-asset4"}
+			dut.GetChromeosMachineLse().GetDeviceLse().GetDut().Pools = []string{"chrome.tests.perf"}
+			_, err := CreateMachineLSE(ctx, dut, nil)
+			So(err, ShouldBeNil)
+		})
+
 		Convey("Create new machineLSE with existing machines, specify ip with wrong vlan name", func() {
 			_, err := registration.CreateNic(ctx, &ufspb.Nic{
 				Name:    "eth1",
