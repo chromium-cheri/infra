@@ -189,6 +189,10 @@ func (c *Client) createFetchMetricsQuery(req *api.FetchTestMetricsRequest) (*big
 	if req.Sort != nil && !req.Sort.Ascending {
 		sortDirection = "DESC"
 	}
+	sortDate := req.Dates[0]
+	if req.Sort != nil && req.Sort.SortDate != "" {
+		sortDate = req.Sort.SortDate
+	}
 
 	fileNameClause := ""
 	if len(req.FileNames) > 0 {
@@ -209,7 +213,41 @@ func (c *Client) createFetchMetricsQuery(req *api.FetchTestMetricsRequest) (*big
 		}
 	}
 
-	query := `
+	var query string
+	if len(req.Dates) > 1 {
+		// When more than 1 day is requested we still need to sort on that day
+		query = `
+WITH sorted_day AS (
+	SELECT
+		test_id,
+		RANK() OVER(ORDER BY ` + sortMetric + ` ASC) AS rank
+	FROM ` + c.ProjectId + `.` + c.DataSet + `.` + table + ` AS m
+	WHERE date = @sort_date
+)
+SELECT
+	m.date,
+	m.test_id,
+	ANY_VALUE(m.test_name) AS test_name,
+	ANY_VALUE(m.file_name) AS file_name,
+	` + strings.Join(metricAggregations, ",\n\t") + `,
+	ARRAY_AGG(STRUCT(
+		builder AS builder,
+		bucket AS bucket,
+		test_suite AS test_suite,
+		` + strings.Join(metricNames, ",\n\t\t") + `
+		)
+	) AS variants
+FROM
+	` + c.ProjectId + `.` + c.DataSet + `.` + table + ` AS m
+LEFT JOIN sorted_day AS s USING(test_id)
+WHERE
+	DATE(date) IN UNNEST(@dates)
+	AND component IN UNNEST(@components)` + fileNameClause + filterClause + `
+GROUP BY date, test_id, s.rank
+ORDER BY s.rank ` + sortDirection + `
+LIMIT @page_size OFFSET @page_offset`
+	} else {
+		query = `
 SELECT
 	m.date,
 	m.test_id,
@@ -231,6 +269,7 @@ WHERE
 GROUP BY date, test_id
 ORDER BY ` + sortMetric + ` ` + sortDirection + `
 LIMIT @page_size OFFSET @page_offset`
+	}
 
 	q := c.BqClient.Query(query)
 
@@ -240,6 +279,7 @@ LIMIT @page_size OFFSET @page_offset`
 		{Name: "page_offset", Value: req.PageOffset},
 		{Name: "components", Value: req.Components},
 		{Name: "file_names", Value: req.FileNames},
+		{Name: "sort_date", Value: sortDate},
 	}
 	q.Parameters = append(q.Parameters, filterParameters...)
 	return q, nil
@@ -386,6 +426,10 @@ func (c *Client) createFilteredDirectoryQuery(req *api.FetchDirectoryMetricsRequ
 	if req.Sort != nil && !req.Sort.Ascending {
 		sortDirection = "DESC"
 	}
+	sortDate := req.Dates[0]
+	if req.Sort != nil && req.Sort.SortDate != "" {
+		sortDate = req.Sort.SortDate
+	}
 
 	filterClause := ""
 	var filterParameters []bigquery.QueryParameter
@@ -400,7 +444,55 @@ func (c *Client) createFilteredDirectoryQuery(req *api.FetchDirectoryMetricsRequ
 		}
 	}
 
-	query := `
+	var query string
+	if len(req.Dates) > 1 {
+		query = `
+WITH
+test_summaries AS (
+	SELECT
+		file_name AS node_name,
+		date,
+		--metrics
+		` + strings.Join(metricAggregations, ",\n\t") + `,
+	FROM ` + c.ProjectId + `.` + c.DataSet + `.` + test_table + `
+	WHERE
+		date IN UNNEST(@dates)
+		AND file_name IS NOT NULL
+		AND component IN UNNEST(@components)
+		-- Apply the requested filter` + filterClause + `
+	GROUP BY file_name, date, test_id
+), node_summaries AS (
+	SELECT
+		f.date,
+		f.node_name,
+		ARRAY_REVERSE(SPLIT(f.node_name, '/'))[SAFE_OFFSET(0)] AS display_name,
+		ANY_VALUE(is_file) AS is_file,
+		-- metrics
+		` + strings.Join(fileAggMetricTerms, ",\n\t") + `,
+	FROM ` + c.ProjectId + `.` + c.DataSet + `.` + table + ` AS f
+	JOIN test_summaries t ON
+		f.date = t.date
+		AND STARTS_WITH(t.node_name, f.node_name)
+	WHERE
+		STARTS_WITH(f.node_name, @parent || "/")
+		-- The child folders and files can't have a / after the parent's name
+		AND REGEXP_CONTAINS(SUBSTR(f.node_name, LENGTH(@parent) + 2), "^[^/]*$")
+		AND DATE(f.date) IN UNNEST(@dates)
+		AND component IN UNNEST(@components)
+	GROUP BY date, node_name
+), sorted_day AS (
+	SELECT
+		node_name,
+		RANK() OVER(ORDER BY ` + sortMetric + ` ASC) AS ranking
+	FROM node_summaries
+)
+
+SELECT node_summaries.*
+FROM node_summaries
+LEFT JOIN sorted_day USING(node_name)
+ORDER BY ranking ` + sortDirection
+	} else {
+		query = `
 WITH
 test_summaries AS (
 	SELECT
@@ -435,6 +527,7 @@ WHERE
 	AND component IN UNNEST(@components)
 GROUP BY date, node_name
 ORDER BY ` + sortMetric + ` ` + sortDirection
+	}
 
 	q := c.BqClient.Query(query)
 
@@ -442,6 +535,7 @@ ORDER BY ` + sortMetric + ` ` + sortDirection
 		{Name: "dates", Value: dates},
 		{Name: "components", Value: req.Components},
 		{Name: "parent", Value: req.ParentIds[0]},
+		{Name: "sort_date", Value: sortDate},
 	}
 	q.Parameters = append(q.Parameters, filterParameters...)
 	return q, nil
@@ -479,8 +573,39 @@ func (c *Client) createUnfilteredDirectoryQuery(req *api.FetchDirectoryMetricsRe
 	if req.Sort != nil && !req.Sort.Ascending {
 		sortDirection = "DESC"
 	}
+	sortDate := req.Dates[0]
+	if req.Sort != nil && req.Sort.SortDate != "" {
+		sortDate = req.Sort.SortDate
+	}
 
-	query := `
+	var query string
+	if len(req.Dates) > 1 {
+		query = `
+WITH sorted_day AS (
+	SELECT
+		node_name,
+		RANK() OVER(ORDER BY ` + sortMetric + ` ASC) AS ranking
+	FROM ` + c.ProjectId + `.` + c.DataSet + `.` + table + `
+	WHERE date = @sorted_date
+)
+SELECT
+	date,
+	node_name,
+	ARRAY_REVERSE(SPLIT(node_name, '/'))[SAFE_OFFSET(0)] AS display_name,
+	ANY_VALUE(is_file) AS is_file,
+	` + strings.Join(metricAggregations, ",\n\t") + `,
+FROM ` + c.ProjectId + `.` + c.DataSet + `.` + table + `
+LEFT JOIN sorted_day AS s USING(node_name)
+WHERE
+	STARTS_WITH(node_name, @parent || "/") AND
+	-- The child folders and files can't have a / after the parent's name
+	REGEXP_CONTAINS(SUBSTR(node_name, LENGTH(@parent) + 2), "^[^/]*$")
+	AND DATE(date) IN UNNEST(@dates)
+	AND component IN UNNEST(@components)
+GROUP BY date, node_name, ranking
+ORDER BY ranking ` + sortDirection
+	} else {
+		query = `
 SELECT
 	date,
 	node_name,
@@ -496,6 +621,7 @@ WHERE
 	AND component IN UNNEST(@components)
 GROUP BY date, node_name
 ORDER BY ` + sortMetric + ` ` + sortDirection
+	}
 
 	q := c.BqClient.Query(query)
 
@@ -503,6 +629,7 @@ ORDER BY ` + sortMetric + ` ` + sortDirection
 		{Name: "dates", Value: dates},
 		{Name: "components", Value: req.Components},
 		{Name: "parent", Value: req.ParentIds[0]},
+		{Name: "sort_date", Value: sortDate},
 	}
 
 	return q, nil
