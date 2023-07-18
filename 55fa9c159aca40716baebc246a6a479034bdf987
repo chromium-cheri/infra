@@ -16,6 +16,24 @@
       "message": "Can you update the test as well? I think this wasn\u0027t caught because the metrics used for the test were the same as what was used for the variant. I think we can change it to:\n```\n      metrics: metricsMap({\n        \u00272012-01-02\u0027: [\n          [MetricType.NUM_RUNS, 1],\n          [MetricType.NUM_FAILURES, 2],\n        ],\n      }),\n      variants: [\n        {\n          suite: \u0027suite\u0027,\n          builder: \u0027builder\u0027,\n          metrics: metricsMap({\n            \u00272012-01-02\u0027: [\n              [MetricType.NUM_RUNS, 3],\n              [MetricType.NUM_FAILURES, 4],\n          ],\n          }),\n        },\n```",
       "revId": "55fa9c159aca40716baebc246a6a479034bdf987",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b116900f_66e24076",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/LoadMetrics.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-18T17:24:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc20e694_93769990",
+      "revId": "55fa9c159aca40716baebc246a6a479034bdf987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
