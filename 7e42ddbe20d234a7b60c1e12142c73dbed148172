@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73f3930e_b6075135",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-07-18T20:46:53Z",
+      "side": 1,
+      "message": "Please mention that this CL also changes the cache ID here.",
+      "revId": "7e42ddbe20d234a7b60c1e12142c73dbed148172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c07019f6_6978ba27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-07-18T20:46:53Z",
+      "side": 1,
+      "message": "Thanks.",
+      "revId": "7e42ddbe20d234a7b60c1e12142c73dbed148172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c8d3af6_ee272f2f",
+        "filename": "go/src/infra/experimental/golangbuild/prebuilt_go.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-07-18T20:46:53Z",
+      "side": 1,
+      "message": "This needs updating.",
+      "range": {
+        "startLine": 28,
+        "startChar": 46,
+        "endLine": 28,
+        "endChar": 101
+      },
+      "revId": "7e42ddbe20d234a7b60c1e12142c73dbed148172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea493659_487e387b",
+        "filename": "go/src/infra/experimental/golangbuild/prebuilt_go.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-07-18T20:46:53Z",
+      "side": 1,
+      "message": "(nit) Move this map into prebuiltID, or add \u0027prebuiltID\u0027 to its name? \"Harmless env vars\" makes sense in the context of prebuiltID, less so as a global variable.",
+      "revId": "7e42ddbe20d234a7b60c1e12142c73dbed148172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
