@@ -455,7 +455,7 @@ func getGo(ctx context.Context, spec *buildSpec) (err error) {
 	defer step.End(err)
 
 	// Check to see if we might have a prebuilt Go in CAS.
-	digest, err := checkForPrebuiltGo(ctx, spec.goSrc)
+	digest, err := checkForPrebuiltGo(ctx, spec)
 	if err != nil {
 		return err
 	}
