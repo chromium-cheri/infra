@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0d75b9f_38bcda91",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/components/NavBar.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-18T00:06:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5559343_f02f3940",
+      "revId": "ac734832b7062937059acdc77de4851be238a270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef63b579_ba2420c5",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-07-17T23:55:56Z",
       "side": 1,
       "message": "this variable should just be call ctx or context, not opts",
+      "revId": "ac734832b7062937059acdc77de4851be238a270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae9b7be6_6338206c",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/components/ComponentParams.test.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-18T00:06:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef63b579_ba2420c5",
       "revId": "ac734832b7062937059acdc77de4851be238a270",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81441739_b1de5417",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/LoadMetrics.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-18T00:06:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "003aa717_d0afefb1",
+      "revId": "ac734832b7062937059acdc77de4851be238a270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0cef721_9dd5b201",
@@ -82,6 +136,24 @@
       "writtenOn": "2023-07-17T23:55:56Z",
       "side": 1,
       "message": "Same here. This should be the first item in the args",
+      "revId": "ac734832b7062937059acdc77de4851be238a270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb53cafa_696b89e5",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/LoadMetrics.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-18T00:06:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0cef721_9dd5b201",
       "revId": "ac734832b7062937059acdc77de4851be238a270",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
