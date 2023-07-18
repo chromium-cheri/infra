@@ -16,6 +16,24 @@
       "message": "Don\u0027t we need this deadline anymore?",
       "revId": "2790c1298cadc99f268e366f494b2d4d55141909",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca189a70_c0ee8b55",
+        "filename": "go/src/infra/vm_leaser/internal/frontend/frontend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-07-18T17:24:05Z",
+      "side": 0,
+      "message": "I moved it to the first thing that executes and changed it to use `WithTimeout` for brevity.",
+      "parentUuid": "86eb0abb_95e2fbcb",
+      "revId": "2790c1298cadc99f268e366f494b2d4d55141909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
