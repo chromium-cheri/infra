@@ -72,6 +72,7 @@ describe('Merge TestMetrics', () => {
         {
           suite: 'suite',
           builder: 'builder',
+          project: 'project-m111',
           bucket: 'bucket',
           metrics: metricsMap({
             '2012-01-02': [

@@ -232,6 +232,7 @@ SELECT
 	` + strings.Join(metricAggregations, ",\n\t") + `,
 	ARRAY_AGG(STRUCT(
 		builder AS builder,
+		project AS project,
 		bucket AS bucket,
 		test_suite AS test_suite,
 		` + strings.Join(metricNames, ",\n\t\t") + `
@@ -256,6 +257,7 @@ SELECT
 	` + strings.Join(metricAggregations, ",\n\t") + `,
 	ARRAY_AGG(STRUCT(
 		builder AS builder,
+		project AS project,
 		bucket AS bucket,
 		test_suite AS test_suite,
 		` + strings.Join(metricNames, ",\n\t\t") + `
@@ -350,9 +352,10 @@ func (*Client) readFetchTestMetricsResponse(it *bigquery.RowIterator, req *api.F
 			}
 
 			builder := variantRowVals.NullString("builder").StringVal
+			project := variantRowVals.NullString("project").StringVal
 			bucket := variantRowVals.NullString("bucket").StringVal
 			suite := variantRowVals.NullString("test_suite").StringVal
-			builderSuite := builder + ":" + bucket + ":" + suite
+			builderSuite := builder + ":" + project + ":" + bucket + ":" + suite
 			builderSuiteData, ok := variantHashToTestDateMetricData[testId][builderSuite]
 			if !ok {
 				fields := ""
@@ -361,6 +364,7 @@ func (*Client) readFetchTestMetricsResponse(it *bigquery.RowIterator, req *api.F
 				}
 				builderSuiteData = &api.TestVariantData{
 					Builder: builder,
+					Project: project,
 					Bucket:  bucket,
 					Suite:   suite,
 					Metrics: make(map[string]*api.TestMetricsArray),
