@@ -40,10 +40,13 @@ func getDockerHostBoxIdentifier(common site.CommonFlags) (string, error) {
 	return dockerHostBoxIdentifier, nil
 }
 
+// Pinger allows checking aliveness of DUTs.
 type Pinger interface {
+	// Ping attempts to contact the device.
 	Ping() error
 }
 
+// DUTPinger uses the hostname of DUTs to send the pings.
 type DUTPinger struct {
 	hostname string
 	count    int
@@ -68,6 +71,7 @@ func (p *DUTPinger) Ping() error {
 	return nil
 }
 
+// DefaultPinger creates a Pinger targeting a hostname.
 func DefaultPinger(hostname string) Pinger {
 	return &DUTPinger{
 		hostname: hostname,
