@@ -54,6 +54,7 @@ var (
 type Client interface {
 	UpdateSummary(ctx context.Context, fromDate civil.Date, toDate civil.Date) error
 	ListComponents(ctx context.Context, req *api.ListComponentsRequest) (*api.ListComponentsResponse, error)
+	OwnedComponents(ctx context.Context, user string) ([]string, error)
 	FetchMetrics(ctx context.Context, req *api.FetchTestMetricsRequest) (*api.FetchTestMetricsResponse, error)
 	FetchDirectoryMetrics(ctx context.Context, req *api.FetchDirectoryMetricsRequest) (*api.FetchDirectoryMetricsResponse, error)
 }
@@ -159,6 +160,13 @@ func (s *testResourcesServer) ListComponents(ctx context.Context, req *api.ListC
 	resp, err := s.Client.ListComponents(ctx, req)
 	if err != nil {
 		return nil, err
+	}
+	user := auth.CurrentUser(ctx)
+	if user.Name != "" {
+		resp.OwnedComponents, err = s.Client.OwnedComponents(ctx, user.Name)
+		if err != nil {
+			return nil, err
+		}
 	}
 	return resp, nil
 }

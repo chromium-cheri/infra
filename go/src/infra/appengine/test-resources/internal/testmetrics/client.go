@@ -119,6 +119,42 @@ func (c *Client) ListComponents(ctx context.Context, req *api.ListComponentsRequ
 	return response, nil
 }
 
+func (c *Client) OwnedComponents(ctx context.Context, user string) ([]string, error) {
+	query := `
+SELECT m.component
+FROM teams.Products p LEFT JOIN UNNEST(assignments) a
+  JOIN ` + "`chrome-metadata`" + `.chrome.monorail_component_owners m ON CAST(p.id AS STRING) = m.team_id
+WHERE a.user.username=@user;`
+
+	q := c.BqClient.Query(query)
+
+	q.Parameters = []bigquery.QueryParameter{
+		{Name: "user", Value: user},
+	}
+
+	job, err := q.Run(ctx)
+	if err != nil {
+		return nil, err
+	}
+	it, err := job.Read(ctx)
+	if err != nil {
+		return nil, err
+	}
+	response := make([]string, it.TotalRows)
+	for i := uint64(0); i < it.TotalRows; i++ {
+		var component string
+		err = it.Next(&component)
+		if err == iterator.Done {
+			break
+		}
+		if err != nil {
+			return nil, errors.Annotate(err, "obtain next component row").Err()
+		}
+		response[i] = component
+	}
+	return response, nil
+}
+
 // Fetches requested metrics for the provided days and filters
 func (c *Client) FetchMetrics(ctx context.Context, req *api.FetchTestMetricsRequest) (*api.FetchTestMetricsResponse, error) {
 	dates, err := bqToDateArray(req.GetDates())
