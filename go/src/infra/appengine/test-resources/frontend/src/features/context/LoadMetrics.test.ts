@@ -72,6 +72,7 @@ describe('Merge TestMetrics', () => {
         {
           suite: 'suite',
           builder: 'builder',
+          bucket: 'try',
           metrics: metricsMap({
             '2012-01-02': [
               [MetricType.NUM_RUNS, 3],
