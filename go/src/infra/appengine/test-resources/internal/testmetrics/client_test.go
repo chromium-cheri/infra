@@ -64,6 +64,7 @@ SELECT
 	SUM(num_runs) AS num_runs,
 	ARRAY_AGG(STRUCT(
 		builder AS builder,
+		project AS project,
 		bucket AS bucket,
 		test_suite AS test_suite,
 		num_runs
@@ -112,6 +113,7 @@ SELECT
 	SUM(num_runs) AS num_runs,
 	ARRAY_AGG(STRUCT(
 		builder AS builder,
+		project AS project,
 		bucket AS bucket,
 		test_suite AS test_suite,
 		num_runs
@@ -163,6 +165,7 @@ SELECT
 	SUM(num_runs) AS num_runs,
 	ARRAY_AGG(STRUCT(
 		builder AS builder,
+		project AS project,
 		bucket AS bucket,
 		test_suite AS test_suite,
 		num_runs
@@ -227,6 +230,7 @@ SELECT
 	SUM(num_runs) AS num_runs,
 	ARRAY_AGG(STRUCT(
 		builder AS builder,
+		project AS project,
 		bucket AS bucket,
 		test_suite AS test_suite,
 		num_runs
@@ -234,7 +238,7 @@ SELECT
 	) AS variants
 FROM
 	chrome-test-health-project.normal-dataset.daily_test_metrics AS m
-INNER JOIN sorted_day AS s USING(test_id)
+LEFT JOIN sorted_day AS s USING(test_id)
 WHERE
 	DATE(date) IN UNNEST(@dates)
 	AND component IN UNNEST(@components)
@@ -286,6 +290,7 @@ SELECT
 	SUM(num_runs) AS num_runs,
 	ARRAY_AGG(STRUCT(
 		builder AS builder,
+		project AS project,
 		bucket AS bucket,
 		test_suite AS test_suite,
 		num_runs
@@ -293,7 +298,7 @@ SELECT
 	) AS variants
 FROM
 	chrome-test-health-project.normal-dataset.daily_test_metrics AS m
-INNER JOIN sorted_day AS s USING(test_id)
+LEFT JOIN sorted_day AS s USING(test_id)
 WHERE
 	DATE(date) IN UNNEST(@dates)
 	AND component IN UNNEST(@components)
