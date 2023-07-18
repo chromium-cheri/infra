@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5f1ddbf_b5a16139",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-07-18T14:08:39Z",
+      "side": 1,
+      "message": "Merging now- in past ~20 hours we have only seen two rejected calls, neither to do with realms (https://pantheon.corp.google.com/logs/query;query\u003d%22Validation%20error%20-%20Failed%20call%20UpdateRecoveryData%22%20OR%20%22Validation%20error%20-%20Failed%20call%20UpdateTestData%22%20OR%20%22for%20UpdateDutState%22%20OR%20%22for%20UpdateState%22;cursorTimestamp\u003d2023-07-17T22:26:07.000659423Z;duration\u003dP1D?e\u003d-13802955\u0026mods\u003dcomponent_inspector\u0026project\u003dunified-fleet-system, https://screenshot.googleplex.com/9gPL23hCDe8Psz3)",
+      "parentUuid": "c33fb34d_ab848c65",
+      "revId": "e35a1d8bc7860e75fc25d896857d2ac305dc8381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dac65ad4_d3789cf4",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c43a853a_22c35054",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-07-18T14:08:39Z",
+      "side": 1,
+      "message": "`CheckPermissions` already includes logging and an appropriate error message",
+      "parentUuid": "dac65ad4_d3789cf4",
+      "range": {
+        "startLine": 106,
+        "startChar": 3,
+        "endLine": 106,
+        "endChar": 13
+      },
+      "revId": "e35a1d8bc7860e75fc25d896857d2ac305dc8381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b912a6d2_c0eaa511",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-07-14T18:05:44Z",
       "side": 1,
       "message": "No annotation?",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 14
+      },
+      "revId": "e35a1d8bc7860e75fc25d896857d2ac305dc8381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edc7b6d9_6fa1c382",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-07-18T14:08:39Z",
+      "side": 1,
+      "message": "`CheckPermissions` already includes logging and an appropriate error message",
+      "parentUuid": "b912a6d2_c0eaa511",
       "range": {
         "startLine": 58,
         "startChar": 4,
