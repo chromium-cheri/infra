@@ -75,6 +75,15 @@ func (c *updateDUTState) innerRun(a subcommands.Application, args []string, env 
 }
 
 func (c *updateDUTState) innerRunWithClients(ctx context.Context, ufs ufs.UFSClient, hostname string) error {
+	if !c.force {
+		p := DefaultPinger(hostname)
+
+		if err := p.Ping(); err != nil {
+			fmt.Printf("Failed to ping DUT: %s. DUT may need repairs. Re-run the command with `-force` to update DUT without attempting to ping\n", hostname)
+			return fmt.Errorf("failed to ping DUT %s", hostname)
+		}
+	}
+
 	err := updateDUTStateToUFS(ctx, &c.authFlags, ufs, hostname, c.state)
 	if err != nil {
 		return err
