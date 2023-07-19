@@ -127,7 +127,7 @@ def GetRevertedRevision(message):
 
 # TODO(katesonia): Deprecate this copy (there is a copy in min_distance
 # feature), after scorer-based classfier got depecated.
-def DistanceBetweenLineRanges((start1, end1), (start2, end2)):
+def DistanceBetweenLineRanges(range1, range2):
   """Given two ranges, compute the (unsigned) distance between them.
 
   Args:
@@ -143,6 +143,8 @@ def DistanceBetweenLineRanges((start1, end1), (start2, end2)):
     range, then the difference between those points. Otherwise, returns
     zero (because the ranges overlap).
   """
+  (start1, end1) = range1
+  (start2, end2) = range2
   if end1 < start1:
     raise ValueError('the first range is empty: %d < %d' % (end1, start1))
   if end2 < start2:
