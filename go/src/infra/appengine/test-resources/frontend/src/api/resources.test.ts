@@ -141,7 +141,7 @@ describe('fetchDirectoryMetrics', () => {
     jest.spyOn(prpcClient, 'call').mockResolvedValue(data);
     const resp = await fetchDirectoryMetrics(
         {
-          components: ['component'],
+          'components': ['component'],
           'period': Period.DAY,
           'dates': ['2012-01-02'],
           'parent_ids': ['/'],
