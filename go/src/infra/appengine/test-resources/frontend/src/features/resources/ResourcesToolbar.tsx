@@ -11,6 +11,7 @@ import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { useContext, useEffect, useState } from 'react';
 import { Period } from '../../api/resources';
 import { MetricsContext } from '../context/MetricsContext';
+import { formatDate } from '../../utils/formatUtils';
 
 
 function ResourcesToolbar() {
@@ -46,6 +47,9 @@ function ResourcesToolbar() {
 
   const handleTimelineToggle = (_, isTimeline: boolean) => {
     api.updateTimelineView(isTimeline);
+    if (!isTimeline) {
+      api.updateSortDate(formatDate(params.date));
+    }
   };
 
   const handleDirectoryToggle = (_, isDirectory: boolean) => {
