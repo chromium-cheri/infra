@@ -15,6 +15,7 @@
 # limitations under the License.
 
 """Datastore models used by the Google App Engine Pipeline API."""
+from __future__ import absolute_import
 
 from google.appengine.ext import db
 from google.appengine.ext import blobstore
@@ -25,7 +26,7 @@ except ImportError:
   import simplejson as json
 
 # Relative imports
-import util
+from . import util
 
 
 class _PipelineRecord(db.Model):

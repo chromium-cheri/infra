@@ -17,6 +17,8 @@
 """Tests for the Pipeline API."""
 
 from __future__ import with_statement
+from __future__ import print_function
+from __future__ import absolute_import
 
 import base64
 import datetime
@@ -39,8 +41,8 @@ except ImportError:
 
 from pipeline import common
 from pipeline import pipeline
-import test_shared
-import testutil
+from . import test_shared
+from . import testutil
 
 from google.appengine.api import mail
 from google.appengine.ext import blobstore
@@ -530,7 +532,7 @@ class PipelineTest(TestBase):
     try:
       stage.start(idempotence_key='banana')
       self.fail('Did not raise')
-    except pipeline.PipelineSetupError, e:
+    except pipeline.PipelineSetupError as e:
       self.assertEquals(
           'Error starting __main__.OutputlessPipeline(*(), **{})#banana: '
           'Doh! Fake error',
@@ -942,7 +944,7 @@ class PipelineTest(TestBase):
     stage.start(idempotence_key='banana')
     try:
       stage.set_status(message=object())
-    except pipeline.PipelineRuntimeError, e:
+    except pipeline.PipelineRuntimeError as e:
       self.assertEquals(
           'Could not set status for __main__.OutputlessPipeline(*(), **{})'
           '#banana: Property message must be convertible to a Text instance '
@@ -3614,9 +3616,9 @@ class UnusedOutputReference(pipeline.Pipeline):
   def run(self):
     result = yield EchoParticularNamedSync(
         one='red', two='blue', three='green', four='yellow')
-    print result.one
-    print result.two
-    print result.three
+    print(result.one)
+    print(result.two)
+    print(result.three)
     yield EchoSync(result.four)
 
 
@@ -4224,7 +4226,7 @@ class FunctionalTest(test_shared.TaskRunningMixin, TestBase):
     try:
       self.run_pipeline(stage)
       self.fail('Should have raised')
-    except Exception, e:
+    except Exception as e:
       self.assertEquals('Doh something broke!', str(e))
 
   def testSyncRetryException(self):
@@ -4269,7 +4271,7 @@ class FunctionalTest(test_shared.TaskRunningMixin, TestBase):
       try:
         self.run_pipeline(stage)
         self.fail('Should have raised')
-      except Exception, e:
+      except Exception as e:
         self.assertEquals('Gotta bail!', str(e))
 
       run_order = RunOrder.get()
@@ -4454,14 +4456,14 @@ class StatusTest(TestBase):
   def testGetTimestampMs(self):
     """Tests for the _get_timestamp_ms function."""
     when = datetime.datetime(2010, 12, 10, 13, 55, 16, 416567)
-    self.assertEquals(1291989316416L, pipeline._get_timestamp_ms(when))
+    self.assertEquals(1291989316416, pipeline._get_timestamp_ms(when))
 
   def testGetInternalStatus_Missing(self):
     """Tests for _get_internal_status when the pipeline is missing."""
     try:
       pipeline._get_internal_status(pipeline_key=self.pipeline1_key)
       self.fail('Did not raise')
-    except pipeline.PipelineStatusError, e:
+    except pipeline.PipelineStatusError as e:
       self.assertEquals('Could not find pipeline ID "one"', str(e))
 
   def testGetInternalStatus_OutputSlotMissing(self):
@@ -4472,7 +4474,7 @@ class StatusTest(TestBase):
           pipeline_dict={self.pipeline1_key: self.pipeline1_record},
           barrier_dict={self.barrier1_record.key(): self.barrier1_record})
       self.fail('Did not raise')
-    except pipeline.PipelineStatusError, e:
+    except pipeline.PipelineStatusError as e:
       self.assertEquals(
           'Default output slot with '
           'key=aglteS1hcHAtaWRyGgsSEV9BRV9QaXBlbGluZV9TbG90IgNyZWQM '
@@ -4486,7 +4488,7 @@ class StatusTest(TestBase):
           pipeline_dict={self.pipeline1_key: self.pipeline1_record},
           slot_dict={self.slot1_key: self.slot1_record})
       self.fail('Did not raise')
-    except pipeline.PipelineStatusError, e:
+    except pipeline.PipelineStatusError as e:
       self.assertEquals(
           'Finalization barrier missing for pipeline ID "one"', str(e))
 
@@ -4505,7 +4507,7 @@ class StatusTest(TestBase):
       'args': [],
       'classPath': 'does.not.exist1',
       'children': [],
-      'endTimeMs': 1291989316416L,
+      'endTimeMs': 1291989316416,
       'maxAttempts': 4,
       'kwargs': {},
       'backoffFactor': 2,
@@ -4529,7 +4531,7 @@ class StatusTest(TestBase):
       'lastRetryMessage': 'My retry message',
       'currentAttempt': 1,
       'afterSlotKeys': [],
-      'startTimeMs': 1291989316416L,
+      'startTimeMs': 1291989316416,
       'outputs': {
         'default': str(self.slot2_key),
       },
@@ -4584,7 +4586,7 @@ class StatusTest(TestBase):
       'status': 'run',
       'currentAttempt': 1,
       'afterSlotKeys': [],
-      'startTimeMs': 1291989316416L,
+      'startTimeMs': 1291989316416,
       'outputs': {
         'default': str(self.slot1_key)
       },
@@ -4616,7 +4618,7 @@ class StatusTest(TestBase):
       'currentAttempt': 2,
       'lastRetryMessage': 'My retry message',
       'afterSlotKeys': [],
-      'startTimeMs': 1291989316416L,
+      'startTimeMs': 1291989316416,
       'outputs': {
         'default': str(self.slot1_key)
       },
@@ -4692,7 +4694,7 @@ class StatusTest(TestBase):
         'afterSlotKeys': [
           'aglteS1hcHAtaWRyGwsSEV9BRV9QaXBlbGluZV9TbG90IgRibHVlDA'
         ],
-        'startTimeMs': 1291989316416L,
+        'startTimeMs': 1291989316416,
         'outputs': {
           'default': 'aglteS1hcHAtaWRyGgsSEV9BRV9QaXBlbGluZV9TbG90IgNyZWQM',
           'another_one':
@@ -4735,7 +4737,7 @@ class StatusTest(TestBase):
         'status': 'run',
         'currentAttempt': 1,
         'afterSlotKeys': [],
-        'statusTimeMs': 1291989316416L,
+        'statusTimeMs': 1291989316416,
         'outputs': {
           'default': str(self.slot1_key)
         },
@@ -4768,7 +4770,7 @@ class StatusTest(TestBase):
     try:
       pipeline._get_internal_slot(slot_key=self.slot1_key)
       self.fail('Did not raise')
-    except pipeline.PipelineStatusError, e:
+    except pipeline.PipelineStatusError as e:
       self.assertEquals(
           'Could not find data for output slot key '
           '"aglteS1hcHAtaWRyGgsSEV9BRV9QaXBlbGluZV9TbG90IgNyZWQM".',
@@ -4786,7 +4788,7 @@ class StatusTest(TestBase):
         'status': 'filled',
         'fillerPipelineId': 'two',
         'value': {'two': 'hello', 'one': 1234},
-        'fillTimeMs': 1291989316416L
+        'fillTimeMs': 1291989316416
     }
     self.assertEquals(
         expected,
@@ -4814,7 +4816,7 @@ class StatusTest(TestBase):
     try:
       pipeline.get_status_tree(self.pipeline1_key.name())
       self.fail('Did not raise')
-    except pipeline.PipelineStatusError, e:
+    except pipeline.PipelineStatusError as e:
       self.assertEquals('Could not find pipeline ID "one"', str(e))
 
   def testGetStatusTree_NotRoot(self):
@@ -4877,7 +4879,7 @@ class StatusTest(TestBase):
     try:
       pipeline.get_status_tree(self.pipeline1_key.name())
       self.fail('Did not raise')
-    except pipeline.PipelineStatusError, e:
+    except pipeline.PipelineStatusError as e:
       self.assertEquals('Could not find pipeline ID "one"', str(e))
 
   def testGetStatusTree_ChildMissing(self):
@@ -4888,7 +4890,7 @@ class StatusTest(TestBase):
     try:
       pipeline.get_status_tree(self.pipeline1_key.name())
       self.fail('Did not raise')
-    except pipeline.PipelineStatusError, e:
+    except pipeline.PipelineStatusError as e:
       self.assertEquals(
           'Pipeline ID "one" points to child ID "two" which does not exist.',
           str(e))
@@ -4923,7 +4925,7 @@ class StatusTest(TestBase):
         'pipelines': {
             'three': {
               'status': 'done',
-              'currentAttempt': 1L,
+              'currentAttempt': 1,
               'afterSlotKeys': [],
               'outputs': {
                   'default': str(self.slot3_key)
@@ -4931,8 +4933,8 @@ class StatusTest(TestBase):
               'args': [],
               'classPath': 'does.not.exist3',
               'children': [],
-              'endTimeMs': 1291989316416L,
-              'maxAttempts': 2L,
+              'endTimeMs': 1291989316416,
+              'maxAttempts': 2,
               'kwargs': {},
               'backoffFactor': 2,
               'backoffSeconds': 1,
@@ -4940,7 +4942,7 @@ class StatusTest(TestBase):
             },
             'two': {
                 'status': 'run',
-                'currentAttempt': 1L,
+                'currentAttempt': 1,
                 'afterSlotKeys': [],
                 'outputs': {
                     'default': str(self.slot2_key)
@@ -4948,7 +4950,7 @@ class StatusTest(TestBase):
                 'args': [],
                 'classPath': 'does.not.exist2',
                 'children': [],
-                'maxAttempts': 3L,
+                'maxAttempts': 3,
                 'kwargs': {},
                 'backoffFactor': 2,
                 'backoffSeconds': 1,
@@ -4956,7 +4958,7 @@ class StatusTest(TestBase):
             },
             'one': {
                 'status': 'run',
-                'currentAttempt': 1L,
+                'currentAttempt': 1,
                 'afterSlotKeys': [],
                 'outputs': {
                     'default': str(self.slot1_key)
@@ -4964,7 +4966,7 @@ class StatusTest(TestBase):
                 'args': [],
                 'classPath': 'does.not.exist1',
                 'children': ['two', 'three'],
-                'maxAttempts': 4L,
+                'maxAttempts': 4,
                 'kwargs': {},
                 'backoffFactor': 2,
                 'backoffSeconds': 1,

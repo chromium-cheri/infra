@@ -15,6 +15,7 @@
 # limitations under the License.
 
 """Google App Engine Pipeline API for complex, asynchronous workflows."""
+from __future__ import absolute_import
 
 __all__ = [
     # Public API.
@@ -65,9 +66,9 @@ except ImportError:
   import simplejson as json
 
 # Relative imports
-import models
-import status_ui
-import util as mr_util
+from . import models
+from . import status_ui
+from . import util as mr_util
 
 # pylint: disable=g-bad-name
 # pylint: disable=protected-access
@@ -579,7 +580,7 @@ class Pipeline(object):
 
     try:
       pipeline_func_class = mr_util.for_name(pipeline_record.class_path)
-    except ImportError, e:
+    except ImportError as e:
       logging.warning('Tried to find Pipeline %s#%s, but class could '
                       'not be found. Using default Pipeline class instead.',
                       pipeline_record.class_path, pipeline_id)
@@ -668,7 +669,7 @@ class Pipeline(object):
     except Error:
       # Pass through exceptions that originate in this module.
       raise
-    except Exception, e:
+    except Exception as e:
       # Re-type any exceptions that were raised in dependent methods.
       raise PipelineSetupError('Error starting %s#%s: %s' % (
           self, idempotence_key, str(e)))
@@ -811,7 +812,7 @@ class Pipeline(object):
       status_record.status_time = datetime.datetime.utcnow()
 
       status_record.put()
-    except Exception, e:
+    except Exception as e:
       raise PipelineRuntimeError('Could not set status for %s#%s: %s' %
           (self, self.pipeline_id, str(e)))
 
@@ -2049,7 +2050,7 @@ class _PipelineContext(object):
 
     try:
       pipeline_func_class = mr_util.for_name(pipeline_record.class_path)
-    except ImportError, e:
+    except ImportError as e:
       # This means something is wrong with the deployed code. Rely on the
       # taskqueue system to do retries.
       retry_message = '%s: %s' % (e.__class__.__name__, str(e))
@@ -2063,7 +2064,7 @@ class _PipelineContext(object):
           pipeline_key.name(),
           resolve_outputs=finalize_signal,
           _pipeline_record=pipeline_record)
-    except SlotNotFilledError, e:
+    except SlotNotFilledError as e:
       logging.exception(
           'Could not resolve arguments for %s#%s. Most likely this means there '
           'is a bug in the Pipeline runtime or some intermediate data has been '
@@ -2071,7 +2072,7 @@ class _PipelineContext(object):
           pipeline_record.class_path, pipeline_key.name())
       self.transition_aborted(pipeline_key)
       return
-    except Exception, e:
+    except Exception as e:
       retry_message = '%s: %s' % (e.__class__.__name__, str(e))
       logging.exception(
           'Instantiating %s#%s raised exception. %s',
@@ -2099,7 +2100,7 @@ class _PipelineContext(object):
         pipeline_func._finalized_internal(
               self, pipeline_key, root_pipeline_key,
               caller_output, abort_signal)
-      except Exception, e:
+      except Exception as e:
         # This means something is wrong with the deployed finalization code.
         # Rely on the taskqueue system to do retries.
         retry_message = '%s: %s' % (e.__class__.__name__, str(e))
@@ -2157,7 +2158,7 @@ class _PipelineContext(object):
     try:
       result = pipeline_func._run_internal(
           self, pipeline_key, root_pipeline_key, caller_output)
-    except Exception, e:
+    except Exception as e:
       if self.handle_run_exception(pipeline_key, pipeline_func, e):
         raise
       else:
@@ -2172,7 +2173,7 @@ class _PipelineContext(object):
       # will cause normal abort/retry behavior.
       try:
         self.fill_slot(pipeline_key, caller_output.default, result)
-      except Exception, e:
+      except Exception as e:
         retry_message = 'Bad return value. %s: %s' % (
             e.__class__.__name__, str(e))
         logging.exception(
@@ -2208,7 +2209,7 @@ class _PipelineContext(object):
         yielded = pipeline_iter.send(next_value)
       except StopIteration:
         break
-      except Exception, e:
+      except Exception as e:
         if self.handle_run_exception(pipeline_key, pipeline_func, e):
           raise
         else:
@@ -2284,7 +2285,7 @@ class _PipelineContext(object):
       try:
         dependent_slots, output_slots, params_text, params_blob = \
             _generate_args(sub_stage, future, self.queue_name, self.base_path)
-      except Exception, e:
+      except Exception as e:
         retry_message = 'Bad child arguments. %s: %s' % (
             e.__class__.__name__, str(e))
         logging.exception(
@@ -2787,7 +2788,7 @@ class _CallbackHandler():
     response = None
     try:
       response = self.run_callback()
-    except _CallbackTaskError, e:
+    except _CallbackTaskError as e:
       logging.error(str(e))
       if 'HTTP_X_APPENGINE_TASKRETRYCOUNT' in flask.request.environ:
         # Silently give up on tasks that have retried many times. This
@@ -2826,7 +2827,7 @@ class _CallbackHandler():
     real_class_path = params['class_path']
     try:
       pipeline_func_class = mr_util.for_name(real_class_path)
-    except ImportError, e:
+    except ImportError as e:
       raise _CallbackTaskError(
           'Cannot load class named "%s" for pipeline ID "%s".'
           % (real_class_path, pipeline_id))
@@ -3279,7 +3280,7 @@ def get_root_list(class_path=None, cursor=None, count=50):
           status_dict=status_dict)
       output['pipelineId'] = pipeline_record.key().name()
       results.append(output)
-    except PipelineStatusError, e:
+    except PipelineStatusError as e:
       output = {'status': e.message}
       output['classPath'] = ''
       output['pipelineId'] = pipeline_record.key().name()
