@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c758c1e4_c1432860",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/ssh/runner.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-19T00:49:35Z",
+      "side": 1,
+      "message": "please add that package is temp and plan to be removed to us main runner.",
+      "revId": "ccd06d23da98f9445afee5a799b8bf947b8a8581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a092ae8_bbc2331c",
         "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/ssh/runner.go",
         "patchSetId": 1
