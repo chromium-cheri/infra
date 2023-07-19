@@ -1033,6 +1033,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c220a65_ae11227a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-19T22:04:12Z",
+      "side": 1,
+      "message": "I\u0027ve rewritten the function with unit tests and comments, please take another look.",
+      "parentUuid": "b9696192_ffc2858a",
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9dbaafc_0b08016c",
@@ -1104,6 +1122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b1330b5_f3889633",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-19T22:04:12Z",
+      "side": 1,
+      "message": "Oh I didn\u0027t realize it would even call the function if the object was nil. Neat.\n\nThough, in this case the line right above it checks if chromeos is nil so it\u0027s safe to use direct access here.\n\nI can see the value in doing this for proto messages for things like API calls where an instance is not guaranteed to exist and a default needs to be used in some sub-object, but for places where we expect an instance to exist (like here, where it is important that chromeos isn\u0027t nil since it is a reflection of data we are basing our logic on) I\u0027d actually say it\u0027s more helpful to use direct access over these getters since a nil chromeos could result in invalid behavior.\n\nFor example, if we didn\u0027t have the nil check and for some reason it was nil, the default value of chromeos.WifiRouters would be nil always. If we used a getter this function would succeed. However, I would not want it to since it cannot technically say it preformed its purpose of retrieving router features as it doesn\u0027t know if there are any routers. It would hide a higher-level bug where chromeos is unexpectedly nil. That being said, without the nil check it would panic which isn\u0027t good either, which is why the nil check is there.\n\ntldr; I want to keep it as-is.",
+      "parentUuid": "d87f95ab_2ed14cdf",
+      "range": {
+        "startLine": 101,
+        "startChar": 17,
+        "endLine": 101,
+        "endChar": 28
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87fee861_2a5e7496",
@@ -1117,6 +1159,30 @@
       "writtenOn": "2023-07-05T16:51:11Z",
       "side": 1,
       "message": "based on description unknow feature is always single then we can simpligy the code to \n```\n...\nfor _, router :\u003d range chromeos.GetWifiRouters() {\n\tif len(router.GetFeatures()) \u003d\u003d 0 || featuresAreUnknown {\n\t\tfeaturesAreUnknown \u003d true\n\t\tbreak\n\t} else if router.GetFeatures()[0]\u003d\u003d labapi.WifiRouterFeature_WIFI_ROUTER_FEATURE_UNKNOWN {\n\t        // If features aren\u0027t specified then no common features are expected.\n\t\tfeaturesAreUnknown \u003d true\n\t\tbreak\n\t}\n\tvar f []labapi.WifiRouterFeature\n\tfor _, feature :\u003d range router.GetFeatures() {\n\t\tif feature \u003d\u003d labapi.WifiRouterFeature_WIFI_ROUTER_FEATURE_INVALID {\n\t\t\tanyRouterHasInvalidFeature \u003d true\n\t\t} else {\n\t\t\tf :\u003d append(f, feature)\n\t\t}\n\t}\n\tallRouterFeatureSets \u003d append(allRouterFeatureSets, f)\n}\nif featuresAreUnknown {\n\tchromeos.WifiRouterFeatures \u003d []labapi.WifiRouterFeature{\n\t\tlabapi.WifiRouterFeature_WIFI_ROUTER_FEATURE_UNKNOWN,\n\t}\n\treturn nil\n}\n...\nif anyRouterHasInvalidFeature {\n\tcommonFeatures \u003d append(commonFeatures, labapi.WifiRouterFeature_WIFI_ROUTER_FEATURE_INVALID)\ncontroller.SortWifiRouterFeaturesByName(commonFeatures)\nchromeos.WifiRouterFeatures \u003d commonFeatures\n```",
+      "range": {
+        "startLine": 109,
+        "startChar": 2,
+        "endLine": 112,
+        "endChar": 3
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87e92ec4_16706506",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-19T22:04:12Z",
+      "side": 1,
+      "message": "I\u0027ve rewritten the function with unit tests and comments, please take another look.",
+      "parentUuid": "87fee861_2a5e7496",
       "range": {
         "startLine": 109,
         "startChar": 2,
@@ -1144,6 +1210,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ad03cd8_d9186d65",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-19T22:04:12Z",
+      "side": 1,
+      "message": "I\u0027ve rewritten the function with unit tests and comments, please take another look.",
+      "parentUuid": "5e35ff09_0bfb565c",
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e40e6754_6ddee38f",
@@ -1157,6 +1241,24 @@
       "writtenOn": "2023-07-05T16:51:11Z",
       "side": 1,
       "message": "please add `Incorrect detected or specified features are not blocking but expected to be presented in common list as flag of an issue on setup.`",
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6285f31c_98365fca",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-19T22:04:12Z",
+      "side": 1,
+      "message": "I\u0027ve rewritten the function with unit tests and comments, please take another look.",
+      "parentUuid": "e40e6754_6ddee38f",
       "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1372,6 +1474,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05d2d144_5db06888",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-19T22:04:12Z",
+      "side": 1,
+      "message": "I\u0027ve refactored the error handling to use Has and throw an error if the list is empty now.",
+      "parentUuid": "5c93806e_f3f457f7",
+      "range": {
+        "startLine": 179,
+        "startChar": 4,
+        "endLine": 179,
+        "endChar": 30
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb8006b4_d880a640",
@@ -1395,6 +1521,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdadf335_f2ba1d0b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-19T22:04:12Z",
+      "side": 1,
+      "message": "Done. I kept it as a list since I want to store the values to make a pretty error message, but I did move the check to the loop to prevent an extra pass. I still kept the pass for the name collection since that doesn\u0027t need to happen if it\u0027s valid. Also, I let it parse all the args even if it knows its was a match to make sure all the args are validated.",
+      "parentUuid": "cb8006b4_d880a640",
+      "range": {
+        "startLine": 182,
+        "startChar": 1,
+        "endLine": 182,
+        "endChar": 46
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25dfa9da_2101046d",
@@ -1408,6 +1558,30 @@
       "writtenOn": "2023-07-05T16:51:11Z",
       "side": 1,
       "message": "can we provide names or types to make it more readable? \n\ni think question of long names can be resolved by provide only actual name. Eg. instead `WIFI_ROUTER_DEVICE_TYPE_ASUSWRT` we can just provide `ASUSWRT` and later on the road use the logic to get the type\n```\nv, ok :\u003d WifiRouterDeviceType_value[\"WIFI_ROUTER_DEVICE_TYPE_\"+strings.ToUpper(deviceType)]\n```\n\nthis way we can simplify check by compare to the data of the device type dirrectly.",
+      "range": {
+        "startLine": 183,
+        "startChar": 34,
+        "endLine": 183,
+        "endChar": 53
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f692a019_5c0c3661",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-19T22:04:12Z",
+      "side": 1,
+      "message": "The string arg value is actually integers (the enum values), not the enum name. This allows the enum defined in protos to be used directly when building the arg rather than dealing with string checking like this.\n\nI would have preferred to use something like args.AsIntSlice instead but that was not supported so I went with int strings.",
+      "parentUuid": "25dfa9da_2101046d",
       "range": {
         "startLine": 183,
         "startChar": 34,
