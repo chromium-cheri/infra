@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+import { formatDate } from '../../utils/formatUtils';
 import {
   MetricType,
   Period,
@@ -49,6 +50,7 @@ describe('computeDates', () => {
           period: period as Period,
           sort: SortType.SORT_NAME,
           ascending: true,
+          sortDate: formatDate(date as Date),
           timelineView: timeline as boolean,
           directoryView: false,
         })).toEqual(expected);

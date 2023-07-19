@@ -7,6 +7,7 @@ import { BrowserRouter } from 'react-router-dom';
 import { ReactElement } from 'react';
 import { MetricsContext, Api, Node, MetricsContextValue, Params } from '../features/context/MetricsContext';
 import { Period, SortType } from '../api/resources';
+import { formatDate } from './formatUtils';
 
 export interface OptionalContext {
   data?: Node[],
@@ -22,6 +23,7 @@ export interface OptionalContext {
     period?: Period,
     sort?: SortType,
     ascending?: boolean,
+    sortDate?: string,
     timelineView?: boolean,
     directoryView?: boolean,
   },
@@ -40,6 +42,7 @@ export interface OptionalApi {
   updatePeriod: (period: Period) => void,
   updateSort: (sort: SortType) => void,
   updateAscending: (ascending: boolean) => void,
+  updateSortDate: (date: string) => void,
   updateTimelineView: (timelineView: boolean) => void,
   updateDirectoryView: (directoryView: boolean) => void,
 }
@@ -52,6 +55,7 @@ const defaultApi: Api = {
   updatePeriod: () => {/**/},
   updateSort: () => {/**/},
   updateAscending: () => {/**/},
+  updateSortDate: () => {/**/},
   updateTimelineView: () => {/**/},
   updateDirectoryView: () => {/**/},
 };
@@ -64,6 +68,7 @@ const defaultParams: Params = {
   period: Period.DAY,
   sort: SortType.SORT_NAME,
   ascending: true,
+  sortDate: formatDate(new Date()),
   timelineView: false,
   directoryView: false,
 };
@@ -84,6 +89,7 @@ export function renderWithContext(
       updatePeriod: opts.api?.updatePeriod || defaultApi.updatePeriod,
       updateSort: opts.api?.updateSort || defaultApi.updateSort,
       updateAscending: opts.api?.updateAscending || defaultApi.updateAscending,
+      updateSortDate: opts.api?.updateSortDate || defaultApi.updateSortDate,
       updateTimelineView: opts.api?.updateTimelineView || defaultApi.updateTimelineView,
       updateDirectoryView: opts.api?.updateDirectoryView || defaultApi.updateDirectoryView,
     },
@@ -95,6 +101,7 @@ export function renderWithContext(
       period: opts.params?.period || defaultParams.period,
       sort: opts.params?.sort || defaultParams.sort,
       ascending: opts.params?.ascending || defaultParams.ascending,
+      sortDate: opts.params?.sortDate || defaultParams.sortDate,
       timelineView: opts.params?.timelineView || defaultParams.timelineView,
       directoryView: opts.params?.directoryView || defaultParams.directoryView,
     },
