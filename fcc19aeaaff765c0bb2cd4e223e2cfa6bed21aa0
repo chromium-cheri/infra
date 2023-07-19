@@ -46,6 +46,30 @@
       },
       "revId": "fcc19aeaaff765c0bb2cd4e223e2cfa6bed21aa0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51897437_975e2428",
+        "filename": "go/src/infra/tools/dirmd/location_tag.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-07-19T23:18:23Z",
+      "side": 1,
+      "message": "I changed the CL to only add a \"public_buganizer_component\" tag for bugnizer_public.\n\nI checked the original change for adding bugnizer_public but didn\u0027t find more context. But I assume we may need some ACL control for that info.",
+      "parentUuid": "94e7b2c4_9c470079",
+      "range": {
+        "startLine": 37,
+        "startChar": 7,
+        "endLine": 37,
+        "endChar": 19
+      },
+      "revId": "fcc19aeaaff765c0bb2cd4e223e2cfa6bed21aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
