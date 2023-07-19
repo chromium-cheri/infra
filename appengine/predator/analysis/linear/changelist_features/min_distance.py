@@ -56,7 +56,7 @@ class Distance(object):
     return self.distance == other.distance and self.frame == other.frame
 
 
-def DistanceBetweenLineRanges((start1, end1), (start2, end2)):
+def DistanceBetweenLineRanges(xxx_todo_changeme, xxx_todo_changeme1):
   """Given two ranges, compute the (unsigned) distance between them.
 
   Args:
@@ -72,6 +72,8 @@ def DistanceBetweenLineRanges((start1, end1), (start2, end2)):
     range, then the difference between those points. Otherwise, returns
     zero (because the ranges overlap).
   """
+  (start1, end1) = xxx_todo_changeme
+  (start2, end2) = xxx_todo_changeme1
   if end1 < start1:
     raise ValueError('the first range is empty: %d < %d' % (end1, start1))
   if end2 < start2:
