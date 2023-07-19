@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3070f7b8_3fef3ffb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-07-19T20:30:35Z",
+      "side": 1,
+      "message": "+1 but pls look at comments",
+      "revId": "0f5557ab99abe5dc5542ad30d3f44dc1751569d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e4c90de_7ae09106",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/components/run/run_suite_cmd_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-07-19T20:30:35Z",
+      "side": 1,
+      "message": "this seems to be the same test case as the `testplan run` above, what is the difference? i also dont think the file exists",
+      "revId": "0f5557ab99abe5dc5542ad30d3f44dc1751569d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "975a08a3_b293c64d",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/components/run/run_suite_cmd_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-07-19T20:30:35Z",
+      "side": 1,
+      "message": "misleading as we do expect an err",
+      "revId": "0f5557ab99abe5dc5542ad30d3f44dc1751569d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
