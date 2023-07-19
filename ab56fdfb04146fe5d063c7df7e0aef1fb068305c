@@ -16,6 +16,24 @@
       "message": "Maybe the change can fix this particular issue, but I have a concern that the `return` here changes the overall flow of this function as it skips the permission checks etc. in below. Are you sure it is OK?\n\nAlso a side note: this function is really long (~130 lines) and the complexity is high. Ideally we can create some sub/helper functions to simplify it, e.g.\n\n```\nfunc validateCreateMachineLSE(..) {\n    if err :\u003d validatePrefixMatchesPool(...); err!\u003dnil {\n        return status.Errorf(...)\n    }\n    if err :\u003d validatePermission(...); err!\u003dnil{\n        return ...\n    }\n    ...\n}\n```",
       "revId": "ab56fdfb04146fe5d063c7df7e0aef1fb068305c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04cd7684_d0bbc3f0",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1155,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-07-19T05:38:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c314057_a61d761d",
+      "revId": "ab56fdfb04146fe5d063c7df7e0aef1fb068305c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
