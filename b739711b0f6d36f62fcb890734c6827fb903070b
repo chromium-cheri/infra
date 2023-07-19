@@ -208,6 +208,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "103306ff_063adabc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-19T22:56:00Z",
+      "side": 1,
+      "message": "wonder as then you replace them with invalid which can create several duplicates values as invalids, if that happening before remove duplicates then you will have single invalid to flag present of any of them.",
+      "parentUuid": "95f3b01c_50601d27",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 14
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a514ed5d_e883a90b",
         "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
         "patchSetId": 9
@@ -1006,6 +1030,30 @@
       "side": 1,
       "message": "It\u0027s not a string, it\u0027s an int. IMO it\u0027s easier (and technically faster) to use the enum integral value rather than its string form. I prefer the method I implemented as it allows us on the config side to use the enum generated from the proto.",
       "parentUuid": "32365588_c1e30e1c",
+      "range": {
+        "startLine": 58,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 2
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4773c988_2cbe663b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-19T22:56:00Z",
+      "side": 1,
+      "message": "ok. but it is not readable from configs for long run. as requires always look to the proto to understand the settings",
+      "parentUuid": "509b51ba_b1e6e948",
       "range": {
         "startLine": 58,
         "startChar": 1,
