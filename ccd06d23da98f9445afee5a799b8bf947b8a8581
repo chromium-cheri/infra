@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6601aa33_12e50f5f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/ssh/runner.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-19T22:04:00Z",
+      "side": 1,
+      "message": "I already put a TODO item for this in the package doc\nhttps://chromium-review.googlesource.com/c/infra/infra/+/4671094/4/go/src/infra/cros/recovery/internal/execs/wifirouter/ssh/doc.go#8",
+      "parentUuid": "c758c1e4_c1432860",
+      "revId": "ccd06d23da98f9445afee5a799b8bf947b8a8581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a092ae8_bbc2331c",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f916fe80_37783bfb",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/ssh/runner.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-19T22:04:00Z",
+      "side": 1,
+      "message": "Ah, I see that it does return -1 in those cases so it\u0027s relevant.\n\nMade it return an error to account for this, and updated the mock, implementation, and usage in subsequent CLs.",
+      "parentUuid": "9a092ae8_bbc2331c",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 16
+      },
+      "revId": "ccd06d23da98f9445afee5a799b8bf947b8a8581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c959e52e_ad4bec14",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-07-19T00:39:40Z",
       "side": 1,
       "message": "that seem like extra as you have Run and RunInBackground",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 114
+      },
+      "revId": "ccd06d23da98f9445afee5a799b8bf947b8a8581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd7f34f0_7ec17517",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/ssh/runner.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-19T22:04:00Z",
+      "side": 1,
+      "message": "The others are for general usage that do not require returning the full RunResult. This one is used by the other two and allows for accessing the RunResult",
+      "parentUuid": "c959e52e_ad4bec14",
       "range": {
         "startLine": 46,
         "startChar": 2,
