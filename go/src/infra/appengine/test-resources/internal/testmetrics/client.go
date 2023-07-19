@@ -218,7 +218,7 @@ SELECT
 	` + strings.Join(metricAggregations, ",\n\t") + `,
 	ARRAY_AGG(STRUCT(
 		builder AS builder,
-		bucket AS bucket,
+		builder AS bucket,
 		test_suite AS test_suite,
 		` + strings.Join(metricNames, ",\n\t\t") + `
 		)
