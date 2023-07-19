@@ -16,6 +16,24 @@
       "message": "Nit: Please update the code comment",
       "revId": "de3d7264845e87ae8334e142022d620c725f447e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eef23e99_820978e6",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2007,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-19T18:24:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a5d8a8c_e8fe6512",
+      "revId": "de3d7264845e87ae8334e142022d620c725f447e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
