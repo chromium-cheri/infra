@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a092ae8_bbc2331c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/ssh/runner.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-19T00:39:40Z",
+      "side": 1,
+      "message": "i think we need return as issue can be with execution of that. or it can fail even start execution.",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 16
+      },
+      "revId": "ccd06d23da98f9445afee5a799b8bf947b8a8581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c959e52e_ad4bec14",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/ssh/runner.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-19T00:39:40Z",
+      "side": 1,
+      "message": "that seem like extra as you have Run and RunInBackground",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 114
+      },
+      "revId": "ccd06d23da98f9445afee5a799b8bf947b8a8581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
