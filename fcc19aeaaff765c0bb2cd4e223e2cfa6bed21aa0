@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a2bdc2f_2bf9131a",
+        "filename": "go/src/infra/tools/dirmd/location_tag.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1326772
+      },
+      "writtenOn": "2023-07-19T22:47:49Z",
+      "side": 1,
+      "message": "Should we also support buganizer_public?\nIt\u0027s in the proto https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/tools/dirmd/proto/dir_metadata.proto;l\u003d72\nand already have lots of usage\nhttps://source.chromium.org/search?q\u003dbuganizer_public%20f:DIR_METADATA\u0026sq\u003d\u0026ss\u003dchromium%2Fchromium%2Fsrc",
+      "range": {
+        "startLine": 37,
+        "startChar": 7,
+        "endLine": 37,
+        "endChar": 19
+      },
+      "revId": "fcc19aeaaff765c0bb2cd4e223e2cfa6bed21aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
