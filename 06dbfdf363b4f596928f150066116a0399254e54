@@ -116,6 +116,24 @@
       "parentUuid": "43479cf3_744a243d",
       "revId": "06dbfdf363b4f596928f150066116a0399254e54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d08c194e_743740c8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-19T21:31:50Z",
+      "side": 1,
+      "message": "Please specify that action item need be wait_connected_timeout+1 minutes or add check for that in the exec to tell user about that.",
+      "parentUuid": "135cdfbd_328801d3",
+      "revId": "06dbfdf363b4f596928f150066116a0399254e54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
