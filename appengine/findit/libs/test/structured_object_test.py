@@ -2,6 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from builtins import object
 import unittest
 
 from libs import structured_object
@@ -218,7 +219,7 @@ class SerilizableObjectTest(unittest.TestCase):
     obj_a = _ObjectA()
     obj_a.v = 3
     d['a'] = obj_a
-    for value in d.values():
+    for value in list(d.values()):
       self.assertTrue(isinstance(value, _ObjectA))
 
   def testTypedDictLen(self):
