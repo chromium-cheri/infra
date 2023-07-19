@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "527920ab_0e673817",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-19T23:30:14Z",
+      "side": 1,
+      "message": "This will probably start off with an invalid day.",
+      "revId": "465c23d6f654a70310b10fc3f14fb5317a3347e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ecdf1b3_935f109c",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-19T23:30:14Z",
+      "side": 1,
+      "message": "extract this to a function. maybe called `snapToPeriod` or something.\n\nAlso, you shouldn\u0027t need dayjs for this. Try:\n```\nconst ret \u003d new Date(date);\nret.setDate(ret.getDate() - ret.getDay());\n```",
+      "revId": "465c23d6f654a70310b10fc3f14fb5317a3347e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6149be47_76c091e9",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesToolbar.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-19T23:30:14Z",
+      "side": 1,
+      "message": "Do we still need defaultValue?",
+      "revId": "465c23d6f654a70310b10fc3f14fb5317a3347e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
