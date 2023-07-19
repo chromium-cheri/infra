@@ -2,6 +2,8 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from future import standard_library
+standard_library.install_aliases()
 import calendar
 import base64
 import copy
@@ -10,7 +12,7 @@ from datetime import time
 from datetime import timedelta
 from flask import Flask
 import json
-from urllib import quote
+from urllib.parse import quote
 
 from google.appengine.api import users
 
@@ -92,7 +94,7 @@ class TriageAnalysisTest(AppengineTestCase):
       self.test_app.post('/triage-analysis?key=%s' % self.key.urlsafe(),
                          {'update-data': json.dumps(update)})
       analysis = self.key.get()
-      for key, value in update.iteritems():
+      for key, value in update.items():
         self.assertEqual(getattr(analysis, key), value)
 
   def testUpdateNote(self):

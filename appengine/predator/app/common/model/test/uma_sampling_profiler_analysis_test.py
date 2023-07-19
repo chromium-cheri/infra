@@ -2,9 +2,11 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from future import standard_library
+standard_library.install_aliases()
 import json
 import mock
-import urllib
+import urllib.request, urllib.parse, urllib.error
 
 from analysis.test.uma_sampling_profiler_data_test import TEST_DATA
 from analysis.type_enums import CrashClient
@@ -121,7 +123,7 @@ class UMASamplingProfilerAnalysisTest(AppengineTestCase):
     url_base = 'https://uma.googleplex.com/p/chrome/callstacks?q='
     self.assertTrue(url.startswith(url_base))
     params_string = url[len(url_base):]
-    params_dict = json.loads(urllib.unquote(params_string))
+    params_dict = json.loads(urllib.parse.unquote(params_string))
     expected_params = {
         'editor': {
             'displayDiff': True,

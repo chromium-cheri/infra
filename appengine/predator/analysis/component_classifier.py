@@ -2,6 +2,8 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from builtins import map
+from builtins import object
 from collections import namedtuple
 from collections import defaultdict
 import functools
@@ -109,6 +111,6 @@ class ComponentClassifier(object):
     Returns:
       List of top n components.
     """
-    components = map(self.ClassifyStackFrame,
-                     stack.frames[:self.top_n_frames])
+    components = list(map(self.ClassifyStackFrame,
+                     stack.frames[:self.top_n_frames]))
     return MergeComponents(RankByOccurrence(components, top_n_components))

@@ -2,8 +2,11 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from future import standard_library
+standard_library.install_aliases()
+from builtins import str
 import json
-import urllib
+import urllib.request, urllib.parse, urllib.error
 
 from analysis.type_enums import CrashClient
 from common.model.crash_analysis import CrashAnalysis
@@ -116,7 +119,7 @@ class UMASamplingProfilerAnalysis(CrashAnalysis):
         }
     }
     return (_UMA_SAMPLING_PROFILER_URL_TEMPLATE
-            % urllib.quote(json.dumps(params)))
+            % urllib.parse.quote(json.dumps(params)))
 
   @property
   def channel(self):

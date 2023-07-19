@@ -172,7 +172,7 @@ class ClusterfuzzAnalysisTest(AppengineTestCase):
     dependency_rolls_json = [
         {'dep_path': dep.path, 'repo_url': dep.repo_url,
          'old_revision': dep.old_revision, 'new_revision': dep.new_revision}
-        for dep in analysis.dependency_rolls.itervalues()
+        for dep in analysis.dependency_rolls.values()
     ]
     expected_json = {
         'regression_range': None,

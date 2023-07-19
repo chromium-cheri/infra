@@ -2,6 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from builtins import object
 from analysis import suspect_filters
 from analysis.analysis_testcase import AnalysisTestCase
 from analysis.suspect import Suspect

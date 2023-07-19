@@ -1,7 +1,9 @@
+from __future__ import division
 # Copyright 2016 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from past.utils import old_div
 import logging
 import math
 
@@ -163,7 +165,7 @@ class PredatorForCracas(PredatorForChromeCrash):
 
 def NormalizeConfidenceScore(score):
   """Normalize (-inf, inf) score into [0, 1] score."""
-  return 1 / (1 + math.exp(-score))
+  return old_div(1, (1 + math.exp(-score)))
 
 
 class PredatorForFracas(PredatorForChromeCrash):  # pylint: disable=W0223

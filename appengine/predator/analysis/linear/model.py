@@ -6,6 +6,7 @@
 # in this file better. We avoid having separate todos per task; instead
 # see that meta-issue ticket.
 
+from builtins import object
 import logging
 import math
 import numpy as np
@@ -221,7 +222,7 @@ class UnnormalizedLogLinearModel(object):
         filtered_reasons[non_zero_feature] = reason[non_zero_feature]
 
     sorted_reasons = sorted(
-        filtered_reasons.items(),
+        list(filtered_reasons.items()),
         key=lambda item: -_FEATURE_TO_REASON_PRIORITY.get(
             item[0], -float('inf')))
 

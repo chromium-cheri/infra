@@ -2,6 +2,9 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from builtins import zip
+from builtins import str
+from builtins import object
 import logging
 import math
 import os
@@ -190,7 +193,7 @@ class MinDistanceFeature(Feature):
 
       distance = Distance(float('inf'), None)
       touched_file_to_distance = {}
-      for match in matches.itervalues():
+      for match in matches.values():
         if len(match.touched_files) != 1:
           logging.warning('There should be only one touched file per crashed '
                           'file group.')
@@ -270,7 +273,7 @@ class MinDistanceFeature(Feature):
     frame_index_to_changed_files = {}
 
     for touched_file, distance in (
-        touched_file_to_distance.iteritems()):
+        iter(touched_file_to_distance.items())):
       file_name = touched_file.new_path.split('/')[-1]
       if distance.frame is None: # pragma: no cover
         logging.warning('Missing the min_distance_frame for file %s' %
@@ -289,7 +292,7 @@ class MinDistanceFeature(Feature):
       return []
 
     # Sort changed file by frame index.
-    _, changed_files = zip(*sorted(frame_index_to_changed_files.iteritems(),
-                                   key=lambda x: x[0]))
+    _, changed_files = list(zip(*sorted(iter(frame_index_to_changed_files.items()),
+                                   key=lambda x: x[0])))
 
     return list(changed_files)

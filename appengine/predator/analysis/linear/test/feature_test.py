@@ -1,7 +1,9 @@
+from __future__ import division
 # Copyright 2016 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from past.utils import old_div
 import copy
 import unittest
 
@@ -28,7 +30,7 @@ class ChangelistFeatureTest(unittest.TestCase):
 
   def testLinearlyScaledMiddling(self):
     """Test that ``LinearlyScaled`` takes middling values to middling values."""
-    self.assertEqual((_MAXIMUM - 42.) / _MAXIMUM,
+    self.assertEqual(old_div((_MAXIMUM - 42.), _MAXIMUM),
         feature.LinearlyScaled(42., _MAXIMUM))
 
   def testLinearlyScaledIsOverMax(self):
@@ -42,7 +44,7 @@ class ChangelistFeatureTest(unittest.TestCase):
   def testLogLinearlyScaledMiddling(self):
     """Test that ``LogLinearlyScaled`` works on middling values."""
     self.assertEqual(
-        lmath.log((_MAXIMUM - 42.) / _MAXIMUM),
+        lmath.log(old_div((_MAXIMUM - 42.), _MAXIMUM)),
         feature.LogLinearlyScaled(42., _MAXIMUM))
 
   def testLogLinearlyScaledIsOverMax(self):

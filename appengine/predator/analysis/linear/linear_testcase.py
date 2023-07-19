@@ -2,6 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from builtins import range
 import random
 import unittest
 
@@ -105,5 +106,5 @@ class LinearTestCase(unittest.TestCase):  # pragma: no cover
                 })
          })
 
-    self._X = range(10)
+    self._X = list(range(10))
     self._Y = lambda _x: [False, True]

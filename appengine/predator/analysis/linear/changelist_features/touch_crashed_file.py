@@ -51,7 +51,7 @@ class TouchCrashedFileFeature(Feature):
                             changed_files=None)
 
       touched_files = [os.path.basename(touched_file.new_path)
-                       for match in matches.itervalues()
+                       for match in matches.values()
                        for touched_file in match.touched_files]
       plural = len(touched_files) > 1
 

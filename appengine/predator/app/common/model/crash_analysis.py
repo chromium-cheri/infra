@@ -2,6 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from builtins import str
 import copy
 import cloudstorage as gcs
 import hashlib
@@ -134,7 +135,7 @@ class CrashAnalysis(ndb.Model):
 
   def Update(self, update):
     updated = False
-    for key, value in update.iteritems():
+    for key, value in update.items():
       if not hasattr(self, key):
         continue
 

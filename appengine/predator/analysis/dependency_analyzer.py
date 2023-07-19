@@ -2,6 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from builtins import object
 import logging
 
 from decorators import cached_property
@@ -79,7 +80,7 @@ class DependencyAnalyzer(object):
     # which occur in ``GetDependencies``.
     return {
         dep_path: dep_roll
-        for dep_path, dep_roll in regression_range_dep_rolls.iteritems()
+        for dep_path, dep_roll in regression_range_dep_rolls.items()
         if HasBothRevisions(dep_path, dep_roll) and dep_path
         in self.GetDependencies(stacks_list)
     }

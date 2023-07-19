@@ -3,6 +3,7 @@
 # found in the LICENSE file.
 
 
+from builtins import object
 class CallStackFormatType(object):
   JAVA = 1
   SYZYASAN = 2
