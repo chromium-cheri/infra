@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fe039b6_48504dd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-19T23:20:23Z",
+      "side": 1,
+      "message": "Put some thought into how we can keep sortDate in sync with",
+      "revId": "ca2ac8153998dab6bff39d8c0face79411fbf42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3921d306_633759bf",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/LoadMetrics.test.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-19T23:20:23Z",
+      "side": 1,
+      "message": "This isn\u0027t really used for the test, so can just feed in \u0027\u0027 here and not have to import/call formatDate",
+      "revId": "ca2ac8153998dab6bff39d8c0face79411fbf42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a1a307c_b28ff9f3",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-19T23:20:23Z",
+      "side": 1,
+      "message": "After thinking about this some more, I think we should actually use:\n```\ndateSortIndex: number\n```\nAnd basically dateSortIndex is the index of the datesToFetch/datesToShow that we\u0027re sorting by. Otherwise, it\u0027s really tricky to ensure that sortDate is always in line with date.\n\nSo in snapshot mode this value would always be 0, and in timeline view this can be 0, 1, 2, or 3.",
+      "revId": "ca2ac8153998dab6bff39d8c0face79411fbf42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33bc36f5_ccd7e12a",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesToolbar.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-19T23:20:23Z",
+      "side": 1,
+      "message": "This should be done in updateTimelineView, not here.",
+      "revId": "ca2ac8153998dab6bff39d8c0face79411fbf42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
