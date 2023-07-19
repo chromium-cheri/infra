@@ -22,6 +22,30 @@
       },
       "revId": "5a026356b915652ac96b4c2cda92c1989cbadf39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc9f5a49_628a2621",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-07-19T21:27:51Z",
+      "side": 1,
+      "message": "Ok, removed the context manipulation.\n\n`ExecTimeout` is 3 minutes so there is enough time to complete both actions. Left `waitTimeout` at the requested value, seems like it should be the responsibility of the calling action to ensure that the `ExecTimeout` is large enough to accommodate the `wait_connected_timeout` + any other tasks.",
+      "parentUuid": "d5c79c5a_32771581",
+      "range": {
+        "startLine": 212,
+        "startChar": 1,
+        "endLine": 216,
+        "endChar": 2
+      },
+      "revId": "5a026356b915652ac96b4c2cda92c1989cbadf39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
