@@ -64,6 +64,7 @@ SELECT
 	SUM(num_runs) AS num_runs,
 	ARRAY_AGG(STRUCT(
 		builder AS builder,
+		project AS project,
 		bucket AS bucket,
 		test_suite AS test_suite,
 		num_runs
@@ -112,6 +113,7 @@ SELECT
 	SUM(num_runs) AS num_runs,
 	ARRAY_AGG(STRUCT(
 		builder AS builder,
+		project AS project,
 		bucket AS bucket,
 		test_suite AS test_suite,
 		num_runs
@@ -163,6 +165,7 @@ SELECT
 	SUM(num_runs) AS num_runs,
 	ARRAY_AGG(STRUCT(
 		builder AS builder,
+		project AS project,
 		bucket AS bucket,
 		test_suite AS test_suite,
 		num_runs
@@ -227,6 +230,7 @@ SELECT
 	SUM(num_runs) AS num_runs,
 	ARRAY_AGG(STRUCT(
 		builder AS builder,
+		project AS project,
 		bucket AS bucket,
 		test_suite AS test_suite,
 		num_runs
@@ -286,6 +290,7 @@ SELECT
 	SUM(num_runs) AS num_runs,
 	ARRAY_AGG(STRUCT(
 		builder AS builder,
+		project AS project,
 		bucket AS bucket,
 		test_suite AS test_suite,
 		num_runs
