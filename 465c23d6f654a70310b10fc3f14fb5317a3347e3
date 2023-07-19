@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "690536a2_45d6f01b",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-19T23:31:17Z",
+      "side": 1,
+      "message": "btw this has the potential of getting off-sync from sortDate, which is why in the other CL I\u0027m suggesting that we move to dateSortIndex instead.",
+      "revId": "465c23d6f654a70310b10fc3f14fb5317a3347e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6149be47_76c091e9",
         "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesToolbar.tsx",
         "patchSetId": 3
