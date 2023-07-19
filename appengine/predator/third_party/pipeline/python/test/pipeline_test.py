@@ -322,7 +322,7 @@ class OutputlessPipeline(pipeline.Pipeline):
 class AsyncOutputlessPipeline(pipeline.Pipeline):
   """Pipeline that outputs nothing."""
 
-  async = True
+  asynchronous = True
 
   def run(self):
     self.complete()
@@ -331,7 +331,7 @@ class AsyncOutputlessPipeline(pipeline.Pipeline):
 class AsyncCancellable(pipeline.Pipeline):
   """Pipeline that can be cancelled."""
 
-  async = True
+  asynchronous = True
 
   def run(self):
     self.complete()
@@ -594,7 +594,7 @@ class PipelineTest(TestBase):
     other = pipeline.Pipeline.from_id(stage.pipeline_id)
     self.assertTrue(isinstance(other, AsyncOutputlessPipeline))
     self.assertTrue(type(other) is not pipeline.Pipeline)
-    self.assertTrue(other.async)  # Class variables preserved
+    self.assertTrue(other.asynchronous)  # Class variables preserved
 
   def testFromIdCannotFindOriginalClass(self):
     """Tests when from_id() cannot find the original class."""
@@ -792,7 +792,7 @@ class PipelineTest(TestBase):
     self.assertFalse(stage.was_aborted)
 
   def testAbortRootAsync(self):
-    """Tests when the root pipeline is async and try_cancel is True."""
+    """Tests when the root pipeline is asynchronous and try_cancel is True."""
     stage = AsyncCancellable()
     stage.start(idempotence_key='banana')
     self.assertTrue(stage.abort('gotta bail!'))
@@ -800,7 +800,7 @@ class PipelineTest(TestBase):
     self.assertFalse(stage.was_aborted)
 
   def testAbortRootAsyncNotPossible(self):
-    """Tests when the root pipeline is async and cannot be canceled."""
+    """Tests when the root pipeline is asynchronous and cannot be canceled."""
     stage = AsyncOutputlessPipeline()
     stage.start(idempotence_key='banana')
     self.assertFalse(stage.abort('gotta bail!'))
@@ -815,7 +815,7 @@ class PipelineTest(TestBase):
     self.assertFalse(stage.abort('gotta bail 2!'))
 
   def testAbortRootAsyncAlreadyAborted(self):
-    """Tests aborting when the async pipeline has already been aborted."""
+    """Tests aborting when the asynchronous pipeline has already been aborted."""
     stage = AsyncCancellable()
     stage.start(idempotence_key='banana')
     self.assertTrue(stage.abort('gotta bail!'))
@@ -2197,7 +2197,7 @@ class DumbSync(pipeline.Pipeline):
 class DumbAsync(pipeline.Pipeline):
   """A dumb pipeline that's asynchronous."""
 
-  async = True
+  asynchronous = True
 
   def run(self):
     self.complete()
@@ -2266,9 +2266,9 @@ class AbortsOnRun(pipeline.Pipeline):
 
 
 class AsyncCannotAbort(pipeline.Pipeline):
-  """An async pipeline that cannot be aborted once active."""
+  """An asynchronous pipeline that cannot be aborted once active."""
 
-  async = True
+  asynchronous = True
 
   def run(self):
     pass
@@ -2283,9 +2283,9 @@ class AbortAfterYield(pipeline.Pipeline):
 
 
 class AsyncCanAbort(pipeline.Pipeline):
-  """An async pipeline that cannot be aborted once active."""
+  """An asynchronous pipeline that cannot be aborted once active."""
 
-  async = True
+  asynchronous = True
 
   def run(self):
     pass
@@ -2549,7 +2549,7 @@ class TaskRunningTest(test_shared.TaskRunningMixin, TestBase):
     self.assertEquals(now, after_record.finalized_time)
 
   def testAsyncWaitingRerun(self):
-    """Tests a waiting, async pipeline task being re-run."""
+    """Tests a waiting, asynchronous pipeline task being re-run."""
     self.pipeline_record.class_path = '__main__.DumbAsync'
     db.put([self.pipeline_record, self.slot_record])
 
@@ -2574,7 +2574,7 @@ class TaskRunningTest(test_shared.TaskRunningMixin, TestBase):
     self.assertNotEquals(second_after_record.fill_time, after_record.fill_time)
 
   def testAsyncRunRerun(self):
-    """Tests a run, async pipeline task being re-run."""
+    """Tests a run, asynchronous pipeline task being re-run."""
     self.pipeline_record.class_path = '__main__.DumbAsync'
     self.pipeline_record.status = _PipelineRecord.RUN
     db.put([self.pipeline_record, self.slot_record])
@@ -2600,7 +2600,7 @@ class TaskRunningTest(test_shared.TaskRunningMixin, TestBase):
     self.assertNotEquals(second_after_record.fill_time, after_record.fill_time)
 
   def testAsyncFinalizingRerun(self):
-    """Tests a finalizing, async pipeline task being re-run."""
+    """Tests a finalizing, asynchronous pipeline task being re-run."""
     self.pipeline_record.class_path = '__main__.DumbAsync'
     self.slot_record.status = _SlotRecord.FILLED
     self.slot_record.value_text = json.dumps(None)
@@ -2622,7 +2622,7 @@ class TaskRunningTest(test_shared.TaskRunningMixin, TestBase):
                       second_after_record.finalized_time)
 
   def testAsyncDoneFinalizeRerun(self):
-    """Tests a done, async pipeline task being re-finalized."""
+    """Tests a done, asynchronous pipeline task being re-finalized."""
     now = datetime.datetime.utcnow()
     self.pipeline_record.class_path = '__main__.DumbAsync'
     self.pipeline_record.status = _PipelineRecord.DONE
@@ -2845,7 +2845,7 @@ class TaskRunningTest(test_shared.TaskRunningMixin, TestBase):
     self.assertEquals('I want to retry now!', after_record.retry_message)
 
   def testNonAsyncAbortSignal(self):
-    """Tests when a non-async pipeline receives the abort signal."""
+    """Tests when a non-asynchronous pipeline receives the abort signal."""
     self.pipeline_record.class_path = '__main__.DumbSync'
     self.pipeline_record.status = _PipelineRecord.WAITING
     self.assertTrue(self.pipeline_record.finalized_time is None)
@@ -2898,7 +2898,7 @@ class TaskRunningTest(test_shared.TaskRunningMixin, TestBase):
     self.assertTrue(after_record.finalized_time is not None)
 
   def testNonAsyncAbortSignalRepeated(self):
-    """Tests when a non-async pipeline has the abort request repeated.
+    """Tests when a non-asynchronous pipeline has the abort request repeated.
 
     Tests the case of getting the abort signal is successful, and that the
     pipeline will finalize before being aborted.
@@ -2925,7 +2925,7 @@ class TaskRunningTest(test_shared.TaskRunningMixin, TestBase):
     self.assertEquals(after_record.finalized_time, after_record2.finalized_time)
 
   def testAsyncAbortSignalBeforeStart(self):
-    """Tests when an async pipeline has an abort request and has not run yet.
+    """Tests when an asynchronous pipeline has an abort request and has not run yet.
 
     Verifies that the pipeline will be finalized and transitioned to ABORTED.
     """
@@ -2942,7 +2942,7 @@ class TaskRunningTest(test_shared.TaskRunningMixin, TestBase):
     self.assertTrue(after_record.finalized_time is not None)
 
   def testAsyncAbortSignalDisallowed(self):
-    """Tests when an async pipeline receives abort but try_cancel is False."""
+    """Tests when an asynchronous pipeline receives abort but try_cancel is False."""
     self.pipeline_record.class_path = '__main__.AsyncCannotAbort'
     self.pipeline_record.status = _PipelineRecord.RUN
     db.put([self.pipeline_record, self.slot_record])
@@ -2956,7 +2956,7 @@ class TaskRunningTest(test_shared.TaskRunningMixin, TestBase):
     self.assertTrue(after_record.finalized_time is None)
 
   def testAsyncAbortSignalAllowed(self):
-    """Tests when an async pipeline receives abort but try_cancel is True."""
+    """Tests when an asynchronous pipeline receives abort but try_cancel is True."""
     self.pipeline_record.class_path = '__main__.AsyncCanAbort'
     self.pipeline_record.status = _PipelineRecord.RUN
     db.put([self.pipeline_record, self.slot_record])
@@ -3097,7 +3097,7 @@ class HandlersPrivateTest(TestBase):
 class InternalOnlyPipeline(pipeline.Pipeline):
   """Pipeline with internal-only callbacks."""
 
-  async = True
+  asynchronous = True
 
   def run(self):
     pass
@@ -3106,7 +3106,7 @@ class InternalOnlyPipeline(pipeline.Pipeline):
 class AdminOnlyPipeline(pipeline.Pipeline):
   """Pipeline with internal-only callbacks."""
 
-  async = True
+  asynchronous = True
   admin_callbacks = True
 
   def run(self):
@@ -3119,7 +3119,7 @@ class AdminOnlyPipeline(pipeline.Pipeline):
 class PublicPipeline(pipeline.Pipeline):
   """Pipeline with public callbacks."""
 
-  async = True
+  asynchronous = True
   public_callbacks = True
 
   def run(self):
@@ -3415,7 +3415,7 @@ class EchoSync(pipeline.Pipeline):
 class EchoAsync(pipeline.Pipeline):
   """Asynchronous pipeline that echos input."""
 
-  async = True
+  asynchronous = True
 
   def run(self, *args):
     self.get_callback_task(
@@ -3454,7 +3454,7 @@ class EchoParticularNamedSync(EchoNamedSync):
 class EchoNamedAsync(pipeline.Pipeline):
   """Asynchronous pipeline that echos named inputs to named outputs."""
 
-  async = True
+  asynchronous = True
 
   def run(self, **kwargs):
     self.get_callback_task(params=kwargs).add()
@@ -3479,7 +3479,7 @@ class EchoNamedHalfAsync(pipeline.Pipeline):
   finally complete.
   """
 
-  async = True
+  asynchronous = True
   output_names = ['one', 'two', 'three', 'four']
 
   def run(self, **kwargs):
@@ -3793,7 +3793,7 @@ class SyncForcesRetry(pipeline.Pipeline):
 class AsyncForcesRetry(pipeline.Pipeline):
   """Test when a synchronous pipeline raises the Retry exception."""
 
-  async = True
+  asynchronous = True
 
   def run(self):
     raise pipeline.Retry('We need to try this again')
@@ -3825,7 +3825,7 @@ class SyncRaiseAbort(pipeline.Pipeline):
 class AsyncRaiseAbort(pipeline.Pipeline):
   """Raises an abort signal in an asynchronous pipeline."""
 
-  async = True
+  asynchronous = True
 
   def run(self):
     raise pipeline.Abort('Gotta bail!')
@@ -3910,7 +3910,7 @@ class FunctionalTest(test_shared.TaskRunningMixin, TestBase):
   def testStartSync(self):
     """Tests starting and executing just a synchronous pipeline."""
     stage = EchoSync(1, 2, 3)
-    self.assertFalse(stage.async)
+    self.assertFalse(stage.asynchronous)
     self.assertEquals((1, 2, 3), EchoSync(1, 2, 3).run(1, 2, 3))
     outputs = self.run_pipeline(stage)
     self.assertEquals([1, 2, 3], outputs.default.value)
@@ -3918,7 +3918,7 @@ class FunctionalTest(test_shared.TaskRunningMixin, TestBase):
   def testStartAsync(self):
     """Tests starting and executing an asynchronous pipeline."""
     stage = EchoAsync(1, 2, 3)
-    self.assertTrue(stage.async)
+    self.assertTrue(stage.asynchronous)
     outputs = self.run_pipeline(stage)
     self.assertEquals([1, 2, 3], outputs.default.value)
 
@@ -3926,7 +3926,7 @@ class FunctionalTest(test_shared.TaskRunningMixin, TestBase):
     """Tests a synchronous pipeline with named outputs."""
     stage = EchoParticularNamedSync(
         one='red', two='blue', three='green', four='yellow')
-    self.assertFalse(stage.async)
+    self.assertFalse(stage.asynchronous)
     outputs = self.run_pipeline(stage)
     self.assertEquals(None, outputs.default.value)
     self.assertEquals('red', outputs.one.value)
@@ -3938,7 +3938,7 @@ class FunctionalTest(test_shared.TaskRunningMixin, TestBase):
     """Tests an asynchronous pipeline with named outputs."""
     stage = EchoParticularNamedAsync(
         one='red', two='blue', three='green', four='yellow')
-    self.assertTrue(stage.async)
+    self.assertTrue(stage.asynchronous)
     outputs = self.run_pipeline(stage)
     self.assertEquals(None, outputs.default.value)
     self.assertEquals('red', outputs.one.value)
@@ -4054,7 +4054,7 @@ class FunctionalTest(test_shared.TaskRunningMixin, TestBase):
   def testSyncMissingNamedOutput(self):
     """Tests when a sync pipeline does not output to a named output."""
     stage = EchoParticularNamedSync(one='red', two='blue', three='green')
-    self.assertFalse(stage.async)
+    self.assertFalse(stage.asynchronous)
     self.assertRaises(pipeline.SlotNotFilledError, self.run_pipeline, stage)
 
   def testGeneratorNoChildrenMissingNamedOutput(self):
@@ -4068,7 +4068,7 @@ class FunctionalTest(test_shared.TaskRunningMixin, TestBase):
     """Tests when a strict sync pipeline outputs to an undeclared output."""
     stage = EchoParticularNamedSync(
         one='red', two='blue', three='green', four='yellow', other='stuff')
-    self.assertFalse(stage.async)
+    self.assertFalse(stage.asynchronous)
     self.assertRaises(pipeline.SlotNotDeclaredError, self.run_pipeline, stage)
 
   def testGeneratorChildlessUndeclaredOutput(self):
@@ -4240,7 +4240,7 @@ class FunctionalTest(test_shared.TaskRunningMixin, TestBase):
     self.assertRaises(pipeline.Retry, self.run_pipeline, stage)
 
   def testAsyncRetryException(self):
-    """Tests when an async generator raises a Retry exception."""
+    """Tests when an asynchronous generator raises a Retry exception."""
     stage = AsyncForcesRetry()
     self.assertRaises(pipeline.Retry, self.run_pipeline, stage)
 
@@ -4255,7 +4255,7 @@ class FunctionalTest(test_shared.TaskRunningMixin, TestBase):
     self.assertRaises(pipeline.Abort, self.run_pipeline, stage)
 
   def testAsyncAbortException(self):
-    """Tests when an async pipeline raises an abort exception."""
+    """Tests when an asynchronous pipeline raises an abort exception."""
     stage = AsyncRaiseAbort()
     self.assertRaises(pipeline.Abort, self.run_pipeline, stage)
 
