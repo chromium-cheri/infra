@@ -33,6 +33,23 @@
       "message": "defer to Vadim as not familiar with changes",
       "revId": "22b185f377f4681cdf550d41bd9674e61df6bbd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29f34c3c_6424182b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-19T01:09:30Z",
+      "side": 1,
+      "message": "This commit is unnecessary, your gclient checkout is in some inconsistent state (\"gclient sync\" should presumably fix it).\n\nGit submodules state is synchronized to revisions in DEPS file. Your CL desynchronizes them. E.g. DEPS entry [1] is \"07c623b0e...\" but gitlink [2] is \"1bb607...\".\n\nIf you fix this in your checkout, the next CL that touched go.mod should also be unnecessary.\n\n[1]: https://chromium.googlesource.com/infra/infra/+/22b185f377f4681cdf550d41bd9674e61df6bbd2/DEPS#34 \n[2]: https://chromium.googlesource.com/infra/infra/+/22b185f377f4681cdf550d41bd9674e61df6bbd2/luci",
+      "revId": "22b185f377f4681cdf550d41bd9674e61df6bbd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
