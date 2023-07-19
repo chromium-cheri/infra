@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c8b3031_f4a98586",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-19T00:48:34Z",
+      "side": 1,
+      "message": "Lt go with that as it is blocking functionality. but this code should be moved to components/linux packages and should use common router and not custom from router.",
+      "revId": "34c1a05efe138cc38f3b46bb0ff2ae81ff96f5c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
