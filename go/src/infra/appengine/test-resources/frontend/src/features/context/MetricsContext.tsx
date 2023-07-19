@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 import { createContext, useContext, useEffect, useReducer, useState } from 'react';
+import dayjs from 'dayjs';
 import {
   FetchDirectoryMetricsResponse,
   FetchTestMetricsResponse,
@@ -17,6 +18,8 @@ import { dataReducer, loadDirectoryMetrics, loadTestMetrics } from './LoadMetric
 type MetricsContextProviderProps = {
   page?: number,
   timelineView?: boolean,
+  date?: Date,
+  period?: Period,
   children: React.ReactNode,
 }
 
@@ -142,8 +145,8 @@ export const MetricsContextProvider = (props : MetricsContextProviderProps) => {
   const [page, setPage] = useState(props.page || 0);
   const [rowsPerPage, setRowsPerPage] = useState(50);
   const [filter, setFilter] = useState('');
-  const [date, setDate] = useState(new Date(Date.now() - 86400000));
-  const [period, setPeriod] = useState(Period.DAY);
+  const [date, setDate] = useState(props.date || new Date(Date.now() - 86400000));
+  const [period, setPeriod] = useState(Period.WEEK);
   const [sort, setSort] = useState(SortType.SORT_TOTAL_RUNTIME);
   const [ascending, setAscending] = useState(false);
   const [timelineView, setTimelineView] = useState(props.timelineView || false);
@@ -252,6 +255,11 @@ export const MetricsContextProvider = (props : MetricsContextProviderProps) => {
     updatePeriod: (newPeriod: Period) => {
       params.period = newPeriod;
       params.page = 0;
+      // Snap to valid date for weekly view
+      if (newPeriod === Period.WEEK) {
+        params.date = new Date(dayjs(params.date).add(-dayjs(params.date).day(), 'day').toDate());
+        setDate(params.date);
+      }
       setPeriod(params.period);
       setPage(params.page);
       load(params);
