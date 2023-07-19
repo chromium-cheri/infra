@@ -17,6 +17,7 @@
 """Tests for common Pipelines."""
 from __future__ import absolute_import
 
+from builtins import str
 import logging
 import sys
 import unittest

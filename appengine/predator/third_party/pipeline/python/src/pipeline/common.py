@@ -340,7 +340,7 @@ class Delay(pipeline.Pipeline):
   async = True
 
   def __init__(self, *args, **kwargs):
-    if len(args) != 0 or len(kwargs) != 1 or kwargs.keys()[0] != 'seconds':
+    if len(args) != 0 or len(kwargs) != 1 or list(kwargs.keys())[0] != 'seconds':
       raise TypeError('Delay takes one keyword parameter, "seconds".')
     pipeline.Pipeline.__init__(self, *args, **kwargs)
 

@@ -20,6 +20,7 @@
 
 
 from __future__ import absolute_import
+from builtins import str
 def _fix_path():
   """Finds the google_appengine directory and fixes Python imports to use it."""
   import os
