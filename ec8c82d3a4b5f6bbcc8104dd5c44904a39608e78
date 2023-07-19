@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35fca893_1fc2ac0a",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/components/NavBar.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-19T22:50:30Z",
+      "side": 1,
+      "message": "Break this up into multiple lines to make the diff easier to read",
+      "revId": "ec8c82d3a4b5f6bbcc8104dd5c44904a39608e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5955ce7_3829592b",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/components/NavBar.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-19T22:50:30Z",
+      "side": 1,
+      "message": "This is a strange construct. Why not\n```\nconst value \u003d event.target.value\n```",
+      "revId": "ec8c82d3a4b5f6bbcc8104dd5c44904a39608e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a39c65a4_5d4b7af7",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/components/ComponentContext.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-19T22:50:30Z",
+      "side": 1,
+      "message": "This should probably also start with `[\u0027Blink\u0027]`",
+      "revId": "ec8c82d3a4b5f6bbcc8104dd5c44904a39608e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b609f011_3fe057fc",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/components/ComponentParams.test.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-19T22:50:30Z",
+      "side": 1,
+      "message": "```\nexpect(searchParams.getAll(COMPONENT)).toEqual([\u00271\u0027, \u00272\u0027, \u00273\u0027]);\n```",
+      "revId": "ec8c82d3a4b5f6bbcc8104dd5c44904a39608e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d04150bf_b4a3c879",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/components/ComponentParams.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-19T22:50:30Z",
+      "side": 1,
+      "message": "I think this should be:\n```\nsearch.delete(COMPONENT);\ncomponens.forEach(c \u003d\u003e search.append(COMPONENT, c));\n```",
+      "revId": "ec8c82d3a4b5f6bbcc8104dd5c44904a39608e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
