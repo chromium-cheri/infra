@@ -33,6 +33,24 @@
       "message": "can we `defer` this?",
       "revId": "408cd1dd81d258580e631dd3927122c1a1a17c5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e550f54_b6587a33",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-07-19T17:17:58Z",
+      "side": 1,
+      "message": "we can",
+      "parentUuid": "d6986210_64554372",
+      "revId": "408cd1dd81d258580e631dd3927122c1a1a17c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
