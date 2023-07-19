@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83b786f9_9913d1b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-19T22:43:10Z",
+      "side": 1,
+      "message": "ok. let merge to not block your changes, and later i will remove the interface to avoid extra methods and create simple flow to check exit codes for simplicity and redability.",
+      "revId": "9807c4e699083d0e118156e7652bf15f0a98b71f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
