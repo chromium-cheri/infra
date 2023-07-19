@@ -122,7 +122,7 @@ def _ValidateType(parameter_type, parameter_name):
     parameter_type (types.TypeType): The type of a pipeline parameter.
     parameter_name (str): The name of the parameter to be validated.
   """
-  assert isinstance(parameter_type, types.TypeType), (
+  assert isinstance(parameter_type, type), (
       '%s must be defined with a class or a type' % parameter_name)
   assert any(issubclass(parameter_type, t) for t in _SUPPORTED_TYPES), (
       '%s must be in supported types: %r.' % (parameter_name,
