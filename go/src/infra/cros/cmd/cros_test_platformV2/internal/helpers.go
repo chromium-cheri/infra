@@ -71,7 +71,7 @@ func targetRequirements(req *api.CTPv2Request) (targs []*api.TargetRequirements)
 				HwRequirements: &api.HWRequirements{
 					HwDefinition: hwDefs,
 				},
-				SwRequirements: legacysw,
+				SwRequirements: legacysw[0],
 			}
 			targs = append(targs, builtTarget)
 		}
