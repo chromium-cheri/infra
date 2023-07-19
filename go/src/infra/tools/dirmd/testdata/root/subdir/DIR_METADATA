@@ -7,3 +7,6 @@ resultdb {
   tags: "feature:read-later"
   tags: "feature:another-one"
 }
+buganizer {
+  component_id: 12345678
+}

@@ -50,6 +50,9 @@ func TestRead(t *testing.T) {
 								"feature:another-one",
 							},
 						},
+						Buganizer: &dirmdpb.Buganizer{
+							ComponentId: 12345678,
+						},
 					},
 					rootKey + "/subdir_with_files": {
 						Monorail: &dirmdpb.Monorail{
@@ -113,6 +116,9 @@ func TestRead(t *testing.T) {
 								"feature:another-one",
 							},
 						},
+						Buganizer: &dirmdpb.Buganizer{
+							ComponentId: 12345678,
+						},
 					},
 					rootKey + "/subdir_with_owners": {
 						TeamEmail: "team-email@chromium.org",
@@ -150,6 +156,9 @@ func TestRead(t *testing.T) {
 								"feature:read-later",
 								"feature:another-one",
 							},
+						},
+						Buganizer: &dirmdpb.Buganizer{
+							ComponentId: 12345678,
 						},
 					},
 					rootKey + "/subdir_with_files": {
@@ -206,6 +215,9 @@ func TestRead(t *testing.T) {
 								"feature:read-later",
 								"feature:another-one",
 							},
+						},
+						Buganizer: &dirmdpb.Buganizer{
+							ComponentId: 12345678,
 						},
 					},
 					rootKey + "/subdir_with_files": {
@@ -274,6 +286,9 @@ func TestRead(t *testing.T) {
 								"feature:another-one",
 							},
 						},
+						Buganizer: &dirmdpb.Buganizer{
+							ComponentId: 12345678,
+						},
 					},
 					rootKey + "/subdir_with_files": {
 						TeamEmail: "chromium-review@chromium.org",
@@ -325,6 +340,9 @@ func TestRead(t *testing.T) {
 								"feature:another-one",
 							},
 						},
+						Buganizer: &dirmdpb.Buganizer{
+							ComponentId: 12345678,
+						},
 					},
 				},
 				Repos: dummyRepos,
@@ -352,6 +370,9 @@ func TestRead(t *testing.T) {
 								"feature:read-later",
 								"feature:another-one",
 							},
+						},
+						Buganizer: &dirmdpb.Buganizer{
+							ComponentId: 12345678,
 						},
 					},
 					rootKey + "/subdir_with_files": {
@@ -398,6 +419,9 @@ func TestRead(t *testing.T) {
 								"feature:read-later",
 								"feature:another-one",
 							},
+						},
+						Buganizer: &dirmdpb.Buganizer{
+							ComponentId: 12345678,
 						},
 					},
 					rootKey + "/subdir_with_files": {
@@ -482,6 +506,9 @@ func TestRead(t *testing.T) {
 								"feature:read-later",
 								"feature:another-one",
 							},
+						},
+						Buganizer: &dirmdpb.Buganizer{
+							ComponentId: 12345678,
 						},
 					},
 				},
@@ -576,6 +603,9 @@ func TestRead(t *testing.T) {
 								"feature:read-later",
 								"feature:another-one",
 							},
+						},
+						Buganizer: &dirmdpb.Buganizer{
+							ComponentId: 12345678,
 						},
 					},
 					rootKey + "/subdir_with_files": {
