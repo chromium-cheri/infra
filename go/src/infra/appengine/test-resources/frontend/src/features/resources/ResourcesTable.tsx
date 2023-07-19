@@ -35,14 +35,17 @@ function ResourcesTable() {
 
   const handleButtonClick = (event) => {
     if (Number(params.sort) as SortType === event as SortType) {
-      if (params.ascending ) {
-        api.updateAscending(false);
-      } else {
-        api.updateAscending(true);
-      }
+      api.updateAscending(!params.ascending);
     } else {
       api.updateSort(event);
-      api.updateAscending(true);
+    }
+  };
+
+  const handleSortDate = (date) => {
+    if (date !== params.sortDate) {
+      api.updateSortDate(date);
+    } else {
+      api.updateAscending(!params.ascending);
     }
   };
 
@@ -65,6 +68,25 @@ function ResourcesTable() {
     );
   }
 
+  function sortableDateColumn(date: string) {
+    return (
+      <Button
+        className={styles.filterButtonText}
+        onClick={() => {
+          handleSortDate(date);
+        }
+        }
+      >
+        {date}
+        {
+        params.ascending ?
+        <ArrowUpwardIcon className={params.sortDate === date ? styles.icon : styles.iconNoShow}/> :
+        <ArrowDownwardIcon className={params.sortDate === date ? styles.icon : styles.iconNoShow}/>
+        }
+      </Button>
+    );
+  }
+
   function tableMessageBoard(message: string) {
     return (
       <TableRow>
@@ -81,7 +103,7 @@ function ResourcesTable() {
       datesToShow.forEach((date) => {
         headerArr.push(
             <TableCell key={date} component="th" align="right" data-testid="timelineHeader">
-              {date}
+              {sortableDateColumn(date)}
             </TableCell>,
         );
       });

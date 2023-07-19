@@ -18,6 +18,7 @@ import { dataReducer, loadDirectoryMetrics, loadTestMetrics } from './LoadMetric
 type MetricsContextProviderProps = {
   page?: number,
   timelineView?: boolean,
+  date?: Date,
   children: React.ReactNode,
 }
 
@@ -65,6 +66,7 @@ export interface Params {
   period: Period,
   sort: SortType,
   ascending: boolean,
+  sortDate: string,
   timelineView: boolean,
   directoryView: boolean,
 }
@@ -80,6 +82,7 @@ export interface Api {
     updatePeriod: (period: Period) => void,
     updateSort: (sort: SortType) => void,
     updateAscending: (ascending: boolean) => void,
+    updateSortDate: (date: string) => void,
 
     updateTimelineView: (timelineView: boolean) => void,
     updateDirectoryView: (directoryView: boolean) => void,
@@ -98,6 +101,7 @@ export const MetricsContext = createContext<MetricsContextValue>(
         updatePeriod: () => {/**/},
         updateSort: () => {/**/},
         updateAscending: () => {/**/},
+        updateSortDate: () => {/**/},
         updateTimelineView: () => {/**/},
         updateDirectoryView: () => {/**/},
       },
@@ -109,6 +113,7 @@ export const MetricsContext = createContext<MetricsContextValue>(
         period: Period.DAY,
         sort: SortType.SORT_NAME,
         ascending: true,
+        sortDate: formatDate(new Date()),
         timelineView: false,
         directoryView: false,
       },
@@ -144,14 +149,15 @@ export const MetricsContextProvider = (props : MetricsContextProviderProps) => {
   const [page, setPage] = useState(props.page || 0);
   const [rowsPerPage, setRowsPerPage] = useState(50);
   const [filter, setFilter] = useState('');
-  const [date, setDate] = useState(new Date(Date.now() - 86400000));
+  const [date, setDate] = useState(props.date || new Date(Date.now() - 86400000));
   const [period, setPeriod] = useState(Period.DAY);
   const [sort, setSort] = useState(SortType.SORT_TOTAL_RUNTIME);
   const [ascending, setAscending] = useState(false);
+  const [sortDate, setSortDate] = useState(formatDate(props.date || date));
   const [timelineView, setTimelineView] = useState(props.timelineView || false);
   const [directoryView, setDirectoryView] = useState(false);
 
-  const params: Params = { page, rowsPerPage, filter, date, period, sort, ascending, timelineView, directoryView };
+  const params: Params = { page, rowsPerPage, filter, date, period, sort, ascending, sortDate, timelineView, directoryView };
 
   const [data, dataDispatch] = useReducer(dataReducer, []);
   const [lastPage, setLastPage] = useState(false);
@@ -261,10 +267,12 @@ export const MetricsContextProvider = (props : MetricsContextProviderProps) => {
       load(params);
     },
     updateDate: (newDate: Date) => {
+      params.sortDate = formatDate(newDate);
       params.date = newDate;
       params.page = 0;
       setDate(params.date);
       setPage(params.page);
+      setSortDate(params.sortDate);
       load(params);
     },
     updatePeriod: (newPeriod: Period) => {
@@ -286,6 +294,11 @@ export const MetricsContextProvider = (props : MetricsContextProviderProps) => {
       params.page = 0;
       setAscending(params.ascending);
       setPage(params.page);
+      load(params);
+    },
+    updateSortDate: (newDate: string) => {
+      params.sortDate = newDate;
+      setSortDate(params.sortDate);
       load(params);
     },
     updateTimelineView: (newTimelineView: boolean) => {
