@@ -1,0 +1,51 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06410935_f049dc6d",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1364,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-07-19T07:32:10Z",
+      "side": 1,
+      "message": "Could you leave comment about driver letter here?",
+      "range": {
+        "startLine": 1364,
+        "startChar": 15,
+        "endLine": 1364,
+        "endChar": 17
+      },
+      "revId": "3d85c9dd637c4be3e20fde63b4806eea727e5683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e259db6c_b8fac735",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-07-19T07:32:10Z",
+      "side": 1,
+      "message": "\u003e SA4006: this value of `fi` is never used\n\nPlease fix.",
+      "parentUuid": "db573fc9_38b3c556",
+      "range": {
+        "startLine": 467,
+        "startChar": 0,
+        "endLine": 467,
+        "endChar": 0
+      },
+      "revId": "3d85c9dd637c4be3e20fde63b4806eea727e5683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
