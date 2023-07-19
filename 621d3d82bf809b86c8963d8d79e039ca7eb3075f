@@ -16,6 +16,24 @@
       "message": "I\u0027m going to remove this look up table, use the constants directly and fix the naming convention",
       "revId": "621d3d82bf809b86c8963d8d79e039ca7eb3075f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9916560d_07c3c762",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/client.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-07-19T16:14:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37bc7ecd_bb7be2f3",
+      "revId": "621d3d82bf809b86c8963d8d79e039ca7eb3075f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
