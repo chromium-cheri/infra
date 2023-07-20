@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c170c52_ec7a3e54",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/LoadMetrics.test.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-20T18:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3921d306_633759bf",
+      "revId": "ca2ac8153998dab6bff39d8c0face79411fbf42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a1a307c_b28ff9f3",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e630722c_1a0d9aa9",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-20T18:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a1a307c_b28ff9f3",
+      "revId": "ca2ac8153998dab6bff39d8c0face79411fbf42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33bc36f5_ccd7e12a",
@@ -65,6 +101,24 @@
       "writtenOn": "2023-07-19T23:20:23Z",
       "side": 1,
       "message": "This should be done in updateTimelineView, not here.",
+      "revId": "ca2ac8153998dab6bff39d8c0face79411fbf42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e989237_76d733d7",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesToolbar.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-20T18:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33bc36f5_ccd7e12a",
       "revId": "ca2ac8153998dab6bff39d8c0face79411fbf42d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
