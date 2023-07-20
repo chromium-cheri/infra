@@ -214,6 +214,24 @@
       "parentUuid": "f3f80d6a_8e676f42",
       "revId": "2475735f80502b56c96e5b538d862bf9740d5f89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed06eb9c_18ad7bf4",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-07-20T00:00:21Z",
+      "side": 1,
+      "message": "Yes. https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1465893",
+      "parentUuid": "c3e2ab85_58887a21",
+      "revId": "2475735f80502b56c96e5b538d862bf9740d5f89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
