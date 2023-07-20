@@ -89,7 +89,7 @@ func (s *Server) LeaseVM(ctx context.Context, r *api.LeaseVMRequest) (*api.Lease
 			break
 		}
 		if ctx.Err() != nil {
-			return nil, status.Errorf(codes.DeadlineExceeded, "context error when creating instance: %s", ctx.Err())
+			return nil, status.Errorf(codes.Internal, "context error when creating instance: %s", ctx.Err())
 		}
 		if retry >= s.maxRetries {
 			return nil, status.Errorf(codes.Internal, "failed to create instance after %d retries: %s", s.maxRetries, err)
@@ -102,7 +102,7 @@ func (s *Server) LeaseVM(ctx context.Context, r *api.LeaseVMRequest) (*api.Lease
 	ins, err := getInstance(ctx, instancesClient, leaseID, r.GetHostReqs(), true)
 	if err != nil {
 		if ctx.Err() != nil {
-			return nil, status.Errorf(codes.DeadlineExceeded, "when getting instance: %s", ctx.Err())
+			return nil, status.Errorf(codes.Internal, "when getting instance: %s", ctx.Err())
 		}
 		return nil, status.Errorf(codes.Internal, "failed to get instance: %s", err)
 	}
@@ -146,7 +146,7 @@ func (s *Server) ReleaseVM(ctx context.Context, r *api.ReleaseVMRequest) (*api.R
 			break
 		}
 		if ctx.Err() != nil {
-			return nil, status.Errorf(codes.DeadlineExceeded, "context error when deleting instance: %s", ctx.Err())
+			return nil, status.Errorf(codes.Internal, "context error when deleting instance: %s", ctx.Err())
 		}
 		if retry >= s.maxRetries {
 			return nil, status.Errorf(codes.Internal, "failed to delete instance after %d retries: %s", s.maxRetries, err)
