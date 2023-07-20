@@ -34,6 +34,58 @@
       "parentUuid": "6f463ccd_6e5ec266",
       "revId": "a4da5b51f9438b4e3d6651a06fe1012e97f06043",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd952423_752ca653",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-07-20T14:43:27Z",
+      "side": 1,
+      "message": "even though the logic is simple we should still add unit tests",
+      "revId": "a4da5b51f9438b4e3d6651a06fe1012e97f06043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07905763_d097cb01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-07-20T14:43:27Z",
+      "side": 1,
+      "message": "If we are making changes to shivas functionality we should consider sending the BB request directly instead. i dont think it would be a huge effort and would avoid some technical debt",
+      "parentUuid": "fff06f76_568bc5e7",
+      "revId": "a4da5b51f9438b4e3d6651a06fe1012e97f06043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd885137_fa9e83dd",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/components/dut/shivas/dut_repairer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-07-20T14:43:27Z",
+      "side": 1,
+      "message": "nit: rm line",
+      "revId": "a4da5b51f9438b4e3d6651a06fe1012e97f06043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
