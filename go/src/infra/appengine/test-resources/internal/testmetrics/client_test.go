@@ -32,25 +32,25 @@ func TestCreateFetchMetricsQuery(t *testing.T) {
 			ProjectId: "chrome-test-health-project",
 			DataSet:   "normal-dataset",
 		}
+		request := &api.FetchTestMetricsRequest{
+			Components: []string{
+				"Blink",
+			},
+			Dates: []string{
+				"2023-07-12",
+			},
+			Period: api.Period_DAY,
+			Metrics: []api.MetricType{
+				api.MetricType_NUM_RUNS,
+			},
+			PageOffset: 0,
+			PageSize:   10,
+			Sort: &api.SortBy{
+				Metric:    api.SortType_SORT_NAME,
+				Ascending: true,
+			},
+		}
 		Convey("Valid unfiltered request", func() {
-			request := &api.FetchTestMetricsRequest{
-				Components: []string{
-					"Blink",
-				},
-				Dates: []string{
-					"2023-07-12",
-				},
-				Period: api.Period_DAY,
-				Metrics: []api.MetricType{
-					api.MetricType_NUM_RUNS,
-				},
-				PageOffset: 0,
-				PageSize:   10,
-				Sort: &api.SortBy{
-					Metric:    api.SortType_SORT_NAME,
-					Ascending: true,
-				},
-			}
 			query, err := client.createFetchMetricsQuery(request)
 
 			So(err, ShouldBeNil)
@@ -81,25 +81,7 @@ LIMIT @page_size OFFSET @page_offset`)
 		})
 
 		Convey("Valid filtered request", func() {
-			request := &api.FetchTestMetricsRequest{
-				Components: []string{
-					"Blink",
-				},
-				Dates: []string{
-					"2023-07-12",
-				},
-				Period: api.Period_DAY,
-				Metrics: []api.MetricType{
-					api.MetricType_NUM_RUNS,
-				},
-				PageOffset: 0,
-				PageSize:   10,
-				Sort: &api.SortBy{
-					Metric:    api.SortType_SORT_NAME,
-					Ascending: true,
-				},
-				Filter: "linux-rel blink_python_tests",
-			}
+			request.Filter = "linux-rel blink_python_tests"
 			query, err := client.createFetchMetricsQuery(request)
 
 			So(err, ShouldBeNil)
@@ -132,26 +114,8 @@ LIMIT @page_size OFFSET @page_offset`)
 		})
 
 		Convey("Valid filename filtered request", func() {
-			request := &api.FetchTestMetricsRequest{
-				Components: []string{
-					"Blink",
-				},
-				Dates: []string{
-					"2023-07-12",
-				},
-				Period: api.Period_DAY,
-				Metrics: []api.MetricType{
-					api.MetricType_NUM_RUNS,
-				},
-				PageOffset: 0,
-				PageSize:   10,
-				Sort: &api.SortBy{
-					Metric:    api.SortType_SORT_NAME,
-					Ascending: true,
-				},
-				Filter:    "linux-rel blink_python_tests",
-				FileNames: []string{"filename.html"},
-			}
+			request.Filter = "linux-rel blink_python_tests"
+			request.FileNames = []string{"filename.html"}
 			query, err := client.createFetchMetricsQuery(request)
 
 			So(err, ShouldBeNil)
@@ -185,34 +149,15 @@ LIMIT @page_size OFFSET @page_offset`)
 		})
 
 		Convey("Valid filtered multi-day request", func() {
-			request := &api.FetchTestMetricsRequest{
-				Components: []string{
-					"Blink",
-				},
-				Dates: []string{
-					"2023-07-12",
-					"2023-07-13",
-				},
-				Period: api.Period_DAY,
-				Metrics: []api.MetricType{
-					api.MetricType_NUM_RUNS,
-				},
-				PageOffset: 0,
-				PageSize:   10,
-				Sort: &api.SortBy{
-					Metric:    api.SortType_SORT_NAME,
-					Ascending: false,
-					SortDate:  "2023-07-13",
-				},
-				Filter: "linux-rel blink_python_tests",
-			}
+			request.Filter = "linux-rel blink_python_tests"
+			request.Dates = append(request.Dates, "2023-07-13")
 			query, err := client.createFetchMetricsQuery(request)
 
 			So(err, ShouldBeNil)
 			So(query, ShouldNotBeNil)
 			So(query.Parameters, ShouldContainParameter, bigquery.QueryParameter{
 				Name:  "sort_date",
-				Value: "2023-07-13",
+				Value: "2023-07-12",
 			})
 			So(query.QueryConfig.Q, ShouldResemble, `
 WITH tests AS (
@@ -247,31 +192,14 @@ WITH tests AS (
 )
 SELECT t.*
 FROM tests AS t LEFT JOIN sorted_day AS s USING(test_id)
-ORDER BY s.rank DESC
+ORDER BY s.rank ASC
 LIMIT @page_size OFFSET @page_offset`)
 		})
 
 		Convey("Valid sorted multi-day request", func() {
-			request := &api.FetchTestMetricsRequest{
-				Components: []string{
-					"Blink",
-				},
-				Dates: []string{
-					"2023-07-12",
-					"2023-07-13",
-				},
-				Period: api.Period_DAY,
-				Metrics: []api.MetricType{
-					api.MetricType_NUM_RUNS,
-				},
-				PageOffset: 0,
-				PageSize:   10,
-				Sort: &api.SortBy{
-					Metric:    api.SortType_SORT_NUM_RUNS,
-					Ascending: false,
-				},
-				Filter: "linux-rel blink_python_tests",
-			}
+			request.Dates = append(request.Dates, "2023-07-13")
+			request.Sort.SortDate = "2023-07-13"
+			request.Sort.Ascending = false
 			query, err := client.createFetchMetricsQuery(request)
 
 			So(err, ShouldBeNil)
@@ -297,13 +225,11 @@ WITH tests AS (
 	WHERE
 		DATE(date) IN UNNEST(@dates)
 		AND component IN UNNEST(@components)
-	AND REGEXP_CONTAINS(CONCAT(test_name, ' ', file_name, ' ', builder, ' ', test_suite), @filter0)
-	AND REGEXP_CONTAINS(CONCAT(test_name, ' ', file_name, ' ', builder, ' ', test_suite), @filter1)
 	GROUP BY m.date, m.test_id
 ), sorted_day AS (
 	SELECT
 		test_id,
-		num_runs AS rank
+		test_id AS rank
 	FROM tests
 	WHERE date = @sort_date
 )
@@ -314,14 +240,6 @@ LIMIT @page_size OFFSET @page_offset`)
 		})
 
 		Convey("Parameterized args", func() {
-			request := &api.FetchTestMetricsRequest{
-				Components: []string{
-					"Blink",
-				},
-				Dates: []string{
-					"2023-07-12",
-				},
-			}
 			query, err := client.createFetchMetricsQuery(request)
 
 			So(err, ShouldBeNil)
@@ -332,13 +250,8 @@ LIMIT @page_size OFFSET @page_offset`)
 		})
 
 		Convey("Parameterized page args", func() {
-			request := &api.FetchTestMetricsRequest{
-				Dates: []string{
-					"2023-07-12",
-				},
-				PageSize:   10,
-				PageOffset: 5,
-			}
+			request.PageSize = 10
+			request.PageOffset = 5
 			query, err := client.createFetchMetricsQuery(request)
 
 			So(err, ShouldBeNil)
@@ -358,6 +271,7 @@ LIMIT @page_size OFFSET @page_offset`)
 					"2023-07-12",
 				},
 				Filter: "linux-rel blink_python_tests",
+				Period: api.Period_DAY,
 			}
 			query, err := client.createFetchMetricsQuery(request)
 
@@ -378,6 +292,7 @@ LIMIT @page_size OFFSET @page_offset`)
 					"2023-07-12",
 					"2023-07-13",
 				},
+				Period: api.Period_DAY,
 			}
 			query, err := client.createFetchMetricsQuery(request)
 
@@ -514,6 +429,7 @@ ORDER BY s.rank DESC`)
 				Dates: []string{
 					"2023-07-12",
 				},
+				Period: api.Period_DAY,
 			}
 			query, err := client.createDirectoryQuery(request)
 
@@ -537,6 +453,7 @@ ORDER BY s.rank DESC`)
 					"2023-07-12",
 					"2023-07-13",
 				},
+				Period: api.Period_DAY,
 			}
 			query, err := client.createDirectoryQuery(request)
 
@@ -713,6 +630,7 @@ ORDER BY rank DESC`)
 					"Blink",
 				},
 				ParentIds: []string{"/"},
+				Period:    api.Period_DAY,
 			}
 			query, err := client.createDirectoryQuery(request)
 
@@ -734,6 +652,7 @@ ORDER BY rank DESC`)
 					"2023-07-12",
 					"2023-07-13",
 				},
+				Period: api.Period_DAY,
 			}
 			query, err := client.createDirectoryQuery(request)
 
@@ -760,6 +679,7 @@ ORDER BY rank DESC`)
 				Dates:     []string{"2023-07-12"},
 				ParentIds: []string{"/"},
 				Filter:    "linux-rel blink_python_tests",
+				Period:    api.Period_DAY,
 			}
 			query, err := client.createDirectoryQuery(request)
 
