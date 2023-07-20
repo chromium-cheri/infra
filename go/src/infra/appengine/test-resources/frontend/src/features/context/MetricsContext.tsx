@@ -17,6 +17,8 @@ import { dataReducer, loadDirectoryMetrics, loadTestMetrics } from './LoadMetric
 type MetricsContextProviderProps = {
   page?: number,
   timelineView?: boolean,
+  date?: Date,
+  period?: Period,
   children: React.ReactNode,
 }
 
@@ -137,13 +139,18 @@ function loadingCountReducer(state: LoadingState, action: LoadingAction): Loadin
   return newState;
 }
 
+function snapToPeriod(date: Date) {
+  const ret = new Date(date);
+  ret.setDate(ret.getDate() - ret.getDay());
+  return ret;
+}
 export const MetricsContextProvider = (props : MetricsContextProviderProps) => {
   const { component } = useContext(ComponentContext);
   const [page, setPage] = useState(props.page || 0);
   const [rowsPerPage, setRowsPerPage] = useState(50);
   const [filter, setFilter] = useState('');
-  const [date, setDate] = useState(new Date(Date.now() - 86400000));
-  const [period, setPeriod] = useState(Period.DAY);
+  const [date, setDate] = useState(props.date || snapToPeriod(new Date(Date.now() - 86400000)));
+  const [period, setPeriod] = useState(Period.WEEK);
   const [sort, setSort] = useState(SortType.SORT_TOTAL_RUNTIME);
   const [ascending, setAscending] = useState(false);
   const [timelineView, setTimelineView] = useState(props.timelineView || false);
@@ -252,6 +259,10 @@ export const MetricsContextProvider = (props : MetricsContextProviderProps) => {
     updatePeriod: (newPeriod: Period) => {
       params.period = newPeriod;
       params.page = 0;
+      // Snap to valid date for weekly view
+      if (newPeriod === Period.WEEK) {
+        setDate(snapToPeriod(params.date));
+      }
       setPeriod(params.period);
       setPage(params.page);
       load(params);
