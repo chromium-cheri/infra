@@ -164,6 +164,10 @@ func (s *scanner) updateMacros(ctx context.Context, macros map[string][]string) 
 	}
 }
 
+func (s *scanner) addInclude(ctx context.Context, fname string) {
+	s.pushInputs(`"` + fname + `"`)
+}
+
 func (s *scanner) addSource(ctx context.Context, fname string) {
 	// add dir and include as if #include "basename".
 	s.pushDir(ctx, filepath.ToSlash(filepath.Dir(fname)))
@@ -187,6 +191,9 @@ func (s *scanner) pushDir(ctx context.Context, dir string) {
 }
 
 func (s *scanner) popDir(ctx context.Context) {
+	if len(s.dirstack) == 0 {
+		return
+	}
 	dir := s.dirstack[len(s.dirstack)-1]
 	s.dirstack = s.dirstack[:len(s.dirstack)-1]
 	if log.V(1) {
