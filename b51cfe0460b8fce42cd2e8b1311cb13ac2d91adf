@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89b8a19f_50fa24ef",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/client_test.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-20T00:31:47Z",
+      "side": 1,
+      "message": "This isn\u0027t guaranteed to preserve the ordering right? The `order by rank ASC/DESC` still needs to be here I think",
+      "revId": "b51cfe0460b8fce42cd2e8b1311cb13ac2d91adf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
