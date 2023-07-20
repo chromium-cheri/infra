@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9281d83a_29116584",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-07-20T18:45:07Z",
+      "side": 1,
+      "message": "Thanks.",
+      "revId": "fe6db5bacebafc0e228d73657e4a7f20d42abc4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb801146_a574d84f",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-07-20T18:45:07Z",
+      "side": 1,
+      "message": "(minor) If you can be confident it shouldn\u0027t be something other than a single trailing newline, the fix can be made narrower with something like:\n\n```Go\n// Trim trailing newline, it\u0027ll mess with the proto parser.\nbuildsBytes :\u003d bytes.Split(bytes.TrimSuffix(out, []byte{\u0027\\n\u0027}), []byte{\u0027\\n\u0027})\n```\n\nIf you\u0027re happy with that, I\u0027d slightly prefer it too compared to the broader \"trim any whitespace before and after\". But I don\u0027t have objections to the broader trim if it\u0027s preferable now.",
+      "revId": "fe6db5bacebafc0e228d73657e4a7f20d42abc4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
