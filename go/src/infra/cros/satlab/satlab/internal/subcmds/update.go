@@ -51,9 +51,6 @@ func (c *updateBase) Run(a subcommands.Application, args []string, env subcomman
 func (c updateApp) GetCommands() []*subcommands.Command {
 	return []*subcommands.Command{
 		subcommands.CmdHelp,
-		// TODO(gregorynisbet): Satlab update DUT is currently disabled. Please uncomment this line
-		//                      once updating DUTs is supported on satlab.
-		// dut.UpdateDUTCmd,
 		dns.UpdateDNSCmd,
 		dut.UpdateDUTStateCmd,
 	}
