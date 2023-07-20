@@ -107,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfa1ed20_a665bfb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-07-20T17:21:19Z",
+      "side": 1,
+      "message": "Mallet has some commands that you can use as a reference if and when you decide to deshivas the satlab CLI.\n\nhttps://chromium.googlesource.com/infra/infra/+/refs/heads/main/go/src/infra/cmd/mallet/internal/cmd/tasks/recovery.go",
+      "parentUuid": "f29e15bf_0e3a879b",
+      "revId": "a4da5b51f9438b4e3d6651a06fe1012e97f06043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd885137_fa9e83dd",
