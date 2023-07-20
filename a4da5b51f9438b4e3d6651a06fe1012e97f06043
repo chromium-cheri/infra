@@ -71,6 +71,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48642021_c5a005f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525454
+      },
+      "writtenOn": "2023-07-20T16:51:20Z",
+      "side": 1,
+      "message": "ack, will add test",
+      "parentUuid": "bd952423_752ca653",
+      "revId": "a4da5b51f9438b4e3d6651a06fe1012e97f06043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f29e15bf_0e3a879b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525454
+      },
+      "writtenOn": "2023-07-20T16:51:20Z",
+      "side": 1,
+      "message": "Sending BB request directly could be done as part of broader effort. The pattern would stand out compared to rest of commands. Another approach in discussion is both shivas and satlab CLIs leveraging same set of libraries.",
+      "parentUuid": "07905763_d097cb01",
+      "revId": "a4da5b51f9438b4e3d6651a06fe1012e97f06043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd885137_fa9e83dd",
@@ -84,6 +120,24 @@
       "writtenOn": "2023-07-20T14:43:27Z",
       "side": 1,
       "message": "nit: rm line",
+      "revId": "a4da5b51f9438b4e3d6651a06fe1012e97f06043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "726028d0_f33dc26c",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/components/dut/shivas/dut_repairer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1525454
+      },
+      "writtenOn": "2023-07-20T16:51:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "dd885137_fa9e83dd",
       "revId": "a4da5b51f9438b4e3d6651a06fe1012e97f06043",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
