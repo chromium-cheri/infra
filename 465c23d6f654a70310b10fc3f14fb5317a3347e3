@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff3310c5_4aebd4ba",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-20T18:15:51Z",
+      "side": 1,
+      "message": "Ah good catch, adding in the snap right away.",
+      "parentUuid": "527920ab_0e673817",
+      "revId": "465c23d6f654a70310b10fc3f14fb5317a3347e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ecdf1b3_935f109c",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-07-19T23:30:14Z",
       "side": 1,
       "message": "extract this to a function. maybe called `snapToPeriod` or something.\n\nAlso, you shouldn\u0027t need dayjs for this. Try:\n```\nconst ret \u003d new Date(date);\nret.setDate(ret.getDate() - ret.getDay());\n```",
+      "revId": "465c23d6f654a70310b10fc3f14fb5317a3347e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "296dc6e1_a3ba1e64",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-20T18:15:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ecdf1b3_935f109c",
       "revId": "465c23d6f654a70310b10fc3f14fb5317a3347e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca35de96_3f83f8f5",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-20T18:15:51Z",
+      "side": 1,
+      "message": "Good Point",
+      "parentUuid": "690536a2_45d6f01b",
+      "revId": "465c23d6f654a70310b10fc3f14fb5317a3347e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6149be47_76c091e9",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-07-19T23:30:14Z",
       "side": 1,
       "message": "Do we still need defaultValue?",
+      "revId": "465c23d6f654a70310b10fc3f14fb5317a3347e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fbc6dba_d89af45d",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesToolbar.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-20T18:15:51Z",
+      "side": 1,
+      "message": "Nope, removed",
+      "parentUuid": "6149be47_76c091e9",
       "revId": "465c23d6f654a70310b10fc3f14fb5317a3347e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
