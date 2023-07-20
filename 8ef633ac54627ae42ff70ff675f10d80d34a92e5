@@ -51,6 +51,24 @@
       "parentUuid": "9c7894bc_c256dcd9",
       "revId": "8ef633ac54627ae42ff70ff675f10d80d34a92e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26636085_a1c227d6",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-07-20T17:49:27Z",
+      "side": 1,
+      "message": "sorry, a copypasta error in the flag help text specifically.",
+      "parentUuid": "02e34397_2b20bd7e",
+      "revId": "8ef633ac54627ae42ff70ff675f10d80d34a92e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
