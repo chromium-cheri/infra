@@ -33,6 +33,24 @@
       "message": "Just checking that you\u0027ve also [considered](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/cli/baserun.go;l\u003d79;drc\u003d92cc140dd6809d34cbbee596f64118282be33f86) the bb\u0027s batch subcommand, ack if so.",
       "revId": "8ef633ac54627ae42ff70ff675f10d80d34a92e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02e34397_2b20bd7e",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-07-20T17:48:59Z",
+      "side": 1,
+      "message": "yup, and it won\u0027t work for this. I think this is a copypasta error: the batch subcommand won\u0027t poll until builds are done.\n\nthe jq-friendly format is also simple enough that I\u0027m not really worried about any issues there.",
+      "parentUuid": "9c7894bc_c256dcd9",
+      "revId": "8ef633ac54627ae42ff70ff675f10d80d34a92e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
