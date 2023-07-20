@@ -16,6 +16,23 @@
       "message": "Hi, friendly ping. With the removal of linux/mac are there any other changes needed?",
       "revId": "f719f83aac3d3c00952e63d1979961a65d54a27b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da2c584b_786ba616",
+        "filename": "3pp/puppet-agent/fetch.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-20T19:48:50Z",
+      "side": 1,
+      "message": "does this need an error in the `else` case?",
+      "revId": "f719f83aac3d3c00952e63d1979961a65d54a27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
