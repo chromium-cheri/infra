@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d4d29e0_7d49189c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-20T01:17:14Z",
+      "side": 1,
+      "message": "please split changes to following steps\n1) add new field to proto\n2) add support data for new and old and new field for all clients\n3) push changes to prod\n4) verify on the prod that data is exposed\n5) mark old field as depreciated\n6) remove from usage of the field\n7) remove field from proto",
+      "revId": "49272303b57c02584a03b7aef46ac7b86efc19c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78f70223_d6375778",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/wifi.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-20T01:17:14Z",
+      "side": 1,
+      "message": "please keep order as \n1) golang internal\n2) external \n3) internal projects",
+      "revId": "49272303b57c02584a03b7aef46ac7b86efc19c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
