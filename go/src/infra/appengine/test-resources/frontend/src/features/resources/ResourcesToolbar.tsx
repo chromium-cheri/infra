@@ -45,11 +45,15 @@ function ResourcesToolbar() {
   };
 
   const handleTimelineToggle = (_, isTimeline: boolean) => {
-    api.updateTimelineView(isTimeline);
+    if (isTimeline !== null) {
+      api.updateTimelineView(isTimeline);
+    }
   };
 
   const handleDirectoryToggle = (_, isDirectory: boolean) => {
-    api.updateDirectoryView(isDirectory);
+    if (isDirectory !== null) {
+      api.updateDirectoryView(isDirectory);
+    }
   };
 
   return (

@@ -19,8 +19,8 @@ import ResourcesParamControls, {
   DIRECTORY_VIEW,
 } from './ResourcesSearchParams';
 
-describe('when rendering the ResourcesTableToolbar', () => {
-  it('should render toolbar elements', async () => {
+describe('when rendering the ResourcesSearchParams', () => {
+  it('should render url corrently', async () => {
     const params: Params = {
       page: 12,
       rowsPerPage: 25,
@@ -29,6 +29,7 @@ describe('when rendering the ResourcesTableToolbar', () => {
       period: Period.DAY,
       sort: SortType.SORT_NAME,
       ascending: true,
+      sortIndex: 0,
       timelineView: true,
       directoryView: true,
     };
