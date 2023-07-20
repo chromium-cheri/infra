@@ -16,6 +16,24 @@
       "message": "This seems not something we do usually, any specific reason to add this copyright file?",
       "revId": "bc187e83c82b43dae802de85c0d6f38d82ed4393",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22de4996_ea6b4ed3",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/ufs/copyright.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-07-20T21:59:08Z",
+      "side": 1,
+      "message": "We need to refer to it in the arguments to gomock so that the generated code has the correct copyright header.\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/4691746/5/go/src/infra/appengine/crosskylabadmin/internal/ufs/generate-mock-ufs.go",
+      "parentUuid": "f805ac06_5d992c95",
+      "revId": "bc187e83c82b43dae802de85c0d6f38d82ed4393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
