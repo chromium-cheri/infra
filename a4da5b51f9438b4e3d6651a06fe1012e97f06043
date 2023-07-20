@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f463ccd_6e5ec266",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525454
+      },
+      "writtenOn": "2023-07-20T02:54:37Z",
+      "side": 1,
+      "message": "Usage: `satlab repair dut {dut-name}`\nThis effectively runs `shivas repair-dut -verify {dut-name}` \n\nTested on an internal testbed.",
+      "revId": "a4da5b51f9438b4e3d6651a06fe1012e97f06043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
