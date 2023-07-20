@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ad78e7d_58eb049b",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-20T18:20:51Z",
+      "side": 1,
+      "message": "`params.sortIndex \u003d timelineView ? 4 : 0`",
+      "revId": "062553e369d340cd1f442454c3eeba0735f949c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92dfefa5_b7e98904",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-20T18:20:51Z",
+      "side": 1,
+      "message": "Same as above.",
+      "revId": "062553e369d340cd1f442454c3eeba0735f949c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7568c075_0e4c884c",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesSearchParams.test.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-20T18:20:51Z",
+      "side": 1,
+      "message": "We also need this as a URL parameter. Otherwise we won\u0027t preserve view state in the URL.",
+      "revId": "062553e369d340cd1f442454c3eeba0735f949c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b577010_f4183d19",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesTable.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-20T18:20:51Z",
+      "side": 1,
+      "message": "This is a minor thing, but it looks a little cleaner if both of these handle functions have the same conditional ordering. So use \u003d\u003d\u003d in both cases and have `api.updateAscending` first.\n\nAlso, maybe rename the top one to `handleSortType` to parallel `handleSortDate`",
+      "revId": "062553e369d340cd1f442454c3eeba0735f949c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2dae702_28923261",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesToolbar.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-20T18:20:51Z",
+      "side": 1,
+      "message": "That\u0027s strange. Why would this be null? Or, if it\u0027s possibly null, update the function signature to reflect that. I think that\u0027s `isTimeline: boolean | null`",
+      "revId": "062553e369d340cd1f442454c3eeba0735f949c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
