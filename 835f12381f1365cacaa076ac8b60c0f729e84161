@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d2a7995_2bca48f5",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/client_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-07-20T00:06:01Z",
+      "side": 1,
+      "message": "Ah good point thanks for catching! Only bug this introduces is that it won\u0027t display tests that don\u0027t exist outside of the sorted day but that seems extremely niche. Maybe not even necessarily a bug. Doing a left join from the sorted day in case the opposite is true (the test exists on the sorted day but not before/after).",
+      "parentUuid": "2e5417af_8c9feab5",
+      "revId": "835f12381f1365cacaa076ac8b60c0f729e84161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e5e6ee4_685e00a4",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-07-19T23:43:37Z",
       "side": 1,
       "message": "Is this a valid request? Is SortDate always required? or does it default to using something from the Dates param if it\u0027s missing?",
+      "revId": "835f12381f1365cacaa076ac8b60c0f729e84161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4ed1b93_829a671d",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/client_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-07-20T00:06:01Z",
+      "side": 1,
+      "message": "It defaults the first day in Dates if SortDate isn\u0027t explicitly set since we still need to choose a day that selects the IDs to display. Updated the proto comment to add this",
+      "parentUuid": "8e5e6ee4_685e00a4",
       "revId": "835f12381f1365cacaa076ac8b60c0f729e84161",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
