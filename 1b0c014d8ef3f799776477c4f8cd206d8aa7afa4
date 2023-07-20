@@ -16,6 +16,40 @@
       "message": "ping~!",
       "revId": "1b0c014d8ef3f799776477c4f8cd206d8aa7afa4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd5398cd_68af491b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-07-20T17:55:50Z",
+      "side": 1,
+      "message": "LGTM % nit\n\nOne overall comment: the check logic is still hard to understand/maintain as it mixes different check ways on different levels. Suggest to refactor the code later.",
+      "revId": "1b0c014d8ef3f799776477c4f8cd206d8aa7afa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "880ad672_656b2129",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1148,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-07-20T17:55:50Z",
+      "side": 1,
+      "message": "nit: could use quick return to reduce the nest level of the function, e.g.\n\n    if !utils.IsChroimium...() \u0026\u0026 !utils.IsChrome...() {\n       return nil\n    }\n    ...",
+      "revId": "1b0c014d8ef3f799776477c4f8cd206d8aa7afa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
