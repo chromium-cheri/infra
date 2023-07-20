@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85ae198a_fe17fe43",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/components/NavBar.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-20T14:56:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35fca893_1fc2ac0a",
+      "revId": "ec8c82d3a4b5f6bbcc8104dd5c44904a39608e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5955ce7_3829592b",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-07-19T22:50:30Z",
       "side": 1,
       "message": "This is a strange construct. Why not\n```\nconst value \u003d event.target.value\n```",
+      "revId": "ec8c82d3a4b5f6bbcc8104dd5c44904a39608e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0be6e806_e725565b",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/components/NavBar.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-20T14:56:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5955ce7_3829592b",
       "revId": "ec8c82d3a4b5f6bbcc8104dd5c44904a39608e78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b13565e0_1982e41f",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/components/ComponentContext.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-20T14:56:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a39c65a4_5d4b7af7",
+      "revId": "ec8c82d3a4b5f6bbcc8104dd5c44904a39608e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b609f011_3fe057fc",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7e30803_8494e462",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/components/ComponentParams.test.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-20T14:56:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b609f011_3fe057fc",
+      "revId": "ec8c82d3a4b5f6bbcc8104dd5c44904a39608e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d04150bf_b4a3c879",
@@ -82,6 +154,24 @@
       "writtenOn": "2023-07-19T22:50:30Z",
       "side": 1,
       "message": "I think this should be:\n```\nsearch.delete(COMPONENT);\ncomponens.forEach(c \u003d\u003e search.append(COMPONENT, c));\n```",
+      "revId": "ec8c82d3a4b5f6bbcc8104dd5c44904a39608e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6299bf9f_72cb9926",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/components/ComponentParams.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-20T14:56:34Z",
+      "side": 1,
+      "message": "Good idea, I will have another CL that deletes params for other variables to clear them if they\u0027re empty.",
+      "parentUuid": "d04150bf_b4a3c879",
       "revId": "ec8c82d3a4b5f6bbcc8104dd5c44904a39608e78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
