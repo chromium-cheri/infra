@@ -3,6 +3,69 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "70c47f97_5a2d1bdd",
+        "filename": "go/src/infra/build/siso/build/deps_msvc.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-07-20T08:02:09Z",
+      "side": 1,
+      "message": "what is cs?",
+      "range": {
+        "startLine": 69,
+        "startChar": 30,
+        "endLine": 69,
+        "endChar": 32
+      },
+      "revId": "2f9f7e535e90289c0174d13cd971730c394f6a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1906f609_9fbc73b7",
+        "filename": "go/src/infra/build/siso/build/deps_msvc.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-07-20T08:02:09Z",
+      "side": 1,
+      "message": "This comment seems ambiguous?\nWhat is the subject and objective of `not used`?",
+      "range": {
+        "startLine": 122,
+        "startChar": 5,
+        "endLine": 122,
+        "endChar": 55
+      },
+      "revId": "2f9f7e535e90289c0174d13cd971730c394f6a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e20a7aba_8e76aa25",
+        "filename": "go/src/infra/build/siso/build/deps_msvc.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-07-20T08:02:09Z",
+      "side": 1,
+      "message": "This is not necessary?",
+      "revId": "2f9f7e535e90289c0174d13cd971730c394f6a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d52c7125_4994328f",
         "filename": "go/src/infra/build/siso/build/deps_msvc.go",
         "patchSetId": 8
@@ -38,6 +101,30 @@
       "side": 1,
       "message": "for debugging with `siso scandeps`",
       "parentUuid": "d52c7125_4994328f",
+      "range": {
+        "startLine": 206,
+        "startChar": 21,
+        "endLine": 206,
+        "endChar": 28
+      },
+      "revId": "2f9f7e535e90289c0174d13cd971730c394f6a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4225eba5_9d50979b",
+        "filename": "go/src/infra/build/siso/build/deps_msvc.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-07-20T08:02:09Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fba11d5f_2c7dc7d9",
       "range": {
         "startLine": 206,
         "startChar": 21,
