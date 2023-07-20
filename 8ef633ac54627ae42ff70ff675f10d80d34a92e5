@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "718da51c_25d82272",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-07-20T17:47:12Z",
+      "side": 1,
+      "message": "Haven\u0027t read this code in full yet, but locally this looks very reasonable.",
+      "revId": "8ef633ac54627ae42ff70ff675f10d80d34a92e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c7894bc_c256dcd9",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-07-20T17:47:12Z",
+      "side": 1,
+      "message": "Just checking that you\u0027ve also [considered](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/cli/baserun.go;l\u003d79;drc\u003d92cc140dd6809d34cbbee596f64118282be33f86) the bb\u0027s batch subcommand, ack if so.",
+      "revId": "8ef633ac54627ae42ff70ff675f10d80d34a92e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
