@@ -44,12 +44,16 @@ function ResourcesToolbar() {
     return false;
   };
 
-  const handleTimelineToggle = (_, isTimeline: boolean) => {
-    api.updateTimelineView(isTimeline);
+  const handleTimelineToggle = (_, isTimeline: boolean | null) => {
+    if (isTimeline !== null) {
+      api.updateTimelineView(isTimeline);
+    }
   };
 
-  const handleDirectoryToggle = (_, isDirectory: boolean) => {
-    api.updateDirectoryView(isDirectory);
+  const handleDirectoryToggle = (_, isDirectory: boolean | null) => {
+    if (isDirectory !== null) {
+      api.updateDirectoryView(isDirectory);
+    }
   };
 
   return (
