@@ -763,7 +763,9 @@ func waitOnBuilds(ctx context.Context, spec *buildSpec, stepName string, buildID
 	}
 
 	// Parse the protojson output: one per line.
-	buildsBytes := bytes.Split(out, []byte{'\n'})
+	//
+	// Trim any extra newlines, because that'll mess with the proto parser.
+	buildsBytes := bytes.Split(bytes.TrimSpace(out), []byte{'\n'})
 	var foundFailure, foundInfraFailure bool
 	for i, buildBytes := range buildsBytes {
 		build := new(bbpb.Build)
