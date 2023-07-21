@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4558fb5_9478aaca",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/utils/formatUtils.test.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-21T16:44:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fdf5bbb_27b8db81",
+      "revId": "2a65a577d4bf3ccb1db80e739ecff4380c505f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67078c7b_8becb88d",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-07-21T15:58:15Z",
       "side": 1,
       "message": "Maybe change this to\n```\nif (day \u003c 1 \u0026\u0026 min \u003e\u003d 1) {\n```\nIf we\u0027re showing days, it\u0027s probably not needed to show minutes.",
+      "revId": "2a65a577d4bf3ccb1db80e739ecff4380c505f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb9b8ed2_b155da43",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/utils/formatUtils.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-21T16:44:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67078c7b_8becb88d",
       "revId": "2a65a577d4bf3ccb1db80e739ecff4380c505f64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8f81f78_c9aaebb7",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/utils/formatUtils.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-21T16:44:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63b1c7b9_7ed170f1",
+      "revId": "2a65a577d4bf3ccb1db80e739ecff4380c505f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "807c5f59_52669bde",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-07-21T15:58:15Z",
       "side": 1,
       "message": "hm.... I think NaN should be \u0027-\u0027 but 0 should just be 0.",
+      "revId": "2a65a577d4bf3ccb1db80e739ecff4380c505f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fba8446c_e0623b57",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/utils/formatUtils.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-21T16:44:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "807c5f59_52669bde",
       "revId": "2a65a577d4bf3ccb1db80e739ecff4380c505f64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
