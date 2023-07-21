@@ -174,6 +174,24 @@
       "parentUuid": "e2dae702_28923261",
       "revId": "062553e369d340cd1f442454c3eeba0735f949c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cae62ff_a33b302c",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesToolbar.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-21T15:53:12Z",
+      "side": 1,
+      "message": "I see. I\u0027m guessing an alternative is to set disabled on the selected toggle, but putting in the guard makes sense. Add a comment on why this might be null. Thanks for changing the function signature.",
+      "parentUuid": "c0f3dbd2_c573d032",
+      "revId": "062553e369d340cd1f442454c3eeba0735f949c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
