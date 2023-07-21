@@ -28,7 +28,8 @@ import sys
 import wsgiref.handlers
 
 from google.appengine.api import apiproxy_stub_map
-from google.appengine.ext import webapp
+
+import flask
 
 import pipeline
 from pipeline import models
