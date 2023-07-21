@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbe40f36_ea831cbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1573237
+      },
+      "writtenOn": "2023-07-21T18:49:18Z",
+      "side": 1,
+      "message": "Added some comment to explain what the current setup for subrepos are and why the const declarations `goHost` and `goReviewHost` are still needed under such setup.",
+      "revId": "ee904cb1ab36f3fec78ea3f0b96e96f7969535c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
