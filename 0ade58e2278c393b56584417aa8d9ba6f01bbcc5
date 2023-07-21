@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5a1bfc8_a189f416",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-21T23:52:43Z",
+      "side": 1,
+      "message": "huh. Didn\u0027t expect it to be done this way but I guess it works... A little worried about cartesian join, but I guess the where clause prevents it?",
+      "revId": "0ade58e2278c393b56584417aa8d9ba6f01bbcc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
