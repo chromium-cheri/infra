@@ -181,6 +181,30 @@
       },
       "revId": "a4da5b51f9438b4e3d6651a06fe1012e97f06043",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad08fe84_efa3f998",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/components/dut/shivas/dut_repairer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1525454
+      },
+      "writtenOn": "2023-07-21T15:43:35Z",
+      "side": 1,
+      "message": "yes, starting with only verify action",
+      "parentUuid": "ae3b3896_511d9021",
+      "range": {
+        "startLine": 29,
+        "startChar": 53,
+        "endLine": 29,
+        "endChar": 62
+      },
+      "revId": "a4da5b51f9438b4e3d6651a06fe1012e97f06043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
