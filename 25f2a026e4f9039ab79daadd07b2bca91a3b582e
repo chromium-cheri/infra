@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8554609_4ae880be",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/api/resources.test.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-21T23:40:04Z",
+      "side": 1,
+      "message": "just \u0027project\u0027 is fine. This is test data. it doesn\u0027t need to look anything like real data.",
+      "revId": "25f2a026e4f9039ab79daadd07b2bca91a3b582e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b05bd740_d45f47ca",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/LoadMetrics.test.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-21T23:40:04Z",
+      "side": 1,
+      "message": "just \u0027project\u0027 is fine",
+      "revId": "25f2a026e4f9039ab79daadd07b2bca91a3b582e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce6b5e7d_fe6bdfcc",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/client_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-21T23:40:04Z",
+      "side": 1,
+      "message": "What do you think about changing this to:\n```\nREGEXP_CONTAINS(CONCAT(test_name, \u0027 \u0027, file_name, \u0027 \u0027, bucket, \u0027/\u0027, builder, \u0027 \u0027, test_suite), @filter0)\n```\nI don\u0027t think we need to search by project yet, but I wouldn\u0027t be surprised if people want to search by bucket.",
+      "revId": "25f2a026e4f9039ab79daadd07b2bca91a3b582e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
