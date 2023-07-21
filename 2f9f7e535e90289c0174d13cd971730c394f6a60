@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "362fb163_56623f8e",
+        "filename": "go/src/infra/build/siso/build/deps_msvc.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-21T04:29:14Z",
+      "side": 1,
+      "message": "case sensitive",
+      "parentUuid": "70c47f97_5a2d1bdd",
+      "range": {
+        "startLine": 69,
+        "startChar": 30,
+        "endLine": 69,
+        "endChar": 32
+      },
+      "revId": "2f9f7e535e90289c0174d13cd971730c394f6a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1906f609_9fbc73b7",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ad67c36_2af9cfa5",
+        "filename": "go/src/infra/build/siso/build/deps_msvc.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-21T04:29:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1906f609_9fbc73b7",
+      "range": {
+        "startLine": 122,
+        "startChar": 5,
+        "endLine": 122,
+        "endChar": 55
+      },
+      "revId": "2f9f7e535e90289c0174d13cd971730c394f6a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e20a7aba_8e76aa25",
@@ -60,6 +108,24 @@
       "writtenOn": "2023-07-20T08:02:09Z",
       "side": 1,
       "message": "This is not necessary?",
+      "revId": "2f9f7e535e90289c0174d13cd971730c394f6a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7980e85_400eeade",
+        "filename": "go/src/infra/build/siso/build/deps_msvc.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-21T04:29:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e20a7aba_8e76aa25",
       "revId": "2f9f7e535e90289c0174d13cd971730c394f6a60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
