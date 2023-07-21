@@ -3,11 +3,13 @@
 # found in the LICENSE file.
 
 import copy
-import cloudstorage as gcs
 import hashlib
 import json
 
+from google.api_core.retry import Retry
 from google.appengine.ext import ndb
+from google.cloud import storage
+from google.cloud.storage.blob import Blob
 
 from analysis.constants import CHROMIUM_REPO_URL
 from analysis.constants import CHROMIUM_ROOT_PATH
@@ -166,8 +168,8 @@ class CrashAnalysis(ndb.Model):
       return self.stacktrace_str
 
     stack_trace_file_path = self.stacktrace_str[len(_CLOUD_STORAGE_MARKER):]
-    with gcs.open(stack_trace_file_path) as f:
-      return f.read()
+    blob = Blob.from_string(stack_trace_file_path)
+    return blob.download_as_string()
 
   @stack_trace.setter
   def stack_trace(self, raw_stacktrace):
@@ -178,13 +180,12 @@ class CrashAnalysis(ndb.Model):
     # The maximum size of a property to be put to datastore is 1MB, write the
     # big stacktrace to cloud storage instead.
     file_name = self.key.urlsafe()
-    stack_trace_file_path = '%s/%s' % (_STORAGE_PATH, file_name)
+    stack_trace_file_path = 'gs:/%s/%s' % (_STORAGE_PATH, file_name)
     self.stacktrace_str = '%s%s' % (_CLOUD_STORAGE_MARKER,
                                     stack_trace_file_path)
-    with gcs.open(
-        stack_trace_file_path, 'w', content_type='text/plain',
-        retry_params=gcs.RetryParams(backoff_factor=_BACKOFF_FACTOR)) as f:
-      f.write(str(raw_stacktrace))
+    client = storage.Client()
+    blob = Blob.from_string(stack_trace_file_path)
+    blob.upload_from_string(str(raw_stacktrace), content_type='text/plain', client=client)
 
   @property
   def log(self):

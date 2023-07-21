@@ -55,3 +55,9 @@ libraries:
   version: latest
 - name: numpy
   version: 1.6.1
+- name: grpcio
+  version: 1.0.0
+- name: setuptools
+  version: 36.6.0
+- name: ssl
+  version: latest
