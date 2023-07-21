@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c849855d_aa359e32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-07-21T16:36:28Z",
+      "side": 1,
+      "message": "Is there an explanation for why 386 builds started to pass at tip, prior to this change landing? I expect testing GOARCH\u003d386 with GOHOSTARCH\u003d386 is likely still better than with GOHOSTARCH\u003damd64, but it\u0027d good to make sense of why it started to pass without this CL (whereas it did not earlier on) if possible.",
+      "revId": "fa18cfa256a396a47bc8edfc73d34a69581f0f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
