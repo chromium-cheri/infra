@@ -319,7 +319,7 @@ func TestGenerateConfigs(t *testing.T) {
 		if err != nil {
 			t.Error("error: " + err.Error())
 		}
-		task := taskConfig{mockPath, response.filename, response.symbol, false, false}
+		task := taskConfig{mockPath, "BREAKPAD", response.filename, response.symbol, false, false}
 
 		if response.status != "FOUND" {
 			expectedTasks[task] = false
@@ -363,10 +363,10 @@ func TestGenerateConfigs(t *testing.T) {
 func TestUploadSymbols(t *testing.T) {
 	// Create tasks and expected returns.
 	tasks := []taskConfig{
-		{"", "test1.so.sym", "", false, false},
-		{"", "test2.so.sym", "", false, false},
-		{"", "test3.so.sym", "", false, false},
-		{"", "test4.so.sym", "", false, false},
+		{"", "BREAKPAD", "test1.so.sym", "", false, false},
+		{"", "BREAKPAD", "test2.so.sym", "", false, false},
+		{"", "BREAKPAD", "test3.so.sym", "", false, false},
+		{"", "BREAKPAD", "test4.so.sym", "", false, false},
 	}
 
 	// Mock the symbol files locally.
@@ -437,5 +437,14 @@ func TestCleanErrorMessage(t *testing.T) {
 
 	if strings.Contains(cleanedErrMessage, "-HIDDEN-KEY-") {
 		t.Error("error: non-existant key was fouind in error")
+	}
+}
+
+// TestGenerateKernelDebugId tests parsing kernel debugId.
+func TestGenerateKernelDebugId(t *testing.T) {
+	mockPath := "gs://chromeos-image-archive/brya-release/R117-15544.0.0/vmlinuz.tar.xz"
+	_, err := generateKernelDebugId(mockPath)
+	if err != nil {
+		t.Error("error: " + err.Error())
 	}
 }
