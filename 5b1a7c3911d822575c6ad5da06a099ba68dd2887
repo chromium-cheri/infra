@@ -16,6 +16,24 @@
       "message": "Should we be looking at correlation on a builder/test_suite basis?",
       "revId": "5b1a7c3911d822575c6ad5da06a099ba68dd2887",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c9fda70_0e14c423",
+        "filename": "go/src/infra/appengine/test-resources/sql/validation/total_runtime_swarming_time_corr.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-07-21T17:17:43Z",
+      "side": 1,
+      "message": "I think this the best we can do because swarming time\u0027s finest grain is the builder/suite so we have to aggregate our summaries to the builder/suite and then perform the correlation on those pairs",
+      "parentUuid": "620d160f_5b3ed937",
+      "revId": "5b1a7c3911d822575c6ad5da06a099ba68dd2887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
