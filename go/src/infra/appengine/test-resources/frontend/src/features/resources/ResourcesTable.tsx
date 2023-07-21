@@ -57,9 +57,9 @@ function ResourcesTable() {
       >
         {colName}
         {
-        params.ascending ?
+        !params.timelineView ? (params.ascending ?
           <ArrowUpwardIcon className={params.sort === sortType ? styles.icon : styles.iconNoShow}/> :
-          <ArrowDownwardIcon className={params.sort === sortType ? styles.icon : styles.iconNoShow}/>
+          <ArrowDownwardIcon className={params.sort === sortType ? styles.icon : styles.iconNoShow}/>) : null
         }
       </Button>
     );

@@ -9,7 +9,7 @@ import CameraAltIcon from '@mui/icons-material/CameraAlt';
 import TimelineIcon from '@mui/icons-material/Timeline';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { useContext, useEffect, useState } from 'react';
-import { Period } from '../../api/resources';
+import { Period, SortType } from '../../api/resources';
 import { MetricsContext } from '../context/MetricsContext';
 
 
@@ -25,6 +25,9 @@ function ResourcesToolbar() {
   };
   const handlePeriodChange = (event) => {
     api.updatePeriod(event.target.value);
+  };
+  const handleMetricChange = (event) => {
+    api.updateSort(event.target.value);
   };
 
   useEffect(() => {
@@ -131,6 +134,25 @@ function ResourcesToolbar() {
               </ToggleButtonGroup>
             </Stack>
           </Grid>
+
+          {params.timelineView ?
+          <Grid item xs={1}>
+            <FormControl data-testid="formControlMetricTest" fullWidth variant="standard">
+              <InputLabel shrink={true}>Metric</InputLabel>
+              <Select
+                value={params.sort}
+                label="Sort By"
+                onChange={handleMetricChange}
+              >
+                <MenuItem value={SortType.SORT_NAME}>Name</MenuItem>
+                <MenuItem value={SortType.SORT_NUM_RUNS}># Runs</MenuItem>
+                <MenuItem value={SortType.SORT_NUM_FAILURES}># Failures</MenuItem>
+                <MenuItem value={SortType.SORT_AVG_RUNTIME}>Avg Runtime</MenuItem>
+                <MenuItem value={SortType.SORT_TOTAL_RUNTIME}>Total Runtime</MenuItem>
+                <MenuItem value={SortType.SORT_AVG_CORES}>Avg Cores</MenuItem>
+              </Select>
+            </FormControl>
+          </Grid> : null}
 
         </Grid>
       </Toolbar>
