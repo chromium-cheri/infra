@@ -1056,7 +1056,7 @@ This module uses the following named caches:
 
 #### **class [Support3ppApi](/recipes/recipe_modules/support_3pp/api.py#384)([RecipeApi][recipe_engine/wkt/RecipeApi]):**
 
-&mdash; **def [ensure\_uploaded](/recipes/recipe_modules/support_3pp/api.py#765)(self, packages=(), platform='', force_build=False, tryserver_affected_files=()):**
+&mdash; **def [ensure\_uploaded](/recipes/recipe_modules/support_3pp/api.py#797)(self, packages=(), platform='', force_build=False, tryserver_affected_files=()):**
 
 Executes entire {fetch,build,package,verify,upload} pipeline for all the
 packages listed, targeting the given platform.
@@ -1084,9 +1084,14 @@ and their tagged versions, as well as a list of unsupported packages.
 
 &mdash; **def [initialize](/recipes/recipe_modules/support_3pp/api.py#418)(self):**
 
-&mdash; **def [load\_packages\_from\_path](/recipes/recipe_modules/support_3pp/api.py#588)(self, base_path, glob_pattern='\*\*/3pp.pb', check_dup=True):**
+&mdash; **def [load\_packages\_from\_path](/recipes/recipe_modules/support_3pp/api.py#615)(self, base_path, glob_pattern='\*\*/3pp.pb', check_dup=True):**
 
-Loads all package definitions from the given base_path and glob pattern.
+Loads all package definitions from the given base_path and glob pattern
+inside the git repository.
+
+To include package definitions across multiple git repository or git
+submodules, load_packages_from_path need to be called for each of the
+repository.
 
 This will parse and intern all the 3pp.pb package definition files so that
 packages can be identified by their cipd package name.
