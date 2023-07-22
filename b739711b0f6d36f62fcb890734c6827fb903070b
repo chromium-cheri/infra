@@ -230,6 +230,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "260972bc_c6553b78",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-22T01:22:32Z",
+      "side": 1,
+      "message": "We remove duplicate invalid features (not the INVALID feature itself). Then we replace any unique invalid feautere with INVALID, so there will be multiple INVALIDs if there are multiple unique invalid features. This is the intended behavior.",
+      "parentUuid": "103306ff_063adabc",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 14
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a514ed5d_e883a90b",
@@ -958,6 +982,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21b03b47_ae842115",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/router_host_access.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-22T01:22:32Z",
+      "side": 1,
+      "message": "Assuming this is fine. Resolving.",
+      "parentUuid": "12c55c97_918e80fc",
+      "range": {
+        "startLine": 118,
+        "startChar": 29,
+        "endLine": 118,
+        "endChar": 30
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f47aa38_02d0b75d",
@@ -1054,6 +1102,30 @@
       "side": 1,
       "message": "ok. but it is not readable from configs for long run. as requires always look to the proto to understand the settings",
       "parentUuid": "509b51ba_b1e6e948",
+      "range": {
+        "startLine": 58,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 2
+      },
+      "revId": "b739711b0f6d36f62fcb890734c6827fb903070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5569235_015f5dd1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-22T01:22:32Z",
+      "side": 1,
+      "message": "I can see how this is annoying when you\u0027re manually messing with config json files. I\u0027ve switched this and the device type one to be a string.",
+      "parentUuid": "4773c988_2cbe663b",
       "range": {
         "startLine": 58,
         "startChar": 1,
