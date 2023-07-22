@@ -16,6 +16,24 @@
       "message": "huh. Didn\u0027t expect it to be done this way but I guess it works... A little worried about cartesian join, but I guess the where clause prevents it?",
       "revId": "0ade58e2278c393b56584417aa8d9ba6f01bbcc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81c39c91_ba768b2e",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-07-22T00:35:34Z",
+      "side": 1,
+      "message": "It runs surprisingly fast with the test cases I ran, I couldn\u0027t notice any regression in runtime. I\u0027m guessing between the where clause and the directory table not being comparatively very big are what keeps it working well. I can update it if we find it\u0027s needed",
+      "parentUuid": "e5a1bfc8_a189f416",
+      "revId": "0ade58e2278c393b56584417aa8d9ba6f01bbcc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
