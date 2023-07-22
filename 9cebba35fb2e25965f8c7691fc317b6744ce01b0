@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab6e344a_83a59501",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-22T01:23:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f41d553_94ebb356",
+      "revId": "9cebba35fb2e25965f8c7691fc317b6744ce01b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9ce4249_bffc61fb",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b33c352_1f494c1c",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-22T01:23:44Z",
+      "side": 1,
+      "message": "The second uses an exec that is common between all routers, while the first is just limited to AsusWrt.",
+      "parentUuid": "b9ce4249_bffc61fb",
+      "range": {
+        "startLine": 189,
+        "startChar": 5,
+        "endLine": 190,
+        "endChar": 16
+      },
+      "revId": "9cebba35fb2e25965f8c7691fc317b6744ce01b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b045e144_c1b075ad",
@@ -54,6 +96,24 @@
       "writtenOn": "2023-07-05T21:19:03Z",
       "side": 1,
       "message": "please add doc with details.",
+      "revId": "9cebba35fb2e25965f8c7691fc317b6744ce01b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a77de62_90a2b0c5",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-22T01:23:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b045e144_c1b075ad",
       "revId": "9cebba35fb2e25965f8c7691fc317b6744ce01b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
