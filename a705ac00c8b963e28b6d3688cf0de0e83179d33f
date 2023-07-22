@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ef8b3b8_e39003a1",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_closing.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-22T01:23:03Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand your ask. This does not evaluate the features of each router, it uses their values which were evaluated in the router plan to create a set of common features for the testbed.\n\nIt is specifically updating the wifi_router_features field, as it notes.",
+      "parentUuid": "d4f3aabe_1f27440b",
+      "revId": "a705ac00c8b963e28b6d3688cf0de0e83179d33f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c3278c3_7904228c",
         "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2023-07-05T17:26:36Z",
       "side": 1,
       "message": "do we need the action to fail for not supported types?",
+      "revId": "a705ac00c8b963e28b6d3688cf0de0e83179d33f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "860abb70_3d42b674",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-22T01:23:03Z",
+      "side": 1,
+      "message": "The \"Check X device\" ones are conditional by device type. The \"Identify and set WifiRouter device_type\" action done before all of these will fail if it\u0027s not identified as a supported type, and that is intentional and noted in its `Docs`.",
+      "parentUuid": "2c3278c3_7904228c",
       "revId": "a705ac00c8b963e28b6d3688cf0de0e83179d33f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddc6d60f_2ddf5ed4",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-22T01:23:03Z",
+      "side": 1,
+      "message": "1) Rebooting keeps the router state healthy. This is a new thing we always want to do for all router types moving forward. It still needs to pass the other things above to reboot though since it has to be an identified device in order to be able to reboot it over ssh. If there was RPM reboot support, I\u0027d do this before anything else (or as a fallback if ssh fails).\n\n2) No, with the way ssh reboot is implemented it waits for it to come back up and be ssh-able again before calling it a success. This is a sufficient check for our purposes.",
+      "parentUuid": "c9b54c29_89f236ed",
+      "range": {
+        "startLine": 28,
+        "startChar": 3,
+        "endLine": 28,
+        "endChar": 19
+      },
+      "revId": "a705ac00c8b963e28b6d3688cf0de0e83179d33f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0483b6e4_1308c200",
@@ -71,6 +131,24 @@
       "writtenOn": "2023-07-05T17:26:36Z",
       "side": 1,
       "message": "nit: please make it run once and skip metrics.",
+      "revId": "a705ac00c8b963e28b6d3688cf0de0e83179d33f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1571956b_8a75edfd",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-22T01:23:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0483b6e4_1308c200",
       "revId": "a705ac00c8b963e28b6d3688cf0de0e83179d33f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -94,6 +172,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e6e8d5ad_86c138d8",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-22T01:23:03Z",
+      "side": 1,
+      "message": "Same to which comment?",
+      "parentUuid": "e77443a5_952d9631",
+      "revId": "a705ac00c8b963e28b6d3688cf0de0e83179d33f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a9071d7d_1fbe89d8",
         "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
         "patchSetId": 1
@@ -105,6 +201,24 @@
       "writtenOn": "2023-07-05T17:26:36Z",
       "side": 1,
       "message": "probably we need provide list of type we support and fail even if type detected but not supported.",
+      "revId": "a705ac00c8b963e28b6d3688cf0de0e83179d33f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f100229e_efb7aca2",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-22T01:23:03Z",
+      "side": 1,
+      "message": "Provide a list where? In the doc? The device_type field is an enum and has all the possible values in it already.\n\nIt\u0027s not going to be a thing that will happen regularly, as device types not supported would not be added to UFS (this is how we handle this now since we only support Gales).",
+      "parentUuid": "a9071d7d_1fbe89d8",
       "revId": "a705ac00c8b963e28b6d3688cf0de0e83179d33f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +240,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00c5a484_ea91ea42",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-22T01:23:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "427678e0_c663d83b",
+      "revId": "a705ac00c8b963e28b6d3688cf0de0e83179d33f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc5a6a7c_84715d80",
@@ -139,6 +271,24 @@
       "writtenOn": "2023-07-05T17:26:36Z",
       "side": 1,
       "message": "please add doc with details or lab-ops",
+      "revId": "a705ac00c8b963e28b6d3688cf0de0e83179d33f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c58771f_0c69a905",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-22T01:23:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc5a6a7c_84715d80",
       "revId": "a705ac00c8b963e28b6d3688cf0de0e83179d33f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -160,6 +310,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64cda7c9_302c6d0e",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-22T01:23:03Z",
+      "side": 1,
+      "message": "Done. FWIW this was already here like this, I just moved it.",
+      "parentUuid": "85c8a5d4_f8a84d00",
+      "revId": "a705ac00c8b963e28b6d3688cf0de0e83179d33f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b77e30be_2de34545",
@@ -173,6 +341,30 @@
       "writtenOn": "2023-07-05T17:26:36Z",
       "side": 1,
       "message": "to be more clear and short: `\"Gale: Set model and features\"` rest detail can be added to docs.",
+      "range": {
+        "startLine": 95,
+        "startChar": 3,
+        "endLine": 95,
+        "endChar": 68
+      },
+      "revId": "a705ac00c8b963e28b6d3688cf0de0e83179d33f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08310535_4beda052",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-22T01:23:03Z",
+      "side": 1,
+      "message": "I had `Gale:`/`OpenWrt:`/`AsusWrt:` prefixes originally but you said to not do that because it was harder to read...\n\nI reduced it a bit by rewording it to `Set Gale WifiRouter model and features`.",
+      "parentUuid": "b77e30be_2de34545",
       "range": {
         "startLine": 95,
         "startChar": 3,
@@ -206,6 +398,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4865135d_f3d28f24",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-22T01:23:03Z",
+      "side": 1,
+      "message": "Again, you told me not do that before. I\u0027d prefer to leave it rather than change it again.",
+      "parentUuid": "6fba1873_e3fc08f0",
+      "range": {
+        "startLine": 118,
+        "startChar": 3,
+        "endLine": 118,
+        "endChar": 44
+      },
+      "revId": "a705ac00c8b963e28b6d3688cf0de0e83179d33f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "231e1985_f2566e11",
@@ -219,6 +435,24 @@
       "writtenOn": "2023-07-05T17:26:36Z",
       "side": 1,
       "message": "do we want to clean up always to avoid issue with space?",
+      "revId": "a705ac00c8b963e28b6d3688cf0de0e83179d33f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44688bc8_45397332",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-22T01:23:03Z",
+      "side": 1,
+      "message": "No this is a Gale-specific requirement. OpenWrt (and AsusWrt devices I\u0027m pretty sure) have their `/tmp` space cleared on reboot, and we always reboot so there is no need to do this manually.",
+      "parentUuid": "231e1985_f2566e11",
       "revId": "a705ac00c8b963e28b6d3688cf0de0e83179d33f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -240,6 +474,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e65bdc96_3cd6d23a",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-22T01:23:03Z",
+      "side": 1,
+      "message": "It\u0027s a gale-specific requirement only. There is not an equivalent on other device types.",
+      "parentUuid": "fd1146fc_e772a35b",
+      "revId": "a705ac00c8b963e28b6d3688cf0de0e83179d33f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8ad0129_f491e27e",
@@ -253,6 +505,24 @@
       "writtenOn": "2023-07-05T17:26:36Z",
       "side": 1,
       "message": "Please add description of usage.\nnit: preferable keep all action with min generations as it make codemore complicated to support.",
+      "revId": "a705ac00c8b963e28b6d3688cf0de0e83179d33f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e6d8ca0_1fab44e1",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-22T01:23:03Z",
+      "side": 1,
+      "message": "I removed it in favor of just using strings based on your comment in the other CL about needing to reference the enum values when modifying this.\n\nMaybe it would be nice if ExecExtraArgs was a map[string]interface{} so you could specify the key and values as they are rather than building out a string format for it.",
+      "parentUuid": "d8ad0129_f491e27e",
       "revId": "a705ac00c8b963e28b6d3688cf0de0e83179d33f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
