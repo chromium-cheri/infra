@@ -34,6 +34,24 @@
       "parentUuid": "e5a1bfc8_a189f416",
       "revId": "0ade58e2278c393b56584417aa8d9ba6f01bbcc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76aef878_75aec98b",
+        "filename": "go/src/infra/appengine/test-resources/internal/testmetrics/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-24T16:59:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "81c39c91_ba768b2e",
+      "revId": "0ade58e2278c393b56584417aa8d9ba6f01bbcc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
