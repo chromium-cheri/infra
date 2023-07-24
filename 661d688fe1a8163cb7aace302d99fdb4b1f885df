@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aae342b4_90bc46f5",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/subcmds/prune_cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2023-07-24T17:10:09Z",
+      "side": 1,
+      "message": "Missing period.",
+      "range": {
+        "startLine": 35,
+        "startChar": 34,
+        "endLine": 35,
+        "endChar": 35
+      },
+      "revId": "661d688fe1a8163cb7aace302d99fdb4b1f885df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dee232f0_cb0de107",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/subcmds/prune_cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2023-07-24T17:10:09Z",
+      "side": 1,
+      "message": "Return error.",
+      "revId": "661d688fe1a8163cb7aace302d99fdb4b1f885df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d42eabb_f85d28e3",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/subcmds/prune_cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2023-07-24T17:10:09Z",
+      "side": 1,
+      "message": "Pin an exact image. This will default to latest tag which changes all the time.",
+      "revId": "661d688fe1a8163cb7aace302d99fdb4b1f885df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a86e402b_3abd4441",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/subcmds/prune_cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2023-07-24T17:10:09Z",
+      "side": 1,
+      "message": "Miss period.",
+      "range": {
+        "startLine": 90,
+        "startChar": 37,
+        "endLine": 90,
+        "endChar": 39
+      },
+      "revId": "661d688fe1a8163cb7aace302d99fdb4b1f885df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "264146d8_3ccb5068",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/subcmds/prune_cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2023-07-24T17:10:09Z",
+      "side": 1,
+      "message": "what is `all`? How many cache are you cleaning? It should be removing all test OS image from cache.",
+      "range": {
+        "startLine": 111,
+        "startChar": 54,
+        "endLine": 111,
+        "endChar": 57
+      },
+      "revId": "661d688fe1a8163cb7aace302d99fdb4b1f885df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0701943_5de27a9a",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/subcmds/prune_cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2023-07-24T17:10:09Z",
+      "side": 1,
+      "message": "This should return error, then you fmt the error messages for logging here. If this err is not null return 1.",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 115,
+        "endChar": 13
+      },
+      "revId": "661d688fe1a8163cb7aace302d99fdb4b1f885df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cb6ac31_d45b85b2",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/subcmds/prune_cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2023-07-24T17:10:09Z",
+      "side": 1,
+      "message": "This will always return 1.",
+      "range": {
+        "startLine": 120,
+        "startChar": 1,
+        "endLine": 120,
+        "endChar": 9
+      },
+      "revId": "661d688fe1a8163cb7aace302d99fdb4b1f885df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
