@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa057b49_8f36fe9c",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/dependency_injection.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-07-24T18:28:29Z",
+      "side": 1,
+      "message": "Its a check to see whether the next step is an object parameter or is indexing an array. Stored values can be anything theoretically as everything should be an \"interface{}\"",
+      "parentUuid": "e244a579_357ee5c9",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 61
+      },
+      "revId": "cb7320a00c9c2c916481098e68cbc70b9aba7035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7a61147_09041c90",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-24T17:09:52Z",
       "side": 1,
       "message": "can/should we make this and the chunk below each their own private methods? then keep the main `Inject()` a bit cleaner/easier to read? (TLDR this method is too long)",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 2
+      },
+      "revId": "cb7320a00c9c2c916481098e68cbc70b9aba7035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ea9a390_316bb7e3",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/dependency_injection.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-07-24T18:28:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7a61147_09041c90",
       "range": {
         "startLine": 56,
         "startChar": 0,
@@ -83,6 +131,30 @@
       "writtenOn": "2023-07-24T17:09:52Z",
       "side": 1,
       "message": "docstring",
+      "range": {
+        "startLine": 106,
+        "startChar": 5,
+        "endLine": 106,
+        "endChar": 30
+      },
+      "revId": "cb7320a00c9c2c916481098e68cbc70b9aba7035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "322e2595_709aff48",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/dependency_injection.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-07-24T18:28:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "733ad1b4_26d0e035",
       "range": {
         "startLine": 106,
         "startChar": 5,
