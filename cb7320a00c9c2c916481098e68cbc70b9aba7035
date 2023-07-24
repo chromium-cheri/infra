@@ -166,6 +166,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89513b9c_dc6723a3",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/dependency_injection.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-07-24T20:24:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c57b1a6_dc2e091a",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 0
+      },
+      "revId": "cb7320a00c9c2c916481098e68cbc70b9aba7035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "733ad1b4_26d0e035",
