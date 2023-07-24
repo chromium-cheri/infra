@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38dc7bad_e231c875",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_ectool_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-24T18:28:16Z",
+      "side": 1,
+      "message": "please convert the function to perform ec reset by ectool wher you detect the proper command and also perform the restart. \n\nplease move function to  to `infra/cros/recovery/internal/components/cros` (feel free to create new file)",
+      "range": {
+        "startLine": 50,
+        "startChar": 5,
+        "endLine": 50,
+        "endChar": 19
+      },
+      "revId": "11bc348071eb1f9ab438ae1fb805d6f37865caf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36539d33_672d5e53",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_ectool_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-24T18:28:16Z",
+      "side": 1,
+      "message": "please pass runner if possible to make it easier in future to move outsite of the execs.",
+      "range": {
+        "startLine": 50,
+        "startChar": 40,
+        "endLine": 50,
+        "endChar": 61
+      },
+      "revId": "11bc348071eb1f9ab438ae1fb805d6f37865caf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77475621_aab76857",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_ectool_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-24T18:28:16Z",
+      "side": 1,
+      "message": "i think that is exit code and if that is 1 then it will generate error. probably `ectool help | grep %s`. is enough",
+      "range": {
+        "startLine": 54,
+        "startChar": 48,
+        "endLine": 54,
+        "endChar": 55
+      },
+      "revId": "11bc348071eb1f9ab438ae1fb805d6f37865caf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f9c1c7d_06523d05",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_ectool_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-24T18:28:16Z",
+      "side": 1,
+      "message": "if you need exit code please use example \n```\nerrorCode, ok :\u003d errors.TagValueIn(execs.ErrCodeTag, err)\nif !ok {\n\treturn errors.Annotate(err, \"bla bla\").Err()\n}\n```",
+      "range": {
+        "startLine": 61,
+        "startChar": 43,
+        "endLine": 61,
+        "endChar": 46
+      },
+      "revId": "11bc348071eb1f9ab438ae1fb805d6f37865caf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
