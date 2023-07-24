@@ -62,14 +62,77 @@ func writeLinesMaxWidth(buf *bytes.Buffer, msgs []string, width int) {
 		if width > 4 && len(msg)+3 > width-1 && ((width-4)/2) < len(msg) &&
 			((i < len(msgs)-1 && !strings.Contains(msg[:len(msg)-1], "\n")) ||
 				(i == len(msgs)-1 && !strings.Contains(msg, "\n"))) {
-			n := (width - 4) / 2
-			msg = msg[:n] + "..." + msg[len(msg)-n:]
+			msg = elideMiddle(msg, width)
 		}
 		if i > 0 {
 			fmt.Fprintln(buf)
 		}
 		fmt.Fprint(buf, msg)
 	}
+}
+
+func elideMiddle(msg string, width int) string {
+	chrs := make([]byte, 0, len(msg))
+	sgrs := make([]string, 0, len(msg))
+	var sgr string
+	hasSGR := false
+	for i := 0; i < len(msg); i++ {
+		if strings.HasPrefix(msg[i:], "\033[") {
+			i += 2
+			j := strings.Index(msg[i:], "m")
+			if j < 0 {
+				// no SGR escape sequence?
+				chrs = append(chrs, []byte("\033[")...)
+				chrs = append(chrs, []byte(msg[i:])...)
+				break
+			}
+			hasSGR = true
+			sgr = msg[i : i+j]
+			i += j
+			continue
+		}
+		chrs = append(chrs, msg[i])
+		sgrs = append(sgrs, sgr)
+	}
+	if len(chrs) < width {
+		return msg
+	}
+	if len(chrs)+3 <= width-1 || ((width-4)/2) >= len(chrs) {
+		return msg
+	}
+	n := (width - 4) / 2
+	if !hasSGR {
+		return msg[:n] + "..." + msg[len(msg)-n:]
+	}
+	sgr = ""
+	var sb strings.Builder
+	for i := 0; i < n; i++ {
+		if sgrs[i] != sgr {
+			sb.WriteString("\033[")
+			sb.WriteString(sgrs[i])
+			sb.WriteString("m")
+			sgr = sgrs[i]
+		}
+		sb.WriteByte(chrs[i])
+	}
+	if sgr != "" && sgr != "0" {
+		sb.WriteString("\033[0m")
+	}
+	sb.WriteString("...")
+	sgr = ""
+	for i := len(chrs) - n; i < len(chrs); i++ {
+		if sgrs[i] != sgr {
+			sb.WriteString("\033[")
+			sb.WriteString(sgrs[i])
+			sb.WriteString("m")
+			sgr = sgrs[i]
+		}
+		sb.WriteByte(chrs[i])
+	}
+	if sgr != "" && sgr != "0" {
+		sb.WriteString("\033[0m")
+	}
+	return sb.String()
 }
 
 // https://en.wikipedia.org/wiki/ANSI_escape_code#SGR_(Select_Graphic_Rendition)_parameters
