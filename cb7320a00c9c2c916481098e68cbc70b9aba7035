@@ -118,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d64236a6_151181e1",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/dependency_injection.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-07-24T18:29:19Z",
+      "side": 1,
+      "message": "Examples are in the test file.",
+      "parentUuid": "8bf1703b_b062868d",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 0
+      },
+      "revId": "cb7320a00c9c2c916481098e68cbc70b9aba7035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "733ad1b4_26d0e035",
