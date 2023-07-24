@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c57b1a6_dc2e091a",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/dependency_injection.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-07-24T20:12:40Z",
+      "side": 1,
+      "message": "Let\u0027s still add a simple example with the example values that the function can be called with. Will help with code readability.",
+      "parentUuid": "d64236a6_151181e1",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 0
+      },
+      "revId": "cb7320a00c9c2c916481098e68cbc70b9aba7035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "733ad1b4_26d0e035",
         "filename": "go/src/infra/cros/cmd/common_lib/common/dependency_injection.go",
         "patchSetId": 2
