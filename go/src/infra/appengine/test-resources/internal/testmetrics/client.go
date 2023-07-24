@@ -321,6 +321,9 @@ func (c *Client) ListComponents(ctx context.Context, req *api.ListComponentsRequ
 		}
 		response.Components = append(response.Components, rowVals.Component)
 	}
+	// Add the "Unknown" component for tests that are detached from their
+	// component
+	response.Components = append(response.Components, "Unknown")
 	return response, nil
 }
 
