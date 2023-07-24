@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a4f2b81_8d2d8e16",
+        "filename": "go/src/infra/appengine/test-resources/sql/update_raw_metrics.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-24T23:40:22Z",
+      "side": 1,
+      "message": "Can you add examples of what the before and after should be?",
+      "revId": "c91696003b344d4729eb5497ff661b4129a71fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fcf6b3b_afe4feb3",
+        "filename": "go/src/infra/appengine/test-resources/sql/update_raw_metrics.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-24T23:40:22Z",
+      "side": 1,
+      "message": "Here as well. May want multiple lines here.",
+      "revId": "c91696003b344d4729eb5497ff661b4129a71fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4780cba3_f0d42a52",
+        "filename": "go/src/infra/appengine/test-resources/sql/update_raw_metrics.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-24T23:40:22Z",
+      "side": 1,
+      "message": "What kind of test IDs are we trying to filter with the 2nd regex?",
+      "revId": "c91696003b344d4729eb5497ff661b4129a71fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
