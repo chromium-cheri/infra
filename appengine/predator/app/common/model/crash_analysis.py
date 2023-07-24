@@ -168,8 +168,9 @@ class CrashAnalysis(ndb.Model):
       return self.stacktrace_str
 
     stack_trace_file_path = self.stacktrace_str[len(_CLOUD_STORAGE_MARKER):]
+    client = storage.Client(project='predator-for-me')
     blob = Blob.from_string(stack_trace_file_path)
-    return blob.download_as_string()
+    return blob.download_as_string(client=client)
 
   @stack_trace.setter
   def stack_trace(self, raw_stacktrace):
@@ -183,7 +184,7 @@ class CrashAnalysis(ndb.Model):
     stack_trace_file_path = 'gs:/%s/%s' % (_STORAGE_PATH, file_name)
     self.stacktrace_str = '%s%s' % (_CLOUD_STORAGE_MARKER,
                                     stack_trace_file_path)
-    client = storage.Client()
+    client = storage.Client(project='predator-for-me')
     blob = Blob.from_string(stack_trace_file_path)
     blob.upload_from_string(str(raw_stacktrace), content_type='text/plain', client=client)
 
