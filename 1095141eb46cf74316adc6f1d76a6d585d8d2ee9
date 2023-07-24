@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aac7565c_3e540b7a",
+        "filename": "go/src/infra/build/siso/ui/ui.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-07-24T08:27:16Z",
+      "side": 1,
+      "message": "What is this? This line is saying that if \\033[ is found but no m is found, then to prefix with \\033[?\n\nSo if there is \\033[A to move the cursor up then this will prefix the entire message with \\033[?",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 9
+      },
+      "revId": "1095141eb46cf74316adc6f1d76a6d585d8d2ee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c727623_032eb7bc",
+        "filename": "go/src/infra/build/siso/ui/ui.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-07-24T08:27:16Z",
+      "side": 1,
+      "message": "\\033[A is not SGR?",
+      "range": {
+        "startLine": 90,
+        "startChar": 3,
+        "endLine": 90,
+        "endChar": 16
+      },
+      "revId": "1095141eb46cf74316adc6f1d76a6d585d8d2ee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a5f1ee7_2996915f",
+        "filename": "go/src/infra/build/siso/ui/ui_internal_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-07-24T08:27:16Z",
+      "side": 1,
+      "message": "Should we also have a test for string with sgr and needs truncation?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 4
+      },
+      "revId": "1095141eb46cf74316adc6f1d76a6d585d8d2ee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
