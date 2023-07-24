@@ -71,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0a615ce_f35c883f",
+        "filename": "go/src/infra/build/siso/ui/ui.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-24T08:35:15Z",
+      "side": 1,
+      "message": "it\u0027s control sequence not SGR\nhttps://en.wikipedia.org/wiki/ANSI_escape_code",
+      "parentUuid": "2c727623_032eb7bc",
+      "range": {
+        "startLine": 90,
+        "startChar": 3,
+        "endLine": 90,
+        "endChar": 16
+      },
+      "revId": "1095141eb46cf74316adc6f1d76a6d585d8d2ee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a5f1ee7_2996915f",
@@ -84,6 +108,30 @@
       "writtenOn": "2023-07-24T08:27:16Z",
       "side": 1,
       "message": "Should we also have a test for string with sgr and needs truncation?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 4
+      },
+      "revId": "1095141eb46cf74316adc6f1d76a6d585d8d2ee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58aa3b9a_411d5feb",
+        "filename": "go/src/infra/build/siso/ui/ui_internal_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-24T08:35:15Z",
+      "side": 1,
+      "message": "could you suggest reasonable test data?\n\n(currently, no such case in typical use case, I think).",
+      "parentUuid": "0a5f1ee7_2996915f",
       "range": {
         "startLine": 20,
         "startChar": 0,
