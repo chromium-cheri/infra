@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f802dcd8_193965b0",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_closing.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-25T01:02:05Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9ef8b3b8_e39003a1",
+      "revId": "a705ac00c8b963e28b6d3688cf0de0e83179d33f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c3278c3_7904228c",
@@ -190,6 +208,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8f0a4405_29718572",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-25T01:02:05Z",
+      "side": 1,
+      "message": "nit: please make it run once and skip metrics. (for both state actions)",
+      "parentUuid": "e6e8d5ad_86c138d8",
+      "revId": "a705ac00c8b963e28b6d3688cf0de0e83179d33f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a9071d7d_1fbe89d8",
         "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
         "patchSetId": 1
@@ -219,6 +255,24 @@
       "side": 1,
       "message": "Provide a list where? In the doc? The device_type field is an enum and has all the possible values in it already.\n\nIt\u0027s not going to be a thing that will happen regularly, as device types not supported would not be added to UFS (this is how we handle this now since we only support Gales).",
       "parentUuid": "a9071d7d_1fbe89d8",
+      "revId": "a705ac00c8b963e28b6d3688cf0de0e83179d33f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2503879e_172d3643",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-25T01:02:05Z",
+      "side": 1,
+      "message": "I missundertand as expect that list of supported types will be provide as args to the exec to filter out supported types only.\n\nprevious wifi_router_identify_device_type allows all types :)",
+      "parentUuid": "f100229e_efb7aca2",
       "revId": "a705ac00c8b963e28b6d3688cf0de0e83179d33f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
