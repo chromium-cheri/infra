@@ -122,6 +122,24 @@
       "parentUuid": "e7324a1e_ee2dc3ce",
       "revId": "c91696003b344d4729eb5497ff661b4129a71fbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "084439f6_c97b71ed",
+        "filename": "go/src/infra/appengine/test-resources/sql/update_raw_metrics.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-07-25T19:12:15Z",
+      "side": 1,
+      "message": "I don\u0027t think we want to do that because the test names would either have duplicate entries or leave the /0 in it since this appears to be consistent for the file name and only changes for the test id so this would still be seen by users",
+      "parentUuid": "2759dcb3_a2caea4a",
+      "revId": "c91696003b344d4729eb5497ff661b4129a71fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
