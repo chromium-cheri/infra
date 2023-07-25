@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "279326a1_cda79584",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-25T00:52:16Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "280bd8d71d25fb0f2a017e4a4aa069f1ec8e5904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa08fc33_7a362c08",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-25T00:52:16Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 251,
+        "startChar": 4,
+        "endLine": 253,
+        "endChar": 5
+      },
+      "revId": "280bd8d71d25fb0f2a017e4a4aa069f1ec8e5904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d2b6b9f_abb556f9",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-25T00:52:16Z",
+      "side": 1,
+      "message": "please keep the order the fields as \n1) docs\n2) conditions\n3) dependencies\n4) exec name\n5) exec params\n6)exec timeout\n7) allowed to fail\n8) run control | metrics",
+      "revId": "280bd8d71d25fb0f2a017e4a4aa069f1ec8e5904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
