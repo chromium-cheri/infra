@@ -1,4 +1,4 @@
-// Copyright 2022 The Chromium OS Authors. All rights reserved.
+// Copyright 2023 The Chromium Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -6,6 +6,8 @@ package cros
 
 import (
 	"context"
+	"fmt"
+	"strings"
 	"time"
 
 	"go.chromium.org/luci/common/errors"
@@ -27,7 +29,11 @@ func resetEcExec(ctx context.Context, info *execs.ExecInfo) error {
 	// waiting for the command to finish execution.
 	//
 	// Command to reset EC from DUT side.
-	const ecResetCmd = "ectool reboot_ec cold && exit"
+	ecRebootCmd, err := getRebootEcCmd(ctx, info)
+	if err != nil {
+		return err
+	}
+	ecResetCmd := fmt.Sprintf("ectool %s cold && exit", ecRebootCmd)
 	run := info.NewRunner(info.GetDut().Name)
 	if out, err := run(ctx, 30*time.Second, ecResetCmd); err != nil {
 		// Client closed connected as rebooting.
@@ -39,6 +45,25 @@ func resetEcExec(ctx context.Context, info *execs.ExecInfo) error {
 	log.Debugf(ctx, "waiting for %d seconds to let ec reset be effective.", waitTimeout)
 	time.Sleep(waitTimeout)
 	return nil
+}
+
+func getRebootEcCmd(ctx context.Context, info *execs.ExecInfo) (string, error) {
+	ecRebootCmds := []string{"reboot_ec", "ec_reboot"}
+
+	for _, cmd := range ecRebootCmds {
+		fmtCmd := fmt.Sprintf("ectool help | grep %s; echo $?", cmd)
+		run := info.NewRunner(info.GetDut().Name)
+		output, err := run(ctx, 5*time.Second, fmtCmd)
+		if err != nil {
+			return "", errors.Annotate(err, "ectool help command failed").Err()
+		}
+		out := strings.SplitAfter(output, "\n")
+		if strings.TrimSpace(out[len(out)-1]) == "0" {
+			log.Infof(ctx, "Found EC Reboot command : %s", cmd)
+			return cmd, nil
+		}
+	}
+	return "", errors.New("cannot find ectool reboot command through ectool help command")
 }
 
 func init() {
