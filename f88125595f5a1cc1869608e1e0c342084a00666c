@@ -39,6 +39,30 @@
       },
       "revId": "f88125595f5a1cc1869608e1e0c342084a00666c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb2a24d6_241ad91b",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cros.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-07-25T20:31:49Z",
+      "side": 1,
+      "message": "Can you please elaborate? It matches the current format.",
+      "parentUuid": "72147f45_f2b9469a",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 73
+      },
+      "revId": "f88125595f5a1cc1869608e1e0c342084a00666c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
