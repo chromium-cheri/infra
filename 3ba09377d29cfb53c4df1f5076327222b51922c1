@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69df94b1_d02adc5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-07-25T16:32:58Z",
+      "side": 1,
+      "message": "Thanks.",
+      "revId": "3ba09377d29cfb53c4df1f5076327222b51922c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a39ef7d_2942b942",
+        "filename": "go/src/infra/experimental/golangbuild/test_mode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-07-25T16:32:58Z",
+      "side": 1,
+      "message": "CLs that break cmd/dist itself are probably rare enough no to worry about being miscategorised.",
+      "range": {
+        "startLine": 142,
+        "startChar": 35,
+        "endLine": 142,
+        "endChar": 93
+      },
+      "revId": "3ba09377d29cfb53c4df1f5076327222b51922c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
