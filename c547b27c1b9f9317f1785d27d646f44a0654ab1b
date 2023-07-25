@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "11438712_8c8d845b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-25T16:03:23Z",
+      "side": 1,
+      "message": "Approving without autosubmit so Greg can take a look",
+      "revId": "c547b27c1b9f9317f1785d27d646f44a0654ab1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "41e912be_a60c21ca",
         "filename": "go/src/infra/appengine/test-resources/frontend/.eslintrc.js",
         "patchSetId": 2
