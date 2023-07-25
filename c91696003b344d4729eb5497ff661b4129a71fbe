@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "133935e5_1466af4b",
+        "filename": "go/src/infra/appengine/test-resources/sql/update_raw_metrics.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-07-25T01:18:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a4f2b81_8d2d8e16",
+      "revId": "c91696003b344d4729eb5497ff661b4129a71fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fcf6b3b_afe4feb3",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42787910_11508623",
+        "filename": "go/src/infra/appengine/test-resources/sql/update_raw_metrics.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-07-25T01:18:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fcf6b3b_afe4feb3",
+      "revId": "c91696003b344d4729eb5497ff661b4129a71fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4780cba3_f0d42a52",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-07-24T23:40:22Z",
       "side": 1,
       "message": "What kind of test IDs are we trying to filter with the 2nd regex?",
+      "revId": "c91696003b344d4729eb5497ff661b4129a71fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7324a1e_ee2dc3ce",
+        "filename": "go/src/infra/appengine/test-resources/sql/update_raw_metrics.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-07-25T01:18:39Z",
+      "side": 1,
+      "message": "I ran this query to find the test names (not id\u0027s) that ended with a parameter\n```\nSELECT\n  test_id,\n  test_metadata.name,\nFROM chrome-luci-data.chromium.try_test_results as tr\nWHERE DATE(partition_time) \u003d \u00272023-07-24\u0027\n  and REGEXP_CONTAINS(test_metadata.name, \u0027/[0-9]+\u0027)\n  AND NOT REGEXP_CONTAINS(test_id, r\u0027/[0-9]+\u0027)\n  --AND NOT REGEXP_CONTAINS(test_id, r\u0027/[A-z0-9]+\\.[0-9]+\u0027)\nLIMIT 1000\n```\nAnd it came up with id\u0027s like:\nninja://chrome/test:lacros_chrome_browsertests_run_in_series/WebRtcScreenCaptureBrowserTestWithFakeUI.ScreenCaptureVideo/All.2\nwith that 2nd regex removed",
+      "parentUuid": "4780cba3_f0d42a52",
       "revId": "c91696003b344d4729eb5497ff661b4129a71fbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
