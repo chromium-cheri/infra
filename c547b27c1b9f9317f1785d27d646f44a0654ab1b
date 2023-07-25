@@ -37,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f1fa7a8a_1f4b77b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-07-25T18:11:19Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "c547b27c1b9f9317f1785d27d646f44a0654ab1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "41e912be_a60c21ca",
         "filename": "go/src/infra/appengine/test-resources/frontend/.eslintrc.js",
         "patchSetId": 2
@@ -54,6 +71,23 @@
         "endLine": 64,
         "endChar": 21
       },
+      "revId": "c547b27c1b9f9317f1785d27d646f44a0654ab1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6fc62be_e551e4f3",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/LoadMetrics.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-07-25T18:11:19Z",
+      "side": 1,
+      "message": "```suggestion\n      nodes \u003d action.tests?.map(createTestNode) || [];\n```\nand similar on L158",
       "revId": "c547b27c1b9f9317f1785d27d646f44a0654ab1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
