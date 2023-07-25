@@ -202,6 +202,15 @@ hooks = [
   {
     "pattern": ".",
     "action": [
+      "python", "-u", "-m", "pip", "install",
+      "-t", "./appengine/predator/app/lib",
+      "-r", "./appengine/predator/requirements.txt",
+      "--upgrade",
+    ],
+  },
+  {
+    "pattern": ".",
+    "action": [
       "python3", "./migration_warning.py"
     ],
     "condition": "not infra_superproject_checkout",
