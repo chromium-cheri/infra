@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "660da93c_664cb928",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-25T22:25:50Z",
+      "side": 1,
+      "message": "Also make sure that all tests pass before you upload. I don\u0027t know if any are broken for this CL (probably not), but I did notice that tests in main were broken yesterday.",
+      "revId": "427be9377e82b48f3518cd2caea3a71186a7f5de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fb90d70_bdd585c3",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/components/NavBar.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-25T22:25:50Z",
+      "side": 1,
+      "message": "Can you add a comment here is to why this is necessary? When is the value a string and when is it an array?",
+      "revId": "427be9377e82b48f3518cd2caea3a71186a7f5de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c1cced4_1cccb25c",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/components/ComponentContext.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-25T22:25:50Z",
+      "side": 1,
+      "message": "This should probably default to props.components too",
+      "revId": "427be9377e82b48f3518cd2caea3a71186a7f5de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44d357bc_c76cf30a",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/MetricsContext.test.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-25T22:25:50Z",
+      "side": 1,
+      "message": "Probably move this to testUtils and export",
+      "revId": "427be9377e82b48f3518cd2caea3a71186a7f5de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad6669c6_b8f55677",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesSearchParams.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-25T22:25:50Z",
+      "side": 1,
+      "message": "just start with a new URLSearchParams.\n```\nconst search \u003d new URLSearchParams();\n```",
+      "revId": "427be9377e82b48f3518cd2caea3a71186a7f5de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aca9820b_d952e93c",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesSearchParams.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-25T22:25:50Z",
+      "side": 1,
+      "message": "Different parameters have different treatments:\nPAGE - Should be set if it\u0027s \u003e 0\nROWS_PER_AGE - Should always be set\nFILTER - Should be set if it\u0027s not \u0027\u0027\nDATE - Should always be set\nPERIOD - Should always be set\nSORT_BY - Should always be set\nASCENDING - Should always be set\nTIMELINE_VIEW - Should always be set\nDIRECTORY_VIEW - Should always be set\nSORT_INDEX - Should only be set in timeline view\n\nFor the parameters that should always be set, just set it directly. There\u0027s so few conditionals here, you might as well use IF statements instead of a whole other function.",
+      "revId": "427be9377e82b48f3518cd2caea3a71186a7f5de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "835bea8f_29ccbcc5",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/pages/resources/ResourcesPage.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-25T22:25:50Z",
+      "side": 1,
+      "message": "Break these up into lines. The presubmit should warn you when you\u0027re checking in long lines. Don\u0027t ignore it.",
+      "revId": "427be9377e82b48f3518cd2caea3a71186a7f5de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5f64413_e9b8f9fd",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/pages/resources/ResourcesPage.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-25T22:25:50Z",
+      "side": 1,
+      "message": "I think `ascending: params.get(ASCENDING) \u003d\u003d\u003d \u0027true\u0027` will work. Same for lines 24 and 25.",
+      "revId": "427be9377e82b48f3518cd2caea3a71186a7f5de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
