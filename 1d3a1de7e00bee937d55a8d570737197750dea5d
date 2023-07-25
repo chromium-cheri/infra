@@ -22,6 +22,30 @@
       },
       "revId": "1d3a1de7e00bee937d55a8d570737197750dea5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75c335ac_cb16ee97",
+        "filename": "go/src/infra/build/siso/ui/ui.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-25T08:44:45Z",
+      "side": 1,
+      "message": "hmm, actually current code doesn\u0027t use this case, but just ignore escape seq for this case.",
+      "parentUuid": "46bc5a77_7068e1c6",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 43
+      },
+      "revId": "1d3a1de7e00bee937d55a8d570737197750dea5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
