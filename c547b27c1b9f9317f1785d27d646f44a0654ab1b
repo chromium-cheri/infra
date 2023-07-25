@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4ff0306_23182a69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-25T16:02:29Z",
+      "side": 1,
+      "message": "Great Job ! Everything looks good to me.",
+      "revId": "c547b27c1b9f9317f1785d27d646f44a0654ab1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41e912be_a60c21ca",
+        "filename": "go/src/infra/appengine/test-resources/frontend/.eslintrc.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-25T16:02:29Z",
+      "side": 1,
+      "message": "Nice!",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 21
+      },
+      "revId": "c547b27c1b9f9317f1785d27d646f44a0654ab1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87786348_aa5e0d2d",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/context/LoadMetrics.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-25T16:02:29Z",
+      "side": 1,
+      "message": "Very cool and concise logic.",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 71
+      },
+      "revId": "c547b27c1b9f9317f1785d27d646f44a0654ab1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
