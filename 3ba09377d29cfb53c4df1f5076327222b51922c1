@@ -39,6 +39,30 @@
       },
       "revId": "3ba09377d29cfb53c4df1f5076327222b51922c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b7c77b5_d420452c",
+        "filename": "go/src/infra/experimental/golangbuild/test_mode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-07-25T18:47:27Z",
+      "side": 1,
+      "message": "that\u0027s true, but I also didn\u0027t consider this at all. I changed this to just a regular step end, and the callee can be responsible for annotation. (right now I think it\u0027ll just be a non-infra step, which is also OK IMO for the same reason, but at least we have the option of being more precise in the future.)",
+      "parentUuid": "2a39ef7d_2942b942",
+      "range": {
+        "startLine": 142,
+        "startChar": 35,
+        "endLine": 142,
+        "endChar": 93
+      },
+      "revId": "3ba09377d29cfb53c4df1f5076327222b51922c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
