@@ -4,9 +4,19 @@ USING (
     raw_results_tables AS (
       SELECT
         CAST(REGEXP_EXTRACT(exported.id, r'build-(\d+)') AS INT64) AS build_id,
-        test_metadata.name AS test_name,
+        -- Remove any parameterized portion of the name. These consistently end
+        -- in a backlash with a number (e.g. foo/0, bar/1, etc.)
+        REGEXP_REPLACE(test_metadata.name, '/[0-9]+$', '') AS test_name,
         partition_time,
-        test_id,
+        -- Remove any parameterized portion of the test_id
+        IF(REGEXP_CONTAINS(test_id, r'/[0-9]+$'),
+          -- Some test_ids end like the test name (e.g. foo/0, bar/1, etc.)
+          REGEXP_REPLACE(test_id, r'/[0-9]+$', ''),
+          -- Other test_ids end with a different syntax (e.g. foo/All.0,
+          -- bar/All.1, etc.)
+          IF(REGEXP_CONTAINS(test_id, r'/[A-z0-9]+\.[0-9]+$'),
+            REGEXP_REPLACE(test_id, r'/[A-z0-9]+\.[0-9]+$', ''),
+            test_id)) AS test_id,
         test_metadata.location.repo AS repo,
         test_metadata.location.file_name AS file_name,
         SPLIT(exported.realm, ':')[SAFE_OFFSET(0)] AS `project`,
@@ -23,10 +33,10 @@ USING (
       WHERE DATE(partition_time, "PST8PDT") BETWEEN @from_date AND @to_date
       UNION ALL
       SELECT
-        CAST(REGEXP_EXTRACT(exported.id, r'build-(\d+)') AS INT64) AS build_id,
-        test_metadata.name AS test_name,
+        CAST(REGEXP_EXTRACT(exported.id, r'build-(\d+)') AS INT64),
+        REGEXP_REPLACE(test_metadata.name, '/[0-9]+', ''),
         partition_time,
-        test_id,
+        REGEXP_REPLACE(REGEXP_REPLACE(test_id, r'/[0-9]+', ''), r'/[A-z0-9]+\.[0-9]+', ''),
         test_metadata.location.repo AS repo,
         test_metadata.location.file_name AS file_name,
         SPLIT(exported.realm, ':')[SAFE_OFFSET(0)] AS `project`,
