@@ -47,6 +47,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29d24b4c_e21da445",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_ectool_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-07-25T22:44:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36539d33_672d5e53",
+      "range": {
+        "startLine": 50,
+        "startChar": 40,
+        "endLine": 50,
+        "endChar": 61
+      },
+      "revId": "11bc348071eb1f9ab438ae1fb805d6f37865caf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fe5a864_28a4a6d4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_ectool_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-07-25T22:44:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38dc7bad_e231c875",
+      "range": {
+        "startLine": 50,
+        "startChar": 5,
+        "endLine": 50,
+        "endChar": 19
+      },
+      "revId": "11bc348071eb1f9ab438ae1fb805d6f37865caf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77475621_aab76857",
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0714b4b6_5bdb8c77",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_ectool_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-07-25T22:44:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77475621_aab76857",
+      "range": {
+        "startLine": 54,
+        "startChar": 48,
+        "endLine": 54,
+        "endChar": 55
+      },
+      "revId": "11bc348071eb1f9ab438ae1fb805d6f37865caf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f9c1c7d_06523d05",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-07-24T18:28:16Z",
       "side": 1,
       "message": "if you need exit code please use example \n```\nerrorCode, ok :\u003d errors.TagValueIn(execs.ErrCodeTag, err)\nif !ok {\n\treturn errors.Annotate(err, \"bla bla\").Err()\n}\n```",
+      "range": {
+        "startLine": 61,
+        "startChar": 43,
+        "endLine": 61,
+        "endChar": 46
+      },
+      "revId": "11bc348071eb1f9ab438ae1fb805d6f37865caf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b7c390d_f8c82f4d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_ectool_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-07-25T22:44:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f9c1c7d_06523d05",
       "range": {
         "startLine": 61,
         "startChar": 43,
