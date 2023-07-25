@@ -16,6 +16,29 @@
       "message": "Nit, but I\u0027d flip the order.",
       "revId": "cd105e7cea4d17d2f092a194cc18d892bd7c8213",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fec6301_5c2016d2",
+        "filename": "go/src/infra/experimental/golangbuild/tools.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-07-25T19:55:22Z",
+      "side": 1,
+      "message": "Maybe it\u0027d be more readable if this is moved to cipdBuildDeps, above git\u0027s line that uses it.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 7
+      },
+      "revId": "cd105e7cea4d17d2f092a194cc18d892bd7c8213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
