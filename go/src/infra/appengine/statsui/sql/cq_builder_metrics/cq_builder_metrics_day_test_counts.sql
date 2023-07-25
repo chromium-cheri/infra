@@ -30,6 +30,7 @@ USING
       WHERE tr.parent.realm = "chrome:try"
         AND tr.partition_time >= start_ts
         AND tr.partition_time < end_ts
+        AND NOT tr.status = "SKIP"
       GROUP BY builder, test_suite, `date`
       UNION ALL
       SELECT
@@ -42,6 +43,7 @@ USING
       WHERE tr.parent.realm = "chromium:try"
         AND tr.partition_time >= start_ts
         AND tr.partition_time < end_ts
+        AND NOT tr.status = "SKIP"
       GROUP BY builder, test_suite, `date`
     )
   SELECT
