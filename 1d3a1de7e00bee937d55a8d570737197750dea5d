@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46bc5a77_7068e1c6",
+        "filename": "go/src/infra/build/siso/ui/ui.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-07-25T08:39:23Z",
+      "side": 1,
+      "message": "I think this makes size of chrs and sgrs different. Is that OK for L125-L133?",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 43
+      },
+      "revId": "1d3a1de7e00bee937d55a8d570737197750dea5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
