@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbf5d06e_dd3d0617",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-07-25T16:25:40Z",
+      "side": 1,
+      "message": "Thanks.",
+      "revId": "7f3dd56a996e5cd4c89dd6306358d71f49e3f552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2304907d_008b059a",
+        "filename": "go/src/infra/experimental/golangbuild/test_mode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-07-25T16:25:40Z",
+      "side": 1,
+      "message": "I\u0027ll express a mild preference to use blank strings to separate words in .go file names, and save _ for _goos, _test, etc, if you think both ways are pretty close in terms of trade-offs. Otherwise keep it as is.\n\nThat is, \"testmode.go\", \"allmode.go\", \"coordmode.go\", etc.\n\n(In x/build/internal/task, we have \"buildrelease.go\", \"cloudbuild.go\", \"x509bundle.go\", etc.)",
+      "revId": "7f3dd56a996e5cd4c89dd6306358d71f49e3f552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
