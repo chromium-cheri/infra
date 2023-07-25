@@ -164,6 +164,30 @@
       },
       "revId": "1095141eb46cf74316adc6f1d76a6d585d8d2ee9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d2e911a_6d45354d",
+        "filename": "go/src/infra/build/siso/ui/ui_internal_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-25T08:09:12Z",
+      "side": 1,
+      "message": "msg should have \\033[0m at the end.\n\nthe msg fits within width 18 (excluding escape sequence), so no difference in above test case (no elide needed).",
+      "parentUuid": "3607263f_65704fcb",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 4
+      },
+      "revId": "1095141eb46cf74316adc6f1d76a6d585d8d2ee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
