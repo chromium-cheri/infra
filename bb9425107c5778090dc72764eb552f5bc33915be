@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89741f17_284767ad",
+        "filename": "go/src/infra/experimental/golangbuild/golangbuildpb/params.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-07-25T16:30:17Z",
+      "side": 1,
+      "message": "Do you think the clarity of this requirement improved if rephrased as \"This must be empty if project !\u003d \"go\" or about the same?",
+      "revId": "bb9425107c5778090dc72764eb552f5bc33915be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
