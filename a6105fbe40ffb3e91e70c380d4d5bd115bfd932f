@@ -16,6 +16,24 @@
       "message": "no need prepareLocalOutdirs ?",
       "revId": "a6105fbe40ffb3e91e70c380d4d5bd115bfd932f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec470f7a_a51b2fec",
+        "filename": "go/src/infra/build/siso/build/run_reproxy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-07-25T07:21:12Z",
+      "side": 1,
+      "message": "I expect this to be reproxy\u0027s responsibility (it downloads outputs)?\n\nTested to successfully work for `ninja -C services/metrics/public/mojom:mojom_js__generator` and https://crrev.com/c/4713986/1",
+      "parentUuid": "0fbda0bd_7831fb64",
+      "revId": "a6105fbe40ffb3e91e70c380d4d5bd115bfd932f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
