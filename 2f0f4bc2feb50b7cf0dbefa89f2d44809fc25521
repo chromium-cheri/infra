@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fe538bf_67956858",
+        "filename": "go/src/infra/appengine/test-resources/sql/update_raw_metrics.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-25T18:42:35Z",
+      "side": 1,
+      "message": "This needs a $ at the end.",
+      "revId": "2f0f4bc2feb50b7cf0dbefa89f2d44809fc25521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
