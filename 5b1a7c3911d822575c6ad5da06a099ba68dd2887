@@ -34,6 +34,24 @@
       "parentUuid": "620d160f_5b3ed937",
       "revId": "5b1a7c3911d822575c6ad5da06a099ba68dd2887",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa07a4a9_a7184e24",
+        "filename": "go/src/infra/appengine/test-resources/sql/validation/total_runtime_swarming_time_corr.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-07-25T16:38:13Z",
+      "side": 1,
+      "message": "The big problem was me using total_runtime which is the amount of time the test used in that day, not how much it used for a single run. That\u0027s avg_runtime 😐 this gives much better correlation of .65\n\nI created a sheet with this data:\nhttp://docs/spreadsheets/d/1-F9JStTVt0X2Ize7LUXp463YCUs7RLkUPy1MtyxmbdI?resourcekey\u003d0-NI7AmfUvfDJSGoFkyrcKjg#gid\u003d852959897\nand it looks pretty good",
+      "parentUuid": "9c9fda70_0e14c423",
+      "revId": "5b1a7c3911d822575c6ad5da06a099ba68dd2887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
