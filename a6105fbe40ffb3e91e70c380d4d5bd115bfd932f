@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fbda0bd_7831fb64",
+        "filename": "go/src/infra/build/siso/build/run_reproxy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-25T07:19:04Z",
+      "side": 1,
+      "message": "no need prepareLocalOutdirs ?",
+      "revId": "a6105fbe40ffb3e91e70c380d4d5bd115bfd932f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
