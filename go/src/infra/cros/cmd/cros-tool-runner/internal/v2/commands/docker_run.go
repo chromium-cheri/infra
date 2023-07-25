@@ -114,7 +114,7 @@ type GcloudAuthTokenPrint struct {
 }
 
 func (c *GcloudAuthTokenPrint) Execute(ctx context.Context) (string, string, error) {
-	args := []string{"auth", "print-access-token"}
+	args := []string{"auth", "print-access-token", "--lifetime 10800"}
 	// TODO(mingkong) refactor commands package to make command unit testable
 	fileLock := flock.New(lockFile)
 	err := fileLock.Lock()
