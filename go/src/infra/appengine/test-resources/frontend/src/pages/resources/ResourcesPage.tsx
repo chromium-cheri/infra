@@ -6,12 +6,26 @@ import { Paper } from '@mui/material';
 import ResourcesTable from '../../features/resources/ResourcesTable';
 import { MetricsContextProvider } from '../../features/context/MetricsContext';
 import ResourcesToolbar from '../../features/resources/ResourcesToolbar';
-import ResourcesSearchParams from '../../features/resources/ResourcesSearchParams';
+import ResourcesSearchParams, { ASCENDING, DATE, DIRECTORY_VIEW, FILTER, PAGE, PERIOD, ROWS_PER_PAGE, SORT_BY, SORT_INDEX, TIMELINE_VIEW } from '../../features/resources/ResourcesSearchParams';
 import ComponentParams from '../../features/components/ComponentParams';
+import { Period, SortType } from '../../api/resources';
 
 function ResourcesPage() {
+  const params = new URLSearchParams(window.location.search);
+  const props = {
+    page: Number(params.get(PAGE) || 0),
+    rowsPerPage: Number(params.get(ROWS_PER_PAGE) || 50),
+    filter: params.get(FILTER) || '',
+    date: new Date(params.get(DATE) || (Date.now() - 86400000)),
+    period: params.has(PERIOD) ? Number(params.get(PERIOD)) as Period : null || Period.WEEK,
+    sort: params.has(SORT_BY) ? Number(params.get(SORT_BY)) as SortType : null || SortType.SORT_TOTAL_RUNTIME,
+    ascending: params.has(ASCENDING) ? params.get(ASCENDING) === 'true' : null || false,
+    sortIndex: Number(params.get(SORT_INDEX) || 0),
+    timelineView: params.has(TIMELINE_VIEW) ? params.get(TIMELINE_VIEW) === 'true' : null || false,
+    directoryView: params.has(DIRECTORY_VIEW) ? params.get(DIRECTORY_VIEW) === 'true' : null || false,
+  };
   return (
-    <MetricsContextProvider>
+    <MetricsContextProvider {...props}>
       <ResourcesToolbar/>
       <Paper sx={{ margin: '10px 20px' }}>
         <ResourcesTable/>

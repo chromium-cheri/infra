@@ -54,4 +54,28 @@ describe('when rendering the ResourcesSearchParams', () => {
     expect(searchParams.get(DIRECTORY_VIEW)).toBe('true');
     expect(searchParams.get(SORT_INDEX)).toBe('0');
   });
+  it('should render url without empty params', async () => {
+    const params: Params = {
+      page: 12,
+      rowsPerPage: 25,
+      filter: '',
+      date: new Date('2020-01-02T00:00:00'),
+      period: Period.DAY,
+      sort: SortType.SORT_NAME,
+      ascending: true,
+      sortIndex: 0,
+      timelineView: true,
+      directoryView: true,
+    };
+
+    await act(async () => {
+      renderWithContext(<>
+        <ResourcesParamControls/>
+      </>
+      , { params },
+      );
+    });
+    const searchParams = new URLSearchParams(window.location.search);
+    expect(searchParams.get(FILTER)).toBe(null);
+  });
 });
