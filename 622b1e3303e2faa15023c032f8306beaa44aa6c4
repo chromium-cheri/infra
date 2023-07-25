@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8dbbb36_d1a2f0e0",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/api/resources.test.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-25T21:25:24Z",
+      "side": 1,
+      "message": "this was from npm run fix",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 20
+      },
+      "revId": "622b1e3303e2faa15023c032f8306beaa44aa6c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
