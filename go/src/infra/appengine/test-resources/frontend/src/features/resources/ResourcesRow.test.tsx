@@ -5,12 +5,41 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { act } from 'react-dom/test-utils';
 import { MetricType } from '../../api/resources';
-import { MetricsContextProvider, MetricsContextValue, Test, MetricsContext } from '../context/MetricsContext';
+import { MetricsContextProvider, MetricsContextValue, Test, MetricsContext, Params } from '../context/MetricsContext';
 import * as Resources from '../../api/resources';
 import ResourcesRow from './ResourcesRow';
 
+function createProps(
+    param : TestProps) : Params {
+  return {
+    page: param.page || 0,
+    rowsPerPage: param.rowsPerPage || 50,
+    filter: param.filter || '',
+    date: param.date || new Date(),
+    period: param.period || Resources.Period.WEEK,
+    sort: param.sort || Resources.SortType.SORT_NAME,
+    ascending: param.ascending || true,
+    sortIndex: param.sortIndex || 0,
+    timelineView: param.timelineView || false,
+    directoryView: param.directoryView || false,
+  };
+}
 
-async function contextRender(ui: (value: MetricsContextValue) => React.ReactElement, { props } = { props: {} }) {
+type TestProps = {
+page?: number,
+rowsPerPage?: number,
+filter?: string,
+date?: Date,
+period?: Resources.Period,
+sort?: Resources.SortType,
+ascending?: boolean,
+sortIndex?: number,
+timelineView?: boolean,
+directoryView?: boolean,
+}
+
+
+async function contextRender(ui: (value: MetricsContextValue) => React.ReactElement, { props } = { props: { ...createProps({}) } }) {
   await act(async () => {
     render(
         <MetricsContextProvider {... props}>
@@ -193,7 +222,7 @@ describe('when rendering ResourcesRow', () => {
           </tbody>
         </table>,
       </>
-    ), { props: { timelineView: true } });
+    ), { props: { ...createProps({ timelineView: true }) } });
     expect(screen.getAllByTestId('timelineTest')).toHaveLength(5);
   });
 });

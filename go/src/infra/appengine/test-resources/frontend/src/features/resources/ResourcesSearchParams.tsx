@@ -18,22 +18,38 @@ export const TIMELINE_VIEW = 'tl';
 export const DIRECTORY_VIEW = 'dir';
 export const SORT_INDEX = 'ind';
 
+function setSearchIfPresent(search: URLSearchParams, param: string, value: string) {
+  if (value !== '') {
+    search.set(param, value);
+  }
+}
+
 function ResourcesParamControls() {
   const { params } = useContext(MetricsContext);
 
   const [search, setSearchParams] = useSearchParams();
 
   const updateParams = useCallback(() => {
-    search.set(PAGE, String(params.page));
-    search.set(ROWS_PER_PAGE, String(params.rowsPerPage));
-    search.set(FILTER, params.filter);
-    search.set(DATE, formatDate(params.date));
-    search.set(PERIOD, String(params.period));
-    search.set(SORT_BY, String(params.sort));
-    search.set(ASCENDING, String(params.ascending));
-    search.set(TIMELINE_VIEW, String(params.timelineView));
-    search.set(DIRECTORY_VIEW, String(params.directoryView));
-    search.set(SORT_INDEX, String(params.sortIndex));
+    search.delete(PAGE);
+    search.delete(ROWS_PER_PAGE);
+    search.delete(FILTER);
+    search.delete(DATE);
+    search.delete(PERIOD);
+    search.delete(SORT_BY);
+    search.delete(ASCENDING);
+    search.delete(TIMELINE_VIEW);
+    search.delete(DIRECTORY_VIEW);
+    search.delete(SORT_INDEX);
+    setSearchIfPresent(search, PAGE, String(params.page));
+    setSearchIfPresent(search, ROWS_PER_PAGE, String(params.rowsPerPage));
+    setSearchIfPresent(search, FILTER, params.filter);
+    setSearchIfPresent(search, DATE, formatDate(params.date));
+    setSearchIfPresent(search, PERIOD, String(params.period));
+    setSearchIfPresent(search, SORT_BY, String(params.sort));
+    setSearchIfPresent(search, ASCENDING, String(params.ascending));
+    setSearchIfPresent(search, TIMELINE_VIEW, String(params.timelineView));
+    setSearchIfPresent(search, DIRECTORY_VIEW, String(params.directoryView));
+    setSearchIfPresent(search, SORT_INDEX, String(params.sortIndex));
     setSearchParams(search);
   }, [search, setSearchParams, params]);
 

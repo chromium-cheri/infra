@@ -30,7 +30,9 @@ function NavBar() {
 
   const handleChange = (event: SelectChangeEvent<typeof componentCtx.allComponents>) => {
     const value = event.target.value;
-    componentCtx.api.updateComponents(typeof value === 'string' ? value.split(',') : value);
+    if (value.length > 0) {
+      componentCtx.api.updateComponents(typeof value === 'string' ? value.split(',') : value);
+    }
   };
 
   return (
