@@ -7,6 +7,7 @@ package commands
 import (
 	"context"
 	"fmt"
+	"infra/cros/cmd/common_lib/common"
 	"infra/cros/cmd/common_lib/interfaces"
 	"infra/cros/cmd/cros_test_runner/data"
 
@@ -95,6 +96,8 @@ func (cmd *BuildDutTopologyCmd) updateLocalTestStateKeeper(
 	if cmd.DutTopology != nil {
 		sk.DutTopology = cmd.DutTopology
 	}
+
+	sk.Injectables["dut_primary"] = common.ProtoToInterfaceMap(cmd.DutTopology.Duts[0])
 
 	return nil
 }

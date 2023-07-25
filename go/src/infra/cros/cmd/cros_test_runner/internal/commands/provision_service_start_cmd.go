@@ -7,10 +7,10 @@ package commands
 import (
 	"context"
 	"fmt"
+	"infra/cros/cmd/common_lib/common"
 	"infra/cros/cmd/common_lib/interfaces"
 	"infra/cros/cmd/cros_test_runner/data"
 
-	testapi "go.chromium.org/chromiumos/config/go/test/api"
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 	"go.chromium.org/luci/common/errors"
 )
@@ -20,9 +20,8 @@ type ProvisionServiceStartCmd struct {
 	*interfaces.SingleCmdByExecutor
 
 	// Deps
-	ProvisionState   *testapi.ProvisionState
-	DutServerAddress *labapi.IpEndpoint
-	PrimaryDut       *labapi.Dut
+	ProvisionAddress  *labapi.IpEndpoint
+	ContainerInstance interfaces.ContainerInterface
 }
 
 // ExtractDependencies extracts all the command dependencies from state keeper.
@@ -52,23 +51,16 @@ func (cmd *ProvisionServiceStartCmd) extractDepsFromHwTestStateKeeper(
 	ctx context.Context,
 	sk *data.HwTestStateKeeper) error {
 
-	if sk.CftTestRequest.GetPrimaryDut().GetProvisionState() == nil {
-		return fmt.Errorf("Cmd %q missing dependency: ProvisionState", cmd.GetCommandType())
+	cmd.ProvisionAddress = &labapi.IpEndpoint{}
+	if err := common.Inject(cmd.ProvisionAddress, "", sk.Injectables, "cros-provision"); err != nil {
+		return fmt.Errorf("Cmd %q missing dependency: ProvisionAddress, err: %s", cmd.GetCommandType(), err)
 	}
 
-	cmd.ProvisionState = sk.CftTestRequest.GetPrimaryDut().GetProvisionState()
-
-	if sk.DutTopology == nil || len(sk.DutTopology.GetDuts()) == 0 || sk.DutTopology.GetDuts()[0] == nil {
-		return fmt.Errorf("Cmd %q missing dependency: PrimaryDut", cmd.GetCommandType())
+	containerInstance, ok := sk.ContainerInstances["cros-provision"]
+	if !ok {
+		return fmt.Errorf("Cmd %q missing dependency: ContainerInstance", cmd.GetCommandType())
 	}
-
-	cmd.PrimaryDut = sk.DutTopology.GetDuts()[0]
-
-	if sk.DutServerAddress == nil {
-		return fmt.Errorf("Cmd %q missing dependency: DutServerAddress", cmd.GetCommandType())
-	}
-
-	cmd.DutServerAddress = sk.DutServerAddress
+	cmd.ContainerInstance = containerInstance
 
 	return nil
 }

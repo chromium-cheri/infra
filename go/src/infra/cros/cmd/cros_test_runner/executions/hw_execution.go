@@ -7,6 +7,7 @@ package executions
 import (
 	"bytes"
 	"compress/zlib"
+	"container/list"
 	"context"
 	"encoding/base64"
 	"fmt"
@@ -21,10 +22,13 @@ import (
 	"google.golang.org/protobuf/proto"
 
 	"infra/cros/cmd/common_lib/common"
+	"infra/cros/cmd/common_lib/interfaces"
 	"infra/cros/cmd/common_lib/tools/crostoolrunner"
 	"infra/cros/cmd/cros_test_runner/data"
 	"infra/cros/cmd/cros_test_runner/internal/configs"
 	"infra/cros/cmd/cros_test_runner/protos"
+
+	"go.chromium.org/chromiumos/config/go/test/api"
 )
 
 // TODO : Re-structure different execution flow properly later.
@@ -113,6 +117,29 @@ func executeHwTests(
 	executorCfg := configs.NewExecutorConfig(ctr, containerCfg)
 	cmdCfg := configs.NewCommandConfig(executorCfg)
 
+	containerQueue := list.New()
+	containerQueue.PushBack(&skylab_test_runner.ContainerRequest{
+		DynamicIdentifier: "cros-provision",
+		Container: &api.Template{
+			Container: &api.Template_CrosProvision{
+				CrosProvision: &api.CrosProvisionTemplate{
+					InputRequest: &api.CrosProvisionRequest{},
+				},
+			},
+		},
+		ContainerImageKey: "cros-provision",
+		DynamicDeps: []*skylab_test_runner.DynamicDep{
+			{
+				Key:   "crosProvision.inputRequest.dut",
+				Value: "dut_primary",
+			},
+			{
+				Key:   "crosProvision.inputRequest.dutServer",
+				Value: "cros-dut",
+			},
+		},
+	})
+
 	// Create state keeper
 	gcsurl := common.GetGcsUrl(gsRoot)
 	sk := &data.HwTestStateKeeper{
@@ -124,6 +151,10 @@ func executeHwTests(
 		GcsUrl:                gcsurl,
 		StainlessUrl:          common.GetStainlessUrl(gcsurl),
 		TesthausUrl:           common.GetTesthausUrl(gcsurl),
+		ContainerQueue:        containerQueue,
+		Injectables:           make(map[string]interface{}),
+		ContainerInstances:    make(map[string]interfaces.ContainerInterface),
+		ContainerImages:       containerImagesMap,
 	}
 
 	// Generate config

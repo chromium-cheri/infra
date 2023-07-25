@@ -21,9 +21,10 @@ type ProvisionInstallCmd struct {
 	*interfaces.SingleCmdByExecutor
 
 	// Deps
-	OsImagePath     *_go.StoragePath
-	PreventReboot   bool
-	InstallMetadata *anypb.Any
+	OsImagePath       *_go.StoragePath
+	PreventReboot     bool
+	InstallMetadata   *anypb.Any
+	ContainerInstance interfaces.ContainerInterface
 
 	// Updates
 	ProvisionResp *testapi.InstallResponse
@@ -92,6 +93,12 @@ func (cmd *ProvisionInstallCmd) extractDepsFromHwTestStateKeeper(
 	} else {
 		cmd.InstallMetadata = sk.InstallMetadata
 	}
+
+	containerInstance, ok := sk.ContainerInstances["cros-provision"]
+	if !ok {
+		return fmt.Errorf("Cmd %q missing dependency: ContainerInstance", cmd.GetCommandType())
+	}
+	cmd.ContainerInstance = containerInstance
 
 	return nil
 }

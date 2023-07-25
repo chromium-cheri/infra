@@ -11,6 +11,7 @@ import (
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 	"go.chromium.org/luci/common/errors"
 
+	"infra/cros/cmd/common_lib/common"
 	"infra/cros/cmd/common_lib/interfaces"
 	"infra/cros/cmd/cros_test_runner/data"
 )
@@ -102,6 +103,8 @@ func (cmd *DutServiceStartCmd) updateHwTestStateKeeper(
 	if cmd.DutServerAddress != nil {
 		sk.DutServerAddress = cmd.DutServerAddress
 	}
+
+	sk.Injectables["cros-dut"] = common.ProtoToInterfaceMap(sk.DutServerAddress)
 
 	return nil
 }

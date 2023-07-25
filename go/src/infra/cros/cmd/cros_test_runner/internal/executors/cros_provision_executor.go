@@ -24,14 +24,12 @@ import (
 type CrosProvisionExecutor struct {
 	*interfaces.AbstractExecutor
 
-	Container                  interfaces.ContainerInterface
 	CrosProvisionServiceClient testapi.GenericProvisionServiceClient
-	ServerAddress              string
 }
 
 func NewCrosProvisionExecutor(container interfaces.ContainerInterface) *CrosProvisionExecutor {
 	absExec := interfaces.NewAbstractExecutor(CrosProvisionExecutorType)
-	return &CrosProvisionExecutor{AbstractExecutor: absExec, Container: container}
+	return &CrosProvisionExecutor{AbstractExecutor: absExec}
 }
 
 func (ex *CrosProvisionExecutor) ExecuteCommand(
@@ -59,13 +57,9 @@ func (ex *CrosProvisionExecutor) provisionStartCommandExecution(
 	step, ctx := build.StartStep(ctx, "Provision service start")
 	defer func() { step.End(err) }()
 
-	provReq := &testapi.CrosProvisionRequest{
-		Dut:            cmd.PrimaryDut,
-		ProvisionState: cmd.ProvisionState,
-		DutServer:      cmd.DutServerAddress}
-
-	err = ex.Start(ctx, provReq)
-	logErr := common.WriteContainerLogToStepLog(ctx, ex.Container, step, "cros-provision log")
+	serverAddress := fmt.Sprintf("%s:%d", cmd.ProvisionAddress.GetAddress(), cmd.ProvisionAddress.GetPort())
+	err = ex.Start(ctx, serverAddress)
+	logErr := common.WriteContainerLogToStepLog(ctx, cmd.ContainerInstance, step, "cros-provision log")
 	if err != nil {
 		return errors.Annotate(err, "Start provision cmd err: ").Err()
 	}
@@ -90,7 +84,7 @@ func (ex *CrosProvisionExecutor) provisionInstallCommandExecution(
 		Metadata:      cmd.InstallMetadata}
 	common.WriteProtoToStepLog(ctx, step, req, "provision request")
 
-	logsLoc, err := ex.Container.GetLogsLocation()
+	logsLoc, err := cmd.ContainerInstance.GetLogsLocation()
 	if err != nil {
 		logging.Infof(ctx, "error during getting container log location: %s", err)
 		return err
@@ -124,21 +118,7 @@ func (ex *CrosProvisionExecutor) provisionInstallCommandExecution(
 // Start starts the cros-provision server.
 func (ex *CrosProvisionExecutor) Start(
 	ctx context.Context,
-	provisionInputReq *testapi.CrosProvisionRequest) error {
-
-	if provisionInputReq == nil {
-		return fmt.Errorf("Cannot start provision service with nil provision request.")
-	}
-
-	provisionTemplate := &testapi.CrosProvisionTemplate{InputRequest: provisionInputReq}
-	template := &api.Template{Container: &api.Template_CrosProvision{CrosProvision: provisionTemplate}}
-
-	// Process container.
-	serverAddress, err := ex.Container.ProcessContainer(ctx, template)
-	if err != nil {
-		return errors.Annotate(err, "error processing container: ").Err()
-	}
-	ex.ServerAddress = serverAddress
+	serverAddress string) error {
 
 	// Connect with the service.
 	conn, err := common.ConnectWithService(ctx, serverAddress)

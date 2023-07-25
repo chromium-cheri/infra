@@ -11,6 +11,7 @@ import (
 // All supported common command types.
 const (
 	// Ctr service related commands
+	ContainerStartCmdType       interfaces.CommandType = "ContainerStart"
 	CtrServiceStartAsyncCmdType interfaces.CommandType = "CtrServiceStartAsync"
 	CtrServiceStopCmdType       interfaces.CommandType = "CtrServiceStop"
 	GcloudAuthCmdType           interfaces.CommandType = "GcloudAuth"
