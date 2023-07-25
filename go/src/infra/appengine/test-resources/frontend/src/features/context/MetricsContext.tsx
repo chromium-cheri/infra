@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+import { useSearchParams } from 'react-router-dom';
 import { createContext, useContext, useEffect, useReducer, useState } from 'react';
 import {
   DirectoryNodeType,
@@ -12,6 +13,7 @@ import {
   SortType,
 } from '../../api/resources';
 import { formatDate } from '../../utils/formatUtils';
+import { ASCENDING, DATE, DIRECTORY_VIEW, FILTER, PAGE, PERIOD, ROWS_PER_PAGE, SORT_BY, SORT_INDEX, TIMELINE_VIEW } from '../resources/ResourcesSearchParams';
 import { ComponentContext } from '../components/ComponentContext';
 import { dataReducer, loadDirectoryMetrics, loadTestMetrics } from './LoadMetrics';
 
@@ -157,18 +159,28 @@ function snapToPeriod(date: Date) {
   ret.setDate(ret.getDate() - ret.getDay());
   return ret;
 }
+
+function initDateHelper(date: string | null) {
+  if (date === null) {
+    return new Date(Date.now() - 86400000);
+  }
+  return new Date(date);
+}
+
 export const MetricsContextProvider = (props : MetricsContextProviderProps) => {
+  const [search] = useSearchParams();
+  console.log(search);
   const { components } = useContext(ComponentContext);
-  const [page, setPage] = useState(props.page || 0);
-  const [rowsPerPage, setRowsPerPage] = useState(50);
-  const [filter, setFilter] = useState('');
-  const [date, setDate] = useState(props.date || snapToPeriod(new Date(Date.now() - 86400000)));
-  const [period, setPeriod] = useState(Period.WEEK);
-  const [sort, setSort] = useState(SortType.SORT_TOTAL_RUNTIME);
-  const [ascending, setAscending] = useState(false);
-  const [sortIndex, setSortIndex] = useState(props.sortIndex || 0);
-  const [timelineView, setTimelineView] = useState(props.timelineView || false);
-  const [directoryView, setDirectoryView] = useState(false);
+  const [page, setPage] = useState(props.page || search.has(PAGE) ? Number(search.get(PAGE)) : null || 0);
+  const [rowsPerPage, setRowsPerPage] = useState(search.has(ROWS_PER_PAGE) ? Number(search.get(ROWS_PER_PAGE)) : null || 50);
+  const [filter, setFilter] = useState(search.get(FILTER) || '');
+  const [date, setDate] = useState(props.date || snapToPeriod(initDateHelper(search.get(DATE))));
+  const [period, setPeriod] = useState(search.has(PERIOD) ? Number(search.get(PERIOD)) as Period : null || Period.WEEK);
+  const [sort, setSort] = useState(search.has(SORT_BY) ? Number(search.get(SORT_BY)) as SortType : null || SortType.SORT_TOTAL_RUNTIME);
+  const [ascending, setAscending] = useState(search.has(ASCENDING) ? search.get(ASCENDING) === 'true' : null || false);
+  const [sortIndex, setSortIndex] = useState(props.sortIndex || search.has(SORT_INDEX) ? Number(search.get(SORT_INDEX)) : null || 0);
+  const [timelineView, setTimelineView] = useState(props.timelineView || search.has(TIMELINE_VIEW) ? search.get(TIMELINE_VIEW) === 'true' : null || false);
+  const [directoryView, setDirectoryView] = useState(search.has(DIRECTORY_VIEW) ? search.get(DIRECTORY_VIEW) === 'true' : null || false);
 
   const params: Params = { page, rowsPerPage, filter, date, period, sort, ascending, sortIndex, timelineView, directoryView };
 
@@ -341,3 +353,5 @@ export const MetricsContextProvider = (props : MetricsContextProviderProps) => {
 };
 
 export default MetricsContext;
+
+
