@@ -140,6 +140,30 @@
       },
       "revId": "1095141eb46cf74316adc6f1d76a6d585d8d2ee9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3607263f_65704fcb",
+        "filename": "go/src/infra/build/siso/ui/ui_internal_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-07-25T07:59:45Z",
+      "side": 1,
+      "message": "I think arbitrary test data would be fine? e.g.\n\nmsg: \"pre: 0 local:\\033[41m653\"\nwidth: 18",
+      "parentUuid": "58aa3b9a_411d5feb",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 4
+      },
+      "revId": "1095141eb46cf74316adc6f1d76a6d585d8d2ee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
