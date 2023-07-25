@@ -188,6 +188,30 @@
       },
       "revId": "1095141eb46cf74316adc6f1d76a6d585d8d2ee9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b59d8542_ad3a25c9",
+        "filename": "go/src/infra/build/siso/ui/ui_internal_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-07-25T08:15:22Z",
+      "side": 1,
+      "message": "Ah, miscount. Then, `pre: 0 local:\\033[41m653\\033[0m remote:\\033[41m12345\\033[0m`?\n\nI\u0027m looking for any arbitrary string where the tested code if implemented naively will fail because it attempts to break an escape sequence.",
+      "parentUuid": "2d2e911a_6d45354d",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 4
+      },
+      "revId": "1095141eb46cf74316adc6f1d76a6d585d8d2ee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
