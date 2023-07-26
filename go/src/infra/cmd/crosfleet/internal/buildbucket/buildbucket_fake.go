@@ -52,7 +52,7 @@ type FakeBuildClient struct {
 // comment in crrev.com/c/4133287. (If it's nil the library will instantiate an
 // actual client).
 
-func (f FakeBuildClient) GetBuild(context.Context, *buildbucketpb.GetBuildRequest, ...grpc.CallOption) (*buildbucketpb.Build, error) {
+func (f *FakeBuildClient) GetBuild(context.Context, *buildbucketpb.GetBuildRequest, ...grpc.CallOption) (*buildbucketpb.Build, error) {
 	// Not yet implemented.
 	return nil, fmt.Errorf("GetBuild not yet implemented")
 }
@@ -62,7 +62,7 @@ func requestSummary(in *buildbucketpb.ScheduleBuildRequest) string {
 		in.Builder, in.GetTags(), in.GetProperties().AsMap())
 }
 
-func (f FakeBuildClient) ScheduleBuild(ctx context.Context, in *buildbucketpb.ScheduleBuildRequest, opts ...grpc.CallOption) (*buildbucketpb.Build, error) {
+func (f *FakeBuildClient) ScheduleBuild(ctx context.Context, in *buildbucketpb.ScheduleBuildRequest, opts ...grpc.CallOption) (*buildbucketpb.Build, error) {
 	matchedExpectation := false
 	for i, expected := range f.ExpectedSchedule {
 		if expected.matches(in) {
@@ -82,12 +82,12 @@ func (f FakeBuildClient) ScheduleBuild(ctx context.Context, in *buildbucketpb.Sc
 	}, nil
 }
 
-func (f FakeBuildClient) SearchBuilds(ctx context.Context, in *buildbucketpb.SearchBuildsRequest, opts ...grpc.CallOption) (*buildbucketpb.SearchBuildsResponse, error) {
+func (f *FakeBuildClient) SearchBuilds(ctx context.Context, in *buildbucketpb.SearchBuildsRequest, opts ...grpc.CallOption) (*buildbucketpb.SearchBuildsResponse, error) {
 	// Not yet implemented.
 	return nil, fmt.Errorf("SearchBuilds not yet implemented")
 }
 
-func (f FakeBuildClient) CancelBuild(ctx context.Context, in *buildbucketpb.CancelBuildRequest, opts ...grpc.CallOption) (*buildbucketpb.Build, error) {
+func (f *FakeBuildClient) CancelBuild(ctx context.Context, in *buildbucketpb.CancelBuildRequest, opts ...grpc.CallOption) (*buildbucketpb.Build, error) {
 	// Not yet implemented.
 	return nil, fmt.Errorf("CancelBuild not yet implemented")
 }
@@ -116,7 +116,7 @@ type FakeClient struct {
 }
 
 func (c *FakeClient) GetBuildsClient() BuildsClient {
-	return c.Client
+	return &c.Client
 }
 
 func (c *FakeClient) GetBuilderID() *buildbucketpb.BuilderID {
