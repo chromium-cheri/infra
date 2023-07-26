@@ -33,6 +33,24 @@
       "message": "What other testing is possible here before we go live?",
       "revId": "e6937b1f93b9c69f5fcf9a226421d0b4e6ab14b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a85a4aa7_abbf12d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-07-26T11:56:31Z",
+      "side": 1,
+      "message": "I\u0027ve tested with ./upload_debug_symbols upload -gs-path gs://chromeos-image-archive/brya-release/R117-15540.0.0/debug_breakpad.tar.xz -dry-run\u003dtrue.\n\nI can add unittest to cover generateKernelConfigs and unpackKernelTarball but they are very similar to TestGenerateConfigs and TestUnpackTarball but return a single path to kernel symbol file. Should we add unit test for these 2 functions?",
+      "parentUuid": "9969a61a_ceb657e6",
+      "revId": "e6937b1f93b9c69f5fcf9a226421d0b4e6ab14b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
