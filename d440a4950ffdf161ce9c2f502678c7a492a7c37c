@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "475a5414_91f9137d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-07-26T21:21:32Z",
+      "side": 1,
+      "message": "approving but echoing Prasad\u0027s point for partners we will need to\n- adjust shivas to send repair tasks to the partner repair builder, then make additional changes to this code to use shivas\u0027s new feature\n- adjust our LUCI config code to create the partner repair builders",
+      "revId": "d440a4950ffdf161ce9c2f502678c7a492a7c37c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
