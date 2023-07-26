@@ -22,6 +22,30 @@
       },
       "revId": "82711c33d11754c0c0d35232ac901b3a2bc85b68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7781c22_ab516359",
+        "filename": "go/src/infra/cros/cmd/version_bumper/version_bumper_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-07-26T21:32:55Z",
+      "side": 1,
+      "message": "I was too late to stop the merge 😞.\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/4722966",
+      "parentUuid": "a600aeb7_3400dd92",
+      "range": {
+        "startLine": 77,
+        "startChar": 26,
+        "endLine": 77,
+        "endChar": 43
+      },
+      "revId": "82711c33d11754c0c0d35232ac901b3a2bc85b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
