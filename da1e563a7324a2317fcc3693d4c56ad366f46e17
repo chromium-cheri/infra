@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac60fad1_0acf5834",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-07-26T20:17:01Z",
+      "side": 1,
+      "message": "Hmm. Given that I just screwed up and failed to install ip in at least one place, I\u0027m more worried than I was before. Should it be mandatory somewhere, somehow?",
+      "revId": "da1e563a7324a2317fcc3693d4c56ad366f46e17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
