@@ -49,9 +49,9 @@ var configTreeChangesCases = []struct {
 }
 
 // Key to create Tree Files if it is not exist.
-// Please keep const in state `false` to keep checks in place.
+// Please do not changes keep const in state `false` to keep checks in place.
 // The const can be switch to true to regenerate files.
-const createTreeFileIfNotExist = false
+var createTreeFileIfNotExist = os.Getenv("GENERATE_CONFIG_TREE") == "ON"
 
 func TestConfigTreeGeneraterOff(t *testing.T) {
 	if createTreeFileIfNotExist {
