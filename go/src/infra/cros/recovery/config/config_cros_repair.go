@@ -137,6 +137,7 @@ func crosRepairActions() map[string]*Action {
 			},
 			RecoveryActions: []string{
 				"Cold reset by servo and wait for SSH",
+				"GSC reset by servo and wait for SSH",
 				"Reset servo_v4.1 ethernet and wait for SSH",
 				"Power cycle DUT by RPM and wait",
 				"Trigger kernel panic to reset the whole board and try ssh to DUT",
@@ -2505,6 +2506,22 @@ func crosRepairActions() map[string]*Action {
 			ExecName:   "sample_pass",
 			RunControl: RunControl_ALWAYS_RUN,
 		},
+		"GSC reset by servo and wait for SSH": {
+			Docs: []string{
+				"This repair action call power_state:gsc_reset by servo.",
+				"The action is applicable only for setups with c2d2",
+			},
+			Conditions: []string{
+				"Is servod running",
+				"is_servo_c2d2",
+			},
+			Dependencies: []string{
+				"GSC reset DUT by servo",
+				"Wait to be SSHable (normal boot)",
+			},
+			ExecName:   "sample_pass",
+			RunControl: RunControl_ALWAYS_RUN,
+		},
 		"Cold reset DUT by servo": {
 			Docs: []string{
 				"Cold reset device by servo and do not wait.",
@@ -2516,6 +2533,21 @@ func crosRepairActions() map[string]*Action {
 			ExecExtraArgs: []string{
 				"command:power_state",
 				"string_value:reset",
+				"timeout:30",
+			},
+			RunControl: RunControl_ALWAYS_RUN,
+		},
+		"GSC reset DUT by servo": {
+			Docs: []string{
+				"GSC  reset device by servo and do not wait.",
+			},
+			Dependencies: []string{
+				"Is servod running",
+			},
+			ExecName: "servo_set",
+			ExecExtraArgs: []string{
+				"command:power_state",
+				"string_value:gsc_reset",
 				"timeout:30",
 			},
 			RunControl: RunControl_ALWAYS_RUN,
