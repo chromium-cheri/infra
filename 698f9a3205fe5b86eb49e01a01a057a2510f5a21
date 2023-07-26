@@ -1,0 +1,51 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "412b86c9_dc1d3da8",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_executors/container_executor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-07-26T19:18:22Z",
+      "side": 1,
+      "message": "\u003e unreachable: unreachable code\n\nPlease fix.",
+      "parentUuid": "f004aa0d_6615fdf6",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 0
+      },
+      "revId": "698f9a3205fe5b86eb49e01a01a057a2510f5a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a64fc2a8_d8b0deeb",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_executors/container_executor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-07-26T19:18:22Z",
+      "side": 1,
+      "message": "Can we abstract it away? ctpv2 won\u0027t have this proto",
+      "range": {
+        "startLine": 88,
+        "startChar": 27,
+        "endLine": 88,
+        "endChar": 52
+      },
+      "revId": "698f9a3205fe5b86eb49e01a01a057a2510f5a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
