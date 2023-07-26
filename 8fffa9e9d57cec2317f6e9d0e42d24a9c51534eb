@@ -16,6 +16,24 @@
       "message": "Recommend updating this at 4am, 12pm, and 8pm.\n\nEvery 6 hours synchronized would work as well (6am, 12pm, 6pm, midnight)",
       "revId": "8fffa9e9d57cec2317f6e9d0e42d24a9c51534eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b48b979_f53475bf",
+        "filename": "go/src/infra/appengine/test-resources/cron.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-07-26T20:38:14Z",
+      "side": 1,
+      "message": "I think every 6 hours is preferable to help account for different timezones and the consistent timing might help if we need to debug",
+      "parentUuid": "8f72aca5_49b30d2c",
+      "revId": "8fffa9e9d57cec2317f6e9d0e42d24a9c51534eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
