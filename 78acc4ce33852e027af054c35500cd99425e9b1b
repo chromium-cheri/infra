@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6ebe390_4b73a207",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2511,
+      "author": {
+        "id": 1136059
+      },
+      "writtenOn": "2023-07-26T22:00:37Z",
+      "side": 1,
+      "message": "gsc_reset:on sleep:1 gsc_reset:off",
+      "range": {
+        "startLine": 2511,
+        "startChar": 29,
+        "endLine": 2511,
+        "endChar": 50
+      },
+      "revId": "78acc4ce33852e027af054c35500cd99425e9b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee6eeae9_62ddb041",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2519,
+      "author": {
+        "id": 1136059
+      },
+      "writtenOn": "2023-07-26T22:00:37Z",
+      "side": 1,
+      "message": "Assert GSC_RST_L",
+      "range": {
+        "startLine": 2519,
+        "startChar": 5,
+        "endLine": 2519,
+        "endChar": 32
+      },
+      "revId": "78acc4ce33852e027af054c35500cd99425e9b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4486d607_08087e62",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2521,
+      "author": {
+        "id": 1136059
+      },
+      "writtenOn": "2023-07-26T22:00:37Z",
+      "side": 1,
+      "message": "Deassert GSC_RST_L",
+      "range": {
+        "startLine": 2521,
+        "startChar": 5,
+        "endLine": 2521,
+        "endChar": 30
+      },
+      "revId": "78acc4ce33852e027af054c35500cd99425e9b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "440f0cdd_e4a88ee0",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2542,
+      "author": {
+        "id": 1136059
+      },
+      "writtenOn": "2023-07-26T22:00:37Z",
+      "side": 1,
+      "message": "Assert GSC_RST_L",
+      "range": {
+        "startLine": 2542,
+        "startChar": 3,
+        "endLine": 2542,
+        "endChar": 30
+      },
+      "revId": "78acc4ce33852e027af054c35500cd99425e9b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ec92800_6fec1ce3",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2558,
+      "author": {
+        "id": 1136059
+      },
+      "writtenOn": "2023-07-26T22:00:37Z",
+      "side": 1,
+      "message": "Deassert GSC_RST_L",
+      "range": {
+        "startLine": 2558,
+        "startChar": 3,
+        "endLine": 2558,
+        "endChar": 29
+      },
+      "revId": "78acc4ce33852e027af054c35500cd99425e9b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a90cd429_0999baca",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2560,
+      "author": {
+        "id": 1136059
+      },
+      "writtenOn": "2023-07-26T22:00:37Z",
+      "side": 1,
+      "message": "Release GSC from reset",
+      "range": {
+        "startLine": 2560,
+        "startChar": 5,
+        "endLine": 2560,
+        "endChar": 47
+      },
+      "revId": "78acc4ce33852e027af054c35500cd99425e9b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13dd6a33_9bb1cfe6",
+        "filename": "go/src/infra/cros/recovery/config_tries/cros_repair.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 12875,
+      "author": {
+        "id": 1136059
+      },
+      "writtenOn": "2023-07-26T22:00:37Z",
+      "side": 1,
+      "message": "gsc_reset:on gsc_reset:off",
+      "range": {
+        "startLine": 12875,
+        "startChar": 41,
+        "endLine": 12875,
+        "endChar": 62
+      },
+      "revId": "78acc4ce33852e027af054c35500cd99425e9b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73adb80b_d495ef48",
+        "filename": "go/src/infra/cros/recovery/config_tries/cros_repair.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 12918,
+      "author": {
+        "id": 1136059
+      },
+      "writtenOn": "2023-07-26T22:00:37Z",
+      "side": 1,
+      "message": "Assert GSC_RST_L",
+      "range": {
+        "startLine": 12918,
+        "startChar": 27,
+        "endLine": 12918,
+        "endChar": 54
+      },
+      "revId": "78acc4ce33852e027af054c35500cd99425e9b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "205f572f_69d72f34",
+        "filename": "go/src/infra/cros/recovery/config_tries/cros_repair.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 12958,
+      "author": {
+        "id": 1136059
+      },
+      "writtenOn": "2023-07-26T22:00:37Z",
+      "side": 1,
+      "message": "This would map to Assert GSC_RST_L.",
+      "range": {
+        "startLine": 12957,
+        "startChar": 21,
+        "endLine": 12958,
+        "endChar": 36
+      },
+      "revId": "78acc4ce33852e027af054c35500cd99425e9b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d78b418_6c814cdf",
+        "filename": "go/src/infra/cros/recovery/config_tries/cros_repair.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 12974,
+      "author": {
+        "id": 1136059
+      },
+      "writtenOn": "2023-07-26T22:00:37Z",
+      "side": 1,
+      "message": "Deassert GSC_RST_L",
+      "range": {
+        "startLine": 12974,
+        "startChar": 28,
+        "endLine": 12974,
+        "endChar": 53
+      },
+      "revId": "78acc4ce33852e027af054c35500cd99425e9b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "609f9ed3_89675657",
+        "filename": "go/src/infra/cros/recovery/config_tries/cros_repair.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 13014,
+      "author": {
+        "id": 1136059
+      },
+      "writtenOn": "2023-07-26T22:00:37Z",
+      "side": 1,
+      "message": "This deasserts GSC_RST_L",
+      "range": {
+        "startLine": 13013,
+        "startChar": 15,
+        "endLine": 13014,
+        "endChar": 38
+      },
+      "revId": "78acc4ce33852e027af054c35500cd99425e9b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
