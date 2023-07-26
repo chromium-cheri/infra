@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c26529f7_df3221cb",
+        "filename": "go/src/infra/cros/recovery/recovery_configs_unix_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-07-26T23:04:42Z",
+      "side": 1,
+      "message": "CreateTreeFileIfNotExist controls whether we create tree files.\nWhen set to true, tree files are created in their appropriate location if\nno such tree files already exist.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 55
+      },
+      "revId": "fdd3b6601bee884641c681d5d3be8804c65e6f7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56d83400_3b381902",
+        "filename": "go/src/infra/cros/recovery/recovery_configs_unix_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-07-26T23:04:42Z",
+      "side": 1,
+      "message": "Please rename this variable to something like `LABPACK_GENERATE_CONFIG_TREE` or similar. We share the environment variable namespace with every other program.",
+      "range": {
+        "startLine": 54,
+        "startChar": 42,
+        "endLine": 54,
+        "endChar": 62
+      },
+      "revId": "fdd3b6601bee884641c681d5d3be8804c65e6f7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
