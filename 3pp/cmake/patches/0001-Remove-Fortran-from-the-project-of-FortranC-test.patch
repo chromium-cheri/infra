@@ -15,7 +15,7 @@ index 83c27296a2..b911a4048c 100644
 --- a/Tests/FortranC/CMakeLists.txt
 +++ b/Tests/FortranC/CMakeLists.txt
 @@ -1,5 +1,5 @@
- cmake_minimum_required(VERSION 2.8.12)
+ cmake_minimum_required(VERSION 3.5)
 -project(FortranC C Fortran)
 +project(FortranC C)
  
