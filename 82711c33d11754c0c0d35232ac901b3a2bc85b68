@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a600aeb7_3400dd92",
+        "filename": "go/src/infra/cros/cmd/version_bumper/version_bumper_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-07-26T21:17:29Z",
+      "side": 1,
+      "message": "there\u0027s t.Skip for this https://pkg.go.dev/testing#hdr-Skipping",
+      "range": {
+        "startLine": 77,
+        "startChar": 26,
+        "endLine": 77,
+        "endChar": 43
+      },
+      "revId": "82711c33d11754c0c0d35232ac901b3a2bc85b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
