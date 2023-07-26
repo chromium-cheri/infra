@@ -22,6 +22,30 @@
       },
       "revId": "ef28df7b0b87f5ead41eb0fd4ed3c4d554a4ba0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11f22921_bda5a6f5",
+        "filename": "go/src/infra/cros/cmd/gerrit_related_changes/gerrit_related_changes.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2023-07-26T22:01:44Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "3e4b7f5d_e5c54eea",
+      "range": {
+        "startLine": 133,
+        "startChar": 125,
+        "endLine": 133,
+        "endChar": 126
+      },
+      "revId": "ef28df7b0b87f5ead41eb0fd4ed3c4d554a4ba0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
