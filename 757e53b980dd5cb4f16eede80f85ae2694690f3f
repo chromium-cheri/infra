@@ -1,0 +1,163 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e81c490_6641b9a2",
+        "filename": "go/src/infra/cmd/firestore_cli/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-26T17:16:16Z",
+      "side": 1,
+      "message": "You can do \n\n// Firestore_cli ...\n\nfor main packages 😊",
+      "revId": "757e53b980dd5cb4f16eede80f85ae2694690f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "628873ca_dd044f16",
+        "filename": "go/src/infra/cmd/firestore_cli/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-26T17:16:16Z",
+      "side": 1,
+      "message": "does this mimic some existing CLI? (looks like gcloud CLI does not have affordances for this level of database interaction :/)\n\nI would at least note here which options are required.",
+      "revId": "757e53b980dd5cb4f16eede80f85ae2694690f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72ab43af_d51b9494",
+        "filename": "go/src/infra/cmd/firestore_cli/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-26T17:16:16Z",
+      "side": 1,
+      "message": "I would consider using https://pkg.go.dev/go.chromium.org/luci@v0.0.0-20230726053005-10be3b87b855/common/cli for this, and structuring this tool something like:\n\n    firestore [common flags] get [-to /file] \u003cdocument-id\u003e\n    firestore [common flags] del \u003cdocument-id\u003e\n    firestore [common flags] put -from /file \u003cdocument-id\u003e\n\n    common flags:\n      -collection \u003cfirestore collection ID\u003e (required)\n    \nYou can find examples of this library in a bunch of places... probably we should replace it (cli) with something more modern. I\u0027ll look at doing that after I finish replacing goconvey.\n\nIf it\u0027s easier, you can put the common flags after the verb.",
+      "revId": "757e53b980dd5cb4f16eede80f85ae2694690f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "764d3bb0_161682c1",
+        "filename": "go/src/infra/cmd/firestore_cli/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-26T17:16:16Z",
+      "side": 1,
+      "message": "I think this needs to document in the help output what the format of this file is... I\u0027m guessing JSON?",
+      "revId": "757e53b980dd5cb4f16eede80f85ae2694690f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27fa484f_1affe877",
+        "filename": "go/src/infra/cmd/firestore_cli/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-26T17:16:16Z",
+      "side": 1,
+      "message": "similarly; should mention output format",
+      "revId": "757e53b980dd5cb4f16eede80f85ae2694690f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29bc3aa7_479b1a28",
+        "filename": "go/src/infra/cmd/firestore_cli/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-26T17:16:16Z",
+      "side": 1,
+      "message": "new is a golang keyword; consider newClient instead",
+      "revId": "757e53b980dd5cb4f16eede80f85ae2694690f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f1be66f_3b02550e",
+        "filename": "go/src/infra/cmd/firestore_cli/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-26T17:16:16Z",
+      "side": 1,
+      "message": "Can you supply some CLI usage instructions here?",
+      "revId": "757e53b980dd5cb4f16eede80f85ae2694690f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "430001bd_d1031a57",
+        "filename": "go/src/infra/cmd/firestore_cli/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-26T17:16:16Z",
+      "side": 1,
+      "message": "this should set up the logger with https://pkg.go.dev/go.chromium.org/luci@v0.0.0-20230726053005-10be3b87b855/common/logging/gologger: `ctx \u003d gologger.StdConfig.Use(ctx)`",
+      "revId": "757e53b980dd5cb4f16eede80f85ae2694690f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7122709_e2c05dd1",
+        "filename": "go/src/infra/cmd/firestore_cli/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-26T17:16:16Z",
+      "side": 1,
+      "message": "tabs!? lol\n\nI would actually recommend avoiding tabs though; they are rendered differently depending on their display context (e.g. if a caller needs to indent this and adds spaces before each line.... oops)",
+      "range": {
+        "startLine": 137,
+        "startChar": 42,
+        "endLine": 137,
+        "endChar": 43
+      },
+      "revId": "757e53b980dd5cb4f16eede80f85ae2694690f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
