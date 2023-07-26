@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d0f2f42_71d2f398",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-07-26T05:27:47Z",
+      "side": 1,
+      "message": "(FYI: we need to land the fix for cmake first: https://chromium-review.googlesource.com/c/infra/infra/+/4719825)",
+      "revId": "b888070943720acf3cd524678f8c12f0f8749116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
