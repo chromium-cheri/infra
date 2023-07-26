@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f72aca5_49b30d2c",
+        "filename": "go/src/infra/appengine/test-resources/cron.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-26T18:52:08Z",
+      "side": 1,
+      "message": "Recommend updating this at 4am, 12pm, and 8pm.\n\nEvery 6 hours synchronized would work as well (6am, 12pm, 6pm, midnight)",
+      "revId": "8fffa9e9d57cec2317f6e9d0e42d24a9c51534eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
