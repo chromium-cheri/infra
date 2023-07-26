@@ -22,6 +22,30 @@
       },
       "revId": "20cebb8832b753de9db1632614a1ed90bce8a9c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d80f752_2d6ae12a",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-26T01:06:55Z",
+      "side": 1,
+      "message": "i will merge now but we can replace with env. please cut a bug with name. i will quickly apply it.",
+      "parentUuid": "2cde378f_0bd7496d",
+      "range": {
+        "startLine": 55,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 14
+      },
+      "revId": "20cebb8832b753de9db1632614a1ed90bce8a9c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
