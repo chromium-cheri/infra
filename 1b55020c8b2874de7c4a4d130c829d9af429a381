@@ -22,6 +22,30 @@
       },
       "revId": "1b55020c8b2874de7c4a4d130c829d9af429a381",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9e31e54_5c9abe7d",
+        "filename": "go/src/infra/cmd/crosfleet/internal/buildbucket/buildbucket_fake.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-26T23:11:09Z",
+      "side": 0,
+      "message": "I think the problem is that `f.ExpectedSchedule` is effectively immutable; yeah this may have a side effect on the underlying array, but the result of this is unused. This would be the same as \n\n`append(f.ExpectedSchedule[:i], f.ExpectedSchedule[i:]...)` on it\u0027s own line would be equivalent (though... very weird).\n\nIf the `break` below was not there, I think staticcheck wouldn\u0027t complain because within the context of this function the assignment would be saved (but not to the original struct, just a copy of it).",
+      "parentUuid": "ae0391a4_6baf73f2",
+      "range": {
+        "startLine": 71,
+        "startChar": 3,
+        "endLine": 71,
+        "endChar": 81
+      },
+      "revId": "1b55020c8b2874de7c4a4d130c829d9af429a381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
