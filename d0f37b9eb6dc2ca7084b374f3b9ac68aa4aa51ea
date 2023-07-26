@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea3e4cdb_ea69fed4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2023-07-26T17:24:59Z",
+      "side": 1,
+      "message": "Test was for patchset 1, it passed the logical requirements but has a small UI hiccup in recipes. Patchset 2 included the 1 line fix to make the UI in recipes display properly. No LED test needed to verify.",
+      "revId": "d0f37b9eb6dc2ca7084b374f3b9ac68aa4aa51ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
