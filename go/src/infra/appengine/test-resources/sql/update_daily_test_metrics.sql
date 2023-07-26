@@ -8,7 +8,7 @@ USING (
     ANY_VALUE(t.test_name) AS test_name,
     t.repo,
     ANY_VALUE(t.file_name) AS file_name,
-    t.component,
+    IFNULL(t.component, 'Unknown') AS component,
 
     -- variant level info
     t.builder,
