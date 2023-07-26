@@ -16,6 +16,16 @@
           "docs": [
             "Verify if setup data has any data related to servo-host which mean servo is present in setup."
           ],
+          "dependencies": [
+            {
+              "name": "Set state:WRONG_CONFIG",
+              "exec_name": "servo_set_servo_state",
+              "exec_args": [
+                "state:WRONG_CONFIG"
+              ],
+              "run_control": "ALWAYS_RUN"
+            }
+          ],
           "exec_name": "dut_servo_host_present",
           "run_control": "RUN_ONCE"
         },
@@ -12842,6 +12852,167 @@
                     "command:power_state",
                     "string_value:reset",
                     "timeout:30"
+                  ],
+                  "run_control": "ALWAYS_RUN"
+                },
+                {
+                  "name": "Wait to be SSHable (normal boot)",
+                  "docs": [
+                    "Try to wait device to be sshable after the device being rebooted.",
+                    "Waiting time 150 seconds."
+                  ],
+                  "exec_name": "cros_ssh",
+                  "timeout": "2m30s",
+                  "run_control": "ALWAYS_RUN"
+                }
+              ],
+              "exec_name": "sample_pass",
+              "run_control": "ALWAYS_RUN"
+            },
+            {
+              "name": "Pulse GSC_RST_L with servo and wait for SSH",
+              "docs": [
+                "This repair action call `gsc_reset:on sleep:1 gsc_reset:off` by servo.",
+                "The action is applicable only for setups with c2d2"
+              ],
+              "conditions": [
+                {
+                  "name": "Is servod running",
+                  "docs": [
+                    "Verify that servo host specified in setup and servod is running."
+                  ],
+                  "dependencies": [
+                    {
+                      "name": "Setup has servo info",
+                      "exec_name": "dut_servo_host_present",
+                      "run_control": "RERUN_AFTER_RECOVERY"
+                    },
+                    {
+                      "name": "Verify servod is responsive",
+                      "conditions": [
+                        {
+                          "name": "Setup has servo info",
+                          "exec_name": "dut_servo_host_present",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "exec_name": "servod_echo",
+                      "exec_args": [
+                        "ssh_check:false"
+                      ],
+                      "timeout": "10s",
+                      "run_control": "ALWAYS_RUN"
+                    }
+                  ],
+                  "exec_name": "sample_pass",
+                  "run_control": "RERUN_AFTER_RECOVERY"
+                },
+                {
+                  "name": "is_servo_c2d2",
+                  "exec_name": "is_servo_c2d2",
+                  "run_control": "RERUN_AFTER_RECOVERY"
+                }
+              ],
+              "dependencies": [
+                {
+                  "name": "Assert GSC_RST_L by servo",
+                  "docs": [
+                    "Assert GSC_RST_L by servo and do not wait."
+                  ],
+                  "dependencies": [
+                    {
+                      "name": "Is servod running",
+                      "docs": [
+                        "Verify that servo host specified in setup and servod is running."
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Setup has servo info",
+                          "exec_name": "dut_servo_host_present",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        },
+                        {
+                          "name": "Verify servod is responsive",
+                          "conditions": [
+                            {
+                              "name": "Setup has servo info",
+                              "exec_name": "dut_servo_host_present",
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            }
+                          ],
+                          "exec_name": "servod_echo",
+                          "exec_args": [
+                            "ssh_check:false"
+                          ],
+                          "timeout": "10s",
+                          "run_control": "ALWAYS_RUN"
+                        }
+                      ],
+                      "exec_name": "sample_pass",
+                      "run_control": "RERUN_AFTER_RECOVERY"
+                    }
+                  ],
+                  "exec_name": "servo_set",
+                  "exec_args": [
+                    "command:gsc_reset",
+                    "string_value:on",
+                    "timeout:30"
+                  ],
+                  "run_control": "ALWAYS_RUN"
+                },
+                {
+                  "name": "Sleep 1 seconds",
+                  "exec_name": "sample_sleep",
+                  "exec_args": [
+                    "sleep:1"
+                  ],
+                  "timeout": "2s",
+                  "allow_fail_after_recovery": true,
+                  "run_control": "ALWAYS_RUN"
+                },
+                {
+                  "name": "Deassert GSC_RST_L by servo",
+                  "docs": [
+                    "Release GSC from reset."
+                  ],
+                  "dependencies": [
+                    {
+                      "name": "Is servod running",
+                      "docs": [
+                        "Verify that servo host specified in setup and servod is running."
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Setup has servo info",
+                          "exec_name": "dut_servo_host_present",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        },
+                        {
+                          "name": "Verify servod is responsive",
+                          "conditions": [
+                            {
+                              "name": "Setup has servo info",
+                              "exec_name": "dut_servo_host_present",
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            }
+                          ],
+                          "exec_name": "servod_echo",
+                          "exec_args": [
+                            "ssh_check:false"
+                          ],
+                          "timeout": "10s",
+                          "run_control": "ALWAYS_RUN"
+                        }
+                      ],
+                      "exec_name": "sample_pass",
+                      "run_control": "RERUN_AFTER_RECOVERY"
+                    }
+                  ],
+                  "exec_name": "servo_set",
+                  "exec_args": [
+                    "command:gsc_reset",
+                    "string_value:off",
+                    "timeout:1"
                   ],
                   "run_control": "ALWAYS_RUN"
                 },
