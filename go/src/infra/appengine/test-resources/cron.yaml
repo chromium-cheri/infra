@@ -1,5 +1,0 @@
-cron:
-- description: "Update daily summary job"
-  url: /internal/cron/update-daily-summary
-  schedule: every 8 hours synchronized
-  timezone: America/Los_Angeles
