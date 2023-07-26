@@ -6,7 +6,7 @@
 // versions:
 // 	protoc-gen-go v1.31.0
 // 	protoc        v3.21.7
-// source: infra/appengine/test-resources/api/service.proto
+// source: infra/appengine/chrome-test-health/api/service.proto
 
 package api
 
@@ -1947,5 +1947,5 @@ var _Stats_serviceDesc = grpc.ServiceDesc{
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
-	Metadata: "infra/appengine/test-resources/api/service.proto",
+	Metadata: "infra/appengine/chrome-test-health/api/service.proto",
 }
