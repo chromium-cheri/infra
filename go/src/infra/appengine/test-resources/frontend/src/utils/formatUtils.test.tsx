@@ -28,8 +28,7 @@ test.each([
 
 // Test formatDate
 test.each([
-  // 2023-01-01 creates a date at GMT, whereas a timestamp is in current TZ
-  ['2023-01-01T00:00:00', '2023-01-01'],
+  ['2023-01-01', '2023-01-01'],
 ])('.formatDate(%p, %p)', (date, expected) => {
   expect(formatDate(new Date(date))).toBe(expected);
 });
