@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e4b7f5d_e5c54eea",
+        "filename": "go/src/infra/cros/cmd/gerrit_related_changes/gerrit_related_changes.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-07-26T21:58:02Z",
+      "side": 1,
+      "message": "extra whitespace?",
+      "range": {
+        "startLine": 133,
+        "startChar": 125,
+        "endLine": 133,
+        "endChar": 126
+      },
+      "revId": "ef28df7b0b87f5ead41eb0fd4ed3c4d554a4ba0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
