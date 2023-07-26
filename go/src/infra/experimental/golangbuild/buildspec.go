@@ -335,7 +335,7 @@ func (b *buildSpec) wrapTestCmd(cmd *exec.Cmd) *exec.Cmd {
 		// Disable external network access for the test command.
 		// Permit internal loopback access.
 		cmd.Args = []string{
-			"unshare", "--net", "--map-current-user", "--",
+			"unshare", "--net", "-c", "--",
 			"sh", "-c", "ip link set dev lo up && " + strings.Join(cmd.Args, " "),
 		}
 	} else if b.noNetworkCapable && !b.inputs.LongTest && b.experiment("golang.no_network_in_short_test_mode") {
