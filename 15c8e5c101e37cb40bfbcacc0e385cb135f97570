@@ -16,6 +16,24 @@
       "message": "Oh, it\u0027s worse than I thought and older versions may not have the -c flag at all, not just its longer name.",
       "revId": "15c8e5c101e37cb40bfbcacc0e385cb135f97570",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b010087_e2ae7ffb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-07-27T16:36:40Z",
+      "side": 1,
+      "message": "Yeah, I was going to say, it\u0027s quite surprising if only the short form exists.\n\nIt\u0027s possible and not necessarily even that hard to do this yourself, FWIW. See \"writing to uid_map and gid_map\" in https://man7.org/linux/man-pages/man7/user_namespaces.7.html. But it really depends on how the permissions are set up and I don\u0027t remember the details well enough to tell you if it\u0027s worth trying.",
+      "parentUuid": "f52c26e8_9382c933",
+      "revId": "15c8e5c101e37cb40bfbcacc0e385cb135f97570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
