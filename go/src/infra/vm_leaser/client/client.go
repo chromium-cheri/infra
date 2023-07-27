@@ -6,6 +6,7 @@ package client
 
 import (
 	"context"
+	"crypto/tls"
 	"errors"
 	"fmt"
 	"time"
@@ -15,7 +16,6 @@ import (
 	"go.chromium.org/luci/hardcoded/chromeinfra"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials"
-	"google.golang.org/grpc/credentials/insecure"
 
 	"infra/vm_leaser/internal/site"
 )
@@ -34,6 +34,7 @@ type Config struct {
 type Client struct {
 	conn           *grpc.ClientConn
 	VMLeaserClient api.VMLeaserServiceClient
+	Email          string
 }
 
 // Close closes the client.
@@ -48,7 +49,9 @@ func LocalConfig() *Config {
 	return &Config{
 		vmLeaserServiceEndpoint: site.LocalVMLeaserServiceEndpoint,
 		vmLeaserServicePort:     site.LocalVMLeaserServicePort,
-		creds:                   insecure.NewCredentials(),
+		creds: credentials.NewTLS(&tls.Config{
+			InsecureSkipVerify: true,
+		}),
 	}
 }
 
@@ -85,10 +88,11 @@ func NewClient(ctx context.Context, c *Config) (*Client, error) {
 		grpc.WithBlock(),
 	}
 
-	creds, err := auth.NewAuthenticator(ctx, auth.SilentLogin, chromeinfra.SetDefaultAuthOptions(auth.Options{
+	auth := auth.NewAuthenticator(ctx, auth.SilentLogin, chromeinfra.SetDefaultAuthOptions(auth.Options{
 		UseIDTokens: true,
 		Audience:    "https://" + c.vmLeaserServiceEndpoint,
-	})).PerRPCCredentials()
+	}))
+	creds, err := auth.PerRPCCredentials()
 	if err != nil {
 		return nil, err
 	}
@@ -103,8 +107,10 @@ func NewClient(ctx context.Context, c *Config) (*Client, error) {
 	if err != nil {
 		return nil, err
 	}
+	email, _ := auth.GetEmail()
 	return &Client{
 		conn:           conn,
 		VMLeaserClient: api.NewVMLeaserServiceClient(conn),
+		Email:          email,
 	}, nil
 }

@@ -7,6 +7,7 @@ package frontend
 import (
 	"context"
 	"fmt"
+	"regexp"
 	"strings"
 	"time"
 
@@ -16,9 +17,12 @@ import (
 	"github.com/googleapis/gax-go/v2"
 	"go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/server/auth"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
+	"infra/libs/vmlab"
+	vmapi "infra/libs/vmlab/api"
 	"infra/vm_leaser/internal/constants"
 	"infra/vm_leaser/internal/controller"
 	"infra/vm_leaser/internal/validation"
@@ -70,6 +74,22 @@ func (s *Server) LeaseVM(ctx context.Context, r *api.LeaseVMRequest) (*api.Lease
 		return nil, status.Errorf(codes.InvalidArgument, "failed to validate lease request: %s", err)
 	}
 
+	var labels map[string]string
+	if r.GetTestingClient() == api.VMTestingClient_VM_TESTING_CLIENT_CROSFLEET {
+		// Get user email from LUCI auth info.
+		user := auth.CurrentUser(ctx)
+		email := user.Email
+
+		// Replace all unsupported characters in email with _.
+		re := regexp.MustCompile(`[^a-z0-9-]`)
+		email = re.ReplaceAllString(email, "_")
+
+		labels = map[string]string{
+			"client":    "crosfleet",
+			"leased-by": email,
+		}
+	}
+
 	instancesClient, err := compute.NewInstancesRESTClient(ctx)
 	if err != nil {
 		return nil, status.Errorf(codes.Internal, "failed to create NewInstancesRESTClient: %s", err)
@@ -100,7 +120,7 @@ func (s *Server) LeaseVM(ctx context.Context, r *api.LeaseVMRequest) (*api.Lease
 	quotaExceededZones := map[string]bool{}
 	retry := 0
 	for {
-		err = controller.CreateInstance(ctx, instancesClient, s.Env, leaseID, r)
+		err = controller.CreateInstance(ctx, instancesClient, s.Env, leaseID, labels, r)
 		if err == nil {
 			break
 		}
@@ -194,6 +214,21 @@ func (s *Server) ReleaseVM(ctx context.Context, r *api.ReleaseVMRequest) (*api.R
 
 	return &api.ReleaseVMResponse{
 		LeaseId: r.GetLeaseId(),
+	}, nil
+}
+
+func (s *Server) ImportImage(ctx context.Context, r *api.ImportImageRequest) (*api.ImportImageResponse, error) {
+	imageApi, err := vmlab.NewImageApi(vmapi.ProviderId_CLOUDSDK)
+	if err != nil {
+		return nil, fmt.Errorf("Cannot get image api provider: %w", err)
+	}
+
+	gceImage, err := imageApi.GetImage(r.ImagePath, true)
+	if err != nil {
+		return nil, fmt.Errorf("Failed to import image: %w", err)
+	}
+	return &api.ImportImageResponse{
+		ImageName: gceImage.GetName(),
 	}, nil
 }
 
