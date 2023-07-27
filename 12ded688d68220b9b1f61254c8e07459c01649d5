@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "098bea03_f294f2d4",
+        "filename": "go/src/infra/vm_leaser/internal/frontend/frontend.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-07-27T20:22:52Z",
+      "side": 1,
+      "message": "Is this a required field? If not, we should conditionally add the tag when it has a value.",
+      "revId": "12ded688d68220b9b1f61254c8e07459c01649d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
