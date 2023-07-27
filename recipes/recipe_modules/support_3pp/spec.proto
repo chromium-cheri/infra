@@ -429,6 +429,10 @@ message GitSource {
 
   // (optional) only consider tags that fully match this regular expression.
   string tag_filter_re = 5;
+
+  // (optional) If specified, rather than fetching the latest tag, fetch this
+  // specific revision.
+  string untagged_revision = 6;
 }
 
 // Pulls sources from a CIPD package.
