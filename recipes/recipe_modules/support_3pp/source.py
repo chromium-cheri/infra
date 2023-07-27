@@ -102,96 +102,119 @@ def resolve_latest(api, spec):
 
   method_name, source_method_pb = spec.source_method
   source_hash = ''
-  if method_name == 'git':
-    # We need to transform the tag_pattern (which is a python format-string
-    # lookalike with `%s` in it) into a regex which we can use to scan over the
-    # repo's tags.
-    tag_re = re.escape(
-      source_method_pb.tag_pattern if source_method_pb.tag_pattern else '%s')
-    tag_re = '^%s$' % (tag_re.replace('%s', '(.*)'),)
 
-    step = api.git(
-        'ls-remote',
-        '-t',
-        source_method_pb.repo,
-        stdout=api.raw_io.output_text(),
-        step_test_data=lambda: api.raw_io.test_api.stream_output_text('\n'.join(
-            [
-                'hash\trefs/tags/unrelated',
-                'hash\trefs/tags/v1.0.0-a2',
-                'hash\trefs/tags/v1.3.0',
-                'hash\trefs/tags/v1.4.0',
-                'hash\trefs/tags/v1.4.1',
-                'hash\trefs/tags/v1.5.0-rc1',
-            ])))
+  # If an untagged revision is specified, fetch the ref rather than
+  # iterating through tags.
+  if method_name == 'git' and source_method_pb.untagged_revision:
+    ref = source_method_pb.untagged_revision
+    # Add the remote repository.
+    api.git(
+      'remote',
+      'add',
+      'src-remote',
+      source_method_pb.repo
+    )
 
-    tag_filter_re = None
-    if source_method_pb.tag_filter_re:
-      tag_filter_re = re.compile(source_method_pb.tag_filter_re)
+    # Check remote repository for existence of ref. If it doesn't exist, this
+    # step will raise an exception.
+    res = api.git(
+      'fetch',
+      'src-remote',
+      ref
+    )
 
-    versions = _to_versions(
-        step.stdout.splitlines(),
-        source_method_pb.version_join,
-        re.compile(tag_re),
-        tag_filter_re)
+    # The ref exists, so return it as both the tag and git_hash.
+    return ref, ref
 
-    versions = _filter_versions(
-        versions, source_method_pb.version_restriction)
+  # We need to transform the tag_pattern (which is a python format-string
+  # lookalike with `%s` in it) into a regex which we can use to scan over the
+  # repo's tags.
+  tag_re = re.escape(
+    source_method_pb.tag_pattern if source_method_pb.tag_pattern else '%s')
+  tag_re = '^%s$' % (tag_re.replace('%s', '(.*)'),)
 
-    highest_cmp = parse_version('0')
-    highest_str = ''
-    git_tree_hash = ''
-    for vers, v_str, git_hash in versions:
-      if vers > highest_cmp:
-        highest_cmp = vers
-        highest_str = v_str
-        git_tree_hash = git_hash
+  step = api.git(
+      'ls-remote',
+      '-t',
+      source_method_pb.repo,
+      stdout=api.raw_io.output_text(),
+      step_test_data=lambda: api.raw_io.test_api.stream_output_text('\n'.join(
+          [
+              'hash\trefs/tags/unrelated',
+              'hash\trefs/tags/v1.0.0-a2',
+              'hash\trefs/tags/v1.3.0',
+              'hash\trefs/tags/v1.4.0',
+              'hash\trefs/tags/v1.4.1',
+              'hash\trefs/tags/v1.5.0-rc1',
+          ])))
 
-    assert highest_str
-    version = highest_str
+  tag_filter_re = None
+  if source_method_pb.tag_filter_re:
+    tag_filter_re = re.compile(source_method_pb.tag_filter_re)
 
-    source_hash = git_tree_hash
-    api.step.active_result.presentation.step_text = (
-      'resolved version: %s' % (version,))
+  versions = _to_versions(
+      step.stdout.splitlines(),
+      source_method_pb.version_join,
+      re.compile(tag_re),
+      tag_filter_re)
 
-  # TODO(akashmukherjee): Get/compute hash for script method.
-  elif method_name == 'script':
-    script = spec.pkg_dir.join(source_method_pb.name[0])
-    args = list(map(str, source_method_pb.name[1:])) + ['latest']
-    version = run_script(
-        api,
-        script,
-        *args,
-        stdout=api.raw_io.output_text(),
-        step_test_data=lambda: api.raw_io.test_api.stream_output_text('2.0.0')
-    ).stdout.strip()
-    api.step.active_result.presentation.step_text = (
-      'resolved version: %s' % (version,))
+  versions = _filter_versions(
+      versions, source_method_pb.version_restriction)
 
-  elif method_name == 'cipd':
-    version = source_method_pb.default_version
-    # We don't actually run a real step here, so we can't put the 'resolved
-    # version' anywhere :(. See TODO at top.
+  highest_cmp = parse_version('0')
+  highest_str = ''
+  git_tree_hash = ''
+  for vers, v_str, git_hash in versions:
+    if vers > highest_cmp:
+      highest_cmp = vers
+      highest_str = v_str
+      git_tree_hash = git_hash
 
-    # If "latest", try to resolve it from the tag "version" of the cipd
-    # instance that has the ref "latest".
+  assert highest_str
+  version = highest_str
+
+  source_hash = git_tree_hash
+  api.step.active_result.presentation.step_text = (
+    'resolved version: %s' % (version,))
+
+# TODO(akashmukherjee): Get/compute hash for script method.
+elif method_name == 'script':
+  script = spec.pkg_dir.join(source_method_pb.name[0])
+  args = list(map(str, source_method_pb.name[1:])) + ['latest']
+  version = run_script(
+      api,
+      script,
+      *args,
+      stdout=api.raw_io.output_text(),
+      step_test_data=lambda: api.raw_io.test_api.stream_output_text('2.0.0')
+  ).stdout.strip()
+  api.step.active_result.presentation.step_text = (
+    'resolved version: %s' % (version,))
+
+elif method_name == 'cipd':
+  version = source_method_pb.default_version
+  # We don't actually run a real step here, so we can't put the 'resolved
+  # version' anywhere :(. See TODO at top.
+
+  # If "latest", try to resolve it from the tag "version" of the cipd
+  # instance that has the ref "latest".
+  if version == 'latest':
+    desc = api.cipd.describe(source_method_pb.pkg, 'latest')
+    for tag in desc.tags:
+      if tag.tag.startswith('version:'):
+        version = tag.tag[len('version:'):]
     if version == 'latest':
-      desc = api.cipd.describe(source_method_pb.pkg, 'latest')
-      for tag in desc.tags:
-        if tag.tag.startswith('version:'):
-          version = tag.tag[len('version:'):]
-      if version == 'latest':
-        raise AssertionError(
-            'Failed to resolve the latest version for CIPD package %s' %
-            source_method_pb.pkg)
+      raise AssertionError(
+          'Failed to resolve the latest version for CIPD package %s' %
+          source_method_pb.pkg)
 
-  elif method_name == 'url':
-    version = source_method_pb.version
+elif method_name == 'url':
+  version = source_method_pb.version
 
-  else: # pragma: no cover
-    assert False, '"latest" version resolution not defined for %r' % method_name
+else: # pragma: no cover
+  assert False, '"latest" version resolution not defined for %r' % method_name
 
-  return version, source_hash
+return version, source_hash
 
 
 def fetch_source(api,
