@@ -38,5 +38,11 @@ a.src=g;m.parentNode.insertBefore(a,m)
   projectName="[projectname]"
 ></ezt-app-base>
 
+<script
+    data-autoload-cookie-consent-bar="true"
+    src="https://www.gstatic.com/brandstudio/kato/cookie_choice_component/cookie_consent_bar.v3.js"
+    nonce="[nonce]">
+</script>
+
 </body>
 </html>
