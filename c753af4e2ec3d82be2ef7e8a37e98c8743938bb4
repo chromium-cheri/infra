@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f0e8985_8c956639",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template_cros_vm_provision.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2023-07-27T20:25:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "596a5913_51a43dfa",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 16
+      },
+      "revId": "c753af4e2ec3d82be2ef7e8a37e98c8743938bb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49907060_6b4fa955",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-27T19:27:05Z",
       "side": 1,
       "message": "why is there a 2 min sleep here?",
+      "range": {
+        "startLine": 109,
+        "startChar": 1,
+        "endLine": 109,
+        "endChar": 28
+      },
+      "revId": "c753af4e2ec3d82be2ef7e8a37e98c8743938bb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1274a24_bb590149",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template_cros_vm_provision.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2023-07-27T20:25:17Z",
+      "side": 1,
+      "message": "Updated",
+      "parentUuid": "49907060_6b4fa955",
       "range": {
         "startLine": 109,
         "startChar": 1,
