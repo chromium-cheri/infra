@@ -46,6 +46,30 @@
       },
       "revId": "66cb45f13c8d2815ebd2664d2d4856928eead22d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43aefca2_ba945e4a",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-07-27T01:23:01Z",
+      "side": 1,
+      "message": "I don\u0027t know if we will want to implement our custom cred helper, though.",
+      "parentUuid": "3223ee26_7ab52a26",
+      "range": {
+        "startLine": 118,
+        "startChar": 27,
+        "endLine": 118,
+        "endChar": 49
+      },
+      "revId": "66cb45f13c8d2815ebd2664d2d4856928eead22d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
