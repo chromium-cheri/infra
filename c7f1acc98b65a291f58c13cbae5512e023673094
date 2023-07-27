@@ -16,6 +16,23 @@
       "message": "the chromium/tools/build/codesearch repo isn\u0027t in codesearch anymore either.\n\nonly the original repo is mirrored\nhttp://shortn/_9HXFGS7Nub, http://shortn/_yZ7XA0Os68\n\nso i think we can delete the repo as well if we want. i don\u0027t think many people were linking to it?",
       "revId": "c7f1acc98b65a291f58c13cbae5512e023673094",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "693af9ec_97deacac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1560543
+      },
+      "writtenOn": "2023-07-27T21:34:58Z",
+      "side": 1,
+      "message": "https://source.chromium.org/chromium/chromium/tools/build still uses codesearch mirror builder",
+      "revId": "c7f1acc98b65a291f58c13cbae5512e023673094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
