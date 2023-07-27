@@ -16,6 +16,24 @@
       "message": "Will this test start failing in 1 year?\n\nCan you perhaps put a placeholder here and have the test do a search and replace on that string to replace with a non-expired date? Or perhaps just set to something like 2124-04-27?",
       "revId": "2fc009f5b85717c0d4cd1723518c66e4065ab548",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "681ca302_039f4846",
+        "filename": "go/src/infra/tricium/functions/metrics/testdata/src/rm/histograms.xml",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1554177
+      },
+      "writtenOn": "2023-07-27T21:56:13Z",
+      "side": 1,
+      "message": "no it won\u0027t, this is part of the tests in the Makefile. They write to the out files, and verification is by eyeballing. So it\u0027ll generate an extra message but the test won\u0027t fail after the histogram expires",
+      "parentUuid": "735120cd_1db2f613",
+      "revId": "2fc009f5b85717c0d4cd1723518c66e4065ab548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
