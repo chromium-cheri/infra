@@ -103,6 +103,29 @@ def resolve_latest(api, spec):
   method_name, source_method_pb = spec.source_method
   source_hash = ''
   if method_name == 'git':
+    # If an untagged revision is specified, validate and return that ref instead
+    # of iterating through tags.
+    if source_method_pb.untagged_revision:
+      ref = source_method_pb.untagged_revision
+      # Add the remote repository.
+      api.git(
+        'remote',
+        'add',
+        'src-remote',
+        source_method_pb.repo
+      )
+
+      # Check remote repository for existence of ref. If it doesn't exist, this
+      # step will raise an exception.
+      res = api.git(
+        'fetch',
+        'src-remote',
+        ref
+      )
+
+      # The ref exists, so return it as both the tag and git_hash.
+      return ref, ref
+
     # We need to transform the tag_pattern (which is a python format-string
     # lookalike with `%s` in it) into a regex which we can use to scan over the
     # repo's tags.
