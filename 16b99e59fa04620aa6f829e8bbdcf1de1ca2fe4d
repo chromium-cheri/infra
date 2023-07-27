@@ -16,6 +16,24 @@
       "message": "I think this test should be `os.Getenv(\"RECOVERY_GENERATE_CONFIG_TREE\") !\u003d \"\"`",
       "revId": "16b99e59fa04620aa6f829e8bbdcf1de1ca2fe4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "457dcba4_591796c9",
+        "filename": "go/src/infra/cros/recovery/recovery_configs_unix_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-27T15:58:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "586b781d_a2c31975",
+      "revId": "16b99e59fa04620aa6f829e8bbdcf1de1ca2fe4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
