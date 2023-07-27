@@ -20,9 +20,15 @@ const (
 	featureExplorerCbxCmd = "feature_explorer --feature_level"
 )
 
+// TODO(b/293492109): Remove hard-coded values once we can pull the data from UFS
+// b/284334769 tracks the UFS updates
 func verifyDeviceCbxMatchesUFS(ctx context.Context, info *execs.ExecInfo) error {
-	ufsCbx := info.GetDut().GetChromeos().GetCbx()
+	if !deviceIsHB(info) {
+		return nil
+	}
+	log.Debugf(ctx, "Verifying Cbx for HB device")
 
+	ufsCbx := info.GetDut().GetChromeos().GetCbx()
 	r := info.DefaultRunner()
 	cbxFeatureOutput, err := r(ctx, time.Minute, featureExplorerCbxCmd)
 	if err != nil {
@@ -36,6 +42,24 @@ func verifyDeviceCbxMatchesUFS(ctx context.Context, info *execs.ExecInfo) error 
 		return errors.Reason("UFS and device CBX feature level are different").Err()
 	}
 	return nil
+}
+
+var hbDevices = map[string]map[string]bool{
+	"brya":   {"omnigul": true},
+	"skyrim": {"markarth": true},
+}
+
+func deviceIsHB(info *execs.ExecInfo) bool {
+	board := info.GetDut().GetChromeos().GetBoard()
+	validModels, ok := hbDevices[board]
+	if !ok {
+		return false
+	}
+	model := info.GetDut().GetChromeos().GetModel()
+	if validModels[model] {
+		return true
+	}
+	return false
 }
 
 func init() {
