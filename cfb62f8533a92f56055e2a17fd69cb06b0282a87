@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78f87557_51bd06aa",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesSearchParams.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-27T16:09:20Z",
+      "side": 1,
+      "message": "This seems strange. The old construct `[search, setSearchParams]` is clearer and better.\n\nIf you\u0027re worried about the callback using the same variable names (this is called shadowing), feel free to do something like\n```\nconst newSearchParams \u003d new URLSearchParams();\n```\nor whatever.",
+      "revId": "cfb62f8533a92f56055e2a17fd69cb06b0282a87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f1a473e_d36b98bb",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/utils/testUtils.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-27T16:09:20Z",
+      "side": 1,
+      "message": "indents. `npm run fix` before every commit/upload",
+      "revId": "cfb62f8533a92f56055e2a17fd69cb06b0282a87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
