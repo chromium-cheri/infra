@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "596a5913_51a43dfa",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template_cros_vm_provision.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2023-07-27T19:27:05Z",
+      "side": 1,
+      "message": "I haven\u0027t dove into this code, but does it properly lock the system so we don\u0027t hit races? I think for vm-drone its ok as there is 1:1 process drone ratio; but on non-drone env\u0027s there was an issue where 2 gcloud commands would lock each other out: \n\nsee: https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go;l\u003d386",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 16
+      },
+      "revId": "c753af4e2ec3d82be2ef7e8a37e98c8743938bb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49907060_6b4fa955",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template_cros_vm_provision.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2023-07-27T19:27:05Z",
+      "side": 1,
+      "message": "why is there a 2 min sleep here?",
+      "range": {
+        "startLine": 109,
+        "startChar": 1,
+        "endLine": 109,
+        "endChar": 28
+      },
+      "revId": "c753af4e2ec3d82be2ef7e8a37e98c8743938bb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
