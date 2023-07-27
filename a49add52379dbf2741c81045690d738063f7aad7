@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "830ecf54_47ad847f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-27T22:45:22Z",
+      "side": 1,
+      "message": "lgtm, though we probably should remove more things from staticcheck.conf here, too... I wonder if these can be localized closer to the exception cases?",
+      "revId": "a49add52379dbf2741c81045690d738063f7aad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
