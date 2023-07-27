@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e5655f7_9f35c7d0",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/features/resources/ResourcesSearchParams.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-27T17:55:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78f87557_51bd06aa",
+      "revId": "cfb62f8533a92f56055e2a17fd69cb06b0282a87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f1a473e_d36b98bb",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-07-27T16:09:20Z",
       "side": 1,
       "message": "indents. `npm run fix` before every commit/upload",
+      "revId": "cfb62f8533a92f56055e2a17fd69cb06b0282a87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b21a3dbe_d341f4ac",
+        "filename": "go/src/infra/appengine/test-resources/frontend/src/utils/testUtils.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-27T17:55:29Z",
+      "side": 1,
+      "message": "Added the indents. For some reason npm run fix doesn\u0027t actually care about the indents in those particular lines so I did it manually.",
+      "parentUuid": "9f1a473e_d36b98bb",
       "revId": "cfb62f8533a92f56055e2a17fd69cb06b0282a87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
