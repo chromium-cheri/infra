@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1532cce2_97806ee9",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/testmetrics/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-27T18:40:15Z",
+      "side": 1,
+      "message": "\u003e S1006: should use for {} instead of for true {}\n\nPlease fix.",
+      "parentUuid": "e0bb4e1f_cc71114e",
+      "range": {
+        "startLine": 452,
+        "startChar": 0,
+        "endLine": 452,
+        "endChar": 0
+      },
+      "revId": "42fb946f01e1cd89f9258efa657c19f8058b42c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
