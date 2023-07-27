@@ -114,5 +114,8 @@ message Config {
     // Duration of a VM lease. Optional, fallback to service default.
     // This will put a ceiling on time wasted if the client dies.
     google.protobuf.Duration lease_duration = 2;
+
+    // The client that is calling VM Leaser for a VM host.
+    chromiumos.test.api.VMTestingClient testing_client = 4;
   }
 }

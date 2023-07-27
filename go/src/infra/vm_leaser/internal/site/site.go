@@ -8,7 +8,7 @@ package site
 const LocalVMLeaserServiceEndpoint = "127.0.0.1"
 
 // LocalVMLeaserServiceEndpoint is the port to connect to local endpoint.
-const LocalVMLeaserServicePort = 50051
+const LocalVMLeaserServicePort = 50052
 
 // StagingVMLeaserServiceEndpoint is the staging cloud project for VM Leaser.
 const StagingVMLeaserServiceEndpoint = "staging.vmleaser.api.cr.dev"
