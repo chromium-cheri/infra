@@ -46,6 +46,30 @@
       },
       "revId": "1b55020c8b2874de7c4a4d130c829d9af429a381",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e9ec2fa_12502618",
+        "filename": "go/src/infra/cmd/crosfleet/internal/buildbucket/buildbucket_fake.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-07-27T22:03:45Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "a9e31e54_5c9abe7d",
+      "range": {
+        "startLine": 71,
+        "startChar": 3,
+        "endLine": 71,
+        "endChar": 81
+      },
+      "revId": "1b55020c8b2874de7c4a4d130c829d9af429a381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
