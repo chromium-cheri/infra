@@ -119,6 +119,7 @@ func (g *vmLeaserInstanceApi) leaseVM(ctx context.Context, client vmLeaserServic
 	rsp, err := client.LeaseVM(ctx, &api.LeaseVMRequest{
 		LeaseDuration: vmLeaserBackend.GetLeaseDuration(),
 		HostReqs:      vmLeaserBackend.GetVmRequirements(),
+		TestingClient: vmLeaserBackend.GetTestingClient(),
 	})
 	if err != nil {
 		return nil, fmt.Errorf("failed to lease VM: %w", err)
