@@ -34,6 +34,24 @@
       "parentUuid": "1ffc7af5_d83463eb",
       "revId": "e4d6ad2e10d86371d9953d636299291610dfa14e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df1a7fea_4d3980dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540893
+      },
+      "writtenOn": "2023-07-28T16:14:20Z",
+      "side": 1,
+      "message": "so a runtime dmg cipd instance could have multiple Xcode ref with it. For example if we have Xcode 14 beta 3, 4, 5, but still the same runtime version, then the cipd instance would have 3 Xcode ref tag on it (xcode 14 beta 3, 4, 5), if we run upload-runtime-dmg command on the same iOS runtime package on every new version of Xcode. The upload-runtime-dmg command actually doesn\u0027t upload a new instance in this case -- it simply attaches a new Xcode ref tag.\nHope this makes sense!",
+      "parentUuid": "d4dbdee9_a2f213cb",
+      "revId": "e4d6ad2e10d86371d9953d636299291610dfa14e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
