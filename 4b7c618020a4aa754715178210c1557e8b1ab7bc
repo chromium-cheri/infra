@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5556dca_d9c23b78",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-28T15:34:00Z",
+      "side": 1,
+      "message": "Why do we need this?",
+      "range": {
+        "startLine": 236,
+        "startChar": 27,
+        "endLine": 236,
+        "endChar": 41
+      },
+      "revId": "4b7c618020a4aa754715178210c1557e8b1ab7bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e146acc6_765ac18b",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-07-28T15:34:00Z",
+      "side": 1,
+      "message": "Curious as to why we\u0027re doing this before the dataDispatch. Wouldn\u0027t the loading screen disappear before the dataDispatch finishes?",
+      "range": {
+        "startLine": 262,
+        "startChar": 10,
+        "endLine": 262,
+        "endChar": 43
+      },
+      "revId": "4b7c618020a4aa754715178210c1557e8b1ab7bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
