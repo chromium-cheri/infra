@@ -124736,6 +124736,11 @@
                 "min_version:115"
               ],
               "run_control": "RERUN_AFTER_RECOVERY"
+            },
+            {
+              "name": "cros_check_cbx_device_is_hb",
+              "exec_name": "cros_check_cbx_device_is_hb",
+              "run_control": "RERUN_AFTER_RECOVERY"
             }
           ],
           "dependencies": [
