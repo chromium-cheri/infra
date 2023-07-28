@@ -16,6 +16,24 @@
       "message": "So are we",
       "revId": "e4d6ad2e10d86371d9953d636299291610dfa14e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4dbdee9_a2f213cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2023-07-28T16:04:05Z",
+      "side": 1,
+      "message": "Sorry, wanted to ask are we still keeping the ref of previous associated Xcode version for a simulator package. What happens if the simulator is requested from a previous Xcode version?",
+      "parentUuid": "1ffc7af5_d83463eb",
+      "revId": "e4d6ad2e10d86371d9953d636299291610dfa14e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
