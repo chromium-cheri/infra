@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "416160d6_1090b007",
+        "filename": "go/src/infra/cmd/firestore_cli/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-07-28T22:15:47Z",
+      "side": 1,
+      "message": "Node is imo a very heavy requirement for this, I think, unless you think this wrapper will grow in complexity to mimic the node tool?",
+      "parentUuid": "22e4043f_c36fbbf4",
+      "revId": "757e53b980dd5cb4f16eede80f85ae2694690f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "764d3bb0_161682c1",
         "filename": "go/src/infra/cmd/firestore_cli/main.go",
         "patchSetId": 2
