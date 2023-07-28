@@ -16,6 +16,24 @@
       "message": "Seems like there\u0027s an infra failure with the gclient sync step.\nDo you have any idea what\u0027s up with that?",
       "revId": "3d220885b490f565d1d37519220b4d5259e82cfe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "504e8524_83013c4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-07-28T04:27:16Z",
+      "side": 1,
+      "message": "Yes, unfortunately :/\nLooks like some path changes (maybe caused by superproject?) increase the prefix which exceeds the total limit.\nhttps://chromium-review.googlesource.com/c/infra/third_party/npm_modules/+/4723665\nI\u0027m trying to delete that directory since it haven\u0027t been updated for ages.",
+      "parentUuid": "c7edc887_8669cd96",
+      "revId": "3d220885b490f565d1d37519220b4d5259e82cfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
