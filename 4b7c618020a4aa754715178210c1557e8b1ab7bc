@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de1c2571_c61c1059",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-28T17:07:46Z",
+      "side": 1,
+      "message": "this was useful when I was debugging where re-renders were coming from. I could log the from to get a better idea of what was causing the load. The underscore keeps typescript from complaining about it.",
+      "parentUuid": "e5556dca_d9c23b78",
+      "range": {
+        "startLine": 236,
+        "startChar": 27,
+        "endLine": 236,
+        "endChar": 41
+      },
+      "revId": "4b7c618020a4aa754715178210c1557e8b1ab7bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e146acc6_765ac18b",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-28T15:34:00Z",
       "side": 1,
       "message": "Curious as to why we\u0027re doing this before the dataDispatch. Wouldn\u0027t the loading screen disappear before the dataDispatch finishes?",
+      "range": {
+        "startLine": 262,
+        "startChar": 10,
+        "endLine": 262,
+        "endChar": 43
+      },
+      "revId": "4b7c618020a4aa754715178210c1557e8b1ab7bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dc4b989_1fff148d",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-07-28T17:07:46Z",
+      "side": 1,
+      "message": "It\u0027s such a small difference it doesn\u0027t really matter, and all the dispatches happen before the rerenders happen anyway, so the ordering of the dispatches shouldn\u0027t matter.",
+      "parentUuid": "e146acc6_765ac18b",
       "range": {
         "startLine": 262,
         "startChar": 10,
