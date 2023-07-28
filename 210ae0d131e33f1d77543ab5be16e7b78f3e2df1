@@ -16,6 +16,24 @@
       "message": "Hm, I wonder why is creating it because I thought nothing does in https://chromium.googlesource.com/infra/infra/+/d8ba93a288d570f1eb48775b8051916148661444 (and I don\u0027t see it in my checkout).\n\nIf this entry is still needed, please move it to go/.gitignore.",
       "revId": "210ae0d131e33f1d77543ab5be16e7b78f3e2df1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49c671ee_cca423d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-07-28T18:05:11Z",
+      "side": 1,
+      "message": "for me it is always was there but always ignored before, but not git somehow see it it and hang on it. so just to be clean added it.",
+      "parentUuid": "91067afd_e5a7afdc",
+      "revId": "210ae0d131e33f1d77543ab5be16e7b78f3e2df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
