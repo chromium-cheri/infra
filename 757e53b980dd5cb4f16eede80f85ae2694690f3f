@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24996f16_70ef034b",
+        "filename": "go/src/infra/cmd/firestore_cli/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2023-07-28T07:01:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e81c490_6641b9a2",
+      "revId": "757e53b980dd5cb4f16eede80f85ae2694690f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "628873ca_dd044f16",
@@ -54,6 +72,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "22e4043f_c36fbbf4",
+        "filename": "go/src/infra/cmd/firestore_cli/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2023-07-28T07:01:39Z",
+      "side": 1,
+      "message": "I initially checked out gcloud and confirmed it did not, but now I\u0027m just seeing there is a javascript CLI under the firebase umbrella. This CLI I think assumes there are some sort of firebase profiles initialized and I (and probably others) now that firestore is kind of its own thing probably dont want to interact with firebase things. I dunno should we keep this light golang wrapper or just somehow install this thing in a cipd package with npm ?\n\nhttps://github.com/firebase/firebase-tools",
+      "parentUuid": "628873ca_dd044f16",
+      "revId": "757e53b980dd5cb4f16eede80f85ae2694690f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93deab05_b30d2fc0",
+        "filename": "go/src/infra/cmd/firestore_cli/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2023-07-28T07:01:39Z",
+      "side": 1,
+      "message": "done.",
+      "parentUuid": "72ab43af_d51b9494",
+      "revId": "757e53b980dd5cb4f16eede80f85ae2694690f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "764d3bb0_161682c1",
         "filename": "go/src/infra/cmd/firestore_cli/main.go",
         "patchSetId": 2
@@ -65,6 +119,24 @@
       "writtenOn": "2023-07-26T17:16:16Z",
       "side": 1,
       "message": "I think this needs to document in the help output what the format of this file is... I\u0027m guessing JSON?",
+      "revId": "757e53b980dd5cb4f16eede80f85ae2694690f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df423eb7_9dcaf628",
+        "filename": "go/src/infra/cmd/firestore_cli/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2023-07-28T07:01:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "764d3bb0_161682c1",
       "revId": "757e53b980dd5cb4f16eede80f85ae2694690f3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bd84abf_d2467fcf",
+        "filename": "go/src/infra/cmd/firestore_cli/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2023-07-28T07:01:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27fa484f_1affe877",
+      "revId": "757e53b980dd5cb4f16eede80f85ae2694690f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29bc3aa7_479b1a28",
@@ -99,6 +189,24 @@
       "writtenOn": "2023-07-26T17:16:16Z",
       "side": 1,
       "message": "new is a golang keyword; consider newClient instead",
+      "revId": "757e53b980dd5cb4f16eede80f85ae2694690f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ef62629_f86bd960",
+        "filename": "go/src/infra/cmd/firestore_cli/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2023-07-28T07:01:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29bc3aa7_479b1a28",
       "revId": "757e53b980dd5cb4f16eede80f85ae2694690f3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "278de203_dec4b29d",
+        "filename": "go/src/infra/cmd/firestore_cli/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2023-07-28T07:01:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f1be66f_3b02550e",
+      "revId": "757e53b980dd5cb4f16eede80f85ae2694690f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "430001bd_d1031a57",
@@ -137,6 +263,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "377210f9_2a47c0ce",
+        "filename": "go/src/infra/cmd/firestore_cli/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2023-07-28T07:01:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "430001bd_d1031a57",
+      "revId": "757e53b980dd5cb4f16eede80f85ae2694690f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7122709_e2c05dd1",
@@ -150,6 +294,30 @@
       "writtenOn": "2023-07-26T17:16:16Z",
       "side": 1,
       "message": "tabs!? lol\n\nI would actually recommend avoiding tabs though; they are rendered differently depending on their display context (e.g. if a caller needs to indent this and adds spaces before each line.... oops)",
+      "range": {
+        "startLine": 137,
+        "startChar": 42,
+        "endLine": 137,
+        "endChar": 43
+      },
+      "revId": "757e53b980dd5cb4f16eede80f85ae2694690f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08658b1f_ce4edde7",
+        "filename": "go/src/infra/cmd/firestore_cli/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2023-07-28T07:01:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7122709_e2c05dd1",
       "range": {
         "startLine": 137,
         "startChar": 42,
