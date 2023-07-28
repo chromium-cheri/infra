@@ -2,6 +2,10 @@
 include = ./appengine/predator/*
 omit= ./appengine/predator/first_party/*
       ./appengine/predator/third_party/*
+      ./appengine/predator/app/lib/*
+      ./appengine/predator/local_third_party/*
+      ./appengine/predator/app/*  # disable until py3 migration
+      ./appengine/predator/analysis/*  # disable until py3 migration
 
 [report]
 exclude_lines =
