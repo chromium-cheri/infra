@@ -60,6 +60,16 @@ func (r *gitilesRedirect) Diff(c1, c2 models.Commit) (string, error) {
 	return url, nil
 }
 
+func (r *gitilesRedirect) Log(c1, c2 models.Commit) (string, error) {
+	if !c1.SameRepoAs(c2) {
+		return "", errNotIdenticalRepositories
+	}
+	url := fmt.Sprintf(
+		"https://%s.googlesource.com/%s/+log/%s..%s",
+		c1.Host, c1.Repository, c1.CommitHash, c2.CommitHash)
+	return url, nil
+}
+
 type codesearchRedirect struct{}
 
 // NewCodesearchRedirect returns struct that implements GitRedirect interface.
