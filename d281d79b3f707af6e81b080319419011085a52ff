@@ -16,6 +16,24 @@
       "message": "I am pretty sure that this rewrite is semantically equivalent. However, the newly rewritten code looks weird. Should we wait with a timeout here?",
       "revId": "d281d79b3f707af6e81b080319419011085a52ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e83973b8_8b22ec1f",
+        "filename": "go/src/infra/cmd/drone-prober/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-07-28T00:49:21Z",
+      "side": 1,
+      "message": "Based on an in-person conversation, the context that we\u0027re waiting on is in another goroutine, so waiting, possibly indefinitely, for it to finish is reasonable.",
+      "parentUuid": "3d3eeccd_4acab5aa",
+      "revId": "d281d79b3f707af6e81b080319419011085a52ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
