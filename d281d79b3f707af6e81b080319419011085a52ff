@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d3eeccd_4acab5aa",
+        "filename": "go/src/infra/cmd/drone-prober/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-07-28T00:44:13Z",
+      "side": 1,
+      "message": "I am pretty sure that this rewrite is semantically equivalent. However, the newly rewritten code looks weird. Should we wait with a timeout here?",
+      "revId": "d281d79b3f707af6e81b080319419011085a52ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
