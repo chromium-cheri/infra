@@ -1,0 +1,4 @@
+# Track this .gitignore file to force app/lib folder to be created in copies
+# of repo, but ignore the other contents:
+*
+!.gitignore
