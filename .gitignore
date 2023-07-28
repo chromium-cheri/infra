@@ -5,6 +5,7 @@
 # TODO(crbug/1002047): Have these auto-generated.
 /bootstrap/virtualenv-ext
 /go/src/go.chromium.org
+/go/pkg/
 /luci
 /recipes-py
 /recipes/.recipe_deps
