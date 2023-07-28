@@ -201,6 +201,23 @@ hooks = [
   },
   {
     "pattern": ".",
+    "condition": "'{infra_env_python}' != 'disabled'",
+    "action": [
+      "curl", "https://bootstrap.pypa.io/get-pip.py", "|", Var("infra_env_python"),
+    ],
+  },
+  {
+    "pattern": ".",
+    "condition": "'{infra_env_python}' != 'disabled'",
+    "action": [
+      Var("infra_env_python"), "-u", "-m", "pip", "install",
+      "-t", "./appengine/predator/app/lib",
+      "-r", "./appengine/predator/requirements.txt",
+      "--upgrade",
+    ],
+  },
+  {
+    "pattern": ".",
     "action": [
       "python3", "./migration_warning.py"
     ],
