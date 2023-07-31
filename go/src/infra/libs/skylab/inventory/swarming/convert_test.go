@@ -70,6 +70,7 @@ peripherals: {
   audio_cable: true
   audio_box: true
   audio_board: true
+  audio_cable_type: 1
   router_802_11ax: true
   working_bluetooth_btpeer: 3
   peripheral_wifi_state: 1
@@ -224,6 +225,7 @@ peripherals: {
   audio_cable: true
   audio_box: true
   audio_board: true
+  audio_cable_type: 1
   router_802_11ax: true
   working_bluetooth_btpeer: 3
   peripheral_wifi_state: 1
@@ -331,6 +333,7 @@ var fullDimensions = Dimensions{
 	"label-audio_cable":                {"True"},
 	"label-audio_loopback_dongle":      {"True"},
 	"label-audiobox_jackplugger_state": {"WORKING"},
+	"label-audio_cable_type":           {"CTIA"},
 	"label-bluetooth":                  {"True"},
 	"label-board":                      {"boardval"},
 	"label-callbox":                    {"True"},

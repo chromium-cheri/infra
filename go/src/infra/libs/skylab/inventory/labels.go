@@ -48,6 +48,7 @@ func NewSchedulableLabels() *SchedulableLabels {
 			AudioBoard:               new(bool),
 			AudioBox:                 new(bool),
 			AudioCable:               new(bool),
+			AudioCableType:           new(Peripherals_AudioCableType),
 			AudioLoopbackDongle:      new(bool),
 			AudioboxJackpluggerState: new(Peripherals_AudioBoxJackPlugger),
 			Camerabox:                new(bool),

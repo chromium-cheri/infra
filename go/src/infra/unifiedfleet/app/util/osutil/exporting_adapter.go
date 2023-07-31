@@ -109,6 +109,7 @@ func setDutPeripherals(labels *inventory.SchedulableLabels, d *chromeosLab.Perip
 		p.AudioBoard = &chameleon.AudioBoard
 		p.AudioboxJackpluggerState = setAudioboxJackpluggerState(chameleon.GetAudioboxJackplugger())
 	}
+	p.AudioCableType = setAudioCableType(d.GetAudio().GetAudioCableType())
 
 	p.Huddly = &falseValue
 	if cameras := d.GetConnectedCamera(); cameras != nil {
@@ -520,6 +521,14 @@ func setAudioboxJackpluggerState(s chromeosLab.Chameleon_AudioBoxJackPlugger) *i
 	target := inventory.Peripherals_AUDIOBOX_JACKPLUGGER_UNSPECIFIED
 	if s != chromeosLab.Chameleon_AUDIOBOX_JACKPLUGGER_UNSPECIFIED {
 		target = inventory.Peripherals_AudioBoxJackPlugger(s)
+	}
+	return &target
+}
+
+func setAudioCableType(s chromeosLab.Audio_AudioCableType) *inventory.Peripherals_AudioCableType {
+	target := inventory.Peripherals_AUDIO_CABLE_UNSPECIFIED
+	if s != chromeosLab.Audio_AUDIO_CABLE_UNSPECIFIED {
+		target = inventory.Peripherals_AudioCableType(s)
 	}
 	return &target
 }

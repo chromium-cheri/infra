@@ -82,6 +82,7 @@ peripherals: {
   chameleon: true
   chameleon_state: 1
   audiobox_jackplugger_state: 1
+  audio_cable_type: 1
   camerabox: true
   camerabox_facing: 1
   camerabox_light: 1
@@ -192,6 +193,7 @@ var fullLabels = []string{
 	"audio_board",
 	"audio_box",
 	"audio_cable",
+	"audio_cable_type:CTIA",
 	"audio_loopback_dongle",
 	"audiobox_jackplugger_state:WORKING",
 	"battery_state:NEED_REPLACEMENT",
@@ -686,6 +688,7 @@ peripherals: {
   chameleon: true
   chameleon_state: 1
   audiobox_jackplugger_state: 1
+  audio_cable_type: 1
   camerabox: true
   camerabox_facing: 1
   camerabox_light: 1
@@ -814,6 +817,7 @@ var fullLabelsSpecial = []string{
 	"chameleon:hdmi",
 	"chameleon_state:WORKING",
 	"audiobox_jackplugger_state:WORKING",
+	"audio_cable_type:CTIA",
 	"chaos_dut",
 	"chaos_nightly",
 	"chromesign",

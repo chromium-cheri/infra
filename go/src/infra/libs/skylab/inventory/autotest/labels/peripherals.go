@@ -104,6 +104,12 @@ func otherPeripheralsConverter(ls *inventory.SchedulableLabels) []string {
 		labels = append(labels, fmt.Sprintf("audiobox_jackplugger_state:%s", labJackPluggerState[plen:]))
 	}
 
+	if invAudioCableType := p.GetAudioCableType(); invAudioCableType != inventory.Peripherals_AUDIO_CABLE_UNSPECIFIED {
+		labAudioCableState := invAudioCableType.String() // AUDIO_CABLE_{ CTIA, OMTP, ... }
+		const plen = len("AUDIO_CABLE_")
+		labels = append(labels, fmt.Sprintf("audio_cable_type:%s", labAudioCableState[plen:]))
+	}
+
 	if invHmrState := p.GetHmrState(); invHmrState != inventory.PeripheralState_UNKNOWN {
 		if labHmrState, ok := lab.PeripheralState_name[int32(invHmrState)]; ok {
 			lv := "hmr_state:" + labHmrState
@@ -282,6 +288,15 @@ func otherPeripheralsReverter(ls *inventory.SchedulableLabels, labels []string) 
 			if invJackPluggerVal, ok := inventory.Peripherals_AudioBoxJackPlugger_value[labJackPluggerState]; ok {
 				invJackPluggerState := inventory.Peripherals_AudioBoxJackPlugger(invJackPluggerVal)
 				p.AudioboxJackpluggerState = &invJackPluggerState
+			}
+		case "audio_cable_type":
+			if v == "" {
+				continue
+			}
+			labAudioCableType := "AUDIO_CABLE_" + v
+			if invAudioCableVal, ok := inventory.Peripherals_AudioCableType_value[labAudioCableType]; ok {
+				invAudioCableType := inventory.Peripherals_AudioCableType(invAudioCableVal)
+				p.AudioCableType = &invAudioCableType
 			}
 		case "hmr_state":
 			if v == "" {

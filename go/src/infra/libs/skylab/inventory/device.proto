@@ -406,7 +406,7 @@ message HardwareCapabilities {
 //
 // Keep sorted by field names.
 //
-// NEXT TAG: 37
+// NEXT TAG: 38
 message Peripherals {
   optional bool audio_board = 6;
   // The DUT is housed in an audio box to record / replay audio for audio
@@ -441,6 +441,15 @@ message Peripherals {
     AUDIOBOX_JACKPLUGGER_NOT_APPLICABLE = 3;
   }
   optional AudioBoxJackPlugger audiobox_jackplugger_state = 35;
+  // copy from peripheral.proto
+  // NEXT TAG: 3
+  enum AudioCableType {
+    AUDIO_CABLE_UNSPECIFIED = 0;
+    AUDIO_CABLE_CTIA = 1;
+    AUDIO_CABLE_OMTP = 2;
+  }
+  // Indicate the type of audio cable 
+  optional AudioCableType audio_cable_type = 37;
 
   // Whether DUT WiFi antenna is connected conductively or OTA.
   optional bool conductive = 11;
