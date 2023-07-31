@@ -11,6 +11,7 @@ import (
 	"os"
 	"strings"
 
+	"github.com/muesli/termenv"
 	"golang.org/x/term"
 )
 
@@ -23,6 +24,13 @@ type spinner interface {
 
 // UI is a user interface.
 type UI interface {
+	// Init initializes the UI.
+	Init() error
+	// Restore performs any work needed to restore the environment to its previous state.
+	Restore() error
+	// OutputProfile returns a termenv.Profile with the correct color profile for the current environment.
+	// For example, a log-based UI should always return a no color profile.
+	ColorProfile() termenv.Profile
 	// PrintLines prints message lines.
 	// If msgs starts with \n, it will print from the current line.
 	// Otherwise, it will replaces the last N lines, where N is len(msgs).
@@ -38,9 +46,7 @@ var Default UI
 
 func init() {
 	if term.IsTerminal(int(os.Stdout.Fd())) {
-		termUI := &TermUI{}
-		termUI.init()
-		Default = termUI
+		Default = &TermUI{}
 	} else {
 		Default = &LogUI{}
 	}
@@ -50,6 +56,33 @@ func init() {
 func IsTerminal() bool {
 	_, ok := Default.(*TermUI)
 	return ok
+}
+
+// Bold renders text with bold styling according to the current color profile.
+// (This will be unstyled if color is off or unsupported.)
+func Bold(s string) string {
+	return Default.ColorProfile().String(s).Bold().String()
+}
+
+// Red renders text with red styling according to the current color profile.
+// (This will be unstyled if color is off or unsupported.)
+func Red(s string) string {
+	profile := Default.ColorProfile()
+	return profile.String(s).Foreground(profile.Color("1")).String()
+}
+
+// Green renders text with green styling according to the current color profile.
+// (This will be unstyled if color is off or unsupported.)
+func Green(s string) string {
+	profile := Default.ColorProfile()
+	return profile.String(s).Foreground(profile.Color("2")).String()
+}
+
+// BackgroundRed renders text with red styling according to the current color profile.
+// (This will be unstyled if color is off or unsupported.)
+func BackgroundRed(s string) string {
+	profile := Default.ColorProfile()
+	return profile.String(s).Background(profile.Color("1")).String()
 }
 
 func writeLinesMaxWidth(buf *bytes.Buffer, msgs []string, width int) {
@@ -137,19 +170,6 @@ func elideMiddle(msg string, width int) string {
 		sb.WriteString(escapeSeq + "0m")
 	}
 	return sb.String()
-}
-
-// https://en.wikipedia.org/wiki/ANSI_escape_code#SGR_(Select_Graphic_Rendition)_parameters
-const (
-	Bold          = 1
-	Red           = 31
-	Green         = 32
-	BackgroundRed = 41
-)
-
-// SGR formats s in SGR (select graphic rendition).
-func SGR(n int, s string) string {
-	return fmt.Sprintf("\033[%dm%s\033[0m", n, s)
 }
 
 // StripANSIEscapeCodes strips ANSI escape codes.

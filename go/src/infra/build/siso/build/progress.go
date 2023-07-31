@@ -150,7 +150,7 @@ func (p *progress) step(ctx context.Context, b *Builder, step *Step, s string) {
 	if ui.IsTerminal() {
 		runProgress := func(waits, servs int) string {
 			if waits > 0 {
-				return ui.SGR(ui.BackgroundRed, fmt.Sprintf("%d", waits+servs))
+				return ui.BackgroundRed(fmt.Sprintf("%d", waits+servs))
 			}
 			return fmt.Sprintf("%d", servs)
 		}
@@ -163,7 +163,7 @@ func (p *progress) step(ctx context.Context, b *Builder, step *Step, s string) {
 		}
 		var fallback string
 		if stat.LocalFallback > 0 {
-			fallback = ui.SGR(ui.BackgroundRed, fmt.Sprintf("%d", stat.LocalFallback))
+			fallback = ui.BackgroundRed(fmt.Sprintf("%d", stat.LocalFallback))
 		} else {
 			fallback = "0"
 		}

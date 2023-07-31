@@ -143,16 +143,10 @@ func (c *ninjaCmdRun) Run(a subcommands.Application, args []string, env subcomma
 			fmt.Fprintf(os.Stderr, "need to login: run `siso login`\n")
 		case errors.Is(err, errBuild):
 			// error is already printed
-			suggest := fmt.Sprintf("see %s for command output, or %s", c.logFilename(c.outputLogFile), c.logFilename("siso.INFO"))
-			if ui.IsTerminal() {
-				suggest = ui.SGR(ui.Bold, suggest)
-			}
+			suggest := ui.Bold(fmt.Sprintf("see %s for command output, or %s", c.logFilename(c.outputLogFile), c.logFilename("siso.INFO")))
 			fmt.Fprintf(os.Stderr, "%s\n", suggest)
 		default:
-			msgPrefix := "Error"
-			if ui.IsTerminal() {
-				msgPrefix = ui.SGR(ui.BackgroundRed, msgPrefix)
-			}
+			msgPrefix := ui.BackgroundRed("Error")
 			fmt.Fprintf(os.Stderr, "%s: %v\n", msgPrefix, err)
 		}
 		return 1
@@ -609,7 +603,7 @@ func (c *ninjaCmdRun) run(ctx context.Context) (err error) {
 					return err
 				}
 				os.Remove(failedTargetsFile)
-				ui.Default.PrintLines(fmt.Sprintf(" %s: %s\n", ui.SGR(ui.Green, "last failed targets fixed"), failedTargets))
+				ui.Default.PrintLines(fmt.Sprintf(" %s: %s\n", ui.Green("last failed targets fixed"), failedTargets))
 				continue
 			}
 		}
@@ -857,17 +851,11 @@ func doBuild(ctx context.Context, graph *ninjabuild.Graph, bopts build.Options, 
 	}
 	stats := b.Stats()
 	if err != nil {
-		msgPrefix := "Error"
-		if ui.IsTerminal() {
-			msgPrefix = ui.SGR(ui.BackgroundRed, msgPrefix)
-		}
+		msgPrefix := ui.BackgroundRed("Error")
 		fmt.Fprintf(os.Stderr, "%s: %d done %d failed in %s\n %v\n", msgPrefix, stats.Done, stats.Fail, time.Since(started).Round(time.Millisecond), err)
 		err = errBuild
 	} else {
-		msgPrefix := "Build Succeeded"
-		if ui.IsTerminal() {
-			msgPrefix = ui.SGR(ui.Green, msgPrefix)
-		}
+		msgPrefix := ui.Green("Build Succeeded")
 		fmt.Fprintf(os.Stderr, "%s: %d steps in %s\n", msgPrefix, stats.Done, time.Since(started).Round(time.Millisecond))
 
 	}

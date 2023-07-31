@@ -9,6 +9,8 @@ import (
 	"os"
 	"strings"
 	"time"
+
+	"github.com/muesli/termenv"
 )
 
 type logSpinner struct {
@@ -34,6 +36,21 @@ func (l *logSpinner) Stop(err error) {
 
 // LogUI is a log-based UI.
 type LogUI struct{}
+
+// Init inits the UI.
+func (LogUI) Init() error {
+	return nil
+}
+
+// Restore implements the ui.ui interface.
+func (LogUI) Restore() error {
+	return nil
+}
+
+// OutputProfile returns a termenv.Profile with no color profile, because log-based UI should not have color codes printed.
+func (LogUI) ColorProfile() termenv.Profile {
+	return termenv.Ascii
+}
 
 // PrintLines implements the ui.ui interface.
 // Because a log-based UI cannot support erasing previous lines, msgs will be printed as-is.

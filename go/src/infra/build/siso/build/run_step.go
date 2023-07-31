@@ -270,9 +270,9 @@ func (b *Builder) logOutput(ctx context.Context, msgs []string) {
 		var sb strings.Builder
 		switch {
 		case strings.HasPrefix(msgs[0], "FAILED"):
-			fmt.Fprint(&sb, ui.SGR(ui.Red, msgs[0]))
+			fmt.Fprint(&sb, ui.Red(msgs[0]))
 		case strings.HasPrefix(msgs[0], "SUCCESS"):
-			fmt.Fprint(&sb, ui.SGR(ui.Green, msgs[0]))
+			fmt.Fprint(&sb, ui.Green(msgs[0]))
 		default:
 			fmt.Fprint(&sb, msgs[0])
 		}

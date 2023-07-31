@@ -216,8 +216,8 @@ Use "siso help -advanced" to display all commands.
 	}
 
 	// Initialize the UI and ensure we restore the state of the terminal upon exit.
-	ui.Init()
-	defer ui.Restore()
+	ui.Default.Init()
+	defer ui.Default.Restore()
 
 	return subcommands.Run(getApplication(authOpts), nil)
 }
