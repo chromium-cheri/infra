@@ -3540,6 +3540,24 @@
                 "invert_result:true"
               ],
               "run_control": "RERUN_AFTER_RECOVERY"
+            },
+            {
+              "name": "Servo main device is CCD",
+              "docs": [
+                "Verify that main device is CCD"
+              ],
+              "dependencies": [
+                {
+                  "name": "is_servo_v4",
+                  "docs": [
+                    "This action will detect whether or not the attached servo device is of type V4."
+                  ],
+                  "exec_name": "is_servo_v4",
+                  "run_control": "RERUN_AFTER_RECOVERY"
+                }
+              ],
+              "exec_name": "servo_main_device_is_ccd",
+              "run_control": "RERUN_AFTER_RECOVERY"
             }
           ],
           "dependencies": [
