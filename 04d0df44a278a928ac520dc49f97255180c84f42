@@ -22,6 +22,30 @@
       },
       "revId": "04d0df44a278a928ac520dc49f97255180c84f42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e5f6d17_8cdf61dc",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/suite_limit_exceptions.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1531952
+      },
+      "writtenOn": "2023-07-31T02:38:48Z",
+      "side": 1,
+      "message": "ah 2099. nm.",
+      "parentUuid": "ada1d6d1_192abf18",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 3
+      },
+      "revId": "04d0df44a278a928ac520dc49f97255180c84f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
