@@ -202,6 +202,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a824a079_6c4767d1",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-31T05:50:27Z",
+      "side": 1,
+      "message": "not sure it\u0027s ok to refer internal code location.",
+      "parentUuid": "04cf8cd7_220d4e38",
+      "range": {
+        "startLine": 38,
+        "startChar": 28,
+        "endLine": 38,
+        "endChar": 48
+      },
+      "revId": "efc3d6714316a08158eaa6c832a593b7f8cf5a23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6654dc05_d84267d5",
