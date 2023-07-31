@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e66a5460_31d65f2d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-07-31T06:12:03Z",
+      "side": 1,
+      "message": "take this?",
+      "revId": "5af4b453b843e5aa4cf9f4c36277f4217f52bde2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "373dc246_7e374ae7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-07-31T06:12:03Z",
+      "side": 1,
+      "message": "Is it possible to have test for xattr?",
+      "revId": "5af4b453b843e5aa4cf9f4c36277f4217f52bde2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6833af72_7a907bec",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-07-31T06:12:03Z",
+      "side": 1,
+      "message": "This can be private?",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 24
+      },
+      "revId": "5af4b453b843e5aa4cf9f4c36277f4217f52bde2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
