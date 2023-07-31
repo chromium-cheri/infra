@@ -7183,10 +7183,10 @@
           ],
           "dependencies": [
             {
-              "name": "Set state:SERVOD_PROXY_ISSUE",
+              "name": "Set state:BROKEN",
               "exec_name": "servo_set_servo_state",
               "exec_args": [
-                "state:SERVOD_PROXY_ISSUE"
+                "state:BROKEN"
               ],
               "run_control": "ALWAYS_RUN"
             },
@@ -7520,6 +7520,7 @@
             }
           ],
           "exec_name": "init_dut_for_servo",
+          "timeout": "2m0s",
           "recoveries": [
             {
               "name": "Stop servod",
@@ -8201,10 +8202,10 @@
               ],
               "dependencies": [
                 {
-                  "name": "Set state:SERVOD_PROXY_ISSUE",
+                  "name": "Set state:BROKEN",
                   "exec_name": "servo_set_servo_state",
                   "exec_args": [
-                    "state:SERVOD_PROXY_ISSUE"
+                    "state:BROKEN"
                   ],
                   "run_control": "ALWAYS_RUN"
                 },
@@ -8538,6 +8539,7 @@
                 }
               ],
               "exec_name": "init_dut_for_servo",
+              "timeout": "2m0s",
               "recoveries": [
                 {
                   "name": "Stop servod",
