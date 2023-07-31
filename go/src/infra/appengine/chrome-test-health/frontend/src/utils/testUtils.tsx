@@ -118,19 +118,19 @@ export function renderWithContext(
 }
 
 export function createProps(
-  param : TestProps) : Params {
-return {
-  page: param.page || 0,
-  rowsPerPage: param.rowsPerPage || 50,
-  filter: param.filter || '',
-  date: param.date || new Date(),
-  period: param.period || Period.WEEK,
-  sort: param.sort || SortType.SORT_NAME,
-  ascending: param.ascending || true,
-  sortIndex: param.sortIndex || 0,
-  timelineView: param.timelineView || false,
-  directoryView: param.directoryView || false,
-};
+    param : TestProps) : Params {
+  return {
+    page: param.page || 0,
+    rowsPerPage: param.rowsPerPage || 50,
+    filter: param.filter || '',
+    date: param.date || new Date(),
+    period: param.period || Period.WEEK,
+    sort: param.sort || SortType.SORT_NAME,
+    ascending: param.ascending || true,
+    sortIndex: param.sortIndex || 0,
+    timelineView: param.timelineView || false,
+    directoryView: param.directoryView || false,
+  };
 }
 
 type TestProps = {
@@ -144,4 +144,31 @@ type TestProps = {
   sortIndex?: number,
   timelineView?: boolean,
   directoryView?: boolean,
+}
+
+// Storage Mock
+export function storageMock() {
+  let storage = {};
+
+  return {
+    setItem: function(key, value) {
+      storage[key] = value || '';
+    },
+    getItem: function(key) {
+      return key in storage ? storage[key] : null;
+    },
+    removeItem: function(key) {
+      delete storage[key];
+    },
+    get length() {
+      return Object.keys(storage).length;
+    },
+    key: function(i) {
+      const keys = Object.keys(storage);
+      return keys[i] || null;
+    },
+    clear() {
+      storage = {};
+    },
+  };
 }
