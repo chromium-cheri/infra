@@ -22,6 +22,30 @@
       },
       "revId": "06ec2ddc26e7d1385d953f89da8c9be0442facc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83a509f9_cceefff1",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_vm_provision_executor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2023-07-31T20:57:48Z",
+      "side": 1,
+      "message": "Yes. Thanks for pointing. Added.",
+      "parentUuid": "4bedab34_f41241da",
+      "range": {
+        "startLine": 231,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 0
+      },
+      "revId": "06ec2ddc26e7d1385d953f89da8c9be0442facc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
