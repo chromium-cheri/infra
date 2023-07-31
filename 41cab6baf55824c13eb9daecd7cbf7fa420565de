@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f12a7944_2ebb462b",
+        "filename": "go/src/infra/appengine/chrome-test-health/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-07-31T18:47:38Z",
+      "side": 1,
+      "message": "I don\u0027t think this is a best practice but it does work. If you know of a better way to handle this cancel function please let me know (a presubmit complains if it gets discarded)",
+      "revId": "41cab6baf55824c13eb9daecd7cbf7fa420565de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
