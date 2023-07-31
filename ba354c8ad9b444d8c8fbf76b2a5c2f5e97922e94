@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79171525_ba68339d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-07-31T21:01:55Z",
+      "side": 1,
+      "message": "`config.Interface` in `luci-go` repo is changed to have a new `Close` method(in crrev.com/c/4730643). `LuciConfigClient` implements it. Better to add and merge this CL first to avoid the auto roll failure when rolling luci-go to infra/infra",
+      "revId": "ba354c8ad9b444d8c8fbf76b2a5c2f5e97922e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
