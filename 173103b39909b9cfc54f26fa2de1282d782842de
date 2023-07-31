@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac33df74_10fdb08f",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-31T20:40:01Z",
+      "side": 1,
+      "message": "Done. Added an example and more in-depth explanation.",
+      "parentUuid": "73cfcff7_736f1cd7",
+      "revId": "173103b39909b9cfc54f26fa2de1282d782842de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38ea4626_0cf4508b",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-07-25T01:14:31Z",
       "side": 1,
       "message": "let rename it to short version `host-proxies` or `proxies` for simplicity",
+      "range": {
+        "startLine": 72,
+        "startChar": 56,
+        "endLine": 72,
+        "endChar": 80
+      },
+      "revId": "173103b39909b9cfc54f26fa2de1282d782842de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7e76655_f17be13f",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-31T20:40:01Z",
+      "side": 1,
+      "message": "Done. Went with `host-proxies`.",
+      "parentUuid": "38ea4626_0cf4508b",
       "range": {
         "startLine": 72,
         "startChar": 56,
