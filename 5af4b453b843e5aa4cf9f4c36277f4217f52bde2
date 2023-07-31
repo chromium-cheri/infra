@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14fe84e8_d7b699dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-31T07:45:52Z",
+      "side": 1,
+      "message": "seems we can\u0027t set xattr on local disk, so can\u0027t prepare test case.\n\nxattr.Set(fname, \"test.digest.sha256\", \"320c349643dc093fbd63a96c0adb5f7f6b2de168018f02b9c7cbab0a696be363\")\u003dxattr.Set /tmp/TestXattr1910244238/001/testdata/sample test.digest.sha256: operation not supported; want nil err",
+      "parentUuid": "7b6d4c30_97f8cccc",
+      "revId": "5af4b453b843e5aa4cf9f4c36277f4217f52bde2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6833af72_7a907bec",
