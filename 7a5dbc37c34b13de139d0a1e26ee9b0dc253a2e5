@@ -16,6 +16,24 @@
       "message": "Is it better to include error string for investigation?",
       "revId": "7a5dbc37c34b13de139d0a1e26ee9b0dc253a2e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20a2f5a4_9fc9a60a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-31T07:33:04Z",
+      "side": 1,
+      "message": "I think it makes siso_metrics.json too big.\n\nif necessary, we\u0027ll find it in logging by step_id.",
+      "parentUuid": "1379f1be_4f3ab421",
+      "revId": "7a5dbc37c34b13de139d0a1e26ee9b0dc253a2e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
