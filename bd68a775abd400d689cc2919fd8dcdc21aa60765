@@ -16,6 +16,24 @@
       "message": "Could you move this to flag\u0027 usage string?",
       "revId": "bd68a775abd400d689cc2919fd8dcdc21aa60765",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5e7bded_c62db043",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-31T08:36:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d14bdab1_167d8bea",
+      "revId": "bd68a775abd400d689cc2919fd8dcdc21aa60765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
