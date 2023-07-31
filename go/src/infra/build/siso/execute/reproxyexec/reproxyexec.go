@@ -10,6 +10,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -26,6 +27,7 @@ import (
 	"infra/build/siso/execute"
 	"infra/build/siso/o11y/clog"
 	"infra/build/siso/o11y/trace"
+	"infra/build/siso/reapi/digest"
 	ppb "infra/third_party/reclient/api/proxy"
 )
 
@@ -250,6 +252,15 @@ func processResponse(ctx context.Context, cmd *execute.Cmd, response *ppb.RunRes
 	}
 	if len(response.Stderr) > 0 {
 		cmd.StderrWriter().Write(response.Stderr)
+	}
+	if d := response.GetActionLog().GetRemoteMetadata().GetActionDigest(); d != "" {
+		s := strings.Split(d, "/")
+		hash := s[0]
+		size, err := strconv.ParseInt(s[1], 10, 64)
+		if err != nil {
+			return err
+		}
+		cmd.SetActionDigest(digest.Digest{Hash: hash, SizeBytes: size})
 	}
 	cmd.SetActionResult(result, cached)
 	err = resultErr(response)
