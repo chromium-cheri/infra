@@ -8,8 +8,8 @@ import { act } from 'react-dom/test-utils';
 import { Button } from '@mui/material';
 import * as Resources from '../../api/resources';
 import { formatDate } from '../../utils/formatUtils';
-import { MetricsContext, MetricsContextProvider, MetricsContextValue } from './MetricsContext';
 import { createProps } from '../../utils/testUtils';
+import { MetricsContext, MetricsContextProvider, MetricsContextValue } from './MetricsContext';
 
 async function contextRender(ui: (value: MetricsContextValue) => React.ReactElement, { props } = { props: { ...createProps({}) } }) {
   await act(async () => {
