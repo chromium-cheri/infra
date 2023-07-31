@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05420425_37acdd31",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-31T08:28:56Z",
+      "side": 1,
+      "message": "it is configurable in hashfs RegisterFlags too.",
+      "parentUuid": "49817ad5_d56a68b1",
+      "range": {
+        "startLine": 13,
+        "startChar": 115,
+        "endLine": 13,
+        "endChar": 130
+      },
+      "revId": "356f211f41ae1eed0e6721e1e047e682c6737dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66c90249_62bed832",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f270c293_2635c1bb",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-31T08:28:56Z",
+      "side": 1,
+      "message": "http://shortn/_m41XtnJUGu\"",
+      "parentUuid": "66c90249_62bed832",
+      "range": {
+        "startLine": 846,
+        "startChar": 30,
+        "endLine": 846,
+        "endChar": 44
+      },
+      "revId": "356f211f41ae1eed0e6721e1e047e682c6737dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe929a0c_ef06f5a7",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-07-31T08:21:44Z",
       "side": 1,
       "message": "This is not checked",
+      "range": {
+        "startLine": 872,
+        "startChar": 2,
+        "endLine": 872,
+        "endChar": 12
+      },
+      "revId": "356f211f41ae1eed0e6721e1e047e682c6737dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f20814c_027877c5",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-31T08:28:56Z",
+      "side": 1,
+      "message": "what does it mean?\n\nthis test checks digest is the same with/without xattr.",
+      "parentUuid": "fe929a0c_ef06f5a7",
       "range": {
         "startLine": 872,
         "startChar": 2,
