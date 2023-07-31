@@ -42,6 +42,7 @@ var (
 		"/test_resources.Stats/ListComponents":        rpcacl.All,
 		"/test_resources.Stats/FetchTestMetrics":      rpcacl.All,
 		"/test_resources.Stats/FetchDirectoryMetrics": rpcacl.All,
+		"/test_resources.Stats/IntegrationTest":       rpcacl.All,
 	}
 	// Data set to work with
 	dataSet = flag.String(
@@ -70,7 +71,7 @@ func main() {
 		stats = &testResourcesServer{
 			Client: client,
 		}
-		srv.Options.DefaultRequestTimeout = time.Minute * 10
+		srv.Options.DefaultRequestTimeout = time.Minute * 100
 		cron.RegisterHandler("update-daily-summary", updateDailySummary)
 
 		// All RPC APIs.
@@ -136,6 +137,11 @@ type testResourcesServer struct {
 	Client Client
 }
 
+func (s *testResourcesServer) IntegrationTest(ctx context.Context, req *api.IntegrationTestRequest) (*api.IntegrationTestResponse, error) {
+	testmetrics.IntegrationTest(ctx)
+	return nil, nil
+}
+
 func (s *testResourcesServer) UpdateMetricsTable(ctx context.Context, req *api.UpdateMetricsTableRequest) (*api.UpdateMetricsTableResponse, error) {
 	if err := validateRequest(ctx, req); err != nil {
 		return nil, appstatus.Errorf(codes.InvalidArgument, "%s", err.Error())
@@ -149,11 +155,12 @@ func (s *testResourcesServer) UpdateMetricsTable(ctx context.Context, req *api.U
 		return nil, appstatus.Errorf(codes.InvalidArgument, "%s", err.Error())
 	}
 
-	err = s.Client.UpdateSummary(ctx, fromDate, toDate)
-
-	if err != nil {
-		return nil, err
-	}
+	go func() {
+		err = s.Client.UpdateSummary(context.Background(), fromDate, toDate)
+		if err != nil {
+			logging.Errorf(ctx, "Failed backfilling days %s - %s: %s", fromDate, toDate, err)
+		}
+	}()
 	return &api.UpdateMetricsTableResponse{}, nil
 }
 

@@ -25,6 +25,8 @@ service Stats {
 
   // Gets information about a file or directory.
   rpc FetchDirectoryMetrics(FetchDirectoryMetricsRequest) returns (FetchDirectoryMetricsResponse);
+  
+  rpc IntegrationTest(IntegrationTestRequest) returns (IntegrationTestResponse);
 }
 
 message UpdateMetricsTableRequest {
@@ -213,4 +215,12 @@ message DirectoryNode {
   // Rollup metrics for the directory node. This is a map of dates
   // (in YYYY-MM-DD format) to an array of measured metrics.
   map<string, TestMetricsArray> metrics = 4;
+}
+
+message IntegrationTestRequest {
+  int32 test = 1;
+}
+
+message IntegrationTestResponse {
+  bool success = 1;
 }
