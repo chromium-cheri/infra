@@ -65,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9d34548_bd210ff5",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-31T05:24:09Z",
+      "side": 1,
+      "message": "it would spam log when xattr not defined (i.e. not on cog)?",
+      "parentUuid": "9eabc1f6_11516df7",
+      "revId": "efc3d6714316a08158eaa6c832a593b7f8cf5a23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e448ddb7_3c5fffe3",
@@ -173,6 +191,30 @@
       "writtenOn": "2023-07-31T05:20:50Z",
       "side": 1,
       "message": "When would we want to change the xattr key?",
+      "range": {
+        "startLine": 50,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 0
+      },
+      "revId": "efc3d6714316a08158eaa6c832a593b7f8cf5a23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79d54a6e_59a192b8",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-07-31T05:24:09Z",
+      "side": 1,
+      "message": "xattr may be renamed?\n(seems it had changed at least once?)",
+      "parentUuid": "6654dc05_d84267d5",
       "range": {
         "startLine": 50,
         "startChar": 1,
