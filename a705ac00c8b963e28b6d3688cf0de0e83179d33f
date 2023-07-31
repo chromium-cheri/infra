@@ -224,6 +224,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db0d61d2_1a48616e",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-07-31T20:40:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f0a4405_29718572",
+      "revId": "a705ac00c8b963e28b6d3688cf0de0e83179d33f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9071d7d_1fbe89d8",
