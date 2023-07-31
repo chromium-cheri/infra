@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b6d4c30_97f8cccc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-07-31T06:46:34Z",
+      "side": 1,
+      "message": "Test to confirm that digest calculation is skipped when xattr is used?",
+      "parentUuid": "c27cb31d_6e307f42",
+      "revId": "5af4b453b843e5aa4cf9f4c36277f4217f52bde2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6833af72_7a907bec",
         "filename": "go/src/infra/build/siso/hashfs/state.go",
         "patchSetId": 3
