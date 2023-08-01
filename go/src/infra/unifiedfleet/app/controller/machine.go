@@ -110,7 +110,7 @@ func MachineRegistration(ctx context.Context, machine *ufspb.Machine) (*ufspb.Ma
 	if pubsubOk := rand.Float32() < config.Get(ctx).GetSendMessagesToPubsubRatio(); pubsubOk {
 		logging.Debugf(ctx, "pubsub_stream: Experiment activated, streaming MachineRegistration results.")
 		// Create a new object so we are not accidentally mutating the original struct.
-		var pubsubMachine ufspb.Machine = *machine
+		pubsubMachine := *machine
 		// Generate the message for Pub/Sub
 		row := apibq.MachineRow{
 			Machine: &pubsubMachine,
@@ -270,7 +270,7 @@ func UpdateMachine(ctx context.Context, machine *ufspb.Machine, mask *field_mask
 	if pubsubOk := rand.Float32() < config.Get(ctx).GetSendMessagesToPubsubRatio(); pubsubOk {
 		logging.Debugf(ctx, "pubsub_stream: Experiment activated, streaming UpdateMachine results.")
 		// Create a new object so we are not accidentally mutating the original struct.
-		var pubsubMachine ufspb.Machine = *updatedMachine
+		pubsubMachine := *updatedMachine
 		// Generate the message for Pub/Sub
 		row := apibq.MachineRow{
 			Machine: &pubsubMachine,
@@ -699,7 +699,7 @@ func ListMachines(ctx context.Context, pageSize int32, pageToken, filter string,
 			msgs := [][]byte{}
 			for _, machine := range machines {
 				// Create a new object so we are not accidentally mutating the original struct.
-				var pubsubMachine ufspb.Machine = *machine
+				pubsubMachine := *machine
 				row := apibq.MachineRow{
 					Machine: &pubsubMachine,
 					Delete:  false,
@@ -835,7 +835,7 @@ func DeleteMachine(ctx context.Context, id string) error {
 	if pubsubOk := rand.Float32() < config.Get(ctx).GetSendMessagesToPubsubRatio(); pubsubOk {
 		logging.Debugf(ctx, "pubsub_stream: Experiment activated, streaming DeleteMachine results.")
 		// Create a new object so we are not accidentally mutating the original struct.
-		var pubsubMachine ufspb.Machine = *existingMachine
+		pubsubMachine := *existingMachine
 		// Generate the message for Pub/Sub
 		row := apibq.MachineRow{
 			Machine: &pubsubMachine,
