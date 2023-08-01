@@ -16,6 +16,24 @@
       "message": "If the new bots are dedicated to android, I think we should default the machine_type to n1-standard-8 to avoid other tasks taking the high mem bots like [this](https://chromium-swarm.appspot.com/task?id\u003d63cb73702545e510)",
       "revId": "2bcb34e4e1a663909d18653d37bd9f38dc269c2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "351cb02c_ae073981",
+        "filename": "infra/config/subprojects/codesearch.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2023-08-01T20:54:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21215564_58bb8214",
+      "revId": "2bcb34e4e1a663909d18653d37bd9f38dc269c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
