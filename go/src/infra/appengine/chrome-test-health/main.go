@@ -7,6 +7,7 @@ package main
 import (
 	"context"
 	"flag"
+	"net/http"
 	"strings"
 	"time"
 
@@ -15,6 +16,7 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/protobuf/proto"
 
+	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/proto/protowalk"
 	"go.chromium.org/luci/grpc/appstatus"
@@ -23,14 +25,21 @@ import (
 	"go.chromium.org/luci/server/auth/openid"
 	"go.chromium.org/luci/server/auth/rpcacl"
 	"go.chromium.org/luci/server/cron"
+	"go.chromium.org/luci/server/encryptedcookies"
+	"go.chromium.org/luci/server/gaeemulation"
 	"go.chromium.org/luci/server/module"
+	"go.chromium.org/luci/server/router"
+	"go.chromium.org/luci/server/secrets"
+	"go.chromium.org/luci/server/templates"
 
+	_ "go.chromium.org/luci/server/encryptedcookies/session/datastore"
 	"infra/appengine/chrome-test-health/api"
 	"infra/appengine/chrome-test-health/internal/testmetrics"
 )
 
 const (
 	dataOwnersGroup = "mdb/chrome-browser-infra"
+	authGroup       = "chrome-browser-infra"
 )
 
 var (
@@ -58,11 +67,83 @@ type Client interface {
 	FetchDirectoryMetrics(ctx context.Context, req *api.FetchDirectoryMetricsRequest) (*api.FetchDirectoryMetricsResponse, error)
 }
 
+// requireAuth is middleware that forces the user to login and checks the
+// user is authorised to use Weetbix before handling any request.
+// If the user is not authorised, a standard "access is denied" page is
+// displayed that allows the user to logout and login again with new
+// credentials.
+func requireAuth(ctx *router.Context, next router.Handler) {
+	appstatus.Infof(ctx.Request.Context(), "entered requireAuth")
+	user := auth.CurrentIdentity(ctx.Request.Context())
+	appstatus.Infof(ctx.Request.Context(), string(user))
+	if user.Kind() == identity.Anonymous {
+		// User is not logged in.
+		url, err := auth.LoginURL(ctx.Request.Context(), ctx.Request.URL.RequestURI())
+		if err != nil {
+			logging.Errorf(ctx.Request.Context(), "Fetching LoginURL: %s", err.Error())
+			http.Error(ctx.Writer, "Internal server error while fetching Login URL.", http.StatusInternalServerError)
+		} else {
+			http.Redirect(ctx.Writer, ctx.Request, url, http.StatusFound)
+		}
+		return
+	}
+
+	isAuthorized, err := auth.IsMember(ctx.Request.Context(), authGroup)
+	switch {
+	case err != nil:
+		logging.Errorf(ctx.Request.Context(), "Checking Auth Membership: %s", err.Error())
+		http.Error(ctx.Writer, "Internal server error while checking authorization.", http.StatusInternalServerError)
+	case !isAuthorized:
+		ctx.Writer.WriteHeader(http.StatusForbidden)
+		templates.MustRender(ctx.Request.Context(), ctx.Writer, "pages/access-denied.html", nil)
+	default:
+		next(ctx)
+	}
+}
+
+// prepareTemplates configures templates.Bundle used by all UI handlers.
+func prepareTemplates(opts *server.Options) *templates.Bundle {
+	return &templates.Bundle{
+		Loader: templates.FileSystemLoader("templates"),
+		// Controls whether templates are cached.
+		DebugMode: func(context.Context) bool { return !opts.Prod },
+		DefaultArgs: func(ctx context.Context, e *templates.Extra) (templates.Args, error) {
+			logoutURL, err := auth.LogoutURL(ctx, e.Request.URL.RequestURI())
+			if err != nil {
+				return nil, err
+			}
+
+			return templates.Args{
+				"AuthGroup":       authGroup,
+				"AuthServiceHost": opts.AuthServiceHost,
+				"User":            auth.CurrentUser(ctx).Email,
+				"LogoutURL":       logoutURL,
+			}, nil
+		},
+	}
+}
+
+func pageBase(srv *server.Server) router.MiddlewareChain {
+	return router.NewMiddlewareChain(
+		auth.Authenticate(srv.CookieAuth),
+		templates.WithTemplates(prepareTemplates(&srv.Options)),
+		requireAuth,
+	)
+}
+
 func main() {
 	modules := []module.Module{
 		cron.NewModuleFromFlags(),
+		encryptedcookies.NewModuleFromFlags(), // Required for auth sessions.
+		gaeemulation.NewModuleFromFlags(),     // Needed by cfgmodule.
+		secrets.NewModuleFromFlags(),          // Needed by encryptedcookies.
 	}
 	server.Main(nil, modules, func(srv *server.Server) error {
+		logging.Infof(srv.Context, "Registering middleware")
+		mw := pageBase(srv)
+
+		srv.Routes.Static("/static/", mw, http.Dir("./static"))
+
 		client, err := setupClient(srv)
 		if err != nil {
 			return err

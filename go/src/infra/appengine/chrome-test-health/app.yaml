@@ -17,18 +17,28 @@ handlers:
   secure: always
   script: auto
 
-- url: /(.*\.(png|css|js|txt))$
-  static_files: static/\1
-  upload: static/(.*)
+- url: /static
+  static_dir: static
+  secure: always
 
-- url: /(.*)
-  static_files: static/index.html
-  upload: static/index.html
+- url: /.*
+  script: auto
+  secure: always
 
 luci_gae_vars:
   chrome-resources-staging:
     AUTH_SERVICE_HOST: chrome-infra-auth-dev.appspot.com
+    TINK_AEAD_KEY: sm://tink-aead-primary
+    OAUTH_CLIENT_ID: 110316105068-lppqfaqdlq5nnnbdv9esuqbgaltb78jf.apps.googleusercontent.com
+    OAUTH_CLIENT_SECRET: sm://oauth-client-secret
+    OAUTH_REDIRECT_URL: https://chrome-resources-staging.appspot.com/auth/openid/callback
+    ROOT_SECRET: sm://root-secret
 
 entrypoint: >
   main
   -auth-service-host ${AUTH_SERVICE_HOST}
+  -primary-tink-aead-key ${TINK_AEAD_KEY}
+  -encrypted-cookies-client-id ${OAUTH_CLIENT_ID}
+  -encrypted-cookies-client-secret ${OAUTH_CLIENT_SECRET}
+  -encrypted-cookies-redirect-url ${OAUTH_REDIRECT_URL}
+  -root-secret ${ROOT_SECRET}
