@@ -264,6 +264,27 @@ func GetRemotes(gitRepo string) ([]string, error) {
 	return remotes, nil
 }
 
+var remoteURLRegex = regexp.MustCompile(`^https://([^/]+)/(.*)$`)
+
+func GetRemoteHostAndProject(gitRepo string) (string, string, error) {
+	output, err := RunGit(gitRepo, []string{"ls-remote", "--get-url"})
+	if err != nil {
+		return "", "", err
+	}
+
+	groups := remoteURLRegex.FindStringSubmatch(strings.TrimSpace(output.Stdout))
+	return groups[1], groups[2], nil
+}
+
+func GetRepoRelativePath(gitRepo, file string) (string, error) {
+	output, err := RunGit(gitRepo, []string{"ls-files", "-full-name", file})
+	if err != nil {
+		return "", err
+	}
+
+	return strings.TrimSpace(output.Stdout), nil
+}
+
 // AddRemote adds a remote.
 func AddRemote(gitRepo, remote, remoteLocation string) error {
 	output, err := RunGit(gitRepo, []string{"remote", "add", remote, remoteLocation})
