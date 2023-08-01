@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ae10f89_9b20f187",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-08-01T00:07:38Z",
+      "side": 1,
+      "message": "Extend timeout",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 21
+      },
+      "revId": "bd06cc2c221c3a4b4c9ed428995f17e6c7989643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f0e5316_6dc3f848",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-08-01T00:07:38Z",
+      "side": 1,
+      "message": "SGTM % a typo in commit message.",
+      "revId": "bd06cc2c221c3a4b4c9ed428995f17e6c7989643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
