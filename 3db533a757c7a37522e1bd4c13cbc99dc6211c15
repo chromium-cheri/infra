@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9759d496_df407e96",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/App.test.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-08-01T20:47:51Z",
+      "side": 1,
+      "message": "Neat",
+      "revId": "3db533a757c7a37522e1bd4c13cbc99dc6211c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d9de21c_3326ef0d",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/App.test.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-08-01T20:47:51Z",
+      "side": 1,
+      "message": "This is superfluous. Just go with:\n```\nwindow.location.search \u003d \u0027https://test.com?placeholder\u003dp\u0026comp\u003dAdmin\u0027;\n```",
+      "revId": "3db533a757c7a37522e1bd4c13cbc99dc6211c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1751a4bf_3553217f",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/App.test.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-08-01T20:47:51Z",
+      "side": 1,
+      "message": "Might as well have two items in there and make sure that you get the proper array back.",
+      "revId": "3db533a757c7a37522e1bd4c13cbc99dc6211c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da51a492_18fcc7c6",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/App.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-08-01T20:47:51Z",
+      "side": 1,
+      "message": "Break this up across multiple lines so that it doesn\u0027t wrap beyond the 80 column text limit",
+      "revId": "3db533a757c7a37522e1bd4c13cbc99dc6211c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b06a975_cee90477",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/components/ComponentParams.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-08-01T20:47:51Z",
+      "side": 1,
+      "message": "Why the removeItem?",
+      "revId": "3db533a757c7a37522e1bd4c13cbc99dc6211c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62d31075_a5167ddd",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/resources/ResourcesSearchParams.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-08-01T20:47:51Z",
+      "side": 1,
+      "message": "We don\u0027t need to remove the localstorage preference just because someone switched out of directory view.",
+      "revId": "3db533a757c7a37522e1bd4c13cbc99dc6211c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26d1124b_1cd097a9",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/pages/resources/ResourcesPage.test.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-08-01T20:47:51Z",
+      "side": 1,
+      "message": "I think you can do something like:\n```\nexpect(formatDate(mockMetricsContext.mock.calls[0][0].date)).toEqual(formatDate(new Date())\n```\nBut it\u0027s not really needed here since you can test date below.",
+      "revId": "3db533a757c7a37522e1bd4c13cbc99dc6211c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f5c818a_749d2991",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/pages/resources/ResourcesPage.test.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-08-01T20:47:51Z",
+      "side": 1,
+      "message": "Similar to the other comment. Just use a string instead here.",
+      "revId": "3db533a757c7a37522e1bd4c13cbc99dc6211c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39fb4996_04edf717",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/pages/resources/ResourcesPage.test.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-08-01T20:47:51Z",
+      "side": 1,
+      "message": "See comment above to see how you can check against the date",
+      "revId": "3db533a757c7a37522e1bd4c13cbc99dc6211c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
