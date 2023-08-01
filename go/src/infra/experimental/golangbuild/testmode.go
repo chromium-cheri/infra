@@ -8,6 +8,7 @@ import (
 	"bufio"
 	"bytes"
 	"context"
+	"encoding/json"
 	"fmt"
 	"hash/crc32"
 	"infra/experimental/golangbuild/golangbuildpb"
@@ -82,6 +83,30 @@ func runGoTests(ctx context.Context, spec *buildSpec, shard testShard) error {
 	}
 	gorootSrc := filepath.Join(spec.goroot, "src")
 
+	if spec.inputs.CompileOnly {
+		// Determine what ports to compile.
+		ports, err := goDistList(ctx, spec, shard)
+		if err != nil {
+			return err
+		}
+		if len(ports) == 0 {
+			// No ports were selected to compile. Explicitly return early.
+			return nil
+		}
+
+		// Compile the selected ports.
+		// If testing any one port fails, keep going and report all at the end.
+		var testErrors []error
+		for _, p := range ports {
+			// TODO(go.dev/issue/23037): Turn on -json flag once go build supports it.
+			testCmd := spec.goCmd(ctx, gorootSrc, spec.goTestArgs("std", "cmd")...)
+			if err := cmdStepRun(ctx, fmt.Sprintf("compile %s port", p), testCmd, false); err != nil {
+				testErrors = append(testErrors, err)
+			}
+		}
+		return errors.Join(testErrors...)
+	}
+
 	// We have two paths, unfortunately: a simple one for Go 1.21+ that uses dist test -json,
 	// and a two-step path for Go 1.20 and older that uses go test -json and dist test (without JSON).
 	hasDistTestJSON := spec.inputs.GoBranch != "release-branch.go1.20" && spec.inputs.GoBranch != "release-branch.go1.19"
@@ -106,7 +131,7 @@ func runGoTests(ctx context.Context, spec *buildSpec, shard testShard) error {
 	}
 	// Go 1.21+ path.
 
-	// Determine what to run.
+	// Determine what tests to run.
 	//
 	// If noSharding is true, tests will be left as the empty slice, which means to
 	// use dist test's default behavior of running all tests.
@@ -161,6 +186,48 @@ func goDistTestList(ctx context.Context, spec *buildSpec, shard testShard) (test
 	return tests, nil
 }
 
+func goDistList(ctx context.Context, spec *buildSpec, shard testShard) (ports []string, err error) {
+	step, ctx := build.StartStep(ctx, "list ports")
+	defer endStep(step, &err)
+
+	// Run go tool dist list -json.
+	listCmd := spec.distListCmd(ctx, spec.goroot)
+	listOutput, err := cmdStepOutput(ctx, "go tool dist list -json", listCmd, false)
+	if err != nil {
+		return nil, err
+	}
+
+	// Parse the JSON output and
+	// select ports matching this shard.
+	var allPorts []struct {
+		GOOS       string
+		GOARCH     string
+		FirstClass bool
+		Broken     bool `json:",omitempty"`
+	}
+	err = json.Unmarshal(listOutput, &allPorts)
+	if err != nil {
+		return nil, fmt.Errorf("parsing port list from dist: %v", err)
+	}
+	for _, p := range allPorts {
+		if p.FirstClass {
+			// By policy, first-class ports always have a pre-submit builder,
+			// and there's not enough benefit to include them here.
+			continue
+		}
+		port := p.GOOS + "/" + p.GOARCH
+		if shard != noSharding && shard.shouldRunTest(port) {
+			ports = append(ports, port)
+		}
+	}
+	portList := strings.Join(ports, "\n")
+	if len(ports) == 0 {
+		portList = "(no ports selected)"
+	}
+	io.WriteString(step.Log("ports"), portList)
+	return ports, nil
+}
+
 func fetchSubrepoAndRunTests(ctx context.Context, spec *buildSpec) error {
 	if spec.inputs.Project == "go" {
 		return infraErrorf("fetchSubrepoAndRunTests called for a main Go repo builder")
@@ -176,7 +243,7 @@ func fetchSubrepoAndRunTests(ctx context.Context, spec *buildSpec) error {
 	}
 
 	// Test this specific subrepo.
-	// If testing any one nested module fails, keep going and report all the end.
+	// If testing any one nested module fails, keep going and report all at the end.
 	modules, err := repoToModules(ctx, spec, repoDir)
 	if err != nil {
 		return err
@@ -195,10 +262,7 @@ func fetchSubrepoAndRunTests(ctx context.Context, spec *buildSpec) error {
 			testErrors = append(testErrors, err)
 		}
 	}
-	if len(testErrors) > 0 {
-		return errors.Join(testErrors...)
-	}
-	return nil
+	return errors.Join(testErrors...)
 }
 
 // A module is a Go module located on disk.
