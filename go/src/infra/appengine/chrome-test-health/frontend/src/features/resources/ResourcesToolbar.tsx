@@ -9,9 +9,8 @@ import CameraAltIcon from '@mui/icons-material/CameraAlt';
 import TimelineIcon from '@mui/icons-material/Timeline';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { useContext, useEffect, useState } from 'react';
-import { Period } from '../../api/resources';
+import { MetricType, Period } from '../../api/resources';
 import { MetricsContext } from '../context/MetricsContext';
-
 
 function ResourcesToolbar() {
   const { api, params } = useContext(MetricsContext);
@@ -60,6 +59,10 @@ function ResourcesToolbar() {
     if (isDirectory !== null) {
       api.updateDirectoryView(isDirectory);
     }
+  };
+
+  const handleMetricChange = (event) => {
+    api.updateTimelineMetric(event.target.value);
   };
 
   return (
@@ -141,6 +144,24 @@ function ResourcesToolbar() {
               </ToggleButtonGroup>
             </Stack>
           </Grid>
+
+          {params.timelineView ?
+          <Grid item xs={1}>
+            <FormControl data-testid="formControlMetricTest" fullWidth variant="standard">
+              <InputLabel shrink={true}>Metric</InputLabel>
+              <Select
+                value={params.timelineMetric}
+                label="Show Metric"
+                onChange={handleMetricChange}
+              >
+                <MenuItem value={MetricType.NUM_RUNS}># Runs</MenuItem>
+                <MenuItem value={MetricType.NUM_FAILURES}># Failures</MenuItem>
+                <MenuItem value={MetricType.TOTAL_RUNTIME}>Total Runtime</MenuItem>
+                <MenuItem value={MetricType.AVG_CORES}>Avg Cores</MenuItem>
+                <MenuItem value={MetricType.AVG_RUNTIME}>Avg Runtime</MenuItem>
+              </Select>
+            </FormControl>
+          </Grid> : null}
 
         </Grid>
       </Toolbar>
