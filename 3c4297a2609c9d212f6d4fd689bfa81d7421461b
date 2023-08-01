@@ -101,6 +101,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "726d5d59_4f30b1bc",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-08-01T21:38:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03d0217f_40788243",
+      "revId": "3c4297a2609c9d212f6d4fd689bfa81d7421461b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9d25f03_9e087ccf",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-08-01T21:38:10Z",
+      "side": 1,
+      "message": "Unit tests are not complete because I\u0027m running into issues.",
+      "parentUuid": "1e3a8d6d_29e90380",
+      "range": {
+        "startLine": 448,
+        "startChar": 0,
+        "endLine": 449,
+        "endChar": 46
+      },
+      "revId": "3c4297a2609c9d212f6d4fd689bfa81d7421461b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dad8452d_962d95c9",

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1973135_2a447279",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-08-01T21:38:10Z",
+      "side": 1,
+      "message": "For some reason, this last test causes issues with the regex for all the above tests. If you comment out this test, the above run fine. I suspect it has something to do with regexp and parallelism, but I\u0027m not sure.\n\nInvestigating...",
+      "revId": "3cbe07db8ffb7e06bf0cfd0d6e1d63532d7120aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
