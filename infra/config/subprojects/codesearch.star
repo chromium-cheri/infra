@@ -65,6 +65,7 @@ def builder(
         os = None,
         cpu_cores = None,
         cpu = None,
+        machine_type = None,
         properties = None,
         builder_group_property_name = "mastername",
         caches = None,
@@ -85,6 +86,7 @@ def builder(
       os: the target OS dimension.
       cpu_cores: the CPU cores count dimension (as string).
       cpu: the CPU architecture (as string)
+      machine_type: the machine type.
       properties: a dict with properties to pass to the recipe.
       builder_group_property_name: the name of the property to set with the
         builder group.
@@ -120,17 +122,22 @@ def builder(
         "scandeps_server": scandeps_server,
     }
 
+    dimensions = {
+        "os": os or "Ubuntu-22",
+        "cpu": cpu or "x86-64",
+        "cores": cpu_cores or "8",
+        "pool": "luci.infra.codesearch",
+    }
+
+    if machine_type:
+        dimensions["machine_type"] = machine_type
+
     luci.builder(
         name = name,
         bucket = "codesearch",
         executable = executable,
         properties = properties,
-        dimensions = {
-            "os": os or "Ubuntu-22",
-            "cpu": cpu or "x86-64",
-            "cores": cpu_cores or "8",
-            "pool": "luci.infra.codesearch",
-        },
+        dimensions = dimensions,
         caches = caches,
         service_account = "infra-codesearch@chops-service-accounts.iam.gserviceaccount.com",
         execution_timeout = execution_timeout,
@@ -155,6 +162,7 @@ def chromium_genfiles(
         os = None,
         cpu_cores = None,
         cpu = None,
+        machine_type = None,
         xcode_build_version = None):
     """A builder for generating kzips for chromium/src.
 
@@ -179,6 +187,7 @@ def chromium_genfiles(
         os = os,
         cpu_cores = cpu_cores,
         cpu = cpu,
+        machine_type = machine_type,
         caches = [swarming.cache(
             path = "generated",
             name = "codesearch_git_genfiles_repo",
@@ -258,6 +267,7 @@ chromium_genfiles(
         "corpus": "chromium.googlesource.com/codesearch/chromium/src//main",
         "build_config": "android",
     },
+    machine_type = "n1-highmem-8",
 )
 
 chromium_genfiles(
