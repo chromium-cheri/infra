@@ -34,6 +34,24 @@
       "parentUuid": "3d3eeccd_4acab5aa",
       "revId": "d281d79b3f707af6e81b080319419011085a52ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cf151ec_c132a37b",
+        "filename": "go/src/infra/cmd/drone-prober/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-08-01T20:52:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e83973b8_8b22ec1f",
+      "revId": "d281d79b3f707af6e81b080319419011085a52ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
