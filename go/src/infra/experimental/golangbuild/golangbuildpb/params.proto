@@ -37,9 +37,8 @@ message Inputs {
   // The build fails if the check is on but its system requirements are unmet.
   bool no_network = 17;
 
-  // CompileOnly controls whether tests are compiled, but not run.
-  //
-  // Ignored in MODE_BUILD and irrelevant in MODE_TEST.
+  // CompileOnly controls whether tests are compiled, but not run,
+  // and that this is to be done for all non-first-class ports.
   bool compile_only = 5;
 
   // Extra environment variables to set for building and testing.

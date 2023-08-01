@@ -111,9 +111,8 @@ type Inputs struct {
 	// This mode is only supported on Linux systems with unshare and ip available.
 	// The build fails if the check is on but its system requirements are unmet.
 	NoNetwork bool `protobuf:"varint,17,opt,name=no_network,json=noNetwork,proto3" json:"no_network,omitempty"`
-	// CompileOnly controls whether tests are compiled, but not run.
-	//
-	// Ignored in MODE_BUILD and irrelevant in MODE_TEST.
+	// CompileOnly controls whether tests are compiled, but not run,
+	// and that this is to be done for all non-first-class ports.
 	CompileOnly bool `protobuf:"varint,5,opt,name=compile_only,json=compileOnly,proto3" json:"compile_only,omitempty"`
 	// Extra environment variables to set for building and testing.
 	Env map[string]string `protobuf:"bytes,6,rep,name=env,proto3" json:"env,omitempty" protobuf_key:"bytes,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value,proto3"`
