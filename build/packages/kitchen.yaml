@@ -13,6 +13,8 @@ platforms:
   - windows-386
   - windows-amd64
   - windows-arm64
+  - linux-ppc64le
+  - solaris-amd64
 go_packages:
   - infra/tools/kitchen
 root: ../../go/bin

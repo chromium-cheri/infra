@@ -16,6 +16,7 @@ platforms:
   - windows-386
   - windows-amd64
   - windows-arm64
+  - solaris-amd64
 go_packages:
   - go.chromium.org/luci/resultdb/cmd/rdb
 install_mode: copy
