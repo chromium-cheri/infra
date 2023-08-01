@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ac67876_9f15d63a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/asuswrt.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-01T16:12:31Z",
+      "side": 1,
+      "message": "please add description",
+      "revId": "09df6d89fb33ff350dd45422de1f3d9790c81b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12524875_8c79a91e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/asuswrt.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-01T16:12:31Z",
+      "side": 1,
+      "message": "please add description",
+      "revId": "09df6d89fb33ff350dd45422de1f3d9790c81b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f761eb74_a193ab36",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/asuswrt.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-01T16:12:31Z",
+      "side": 1,
+      "message": "please add description or rename to `readNvramValueByKey`",
+      "range": {
+        "startLine": 69,
+        "startChar": 5,
+        "endLine": 69,
+        "endChar": 27
+      },
+      "revId": "09df6d89fb33ff350dd45422de1f3d9790c81b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34cca92a_22b4a854",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/asuswrt.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-01T16:12:31Z",
+      "side": 1,
+      "message": "please use getter to avoid cases when state is nil",
+      "range": {
+        "startLine": 130,
+        "startChar": 12,
+        "endLine": 130,
+        "endChar": 21
+      },
+      "revId": "09df6d89fb33ff350dd45422de1f3d9790c81b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34659801_9a66b86f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-01T16:12:31Z",
+      "side": 1,
+      "message": "please add description as the name is not clear.",
+      "revId": "09df6d89fb33ff350dd45422de1f3d9790c81b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c78787da_47905ef4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-01T16:12:31Z",
+      "side": 1,
+      "message": "please add description.",
+      "revId": "09df6d89fb33ff350dd45422de1f3d9790c81b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "540a5836_8cbea19a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/router_ssh_runner.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-01T16:12:31Z",
+      "side": 1,
+      "message": "please add details of the reason why set and why not for other cases.",
+      "revId": "09df6d89fb33ff350dd45422de1f3d9790c81b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
