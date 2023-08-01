@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45d0d200_a0221098",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/inventoryserver_dec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-01T21:02:52Z",
+      "side": 1,
+      "message": "FWIW- this file might make CQ angry since it is generated but doesn\u0027t have the copyright up top, figuring that out tmw",
+      "revId": "dbbeb67cc7db95500212e1a81f073ad0cffbe876",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
