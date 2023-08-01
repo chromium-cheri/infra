@@ -1,4 +1,4 @@
-// Copyright 2019 The Chromium OS Authors. All rights reserved.
+// Copyright 2019 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -1001,6 +1001,12 @@ func (is *InventoryServerImpl) BatchCreateManualRepairRecords(ctx context.Contex
 	return &api.BatchCreateManualRepairRecordsResponse{
 		RepairRecords: allRecords,
 	}, nil
+}
+
+// AddCrosDevices adds new Chrome OS devices to the inventory.
+func (is *InventoryServerImpl) ListDeviceConfigs(ctx context.Context, req *api.ListDeviceConfigsRequest) (resp *api.ListDeviceConfigsResponse, err error) {
+	// TODO(crbug.com/1184794): Remove all the dependencies
+	return nil, grpcutil.GRPCifyAndLogErr(ctx, errors.Reason("Not implemented").Err())
 }
 
 // parseManualRepairRecordResult parses the repair records found in the
