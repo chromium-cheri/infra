@@ -1,0 +1,11 @@
+syntax = 'proto3';
+
+option go_package = "./internal/stableversion";
+
+message RecoveryVersion {
+    string board = 1;
+    string model = 2;
+    string os = 3;
+    string fw = 4;
+    string fw_image = 5;
+}

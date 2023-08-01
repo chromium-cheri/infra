@@ -7,6 +7,9 @@ package stableversion
 import (
 	"context"
 	"fmt"
+	"io/ioutil"
+	"log"
+	"os"
 
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/auth/client/authcli"
@@ -14,6 +17,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/prpc"
 	"google.golang.org/protobuf/encoding/protojson"
+	"google.golang.org/protobuf/proto"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	"infra/cmdsupport/cmdlib"
@@ -38,14 +42,13 @@ var SetStableVersionCmd = &subcommands.Command{
 		r.envFlags.Register(&r.Flags)
 		r.commonFlags.Register(&r.Flags)
 
-		if allowSetModelBoard {
-			r.Flags.StringVar(&r.board, "board", "", `the board or build target (used with model)`)
-			r.Flags.StringVar(&r.model, "model", "", `the model (used with board)`)
-		}
+		r.Flags.StringVar(&r.board, "board", "", `the board or build target (used with model)`)
+		r.Flags.StringVar(&r.model, "model", "", `the model (used with board)`)
 		r.Flags.StringVar(&r.hostname, "hostname", "", `the hostname (used by itself)`)
 		r.Flags.StringVar(&r.os, "os", "", `the OS version to set (no change if empty)`)
 		r.Flags.StringVar(&r.fw, "fw", "", `the firmware version to set (no change if empty)`)
 		r.Flags.StringVar(&r.fwImage, "fwImage", "", `the firmware image version to set (no change if empty)`)
+		r.Flags.BoolVar(&r.local, "local", false, "whether to store stable version information locally")
 
 		return r
 	},
@@ -65,6 +68,7 @@ type setStableVersionRun struct {
 	os       string
 	fw       string
 	fwImage  string
+	local    bool
 }
 
 // Run runs the command, prints the error if there is one, and returns an exit status.
@@ -127,6 +131,20 @@ func (c *setStableVersionRun) innerRun(ctx context.Context, a subcommands.Applic
 	}
 	c.hostname = newHostname
 
+	if c.local {
+		if c.board == "" {
+			return errors.Reason("-board must be specified with -local").Err()
+		}
+		if c.model == "" {
+			return errors.Reason("-model must be specified with -local").Err()
+		}
+		err := c.writeLocalStableVersion()
+		if err != nil {
+			return errors.Annotate(err, "write local stable version").Err()
+		}
+		return nil
+	}
+
 	req, err := c.produceRequest(ctx, a, args, env)
 	if err != nil {
 		return errors.Annotate(err, "set stable version").Err()
@@ -156,5 +174,38 @@ func (c *setStableVersionRun) innerRun(ctx context.Context, a subcommands.Applic
 		return errors.Annotate(err, "get stable version").Err()
 	}
 	fmt.Fprintf(a.GetOut(), "%s\n", out)
+	return nil
+}
+
+// validate verifies command has valid params.
+func (c *setStableVersionRun) writeLocalStableVersion() error {
+
+	path := "recovery_versions"
+	if _, err := os.Stat(path); errors.Is(err, os.ErrNotExist) {
+		err := os.Mkdir(path, os.ModePerm)
+		if err != nil {
+			log.Println(err)
+		}
+	}
+
+	rv := &RecoveryVersion{
+		Board:   c.board,
+		Model:   c.model,
+		Os:      c.os,
+		Fw:      c.fw,
+		FwImage: c.fwImage,
+	}
+
+	out, err := proto.Marshal(rv)
+	if err != nil {
+		log.Fatalln("Failed to encode address book:", err)
+	}
+
+	fname := "recovery_versions/" + c.hostname
+	if err := ioutil.WriteFile(fname, out, 0644); err != nil {
+		log.Fatalln("Failed to write address book:", err)
+	}
+	println("Recovery Version saved: {", rv.String(), "}")
+
 	return nil
 }
