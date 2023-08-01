@@ -338,6 +338,21 @@ func TestGetRemotes(t *testing.T) {
 	assert.StringArrsEqual(t, remotes, []string{"origin", "cros"})
 }
 
+func TestGetRemoteHostAndProject(t *testing.T) {
+	fakeGitRepo := "repo"
+
+	CommandRunnerImpl = cmd.FakeCommandRunner{
+		ExpectedDir: fakeGitRepo,
+		ExpectedCmd: []string{"git", "ls-remote", "--get-url"},
+		Stdout:      "https://chromium.googlesource.com/chromiumos/project1\n",
+	}
+
+	host, project, err := GetRemoteHostAndProject(fakeGitRepo)
+	assert.NilError(t, err)
+	assert.StringsEqual(t, "chromium.googlesource.com", host)
+	assert.StringsEqual(t, "chromiumos/project1", project)
+}
+
 func TestAddRemote(t *testing.T) {
 	fakeGitRepo := "repo"
 	remoteName := "remote"
