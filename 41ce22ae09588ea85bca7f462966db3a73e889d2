@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dac2612e_62a531fc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/asuswrt.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-08-01T22:36:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7881cdec_b292cd52",
+      "range": {
+        "startLine": 118,
+        "startChar": 1,
+        "endLine": 118,
+        "endChar": 14
+      },
+      "revId": "41ce22ae09588ea85bca7f462966db3a73e889d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "650d56c3_055b6929",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58d08320_ecfce136",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/asuswrt.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-08-01T22:36:29Z",
+      "side": 1,
+      "message": "Oh right, my bad.\n\nFixed.",
+      "parentUuid": "650d56c3_055b6929",
+      "range": {
+        "startLine": 120,
+        "startChar": 9,
+        "endLine": 120,
+        "endChar": 51
+      },
+      "revId": "41ce22ae09588ea85bca7f462966db3a73e889d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4337926_eea6ade1",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-08-01T22:15:47Z",
       "side": 1,
       "message": "```\nif c.state.GetAsusModel() \u003d\u003d \"\" {\n     return \"\", errors.Reason(\"asus model is empty or not retrieved from device\").Err()\n}\n```",
+      "range": {
+        "startLine": 139,
+        "startChar": 4,
+        "endLine": 139,
+        "endChar": 40
+      },
+      "revId": "41ce22ae09588ea85bca7f462966db3a73e889d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a23bde30_9a8c855e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/asuswrt.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-08-01T22:36:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4337926_eea6ade1",
       "range": {
         "startLine": 139,
         "startChar": 4,
