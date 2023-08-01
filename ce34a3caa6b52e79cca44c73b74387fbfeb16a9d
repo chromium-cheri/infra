@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c95e9160_790f85e8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-08-01T20:52:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f832096_440c8c48",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 10
+      },
+      "revId": "ce34a3caa6b52e79cca44c73b74387fbfeb16a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8865781e_1718e067",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b50797c4_cab7df07",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-08-01T20:52:52Z",
+      "side": 1,
+      "message": "Done, though it\u0027s a package-level var since you can\u0027t make it a const.",
+      "parentUuid": "8865781e_1718e067",
+      "revId": "ce34a3caa6b52e79cca44c73b74387fbfeb16a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ed785c2_8f45c540",
@@ -71,6 +113,30 @@
       "writtenOn": "2023-07-06T16:57:52Z",
       "side": 1,
       "message": "`fetchOpenWrtConfig` as in the wifirouter package and we only specify for which type we use this method",
+      "range": {
+        "startLine": 149,
+        "startChar": 5,
+        "endLine": 149,
+        "endChar": 26
+      },
+      "revId": "ce34a3caa6b52e79cca44c73b74387fbfeb16a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54591f64_2ebec737",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-08-01T20:52:52Z",
+      "side": 1,
+      "message": "While I see your point and at this time the config is only relevant for OpenWrt, it is not designed to be limited to OpenWrt. In the future we my add other OS types to this (such as ubuntu / intel softap OS images we are prototyping).\n\n```\n// WifiRouterConfig is the format of the Wifi router config JSON file stored in\n// GCS that contains configuration information for all router device types.\n```\n\nWe just don\u0027t have any dynamic config for Gales or AsusWrt devices, since there is only one valid Gale image at a time and AsusWrt devices are statically configured manually (we only have one, and aren\u0027t scaling that up).\n\n\nWill leave as-is.",
+      "parentUuid": "9ed785c2_8f45c540",
       "range": {
         "startLine": 149,
         "startChar": 5,
@@ -104,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "720e127e_9e5d51a1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-08-01T20:52:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0b716e5_007075ee",
+      "range": {
+        "startLine": 152,
+        "startChar": 14,
+        "endLine": 152,
+        "endChar": 17
+      },
+      "revId": "ce34a3caa6b52e79cca44c73b74387fbfeb16a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93ff80b2_3fe7a70b",
@@ -117,6 +207,30 @@
       "writtenOn": "2023-07-06T16:57:52Z",
       "side": 1,
       "message": "please annotate error with `errors.Annotate(err, \"open wrt fetch build info\").Err()`",
+      "range": {
+        "startLine": 212,
+        "startChar": 9,
+        "endLine": 212,
+        "endChar": 12
+      },
+      "revId": "ce34a3caa6b52e79cca44c73b74387fbfeb16a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a71a7832_8de86388",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-08-01T20:52:52Z",
+      "side": 1,
+      "message": "Done. And did it for all the openwrt execs. I made openwrt one word though because it looks abnormal split apart.",
+      "parentUuid": "93ff80b2_3fe7a70b",
       "range": {
         "startLine": 212,
         "startChar": 9,
@@ -150,6 +264,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f63fff2f_696b146c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-08-01T20:52:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12e90124_817fd599",
+      "range": {
+        "startLine": 223,
+        "startChar": 9,
+        "endLine": 223,
+        "endChar": 12
+      },
+      "revId": "ce34a3caa6b52e79cca44c73b74387fbfeb16a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5d6e3e9_99ad259b",
@@ -163,6 +301,30 @@
       "writtenOn": "2023-07-06T16:57:52Z",
       "side": 1,
       "message": "I think you can simplify the logic to make it more clear\n```\nif p :\u003d info.GetDut().GetProvisionedInfo(); p.GetCrosVersion() \u003d\u003d \"\" {\n\t\treturn errors.Reason(\"Dut.ProvisionedInfo.CrosVersion is empty\").Err()\n}\n```",
+      "range": {
+        "startLine": 236,
+        "startChar": 1,
+        "endLine": 246,
+        "endChar": 2
+      },
+      "revId": "ce34a3caa6b52e79cca44c73b74387fbfeb16a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "015425cf_2d859ae0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-08-01T20:52:52Z",
+      "side": 1,
+      "message": "`tlw.Dut` does not have a `GetProvisionedInfo`, so I cannot. While it is based on a proto, the interface abstraction limits the usage.",
+      "parentUuid": "c5d6e3e9_99ad259b",
       "range": {
         "startLine": 236,
         "startChar": 1,
