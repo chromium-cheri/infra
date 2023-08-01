@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39716607_54ad0916",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-08-01T09:32:32Z",
+      "side": 1,
+      "message": "LGTM with few nit",
+      "revId": "a6dbd03b63bf3c8371a2802872297ccbb668260f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73c0bc49_6175e976",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-08-01T09:32:32Z",
+      "side": 1,
+      "message": "nit: space",
+      "range": {
+        "startLine": 452,
+        "startChar": 37,
+        "endLine": 452,
+        "endChar": 38
+      },
+      "revId": "a6dbd03b63bf3c8371a2802872297ccbb668260f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21dcb0df_7df9b11d",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/chameleon.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-08-01T09:32:32Z",
+      "side": 1,
+      "message": "nit: space",
+      "range": {
+        "startLine": 41,
+        "startChar": 76,
+        "endLine": 41,
+        "endChar": 77
+      },
+      "revId": "a6dbd03b63bf3c8371a2802872297ccbb668260f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97ac4101_220c501c",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/chameleon.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-08-01T09:32:32Z",
+      "side": 1,
+      "message": "nit: space",
+      "range": {
+        "startLine": 43,
+        "startChar": 37,
+        "endLine": 43,
+        "endChar": 38
+      },
+      "revId": "a6dbd03b63bf3c8371a2802872297ccbb668260f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
