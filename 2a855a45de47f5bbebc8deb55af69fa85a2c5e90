@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05fd32f0_3ee0372b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/push_bots_for_admin_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-08-01T22:15:57Z",
+      "side": 1,
+      "message": "reboot_by_request is the wrapper action to check if reboot is needed, I think we want to use `action:Labstation reboot` in here, which is the actual action that do reboot.\n\nIn addition you might also want to query `action:Power cycle by RPM` as it can revives a \"dead\" labstation.",
+      "revId": "2a855a45de47f5bbebc8deb55af69fa85a2c5e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2886deee_2d758fce",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/push_bots_for_admin_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-08-01T22:15:57Z",
+      "side": 1,
+      "message": "Should we check if the action passed from results? As we don\u0027t need to attempt if such action fails or skipped.",
+      "revId": "2a855a45de47f5bbebc8deb55af69fa85a2c5e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
