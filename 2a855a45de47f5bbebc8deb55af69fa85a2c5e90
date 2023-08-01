@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4a2905c_130e682a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/push_bots_for_admin_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-08-01T22:48:29Z",
+      "side": 1,
+      "message": "First part done. For second part, I added a TODO.",
+      "parentUuid": "05fd32f0_3ee0372b",
+      "revId": "2a855a45de47f5bbebc8deb55af69fa85a2c5e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2886deee_2d758fce",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-08-01T22:15:57Z",
       "side": 1,
       "message": "Should we check if the action passed from results? As we don\u0027t need to attempt if such action fails or skipped.",
+      "revId": "2a855a45de47f5bbebc8deb55af69fa85a2c5e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ccf8501_9541fb0b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/push_bots_for_admin_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-08-01T22:48:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2886deee_2d758fce",
       "revId": "2a855a45de47f5bbebc8deb55af69fa85a2c5e90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
