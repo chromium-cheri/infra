@@ -103,6 +103,7 @@ CIPD_PACKAGE_BUILDERS = {
         'linux-386',  # ~60 sec
         'linux-arm',  # ~60 sec
         'linux-arm64',  # ~60 sec
+        'solaris-amd64',
     ],
     'infra-packager-linux-xc2': [
         'aix-ppc64',  # ~5 sec
@@ -113,6 +114,7 @@ CIPD_PACKAGE_BUILDERS = {
         'linux-ppc64le',  # ~40 sec
         'linux-riscv64',  # ~5 sec
         'linux-s390x',  # ~40 sec
+
     ],
     'infra-packager-mac-64': [
         # NOTE: Mac packages need to be codesigned and so can ONLY be packaged
