@@ -79,10 +79,10 @@ function ResourcesTable() {
       >
         {date}
         {
-        params.ascending ?
+        params.sortIndex !== -1 ? (params.ascending ?
         <ArrowUpwardIcon className={datesToShow[params.sortIndex] === date ? styles.icon : styles.iconNoShow}/> :
-        <ArrowDownwardIcon className={datesToShow[params.sortIndex] === date ? styles.icon : styles.iconNoShow}/>
-        }
+        <ArrowDownwardIcon className={datesToShow[params.sortIndex] === date ? styles.icon : styles.iconNoShow}/>) :
+        null}
       </Button>
     );
   }

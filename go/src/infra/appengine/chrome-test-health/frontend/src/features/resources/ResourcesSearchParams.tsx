@@ -15,6 +15,7 @@ export const PERIOD = 'period';
 export const SORT_BY = 'sort';
 export const ASCENDING = 'asc';
 export const TIMELINE_VIEW = 'tl';
+export const TIMELINE_VIEW_METRIC = 'tlm';
 export const DIRECTORY_VIEW = 'dir';
 export const SORT_INDEX = 'ind';
 
@@ -42,6 +43,7 @@ function ResourcesParamControls() {
     newSearchParams.set(DIRECTORY_VIEW, String(params.directoryView));
     if (params.timelineView) {
       newSearchParams.set(SORT_INDEX, String(params.sortIndex));
+      newSearchParams.set(TIMELINE_VIEW_METRIC, String(params.timelineMetric));
     }
     setSearchParams(newSearchParams);
     // We don't want a dependency on searchParams
