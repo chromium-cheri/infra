@@ -14,6 +14,7 @@ import (
 	"github.com/golang/protobuf/proto"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/cron"
 	"go.chromium.org/luci/server/gaeemulation"
 	"go.chromium.org/luci/server/module"
 	"go.chromium.org/luci/server/router"
@@ -60,6 +61,8 @@ func main() {
 			Service: &RotationProxyServer{},
 			Prelude: checkAPIAccess,
 		})
+
+		cron.RegisterHandler("delete-old-rotations", DeleteOldRotations)
 		return nil
 	})
 }

@@ -28,6 +28,9 @@ import (
 type Rotation struct {
 	Name  string       `gae:"$id"`
 	Proto rpb.Rotation `gae:"proto,noindex"`
+	// The last time that this rotation got updated.
+	// Used to remove unused rotations from datastore.
+	LastUpdated time.Time `gae:"last_updated"`
 }
 
 // RotationProxyServer implements the proto service RotationProxyService.
@@ -99,8 +102,9 @@ func (rps *RotationProxyServer) BatchUpdateRotations(ctx context.Context, reques
 	entities := make([]*Rotation, len(request.Requests))
 	for i, req := range request.Requests {
 		entities[i] = &Rotation{
-			Name:  req.Rotation.Name,
-			Proto: *req.Rotation,
+			Name:        req.Rotation.Name,
+			Proto:       *req.Rotation,
+			LastUpdated: clock.Now(ctx),
 		}
 	}
 	err := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
