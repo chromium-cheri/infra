@@ -12,7 +12,9 @@ import { COMPONENT } from './features/components/ComponentParams';
 const App = () => {
   const params = new URLSearchParams(window.location.search);
   const props = {
-    components: params.has(COMPONENT) ? params.getAll(COMPONENT) : ['Blink'],
+    components: params.has(COMPONENT) ?
+    params.getAll(COMPONENT) :
+    localStorage.getItem(COMPONENT)?.split(',') || ['Blink'],
   };
   return (
     <div className="App">
