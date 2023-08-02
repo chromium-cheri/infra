@@ -263,7 +263,8 @@ chromium_genfiles(
         "corpus": "chromium.googlesource.com/codesearch/chromium/src//main",
         "build_config": "android",
     },
-    machine_type = "n1-highmem-8",
+    cpu_cores = "16",
+    machine_type = "n1-standard-16",
 )
 
 chromium_genfiles(
