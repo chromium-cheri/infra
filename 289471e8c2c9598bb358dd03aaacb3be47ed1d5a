@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6f4da58_857ec09f",
+        "filename": "infra/config/subprojects/codesearch.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-02T17:52:16Z",
+      "side": 1,
+      "message": "add cpu_cores \u003d \"16\"?",
+      "range": {
+        "startLine": 266,
+        "startChar": 35,
+        "endLine": 266,
+        "endChar": 36
+      },
+      "revId": "289471e8c2c9598bb358dd03aaacb3be47ed1d5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
