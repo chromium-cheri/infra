@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "004b2d0b_cbfdebe5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-02T17:50:44Z",
+      "side": 1,
+      "message": "Supposed to fix https://ci.chromium.org/ui/p/infra-internal/builders/prod/infra-docker-images-continuous/28800/overview",
+      "revId": "fae1a7db5b5df698dccd790380a6e93283e441af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
