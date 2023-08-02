@@ -7517,6 +7517,39 @@
               ],
               "allow_fail_after_recovery": true,
               "run_control": "ALWAYS_RUN"
+            },
+            {
+              "name": "Reset CCD to factory settings",
+              "docs": [
+                "Reset CCD to the factory settings."
+              ],
+              "conditions": [
+                {
+                  "name": "Servo main device is GSC chip",
+                  "docs": [
+                    "Verify that main device is c2d2/cr50/GSC"
+                  ],
+                  "dependencies": [
+                    {
+                      "name": "is_servo_v4",
+                      "docs": [
+                        "This action will detect whether or not the attached servo device is of type V4."
+                      ],
+                      "exec_name": "is_servo_v4",
+                      "run_control": "RERUN_AFTER_RECOVERY"
+                    }
+                  ],
+                  "exec_name": "servo_main_device_is_gsc",
+                  "run_control": "RERUN_AFTER_RECOVERY"
+                }
+              ],
+              "exec_name": "servo_set",
+              "exec_args": [
+                "command:cr50_uart_cmd",
+                "string_value:ccd reset factory"
+              ],
+              "allow_fail_after_recovery": true,
+              "run_control": "ALWAYS_RUN"
             }
           ],
           "exec_name": "init_dut_for_servo",
@@ -8533,6 +8566,39 @@
                   "exec_args": [
                     "command:cr50_testlab",
                     "string_value:open"
+                  ],
+                  "allow_fail_after_recovery": true,
+                  "run_control": "ALWAYS_RUN"
+                },
+                {
+                  "name": "Reset CCD to factory settings",
+                  "docs": [
+                    "Reset CCD to the factory settings."
+                  ],
+                  "conditions": [
+                    {
+                      "name": "Servo main device is GSC chip",
+                      "docs": [
+                        "Verify that main device is c2d2/cr50/GSC"
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "is_servo_v4",
+                          "docs": [
+                            "This action will detect whether or not the attached servo device is of type V4."
+                          ],
+                          "exec_name": "is_servo_v4",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "exec_name": "servo_main_device_is_gsc",
+                      "run_control": "RERUN_AFTER_RECOVERY"
+                    }
+                  ],
+                  "exec_name": "servo_set",
+                  "exec_args": [
+                    "command:cr50_uart_cmd",
+                    "string_value:ccd reset factory"
                   ],
                   "allow_fail_after_recovery": true,
                   "run_control": "ALWAYS_RUN"
@@ -9880,39 +9946,6 @@
             "expected_string_value:on"
           ],
           "recoveries": [
-            {
-              "name": "Open gsc testlab",
-              "docs": [
-                "If servo uses c2d2/cr50/gsc to control the DUT, open testlab will allowed to work (cr50_reboot, cold_reset, warm_reset)"
-              ],
-              "conditions": [
-                {
-                  "name": "Servo main device is GSC chip",
-                  "docs": [
-                    "Verify that main device is c2d2/cr50/GSC"
-                  ],
-                  "dependencies": [
-                    {
-                      "name": "is_servo_v4",
-                      "docs": [
-                        "This action will detect whether or not the attached servo device is of type V4."
-                      ],
-                      "exec_name": "is_servo_v4",
-                      "run_control": "RERUN_AFTER_RECOVERY"
-                    }
-                  ],
-                  "exec_name": "servo_main_device_is_gsc",
-                  "run_control": "RERUN_AFTER_RECOVERY"
-                }
-              ],
-              "exec_name": "servo_set",
-              "exec_args": [
-                "command:cr50_testlab",
-                "string_value:open"
-              ],
-              "allow_fail_after_recovery": true,
-              "run_control": "ALWAYS_RUN"
-            },
             {
               "name": "Stop servod",
               "docs": [
