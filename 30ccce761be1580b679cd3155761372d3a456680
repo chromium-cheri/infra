@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f87fdb4c_0c70d1ac",
+        "filename": "go/src/infra/cros/recovery/config_tries/cros_repair.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 7534,
+      "author": {
+        "id": 1136059
+      },
+      "writtenOn": "2023-08-02T20:23:25Z",
+      "side": 1,
+      "message": "Does is_servo_v4 mean ccd? Will servo_micro_with_servo_v4 meet this dependency? THis should not be run on servo micro or c2d2.",
+      "range": {
+        "startLine": 7534,
+        "startChar": 31,
+        "endLine": 7534,
+        "endChar": 42
+      },
+      "revId": "30ccce761be1580b679cd3155761372d3a456680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
