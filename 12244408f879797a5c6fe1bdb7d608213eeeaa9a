@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43913e41_1586b6ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-08-02T15:03:13Z",
+      "side": 1,
+      "message": "thanks! LGTM overall and I don\u0027t mind moving ahead with this direction. just left a couple suggestions and a bigger comment discussing the structure of this long-term. I\u0027m curious to hear your thoughts on it.",
+      "revId": "12244408f879797a5c6fe1bdb7d608213eeeaa9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70a1d9bb_7e18be58",
+        "filename": "go/src/infra/experimental/golangbuild/golangbuildpb/params.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-08-02T15:03:13Z",
+      "side": 1,
+      "message": "I would argue for possibly making this a test mode flag. maybe like \"compile_only_misc_ports\" or something. it\u0027s a bit weird since this is kind of different from how the other builds work.\n\nanyway, doesn\u0027t need to happen right now, a TODO or something is fine.",
+      "range": {
+        "startLine": 41,
+        "startChar": 5,
+        "endLine": 41,
+        "endChar": 63
+      },
+      "revId": "12244408f879797a5c6fe1bdb7d608213eeeaa9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "599f077b_de822733",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-08-02T15:03:13Z",
+      "side": 1,
+      "message": "part of me is surprised that this is happening in test mode. I mean, it makes sense given that this is where all the sharding logic lives. the alternative would be to shard build-mode builders (since you really don\u0027t need to build Go for amd64 at all for this, right?) from the coordinator, but I guess that\u0027s more complicated.\n\nperhaps another route this could go is:\n(1) add cross-compilation-only details (GOOS, GOARCH, and a flag for enabling it; perhaps it\u0027s a proto submessage) to the build mode proto.\n(2) add a compile-only flag to coordinator mode (so it never tries to run test shards at all).\n(3) make 2 builders for each of the N misc-compile ports: a coordinator builder with the compile-only flag that points a build_builder with the cross-compilation flags set.\n\nthis is a bit closer to what we have today, but I admit it\u0027s a bit wasteful since you\u0027re not sharing the coordinator builder. on the other hand, I think it conceptually fits the current model a bit better.\n\none glaring hole with this idea is builder naming. what would it be called? gotip-linux-amd64-nocgo-compile_only_linux_mips64le?\n\nnothing really actionable here, just wanted to share my thoughts and see if you had any other thoughts on it.",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 29
+      },
+      "revId": "12244408f879797a5c6fe1bdb7d608213eeeaa9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "973924cc_19bc6fbe",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-08-02T15:03:13Z",
+      "side": 1,
+      "message": "I think maybe I would prefer breaking out this block and moving it into a function, then calling it from runGoTests\u0027 caller.",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 35
+      },
+      "revId": "12244408f879797a5c6fe1bdb7d608213eeeaa9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
