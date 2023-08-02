@@ -6,7 +6,11 @@ package stableversion
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
+	"io/ioutil"
+	"log"
+	"os"
 
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/auth/client/authcli"
@@ -38,15 +42,14 @@ var SetStableVersionCmd = &subcommands.Command{
 		r.envFlags.Register(&r.Flags)
 		r.commonFlags.Register(&r.Flags)
 
-		if allowSetModelBoard {
-			r.Flags.StringVar(&r.board, "board", "", `the board or build target (used with model)`)
-			r.Flags.StringVar(&r.model, "model", "", `the model (used with board)`)
-		}
+		r.Flags.StringVar(&r.board, "board", "", `the board or build target (used with model)`)
+		r.Flags.StringVar(&r.model, "model", "", `the model (used with board)`)
+
 		r.Flags.StringVar(&r.hostname, "hostname", "", `the hostname (used by itself)`)
 		r.Flags.StringVar(&r.os, "os", "", `the OS version to set (no change if empty)`)
 		r.Flags.StringVar(&r.fw, "fw", "", `the firmware version to set (no change if empty)`)
 		r.Flags.StringVar(&r.fwImage, "fwImage", "", `the firmware image version to set (no change if empty)`)
-
+		r.Flags.BoolVar(&r.local, "local", false, "whether to store stable version information locally")
 		return r
 	},
 }
@@ -65,6 +68,7 @@ type setStableVersionRun struct {
 	os       string
 	fw       string
 	fwImage  string
+	local    bool
 }
 
 // Run runs the command, prints the error if there is one, and returns an exit status.
@@ -127,6 +131,20 @@ func (c *setStableVersionRun) innerRun(ctx context.Context, a subcommands.Applic
 	}
 	c.hostname = newHostname
 
+	if c.local {
+		if c.board == "" {
+			return errors.Reason("-board must be specified with -local").Err()
+		}
+		if c.model == "" {
+			return errors.Reason("-model must be specified with -local").Err()
+		}
+		err := c.writeLocalStableVersion()
+		if err != nil {
+			return errors.Annotate(err, "write local stable version").Err()
+		}
+		return nil
+	}
+
 	req, err := c.produceRequest(ctx, a, args, env)
 	if err != nil {
 		return errors.Annotate(err, "set stable version").Err()
@@ -157,4 +175,41 @@ func (c *setStableVersionRun) innerRun(ctx context.Context, a subcommands.Applic
 	}
 	fmt.Fprintf(a.GetOut(), "%s\n", out)
 	return nil
+}
+
+// validate verifies command has valid params.
+func (c *setStableVersionRun) writeLocalStableVersion() error {
+
+	// Create recovery_versions directory if not yet created
+	path := "recovery_versions"
+	if _, err := os.Stat(path); errors.Is(err, os.ErrNotExist) {
+		err := os.Mkdir(path, os.ModePerm)
+		if err != nil {
+			log.Println(err)
+		}
+	}
+
+	rv := RecoveryVersion{
+		Board:   c.board,
+		Model:   c.model,
+		Os:      c.os,
+		Fw:      c.fw,
+		FwImage: c.fwImage,
+	}
+
+	fname := "recovery_versions/" + c.hostname + ".json"
+	file, _ := json.MarshalIndent(rv, "", " ")
+	_ = ioutil.WriteFile(fname, file, 0644)
+
+	fmt.Println("Recovery Version saved: ", rv)
+
+	return nil
+}
+
+type RecoveryVersion struct {
+	Board   string
+	Model   string
+	Os      string
+	Fw      string
+	FwImage string
 }
