@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4cc6037a_dfa1dc9f",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-08-02T16:58:22Z",
+      "side": 1,
+      "message": "Should we return nil here instead of returning an error or logging?",
+      "range": {
+        "startLine": 471,
+        "startChar": 0,
+        "endLine": 474,
+        "endChar": 2
+      },
+      "revId": "3cbe07db8ffb7e06bf0cfd0d6e1d63532d7120aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a1973135_2a447279",
         "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut_test.go",
         "patchSetId": 4
