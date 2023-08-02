@@ -33,6 +33,24 @@
       "message": "Consider use a map here or deduplicate later, so in corner cases(a labstation reboot multiple times within the period, or success both reboot and RPM action) we don\u0027t add same labstation multiple times.",
       "revId": "de3461b6b3a9a909935e0c90868ea1a114b14506",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11243914_e1f6873a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/push_bots_for_admin_tasks.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-08-02T00:39:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67c554b5_6dd78805",
+      "revId": "de3461b6b3a9a909935e0c90868ea1a114b14506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
