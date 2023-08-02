@@ -26,7 +26,7 @@ type isRemoteAccess = func() (bool, error)
 //
 // If the argument that we're given already looks like a hostname, then the user
 // probably intended to modify a specific device, so we do not preprocess the input.
-func preprocessHostname(common site.CommonFlags, hostname string, getDHBID getDHBID, isRemoteAccess isRemoteAccess) (string, error) {
+func preprocessHostname(common site.CommonFlags, hostname string, getDHBID getDHBID, isRemoteAccess isRemoteAccess, hostnameBypass bool) (string, error) {
 	// By default, these values really should be the real versions "GetDockerHostBoxIdentifier" and "LooksLikeSatlabRemoteAccessContainer".
 	// Set them here so that we never accidentally call a nil function by mistake on the production path.
 	if getDHBID == nil {
@@ -37,8 +37,8 @@ func preprocessHostname(common site.CommonFlags, hostname string, getDHBID getDH
 	}
 	// If the hostname is empty, then the user did not provide it.
 	// Try to provide a direct, helpful error message.
-	if hostname == "" {
-		return "", errors.Reason("hostname cannot be empty").Err()
+	if hostname == "" && !hostnameBypass {
+		return "", errors.Reason("hostname cannot be empty without board/model").Err()
 	}
 
 	// An explicit satlabID was provided. The user may or may not be in the satlab-remote-access

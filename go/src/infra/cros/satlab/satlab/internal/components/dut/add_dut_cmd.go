@@ -5,18 +5,22 @@
 package dut
 
 import (
+	"context"
 	"fmt"
 	"os"
 	"regexp"
 
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/common/errors"
+	"google.golang.org/api/option"
 
 	"infra/cmdsupport/cmdlib"
 
 	"infra/cros/satlab/satlab/internal/commands/dns"
 	"infra/cros/satlab/satlab/internal/components/dut/shivas"
+	"infra/cros/satlab/satlab/internal/pkg/google.golang.org/google/chromeos/moblab"
 	"infra/cros/satlab/satlab/internal/site"
+	"infra/cros/satlab/satlab/internal/stableversion"
 )
 
 // AddDUTCmd is the command that deploys a Satlab DUT.
@@ -73,6 +77,8 @@ func (c *addDUT) Run(a subcommands.Application, args []string, env subcommands.E
 
 // InnerRun is the implementation of run.
 func (c *addDUT) innerRun(a subcommands.Application, args []string, env subcommands.Env) (err error) {
+	ctx := context.Background()
+
 	if err := validateHostname(c.hostname); err != nil {
 		return errors.Annotate(err, "bad hostname").Err()
 	}
@@ -97,6 +103,20 @@ func (c *addDUT) innerRun(a subcommands.Application, args []string, env subcomma
 	// The qualified name of a rack if no information is given is "satlab-...-rack".
 	if c.rack == "" {
 		c.rack = "rack"
+	}
+
+	// Fetch an arbitrary stable version and save locally
+	moblabClient, err := moblab.NewBuildClient(ctx, option.WithCredentialsFile(site.GetServiceAccountPath()))
+	if err != nil {
+		return errors.Annotate(err, "add dut - satlab new moblab api build client").Err()
+	}
+	recovery_version, err := stableversion.FindMostStableBuild(ctx, moblabClient, c.board, c.model)
+	if err != nil {
+		return errors.Annotate(err, "add dut - find most stable build").Err()
+	}
+	err = stableversion.WriteLocalStableVersion(recovery_version, "/config/recovery_versions/")
+	if err != nil {
+		return errors.Annotate(err, "add dut - write local stable version").Err()
 	}
 
 	c.qualifiedHostname = site.MaybePrepend(site.Satlab, dockerHostBoxIdentifier, c.hostname)

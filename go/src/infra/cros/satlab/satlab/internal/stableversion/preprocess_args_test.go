@@ -106,6 +106,7 @@ func TestPreprocessHostname(t *testing.T) {
 				tt.in.hostname,
 				tt.in.getDHBID,
 				tt.in.isRemoteAccess,
+				false,
 			)
 			if tt.errFragment == "" {
 				if err != nil {
