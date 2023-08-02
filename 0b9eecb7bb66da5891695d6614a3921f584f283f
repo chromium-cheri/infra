@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87bb44e4_20e52e26",
+        "filename": "recipes/recipes/windows_image_builder/offline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2023-08-02T22:45:54Z",
+      "side": 1,
+      "message": "4k is the hard limit before we hit api failures in the build. This was added after an outage occurred a couple days back when we hit the limit.",
+      "parentUuid": "7dd8bae9_fa81aaf0",
+      "range": {
+        "startLine": 396,
+        "startChar": 20,
+        "endLine": 396,
+        "endChar": 24
+      },
+      "revId": "0b9eecb7bb66da5891695d6614a3921f584f283f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5940fc3b_6b260cb2",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-08-02T21:55:44Z",
       "side": 1,
       "message": "nit: use another name, e.g. truncated_summary",
+      "range": {
+        "startLine": 398,
+        "startChar": 4,
+        "endLine": 398,
+        "endChar": 11
+      },
+      "revId": "0b9eecb7bb66da5891695d6614a3921f584f283f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea38558f_abcdc099",
+        "filename": "recipes/recipes/windows_image_builder/offline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2023-08-02T22:45:54Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "5940fc3b_6b260cb2",
       "range": {
         "startLine": 398,
         "startChar": 4,
