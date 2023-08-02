@@ -126980,170 +126980,54 @@
       "name": "wifi_router",
       "critical_actions": [
         {
-          "name": "wifirouter_state_broken",
-          "exec_name": "wifirouter_state_broken",
-          "run_control": "RERUN_AFTER_RECOVERY"
+          "name": "Set WifiRouter state to BROKEN",
+          "docs": [
+            "Set the WifiRouter state to BROKEN"
+          ],
+          "exec_name": "wifi_router_set_state",
+          "exec_args": [
+            "state:BROKEN"
+          ],
+          "run_control": "RUN_ONCE"
         },
         {
-          "name": "Device is pingable",
+          "name": "Device is ping-able",
           "exec_name": "cros_ping",
           "timeout": "15s",
           "run_control": "RERUN_AFTER_RECOVERY"
         },
         {
-          "name": "cros_ssh",
-          "exec_name": "cros_ssh",
+          "name": "Identify and set WifiRouter device_type",
+          "docs": [
+            "Identifies the device type of the test AP by probing the device over ssh.",
+            "APs that fail to be identified as one of the supported device types will be left in a broken state."
+          ],
+          "exec_name": "wifi_router_identify_device_type",
           "run_control": "RERUN_AFTER_RECOVERY"
         },
         {
-          "name": "Device is on stable-version",
+          "name": "Check ChromeOS Gale device",
           "docs": [
-            "TODO(b/216192539): extend stable version to peripheral routers",
-            "This is intermittent solution for wifirouter until bug is resolved",
-            "Currently lab only support one type of router device (board=gale,model=gale)"
-          ],
-          "dependencies": [
-            {
-              "name": "The device: gale/gale",
-              "docs": [
-                "TODO(b:248631855): hardcoded to only accept model=gale, board=gale routers.",
-                "Remove when stable version is ready"
-              ],
-              "exec_name": "is_wifirouter_board_model_matching",
-              "exec_args": [
-                "board:gale",
-                "model:gale"
-              ],
-              "run_control": "RERUN_AFTER_RECOVERY"
-            }
-          ],
-          "exec_name": "cros_is_on_stable_version",
-          "exec_args": [
-            "device_type:wifi_router"
-          ],
-          "recoveries": [
-            {
-              "name": "Provision WifiRouter to stable version",
-              "docs": [
-                "Install wifirouter stable os.",
-                "Currently only has one version"
-              ],
-              "conditions": [
-                {
-                  "name": "The device: gale/gale",
-                  "docs": [
-                    "TODO(b:248631855): hardcoded to only accept model=gale, board=gale routers.",
-                    "Remove when stable version is ready"
-                  ],
-                  "exec_name": "is_wifirouter_board_model_matching",
-                  "exec_args": [
-                    "board:gale",
-                    "model:gale"
-                  ],
-                  "run_control": "RERUN_AFTER_RECOVERY"
-                }
-              ],
-              "exec_name": "cros_provision",
-              "exec_args": [
-                "device_type:wifi_router"
-              ],
-              "timeout": "1h0m0s",
-              "run_control": "RERUN_AFTER_RECOVERY"
-            }
-          ],
-          "run_control": "RERUN_AFTER_RECOVERY"
-        },
-        {
-          "name": "is_wifirouter_tools_present",
-          "docs": [
-            "check whether wifirouter critial tools present: ",
-            "tcpdump, hostapd, dnsmasq, netperf, iperf, iw"
+            "Recovery checks preformed only for ChromeOS Gale router devices."
           ],
           "conditions": [
             {
-              "name": "The device: gale/gale",
+              "name": "Is ChromeOS Gale",
               "docs": [
-                "TODO(b:248631855): hardcoded to only accept model=gale, board=gale routers.",
-                "Remove when stable version is ready"
+                "Checks if the router's device type is WIFI_ROUTER_DEVICE_TYPE_CHROMEOS_GALE."
               ],
-              "exec_name": "is_wifirouter_board_model_matching",
+              "exec_name": "wifi_router_device_type_in_list",
               "exec_args": [
-                "board:gale",
-                "model:gale"
+                "device_types:WIFI_ROUTER_DEVICE_TYPE_CHROMEOS_GALE"
               ],
-              "run_control": "RERUN_AFTER_RECOVERY"
+              "run_control": "RUN_ONCE"
             }
-          ],
-          "dependencies": [
-            {
-              "name": "cros_ssh",
-              "exec_name": "cros_ssh",
-              "run_control": "RERUN_AFTER_RECOVERY"
-            }
-          ],
-          "exec_name": "cros_is_tool_present",
-          "exec_args": [
-            "tools:tcpdump,hostapd,dnsmasq,netperf,iperf,iw"
-          ],
-          "recoveries": [
-            {
-              "name": "Provision WifiRouter to stable version",
-              "docs": [
-                "Install wifirouter stable os.",
-                "Currently only has one version"
-              ],
-              "conditions": [
-                {
-                  "name": "The device: gale/gale",
-                  "docs": [
-                    "TODO(b:248631855): hardcoded to only accept model=gale, board=gale routers.",
-                    "Remove when stable version is ready"
-                  ],
-                  "exec_name": "is_wifirouter_board_model_matching",
-                  "exec_args": [
-                    "board:gale",
-                    "model:gale"
-                  ],
-                  "run_control": "RERUN_AFTER_RECOVERY"
-                }
-              ],
-              "exec_name": "cros_provision",
-              "exec_args": [
-                "device_type:wifi_router"
-              ],
-              "timeout": "1h0m0s",
-              "run_control": "RERUN_AFTER_RECOVERY"
-            }
-          ],
-          "run_control": "RERUN_AFTER_RECOVERY"
-        },
-        {
-          "name": "Device has 50 percent tmp diskspace",
-          "docs": [
-            "Check if there are more than 50 percent of diskspace in /tmp"
           ],
           "dependencies": [
             {
               "name": "Device is on stable-version",
               "docs": [
-                "TODO(b/216192539): extend stable version to peripheral routers",
-                "This is intermittent solution for wifirouter until bug is resolved",
-                "Currently lab only support one type of router device (board=gale,model=gale)"
-              ],
-              "dependencies": [
-                {
-                  "name": "The device: gale/gale",
-                  "docs": [
-                    "TODO(b:248631855): hardcoded to only accept model=gale, board=gale routers.",
-                    "Remove when stable version is ready"
-                  ],
-                  "exec_name": "is_wifirouter_board_model_matching",
-                  "exec_args": [
-                    "board:gale",
-                    "model:gale"
-                  ],
-                  "run_control": "RERUN_AFTER_RECOVERY"
-                }
+                "Checks the ChromeOS image on the Gale device to see if it is on the stable-version."
               ],
               "exec_name": "cros_is_on_stable_version",
               "exec_args": [
@@ -127151,25 +127035,10 @@
               ],
               "recoveries": [
                 {
-                  "name": "Provision WifiRouter to stable version",
+                  "name": "Provision Gale device to stable version",
                   "docs": [
                     "Install wifirouter stable os.",
                     "Currently only has one version"
-                  ],
-                  "conditions": [
-                    {
-                      "name": "The device: gale/gale",
-                      "docs": [
-                        "TODO(b:248631855): hardcoded to only accept model=gale, board=gale routers.",
-                        "Remove when stable version is ready"
-                      ],
-                      "exec_name": "is_wifirouter_board_model_matching",
-                      "exec_args": [
-                        "board:gale",
-                        "model:gale"
-                      ],
-                      "run_control": "RERUN_AFTER_RECOVERY"
-                    }
                   ],
                   "exec_name": "cros_provision",
                   "exec_args": [
@@ -127180,109 +127049,30 @@
                 }
               ],
               "run_control": "RERUN_AFTER_RECOVERY"
-            }
-          ],
-          "exec_name": "cros_has_enough_storage_space_percentage",
-          "exec_args": [
-            "path:/tmp",
-            "expected:50"
-          ],
-          "recoveries": [
-            {
-              "name": "Clean up tmp space",
-              "docs": [
-                "Clean up tmp space"
-              ],
-              "exec_name": "cros_run_shell_command",
-              "exec_args": [
-                "rm -Rf /tmp/*"
-              ],
-              "run_control": "RERUN_AFTER_RECOVERY"
             },
             {
-              "name": "Provision WifiRouter to stable version",
+              "name": "Device has required wifi tools",
               "docs": [
-                "Install wifirouter stable os.",
-                "Currently only has one version"
-              ],
-              "conditions": [
-                {
-                  "name": "The device: gale/gale",
-                  "docs": [
-                    "TODO(b:248631855): hardcoded to only accept model=gale, board=gale routers.",
-                    "Remove when stable version is ready"
-                  ],
-                  "exec_name": "is_wifirouter_board_model_matching",
-                  "exec_args": [
-                    "board:gale",
-                    "model:gale"
-                  ],
-                  "run_control": "RERUN_AFTER_RECOVERY"
-                }
-              ],
-              "exec_name": "cros_provision",
-              "exec_args": [
-                "device_type:wifi_router"
-              ],
-              "timeout": "1h0m0s",
-              "run_control": "RERUN_AFTER_RECOVERY"
-            }
-          ],
-          "run_control": "RERUN_AFTER_RECOVERY"
-        },
-        {
-          "name": "Device has 50 percent stateful partition diskspace",
-          "docs": [
-            "Check if there are more than 50 percent of diskspace in /mnt/stateful_partition"
-          ],
-          "dependencies": [
-            {
-              "name": "Device is on stable-version",
-              "docs": [
-                "TODO(b/216192539): extend stable version to peripheral routers",
-                "This is intermittent solution for wifirouter until bug is resolved",
-                "Currently lab only support one type of router device (board=gale,model=gale)"
+                "check whether wifirouter critical tools present: ",
+                "tcpdump, hostapd, dnsmasq, netperf, iperf, iw"
               ],
               "dependencies": [
                 {
-                  "name": "The device: gale/gale",
-                  "docs": [
-                    "TODO(b:248631855): hardcoded to only accept model=gale, board=gale routers.",
-                    "Remove when stable version is ready"
-                  ],
-                  "exec_name": "is_wifirouter_board_model_matching",
-                  "exec_args": [
-                    "board:gale",
-                    "model:gale"
-                  ],
+                  "name": "cros_ssh",
+                  "exec_name": "cros_ssh",
                   "run_control": "RERUN_AFTER_RECOVERY"
                 }
               ],
-              "exec_name": "cros_is_on_stable_version",
+              "exec_name": "cros_is_tool_present",
               "exec_args": [
-                "device_type:wifi_router"
+                "tools:tcpdump,hostapd,dnsmasq,netperf,iperf,iw"
               ],
               "recoveries": [
                 {
-                  "name": "Provision WifiRouter to stable version",
+                  "name": "Provision Gale device to stable version",
                   "docs": [
                     "Install wifirouter stable os.",
                     "Currently only has one version"
-                  ],
-                  "conditions": [
-                    {
-                      "name": "The device: gale/gale",
-                      "docs": [
-                        "TODO(b:248631855): hardcoded to only accept model=gale, board=gale routers.",
-                        "Remove when stable version is ready"
-                      ],
-                      "exec_name": "is_wifirouter_board_model_matching",
-                      "exec_args": [
-                        "board:gale",
-                        "model:gale"
-                      ],
-                      "run_control": "RERUN_AFTER_RECOVERY"
-                    }
                   ],
                   "exec_name": "cros_provision",
                   "exec_args": [
@@ -127293,60 +127083,155 @@
                 }
               ],
               "run_control": "RERUN_AFTER_RECOVERY"
-            }
-          ],
-          "exec_name": "cros_has_enough_storage_space_percentage",
-          "exec_args": [
-            "path:/mnt/stateful_partition",
-            "expected:50"
-          ],
-          "recoveries": [
+            },
             {
-              "name": "Clean up stateful sub space",
+              "name": "Device has 50 percent tmp diskspace",
               "docs": [
-                "Clean up  /mnt/stateful_partition/home/.shadow ,/mnt/stateful_partition/dev_image/telemetry space"
+                "Check if there are more than 50 percent of diskspace in /tmp"
               ],
-              "exec_name": "cros_run_shell_command",
+              "exec_name": "cros_has_enough_storage_space_percentage",
               "exec_args": [
-                "rm -Rf /mnt/stateful_partition/home/.shadow /mnt/stateful_partition/dev_image/telemetry"
+                "path:/tmp",
+                "expected:50"
+              ],
+              "recoveries": [
+                {
+                  "name": "Clean up tmp space",
+                  "docs": [
+                    "Clean up tmp space"
+                  ],
+                  "exec_name": "cros_run_shell_command",
+                  "exec_args": [
+                    "rm -Rf /tmp/*"
+                  ],
+                  "run_control": "RERUN_AFTER_RECOVERY"
+                },
+                {
+                  "name": "Provision Gale device to stable version",
+                  "docs": [
+                    "Install wifirouter stable os.",
+                    "Currently only has one version"
+                  ],
+                  "exec_name": "cros_provision",
+                  "exec_args": [
+                    "device_type:wifi_router"
+                  ],
+                  "timeout": "1h0m0s",
+                  "run_control": "RERUN_AFTER_RECOVERY"
+                }
               ],
               "run_control": "RERUN_AFTER_RECOVERY"
             },
             {
-              "name": "Provision WifiRouter to stable version",
+              "name": "Device has 50 percent stateful partition diskspace",
               "docs": [
-                "Install wifirouter stable os.",
-                "Currently only has one version"
+                "Check if there are more than 50 percent of diskspace in /mnt/stateful_partition"
               ],
-              "conditions": [
+              "exec_name": "cros_has_enough_storage_space_percentage",
+              "exec_args": [
+                "path:/mnt/stateful_partition",
+                "expected:50"
+              ],
+              "recoveries": [
                 {
-                  "name": "The device: gale/gale",
+                  "name": "Clean up stateful sub space",
                   "docs": [
-                    "TODO(b:248631855): hardcoded to only accept model=gale, board=gale routers.",
-                    "Remove when stable version is ready"
+                    "Clean up  /mnt/stateful_partition/home/.shadow ,/mnt/stateful_partition/dev_image/telemetry space"
                   ],
-                  "exec_name": "is_wifirouter_board_model_matching",
+                  "exec_name": "cros_run_shell_command",
                   "exec_args": [
-                    "board:gale",
-                    "model:gale"
+                    "rm -Rf /mnt/stateful_partition/home/.shadow /mnt/stateful_partition/dev_image/telemetry"
                   ],
+                  "run_control": "RERUN_AFTER_RECOVERY"
+                },
+                {
+                  "name": "Provision Gale device to stable version",
+                  "docs": [
+                    "Install wifirouter stable os.",
+                    "Currently only has one version"
+                  ],
+                  "exec_name": "cros_provision",
+                  "exec_args": [
+                    "device_type:wifi_router"
+                  ],
+                  "timeout": "1h0m0s",
                   "run_control": "RERUN_AFTER_RECOVERY"
                 }
               ],
-              "exec_name": "cros_provision",
-              "exec_args": [
-                "device_type:wifi_router"
+              "run_control": "RERUN_AFTER_RECOVERY"
+            },
+            {
+              "name": "Set Gale WifiRouter model and features",
+              "docs": [
+                "All ChromeOS Gale devices are expected to have the same model and ",
+                "features, so we can set these as hardcoded values."
               ],
-              "timeout": "1h0m0s",
+              "exec_name": "wifi_router_update_model_and_features",
               "run_control": "RERUN_AFTER_RECOVERY"
             }
           ],
+          "exec_name": "sample_pass",
           "run_control": "RERUN_AFTER_RECOVERY"
         },
         {
-          "name": "wifirouter_state_working",
-          "exec_name": "wifirouter_state_working",
+          "name": "Check AsusWrt device",
+          "docs": [
+            "Recovery checks preformed only for AsusWrt router devices."
+          ],
+          "conditions": [
+            {
+              "name": "Is AsusWrt",
+              "docs": [
+                "Checks if the router's device type is WIFI_ROUTER_DEVICE_TYPE_ASUSWRT."
+              ],
+              "exec_name": "wifi_router_device_type_in_list",
+              "exec_args": [
+                "device_types:WIFI_ROUTER_DEVICE_TYPE_ASUSWRT"
+              ],
+              "run_control": "RUN_ONCE"
+            }
+          ],
+          "dependencies": [
+            {
+              "name": "Fetch model from AsusWrt device",
+              "docs": [
+                "Retrieves the AsusWrt device's model name from the device and stores it in the controller state for later reference."
+              ],
+              "exec_name": "wifi_router_asuswrt_fetch_model",
+              "run_control": "RERUN_AFTER_RECOVERY"
+            },
+            {
+              "name": "Update model and features based on this AsusWrt device",
+              "docs": [
+                "Sets model based on data read from the AsusWrt device and sets the ",
+                "features based on known, hardcoded values based on model."
+              ],
+              "exec_name": "wifi_router_update_model_and_features",
+              "run_control": "RERUN_AFTER_RECOVERY"
+            }
+          ],
+          "exec_name": "sample_pass",
           "run_control": "RERUN_AFTER_RECOVERY"
+        },
+        {
+          "name": "Reboot device",
+          "docs": [
+            "Reboots the device over ssh and waits for it to be ssh-able again."
+          ],
+          "exec_name": "wifi_router_reboot",
+          "timeout": "3m20s",
+          "run_control": "RERUN_AFTER_RECOVERY"
+        },
+        {
+          "name": "Set WifiRouter state to WORKING",
+          "docs": [
+            "Set the WifiRouter state to WORKING"
+          ],
+          "exec_name": "wifi_router_set_state",
+          "exec_args": [
+            "state:WORKING"
+          ],
+          "run_control": "RUN_ONCE"
         }
       ],
       "allow_fail": true
@@ -127396,6 +127281,15 @@
             "Update peripheral wifi state based on wifi router states"
           ],
           "exec_name": "update_peripheral_wifi_state",
+          "allow_fail_after_recovery": true,
+          "run_control": "RERUN_AFTER_RECOVERY"
+        },
+        {
+          "name": "Update wifi router features",
+          "docs": [
+            "Update wifi router features based on the features of all wifi routers"
+          ],
+          "exec_name": "update_wifi_router_features",
           "allow_fail_after_recovery": true,
           "run_control": "RERUN_AFTER_RECOVERY"
         },

@@ -363,7 +363,7 @@ func (x VersionRequest_VersionType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use VersionRequest_VersionType.Descriptor instead.
 func (VersionRequest_VersionType) EnumDescriptor() ([]byte, []int) {
-	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{8, 0}
+	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{10, 0}
 }
 
 // LoopbackState representes states for loopback dongle.
@@ -411,7 +411,7 @@ func (x DUTAudio_LoopbackState) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use DUTAudio_LoopbackState.Descriptor instead.
 func (DUTAudio_LoopbackState) EnumDescriptor() ([]byte, []int) {
-	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{10, 0}
+	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{12, 0}
 }
 
 // State of the servo.
@@ -559,7 +559,7 @@ func (x ServoHost_State) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ServoHost_State.Descriptor instead.
 func (ServoHost_State) EnumDescriptor() ([]byte, []int) {
-	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{15, 0}
+	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{17, 0}
 }
 
 // Type describes which type or storage used on the DUT.
@@ -618,7 +618,7 @@ func (x Storage_Type) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use Storage_Type.Descriptor instead.
 func (Storage_Type) EnumDescriptor() ([]byte, []int) {
-	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{17, 0}
+	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{19, 0}
 }
 
 // State describes the state of chameleon device.
@@ -674,7 +674,7 @@ func (x Chameleon_State) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use Chameleon_State.Descriptor instead.
 func (Chameleon_State) EnumDescriptor() ([]byte, []int) {
-	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{18, 0}
+	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{20, 0}
 }
 
 // AudioBoxJackPluggerState describes the state of AudioboxJackplugger
@@ -730,7 +730,7 @@ func (x Chameleon_AudioBoxJackPluggerState) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use Chameleon_AudioBoxJackPluggerState.Descriptor instead.
 func (Chameleon_AudioBoxJackPluggerState) EnumDescriptor() ([]byte, []int) {
-	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{18, 1}
+	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{20, 1}
 }
 
 // State describes the state of bluetooth peer device.
@@ -782,7 +782,7 @@ func (x BluetoothPeer_State) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use BluetoothPeer_State.Descriptor instead.
 func (BluetoothPeer_State) EnumDescriptor() ([]byte, []int) {
-	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{19, 0}
+	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{21, 0}
 }
 
 // State describes the state of device.
@@ -838,7 +838,7 @@ func (x HumanMotionRobot_State) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use HumanMotionRobot_State.Descriptor instead.
 func (HumanMotionRobot_State) EnumDescriptor() ([]byte, []int) {
-	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{24, 0}
+	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{26, 0}
 }
 
 // PowerSupplyType describes different power supply types for a DUT.
@@ -892,7 +892,7 @@ func (x ChromeOS_PowerSupplyType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ChromeOS_PowerSupplyType.Descriptor instead.
 func (ChromeOS_PowerSupplyType) EnumDescriptor() ([]byte, []int) {
-	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{25, 0}
+	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{27, 0}
 }
 
 // Cr50Phase describes different phases of CR50 firmware used on DUT.
@@ -943,7 +943,7 @@ func (x ChromeOS_Cr50Phase) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ChromeOS_Cr50Phase.Descriptor instead.
 func (ChromeOS_Cr50Phase) EnumDescriptor() ([]byte, []int) {
-	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{25, 1}
+	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{27, 1}
 }
 
 // Cr50KeyEnv describes key env for cr50 RW version.
@@ -994,7 +994,7 @@ func (x ChromeOS_Cr50KeyEnv) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ChromeOS_Cr50KeyEnv.Descriptor instead.
 func (ChromeOS_Cr50KeyEnv) EnumDescriptor() ([]byte, []int) {
-	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{25, 2}
+	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{27, 2}
 }
 
 // PeripheralWifiState describes the state of peripheral wifi testbed.
@@ -1050,7 +1050,7 @@ func (x ChromeOS_PeripheralWifiState) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ChromeOS_PeripheralWifiState.Descriptor instead.
 func (ChromeOS_PeripheralWifiState) EnumDescriptor() ([]byte, []int) {
-	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{25, 3}
+	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{27, 3}
 }
 
 // RunRequest represents result of executed command.
@@ -1670,6 +1670,116 @@ func (x *WifiRouterHost) GetDeviceType() api.WifiRouterDeviceType {
 	return api.WifiRouterDeviceType(0)
 }
 
+type AsusWrtRouterControllerState struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	AsusModel string `protobuf:"bytes,1,opt,name=asus_model,json=asusModel,proto3" json:"asus_model,omitempty"`
+}
+
+func (x *AsusWrtRouterControllerState) Reset() {
+	*x = AsusWrtRouterControllerState{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[8]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *AsusWrtRouterControllerState) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AsusWrtRouterControllerState) ProtoMessage() {}
+
+func (x *AsusWrtRouterControllerState) ProtoReflect() protoreflect.Message {
+	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[8]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AsusWrtRouterControllerState.ProtoReflect.Descriptor instead.
+func (*AsusWrtRouterControllerState) Descriptor() ([]byte, []int) {
+	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *AsusWrtRouterControllerState) GetAsusModel() string {
+	if x != nil {
+		return x.AsusModel
+	}
+	return ""
+}
+
+type OpenWrtRouterControllerState struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	DeviceBuildInfo   *api.CrosOpenWrtImageBuildInfo     `protobuf:"bytes,1,opt,name=device_build_info,json=deviceBuildInfo,proto3" json:"device_build_info,omitempty"`
+	Config            *api.OpenWrtWifiRouterDeviceConfig `protobuf:"bytes,2,opt,name=config,proto3" json:"config,omitempty"`
+	ExpectedImageUuid string                             `protobuf:"bytes,3,opt,name=expected_image_uuid,json=expectedImageUuid,proto3" json:"expected_image_uuid,omitempty"`
+}
+
+func (x *OpenWrtRouterControllerState) Reset() {
+	*x = OpenWrtRouterControllerState{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[9]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *OpenWrtRouterControllerState) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OpenWrtRouterControllerState) ProtoMessage() {}
+
+func (x *OpenWrtRouterControllerState) ProtoReflect() protoreflect.Message {
+	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[9]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OpenWrtRouterControllerState.ProtoReflect.Descriptor instead.
+func (*OpenWrtRouterControllerState) Descriptor() ([]byte, []int) {
+	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *OpenWrtRouterControllerState) GetDeviceBuildInfo() *api.CrosOpenWrtImageBuildInfo {
+	if x != nil {
+		return x.DeviceBuildInfo
+	}
+	return nil
+}
+
+func (x *OpenWrtRouterControllerState) GetConfig() *api.OpenWrtWifiRouterDeviceConfig {
+	if x != nil {
+		return x.Config
+	}
+	return nil
+}
+
+func (x *OpenWrtRouterControllerState) GetExpectedImageUuid() string {
+	if x != nil {
+		return x.ExpectedImageUuid
+	}
+	return ""
+}
+
 // VersionRequest holds data for version service request.
 type VersionRequest struct {
 	state         protoimpl.MessageState
@@ -1686,7 +1796,7 @@ type VersionRequest struct {
 func (x *VersionRequest) Reset() {
 	*x = VersionRequest{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[8]
+		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[10]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -1699,7 +1809,7 @@ func (x *VersionRequest) String() string {
 func (*VersionRequest) ProtoMessage() {}
 
 func (x *VersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[8]
+	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[10]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1712,7 +1822,7 @@ func (x *VersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VersionRequest.ProtoReflect.Descriptor instead.
 func (*VersionRequest) Descriptor() ([]byte, []int) {
-	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{8}
+	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *VersionRequest) GetResource() string {
@@ -1742,7 +1852,7 @@ type VersionResponse struct {
 func (x *VersionResponse) Reset() {
 	*x = VersionResponse{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[9]
+		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[11]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -1755,7 +1865,7 @@ func (x *VersionResponse) String() string {
 func (*VersionResponse) ProtoMessage() {}
 
 func (x *VersionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[9]
+	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[11]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1768,7 +1878,7 @@ func (x *VersionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VersionResponse.ProtoReflect.Descriptor instead.
 func (*VersionResponse) Descriptor() ([]byte, []int) {
-	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{9}
+	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *VersionResponse) GetValue() map[string]string {
@@ -1798,7 +1908,7 @@ type DUTAudio struct {
 func (x *DUTAudio) Reset() {
 	*x = DUTAudio{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[10]
+		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[12]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -1811,7 +1921,7 @@ func (x *DUTAudio) String() string {
 func (*DUTAudio) ProtoMessage() {}
 
 func (x *DUTAudio) ProtoReflect() protoreflect.Message {
-	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[10]
+	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[12]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1824,7 +1934,7 @@ func (x *DUTAudio) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DUTAudio.ProtoReflect.Descriptor instead.
 func (*DUTAudio) Descriptor() ([]byte, []int) {
-	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{10}
+	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *DUTAudio) GetInBox() bool {
@@ -1872,7 +1982,7 @@ type InitServodRequest struct {
 func (x *InitServodRequest) Reset() {
 	*x = InitServodRequest{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[11]
+		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[13]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -1885,7 +1995,7 @@ func (x *InitServodRequest) String() string {
 func (*InitServodRequest) ProtoMessage() {}
 
 func (x *InitServodRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[11]
+	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[13]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1898,7 +2008,7 @@ func (x *InitServodRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InitServodRequest.ProtoReflect.Descriptor instead.
 func (*InitServodRequest) Descriptor() ([]byte, []int) {
-	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{11}
+	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *InitServodRequest) GetResource() string {
@@ -1947,7 +2057,7 @@ type ServodOptions struct {
 func (x *ServodOptions) Reset() {
 	*x = ServodOptions{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[12]
+		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[14]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -1960,7 +2070,7 @@ func (x *ServodOptions) String() string {
 func (*ServodOptions) ProtoMessage() {}
 
 func (x *ServodOptions) ProtoReflect() protoreflect.Message {
-	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[12]
+	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[14]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1973,7 +2083,7 @@ func (x *ServodOptions) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ServodOptions.ProtoReflect.Descriptor instead.
 func (*ServodOptions) Descriptor() ([]byte, []int) {
-	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{12}
+	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *ServodOptions) GetDutBoard() string {
@@ -2038,7 +2148,7 @@ type ServoTopology struct {
 func (x *ServoTopology) Reset() {
 	*x = ServoTopology{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[13]
+		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[15]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -2051,7 +2161,7 @@ func (x *ServoTopology) String() string {
 func (*ServoTopology) ProtoMessage() {}
 
 func (x *ServoTopology) ProtoReflect() protoreflect.Message {
-	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[13]
+	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[15]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2064,7 +2174,7 @@ func (x *ServoTopology) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ServoTopology.ProtoReflect.Descriptor instead.
 func (*ServoTopology) Descriptor() ([]byte, []int) {
-	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{13}
+	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *ServoTopology) GetRoot() *ServoTopologyItem {
@@ -2115,7 +2225,7 @@ type ServoTopologyItem struct {
 func (x *ServoTopologyItem) Reset() {
 	*x = ServoTopologyItem{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[14]
+		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[16]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -2128,7 +2238,7 @@ func (x *ServoTopologyItem) String() string {
 func (*ServoTopologyItem) ProtoMessage() {}
 
 func (x *ServoTopologyItem) ProtoReflect() protoreflect.Message {
-	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[14]
+	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[16]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2141,7 +2251,7 @@ func (x *ServoTopologyItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ServoTopologyItem.ProtoReflect.Descriptor instead.
 func (*ServoTopologyItem) Descriptor() ([]byte, []int) {
-	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{14}
+	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *ServoTopologyItem) GetType() string {
@@ -2222,7 +2332,7 @@ type ServoHost struct {
 func (x *ServoHost) Reset() {
 	*x = ServoHost{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[15]
+		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[17]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -2235,7 +2345,7 @@ func (x *ServoHost) String() string {
 func (*ServoHost) ProtoMessage() {}
 
 func (x *ServoHost) ProtoReflect() protoreflect.Message {
-	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[15]
+	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[17]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2248,7 +2358,7 @@ func (x *ServoHost) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ServoHost.ProtoReflect.Descriptor instead.
 func (*ServoHost) Descriptor() ([]byte, []int) {
-	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{15}
+	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *ServoHost) GetName() string {
@@ -2345,7 +2455,7 @@ type ProvisionedInfo struct {
 func (x *ProvisionedInfo) Reset() {
 	*x = ProvisionedInfo{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[16]
+		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[18]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -2358,7 +2468,7 @@ func (x *ProvisionedInfo) String() string {
 func (*ProvisionedInfo) ProtoMessage() {}
 
 func (x *ProvisionedInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[16]
+	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[18]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2371,7 +2481,7 @@ func (x *ProvisionedInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProvisionedInfo.ProtoReflect.Descriptor instead.
 func (*ProvisionedInfo) Descriptor() ([]byte, []int) {
-	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{16}
+	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *ProvisionedInfo) GetCrosVersion() string {
@@ -2403,7 +2513,7 @@ type Storage struct {
 func (x *Storage) Reset() {
 	*x = Storage{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[17]
+		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[19]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -2416,7 +2526,7 @@ func (x *Storage) String() string {
 func (*Storage) ProtoMessage() {}
 
 func (x *Storage) ProtoReflect() protoreflect.Message {
-	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[17]
+	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[19]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2429,7 +2539,7 @@ func (x *Storage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Storage.ProtoReflect.Descriptor instead.
 func (*Storage) Descriptor() ([]byte, []int) {
-	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{17}
+	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *Storage) GetState() HardwareState {
@@ -2465,7 +2575,7 @@ type Chameleon struct {
 func (x *Chameleon) Reset() {
 	*x = Chameleon{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[18]
+		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[20]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -2478,7 +2588,7 @@ func (x *Chameleon) String() string {
 func (*Chameleon) ProtoMessage() {}
 
 func (x *Chameleon) ProtoReflect() protoreflect.Message {
-	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[18]
+	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[20]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2491,7 +2601,7 @@ func (x *Chameleon) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Chameleon.ProtoReflect.Descriptor instead.
 func (*Chameleon) Descriptor() ([]byte, []int) {
-	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{18}
+	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *Chameleon) GetName() string {
@@ -2538,7 +2648,7 @@ type BluetoothPeer struct {
 func (x *BluetoothPeer) Reset() {
 	*x = BluetoothPeer{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[19]
+		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[21]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -2551,7 +2661,7 @@ func (x *BluetoothPeer) String() string {
 func (*BluetoothPeer) ProtoMessage() {}
 
 func (x *BluetoothPeer) ProtoReflect() protoreflect.Message {
-	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[19]
+	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[21]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2564,7 +2674,7 @@ func (x *BluetoothPeer) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BluetoothPeer.ProtoReflect.Descriptor instead.
 func (*BluetoothPeer) Descriptor() ([]byte, []int) {
-	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{19}
+	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *BluetoothPeer) GetName() string {
@@ -2596,7 +2706,7 @@ type Wifi struct {
 func (x *Wifi) Reset() {
 	*x = Wifi{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[20]
+		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[22]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -2609,7 +2719,7 @@ func (x *Wifi) String() string {
 func (*Wifi) ProtoMessage() {}
 
 func (x *Wifi) ProtoReflect() protoreflect.Message {
-	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[20]
+	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[22]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2622,7 +2732,7 @@ func (x *Wifi) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Wifi.ProtoReflect.Descriptor instead.
 func (*Wifi) Descriptor() ([]byte, []int) {
-	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{20}
+	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *Wifi) GetState() HardwareState {
@@ -2654,7 +2764,7 @@ type Bluetooth struct {
 func (x *Bluetooth) Reset() {
 	*x = Bluetooth{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[21]
+		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[23]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -2667,7 +2777,7 @@ func (x *Bluetooth) String() string {
 func (*Bluetooth) ProtoMessage() {}
 
 func (x *Bluetooth) ProtoReflect() protoreflect.Message {
-	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[21]
+	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[23]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2680,7 +2790,7 @@ func (x *Bluetooth) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Bluetooth.ProtoReflect.Descriptor instead.
 func (*Bluetooth) Descriptor() ([]byte, []int) {
-	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{21}
+	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *Bluetooth) GetState() HardwareState {
@@ -2712,7 +2822,7 @@ type Cellular struct {
 func (x *Cellular) Reset() {
 	*x = Cellular{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[22]
+		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[24]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -2725,7 +2835,7 @@ func (x *Cellular) String() string {
 func (*Cellular) ProtoMessage() {}
 
 func (x *Cellular) ProtoReflect() protoreflect.Message {
-	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[22]
+	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[24]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2738,7 +2848,7 @@ func (x *Cellular) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Cellular.ProtoReflect.Descriptor instead.
 func (*Cellular) Descriptor() ([]byte, []int) {
-	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{22}
+	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *Cellular) GetModemState() HardwareState {
@@ -2768,7 +2878,7 @@ type Battery struct {
 func (x *Battery) Reset() {
 	*x = Battery{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[23]
+		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[25]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -2781,7 +2891,7 @@ func (x *Battery) String() string {
 func (*Battery) ProtoMessage() {}
 
 func (x *Battery) ProtoReflect() protoreflect.Message {
-	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[23]
+	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[25]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2794,7 +2904,7 @@ func (x *Battery) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Battery.ProtoReflect.Descriptor instead.
 func (*Battery) Descriptor() ([]byte, []int) {
-	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{23}
+	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *Battery) GetState() HardwareState {
@@ -2818,7 +2928,7 @@ type HumanMotionRobot struct {
 func (x *HumanMotionRobot) Reset() {
 	*x = HumanMotionRobot{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[24]
+		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[26]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -2831,7 +2941,7 @@ func (x *HumanMotionRobot) String() string {
 func (*HumanMotionRobot) ProtoMessage() {}
 
 func (x *HumanMotionRobot) ProtoReflect() protoreflect.Message {
-	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[24]
+	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[26]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2844,7 +2954,7 @@ func (x *HumanMotionRobot) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HumanMotionRobot.ProtoReflect.Descriptor instead.
 func (*HumanMotionRobot) Descriptor() ([]byte, []int) {
-	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{24}
+	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *HumanMotionRobot) GetName() string {
@@ -2935,7 +3045,7 @@ type ChromeOS struct {
 func (x *ChromeOS) Reset() {
 	*x = ChromeOS{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[25]
+		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[27]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -2948,7 +3058,7 @@ func (x *ChromeOS) String() string {
 func (*ChromeOS) ProtoMessage() {}
 
 func (x *ChromeOS) ProtoReflect() protoreflect.Message {
-	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[25]
+	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[27]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2961,7 +3071,7 @@ func (x *ChromeOS) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChromeOS.ProtoReflect.Descriptor instead.
 func (*ChromeOS) Descriptor() ([]byte, []int) {
-	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{25}
+	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *ChromeOS) GetBoard() string {
@@ -3165,7 +3275,7 @@ type Android struct {
 func (x *Android) Reset() {
 	*x = Android{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[26]
+		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[28]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -3178,7 +3288,7 @@ func (x *Android) String() string {
 func (*Android) ProtoMessage() {}
 
 func (x *Android) ProtoReflect() protoreflect.Message {
-	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[26]
+	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[28]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3191,7 +3301,7 @@ func (x *Android) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Android.ProtoReflect.Descriptor instead.
 func (*Android) Descriptor() ([]byte, []int) {
-	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{26}
+	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *Android) GetBoard() string {
@@ -3242,7 +3352,7 @@ type DevBoard struct {
 func (x *DevBoard) Reset() {
 	*x = DevBoard{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[27]
+		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[29]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -3255,7 +3365,7 @@ func (x *DevBoard) String() string {
 func (*DevBoard) ProtoMessage() {}
 
 func (x *DevBoard) ProtoReflect() protoreflect.Message {
-	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[27]
+	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[29]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3268,7 +3378,7 @@ func (x *DevBoard) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DevBoard.ProtoReflect.Descriptor instead.
 func (*DevBoard) Descriptor() ([]byte, []int) {
-	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{27}
+	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *DevBoard) GetBoard() string {
@@ -3316,7 +3426,7 @@ type CopyRequest struct {
 func (x *CopyRequest) Reset() {
 	*x = CopyRequest{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[28]
+		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[30]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -3329,7 +3439,7 @@ func (x *CopyRequest) String() string {
 func (*CopyRequest) ProtoMessage() {}
 
 func (x *CopyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[28]
+	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[30]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3342,7 +3452,7 @@ func (x *CopyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CopyRequest.ProtoReflect.Descriptor instead.
 func (*CopyRequest) Descriptor() ([]byte, []int) {
-	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{28}
+	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *CopyRequest) GetResource() string {
@@ -3381,7 +3491,7 @@ type CallServodRequest struct {
 func (x *CallServodRequest) Reset() {
 	*x = CallServodRequest{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[29]
+		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[31]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -3394,7 +3504,7 @@ func (x *CallServodRequest) String() string {
 func (*CallServodRequest) ProtoMessage() {}
 
 func (x *CallServodRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[29]
+	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[31]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3407,7 +3517,7 @@ func (x *CallServodRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CallServodRequest.ProtoReflect.Descriptor instead.
 func (*CallServodRequest) Descriptor() ([]byte, []int) {
-	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{29}
+	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *CallServodRequest) GetResource() string {
@@ -3451,7 +3561,7 @@ type CallServodResponse struct {
 func (x *CallServodResponse) Reset() {
 	*x = CallServodResponse{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[30]
+		mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[32]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -3464,7 +3574,7 @@ func (x *CallServodResponse) String() string {
 func (*CallServodResponse) ProtoMessage() {}
 
 func (x *CallServodResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[30]
+	mi := &file_infra_cros_recovery_tlw_models_proto_msgTypes[32]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3477,7 +3587,7 @@ func (x *CallServodResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CallServodResponse.ProtoReflect.Descriptor instead.
 func (*CallServodResponse) Descriptor() ([]byte, []int) {
-	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{30}
+	return file_infra_cros_recovery_tlw_models_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *CallServodResponse) GetValue() *xmlrpc.Value {
@@ -3621,7 +3731,27 @@ var file_infra_cros_recovery_tlw_models_proto_rawDesc = []byte{
 	0x63, 0x65, 0x54, 0x79, 0x70, 0x65, 0x22, 0x31, 0x0a, 0x05, 0x53, 0x74, 0x61, 0x74, 0x65, 0x12,
 	0x0f, 0x0a, 0x0b, 0x55, 0x4e, 0x53, 0x50, 0x45, 0x43, 0x49, 0x46, 0x49, 0x45, 0x44, 0x10, 0x00,
 	0x12, 0x0b, 0x0a, 0x07, 0x57, 0x4f, 0x52, 0x4b, 0x49, 0x4e, 0x47, 0x10, 0x01, 0x12, 0x0a, 0x0a,
-	0x06, 0x42, 0x52, 0x4f, 0x4b, 0x45, 0x4e, 0x10, 0x02, 0x22, 0xaa, 0x01, 0x0a, 0x0e, 0x56, 0x65,
+	0x06, 0x42, 0x52, 0x4f, 0x4b, 0x45, 0x4e, 0x10, 0x02, 0x22, 0x3d, 0x0a, 0x1c, 0x41, 0x73, 0x75,
+	0x73, 0x57, 0x72, 0x74, 0x52, 0x6f, 0x75, 0x74, 0x65, 0x72, 0x43, 0x6f, 0x6e, 0x74, 0x72, 0x6f,
+	0x6c, 0x6c, 0x65, 0x72, 0x53, 0x74, 0x61, 0x74, 0x65, 0x12, 0x1d, 0x0a, 0x0a, 0x61, 0x73, 0x75,
+	0x73, 0x5f, 0x6d, 0x6f, 0x64, 0x65, 0x6c, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x09, 0x61,
+	0x73, 0x75, 0x73, 0x4d, 0x6f, 0x64, 0x65, 0x6c, 0x22, 0xfe, 0x01, 0x0a, 0x1c, 0x4f, 0x70, 0x65,
+	0x6e, 0x57, 0x72, 0x74, 0x52, 0x6f, 0x75, 0x74, 0x65, 0x72, 0x43, 0x6f, 0x6e, 0x74, 0x72, 0x6f,
+	0x6c, 0x6c, 0x65, 0x72, 0x53, 0x74, 0x61, 0x74, 0x65, 0x12, 0x5e, 0x0a, 0x11, 0x64, 0x65, 0x76,
+	0x69, 0x63, 0x65, 0x5f, 0x62, 0x75, 0x69, 0x6c, 0x64, 0x5f, 0x69, 0x6e, 0x66, 0x6f, 0x18, 0x01,
+	0x20, 0x01, 0x28, 0x0b, 0x32, 0x32, 0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x69, 0x75, 0x6d, 0x6f,
+	0x73, 0x2e, 0x74, 0x65, 0x73, 0x74, 0x2e, 0x6c, 0x61, 0x62, 0x2e, 0x61, 0x70, 0x69, 0x2e, 0x43,
+	0x72, 0x6f, 0x73, 0x4f, 0x70, 0x65, 0x6e, 0x57, 0x72, 0x74, 0x49, 0x6d, 0x61, 0x67, 0x65, 0x42,
+	0x75, 0x69, 0x6c, 0x64, 0x49, 0x6e, 0x66, 0x6f, 0x52, 0x0f, 0x64, 0x65, 0x76, 0x69, 0x63, 0x65,
+	0x42, 0x75, 0x69, 0x6c, 0x64, 0x49, 0x6e, 0x66, 0x6f, 0x12, 0x4e, 0x0a, 0x06, 0x63, 0x6f, 0x6e,
+	0x66, 0x69, 0x67, 0x18, 0x02, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x36, 0x2e, 0x63, 0x68, 0x72, 0x6f,
+	0x6d, 0x69, 0x75, 0x6d, 0x6f, 0x73, 0x2e, 0x74, 0x65, 0x73, 0x74, 0x2e, 0x6c, 0x61, 0x62, 0x2e,
+	0x61, 0x70, 0x69, 0x2e, 0x4f, 0x70, 0x65, 0x6e, 0x57, 0x72, 0x74, 0x57, 0x69, 0x66, 0x69, 0x52,
+	0x6f, 0x75, 0x74, 0x65, 0x72, 0x44, 0x65, 0x76, 0x69, 0x63, 0x65, 0x43, 0x6f, 0x6e, 0x66, 0x69,
+	0x67, 0x52, 0x06, 0x63, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x12, 0x2e, 0x0a, 0x13, 0x65, 0x78, 0x70,
+	0x65, 0x63, 0x74, 0x65, 0x64, 0x5f, 0x69, 0x6d, 0x61, 0x67, 0x65, 0x5f, 0x75, 0x75, 0x69, 0x64,
+	0x18, 0x03, 0x20, 0x01, 0x28, 0x09, 0x52, 0x11, 0x65, 0x78, 0x70, 0x65, 0x63, 0x74, 0x65, 0x64,
+	0x49, 0x6d, 0x61, 0x67, 0x65, 0x55, 0x75, 0x69, 0x64, 0x22, 0xaa, 0x01, 0x0a, 0x0e, 0x56, 0x65,
 	0x72, 0x73, 0x69, 0x6f, 0x6e, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12, 0x1a, 0x0a, 0x08,
 	0x72, 0x65, 0x73, 0x6f, 0x75, 0x72, 0x63, 0x65, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x08,
 	0x72, 0x65, 0x73, 0x6f, 0x75, 0x72, 0x63, 0x65, 0x12, 0x41, 0x0a, 0x04, 0x74, 0x79, 0x70, 0x65,
@@ -4066,125 +4196,131 @@ func file_infra_cros_recovery_tlw_models_proto_rawDescGZIP() []byte {
 }
 
 var file_infra_cros_recovery_tlw_models_proto_enumTypes = make([]protoimpl.EnumInfo, 17)
-var file_infra_cros_recovery_tlw_models_proto_msgTypes = make([]protoimpl.MessageInfo, 33)
+var file_infra_cros_recovery_tlw_models_proto_msgTypes = make([]protoimpl.MessageInfo, 35)
 var file_infra_cros_recovery_tlw_models_proto_goTypes = []interface{}{
-	(HardwareState)(0),                      // 0: chromeos.recovery.HardwareState
-	(ServoFwChannel)(0),                     // 1: chromeos.recovery.ServoFwChannel
-	(RunRPMActionRequest_Action)(0),         // 2: chromeos.recovery.RunRPMActionRequest.Action
-	(RPMOutlet_State)(0),                    // 3: chromeos.recovery.RPMOutlet.State
-	(WifiRouterHost_State)(0),               // 4: chromeos.recovery.WifiRouterHost.State
-	(VersionRequest_VersionType)(0),         // 5: chromeos.recovery.VersionRequest.VersionType
-	(DUTAudio_LoopbackState)(0),             // 6: chromeos.recovery.DUTAudio.LoopbackState
-	(ServoHost_State)(0),                    // 7: chromeos.recovery.ServoHost.State
-	(Storage_Type)(0),                       // 8: chromeos.recovery.Storage.Type
-	(Chameleon_State)(0),                    // 9: chromeos.recovery.Chameleon.State
-	(Chameleon_AudioBoxJackPluggerState)(0), // 10: chromeos.recovery.Chameleon.AudioBoxJackPluggerState
-	(BluetoothPeer_State)(0),                // 11: chromeos.recovery.BluetoothPeer.State
-	(HumanMotionRobot_State)(0),             // 12: chromeos.recovery.HumanMotionRobot.State
-	(ChromeOS_PowerSupplyType)(0),           // 13: chromeos.recovery.ChromeOS.PowerSupplyType
-	(ChromeOS_Cr50Phase)(0),                 // 14: chromeos.recovery.ChromeOS.Cr50Phase
-	(ChromeOS_Cr50KeyEnv)(0),                // 15: chromeos.recovery.ChromeOS.Cr50KeyEnv
-	(ChromeOS_PeripheralWifiState)(0),       // 16: chromeos.recovery.ChromeOS.PeripheralWifiState
-	(*RunRequest)(nil),                      // 17: chromeos.recovery.RunRequest
-	(*RunResult)(nil),                       // 18: chromeos.recovery.RunResult
-	(*ProvisionRequest)(nil),                // 19: chromeos.recovery.ProvisionRequest
-	(*CallBluetoothPeerRequest)(nil),        // 20: chromeos.recovery.CallBluetoothPeerRequest
-	(*CallBluetoothPeerResponse)(nil),       // 21: chromeos.recovery.CallBluetoothPeerResponse
-	(*RunRPMActionRequest)(nil),             // 22: chromeos.recovery.RunRPMActionRequest
-	(*RPMOutlet)(nil),                       // 23: chromeos.recovery.RPMOutlet
-	(*WifiRouterHost)(nil),                  // 24: chromeos.recovery.WifiRouterHost
-	(*VersionRequest)(nil),                  // 25: chromeos.recovery.VersionRequest
-	(*VersionResponse)(nil),                 // 26: chromeos.recovery.VersionResponse
-	(*DUTAudio)(nil),                        // 27: chromeos.recovery.DUTAudio
-	(*InitServodRequest)(nil),               // 28: chromeos.recovery.InitServodRequest
-	(*ServodOptions)(nil),                   // 29: chromeos.recovery.ServodOptions
-	(*ServoTopology)(nil),                   // 30: chromeos.recovery.ServoTopology
-	(*ServoTopologyItem)(nil),               // 31: chromeos.recovery.ServoTopologyItem
-	(*ServoHost)(nil),                       // 32: chromeos.recovery.ServoHost
-	(*ProvisionedInfo)(nil),                 // 33: chromeos.recovery.ProvisionedInfo
-	(*Storage)(nil),                         // 34: chromeos.recovery.Storage
-	(*Chameleon)(nil),                       // 35: chromeos.recovery.Chameleon
-	(*BluetoothPeer)(nil),                   // 36: chromeos.recovery.BluetoothPeer
-	(*Wifi)(nil),                            // 37: chromeos.recovery.Wifi
-	(*Bluetooth)(nil),                       // 38: chromeos.recovery.Bluetooth
-	(*Cellular)(nil),                        // 39: chromeos.recovery.Cellular
-	(*Battery)(nil),                         // 40: chromeos.recovery.Battery
-	(*HumanMotionRobot)(nil),                // 41: chromeos.recovery.HumanMotionRobot
-	(*ChromeOS)(nil),                        // 42: chromeos.recovery.ChromeOS
-	(*Android)(nil),                         // 43: chromeos.recovery.Android
-	(*DevBoard)(nil),                        // 44: chromeos.recovery.DevBoard
-	(*CopyRequest)(nil),                     // 45: chromeos.recovery.CopyRequest
-	(*CallServodRequest)(nil),               // 46: chromeos.recovery.CallServodRequest
-	(*CallServodResponse)(nil),              // 47: chromeos.recovery.CallServodResponse
-	nil,                                     // 48: chromeos.recovery.VersionResponse.ValueEntry
-	nil,                                     // 49: chromeos.recovery.ChromeOS.RoVpdMapEntry
-	(*durationpb.Duration)(nil),             // 50: google.protobuf.Duration
-	(*xmlrpc.Value)(nil),                    // 51: chromiumos.config.api.test.xmlrpc.Value
-	(api.WifiRouterFeature)(0),              // 52: chromiumos.test.lab.api.WifiRouterFeature
-	(api.WifiRouterDeviceType)(0),           // 53: chromiumos.test.lab.api.WifiRouterDeviceType
-	(*api.UsbDrive)(nil),                    // 54: chromiumos.test.lab.api.UsbDrive
-	(*api.Cbi)(nil),                         // 55: chromiumos.test.lab.api.Cbi
+	(HardwareState)(0),                        // 0: chromeos.recovery.HardwareState
+	(ServoFwChannel)(0),                       // 1: chromeos.recovery.ServoFwChannel
+	(RunRPMActionRequest_Action)(0),           // 2: chromeos.recovery.RunRPMActionRequest.Action
+	(RPMOutlet_State)(0),                      // 3: chromeos.recovery.RPMOutlet.State
+	(WifiRouterHost_State)(0),                 // 4: chromeos.recovery.WifiRouterHost.State
+	(VersionRequest_VersionType)(0),           // 5: chromeos.recovery.VersionRequest.VersionType
+	(DUTAudio_LoopbackState)(0),               // 6: chromeos.recovery.DUTAudio.LoopbackState
+	(ServoHost_State)(0),                      // 7: chromeos.recovery.ServoHost.State
+	(Storage_Type)(0),                         // 8: chromeos.recovery.Storage.Type
+	(Chameleon_State)(0),                      // 9: chromeos.recovery.Chameleon.State
+	(Chameleon_AudioBoxJackPluggerState)(0),   // 10: chromeos.recovery.Chameleon.AudioBoxJackPluggerState
+	(BluetoothPeer_State)(0),                  // 11: chromeos.recovery.BluetoothPeer.State
+	(HumanMotionRobot_State)(0),               // 12: chromeos.recovery.HumanMotionRobot.State
+	(ChromeOS_PowerSupplyType)(0),             // 13: chromeos.recovery.ChromeOS.PowerSupplyType
+	(ChromeOS_Cr50Phase)(0),                   // 14: chromeos.recovery.ChromeOS.Cr50Phase
+	(ChromeOS_Cr50KeyEnv)(0),                  // 15: chromeos.recovery.ChromeOS.Cr50KeyEnv
+	(ChromeOS_PeripheralWifiState)(0),         // 16: chromeos.recovery.ChromeOS.PeripheralWifiState
+	(*RunRequest)(nil),                        // 17: chromeos.recovery.RunRequest
+	(*RunResult)(nil),                         // 18: chromeos.recovery.RunResult
+	(*ProvisionRequest)(nil),                  // 19: chromeos.recovery.ProvisionRequest
+	(*CallBluetoothPeerRequest)(nil),          // 20: chromeos.recovery.CallBluetoothPeerRequest
+	(*CallBluetoothPeerResponse)(nil),         // 21: chromeos.recovery.CallBluetoothPeerResponse
+	(*RunRPMActionRequest)(nil),               // 22: chromeos.recovery.RunRPMActionRequest
+	(*RPMOutlet)(nil),                         // 23: chromeos.recovery.RPMOutlet
+	(*WifiRouterHost)(nil),                    // 24: chromeos.recovery.WifiRouterHost
+	(*AsusWrtRouterControllerState)(nil),      // 25: chromeos.recovery.AsusWrtRouterControllerState
+	(*OpenWrtRouterControllerState)(nil),      // 26: chromeos.recovery.OpenWrtRouterControllerState
+	(*VersionRequest)(nil),                    // 27: chromeos.recovery.VersionRequest
+	(*VersionResponse)(nil),                   // 28: chromeos.recovery.VersionResponse
+	(*DUTAudio)(nil),                          // 29: chromeos.recovery.DUTAudio
+	(*InitServodRequest)(nil),                 // 30: chromeos.recovery.InitServodRequest
+	(*ServodOptions)(nil),                     // 31: chromeos.recovery.ServodOptions
+	(*ServoTopology)(nil),                     // 32: chromeos.recovery.ServoTopology
+	(*ServoTopologyItem)(nil),                 // 33: chromeos.recovery.ServoTopologyItem
+	(*ServoHost)(nil),                         // 34: chromeos.recovery.ServoHost
+	(*ProvisionedInfo)(nil),                   // 35: chromeos.recovery.ProvisionedInfo
+	(*Storage)(nil),                           // 36: chromeos.recovery.Storage
+	(*Chameleon)(nil),                         // 37: chromeos.recovery.Chameleon
+	(*BluetoothPeer)(nil),                     // 38: chromeos.recovery.BluetoothPeer
+	(*Wifi)(nil),                              // 39: chromeos.recovery.Wifi
+	(*Bluetooth)(nil),                         // 40: chromeos.recovery.Bluetooth
+	(*Cellular)(nil),                          // 41: chromeos.recovery.Cellular
+	(*Battery)(nil),                           // 42: chromeos.recovery.Battery
+	(*HumanMotionRobot)(nil),                  // 43: chromeos.recovery.HumanMotionRobot
+	(*ChromeOS)(nil),                          // 44: chromeos.recovery.ChromeOS
+	(*Android)(nil),                           // 45: chromeos.recovery.Android
+	(*DevBoard)(nil),                          // 46: chromeos.recovery.DevBoard
+	(*CopyRequest)(nil),                       // 47: chromeos.recovery.CopyRequest
+	(*CallServodRequest)(nil),                 // 48: chromeos.recovery.CallServodRequest
+	(*CallServodResponse)(nil),                // 49: chromeos.recovery.CallServodResponse
+	nil,                                       // 50: chromeos.recovery.VersionResponse.ValueEntry
+	nil,                                       // 51: chromeos.recovery.ChromeOS.RoVpdMapEntry
+	(*durationpb.Duration)(nil),               // 52: google.protobuf.Duration
+	(*xmlrpc.Value)(nil),                      // 53: chromiumos.config.api.test.xmlrpc.Value
+	(api.WifiRouterFeature)(0),                // 54: chromiumos.test.lab.api.WifiRouterFeature
+	(api.WifiRouterDeviceType)(0),             // 55: chromiumos.test.lab.api.WifiRouterDeviceType
+	(*api.CrosOpenWrtImageBuildInfo)(nil),     // 56: chromiumos.test.lab.api.CrosOpenWrtImageBuildInfo
+	(*api.OpenWrtWifiRouterDeviceConfig)(nil), // 57: chromiumos.test.lab.api.OpenWrtWifiRouterDeviceConfig
+	(*api.UsbDrive)(nil),                      // 58: chromiumos.test.lab.api.UsbDrive
+	(*api.Cbi)(nil),                           // 59: chromiumos.test.lab.api.Cbi
 }
 var file_infra_cros_recovery_tlw_models_proto_depIdxs = []int32{
-	50, // 0: chromeos.recovery.RunRequest.timeout:type_name -> google.protobuf.Duration
-	51, // 1: chromeos.recovery.CallBluetoothPeerRequest.args:type_name -> chromiumos.config.api.test.xmlrpc.Value
-	51, // 2: chromeos.recovery.CallBluetoothPeerResponse.value:type_name -> chromiumos.config.api.test.xmlrpc.Value
+	52, // 0: chromeos.recovery.RunRequest.timeout:type_name -> google.protobuf.Duration
+	53, // 1: chromeos.recovery.CallBluetoothPeerRequest.args:type_name -> chromiumos.config.api.test.xmlrpc.Value
+	53, // 2: chromeos.recovery.CallBluetoothPeerResponse.value:type_name -> chromiumos.config.api.test.xmlrpc.Value
 	2,  // 3: chromeos.recovery.RunRPMActionRequest.action:type_name -> chromeos.recovery.RunRPMActionRequest.Action
 	3,  // 4: chromeos.recovery.RPMOutlet.state:type_name -> chromeos.recovery.RPMOutlet.State
 	4,  // 5: chromeos.recovery.WifiRouterHost.state:type_name -> chromeos.recovery.WifiRouterHost.State
 	23, // 6: chromeos.recovery.WifiRouterHost.RPMOutlet:type_name -> chromeos.recovery.RPMOutlet
-	52, // 7: chromeos.recovery.WifiRouterHost.features:type_name -> chromiumos.test.lab.api.WifiRouterFeature
-	53, // 8: chromeos.recovery.WifiRouterHost.device_type:type_name -> chromiumos.test.lab.api.WifiRouterDeviceType
-	5,  // 9: chromeos.recovery.VersionRequest.type:type_name -> chromeos.recovery.VersionRequest.VersionType
-	48, // 10: chromeos.recovery.VersionResponse.value:type_name -> chromeos.recovery.VersionResponse.ValueEntry
-	6,  // 11: chromeos.recovery.DUTAudio.loopback_state:type_name -> chromeos.recovery.DUTAudio.LoopbackState
-	29, // 12: chromeos.recovery.InitServodRequest.options:type_name -> chromeos.recovery.ServodOptions
-	31, // 13: chromeos.recovery.ServoTopology.root:type_name -> chromeos.recovery.ServoTopologyItem
-	31, // 14: chromeos.recovery.ServoTopology.children:type_name -> chromeos.recovery.ServoTopologyItem
-	7,  // 15: chromeos.recovery.ServoHost.state:type_name -> chromeos.recovery.ServoHost.State
-	1,  // 16: chromeos.recovery.ServoHost.firmware_channel:type_name -> chromeos.recovery.ServoFwChannel
-	0,  // 17: chromeos.recovery.ServoHost.usbkey_state:type_name -> chromeos.recovery.HardwareState
-	30, // 18: chromeos.recovery.ServoHost.servo_topology:type_name -> chromeos.recovery.ServoTopology
-	54, // 19: chromeos.recovery.ServoHost.usb_drive:type_name -> chromiumos.test.lab.api.UsbDrive
-	0,  // 20: chromeos.recovery.Storage.state:type_name -> chromeos.recovery.HardwareState
-	8,  // 21: chromeos.recovery.Storage.type:type_name -> chromeos.recovery.Storage.Type
-	9,  // 22: chromeos.recovery.Chameleon.state:type_name -> chromeos.recovery.Chameleon.State
-	23, // 23: chromeos.recovery.Chameleon.RPMOutlet:type_name -> chromeos.recovery.RPMOutlet
-	10, // 24: chromeos.recovery.Chameleon.audioboxjackpluggerstate:type_name -> chromeos.recovery.Chameleon.AudioBoxJackPluggerState
-	11, // 25: chromeos.recovery.BluetoothPeer.state:type_name -> chromeos.recovery.BluetoothPeer.State
-	0,  // 26: chromeos.recovery.Wifi.state:type_name -> chromeos.recovery.HardwareState
-	0,  // 27: chromeos.recovery.Bluetooth.state:type_name -> chromeos.recovery.HardwareState
-	0,  // 28: chromeos.recovery.Cellular.modem_state:type_name -> chromeos.recovery.HardwareState
-	0,  // 29: chromeos.recovery.Battery.state:type_name -> chromeos.recovery.HardwareState
-	12, // 30: chromeos.recovery.HumanMotionRobot.state:type_name -> chromeos.recovery.HumanMotionRobot.State
-	13, // 31: chromeos.recovery.ChromeOS.power_supply_type:type_name -> chromeos.recovery.ChromeOS.PowerSupplyType
-	14, // 32: chromeos.recovery.ChromeOS.cr50_phase:type_name -> chromeos.recovery.ChromeOS.Cr50Phase
-	15, // 33: chromeos.recovery.ChromeOS.cr50_key_env:type_name -> chromeos.recovery.ChromeOS.Cr50KeyEnv
-	27, // 34: chromeos.recovery.ChromeOS.audio:type_name -> chromeos.recovery.DUTAudio
-	34, // 35: chromeos.recovery.ChromeOS.storage:type_name -> chromeos.recovery.Storage
-	40, // 36: chromeos.recovery.ChromeOS.battery:type_name -> chromeos.recovery.Battery
-	37, // 37: chromeos.recovery.ChromeOS.wifi:type_name -> chromeos.recovery.Wifi
-	38, // 38: chromeos.recovery.ChromeOS.bluetooth:type_name -> chromeos.recovery.Bluetooth
-	32, // 39: chromeos.recovery.ChromeOS.servo:type_name -> chromeos.recovery.ServoHost
-	35, // 40: chromeos.recovery.ChromeOS.chameleon:type_name -> chromeos.recovery.Chameleon
-	36, // 41: chromeos.recovery.ChromeOS.bluetooth_peers:type_name -> chromeos.recovery.BluetoothPeer
-	24, // 42: chromeos.recovery.ChromeOS.wifi_routers:type_name -> chromeos.recovery.WifiRouterHost
-	16, // 43: chromeos.recovery.ChromeOS.peripheral_wifi_state:type_name -> chromeos.recovery.ChromeOS.PeripheralWifiState
-	52, // 44: chromeos.recovery.ChromeOS.wifi_router_features:type_name -> chromiumos.test.lab.api.WifiRouterFeature
-	23, // 45: chromeos.recovery.ChromeOS.rpm_outlet:type_name -> chromeos.recovery.RPMOutlet
-	49, // 46: chromeos.recovery.ChromeOS.ro_vpd_map:type_name -> chromeos.recovery.ChromeOS.RoVpdMapEntry
-	55, // 47: chromeos.recovery.ChromeOS.cbi:type_name -> chromiumos.test.lab.api.Cbi
-	39, // 48: chromeos.recovery.ChromeOS.cellular:type_name -> chromeos.recovery.Cellular
-	41, // 49: chromeos.recovery.ChromeOS.human_motion_robot:type_name -> chromeos.recovery.HumanMotionRobot
-	32, // 50: chromeos.recovery.DevBoard.servo:type_name -> chromeos.recovery.ServoHost
-	51, // 51: chromeos.recovery.CallServodRequest.args:type_name -> chromiumos.config.api.test.xmlrpc.Value
-	50, // 52: chromeos.recovery.CallServodRequest.timeout:type_name -> google.protobuf.Duration
-	51, // 53: chromeos.recovery.CallServodResponse.value:type_name -> chromiumos.config.api.test.xmlrpc.Value
-	54, // [54:54] is the sub-list for method output_type
-	54, // [54:54] is the sub-list for method input_type
-	54, // [54:54] is the sub-list for extension type_name
-	54, // [54:54] is the sub-list for extension extendee
-	0,  // [0:54] is the sub-list for field type_name
+	54, // 7: chromeos.recovery.WifiRouterHost.features:type_name -> chromiumos.test.lab.api.WifiRouterFeature
+	55, // 8: chromeos.recovery.WifiRouterHost.device_type:type_name -> chromiumos.test.lab.api.WifiRouterDeviceType
+	56, // 9: chromeos.recovery.OpenWrtRouterControllerState.device_build_info:type_name -> chromiumos.test.lab.api.CrosOpenWrtImageBuildInfo
+	57, // 10: chromeos.recovery.OpenWrtRouterControllerState.config:type_name -> chromiumos.test.lab.api.OpenWrtWifiRouterDeviceConfig
+	5,  // 11: chromeos.recovery.VersionRequest.type:type_name -> chromeos.recovery.VersionRequest.VersionType
+	50, // 12: chromeos.recovery.VersionResponse.value:type_name -> chromeos.recovery.VersionResponse.ValueEntry
+	6,  // 13: chromeos.recovery.DUTAudio.loopback_state:type_name -> chromeos.recovery.DUTAudio.LoopbackState
+	31, // 14: chromeos.recovery.InitServodRequest.options:type_name -> chromeos.recovery.ServodOptions
+	33, // 15: chromeos.recovery.ServoTopology.root:type_name -> chromeos.recovery.ServoTopologyItem
+	33, // 16: chromeos.recovery.ServoTopology.children:type_name -> chromeos.recovery.ServoTopologyItem
+	7,  // 17: chromeos.recovery.ServoHost.state:type_name -> chromeos.recovery.ServoHost.State
+	1,  // 18: chromeos.recovery.ServoHost.firmware_channel:type_name -> chromeos.recovery.ServoFwChannel
+	0,  // 19: chromeos.recovery.ServoHost.usbkey_state:type_name -> chromeos.recovery.HardwareState
+	32, // 20: chromeos.recovery.ServoHost.servo_topology:type_name -> chromeos.recovery.ServoTopology
+	58, // 21: chromeos.recovery.ServoHost.usb_drive:type_name -> chromiumos.test.lab.api.UsbDrive
+	0,  // 22: chromeos.recovery.Storage.state:type_name -> chromeos.recovery.HardwareState
+	8,  // 23: chromeos.recovery.Storage.type:type_name -> chromeos.recovery.Storage.Type
+	9,  // 24: chromeos.recovery.Chameleon.state:type_name -> chromeos.recovery.Chameleon.State
+	23, // 25: chromeos.recovery.Chameleon.RPMOutlet:type_name -> chromeos.recovery.RPMOutlet
+	10, // 26: chromeos.recovery.Chameleon.audioboxjackpluggerstate:type_name -> chromeos.recovery.Chameleon.AudioBoxJackPluggerState
+	11, // 27: chromeos.recovery.BluetoothPeer.state:type_name -> chromeos.recovery.BluetoothPeer.State
+	0,  // 28: chromeos.recovery.Wifi.state:type_name -> chromeos.recovery.HardwareState
+	0,  // 29: chromeos.recovery.Bluetooth.state:type_name -> chromeos.recovery.HardwareState
+	0,  // 30: chromeos.recovery.Cellular.modem_state:type_name -> chromeos.recovery.HardwareState
+	0,  // 31: chromeos.recovery.Battery.state:type_name -> chromeos.recovery.HardwareState
+	12, // 32: chromeos.recovery.HumanMotionRobot.state:type_name -> chromeos.recovery.HumanMotionRobot.State
+	13, // 33: chromeos.recovery.ChromeOS.power_supply_type:type_name -> chromeos.recovery.ChromeOS.PowerSupplyType
+	14, // 34: chromeos.recovery.ChromeOS.cr50_phase:type_name -> chromeos.recovery.ChromeOS.Cr50Phase
+	15, // 35: chromeos.recovery.ChromeOS.cr50_key_env:type_name -> chromeos.recovery.ChromeOS.Cr50KeyEnv
+	29, // 36: chromeos.recovery.ChromeOS.audio:type_name -> chromeos.recovery.DUTAudio
+	36, // 37: chromeos.recovery.ChromeOS.storage:type_name -> chromeos.recovery.Storage
+	42, // 38: chromeos.recovery.ChromeOS.battery:type_name -> chromeos.recovery.Battery
+	39, // 39: chromeos.recovery.ChromeOS.wifi:type_name -> chromeos.recovery.Wifi
+	40, // 40: chromeos.recovery.ChromeOS.bluetooth:type_name -> chromeos.recovery.Bluetooth
+	34, // 41: chromeos.recovery.ChromeOS.servo:type_name -> chromeos.recovery.ServoHost
+	37, // 42: chromeos.recovery.ChromeOS.chameleon:type_name -> chromeos.recovery.Chameleon
+	38, // 43: chromeos.recovery.ChromeOS.bluetooth_peers:type_name -> chromeos.recovery.BluetoothPeer
+	24, // 44: chromeos.recovery.ChromeOS.wifi_routers:type_name -> chromeos.recovery.WifiRouterHost
+	16, // 45: chromeos.recovery.ChromeOS.peripheral_wifi_state:type_name -> chromeos.recovery.ChromeOS.PeripheralWifiState
+	54, // 46: chromeos.recovery.ChromeOS.wifi_router_features:type_name -> chromiumos.test.lab.api.WifiRouterFeature
+	23, // 47: chromeos.recovery.ChromeOS.rpm_outlet:type_name -> chromeos.recovery.RPMOutlet
+	51, // 48: chromeos.recovery.ChromeOS.ro_vpd_map:type_name -> chromeos.recovery.ChromeOS.RoVpdMapEntry
+	59, // 49: chromeos.recovery.ChromeOS.cbi:type_name -> chromiumos.test.lab.api.Cbi
+	41, // 50: chromeos.recovery.ChromeOS.cellular:type_name -> chromeos.recovery.Cellular
+	43, // 51: chromeos.recovery.ChromeOS.human_motion_robot:type_name -> chromeos.recovery.HumanMotionRobot
+	34, // 52: chromeos.recovery.DevBoard.servo:type_name -> chromeos.recovery.ServoHost
+	53, // 53: chromeos.recovery.CallServodRequest.args:type_name -> chromiumos.config.api.test.xmlrpc.Value
+	52, // 54: chromeos.recovery.CallServodRequest.timeout:type_name -> google.protobuf.Duration
+	53, // 55: chromeos.recovery.CallServodResponse.value:type_name -> chromiumos.config.api.test.xmlrpc.Value
+	56, // [56:56] is the sub-list for method output_type
+	56, // [56:56] is the sub-list for method input_type
+	56, // [56:56] is the sub-list for extension type_name
+	56, // [56:56] is the sub-list for extension extendee
+	0,  // [0:56] is the sub-list for field type_name
 }
 
 func init() { file_infra_cros_recovery_tlw_models_proto_init() }
@@ -4290,7 +4426,7 @@ func file_infra_cros_recovery_tlw_models_proto_init() {
 			}
 		}
 		file_infra_cros_recovery_tlw_models_proto_msgTypes[8].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*VersionRequest); i {
+			switch v := v.(*AsusWrtRouterControllerState); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -4302,7 +4438,7 @@ func file_infra_cros_recovery_tlw_models_proto_init() {
 			}
 		}
 		file_infra_cros_recovery_tlw_models_proto_msgTypes[9].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*VersionResponse); i {
+			switch v := v.(*OpenWrtRouterControllerState); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -4314,7 +4450,7 @@ func file_infra_cros_recovery_tlw_models_proto_init() {
 			}
 		}
 		file_infra_cros_recovery_tlw_models_proto_msgTypes[10].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*DUTAudio); i {
+			switch v := v.(*VersionRequest); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -4326,7 +4462,7 @@ func file_infra_cros_recovery_tlw_models_proto_init() {
 			}
 		}
 		file_infra_cros_recovery_tlw_models_proto_msgTypes[11].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*InitServodRequest); i {
+			switch v := v.(*VersionResponse); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -4338,7 +4474,7 @@ func file_infra_cros_recovery_tlw_models_proto_init() {
 			}
 		}
 		file_infra_cros_recovery_tlw_models_proto_msgTypes[12].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*ServodOptions); i {
+			switch v := v.(*DUTAudio); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -4350,7 +4486,7 @@ func file_infra_cros_recovery_tlw_models_proto_init() {
 			}
 		}
 		file_infra_cros_recovery_tlw_models_proto_msgTypes[13].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*ServoTopology); i {
+			switch v := v.(*InitServodRequest); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -4362,7 +4498,7 @@ func file_infra_cros_recovery_tlw_models_proto_init() {
 			}
 		}
 		file_infra_cros_recovery_tlw_models_proto_msgTypes[14].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*ServoTopologyItem); i {
+			switch v := v.(*ServodOptions); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -4374,7 +4510,7 @@ func file_infra_cros_recovery_tlw_models_proto_init() {
 			}
 		}
 		file_infra_cros_recovery_tlw_models_proto_msgTypes[15].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*ServoHost); i {
+			switch v := v.(*ServoTopology); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -4386,7 +4522,7 @@ func file_infra_cros_recovery_tlw_models_proto_init() {
 			}
 		}
 		file_infra_cros_recovery_tlw_models_proto_msgTypes[16].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*ProvisionedInfo); i {
+			switch v := v.(*ServoTopologyItem); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -4398,7 +4534,7 @@ func file_infra_cros_recovery_tlw_models_proto_init() {
 			}
 		}
 		file_infra_cros_recovery_tlw_models_proto_msgTypes[17].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*Storage); i {
+			switch v := v.(*ServoHost); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -4410,7 +4546,7 @@ func file_infra_cros_recovery_tlw_models_proto_init() {
 			}
 		}
 		file_infra_cros_recovery_tlw_models_proto_msgTypes[18].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*Chameleon); i {
+			switch v := v.(*ProvisionedInfo); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -4422,7 +4558,7 @@ func file_infra_cros_recovery_tlw_models_proto_init() {
 			}
 		}
 		file_infra_cros_recovery_tlw_models_proto_msgTypes[19].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*BluetoothPeer); i {
+			switch v := v.(*Storage); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -4434,7 +4570,7 @@ func file_infra_cros_recovery_tlw_models_proto_init() {
 			}
 		}
 		file_infra_cros_recovery_tlw_models_proto_msgTypes[20].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*Wifi); i {
+			switch v := v.(*Chameleon); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -4446,7 +4582,7 @@ func file_infra_cros_recovery_tlw_models_proto_init() {
 			}
 		}
 		file_infra_cros_recovery_tlw_models_proto_msgTypes[21].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*Bluetooth); i {
+			switch v := v.(*BluetoothPeer); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -4458,7 +4594,7 @@ func file_infra_cros_recovery_tlw_models_proto_init() {
 			}
 		}
 		file_infra_cros_recovery_tlw_models_proto_msgTypes[22].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*Cellular); i {
+			switch v := v.(*Wifi); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -4470,7 +4606,7 @@ func file_infra_cros_recovery_tlw_models_proto_init() {
 			}
 		}
 		file_infra_cros_recovery_tlw_models_proto_msgTypes[23].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*Battery); i {
+			switch v := v.(*Bluetooth); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -4482,7 +4618,7 @@ func file_infra_cros_recovery_tlw_models_proto_init() {
 			}
 		}
 		file_infra_cros_recovery_tlw_models_proto_msgTypes[24].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*HumanMotionRobot); i {
+			switch v := v.(*Cellular); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -4494,7 +4630,7 @@ func file_infra_cros_recovery_tlw_models_proto_init() {
 			}
 		}
 		file_infra_cros_recovery_tlw_models_proto_msgTypes[25].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*ChromeOS); i {
+			switch v := v.(*Battery); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -4506,7 +4642,7 @@ func file_infra_cros_recovery_tlw_models_proto_init() {
 			}
 		}
 		file_infra_cros_recovery_tlw_models_proto_msgTypes[26].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*Android); i {
+			switch v := v.(*HumanMotionRobot); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -4518,7 +4654,7 @@ func file_infra_cros_recovery_tlw_models_proto_init() {
 			}
 		}
 		file_infra_cros_recovery_tlw_models_proto_msgTypes[27].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*DevBoard); i {
+			switch v := v.(*ChromeOS); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -4530,7 +4666,7 @@ func file_infra_cros_recovery_tlw_models_proto_init() {
 			}
 		}
 		file_infra_cros_recovery_tlw_models_proto_msgTypes[28].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*CopyRequest); i {
+			switch v := v.(*Android); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -4542,7 +4678,7 @@ func file_infra_cros_recovery_tlw_models_proto_init() {
 			}
 		}
 		file_infra_cros_recovery_tlw_models_proto_msgTypes[29].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*CallServodRequest); i {
+			switch v := v.(*DevBoard); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -4554,6 +4690,30 @@ func file_infra_cros_recovery_tlw_models_proto_init() {
 			}
 		}
 		file_infra_cros_recovery_tlw_models_proto_msgTypes[30].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*CopyRequest); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_infra_cros_recovery_tlw_models_proto_msgTypes[31].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*CallServodRequest); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_infra_cros_recovery_tlw_models_proto_msgTypes[32].Exporter = func(v interface{}, i int) interface{} {
 			switch v := v.(*CallServodResponse); i {
 			case 0:
 				return &v.state
@@ -4572,7 +4732,7 @@ func file_infra_cros_recovery_tlw_models_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: file_infra_cros_recovery_tlw_models_proto_rawDesc,
 			NumEnums:      17,
-			NumMessages:   33,
+			NumMessages:   35,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
