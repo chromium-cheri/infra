@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3ac14a0_073b5dc7",
+        "filename": "go/src/infra/experimental/golangbuild/golangbuildpb/params.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-08-02T17:06:41Z",
+      "side": 1,
+      "message": "I tend to agree. Farming out a bunch of misc-compiles isn\u0027t the same thing as just compiling the tests you were going to run anyway. At a minimum I think changing the name would be good.",
+      "parentUuid": "70a1d9bb_7e18be58",
+      "range": {
+        "startLine": 41,
+        "startChar": 5,
+        "endLine": 41,
+        "endChar": 63
+      },
+      "revId": "12244408f879797a5c6fe1bdb7d608213eeeaa9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "599f077b_de822733",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-08-02T15:03:13Z",
       "side": 1,
       "message": "part of me is surprised that this is happening in test mode. I mean, it makes sense given that this is where all the sharding logic lives. the alternative would be to shard build-mode builders (since you really don\u0027t need to build Go for amd64 at all for this, right?) from the coordinator, but I guess that\u0027s more complicated.\n\nperhaps another route this could go is:\n(1) add cross-compilation-only details (GOOS, GOARCH, and a flag for enabling it; perhaps it\u0027s a proto submessage) to the build mode proto.\n(2) add a compile-only flag to coordinator mode (so it never tries to run test shards at all).\n(3) make 2 builders for each of the N misc-compile ports: a coordinator builder with the compile-only flag that points a build_builder with the cross-compilation flags set.\n\nthis is a bit closer to what we have today, but I admit it\u0027s a bit wasteful since you\u0027re not sharing the coordinator builder. on the other hand, I think it conceptually fits the current model a bit better.\n\none glaring hole with this idea is builder naming. what would it be called? gotip-linux-amd64-nocgo-compile_only_linux_mips64le?\n\nnothing really actionable here, just wanted to share my thoughts and see if you had any other thoughts on it.",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 29
+      },
+      "revId": "12244408f879797a5c6fe1bdb7d608213eeeaa9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d89c531e_2c03b580",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-08-02T17:06:41Z",
+      "side": 1,
+      "message": "FWIW I think this is pretty reasonable; it\u0027s a bit of a perspective shift, but I think viewing this as a smoke test, rather than a compilation, isn\u0027t that much of a stretch. Also, it\u0027s sort of an accidental perk, but one top-level misc-compile build is a nicer user experience than 20ish builders flooding your UI IMO.",
+      "parentUuid": "599f077b_de822733",
       "range": {
         "startLine": 87,
         "startChar": 1,
