@@ -33,6 +33,24 @@
       "message": "Do we need this for upload as the recipe only passes cost for build step. Or is it just for consistency purpose?",
       "revId": "fae1a7db5b5df698dccd790380a6e93283e441af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c4e9efa_ab5711af",
+        "filename": "recipes/recipe_modules/cloudbuildhelper/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-02T18:24:07Z",
+      "side": 1,
+      "message": "Just for consistency for now. This is used for gae tarball uploads and they are no blowing up yet (and unlikely they will).",
+      "parentUuid": "b4faff7b_08e11fc6",
+      "revId": "fae1a7db5b5df698dccd790380a6e93283e441af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
