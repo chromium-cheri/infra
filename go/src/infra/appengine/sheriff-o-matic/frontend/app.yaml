@@ -1,6 +1,5 @@
 service: default
 runtime: go120
-app_engine_apis: true
 
 instance_class: F4
 
@@ -51,3 +50,15 @@ handlers:
 - url: /.*
   script: auto
   secure: always
+
+
+luci_gae_vars:
+  sheriff-o-matic-staging:
+    TS_MON_ACCOUNT: app-engine-metric-publishers@prodx-mon-chrome-infra.google.com.iam.gserviceaccount.com
+
+env_variables:
+  TS_MON_ACCOUNT: ${TS_MON_ACCOUNT}
+
+entrypoint: >
+  main
+  -ts-mon-account ${TS_MON_ACCOUNT}
