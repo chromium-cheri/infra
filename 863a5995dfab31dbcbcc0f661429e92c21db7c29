@@ -1,0 +1,308 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99e3d5f4_3568c0f4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-02T20:47:23Z",
+      "side": 1,
+      "message": "can use CurlFile from component to download file so it will collect other important data for us and also tell if it fail to download file.\n\n\nhttps://crsrc.org/i/go/src/infra/cros/recovery/internal/components/cache/cache_extractor.go;l\u003d63\n\nalso feel free add new method CurlFileRetry so it can be used with retries in the timeout of the call.\n\np.s. asking as when we download we asked to provide additional info to cache server.",
+      "revId": "863a5995dfab31dbcbcc0f661429e92c21db7c29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49b19bd0_be9d42b5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-02T20:47:23Z",
+      "side": 1,
+      "message": "based on description the name can be set as `RecreateDir` and also in stead check if directory exist you call always try to remove and create new\n```\nif _, err :\u003d sshRunner.Run(ctx, 0, \"rm\", \"-r\", remoteDirPath); err !\u003d nil {\n\t\t\tlog.Debugf(ctx, \u0027Fail to delete dir:%s, Error: %s\u0027, remoteDirPath, err)\n}\n_, err :\u003d sshRunner.Run(ctx, 0, \"mkdir\", \"-p\", remoteDirPath)\nreturn errors.Annotate(err, \"recreate dir %q\", remoteDirPath).Err()\n```",
+      "range": {
+        "startLine": 322,
+        "startChar": 5,
+        "endLine": 322,
+        "endChar": 20
+      },
+      "revId": "863a5995dfab31dbcbcc0f661429e92c21db7c29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05144b6e_ae98b82b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-02T20:47:23Z",
+      "side": 1,
+      "message": "please always set timeout to avoid hang calls.",
+      "range": {
+        "startLine": 328,
+        "startChar": 34,
+        "endLine": 328,
+        "endChar": 35
+      },
+      "revId": "863a5995dfab31dbcbcc0f661429e92c21db7c29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de7585d3_85a27967",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-02T20:47:23Z",
+      "side": 1,
+      "message": "please always set timeout to avoid hang calls.",
+      "range": {
+        "startLine": 332,
+        "startChar": 33,
+        "endLine": 332,
+        "endChar": 34
+      },
+      "revId": "863a5995dfab31dbcbcc0f661429e92c21db7c29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2b87a00_adb158f2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-02T20:47:23Z",
+      "side": 1,
+      "message": "i think it should annotate to avoid lost of original error message",
+      "range": {
+        "startLine": 333,
+        "startChar": 16,
+        "endLine": 333,
+        "endChar": 22
+      },
+      "revId": "863a5995dfab31dbcbcc0f661429e92c21db7c29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1524b61_c4452721",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/openwrt.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-02T20:47:23Z",
+      "side": 1,
+      "message": "that is hostname or resource which is part of wifiRouterHost. why do we need it separate?",
+      "range": {
+        "startLine": 63,
+        "startChar": 156,
+        "endLine": 63,
+        "endChar": 171
+      },
+      "revId": "863a5995dfab31dbcbcc0f661429e92c21db7c29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a149784d_40ef8e55",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/openwrt.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-02T20:47:23Z",
+      "side": 1,
+      "message": "do we want to check required field data? (wifiRouterHost, runner, state, access)",
+      "revId": "863a5995dfab31dbcbcc0f661429e92c21db7c29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5253e55_67ceff20",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/openwrt.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-02T20:47:23Z",
+      "side": 1,
+      "message": "please use getters `buildInfo.GetImageUuid() \u003d\u003d \"\"`",
+      "range": {
+        "startLine": 135,
+        "startChar": 14,
+        "endLine": 135,
+        "endChar": 23
+      },
+      "revId": "863a5995dfab31dbcbcc0f661429e92c21db7c29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2ca8050_f94995d4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/openwrt.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-02T20:47:23Z",
+      "side": 1,
+      "message": "buildInfo.GetStandardBuildConfig().GetBuildProfile() \u003d\u003d \"\"",
+      "range": {
+        "startLine": 138,
+        "startChar": 4,
+        "endLine": 138,
+        "endChar": 92
+      },
+      "revId": "863a5995dfab31dbcbcc0f661429e92c21db7c29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a8ef79b_f262ea92",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/openwrt.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-02T20:47:23Z",
+      "side": 1,
+      "message": "buildInfo.GetStandardBuildConfig().GetDeviceName() \u003d\u003d \"\"",
+      "range": {
+        "startLine": 141,
+        "startChar": 4,
+        "endLine": 141,
+        "endChar": 50
+      },
+      "revId": "863a5995dfab31dbcbcc0f661429e92c21db7c29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d3d2529_6cccd7a0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/openwrt.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-02T20:47:23Z",
+      "side": 1,
+      "message": "c.state.GetDeviceBuildInfo().GetStandardBuildConfig().GetDeviceName()",
+      "range": {
+        "startLine": 153,
+        "startChar": 15,
+        "endLine": 153,
+        "endChar": 69
+      },
+      "revId": "863a5995dfab31dbcbcc0f661429e92c21db7c29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4552ae09_8c29d69b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/openwrt.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-02T20:47:23Z",
+      "side": 1,
+      "message": "please add description.",
+      "revId": "863a5995dfab31dbcbcc0f661429e92c21db7c29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7d023bc_125e4162",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/openwrt.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-02T20:47:23Z",
+      "side": 1,
+      "message": "please use errors.Reason to be consistence",
+      "range": {
+        "startLine": 237,
+        "startChar": 14,
+        "endLine": 237,
+        "endChar": 24
+      },
+      "revId": "863a5995dfab31dbcbcc0f661429e92c21db7c29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b477ea37_d8628327",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs_openwrt.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-02T20:47:23Z",
+      "side": 1,
+      "message": "message does mot match to call. \n\nusually annotation only describe the place where error was caught as error it self will describe what was attempted. If called send specific data then it can be specified in the call place.\n\ni think in this place `return errors.Annotate(err, \"fetch openwrt config\").Err()` please review other places.",
+      "range": {
+        "startLine": 32,
+        "startChar": 31,
+        "endLine": 32,
+        "endChar": 64
+      },
+      "revId": "863a5995dfab31dbcbcc0f661429e92c21db7c29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
