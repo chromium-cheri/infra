@@ -6,7 +6,12 @@ package stableversion
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
+	"os"
+
+	"infra/cmd/shivas/utils"
+	"infra/cros/satlab/satlab/internal/components/ufs"
 
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/auth/client/authcli"
@@ -18,6 +23,8 @@ import (
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	"infra/cmdsupport/cmdlib"
 	"infra/cros/satlab/satlab/internal/site"
+	ufsApi "infra/unifiedfleet/api/v1/rpc"
+	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 // If allowSetModelBoard is true, then the user is allowed to create new entries for a host&model.
@@ -38,15 +45,13 @@ var SetStableVersionCmd = &subcommands.Command{
 		r.envFlags.Register(&r.Flags)
 		r.commonFlags.Register(&r.Flags)
 
-		if allowSetModelBoard {
-			r.Flags.StringVar(&r.board, "board", "", `the board or build target (used with model)`)
-			r.Flags.StringVar(&r.model, "model", "", `the model (used with board)`)
-		}
+		r.Flags.StringVar(&r.board, "board", "", `the board or build target (used with model)`)
+		r.Flags.StringVar(&r.model, "model", "", `the model (used with board)`)
+
 		r.Flags.StringVar(&r.hostname, "hostname", "", `the hostname (used by itself)`)
 		r.Flags.StringVar(&r.os, "os", "", `the OS version to set (no change if empty)`)
 		r.Flags.StringVar(&r.fw, "fw", "", `the firmware version to set (no change if empty)`)
 		r.Flags.StringVar(&r.fwImage, "fwImage", "", `the firmware image version to set (no change if empty)`)
-
 		return r
 	},
 }
@@ -146,15 +151,129 @@ func (c *setStableVersionRun) innerRun(ctx context.Context, a subcommands.Applic
 	)
 
 	resp, err := invWithSVClient.SetSatlabStableVersion(ctx, req)
-	if err != nil {
-		return errors.Annotate(err, "get stable version").Err()
+
+	// Skip error handling for cros-inventory call for external partners that receive ACL-related error
+	if !(err != nil && err.Error() == "rpc error: code = PermissionDenied desc = permission denied") {
+		if err != nil {
+			return errors.Annotate(err, "get stable version").Err()
+		}
+		out, err := protojson.MarshalOptions{
+			Indent: "  ",
+		}.Marshal(resp)
+		if err != nil {
+			return errors.Annotate(err, "get stable version").Err()
+		}
+		fmt.Fprintf(a.GetOut(), "%s\n", out)
 	}
-	out, err := protojson.MarshalOptions{
-		Indent: "  ",
-	}.Marshal(resp)
+
+	ctx = utils.SetupContext(ctx, c.envFlags.GetNamespace())
+
+	ef := c.envFlags
+	ufs, err := ufs.NewUFSClient(ctx, ef.GetUFSService(), &c.authFlags)
 	if err != nil {
-		return errors.Annotate(err, "get stable version").Err()
+		cmdlib.PrintError(a, errors.Reason("Error connecting to UFS: %s", err).Err())
+		return err
 	}
-	fmt.Fprintf(a.GetOut(), "%s\n", out)
+
+	ufsMetadata, err := fetchMetadataFromUFS(ctx, ufs, c.hostname, &c.authFlags)
+	if c.commonFlags.Verbose {
+		fmt.Printf("Fetched metadata from UFS, recieved %+v", ufsMetadata)
+	}
+	if err != nil {
+		return errors.Reason("Failed to fetch metadata from UFS: %v", err).Err()
+	}
+
+	if c.board == "" {
+		c.board = ufsMetadata.board
+	}
+	if c.model == "" {
+		c.model = ufsMetadata.model
+	}
+	rv := &RecoveryVersion{
+		Board:   c.board,
+		Model:   c.model,
+		Os:      c.os,
+		Fw:      c.fw,
+		FwImage: c.fwImage,
+	}
+	err = WriteLocalStableVersion(rv)
+	if err != nil {
+		return errors.Annotate(err, "write local stable version").Err()
+	}
 	return nil
+}
+
+// validate verifies command has valid params.
+func WriteLocalStableVersion(rv *RecoveryVersion) error {
+
+	// Create recovery_versions directory if not yet created
+	path := "/config/recovery_versions/"
+	err := os.MkdirAll(path, os.ModePerm)
+	if err != nil {
+		return errors.Annotate(err, "mkdir recovery version").Err()
+	}
+
+	fname := path + rv.Board + "-" + rv.Model + ".json"
+	file, err := json.MarshalIndent(rv, "", " ")
+	if err != nil {
+		return errors.Annotate(err, "marshal recovery version").Err()
+	}
+
+	f, err := os.Create(fname)
+	if err != nil {
+		return err
+	}
+	_, err = f.Write(file)
+	if err != nil {
+		f.Close()
+		return err
+	}
+	fmt.Println("Recovery Version written successfully: ", rv)
+	err = f.Close()
+	if err != nil {
+		return err
+	}
+
+	return nil
+}
+
+type RecoveryVersion struct {
+	Board   string
+	Model   string
+	Os      string
+	Fw      string
+	FwImage string
+}
+
+// fetchMetadataFromUFS pulls information about the asset and DUT of a given host
+func fetchMetadataFromUFS(ctx context.Context, ufsClient ufs.UFSClient, host string, authFlags *authcli.Flags) (ufsMetadata, error) {
+
+	dut, err := ufsClient.GetMachineLSE(ctx, &ufsApi.GetMachineLSERequest{
+		Name: ufsUtil.AddPrefix(ufsUtil.MachineLSECollection, host),
+	})
+	if err != nil {
+		return ufsMetadata{}, errors.Reason("Error fetching DUT %s from UFS: %s", host, err).Err()
+	}
+	if len(dut.GetMachines()) == 0 {
+		return ufsMetadata{}, errors.Reason("Fetched DUT %s has no machineId", host).Err()
+	}
+
+	machineId := dut.GetMachines()[0]
+	machine, err := ufsClient.GetMachine(ctx, &ufsApi.GetMachineRequest{
+		Name: ufsUtil.AddPrefix(ufsUtil.MachineCollection, machineId),
+	})
+	if err != nil {
+		return ufsMetadata{}, errors.Reason("Error fetching machine %s from UFS: %s", host, err).Err()
+	}
+
+	model := machine.GetChromeosMachine().GetModel()
+	board := machine.GetChromeosMachine().GetBuildTarget()
+
+	return ufsMetadata{board: board, model: model}, nil
+}
+
+// ufsMetadata is bag of data for fields we want to extract from UFS
+type ufsMetadata struct {
+	board string
+	model string
 }

@@ -5,18 +5,26 @@
 package dut
 
 import (
+	"context"
 	"fmt"
 	"os"
 	"regexp"
+	"strings"
 
+	"github.com/googleapis/gax-go/v2"
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/common/errors"
+	"google.golang.org/api/option"
 
 	"infra/cmdsupport/cmdlib"
 
 	"infra/cros/satlab/satlab/internal/commands/dns"
 	"infra/cros/satlab/satlab/internal/components/dut/shivas"
+	"infra/cros/satlab/satlab/internal/pkg/google.golang.org/google/chromeos/moblab"
 	"infra/cros/satlab/satlab/internal/site"
+	"infra/cros/satlab/satlab/internal/stableversion"
+
+	moblabpb "google.golang.org/genproto/googleapis/chromeos/moblab/v1beta1"
 )
 
 // AddDUTCmd is the command that deploys a Satlab DUT.
@@ -60,6 +68,9 @@ type addDUT struct {
 	qualifiedServo string
 	// QualifiedRack is the rack with the satlab ID prepended.
 	qualifiedRack string
+	// StableVersion is the stable version of the DUT to be used by repair tasks
+	stableVersion string
+	fw            string
 }
 
 // Run adds a DUT and returns an exit status.
@@ -97,6 +108,21 @@ func (c *addDUT) innerRun(a subcommands.Application, args []string, env subcomma
 	// The qualified name of a rack if no information is given is "satlab-...-rack".
 	if c.rack == "" {
 		c.rack = "rack"
+	}
+
+	// Fetch an arbitrary stable version and save locally
+	ctx := context.Background()
+	moblabClient, err := moblab.NewBuildClient(ctx, option.WithCredentialsFile(site.GetServiceAccountPath()))
+	if err != nil {
+		return errors.Annotate(err, "add dut - satlab new moblab api build client").Err()
+	}
+	recovery_version, err := c.FindMostStableBuild(ctx, moblabClient)
+	if err != nil {
+		return errors.Annotate(err, "add dut - find most stable build").Err()
+	}
+	err = stableversion.WriteLocalStableVersion(recovery_version)
+	if err != nil {
+		return errors.Annotate(err, "add dut - write local stable version").Err()
 	}
 
 	c.qualifiedHostname = site.MaybePrepend(site.Satlab, dockerHostBoxIdentifier, c.hostname)
@@ -235,4 +261,58 @@ func validateHostname(host string) error {
 	}
 
 	return nil
+}
+
+// MoblabClient interface provides subset of Moblab API methods relevant to Satlab CLI
+type MoblabClient interface {
+	FindMostStableBuild(ctx context.Context, req *moblabpb.FindMostStableBuildRequest, opts ...gax.CallOption) (*moblabpb.FindMostStableBuildResponse, error)
+	ListBuilds(ctx context.Context, req *moblabpb.ListBuildsRequest, opts ...gax.CallOption) *moblab.BuildIterator
+}
+
+func (c *addDUT) FindMostStableBuild(ctx context.Context, moblabClient MoblabClient) (*stableversion.RecoveryVersion, error) {
+
+	// fetch os image and fw
+	findBuildRequest := &moblabpb.FindMostStableBuildRequest{
+		BuildTarget: "buildTargets/" + c.board,
+	}
+	resp, err := moblabClient.FindMostStableBuild(ctx, findBuildRequest)
+	if err != nil {
+		return nil, err
+	}
+	milestone := strings.Split(resp.GetBuild().GetMilestone(), "/")[1]
+	os := "R" + milestone + "-" + resp.Build.GetBuildVersion()
+	fw := resp.Build.GetRwFirmwareVersion()
+
+	listMilestonesRequest := &moblabpb.ListBuildsRequest{
+		Parent: fmt.Sprintf("buildTargets/%s/models/%s", c.board, c.model),
+		Filter: "type=firmware",
+	}
+	listMilestonesResponse := moblabClient.ListBuilds(ctx, listMilestonesRequest)
+	milestoneBuild, err := listMilestonesResponse.Next()
+	if err != nil {
+		return nil, err
+	}
+	fw_milestone := strings.Split(milestoneBuild.GetMilestone(), "/")[1]
+
+	// fetch firmware build version
+	listBuildVersionsRequest := &moblabpb.ListBuildsRequest{
+		Parent:   fmt.Sprintf("buildTargets/%s/models/%s", c.board, c.model),
+		Filter:   fmt.Sprintf("type=firmware+milestone=milestones/%s", fw_milestone),
+		PageSize: 1,
+	}
+	listBuildVersionsResponse := moblabClient.ListBuilds(ctx, listBuildVersionsRequest)
+	firmwareBuild, err := listBuildVersionsResponse.Next()
+	if err != nil {
+		return nil, err
+	}
+	fwImage := fmt.Sprintf("%s-firmware/R%s-%s", c.board, fw_milestone, firmwareBuild.GetBuildVersion())
+
+	rv := &stableversion.RecoveryVersion{
+		Board:   c.board,
+		Model:   c.model,
+		Os:      os,
+		Fw:      fw,
+		FwImage: fwImage,
+	}
+	return rv, nil
 }
