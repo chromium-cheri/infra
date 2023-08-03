@@ -202,6 +202,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93ce0d5b_fd91fbdf",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-08-03T16:55:02Z",
+      "side": 1,
+      "message": "\u003e It is indeed needed to determine the port list\n\nthat\u0027s a very good point.",
+      "parentUuid": "87d6f387_48d7d266",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 29
+      },
+      "revId": "12244408f879797a5c6fe1bdb7d608213eeeaa9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "973924cc_19bc6fbe",
@@ -239,6 +263,30 @@
       "side": 1,
       "message": "In the latest patch set, the responsibility of determining what ports to run has been factored out to the caller, so the `if spec.inputs.CompileOnly {` became much smaller and conceptually simpler. It implements the \"test everything, except stop short of executing tests\" logic.\n\nI think it has become simple enough that factoring it out into a function isn\u0027t as worthwhile (i.e., it may slightly harm readability overall), but I don\u0027t mind still doing it if you have a preference, just let me know. Thanks.",
       "parentUuid": "973924cc_19bc6fbe",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 35
+      },
+      "revId": "12244408f879797a5c6fe1bdb7d608213eeeaa9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b7d1137_cb804565",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-08-03T16:55:02Z",
+      "side": 1,
+      "message": "nah this is good. thanks.",
+      "parentUuid": "27b55ad6_b840d87c",
       "range": {
         "startLine": 88,
         "startChar": 2,
