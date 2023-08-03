@@ -8,6 +8,7 @@
     "fix": "npx eslint --fix .",
     "start": "react-scripts start",
     "start-stg": "PROXY='https://chrome-test-health-staging.uc.r.appspot.com/' react-scripts start",
+    "start-local": "PROXY='localhost:8800/' react-scripts start",
     "test": "react-scripts test"
   },
   "browserslist": {
