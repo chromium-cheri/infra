@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76ae34bb_d13dd349",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-08-03T03:53:35Z",
+      "side": 1,
+      "message": "Hi Jonathan, we are adding the latest pipenv to vpython, which should support python3.11. Is there any other wheels needed from vpython for clusterfuzz?",
+      "revId": "01f1d3cb4d95d30f39c9161393029852358667a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
