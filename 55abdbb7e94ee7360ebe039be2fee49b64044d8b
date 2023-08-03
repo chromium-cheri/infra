@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebf5405e_0c82f2ac",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_configs/commands_execution_configs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-08-03T19:13:20Z",
+      "side": 1,
+      "message": "I can remove it in a future CL, didn\u0027t want to accidentally break anything by removing it quite yet.",
+      "parentUuid": "78c9d2cb_abe37ec1",
+      "range": {
+        "startLine": 155,
+        "startChar": 2,
+        "endLine": 158,
+        "endChar": 3
+      },
+      "revId": "55abdbb7e94ee7360ebe039be2fee49b64044d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f0ac5f0_9f7560da",
@@ -48,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c07271d4_d8d1c527",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/configs/command_configs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-08-03T19:13:20Z",
+      "side": 1,
+      "message": "Pushing the fix to next CL as I got a back log of CLs in a single checkout and this simplifies it rn.",
+      "parentUuid": "4f0ac5f0_9f7560da",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 0
+      },
+      "revId": "55abdbb7e94ee7360ebe039be2fee49b64044d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e73cd614_06bd0a36",
@@ -61,6 +109,30 @@
       "writtenOn": "2023-08-03T18:11:54Z",
       "side": 1,
       "message": "I am not seeing this being called from anywhere. Will that come in a follow up cl?",
+      "range": {
+        "startLine": 70,
+        "startChar": 5,
+        "endLine": 70,
+        "endChar": 27
+      },
+      "revId": "55abdbb7e94ee7360ebe039be2fee49b64044d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1a37524_d61737c2",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/configs/supported_test_execution_configs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-08-03T19:13:20Z",
+      "side": 1,
+      "message": "Yes, its being used in the config generator for the new input",
+      "parentUuid": "e73cd614_06bd0a36",
       "range": {
         "startLine": 70,
         "startChar": 5,
