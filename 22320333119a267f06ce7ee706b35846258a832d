@@ -80,6 +80,29 @@
       },
       "revId": "22320333119a267f06ce7ee706b35846258a832d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6a61ce0_b116f917",
+        "filename": "go/src/infra/experimental/golangbuild/tools.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-08-03T20:37:17Z",
+      "side": 1,
+      "message": "should this be up next to the mode check? right now this will install no deps (and if that\u0027s your intent, maybe just return if this is true)",
+      "range": {
+        "startLine": 65,
+        "startChar": 12,
+        "endLine": 65,
+        "endChar": 30
+      },
+      "revId": "22320333119a267f06ce7ee706b35846258a832d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
