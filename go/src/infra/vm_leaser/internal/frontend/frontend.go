@@ -84,7 +84,7 @@ func (s *Server) LeaseVM(ctx context.Context, r *api.LeaseVMRequest) (*api.Lease
 
 	retry := 0
 	for {
-		err = createInstance(ctx, instancesClient, leaseID, expirationTime, r.GetHostReqs())
+		err = createInstance(ctx, instancesClient, leaseID, expirationTime, r)
 		if err == nil {
 			break
 		}
@@ -218,11 +218,12 @@ func getInstance(parentCtx context.Context, client computeInstancesClient, lease
 }
 
 // createInstance sends an instance creation request to the Compute Engine API and waits for it to complete.
-func createInstance(parentCtx context.Context, client computeInstancesClient, leaseID string, expirationTime int64, hostReqs *api.VMRequirements) error {
+func createInstance(parentCtx context.Context, client computeInstancesClient, leaseID string, expirationTime int64, r *api.LeaseVMRequest) error {
 	// Implement a 180 second deadline for creating the instance
 	ctx, cancel := context.WithTimeout(parentCtx, 180*time.Second)
 	defer cancel()
 
+	hostReqs := r.GetHostReqs()
 	networkInterfaces, err := getInstanceNetworkInterfaces(ctx, hostReqs)
 	if err != nil {
 		return fmt.Errorf("failed to get network interfaces: %v", err)
@@ -250,6 +251,10 @@ func createInstance(parentCtx context.Context, client computeInstancesClient, le
 					{
 						Key:   proto.String("expiration_time"),
 						Value: proto.String(strconv.FormatInt(expirationTime, 10)),
+					},
+					{
+						Key:   proto.String("idempotency_key"),
+						Value: proto.String(r.GetIdempotencyKey()),
 					},
 				},
 			},
