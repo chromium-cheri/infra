@@ -16,6 +16,23 @@
       "message": "Hi Jonathan, we are adding the latest pipenv to vpython, which should support python3.11. Is there any other wheels needed from vpython for clusterfuzz?",
       "revId": "01f1d3cb4d95d30f39c9161393029852358667a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4102fd3_36fa632e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157269
+      },
+      "writtenOn": "2023-08-03T12:07:23Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "01f1d3cb4d95d30f39c9161393029852358667a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
