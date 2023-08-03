@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7dd39e8d_a56f8ecb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-08-03T20:37:15Z",
+      "side": 1,
+      "message": "(nit) Extra blank line here.",
+      "revId": "22320333119a267f06ce7ee706b35846258a832d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d747d403_4d3449cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-08-03T20:37:15Z",
+      "side": 1,
+      "message": "Thanks.",
+      "revId": "22320333119a267f06ce7ee706b35846258a832d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "060b6a01_f07a9647",
         "filename": "go/src/infra/experimental/golangbuild/tools.go",
         "patchSetId": 2
@@ -14,6 +48,30 @@
       "writtenOn": "2023-08-03T20:34:49Z",
       "side": 1,
       "message": "should this be listed in the \"supported experiments\" at the top of main.go?\n\nit\u0027s a bit weird because it\u0027s not one of ours, but it also seems to me like it would be good to have it there.",
+      "range": {
+        "startLine": 61,
+        "startChar": 38,
+        "endLine": 61,
+        "endChar": 65
+      },
+      "revId": "22320333119a267f06ce7ee706b35846258a832d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcd2ea6c_d8921598",
+        "filename": "go/src/infra/experimental/golangbuild/tools.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-08-03T20:37:15Z",
+      "side": 1,
+      "message": "(Agree that mentioning it there would be nice to have.)",
+      "parentUuid": "060b6a01_f07a9647",
       "range": {
         "startLine": 61,
         "startChar": 38,
