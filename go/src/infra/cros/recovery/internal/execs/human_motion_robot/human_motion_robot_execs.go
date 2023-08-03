@@ -38,6 +38,31 @@ func setHMRStateExec(ctx context.Context, info *execs.ExecInfo) error {
 	return errors.Reason("set hmr state: state is %q not found", newState).Err()
 }
 
+// checkHMRStateExec call XMLRPC api to check the hmr state.
+func checkHMRStateExec(ctx context.Context, info *execs.ExecInfo) error {
+	if info.GetChromeos().GetHumanMotionRobot() == nil {
+		return errors.Reason("check hmr state: hmr is not supported").Err()
+	}
+	res, err := Call(ctx, info.GetAccess(), info.GetChromeos().GetHumanMotionRobot(), "GetErrors")
+	if err != nil {
+		return errors.Annotate(err, "cannot get HMR TouchHost errors ").Err()
+	}
+
+	vals := res.GetArray().GetValues()
+	count := len(vals)
+
+	log.Debugf(ctx, "GetErrors len: %d", count)
+	for _, val := range vals {
+		log.Debugf(ctx, "GetErrors: %s", val.GetString_())
+	}
+
+	if count > 0 {
+		return errors.Reason("touchhost is broken").Err()
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("set_hmr_state", setHMRStateExec)
+	execs.Register("check_hmr_state", checkHMRStateExec)
 }
