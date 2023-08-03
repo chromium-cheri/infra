@@ -23,7 +23,13 @@ import (
 	"go.chromium.org/luci/server/auth/openid"
 	"go.chromium.org/luci/server/auth/rpcacl"
 	"go.chromium.org/luci/server/cron"
+	"go.chromium.org/luci/server/encryptedcookies"
+	"go.chromium.org/luci/server/gaeemulation"
 	"go.chromium.org/luci/server/module"
+	"go.chromium.org/luci/server/secrets"
+
+	// Store auth sessions in the datastore.
+	_ "go.chromium.org/luci/server/encryptedcookies/session/datastore"
 
 	"infra/appengine/chrome-test-health/api"
 	"infra/appengine/chrome-test-health/internal/testmetrics"
@@ -39,7 +45,7 @@ var (
 	rpcACL = rpcacl.Map{
 		"/discovery.Discovery/*":                      rpcacl.All,
 		"/test_resources.Stats/UpdateMetricsTable":    dataOwnersGroup,
-		"/test_resources.Stats/ListComponents":        rpcacl.All,
+		"/test_resources.Stats/ListComponents":        dataOwnersGroup,
 		"/test_resources.Stats/FetchTestMetrics":      rpcacl.All,
 		"/test_resources.Stats/FetchDirectoryMetrics": rpcacl.All,
 	}
@@ -61,6 +67,9 @@ type Client interface {
 func main() {
 	modules := []module.Module{
 		cron.NewModuleFromFlags(),
+		encryptedcookies.NewModuleFromFlags(), // Required for auth sessions.
+		gaeemulation.NewModuleFromFlags(),     // Needed by encryptedcookies.
+		secrets.NewModuleFromFlags(),          // Needed by encryptedcookies.
 	}
 	server.Main(nil, modules, func(srv *server.Server) error {
 		client, err := setupClient(srv)
