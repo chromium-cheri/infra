@@ -47,16 +47,22 @@ const cipdXCodeDep = `
 infra/tools/mac_toolchain/${platform} latest
 `
 
-func installTools(ctx context.Context, inputs *golangbuildpb.Inputs) (toolsRoot string, err error) {
+func installTools(ctx context.Context, inputs *golangbuildpb.Inputs, experiments map[string]struct{}) (toolsRoot string, err error) {
 	step, ctx := build.StartStep(ctx, "install tools")
 	defer endInfraStep(step, &err) // Any failure in this function is an infrastructure failure.
 
 	// Construct the CIPD ensure file.
 	var cipdDeps string
 	gotXCode := false
+
+	// Don't install git or a bootstrap Go from CIPD on less-common platforms.
+	// We'll get them from the external OS as needed.
+	// TODO(heschi): this needs more nuance. Part of the problem is that CIPD doesn't contain all ports.
+	_, bestEffortPlatform := experiments["luci.best_effort_platform"]
+
 	if inputs.GetMode() == golangbuildpb.Mode_MODE_COORDINATOR {
 		cipdDeps = cipdToolDeps
-	} else {
+	} else if !bestEffortPlatform {
 		bootstrap := inputs.BootstrapVersion
 		if bootstrap == "" {
 			bootstrap = "1.19.3"
