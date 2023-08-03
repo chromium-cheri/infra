@@ -424,6 +424,7 @@ func (c *ninjaCmdRun) run(ctx context.Context) (err error) {
 		defer client.Close()
 		cacheStore = client.CacheStore()
 	}
+  c.reopt = &reapi.Option{}
 	cache, err := build.NewCache(ctx, build.CacheOptions{
 		Store:      cacheStore,
 		EnableRead: c.cacheEnableRead,
