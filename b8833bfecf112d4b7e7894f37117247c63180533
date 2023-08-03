@@ -142,6 +142,30 @@
       },
       "revId": "b8833bfecf112d4b7e7894f37117247c63180533",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d0ec606_5aee0970",
+        "filename": "go/src/infra/build/siso/subcmd/recall/recall.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-08-03T07:48:29Z",
+      "side": 1,
+      "message": "I agree with your concern. But at same time, it\u0027s totally reasonable to have a different flag name on client side because it\u0027s not clear which \"cache\" on client side (there are some local caches like deps cache), while it\u0027s obvious at RBE layer.\n\nIt\u0027s already not consistent in reclient, too.\nhttps://github.com/bazelbuild/reclient/blob/9d5881d0e1e7806a9c1d2eac23c26d8b63be1dcd/cmd/rewrapper/main.go#L82\n\nThis is out of the scope of this CL. So I filed http://b/294332411",
+      "parentUuid": "8fbeee8f_5ff4dd5b",
+      "range": {
+        "startLine": 94,
+        "startChar": 40,
+        "endLine": 94,
+        "endChar": 60
+      },
+      "revId": "b8833bfecf112d4b7e7894f37117247c63180533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
