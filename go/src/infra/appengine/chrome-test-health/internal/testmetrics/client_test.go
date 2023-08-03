@@ -67,7 +67,7 @@ SELECT
 		bucket AS bucket,
 		test_suite AS test_suite,
 		num_runs
-		)
+		) ORDER BY test_id ASC
 	) AS variants
 FROM
 	chrome-test-health-project.normal-dataset.daily_test_metrics AS m
@@ -97,7 +97,7 @@ SELECT
 		bucket AS bucket,
 		test_suite AS test_suite,
 		num_runs
-		)
+		) ORDER BY test_id ASC
 	) AS variants
 FROM
 	chrome-test-health-project.normal-dataset.daily_test_metrics AS m
@@ -130,7 +130,7 @@ SELECT
 		bucket AS bucket,
 		test_suite AS test_suite,
 		num_runs
-		)
+		) ORDER BY test_id ASC
 	) AS variants
 FROM
 	chrome-test-health-project.normal-dataset.daily_test_metrics AS m
@@ -169,7 +169,7 @@ WITH tests AS (
 			bucket AS bucket,
 			test_suite AS test_suite,
 			num_runs
-			)
+			) ORDER BY test_id ASC
 		) AS variants
 	FROM
 		chrome-test-health-project.normal-dataset.daily_test_metrics AS m
@@ -214,7 +214,7 @@ WITH tests AS (
 			bucket AS bucket,
 			test_suite AS test_suite,
 			num_runs
-			)
+			) ORDER BY test_id DESC
 		) AS variants
 	FROM
 		chrome-test-health-project.normal-dataset.daily_test_metrics AS m

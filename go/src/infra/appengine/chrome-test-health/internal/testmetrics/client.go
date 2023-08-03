@@ -32,7 +32,7 @@ SELECT
 		bucket AS bucket,
 		test_suite AS test_suite,
 		{metricNames}
-		)
+		) ORDER BY {sortMetric} {sortDirection}
 	) AS variants
 FROM
 	{table} AS m
@@ -56,7 +56,7 @@ WITH tests AS (
 			bucket AS bucket,
 			test_suite AS test_suite,
 			{metricNames}
-			)
+			) ORDER BY {sortMetric} {sortDirection}
 		) AS variants
 	FROM
 		{table} AS m
