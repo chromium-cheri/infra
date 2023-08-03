@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 
 import { createContext, useEffect, useState } from 'react';
-import { listComponents } from '../../api/resources';
+import { listComponents, getAuthState } from '../../api/resources';
 
 type ComponentContextProviderProps = {
     children: React.ReactNode,
@@ -36,9 +36,16 @@ export const ComponentContextProvider = (props: ComponentContextProviderProps) =
   const [components, setComponents] = useState<string[]>(props.components);
 
   function loadComponents() {
-    listComponents().then((resp) => {
-      setAllComponents(resp.components);
-    }).catch((err) => {
+    getAuthState().then((resp) => {
+        console.log("resp", resp)
+        // if resp.identity is "anonymous:anonymous" redirect browser to /auth/openid/login?r=/come/back (/come/back should probably be /)
+        listComponents("OAuth " + resp.accessToken).then((resp) => {
+          setAllComponents(resp.components);
+        }).catch((err) => {
+          throw err;
+        });
+      },
+    ).catch((err) => {
       throw err;
     });
   }
