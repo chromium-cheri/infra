@@ -20,99 +20,10 @@ vars = {
 
   # 'magic' text to tell depot_tools that git submodules should be accepted but
   # but parity with DEPS file is expected.
-  'SUBMODULE_MIGRATION': 'True'
+  'use_git_submodules': 'True'
 }
 
 deps = {
-  # Used to initiate bootstrapping.
-  #
-  # This commit resolves to tag "16.7.12".
-  "bootstrap/virtualenv-ext":
-     "{external_github}/pypa/virtualenv@" +
-     "fdfec65ff031997503fb409f365ee3aeb4c2c89f",
-
-  "luci":
-     "{chromium_git}/infra/luci/luci-py@" +
-     "22e8c2afd2c9fa9435d0e074618b72cb091ed8d0",
-
-  # TODO(crbug.com/1415507): remove this once infra_superproject is in
-  # OSS codesearch. In the meantime, no need to add a gitlink for this.
-  # This unpinned dependency is present because it is used by the trybots for
-  # the recipes-py repo; They check out infra with this at HEAD, and then apply
-  # the patch to it and run verifications within that copy of the repo. They
-  # piggyback on top of infra in order to take advantage of it's precompiled
-  # version of python-coverage.
-  "recipes-py":
-     "{chromium_git}/infra/luci/recipes-py@" + "refs/heads/main",
-
-  "go/src/go.chromium.org/luci":
-     "{chromium_git}/infra/luci/luci-go@" +
-     "59ad17eecf9a210df49797f8f2e49bf494cd86be",
-
-  "go/src/go.chromium.org/chromiumos/config":
-     "{chromium_git}/chromiumos/config@" +
-     "399b030029a25c8544241e70b5d2ab82c0a249ba",
-
-  "go/src/go.chromium.org/chromiumos/infra/proto":
-     "{chromium_git}/chromiumos/infra/proto@" +
-     "308cf901893c9f95a0ae6e6c9374d986c68c69bd",
-
-  # Appengine third_party DEPS
-  "appengine/third_party/bootstrap":
-     "{external_github}/twbs/bootstrap.git@" +
-     "b4895a0d6dc493f17fe9092db4debe44182d42ac",
-
-  "appengine/third_party/cloudstorage":
-     "{external_github}/GoogleCloudPlatform/appengine-gcs-client.git@" +
-     "76162a98044f2a481e2ef34d32b7e8196e534b78",
-
-  "appengine/third_party/six":
-     "{external_github}/benjaminp/six.git@" +
-     "65486e4383f9f411da95937451205d3c7b61b9e1",
-
-  "appengine/third_party/oauth2client":
-     "{external_github}/google/oauth2client.git@" +
-     "e8b1e794d28f2117dd3e2b8feeb506b4c199c533",
-
-  "appengine/third_party/uritemplate":
-     "{external_github}/uri-templates/uritemplate-py.git@" +
-     "1e780a49412cdbb273e9421974cb91845c124f3f",
-
-  "appengine/third_party/httplib2":
-     "{external_github}/jcgregorio/httplib2.git@" +
-     "058a1f9448d5c27c23772796f83a596caf9188e6",
-
-  "appengine/third_party/endpoints-proto-datastore":
-     "{external_github}/GoogleCloudPlatform/endpoints-proto-datastore.git@" +
-     "971bca8e31a4ab0ec78b823add5a47394d78965a",
-
-  "appengine/third_party/difflibjs":
-     "{external_github}/qiao/difflib.js.git@"
-     "e11553ba3e303e2db206d04c95f8e51c5692ca28",
-
-  "appengine/third_party/pipeline":
-     "{external_github}/GoogleCloudPlatform/appengine-pipelines.git@" +
-     "58cf59907f67db359fe626ee06b6d3ac448c9e15",
-
-  "appengine/third_party/google-api-python-client":
-     "{external_github}/google/google-api-python-client.git@" +
-     "49d45a6c3318b75e551c3022020f46c78655f365",
-
-  "appengine/third_party/gae-pytz":
-     "{chromium_git}/external/code.google.com/p/gae-pytz/@" +
-     "4d72fd095c91f874aaafb892859acbe3f927b3cd",
-
-  "appengine/third_party/dateutil":
-     "{chromium_git}/external/code.launchpad.net/dateutil/@" +
-     "8c6026ba09716a4e164f5420120bfe2ebb2d9d82",
-
-  "appengine/third_party/npm_modules": {
-     "url":
-        "{chromium_git}/infra/third_party/npm_modules.git@" +
-        "81e9eccce6089f4155fdc1935b1d430bd6411b95",
-     "condition": "checkout_linux or checkout_mac",
-  },
-
   "cipd/gcloud": {
     'packages': [
       {
