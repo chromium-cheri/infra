@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6dcef57_4623bec4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525454
+      },
+      "writtenOn": "2023-08-03T19:25:23Z",
+      "side": 1,
+      "message": "How does setting of stable version generally work on satlab side? Is it set per host? So two hosts with same model/board can have two different stable versions set? On Moblab, stable version is set per board (for that particular Moblab)\n\nFor reference: https://screenshot.googleplex.com/5PBjecLqgePxYTF",
+      "revId": "4b27c764398dd24ba8b968485ea9b32ea2323e5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dedc6456_fa81bad0",
         "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/set_stable_version.go",
         "patchSetId": 1
