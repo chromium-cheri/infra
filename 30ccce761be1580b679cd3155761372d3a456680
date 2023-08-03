@@ -22,6 +22,30 @@
       },
       "revId": "30ccce761be1580b679cd3155761372d3a456680",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c571dea_345e98cd",
+        "filename": "go/src/infra/cros/recovery/config_tries/cros_repair.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 7534,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-03T23:33:13Z",
+      "side": 1,
+      "message": "is_servo_v4 checks if we use servo_v4 only\n\nbelow we have check servo_main_device_is_gsc which chesk if devices is CCD or c2d2.",
+      "parentUuid": "f87fdb4c_0c70d1ac",
+      "range": {
+        "startLine": 7534,
+        "startChar": 31,
+        "endLine": 7534,
+        "endChar": 42
+      },
+      "revId": "30ccce761be1580b679cd3155761372d3a456680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
