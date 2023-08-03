@@ -118,6 +118,30 @@
       },
       "revId": "b8833bfecf112d4b7e7894f37117247c63180533",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44dd1aa3_fe0ff3f2",
+        "filename": "go/src/infra/build/siso/subcmd/recall/recall.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-08-03T07:36:00Z",
+      "side": 1,
+      "message": "I propose just `skip_cache_lookup`.",
+      "parentUuid": "8fbeee8f_5ff4dd5b",
+      "range": {
+        "startLine": 94,
+        "startChar": 40,
+        "endLine": 94,
+        "endChar": 60
+      },
+      "revId": "b8833bfecf112d4b7e7894f37117247c63180533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
