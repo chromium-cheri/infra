@@ -7,6 +7,7 @@ export const prpcClient = {
       service: string,
       method: string,
       message: unknown,
+      token: string,
   ): Promise<Type> {
     const url = `/prpc/${service}/${method}`;
     const response = await fetch(url, {
@@ -14,6 +15,7 @@ export const prpcClient = {
       headers: {
         'Content-Type': 'application/json',
         'Accept': 'application/json',
+        'Authorization': token,
       },
       body: JSON.stringify(message),
     });
@@ -26,15 +28,43 @@ export const prpcClient = {
   },
 };
 
+export interface AuthResp {
+  identity: string,
+  email: string,
+  picture: string,
+  accessToken: string,
+  accessTokenExpiry: number,
+  accessTokenExpiresIn: number,
+  idToken: string,
+  idTokenExpiry: number,
+  idTokenExpiresIn: number,
+}
+
+export async function testAuth(): Promise<AuthResp> {
+  const url = `/auth/openid/state`;
+  const response = await fetch(url, {
+    method: 'GET',
+    headers: {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json',
+    },
+    credentials: "same-origin",
+  });
+  const text = await response.text();
+  console.log('AUTH LOGGING:', text)
+  return JSON.parse(text);
+}
+
 export interface ListComponentsResponse {
   components: string[],
 }
 
-export async function listComponents(): Promise<ListComponentsResponse> {
+export async function listComponents(token: string): Promise<ListComponentsResponse> {
   const resp: ListComponentsResponse = await prpcClient.call(
       'test_resources.Stats',
       'ListComponents',
       {},
+      token,
   );
   if (resp.components === undefined) {
     resp.components = [];
@@ -159,6 +189,7 @@ export async function fetchTestMetrics(
       'test_resources.Stats',
       'FetchTestMetrics',
       fetchTestMetricsRequest,
+      '',
   );
   fixFetchTestMetricsResponse(resp);
   return resp;
@@ -206,6 +237,7 @@ export async function fetchDirectoryMetrics(
       'test_resources.Stats',
       'FetchDirectoryMetrics',
       request,
+      '',
   );
   fixFetchDirectoryMetricsResponse(resp);
   return resp;
