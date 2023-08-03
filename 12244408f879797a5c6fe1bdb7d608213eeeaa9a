@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c88d091_6f07734e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-08-03T16:35:53Z",
+      "side": 1,
+      "message": "Thanks.\n\nI\u0027ve now added a description to the commit message, with some motivation for why this path ends up working better. PTAL.",
+      "parentUuid": "43913e41_1586b6ed",
+      "revId": "12244408f879797a5c6fe1bdb7d608213eeeaa9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70a1d9bb_7e18be58",
@@ -55,6 +73,30 @@
       "side": 1,
       "message": "I tend to agree. Farming out a bunch of misc-compiles isn\u0027t the same thing as just compiling the tests you were going to run anyway. At a minimum I think changing the name would be good.",
       "parentUuid": "70a1d9bb_7e18be58",
+      "range": {
+        "startLine": 41,
+        "startChar": 5,
+        "endLine": 41,
+        "endChar": 63
+      },
+      "revId": "12244408f879797a5c6fe1bdb7d608213eeeaa9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd791413_164cfaca",
+        "filename": "go/src/infra/experimental/golangbuild/golangbuildpb/params.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-08-03T16:35:53Z",
+      "side": 1,
+      "message": "Yeah, I took a bit of a shortcut of putting it all under CompileOnly property and overloading it.\n\nNow that we\u0027ve discussed this a bit more, I\u0027ve split it up into two orthogonal properties: CompileOnly and MiscPorts. It works out well conceptually (but, as I mentioned, we take on a bit more nesting and complexity). Done.",
+      "parentUuid": "a3ac14a0_073b5dc7",
       "range": {
         "startLine": 41,
         "startChar": 5,
@@ -136,6 +178,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87d6f387_48d7d266",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-08-03T16:35:53Z",
+      "side": 1,
+      "message": "Thanks for the thoughts on this. Heschi\u0027s reply basically read my mind and said what I was thinking sooner, thanks!\n\nI\u0027ll add another point: this way we take advantage of test mode already running in the pools that we\u0027re willing to execute arbitrary test code that hasn\u0027t been fully reviewed yet, since determining the port list involves running cmd/dist (and cmd/go) that may have been modified as part of the input being tested.\n\nThis keeps the coordinator and build_go modes to only using already-reviewed infra code and bootstrap Go version as before.\n\nTo answer one specific point for posterity:\n\n\u003e really don\u0027t need to build Go for amd64 at all for this\n\nIt is indeed needed to determine the port list, which may change as one CL adds a new port or marks an existing as broken. A bit wasteful when looking at close, but still pretty optimal in the big picture.",
+      "parentUuid": "3fbb6aca_1144ddfd",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 29
+      },
+      "revId": "12244408f879797a5c6fe1bdb7d608213eeeaa9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "973924cc_19bc6fbe",
@@ -149,6 +215,30 @@
       "writtenOn": "2023-08-02T15:03:13Z",
       "side": 1,
       "message": "I think maybe I would prefer breaking out this block and moving it into a function, then calling it from runGoTests\u0027 caller.",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 35
+      },
+      "revId": "12244408f879797a5c6fe1bdb7d608213eeeaa9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27b55ad6_b840d87c",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-08-03T16:35:53Z",
+      "side": 1,
+      "message": "In the latest patch set, the responsibility of determining what ports to run has been factored out to the caller, so the `if spec.inputs.CompileOnly {` became much smaller and conceptually simpler. It implements the \"test everything, except stop short of executing tests\" logic.\n\nI think it has become simple enough that factoring it out into a function isn\u0027t as worthwhile (i.e., it may slightly harm readability overall), but I don\u0027t mind still doing it if you have a preference, just let me know. Thanks.",
+      "parentUuid": "973924cc_19bc6fbe",
       "range": {
         "startLine": 88,
         "startChar": 2,
