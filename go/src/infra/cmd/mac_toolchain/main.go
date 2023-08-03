@@ -199,7 +199,24 @@ func (c *installRun) Run(a subcommands.Application, args []string, env subcomman
 		packageInstallerOnBots: PackageInstallerOnBots,
 		withRuntime:            c.withRuntime && c.kind == iosKind,
 	}
-	if err := installXcode(ctx, installArgs); err != nil {
+	err := installXcode(ctx, installArgs)
+	if err != nil {
+		// TODO(crbug.com/1468600): when failing to update Xcode package permission,
+		// the xcode is un-launchable even when it passes codesign check.
+		// The root cause is currenly unknown but we are adding a workaround
+		// to retry and download the Xcode one more time.
+		// This issue seems to be gone in MacOS13.5. We should aim to remove the workaround
+		// when all machines are upgraded.
+		if strings.Contains(err.Error(), "failed to update package permissions") {
+			logging.Warningf(ctx, "Downloaded Xcode might be corrupted, going to retry... Error: %s", err.Error())
+
+			// remove Xcode file. File is automatically recreated in installXcode
+			os.RemoveAll(c.outputDir)
+			err = installXcode(ctx, installArgs)
+			if err == nil {
+				return 0
+			}
+		}
 		errors.Log(ctx, err)
 		return 1
 	}
