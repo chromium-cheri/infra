@@ -1,0 +1,74 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78c9d2cb_abe37ec1",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_configs/commands_execution_configs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-08-03T18:11:54Z",
+      "side": 1,
+      "message": "with cmds having isRequired flag, I think we can get rid of the cleanupConfigs concept.",
+      "range": {
+        "startLine": 155,
+        "startChar": 2,
+        "endLine": 158,
+        "endChar": 3
+      },
+      "revId": "55abdbb7e94ee7360ebe039be2fee49b64044d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f0ac5f0_9f7560da",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/configs/command_configs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-08-03T18:11:54Z",
+      "side": 1,
+      "message": "\u003e type `commandFn` is unused\n\nPlease fix.",
+      "parentUuid": "a0073009_e84a5c60",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 0
+      },
+      "revId": "55abdbb7e94ee7360ebe039be2fee49b64044d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e73cd614_06bd0a36",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/configs/supported_test_execution_configs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-08-03T18:11:54Z",
+      "side": 1,
+      "message": "I am not seeing this being called from anywhere. Will that come in a follow up cl?",
+      "range": {
+        "startLine": 70,
+        "startChar": 5,
+        "endLine": 70,
+        "endChar": 27
+      },
+      "revId": "55abdbb7e94ee7360ebe039be2fee49b64044d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
