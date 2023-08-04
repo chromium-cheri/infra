@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "763d80d5_c66ed24e",
+        "filename": "go/src/infra/experimental/golangbuild/coordmode.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-08-04T13:56:39Z",
+      "side": 1,
+      "message": "If you\u0027d like to have the ability to manually trigger a sharded build with this experiment set, and have coord mode propagate it to the test shards too, you should add \"luci.best_effort_platform\" here too.",
+      "revId": "22320333119a267f06ce7ee706b35846258a832d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "060b6a01_f07a9647",
         "filename": "go/src/infra/experimental/golangbuild/tools.go",
         "patchSetId": 2
