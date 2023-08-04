@@ -16,6 +16,24 @@
       "message": "can we move it close to usage? if we use only in Peripherals then let keep it inside.",
       "revId": "4bcfa0445908a9ad7cb21f145a31d1e1c74b6a7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e842a5c_deb74532",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-08-04T05:36:54Z",
+      "side": 1,
+      "message": "Since this is a copy of another enum, I\u0027d prefer to keep it outside of the Peripherals message with the other enum copies. If we put it in the Peripherals message the usage in code would be more different from its original enum, which is also not nested within a message. It\u0027d be more confusing that way.",
+      "parentUuid": "d9a00cde_5fc4a345",
+      "revId": "4bcfa0445908a9ad7cb21f145a31d1e1c74b6a7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
