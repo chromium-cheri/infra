@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27598cf6_59614b1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-08-04T16:03:16Z",
+      "side": 1,
+      "message": "looks great!",
+      "revId": "3ccf7c94a65c66143250c4539208dbfa13572c78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0073634a_40e38f3f",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-08-04T16:03:16Z",
+      "side": 1,
+      "message": "This is good but it should be a function, not a map. You can still use a const map to do the lookup, but when you export things it\u0027s usually good to stick to either constant primitives, or functions.\n\nActually, looking at the code a bit more, does this even need to be exported? Even if not though, I still think it\u0027s slightly better as a function.",
+      "revId": "3ccf7c94a65c66143250c4539208dbfa13572c78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d87084e2_0fe75a54",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/context/MetricsContext.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-08-04T16:03:16Z",
+      "side": 1,
+      "message": "typo: default",
+      "revId": "3ccf7c94a65c66143250c4539208dbfa13572c78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9df9f178_594bdac3",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/resources/ResourcesTable.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-08-04T16:03:16Z",
+      "side": 1,
+      "message": "Changing this to `params.sortIndex !\u003d\u003d -1` might be a little clearer, and maybe a comment saying that sortIndex is -1 when we\u0027re sorting by name.",
+      "revId": "3ccf7c94a65c66143250c4539208dbfa13572c78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
