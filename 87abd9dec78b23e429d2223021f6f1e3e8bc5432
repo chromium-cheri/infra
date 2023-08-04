@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1306a07_2fb992e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-08-04T22:02:54Z",
+      "side": 1,
+      "message": "Instead of doing it this way, why not dispatch a background thread? Is there a need to hold the connection open while the update happens?\n\nThe only reason I can think of is if GAE emails you if the cron request fails, so waiting until you have the results provides a nice way to be notified of failure.",
+      "revId": "87abd9dec78b23e429d2223021f6f1e3e8bc5432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
