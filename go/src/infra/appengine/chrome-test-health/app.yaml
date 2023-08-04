@@ -26,7 +26,7 @@ handlers:
   upload: static/index.html
 
 luci_gae_vars:
-  chrome-resources-staging:
+  chrome-test-health-staging:
     AUTH_SERVICE_HOST: chrome-infra-auth-dev.appspot.com
 
 entrypoint: >
