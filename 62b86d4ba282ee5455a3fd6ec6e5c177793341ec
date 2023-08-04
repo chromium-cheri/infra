@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60bb194a_360c6ba6",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/constants.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-08-04T20:35:38Z",
+      "side": 1,
+      "message": "nit: rename this to DockerImageCacheServerForVM",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 23
+      },
+      "revId": "62b86d4ba282ee5455a3fd6ec6e5c177793341ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
