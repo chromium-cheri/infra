@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb51e1df_a6f0a72f",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-08-04T15:56:40Z",
+      "side": 1,
+      "message": "while we\u0027re here, I wonder if for now it makes more sense to make this a bare function. it\u0027s very simple and I don\u0027t see it needing the buildSpec in the future.\n```\nfunc addPortEnv(ctx context.Context, p Port) context.Context {...}\n```",
+      "range": {
+        "startLine": 209,
+        "startChar": 5,
+        "endLine": 209,
+        "endChar": 18
+      },
+      "revId": "f4e9d064f251af21c228f59110b6ac0b989d4d8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
