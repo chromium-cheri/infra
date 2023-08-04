@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9942eed0_72b3815a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-08-04T18:26:58Z",
+      "side": 1,
+      "message": "There is good case for \"per model\" given that that\u0027s how recovery_versions are handled currently. See https://source.corp.google.com/h/chrome-internal/chromeos/codesearch/+/main:infra/config/lab_platform/recovery_versions_main.star",
+      "parentUuid": "b1f80e86_f249152d",
+      "revId": "4b27c764398dd24ba8b968485ea9b32ea2323e5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dedc6456_fa81bad0",
         "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/set_stable_version.go",
         "patchSetId": 1
@@ -86,6 +104,30 @@
       "side": 1,
       "message": "\u003e SA1019: \"io/ioutil\" has been deprecated since Go 1.19: As of Go 1.16, the same functionality is now provided by package io or package os, and those implementations should be preferred in new code. See the specific function documentation for details. \n\nPlease fix.",
       "parentUuid": "316d0080_ef33a86e",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "4b27c764398dd24ba8b968485ea9b32ea2323e5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b211f8a_bf6039c4",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/set_stable_version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-08-04T18:26:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dedc6456_fa81bad0",
       "range": {
         "startLine": 11,
         "startChar": 0,
