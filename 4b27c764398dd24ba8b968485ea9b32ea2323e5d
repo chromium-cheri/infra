@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "95604887_a9ce428f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-04T19:24:43Z",
+      "side": 1,
+      "message": "Two potentially issues with per model\n- The scope of this file will only be on the satlab the command was run on. So if I have two satlabs, run `satlab set stable-version brya`, only one Satlab has the stable version\n- Currently the satlab CLI only lets users set per hostname. So I think it would be a bit confusing to have hostname and board/model both be options, but one works in the cloud for internal users, and one works locally for external users\n\nI wonder if we can do it per host, but also set the stable-version to some arbitrary version when a DUT is deployed",
+      "parentUuid": "9942eed0_72b3815a",
+      "revId": "4b27c764398dd24ba8b968485ea9b32ea2323e5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dedc6456_fa81bad0",
         "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/set_stable_version.go",
         "patchSetId": 1
