@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ac4944c_6de2cf3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-04T22:27:38Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "a6000bfc9402d6933a715055a506aabcac9c64cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c984cf45_dd2d68ee",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-04T22:27:38Z",
+      "side": 1,
+      "message": "please move enum close to usage if no share usage of it in the proto.",
+      "revId": "a6000bfc9402d6933a715055a506aabcac9c64cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
