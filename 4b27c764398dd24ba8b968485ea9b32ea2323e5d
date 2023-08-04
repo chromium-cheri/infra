@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b1f80e86_f249152d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525454
+      },
+      "writtenOn": "2023-08-04T17:46:38Z",
+      "side": 1,
+      "message": "I am not sure if per host or per board is the right thing to do here. I guess the per board stable version already exists centrally and users override this on a per DUT level. In case of Moblab there is no central one and hence probably we chose to give the setting at board level. I am inclined to making this per board (if it is possible from implementation stand point). But lets also hear from Eli, Anh and Prasad.",
+      "parentUuid": "746e6fea_abce2d9f",
+      "revId": "4b27c764398dd24ba8b968485ea9b32ea2323e5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dedc6456_fa81bad0",
         "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/set_stable_version.go",
         "patchSetId": 1
@@ -91,6 +109,24 @@
       "writtenOn": "2023-08-03T17:32:24Z",
       "side": 1,
       "message": "my only concern with an explicit `local` flag is that when we switch to `cros-inventory` to store partner stable version it will require them to change their behavior. not sure if there is a way to avoid this",
+      "revId": "4b27c764398dd24ba8b968485ea9b32ea2323e5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a53fdfc3_2427c0fe",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/set_stable_version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1525454
+      },
+      "writtenOn": "2023-08-04T17:46:38Z",
+      "side": 1,
+      "message": "so can we change the implementation based on whether this is internal satlab and external satlab? This way the users would not have to change their behaviour to future changes.",
+      "parentUuid": "e3cdb9b3_cac0ddc8",
       "revId": "4b27c764398dd24ba8b968485ea9b32ea2323e5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
