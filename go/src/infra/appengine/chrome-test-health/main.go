@@ -42,6 +42,7 @@ var (
 		"/test_resources.Stats/ListComponents":        rpcacl.All,
 		"/test_resources.Stats/FetchTestMetrics":      rpcacl.All,
 		"/test_resources.Stats/FetchDirectoryMetrics": rpcacl.All,
+		"/test_resources.Stats/IntegrationTest":       dataOwnersGroup,
 	}
 	// Data set to work with
 	dataSet = flag.String(
@@ -70,7 +71,7 @@ func main() {
 		stats = &testResourcesServer{
 			Client: client,
 		}
-		srv.Options.DefaultRequestTimeout = time.Minute * 10
+		srv.Options.DefaultRequestTimeout = time.Minute * 100
 		cron.RegisterHandler("update-daily-summary", updateDailySummary)
 
 		// All RPC APIs.
@@ -132,6 +133,11 @@ func setupClient(srv *server.Server) (*testmetrics.Client, error) {
 
 type testResourcesServer struct {
 	Client Client
+}
+
+func (s *testResourcesServer) IntegrationTest(ctx context.Context, req *api.IntegrationTestRequest) (*api.IntegrationTestResponse, error) {
+	err := testmetrics.IntegrationTest(ctx)
+	return &api.IntegrationTestResponse{}, err
 }
 
 func (s *testResourcesServer) UpdateMetricsTable(ctx context.Context, req *api.UpdateMetricsTableRequest) (*api.UpdateMetricsTableResponse, error) {
