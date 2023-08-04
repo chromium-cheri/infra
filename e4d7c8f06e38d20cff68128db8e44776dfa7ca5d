@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "344ba4c5_19267c63",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-08-04T05:22:21Z",
+      "side": 1,
+      "message": "Delete?",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 35
+      },
+      "revId": "e4d7c8f06e38d20cff68128db8e44776dfa7ca5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fca774fd_0a988f3a",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/app.yaml",
         "patchSetId": 2
