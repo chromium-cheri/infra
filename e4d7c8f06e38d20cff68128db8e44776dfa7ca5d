@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37fa7392_432012ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-08-04T04:10:46Z",
+      "side": 1,
+      "message": "This version is live at sheriff-o-matic-staging.appspot.com\n\n(I needed to promote it to get the new auth to work)",
+      "revId": "e4d7c8f06e38d20cff68128db8e44776dfa7ca5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
