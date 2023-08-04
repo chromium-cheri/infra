@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d99fd26f_fffad9b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-04T22:47:12Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "0984edab1b1f8f56721da3b7c78520aa6068dafc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92c772f5_b2ac46f5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/openwrt.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-04T22:47:12Z",
+      "side": 1,
+      "message": "please use Getter to avoid cases when deviceConfig is nil.",
+      "range": {
+        "startLine": 240,
+        "startChar": 42,
+        "endLine": 240,
+        "endChar": 48
+      },
+      "revId": "0984edab1b1f8f56721da3b7c78520aa6068dafc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55fbc84f_a8f76bec",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/openwrt.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-04T22:47:12Z",
+      "side": 1,
+      "message": "same, please check other places.",
+      "range": {
+        "startLine": 249,
+        "startChar": 17,
+        "endLine": 249,
+        "endChar": 33
+      },
+      "revId": "0984edab1b1f8f56721da3b7c78520aa6068dafc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3241daa7_c347c023",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/openwrt.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-04T22:47:12Z",
+      "side": 1,
+      "message": "please add description to the file or method to explain overall logic of image selection. also comments over the code with reason will work for future readers.",
+      "revId": "0984edab1b1f8f56721da3b7c78520aa6068dafc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "260e72b0_ee4e7b71",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/openwrt.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-04T22:47:12Z",
+      "side": 1,
+      "message": "nit: that is reduntant as if that is nil then following field will be empty.",
+      "range": {
+        "startLine": 369,
+        "startChar": 1,
+        "endLine": 371,
+        "endChar": 2
+      },
+      "revId": "0984edab1b1f8f56721da3b7c78520aa6068dafc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bdda238_f6fabdfe",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs_openwrt.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-04T22:47:12Z",
+      "side": 1,
+      "message": "nit: please use getters",
+      "range": {
+        "startLine": 50,
+        "startChar": 20,
+        "endLine": 50,
+        "endChar": 31
+      },
+      "revId": "0984edab1b1f8f56721da3b7c78520aa6068dafc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6901a0d_2907bc3c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs_openwrt.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-04T22:47:12Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 53,
+        "startChar": 84,
+        "endLine": 53,
+        "endChar": 95
+      },
+      "revId": "0984edab1b1f8f56721da3b7c78520aa6068dafc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
