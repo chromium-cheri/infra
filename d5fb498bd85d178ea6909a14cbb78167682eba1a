@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c18e86f2_0f5c66eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-08-04T22:41:36Z",
+      "side": 1,
+      "message": "neat! Looks good but I have some comments below. I think moving this to a normal go test would clean things up by allowing you to separate out test cases. You can then do something like:\nhttp://peter.bourgon.org/go-in-production/#testing-and-validation\nWhich allows you to run the integration test from `go test -tags\u003dintegration`",
+      "revId": "d5fb498bd85d178ea6909a14cbb78167682eba1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e966613b_44c5174d",
         "filename": "go/src/infra/appengine/chrome-test-health/api/service.proto",
         "patchSetId": 4
