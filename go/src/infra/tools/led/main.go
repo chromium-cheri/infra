@@ -1,6 +1,6 @@
-// Copyright 2020 The LUCI Authors. All rights reserved.
-// Use of this source code is governed under the Apache License, Version 2.0
-// that can be found in the LICENSE file.
+// Copyright 2020 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
 
 // Command 'led' is the new generation of 'infra/tools/led'. The strange
 // directory structure here is to allow the side-by-side existence of the old
@@ -32,11 +32,11 @@ import (
 	structpb "github.com/golang/protobuf/ptypes/struct"
 
 	bbpb "go.chromium.org/luci/buildbucket/proto"
-	"go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/led/job"
 	"go.chromium.org/luci/led/ledcli"
 	logdog_types "go.chromium.org/luci/logdog/common/types"
+	swarmingpb "go.chromium.org/luci/swarming/proto/api_v2"
 )
 
 const bbModPropKey = "$recipe_engine/buildbucket"
@@ -118,7 +118,7 @@ func (kitchenSupport) GenerateCommand(ctx context.Context, bb *job.Buildbucket) 
 	return append(ret, kitchenArgs.Dump()...), nil
 }
 
-func (kitchenSupport) FromSwarming(ctx context.Context, in *swarming.SwarmingRpcsNewTaskRequest, out *job.Buildbucket) error {
+func (kitchenSupport) FromSwarming(ctx context.Context, in *swarmingpb.NewTaskRequest, out *job.Buildbucket) error {
 	ts := in.TaskSlices[0]
 
 	var kitchenArgs cookflags.CookFlags
