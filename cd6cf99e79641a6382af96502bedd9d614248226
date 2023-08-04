@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f1cbebe_3d6b565f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-04T22:15:34Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "cd6cf99e79641a6382af96502bedd9d614248226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da9837d7_1bddce55",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-04T22:15:34Z",
+      "side": 1,
+      "message": "please add swarming and BBId link to the URL for cache service analytics",
+      "range": {
+        "startLine": 251,
+        "startChar": 1,
+        "endLine": 251,
+        "endChar": 12
+      },
+      "revId": "cd6cf99e79641a6382af96502bedd9d614248226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46e55776_9c2ad56e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-04T22:15:34Z",
+      "side": 1,
+      "message": "nit: i think this function is copy of ReadFileFromCacheServer as you can just specify destination as `-` to get it as response.\n\nto reduce maintenance it is easy to call DownloadFileFromCacheServer from ReadFileFromCacheServer and return output always",
+      "range": {
+        "startLine": 278,
+        "startChar": 5,
+        "endLine": 278,
+        "endChar": 32
+      },
+      "revId": "cd6cf99e79641a6382af96502bedd9d614248226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d41b3de5_342dcfde",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-04T22:15:34Z",
+      "side": 1,
+      "message": "please add swarming and BBId link to the URL for cache service analytics",
+      "range": {
+        "startLine": 280,
+        "startChar": 1,
+        "endLine": 280,
+        "endChar": 12
+      },
+      "revId": "cd6cf99e79641a6382af96502bedd9d614248226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
