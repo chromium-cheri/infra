@@ -349,11 +349,10 @@ func modPath(goModFile string) (string, error) {
 // Go port as determined from the environment.
 type Port struct {
 	GOOS, GOARCH string
-	explicit     bool // whether to use GOOS, GOARCH
 }
 
 func (p Port) String() string {
-	if !p.explicit {
+	if p == (Port{}) {
 		return "implicit Go port"
 	}
 	return p.GOOS + "/" + p.GOARCH
@@ -389,6 +388,9 @@ func goDistList(ctx context.Context, spec *buildSpec, shard testShard) (ports []
 		return nil, fmt.Errorf("parsing port list from dist: %v", err)
 	}
 	for _, p := range allPorts {
+		if p.GOOS == "" || p.GOARCH == "" {
+			return nil, fmt.Errorf("go tool dist list returned an invalid GOOS/GOARCH pair: %#v", p)
+		}
 		if p.FirstClass && p.GOOS != "darwin" {
 			// There's enough machine capacity and speed for almost
 			// all first-class ports to have a pre-submit builder,
@@ -397,7 +399,7 @@ func goDistList(ctx context.Context, spec *buildSpec, shard testShard) (ports []
 		} else if shard != noSharding && !shard.shouldRunTest(p.GOOS+"/"+p.GOARCH) {
 			continue
 		}
-		ports = append(ports, Port{p.GOOS, p.GOARCH, true})
+		ports = append(ports, Port{p.GOOS, p.GOARCH})
 	}
 	portList := fmt.Sprint(ports)
 	if len(ports) == 0 {
