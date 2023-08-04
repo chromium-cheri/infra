@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5c07414_0f5c54a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-04T22:09:05Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "4a47d2aa5bc5ad4a0bdba467d4586c9afce1f93a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd0b2b43_f7f1da3b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/ssh/commands.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-04T22:09:05Z",
+      "side": 1,
+      "message": "please add description and example for parce.",
+      "revId": "4a47d2aa5bc5ad4a0bdba467d4586c9afce1f93a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
