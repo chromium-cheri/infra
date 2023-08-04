@@ -22,6 +22,30 @@
       },
       "revId": "f4e9d064f251af21c228f59110b6ac0b989d4d8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a95df0a_837dee81",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-08-04T16:08:34Z",
+      "side": 1,
+      "message": "Yep, sure. Done.\n\nI also briefly took a look at how it\u0027d feel if it were a method of Port:\n\n```\nfor _, port :\u003d range ports {\n\tportContext :\u003d port.SetEnv(ctx)\n\t[...]\n}\n\nfunc (p Port) SetEnv(ctx context.Context) context.Context {\n\tif p \u003d\u003d currentPort {\n\t\treturn ctx\n\t}\n\tenv :\u003d environ.FromCtx(ctx)\n\tenv.Set(\"GOOS\", p.GOOS)\n\tenv.Set(\"GOARCH\", p.GOARCH)\n\treturn env.SetInCtx(ctx)\n}\n```\n\nBut it didn\u0027t feel like an improvement, and having this func close to setEnv above works well.",
+      "parentUuid": "bb51e1df_a6f0a72f",
+      "range": {
+        "startLine": 209,
+        "startChar": 5,
+        "endLine": 209,
+        "endChar": 18
+      },
+      "revId": "f4e9d064f251af21c228f59110b6ac0b989d4d8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
