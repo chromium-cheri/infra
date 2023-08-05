@@ -33,6 +33,24 @@
       "message": "please move enum close to usage if no share usage of it in the proto.",
       "revId": "a6000bfc9402d6933a715055a506aabcac9c64cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cf739b7_b8120701",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-08-05T00:15:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c984cf45_dd2d68ee",
+      "revId": "a6000bfc9402d6933a715055a506aabcac9c64cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
