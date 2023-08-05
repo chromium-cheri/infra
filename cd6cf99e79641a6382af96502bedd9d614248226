@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d29ec17e_e8032a7e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-08-05T00:06:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da9837d7_1bddce55",
+      "range": {
+        "startLine": 251,
+        "startChar": 1,
+        "endLine": 251,
+        "endChar": 12
+      },
+      "revId": "cd6cf99e79641a6382af96502bedd9d614248226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46e55776_9c2ad56e",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e03dae88_6a00efaa",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-08-05T00:06:48Z",
+      "side": 1,
+      "message": "It is different - `DownloadFileFromCacheServer` saved the output to a file on the host. `ReadFileFromCacheServer` is similar, but instead of saving it to a file on the host it is written to stdout, which is captured and returned in that function and is never saved to the host. The way you call wget is different and particular (e.g. the `-` destination is how you tell it to print to stdout), and there is something extra to return.\n\nWould prefer to keep as separate functions.",
+      "parentUuid": "46e55776_9c2ad56e",
+      "range": {
+        "startLine": 278,
+        "startChar": 5,
+        "endLine": 278,
+        "endChar": 32
+      },
+      "revId": "cd6cf99e79641a6382af96502bedd9d614248226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d41b3de5_342dcfde",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-08-04T22:15:34Z",
       "side": 1,
       "message": "please add swarming and BBId link to the URL for cache service analytics",
+      "range": {
+        "startLine": 280,
+        "startChar": 1,
+        "endLine": 280,
+        "endChar": 12
+      },
+      "revId": "cd6cf99e79641a6382af96502bedd9d614248226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef0c1062_f0b9e150",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-08-05T00:06:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d41b3de5_342dcfde",
       "range": {
         "startLine": 280,
         "startChar": 1,
