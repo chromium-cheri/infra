@@ -16,6 +16,24 @@
       "message": "Instead of doing it this way, why not dispatch a background thread? Is there a need to hold the connection open while the update happens?\n\nThe only reason I can think of is if GAE emails you if the cron request fails, so waiting until you have the results provides a nice way to be notified of failure.",
       "revId": "87abd9dec78b23e429d2223021f6f1e3e8bc5432",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "761109b0_3c41c6a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-08-05T00:30:17Z",
+      "side": 1,
+      "message": "Yeah I wanted to make the cron job itself fail that if I\u0027m looking at the scheduler it\u0027s more obvious and since it has a different timeout I\u0027m not making unreasonable timeouts for external requests",
+      "parentUuid": "d1306a07_2fb992e0",
+      "revId": "87abd9dec78b23e429d2223021f6f1e3e8bc5432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
