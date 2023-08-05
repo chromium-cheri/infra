@@ -33,6 +33,24 @@
       "message": "please add description and example for parce.",
       "revId": "4a47d2aa5bc5ad4a0bdba467d4586c9afce1f93a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc376bba_cc2074f3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/ssh/commands.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-08-05T00:06:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd0b2b43_f7f1da3b",
+      "revId": "4a47d2aa5bc5ad4a0bdba467d4586c9afce1f93a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
