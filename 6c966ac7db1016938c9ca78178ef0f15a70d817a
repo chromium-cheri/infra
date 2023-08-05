@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbffd921_2d801048",
+        "filename": "go/src/infra/cmd/drone-agent/internal/bot/cgroup.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2023-08-05T06:54:17Z",
+      "side": 1,
+      "message": "Wrong license header. I don\u0027t see specific instructions for Go, but this is how the proper header looks:\nhttps://chromium.googlesource.com/chromium/src/+/HEAD/styleguide/c++/c++.md#file-headers",
+      "range": {
+        "startLine": 1,
+        "startChar": 38,
+        "endLine": 1,
+        "endChar": 60
+      },
+      "revId": "6c966ac7db1016938c9ca78178ef0f15a70d817a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0512e78b_9ba442d1",
+        "filename": "go/src/infra/cmd/drone-agent/internal/bot/cgroup_windows_mac.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2023-08-05T06:54:17Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 1,
+        "startChar": 38,
+        "endLine": 1,
+        "endChar": 60
+      },
+      "revId": "6c966ac7db1016938c9ca78178ef0f15a70d817a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
