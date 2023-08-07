@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d7915f7_6bae7e22",
+        "filename": "go/src/infra/build/siso/hashfs/digester.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-08-07T07:34:42Z",
+      "side": 1,
+      "message": "\u0027compute digest\u0027?",
+      "range": {
+        "startLine": 119,
+        "startChar": 31,
+        "endLine": 119,
+        "endChar": 46
+      },
+      "revId": "6309710b23e8ff0e8705a69d5867ad42a38308f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
