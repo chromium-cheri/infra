@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b795f625_31cdad2d",
+        "filename": "go/src/infra/cmd/drone-agent/internal/bot/cgroup.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2023-08-07T22:23:21Z",
+      "side": 1,
+      "message": "Ok, LG for now. I will create a separate issue to clarify the proper header format. Thanks!",
+      "parentUuid": "f8bf121e_2dafa75e",
+      "range": {
+        "startLine": 1,
+        "startChar": 38,
+        "endLine": 1,
+        "endChar": 60
+      },
+      "revId": "6c966ac7db1016938c9ca78178ef0f15a70d817a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0512e78b_9ba442d1",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "The linter specifically allows for it.",
       "parentUuid": "0512e78b_9ba442d1",
+      "range": {
+        "startLine": 1,
+        "startChar": 38,
+        "endLine": 1,
+        "endChar": 60
+      },
+      "revId": "6c966ac7db1016938c9ca78178ef0f15a70d817a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c62abc29_4b0660bd",
+        "filename": "go/src/infra/cmd/drone-agent/internal/bot/cgroup_windows_mac.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2023-08-07T22:23:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42c24f91_f6d8d15e",
       "range": {
         "startLine": 1,
         "startChar": 38,
