@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7055c783_ca691332",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/api/auth.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-08-07T18:52:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "953ffbce_4d191e02",
+      "revId": "c99ec0e1bb1bb575f2da616246375df83fd63ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ea83ba8_e4b85749",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "112408a1_86ca1a44",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/api/resources.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-08-07T18:52:12Z",
+      "side": 1,
+      "message": "Ah that\u0027s why it wasn\u0027t working. Didn\u0027t realize I needed the Oauth prefix. Fixed.",
+      "parentUuid": "0ea83ba8_e4b85749",
+      "revId": "c99ec0e1bb1bb575f2da616246375df83fd63ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a410819_2e1cf6d7",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-08-07T16:27:12Z",
       "side": 1,
       "message": "I don\u0027t know javascript/typescript well at all but is undefined \u003d undefined valid?",
+      "revId": "c99ec0e1bb1bb575f2da616246375df83fd63ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d598a54_9ea2e4db",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/resources/tests/testUtils.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-08-07T18:52:12Z",
+      "side": 1,
+      "message": "whoops. This is valid syntax but there is a much clearer way to do this. Fixed.",
+      "parentUuid": "4a410819_2e1cf6d7",
       "revId": "c99ec0e1bb1bb575f2da616246375df83fd63ccb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
