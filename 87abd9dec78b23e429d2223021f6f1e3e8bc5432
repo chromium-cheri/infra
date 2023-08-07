@@ -34,6 +34,23 @@
       "parentUuid": "d1306a07_2fb992e0",
       "revId": "87abd9dec78b23e429d2223021f6f1e3e8bc5432",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c36e57d0_cd1209b3",
+        "filename": "go/src/infra/appengine/chrome-test-health/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-08-07T17:58:01Z",
+      "side": 1,
+      "message": "Okay in that case change the default request timeout back down to something reasonable.",
+      "revId": "87abd9dec78b23e429d2223021f6f1e3e8bc5432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
