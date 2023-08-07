@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6c95fcaa_c02a1c2d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1540893
+      },
+      "writtenOn": "2023-08-07T17:38:55Z",
+      "side": 1,
+      "message": "I have thought of that but it might be hard to make this applicable for everyone. I think a lot of the teams are using a hardcoded Xcode path (e.g. [cache dir]/Xcode.app) in their recipes for the Xcode location. If the xcode location varies by xcode version, we might have to make changes in recipes that consume mac_toolchain, to read the xcode path from LUCI config",
+      "parentUuid": "7d47b111_616aab01",
+      "range": {
+        "startLine": 9,
+        "startChar": 225,
+        "endLine": 9,
+        "endChar": 229
+      },
+      "revId": "e53afc449610c3e40ac3d4a974d91e8c6ec54c7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "04460ad9_e8bf0e0e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -54,6 +78,24 @@
       "writtenOn": "2023-08-07T13:32:19Z",
       "side": 1,
       "message": "LGTM. Wondering if it could be easier to add the retry at call sites (e.g. iOS runner scripts?)",
+      "revId": "e53afc449610c3e40ac3d4a974d91e8c6ec54c7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3037f348_fc24e17a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540893
+      },
+      "writtenOn": "2023-08-07T17:38:55Z",
+      "side": 1,
+      "message": "This also applies to recipes that consume mac_toolchain, which makes applying the fixes more difficult... I\u0027m hoping we might not have to do this after upgrading to Mac13.5. I\u0027m temporarily going to just hold this cl, until this issues becomes P0 because we are upgrading to 13.5 soon...",
+      "parentUuid": "1a86cc2b_52e7e38e",
       "revId": "e53afc449610c3e40ac3d4a974d91e8c6ec54c7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
