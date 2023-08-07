@@ -35,6 +35,7 @@ func GetCmdRelease(authOpts auth.Options) *subcommands.Command {
 			c.addProductionFlag()
 			c.addPatchesFlag()
 			c.addBuildTargetsFlag()
+			c.addVerboseFlag()
 			c.Flags.BoolVar(&c.useProdTests, "prod_tests", false, "Run (production) HW tests even if in staging. "+
 				"By default, HW tests are disabled in staging.")
 			c.Flags.BoolVar(&c.skipPaygen, "skip_paygen", false, "Skip payload generation. Only supported for staging builds.")
@@ -293,6 +294,7 @@ func (r *releaseRun) innerRun(_ subcommands.Application, _ []string, _ subcomman
 			return CmdError
 		}
 	}
+	r.LogOutIfVerbose("Running with the following props: %v", propsStruct)
 	if err := bb.WriteStructToFile(propsStruct, propsFile); err != nil {
 		r.LogErr(errors.Annotate(err, "writing input properties to tempfile").Err().Error())
 		return UnspecifiedError
