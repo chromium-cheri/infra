@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "953ffbce_4d191e02",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/api/auth.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-08-07T16:27:12Z",
+      "side": 1,
+      "message": "Is this converting ms to s? Can we add a comment somewhere",
+      "revId": "c99ec0e1bb1bb575f2da616246375df83fd63ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ea83ba8_e4b85749",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/api/resources.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-08-07T16:27:12Z",
+      "side": 1,
+      "message": "Does this need to be uncommented? I would also expect \"Oauth\" to be a portion of this header?",
+      "revId": "c99ec0e1bb1bb575f2da616246375df83fd63ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a410819_2e1cf6d7",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/resources/tests/testUtils.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-08-07T16:27:12Z",
+      "side": 1,
+      "message": "I don\u0027t know javascript/typescript well at all but is undefined \u003d undefined valid?",
+      "revId": "c99ec0e1bb1bb575f2da616246375df83fd63ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
