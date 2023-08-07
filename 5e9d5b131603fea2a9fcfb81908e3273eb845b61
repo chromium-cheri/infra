@@ -16,6 +16,24 @@
       "message": "Might be worth mentioning that npm test can miss typescript/javascript based tests like adding to the proto and that npm run build might be needed",
       "revId": "5e9d5b131603fea2a9fcfb81908e3273eb845b61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ff3796b_e96c2591",
+        "filename": "go/src/infra/appengine/chrome-test-health/README.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-08-07T19:06:36Z",
+      "side": 1,
+      "message": "I think anything that isn\u0027t caught by `npm test` is caught by `npm run fix`.",
+      "parentUuid": "a3b173b3_1ef8d2fd",
+      "revId": "5e9d5b131603fea2a9fcfb81908e3273eb845b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
