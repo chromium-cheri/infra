@@ -109,6 +109,9 @@ func (d *digester) lazyCompute(ctx context.Context, fname string, e *entry) {
 }
 
 func (d *digester) compute(ctx context.Context, fname string, e *entry) {
+	if e.err != nil || e.src == nil {
+		return
+	}
 	err := DigestSemaphore.Do(ctx, func(ctx context.Context) error {
 		return e.compute(ctx, fname, d.xattrname)
 	})
