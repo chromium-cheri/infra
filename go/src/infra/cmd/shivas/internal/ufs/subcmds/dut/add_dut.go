@@ -468,7 +468,7 @@ func validateDutAndAssetLocation(ctx context.Context, ic ufsAPI.FleetClient, dut
 	dutZonePrefix := matches[1] + matches[2]
 	dutZone := shortZoneStringToZone[dutZonePrefix]
 
-	asset, err := getAssetForUpdatedDut(ctx, ic, dutParam)
+	asset, err := getAssetWithZoneForUpdatedDut(ctx, ic, dutParam)
 	if err != nil {
 		return err
 	}
@@ -478,8 +478,8 @@ func validateDutAndAssetLocation(ctx context.Context, ic ufsAPI.FleetClient, dut
 	return nil
 }
 
-func getAssetForUpdatedDut(ctx context.Context, ic ufsAPI.FleetClient, dutParam *dutDeployUFSParams) (*ufspb.Asset, error) {
-	if dutParam.Asset != nil {
+func getAssetWithZoneForUpdatedDut(ctx context.Context, ic ufsAPI.FleetClient, dutParam *dutDeployUFSParams) (*ufspb.Asset, error) {
+	if dutParam.Asset != nil && dutParam.Asset.GetLocation().GetZone() != ufspb.Zone_ZONE_UNSPECIFIED {
 		return dutParam.Asset, nil
 	}
 	return ic.GetAsset(ctx, &ufsAPI.GetAssetRequest{
