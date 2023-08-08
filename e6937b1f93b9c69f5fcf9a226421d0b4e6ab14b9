@@ -86,6 +86,42 @@
       "parentUuid": "a85a4aa7_abbf12d5",
       "revId": "e6937b1f93b9c69f5fcf9a226421d0b4e6ab14b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2c79cc4_7abb5d8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-08-08T11:14:12Z",
+      "side": 1,
+      "message": "./upload_debug_symbols upload -gs-path gs://chromeos-image-archive/brya-release/R117-15540.0.0/debug_breakpad.tar.xz -dry-run\u003dtrue\n \nhttps://pantheon.corp.google.com/storage/browser/crashsymbolstore to search if the symbols are uploaded.",
+      "parentUuid": "ed0f22ef_30553818",
+      "revId": "e6937b1f93b9c69f5fcf9a226421d0b4e6ab14b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "594f08cd_320ef04a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-08-08T11:14:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a56af52f_08b8889e",
+      "revId": "e6937b1f93b9c69f5fcf9a226421d0b4e6ab14b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
