@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e63c209_fe891935",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-08-08T14:49:16Z",
+      "side": 1,
+      "message": "PTAL. The python proto bindings look different... I didn\u0027t change any args in protoc, so I\u0027m unsure what happened.",
+      "revId": "2352b422078090297a5608dea1c22373901f1c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
