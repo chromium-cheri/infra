@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5212c1e3_8d9f04fa",
+        "filename": "python_pb2/_get_validate_proto.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-08-08T19:04:45Z",
+      "side": 1,
+      "message": "removed the file! And yeah copied the license from top level, but forgot to remove that.",
+      "parentUuid": "72a53e74_fe0b7438",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 3
+      },
+      "revId": "65bfe73560a3453d64f234c8c2750e2721e1cb9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abcc130d_f95b2275",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "333ca802_406728ee",
+        "filename": "python_pb2/_get_validate_proto.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-08-08T19:04:45Z",
+      "side": 1,
+      "message": "I ended up pointing the make file to use that script. This CL (https://crrev.com/c/4760342) enables a the `-D` arg so that we can use the script in this repo.",
+      "parentUuid": "abcc130d_f95b2275",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 76
+      },
+      "revId": "65bfe73560a3453d64f234c8c2750e2721e1cb9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d57fe1c9_eb9c514c",
@@ -60,6 +108,24 @@
       "writtenOn": "2023-08-08T18:36:34Z",
       "side": 1,
       "message": "I see you ended up committing it anyway...  This needs LICENSE file per https://github.com/bufbuild/protoc-gen-validate/blob/main/LICENSE#L90",
+      "revId": "65bfe73560a3453d64f234c8c2750e2721e1cb9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16667499_946e0121",
+        "filename": "python_pb2/third_party/validate/validate.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-08-08T19:04:45Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "d57fe1c9_eb9c514c",
       "revId": "65bfe73560a3453d64f234c8c2750e2721e1cb9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
