@@ -86,8 +86,14 @@ func pushBotsForAdminTasksImpl(ctx context.Context, sc clients.SwarmingClient, u
 	dims[clients.DutStateDimensionKey] = []string{dutState}
 	bots, err := sc.ListAliveIdleBotsInPool(ctx, cfg.Swarming.BotPool, dims)
 	if err != nil {
-		reason := fmt.Sprintf("failed to list alive idle cros bots with dut_state %q", dutState)
-		return nil, errors.Annotate(err, reason).Err()
+		return nil, errors.Annotate(err, "failed to list alive idle bots with dut_state %q in pool %q", dutState, cfg.Swarming.BotPool).Err()
+	}
+	for _, pool := range cfg.Swarming.BotPools {
+		tmpBots, err := sc.ListAliveIdleBotsInPool(ctx, pool, dims)
+		if err != nil {
+			return nil, errors.Annotate(err, "failed to list alive idle bots with dut_state %q in pool %q", dutState, pool).Err()
+		}
+		bots = append(bots, tmpBots...)
 	}
 	logging.Infof(ctx, "successfully get %d alive idle cros bots with dut_state %q.", len(bots), dutState)
 
