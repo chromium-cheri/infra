@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2fbf90f_3759261b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-08-08T06:31:06Z",
+      "side": 1,
+      "message": "Is there any chance we can remove `noparent` from the OWNERS file in this folder?\n\nThe luci-go -\u003e infra roll is currently broken until this CL lands, which means we would be unable to ship ResultDB and many other services until your team wakes up and approves this CL.\n\nThe root-level OWNERS file is quite small and is generally there for facilitating global changes / critical unblockings.",
+      "revId": "15f4d856648a47e4b29e69fbdb6723614b7f1f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
