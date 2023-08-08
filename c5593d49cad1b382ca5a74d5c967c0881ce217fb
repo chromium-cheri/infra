@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22c38965_95246a7a",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/subcmds/prune_cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2023-08-08T17:22:42Z",
+      "side": 1,
+      "message": "Return bool + error",
+      "range": {
+        "startLine": 36,
+        "startChar": 31,
+        "endLine": 36,
+        "endChar": 35
+      },
+      "revId": "c5593d49cad1b382ca5a74d5c967c0881ce217fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69ed098f_58eb2a63",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/subcmds/prune_cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2023-08-08T17:22:42Z",
+      "side": 1,
+      "message": "Return error.",
+      "range": {
+        "startLine": 44,
+        "startChar": 3,
+        "endLine": 44,
+        "endChar": 17
+      },
+      "revId": "c5593d49cad1b382ca5a74d5c967c0881ce217fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bfc89c8_c7d63d0a",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/subcmds/prune_cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2023-08-08T17:22:42Z",
+      "side": 1,
+      "message": "Return err",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 16
+      },
+      "revId": "c5593d49cad1b382ca5a74d5c967c0881ce217fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d6cf1e3_db85dd68",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/subcmds/prune_cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2023-08-08T17:22:42Z",
+      "side": 1,
+      "message": "Don\u0027t have to log here. In this function, just return err, and log it out in Run function.",
+      "range": {
+        "startLine": 96,
+        "startChar": 3,
+        "endLine": 96,
+        "endChar": 17
+      },
+      "revId": "c5593d49cad1b382ca5a74d5c967c0881ce217fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c3fe7d0_53fd8f09",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/subcmds/prune_cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2023-08-08T17:22:42Z",
+      "side": 1,
+      "message": "Should return err if run failure.",
+      "range": {
+        "startLine": 92,
+        "startChar": 1,
+        "endLine": 99,
+        "endChar": 0
+      },
+      "revId": "c5593d49cad1b382ca5a74d5c967c0881ce217fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5c5e15f_0444e6bb",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/subcmds/prune_cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2023-08-08T17:22:42Z",
+      "side": 1,
+      "message": "return err",
+      "range": {
+        "startLine": 103,
+        "startChar": 2,
+        "endLine": 103,
+        "endChar": 16
+      },
+      "revId": "c5593d49cad1b382ca5a74d5c967c0881ce217fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "361bf036_bf4ccc7e",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/subcmds/prune_cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2023-08-08T17:22:42Z",
+      "side": 1,
+      "message": "Add \": \"",
+      "range": {
+        "startLine": 113,
+        "startChar": 95,
+        "endLine": 113,
+        "endChar": 96
+      },
+      "revId": "c5593d49cad1b382ca5a74d5c967c0881ce217fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b3b1601_0bd3e485",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/subcmds/prune_cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2023-08-08T17:22:42Z",
+      "side": 1,
+      "message": "print the error here. Should use error wrapping. https://go.dev/doc/go1.13#error_wrapping",
+      "range": {
+        "startLine": 119,
+        "startChar": 3,
+        "endLine": 119,
+        "endChar": 49
+      },
+      "revId": "c5593d49cad1b382ca5a74d5c967c0881ce217fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9194516_e04ef804",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/subcmds/prune_cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2023-08-08T17:22:42Z",
+      "side": 1,
+      "message": "Don\u0027t need this. Just let it finish.",
+      "range": {
+        "startLine": 122,
+        "startChar": 2,
+        "endLine": 124,
+        "endChar": 2
+      },
+      "revId": "c5593d49cad1b382ca5a74d5c967c0881ce217fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "878b1c9c_62aef2ae",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/subcmds/prune_cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2023-08-08T17:22:42Z",
+      "side": 1,
+      "message": "No error should return exit code 0",
+      "range": {
+        "startLine": 125,
+        "startChar": 1,
+        "endLine": 125,
+        "endChar": 9
+      },
+      "revId": "c5593d49cad1b382ca5a74d5c967c0881ce217fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
