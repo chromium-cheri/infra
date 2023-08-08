@@ -16,6 +16,24 @@
       "message": "this change shouldn\u0027t be in this CL\n\nit is likely why bot_update is failing\n\nthese gitlink things should be synchronized to revisions in DEPS. The revision in DEPS is not being change, this gitlink should not be changing either.",
       "revId": "9cf0a1f9ec1c4611d1fe4488d04fa457e89f71c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a586df7_60309cca",
+        "filename": "go/src/go.chromium.org/luci",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-08-08T19:55:56Z",
+      "side": 0,
+      "message": "hmmm. Not sure why it\u0027s changing then? it does mirror the same hash being saved in `python_pb2/luci-go.revision`",
+      "parentUuid": "efa9bc88_9ddf916c",
+      "revId": "9cf0a1f9ec1c4611d1fe4488d04fa457e89f71c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
