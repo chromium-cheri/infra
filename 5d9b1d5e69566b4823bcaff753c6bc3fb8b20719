@@ -16,6 +16,24 @@
       "message": "Please be sure this change merged only after a week of finish migrating paris to serve new data.",
       "revId": "5d9b1d5e69566b4823bcaff753c6bc3fb8b20719",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d33320a9_acc31b9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-08-08T19:25:38Z",
+      "side": 1,
+      "message": "Confirmed over gchat w/ Otabek that the delay suggestion was due to the idea that if `peripheral_wifi_features` was currently being used in scheduling we\u0027d need to wait for the data to populate for the new field. Since that is not the case (`peripheral_wifi_features` is not used for anything, never was populated, nor had had anything other than UNKNOWN), we\u0027ve agreed that we can go ahead and merge this.",
+      "parentUuid": "a9f8a829_f067b353",
+      "revId": "5d9b1d5e69566b4823bcaff753c6bc3fb8b20719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
