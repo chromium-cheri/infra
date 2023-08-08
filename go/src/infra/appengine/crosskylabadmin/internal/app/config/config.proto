@@ -61,6 +61,9 @@ message Swarming {
   // LuciProjectTag is the swarming tag that associates the task with a
   // luci project, allowing milo to work with the swarming UI.
   string luci_project_tag = 4;
+
+  // BotPools are the pools that contains skylab bots
+  repeated string bot_pools = 5;
 }
 
 // Tasker contains configuration data specific to the Tasker API endpoints.
