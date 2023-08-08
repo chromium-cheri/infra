@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "125ad94e_b0ac5176",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/push_bots_for_admin_tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-08-08T23:22:26Z",
+      "side": 1,
+      "message": "One more question, if the pool doesn\u0027t exists(e.g. no bot in that pool) will we hit error here or just get an empty list? Trying to see if there is risk that change from one pool blocks all repair scheduling.",
+      "revId": "0ef2a2fa8efaa245ea9ce30a539df81d7d07361c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
