@@ -16,6 +16,23 @@
       "message": "As a sanity check,\n\n```\n❯ git diff --stat origin | grep -Fv \"2 +-\"\n .../cros/lab_inventory/api/v1/adapter_test.go       |   4 ++--\n .../infra/cros/cmd/upload_debug_symbols/builder.go  |   6 +++---\n .../cros/cmd/upload_debug_symbols/rate_counter.go   |   6 +++---\n go/src/infra/cros/karte/api/action.pb.go            | Bin 25762 -\u003e 25759 bytes\n go/src/infra/cros/karte/api/bigquery/action.pb.go   | Bin 18361 -\u003e 18358 bytes\n .../infra/cros/karte/api/bigquery/observation.pb.go | Bin 8402 -\u003e 8399 bytes\n go/src/infra/cros/karte/api/observation.pb.go       | Bin 9150 -\u003e 9147 bytes\n go/src/infra/cros/recovery/docker/docker_test.go    |   6 +++---\n .../components/cache/http_code_extractor.go         |   6 +++---\n .../components/cache/http_code_extractor_test.go    |   6 +++---\n .../recovery/internal/components/cros/cros_test.go  |   4 ++--\n .../recovery/internal/components/cros/crossystem.go |   4 ++--\n .../recovery/internal/components/cros/rpm/rpm.go    |   4 ++--\n .../recovery/internal/components/servo/servo.go     |   4 ++--\n .../internal/components/servo/servo_power.go        |   4 ++--\n .../recovery/internal/components/servo/servod.go    |   4 ++--\n .../internal/components/servo/topology/topology.go  |   4 ++--\n .../cros/recovery/internal/engine/engine_test.go    |   6 +++---\n .../cros/recovery/internal/engine/helpers_test.go   |   6 +++---\n .../internal/execs/servo/servo_info_execs.go        |   4 ++--\n 965 files changed, 984 insertions(+), 984 deletions(-)\n```",
       "revId": "33b12eb0e60ac55efda93d2e3f8f7c8dadc5116e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11fd48a1_71b77524",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2023-08-08T00:31:41Z",
+      "side": 1,
+      "message": "Another sanity check,\n\n```\n❯ git diff --stat -I \"^(#|//) Copyright .+\" origin  \n go/src/infra/appengine/cros/lab_inventory/api/v1/adapter_test.go                 |   4 ++--\n go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/index.html        |   2 +-\n go/src/infra/cros/cmd/upload_debug_symbols/builder.go                            |   6 +++---\n go/src/infra/cros/cmd/upload_debug_symbols/rate_counter.go                       |   6 +++---\n go/src/infra/cros/karte/api/action.pb.go                                         | Bin 25762 -\u003e 25759 bytes\n go/src/infra/cros/karte/api/bigquery/action.pb.go                                | Bin 18361 -\u003e 18358 bytes\n go/src/infra/cros/karte/api/bigquery/observation.pb.go                           | Bin 8402 -\u003e 8399 bytes\n go/src/infra/cros/karte/api/observation.pb.go                                    | Bin 9150 -\u003e 9147 bytes\n go/src/infra/cros/recovery/docker/docker_test.go                                 |   6 +++---\n go/src/infra/cros/recovery/internal/components/cache/http_code_extractor.go      |   6 +++---\n go/src/infra/cros/recovery/internal/components/cache/http_code_extractor_test.go |   6 +++---\n go/src/infra/cros/recovery/internal/components/cros/cros_test.go                 |   4 ++--\n go/src/infra/cros/recovery/internal/components/cros/crossystem.go                |   4 ++--\n go/src/infra/cros/recovery/internal/components/cros/rpm/rpm.go                   |   4 ++--\n go/src/infra/cros/recovery/internal/components/servo/servo.go                    |   4 ++--\n go/src/infra/cros/recovery/internal/components/servo/servo_power.go              |   4 ++--\n go/src/infra/cros/recovery/internal/components/servo/servod.go                   |   4 ++--\n go/src/infra/cros/recovery/internal/components/servo/topology/topology.go        |   4 ++--\n go/src/infra/cros/recovery/internal/engine/engine_test.go                        |   6 +++---\n go/src/infra/cros/recovery/internal/engine/helpers_test.go                       |   6 +++---\n go/src/infra/cros/recovery/internal/execs/servo/servo_info_execs.go              |   4 ++--\n 21 files changed, 40 insertions(+), 40 deletions(-)\n```",
+      "revId": "33b12eb0e60ac55efda93d2e3f8f7c8dadc5116e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
