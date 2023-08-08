@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6db8a34d_7eef7f51",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-08-08T19:44:18Z",
+      "side": 1,
+      "message": "This could be simplified to\n```\nreturn asset.GetLocation().GetZone(), err\n```\nbut I left it as is for readability. Let me know if I should shorten it.",
+      "range": {
+        "startLine": 488,
+        "startChar": 0,
+        "endLine": 491,
+        "endChar": 42
+      },
+      "revId": "1109b0df2a53b96ef68e028a97da381ae6e2bea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
