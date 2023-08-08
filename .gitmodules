@@ -1,18 +1,6 @@
 [submodule "bootstrap/virtualenv-ext"]
 	path = bootstrap/virtualenv-ext
 	url = https://chromium.googlesource.com/external/github.com/pypa/virtualenv
-[submodule "luci"]
-	path = luci
-	url = https://chromium.googlesource.com/infra/luci/luci-py
-[submodule "go/src/go.chromium.org/luci"]
-	path = go/src/go.chromium.org/luci
-	url = https://chromium.googlesource.com/infra/luci/luci-go
-[submodule "go/src/go.chromium.org/chromiumos/config"]
-	path = go/src/go.chromium.org/chromiumos/config
-	url = https://chromium.googlesource.com/chromiumos/config
-[submodule "go/src/go.chromium.org/chromiumos/infra/proto"]
-	path = go/src/go.chromium.org/chromiumos/infra/proto
-	url = https://chromium.googlesource.com/chromiumos/infra/proto
 [submodule "appengine/third_party/bootstrap"]
 	path = appengine/third_party/bootstrap
 	url = https://chromium.googlesource.com/external/github.com/twbs/bootstrap.git
