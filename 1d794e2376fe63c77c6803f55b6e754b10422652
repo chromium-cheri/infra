@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b021e5ec_9dfed3cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-08T21:02:53Z",
+      "side": 1,
+      "message": "this CL is doing too much, we should split StableVersion changes form AddDUT changes. even the StableVersion changes could be split into 1) function that writes stable version locally and 2) integration into Satlab CLI",
+      "revId": "1d794e2376fe63c77c6803f55b6e754b10422652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23fa5f1c_6304d617",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/components/dut/add_dut_cmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-08T21:02:53Z",
+      "side": 1,
+      "message": "seems unused",
+      "revId": "1d794e2376fe63c77c6803f55b6e754b10422652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1d6b57a_6d03ebf0",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/components/dut/add_dut_cmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-08T21:02:53Z",
+      "side": 1,
+      "message": "seems unused",
+      "revId": "1d794e2376fe63c77c6803f55b6e754b10422652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb0ad7f7_a8176259",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/components/dut/add_dut_cmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-08T21:02:53Z",
+      "side": 1,
+      "message": "this overrides the local stable version if set which we probably dont want to do",
+      "revId": "1d794e2376fe63c77c6803f55b6e754b10422652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99aef5f4_c05aa3a1",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/components/dut/add_dut_cmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-08T21:02:53Z",
+      "side": 1,
+      "message": "nit: replace Satlab CLI with Stable Version functionality",
+      "revId": "1d794e2376fe63c77c6803f55b6e754b10422652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1a9d268_b5d8143d",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/components/dut/add_dut_cmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-08T21:02:53Z",
+      "side": 1,
+      "message": "nit: document all public functions",
+      "revId": "1d794e2376fe63c77c6803f55b6e754b10422652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9042c1c2_7d6b5563",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/components/dut/add_dut_cmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-08T21:02:53Z",
+      "side": 1,
+      "message": "also this probably belongs in a stable version related file, not add dut. i dont think it should be a function of `addDUT` type",
+      "revId": "1d794e2376fe63c77c6803f55b6e754b10422652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7b661d5_7801ed8c",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/set_stable_version.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-08T21:02:53Z",
+      "side": 1,
+      "message": "also the if statement is really hard to process. prefer a refactor to something like\n\nif err !\u003d nil {\n  if err is not permission denied {\n    all of this\n  }\n}",
+      "revId": "1d794e2376fe63c77c6803f55b6e754b10422652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c13f1363_168fbfb8",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/set_stable_version.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-08T21:02:53Z",
+      "side": 1,
+      "message": "check error with `status.FromError` rather than the string type\n\nhttps://stackoverflow.com/a/52972944",
+      "revId": "1d794e2376fe63c77c6803f55b6e754b10422652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b37453e9_0cea8566",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/set_stable_version.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-08T21:02:53Z",
+      "side": 1,
+      "message": "nit: move above where we set context and use it there to be consistent",
+      "revId": "1d794e2376fe63c77c6803f55b6e754b10422652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ce2b409_3dc50767",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/set_stable_version.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-08T21:02:53Z",
+      "side": 1,
+      "message": "if i call `satlab set stable-version -board eli -model test`, it will throw an error at this point since i didnt pass a hostname, which is not WAI",
+      "revId": "1d794e2376fe63c77c6803f55b6e754b10422652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e8225ce_7b765aa8",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/set_stable_version.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-08T21:02:53Z",
+      "side": 1,
+      "message": "i thnk we can just defeer `f.Close()` to simplify error handling",
+      "revId": "1d794e2376fe63c77c6803f55b6e754b10422652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
