@@ -16,6 +16,24 @@
       "message": "this change will break scheduling which are based on peripheral_wifi_feature? are we sure we do not have that tests?\n\nI think we need keep old label if any test uses it and drop it only when all existing test migrated and running at least a month on new labels to avoid issue with scheduling to old labels. Also log support version also need to be patched with changes",
       "revId": "89c0894cc3c15bfc5960a6f9b12186754b814ad1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8206ee1a_e81d0df4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-08-08T19:27:30Z",
+      "side": 1,
+      "message": "Spoke with Otabek over gchat -- there is no scheduling related to `peripheral_wifi_feature`. It was never used. Thus, we don\u0027t need to do a label migration.",
+      "parentUuid": "3c863bc7_e9cbffd1",
+      "revId": "89c0894cc3c15bfc5960a6f9b12186754b814ad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
