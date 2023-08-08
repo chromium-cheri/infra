@@ -48,6 +48,7 @@ var (
 		"/test_resources.Stats/ListComponents":        rpcacl.All,
 		"/test_resources.Stats/FetchTestMetrics":      rpcacl.All,
 		"/test_resources.Stats/FetchDirectoryMetrics": rpcacl.All,
+		"/test_resources.Stats/IntegrationTest":       dataOwnersGroup,
 	}
 	// Data set to work with
 	dataSet = flag.String(
@@ -132,7 +133,7 @@ func setupClient(srv *server.Server) (*testmetrics.Client, error) {
 		ProjectId: srv.Options.CloudProject,
 		DataSet:   *dataSet,
 	}
-	err = client.Init()
+	err = client.Init("")
 	if err != nil {
 		return nil, err
 	}

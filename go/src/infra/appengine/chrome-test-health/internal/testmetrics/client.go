@@ -7,6 +7,7 @@ package testmetrics
 import (
 	"context"
 	"os"
+	"path/filepath"
 	"strconv"
 	"strings"
 
@@ -250,10 +251,13 @@ var (
 
 // Client is used to fetch metrics from a given data source.
 type Client struct {
-	BqClient      *bigquery.Client
-	ProjectId     string
-	DataSet       string
-	updateQueries []string
+	BqClient         *bigquery.Client
+	ProjectId        string
+	DataSet          string
+	updateQueries    []string
+	ChromiumRdbTable string
+	ChromeRdbTable   string
+	AttemptsTable    string
 }
 
 func bqToDateArray(dates []string) ([]civil.Date, error) {
@@ -277,18 +281,33 @@ func parseDatasetQuery(r *strings.Replacer, fileName string) (string, error) {
 }
 
 // Initializes the testmetric client
-func (c *Client) Init() error {
+func (c *Client) Init(sqlDir string) error {
 	if c.ProjectId == "" {
 		c.ProjectId = "chrome-resources-staging"
 	}
 	if c.DataSet == "" {
 		c.DataSet = "test_results"
 	}
+	if c.ChromeRdbTable == "" {
+		c.ChromeRdbTable = "chrome-luci-data.chrome.try_test_results"
+	}
+	if c.ChromiumRdbTable == "" {
+		c.ChromiumRdbTable = "chrome-luci-data.chromium.try_test_results"
+	}
+	if c.AttemptsTable == "" {
+		c.AttemptsTable = "commit-queue.chromium.attempts"
+	}
 
-	r := strings.NewReplacer("{project}", c.ProjectId, "{dataset}", c.DataSet)
+	r := strings.NewReplacer(
+		"{project}", c.ProjectId,
+		"{dataset}", c.DataSet,
+		"{chromium_rdb_table}", c.ChromiumRdbTable,
+		"{chrome_rdb_table}", c.ChromeRdbTable,
+		"{attempts_table}", c.AttemptsTable,
+	)
 
 	for _, filename := range updateQueries {
-		query, err := parseDatasetQuery(r, filename)
+		query, err := parseDatasetQuery(r, filepath.Join(sqlDir, filename))
 		if err != nil {
 			return err
 		}
