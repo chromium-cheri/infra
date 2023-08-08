@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bede2c09_90989fa2",
+        "filename": "python_pb2/Makefile",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-08T19:50:07Z",
+      "side": 1,
+      "message": "just copy it into infra.git\n\nrecipes-py dependency is an accident and it will be removed: https://chromium.googlesource.com/infra/infra/+/refs/heads/main/DEPS#38\n\nIt is also surprising that update.py in recipes-py is used from elsewhere.",
+      "range": {
+        "startLine": 25,
+        "startChar": 51,
+        "endLine": 25,
+        "endChar": 60
+      },
+      "revId": "b40a6d91c223e7c4ef27a5ab18bdb2238354454c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
