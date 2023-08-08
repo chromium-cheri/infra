@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f037e55f_0574770b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/common.pb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-08-08T19:28:01Z",
+      "side": 1,
+      "message": "oops right. done",
+      "parentUuid": "562ee26e_7296256d",
+      "revId": "79df31801e9200b20d0a7e29b7167a6790ce1fd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35c09b81_9558703f",
