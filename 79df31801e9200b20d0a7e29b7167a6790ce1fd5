@@ -33,6 +33,24 @@
       "message": "we will want to map pools -\u003e buckets in the nearish future, maybe we could refactor into a type that we can expand later? not necessary for the CL but makes it easier down the road\n\n```\nrepeated PoolCfg bot_pools \u003d 5;\n\n.\n.\n.\n\nmessage PoolCfg {\n  string pool_name \u003d 1;\n  \n  // later\n  // string deploy_builder \u003d 2;\n  // string deploy_bucket \u003d 3;\n}\n```",
       "revId": "79df31801e9200b20d0a7e29b7167a6790ce1fd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96ffb87e_a09b36aa",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-08-08T19:27:40Z",
+      "side": 1,
+      "message": "ah, I misunderstand the msg in chat room. kk done.",
+      "parentUuid": "35c09b81_9558703f",
+      "revId": "79df31801e9200b20d0a7e29b7167a6790ce1fd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
