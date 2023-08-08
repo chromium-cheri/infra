@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10e03e49_08e8d97e",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-08-08T21:04:02Z",
+      "side": 1,
+      "message": "Just `dutParam.Asset.GetLocation().GetZone() !\u003d ufspb.Zone_ZONE_UNSPECIFIED` should be good enough.",
+      "range": {
+        "startLine": 482,
+        "startChar": 1,
+        "endLine": 482,
+        "endChar": 98
+      },
+      "revId": "7d6d6c557c8488c54bdb0392e7b7e9f96adf35c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
