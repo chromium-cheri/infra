@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72a53e74_fe0b7438",
+        "filename": "python_pb2/_get_validate_proto.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-08T18:36:34Z",
+      "side": 1,
+      "message": "this looks wrong",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 3
+      },
+      "revId": "65bfe73560a3453d64f234c8c2750e2721e1cb9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abcc130d_f95b2275",
+        "filename": "python_pb2/_get_validate_proto.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-08T18:36:34Z",
+      "side": 1,
+      "message": "Is it just for a single file? better just to submit a copy of it directly into infra.git repo (retaining LICENSE and with a README.md specifying the revision it was copied from). Like here https://source.chromium.org/chromium/infra/infra/+/main:recipes-py/recipe_proto/validate/\n\nAt very least pin the revision of github.com/bufbuild/protoc-gen-validate.git. Depending on floating versions of external repos is fragile.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 76
+      },
+      "revId": "65bfe73560a3453d64f234c8c2750e2721e1cb9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d57fe1c9_eb9c514c",
+        "filename": "python_pb2/third_party/validate/validate.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-08T18:36:34Z",
+      "side": 1,
+      "message": "I see you ended up committing it anyway...  This needs LICENSE file per https://github.com/bufbuild/protoc-gen-validate/blob/main/LICENSE#L90",
+      "revId": "65bfe73560a3453d64f234c8c2750e2721e1cb9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
