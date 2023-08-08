@@ -34,6 +34,24 @@
       "parentUuid": "efa9bc88_9ddf916c",
       "revId": "9cf0a1f9ec1c4611d1fe4488d04fa457e89f71c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f4319c9_65455f8d",
+        "filename": "go/src/go.chromium.org/luci",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-08-08T19:58:58Z",
+      "side": 0,
+      "message": "Found the reason. `git add .` as opposed to doing `git add python_pb2/` and specific files...",
+      "parentUuid": "5a586df7_60309cca",
+      "revId": "9cf0a1f9ec1c4611d1fe4488d04fa457e89f71c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
