@@ -34,6 +34,24 @@
       "parentUuid": "125ad94e_b0ac5176",
       "revId": "0ef2a2fa8efaa245ea9ce30a539df81d7d07361c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c92c07d3_b88dc653",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/push_bots_for_admin_tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-08-08T23:33:09Z",
+      "side": 1,
+      "message": "Gotcha, thanks!",
+      "parentUuid": "e7406f7a_d705d461",
+      "revId": "0ef2a2fa8efaa245ea9ce30a539df81d7d07361c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
