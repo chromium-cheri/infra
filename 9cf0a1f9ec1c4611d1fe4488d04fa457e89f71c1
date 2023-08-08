@@ -70,6 +70,24 @@
       "parentUuid": "5a586df7_60309cca",
       "revId": "9cf0a1f9ec1c4611d1fe4488d04fa457e89f71c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "438041a9_863599e2",
+        "filename": "go/src/go.chromium.org/luci",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-08-08T20:05:20Z",
+      "side": 0,
+      "message": "I checked my luci-go checkout and it was the uncommitted changes causing the issues. I retried the `git add .` and it WAI. Thanks for this explanation!",
+      "parentUuid": "98c71a75_5b02bc47",
+      "revId": "9cf0a1f9ec1c4611d1fe4488d04fa457e89f71c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
