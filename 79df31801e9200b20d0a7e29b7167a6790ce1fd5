@@ -51,6 +51,24 @@
       "parentUuid": "35c09b81_9558703f",
       "revId": "79df31801e9200b20d0a7e29b7167a6790ce1fd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f82bf743_05dffe30",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-08-08T19:27:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96ffb87e_a09b36aa",
+      "revId": "79df31801e9200b20d0a7e29b7167a6790ce1fd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
