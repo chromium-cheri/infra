@@ -16,6 +16,24 @@
       "message": "Did you test it? Missing \"BUG\u003d\" and \"TEST\u003d\" section, we should still have it even they are None.",
       "revId": "14f70269647885cb39ca486f8fc9267b56a749a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46457938_0b1df1b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-08-09T17:31:48Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "626ea9e6_a833310d",
+      "revId": "14f70269647885cb39ca486f8fc9267b56a749a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
