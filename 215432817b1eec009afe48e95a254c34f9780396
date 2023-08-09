@@ -39,6 +39,30 @@
       },
       "revId": "215432817b1eec009afe48e95a254c34f9780396",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee768ff8_74f0b35b",
+        "filename": "appengine/findit/module-code-coverage-backend.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2023-08-09T17:47:33Z",
+      "side": 1,
+      "message": "Not at the moment. We can track number of pending tasks in code-coverage-process-data queue. Added a todo",
+      "parentUuid": "440f9b42_ff9d5a4c",
+      "range": {
+        "startLine": 9,
+        "startChar": 13,
+        "endLine": 9,
+        "endChar": 15
+      },
+      "revId": "215432817b1eec009afe48e95a254c34f9780396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
