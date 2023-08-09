@@ -16,6 +16,24 @@
       "message": "What was \u0027version:2@\u0027 referring to, and is it no longer needed? (Asking because it\u0027s removed.)",
       "revId": "f155a14a3ce6e057501fc6ee9539cca4c93f8af3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eb3a291_fea53d78",
+        "filename": "go/src/infra/experimental/golangbuild/tools.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-08-09T20:41:10Z",
+      "side": 0,
+      "message": "Caveat: I don\u0027t fully understand CIPD. version: denotes a tag, which can apply to many different versions and therefore is inherently at risk of being ambiguous. The 2@ was some 3pp convention I don\u0027t know the reason for. This is a ref, which can move between package versions. That\u0027s not great for reproducibility, I guess, but it sure is convenient when I make a variety of mistakes along the way.",
+      "parentUuid": "2a951333_1cd5770b",
+      "revId": "f155a14a3ce6e057501fc6ee9539cca4c93f8af3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
