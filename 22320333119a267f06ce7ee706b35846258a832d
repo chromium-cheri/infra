@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5baa155_b10bb6fd",
+        "filename": "go/src/infra/experimental/golangbuild/coordmode.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-08-09T20:24:04Z",
+      "side": 1,
+      "message": "Thanks, but it\u0027s a pretty immutable property of the builder, I don\u0027t think I\u0027ll need to tweak it manually.",
+      "parentUuid": "763d80d5_c66ed24e",
+      "revId": "22320333119a267f06ce7ee706b35846258a832d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "060b6a01_f07a9647",
@@ -99,6 +117,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8973fdb_30c82259",
+        "filename": "go/src/infra/experimental/golangbuild/tools.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-08-09T20:24:04Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "fcd2ea6c_d8921598",
+      "range": {
+        "startLine": 61,
+        "startChar": 38,
+        "endLine": 61,
+        "endChar": 65
+      },
+      "revId": "22320333119a267f06ce7ee706b35846258a832d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6a61ce0_b116f917",
@@ -112,6 +154,30 @@
       "writtenOn": "2023-08-03T20:37:17Z",
       "side": 1,
       "message": "should this be up next to the mode check? right now this will install no deps (and if that\u0027s your intent, maybe just return if this is true)",
+      "range": {
+        "startLine": 65,
+        "startChar": 12,
+        "endLine": 65,
+        "endChar": 30
+      },
+      "revId": "22320333119a267f06ce7ee706b35846258a832d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2330a435_a8a81c75",
+        "filename": "go/src/infra/experimental/golangbuild/tools.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-08-09T20:24:04Z",
+      "side": 1,
+      "message": "Rewritten.",
+      "parentUuid": "a6a61ce0_b116f917",
       "range": {
         "startLine": 65,
         "startChar": 12,
