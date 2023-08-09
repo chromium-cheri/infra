@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82a831b7_673b8ff6",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/push_bots_for_admin_tasks_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-08-09T18:25:49Z",
+      "side": 1,
+      "message": "We are deprecating v1. Please update to `go.chromium.org/luci/swarming/proto/api_v2` soon",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 13,
+        "endChar": 64
+      },
+      "revId": "bc7d01d40cc47b720c19a93c3dc3fca60e4ebf64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
