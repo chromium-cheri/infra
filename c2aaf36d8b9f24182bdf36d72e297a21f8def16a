@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91aa6fc3_52eab943",
+        "filename": "3pp/go/install_source.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-09T17:58:56Z",
+      "side": 1,
+      "message": "hm... I just realized that this may not be right (src/ probably shouldn\u0027t be here)... will watch the bots.",
+      "revId": "c2aaf36d8b9f24182bdf36d72e297a21f8def16a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
