@@ -358,7 +358,7 @@ func modPath(goModFile string) (string, error) {
 	return f.Module.Mod.Path, nil
 }
 
-// Port is a Go port identity.
+// A Port is a Go port identity.
 //
 // The zero value means the implicit, default
 // Go port as determined from the environment.
@@ -378,7 +378,8 @@ func (p Port) String() string {
 var currentPort = Port{}
 
 // goDistList uses 'go tool dist list' to get a list of all ports,
-// excluding ones that definitely already have a pre-submit builder,
+// excluding ones that definitely already have a pre-submit builder
+// and ones considered opted out of compile-only test coverage,
 // and returns those that match the provided shard.
 func goDistList(ctx context.Context, spec *buildSpec, shard testShard) (ports []Port, err error) {
 	step, ctx := build.StartStep(ctx, "list ports")
@@ -411,14 +412,7 @@ func goDistList(ctx context.Context, spec *buildSpec, shard testShard) (ports []
 			// all first-class ports to have a pre-submit builder,
 			// and there's not enough benefit to include them here.
 			continue
-		case p.Port == Port{"ios", "arm64"}:
-			// TODO(go.dev/issue/61761): Add misc-compile coverage for ios/arm64 port (iOS).
-			continue
-		case p.Port == Port{"ios", "amd64"}:
-			// TODO(go.dev/issue/61760): Add misc-compile coverage for ios/amd64 port (iOS Simulator).
-			continue
-		case p.Port == Port{"android", "arm"}:
-			// TODO(go.dev/issue/61762): Add misc-compile coverage for android/arm port.
+		case miscCompileOptOut(spec.inputs.Project, p.Port):
 			continue
 		}
 		if shard != noSharding && !shard.shouldRunTest(p.GOOS+"/"+p.GOARCH) {
@@ -432,4 +426,57 @@ func goDistList(ctx context.Context, spec *buildSpec, shard testShard) (ports []
 	}
 	io.WriteString(step.Log("ports"), portList)
 	return ports, nil
+}
+
+// miscCompileOptOut is a policy function that reports whether
+// the given port is considered opted out of misc-compile testing.
+//
+// TODO(dmitshur, heschi): Ideally we want to have policy configured in
+// one place, more likely in main.star than here. If so, factor it out.
+func miscCompileOptOut(proj string, p Port) bool {
+	switch proj {
+	case "go":
+		switch {
+		case p == Port{"ios", "arm64"}:
+			return true // TODO(go.dev/issue/61761): Add misc-compile coverage for ios/arm64 port (iOS).
+		case p == Port{"ios", "amd64"}:
+			return true // TODO(go.dev/issue/61760): Add misc-compile coverage for ios/amd64 port (iOS Simulator).
+		case p == Port{"android", "arm"}:
+			return true // TODO(go.dev/issue/61762): Add misc-compile coverage for android/arm port.
+		}
+	case "benchmarks":
+		if p.GOARCH == "loong64" {
+			return true // go.dev/issue/58306.
+		}
+		// Failure to build because of a dependency not supported on plan9.
+		return p.GOOS == "plan9" || p.GOARCH == "wasm"
+	case "build":
+		// x/build is a special repository for internal Go build infrastructure needs.
+		// It relies only on real pre- and post-submit testing, not compile-only testing.
+		if p.GOOS == "darwin" {
+			// Except darwin, which doesn't yet have pre-submit coverage,
+			// so use compile-only coverage to help out.
+			return false
+		}
+		return true
+	case "exp":
+		// exp fails to build most cross-compile platforms, partly because of x/mobile dependencies.
+		return true
+	case "mobile":
+		// mobile fails to build on all cross-compile platforms. This is somewhat expected
+		// given the nature of the repository. Leave this as a blanket policy for now.
+		return true
+	case "pkgsite": // #61341
+		return p.GOOS == "plan9" || p.GOOS == "aix" || p.GOOS == "wasip1"
+	case "vuln":
+		if p.GOOS == "plan9" {
+			return true // Failure to build because of a dependency not supported on plan9.
+		}
+	case "vulndb":
+		if p.GOOS == "aix" {
+			return true // #58308
+		}
+	}
+	// The default policy decision is not to opt out.
+	return false
 }
