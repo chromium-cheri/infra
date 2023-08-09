@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a951333_1cd5770b",
+        "filename": "go/src/infra/experimental/golangbuild/tools.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-08-09T20:35:59Z",
+      "side": 0,
+      "message": "What was \u0027version:2@\u0027 referring to, and is it no longer needed? (Asking because it\u0027s removed.)",
+      "revId": "f155a14a3ce6e057501fc6ee9539cca4c93f8af3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
