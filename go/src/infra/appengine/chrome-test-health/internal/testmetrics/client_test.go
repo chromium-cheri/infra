@@ -74,7 +74,7 @@ WITH base AS (
 		chrome-test-health-project.normal-dataset.daily_test_metrics AS m
 	WHERE
 		DATE(date) IN UNNEST(@dates)
-		AND component IN UNNEST(@components)
+		AND (ARRAY_LENGTH(@components) = 0 OR component IN UNNEST(@components))
 	GROUP BY date, test_id
 	ORDER BY test_id ASC
 	LIMIT @page_size OFFSET @page_offset
@@ -110,7 +110,7 @@ WITH base AS (
 		chrome-test-health-project.normal-dataset.daily_test_metrics AS m
 	WHERE
 		DATE(date) IN UNNEST(@dates)
-		AND component IN UNNEST(@components)
+		AND (ARRAY_LENGTH(@components) = 0 OR component IN UNNEST(@components))
 		AND REGEXP_CONTAINS(CONCAT(test_name, ' ', file_name, ' ', bucket, '/', builder, ' ', test_suite), @filter0)
 		AND REGEXP_CONTAINS(CONCAT(test_name, ' ', file_name, ' ', bucket, '/', builder, ' ', test_suite), @filter1)
 	GROUP BY date, test_id
@@ -149,7 +149,7 @@ WITH base AS (
 		chrome-test-health-project.normal-dataset.daily_test_metrics AS m
 	WHERE
 		DATE(date) IN UNNEST(@dates)
-		AND component IN UNNEST(@components)
+		AND (ARRAY_LENGTH(@components) = 0 OR component IN UNNEST(@components))
 		AND file_name IN UNNEST(@file_names)
 		AND REGEXP_CONTAINS(CONCAT(test_name, ' ', file_name, ' ', bucket, '/', builder, ' ', test_suite), @filter0)
 		AND REGEXP_CONTAINS(CONCAT(test_name, ' ', file_name, ' ', bucket, '/', builder, ' ', test_suite), @filter1)
@@ -193,7 +193,7 @@ WITH tests AS (
 		chrome-test-health-project.normal-dataset.daily_test_metrics AS m
 	WHERE
 		DATE(date) IN UNNEST(@dates)
-		AND component IN UNNEST(@components)
+		AND (ARRAY_LENGTH(@components) = 0 OR component IN UNNEST(@components))
 		AND REGEXP_CONTAINS(CONCAT(test_name, ' ', file_name, ' ', bucket, '/', builder, ' ', test_suite), @filter0)
 		AND REGEXP_CONTAINS(CONCAT(test_name, ' ', file_name, ' ', bucket, '/', builder, ' ', test_suite), @filter1)
 	GROUP BY m.date, m.test_id
@@ -238,7 +238,7 @@ WITH tests AS (
 		chrome-test-health-project.normal-dataset.daily_test_metrics AS m
 	WHERE
 		DATE(date) IN UNNEST(@dates)
-		AND component IN UNNEST(@components)
+		AND (ARRAY_LENGTH(@components) = 0 OR component IN UNNEST(@components))
 	GROUP BY m.date, m.test_id
 ), sorted_day AS (
 	SELECT
@@ -367,7 +367,7 @@ WHERE
 	-- The child folders and files can't have a / after the parent's name
 	AND REGEXP_CONTAINS(SUBSTR(node_name, LENGTH(parent) + 2), "^[^/]*$")
 	AND DATE(date) IN UNNEST(@dates)
-	AND component IN UNNEST(@components)
+	AND (ARRAY_LENGTH(@components) = 0 OR component IN UNNEST(@components))
 GROUP BY date, node_name
 ORDER BY is_file, node_name ASC`)
 		})
@@ -398,7 +398,7 @@ WITH nodes AS(
 		-- The child folders and files can't have a / after the parent's name
 		AND REGEXP_CONTAINS(SUBSTR(node_name, LENGTH(parent) + 2), "^[^/]*$")
 		AND DATE(date) IN UNNEST(@dates)
-		AND component IN UNNEST(@components)
+		AND (ARRAY_LENGTH(@components) = 0 OR component IN UNNEST(@components))
 	GROUP BY date, node_name
 ), sorted_day AS (
 	SELECT
@@ -497,7 +497,7 @@ test_summaries AS (
 	WHERE
 		date IN UNNEST(@dates)
 		AND file_name IS NOT NULL
-		AND component IN UNNEST(@components)
+		AND (ARRAY_LENGTH(@components) = 0 OR component IN UNNEST(@components))
 		-- Apply the requested filter
 		AND REGEXP_CONTAINS(CONCAT(test_name, ' ', file_name, ' ', bucket, '/', builder, ' ', test_suite), @filter0)
 	GROUP BY file_name, date, test_id
@@ -518,7 +518,7 @@ WHERE
 	-- The child folders and files can't have a / after the parent's name
 	AND REGEXP_CONTAINS(SUBSTR(f.node_name, LENGTH(parent) + 2), "^[^/]*$")
 	AND DATE(f.date) IN UNNEST(@dates)
-	AND component IN UNNEST(@components)
+	AND (ARRAY_LENGTH(@components) = 0 OR component IN UNNEST(@components))
 GROUP BY date, node_name
 ORDER BY is_file, node_name ASC`)
 		})
@@ -551,7 +551,7 @@ test_summaries AS (
 	WHERE
 		date IN UNNEST(@dates)
 		AND file_name IS NOT NULL
-		AND component IN UNNEST(@components)
+		AND (ARRAY_LENGTH(@components) = 0 OR component IN UNNEST(@components))
 		-- Apply the requested filter
 		AND REGEXP_CONTAINS(CONCAT(test_name, ' ', file_name, ' ', bucket, '/', builder, ' ', test_suite), @filter0)
 	GROUP BY file_name, date, test_id
@@ -572,7 +572,7 @@ test_summaries AS (
 		-- The child folders and files can't have a / after the parent's name
 		AND REGEXP_CONTAINS(SUBSTR(f.node_name, LENGTH(parent) + 2), "^[^/]*$")
 		AND DATE(f.date) IN UNNEST(@dates)
-		AND component IN UNNEST(@components)
+		AND (ARRAY_LENGTH(@components) = 0 OR component IN UNNEST(@components))
 	GROUP BY date, node_name
 ), sorted_day AS (
 	SELECT
