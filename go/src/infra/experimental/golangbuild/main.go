@@ -111,6 +111,8 @@
 //     from outside the repository to catch accidental reads outside of module
 //     boundaries despite the repository not having opted-in to this test
 //     behavior.
+//   - luci.best_effort_platform: set by LUCI on less-supported platforms.
+//     Affects which tools are downloaded from CIPD.
 package main
 
 import (
@@ -140,7 +142,7 @@ func run(ctx context.Context, args []string, st *build.State, inputs *golangbuil
 	}
 
 	// Install some tools we'll need, including a bootstrap toolchain.
-	toolsRoot, err := installTools(ctx, inputs)
+	toolsRoot, err := installTools(ctx, inputs, experiments)
 	if err != nil {
 		return err
 	}
