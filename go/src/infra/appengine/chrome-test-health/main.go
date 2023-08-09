@@ -37,6 +37,7 @@ import (
 
 const (
 	dataOwnersGroup = "mdb/chrome-browser-infra"
+	siteAccessGroup = "mdb/chrome-browser-infra"
 )
 
 var (

@@ -6,6 +6,7 @@ package testmetrics
 
 import (
 	"context"
+	"fmt"
 	"os"
 	"strconv"
 	"strings"
@@ -245,6 +246,7 @@ var (
 		"sql/update_daily_file_metrics.sql",
 		"sql/update_weekly_file_metrics.sql",
 		"sql/update_average_cores.sql",
+		"sql/update_components.sql",
 	}
 )
 
@@ -299,7 +301,10 @@ func (c *Client) Init() error {
 
 // Lists the available monorail components
 func (c *Client) ListComponents(ctx context.Context, req *api.ListComponentsRequest) (*api.ListComponentsResponse, error) {
-	query := "SELECT DISTINCT component FROM chrome-metadata.chrome.monorail_component_owners ORDER BY component"
+	query := fmt.Sprintf(
+		"SELECT DISTINCT component FROM %s.%s.components ORDER BY component",
+		c.ProjectId,
+		c.DataSet)
 	q := c.BqClient.Query(query)
 
 	job, err := q.Run(ctx)
