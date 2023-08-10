@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c69cd73_293957a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-08-10T03:07:13Z",
+      "side": 1,
+      "message": "I don\u0027t think so.\n\nit is actually executed to update fs, but without running actual commands...",
+      "parentUuid": "2b5d1a00_06ecfcde",
+      "revId": "5f6255127b1e82219f0bf9f68380d6cff8d8db7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d23fee84_7255baf2",
@@ -76,6 +94,54 @@
         "startChar": 24,
         "endLine": 120,
         "endChar": 61
+      },
+      "revId": "5f6255127b1e82219f0bf9f68380d6cff8d8db7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be87a315_f4aad654",
+        "filename": "go/src/infra/build/siso/build/stats.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-08-10T03:07:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ebba7dd_81a5b048",
+      "range": {
+        "startLine": 120,
+        "startChar": 24,
+        "endLine": 120,
+        "endChar": 61
+      },
+      "revId": "5f6255127b1e82219f0bf9f68380d6cff8d8db7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "463274ca_4a0f1e2d",
+        "filename": "go/src/infra/build/siso/build/stats.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-08-10T03:07:13Z",
+      "side": 1,
+      "message": "yeah, any good term to represent this?",
+      "parentUuid": "d23fee84_7255baf2",
+      "range": {
+        "startLine": 120,
+        "startChar": 1,
+        "endLine": 120,
+        "endChar": 8
       },
       "revId": "5f6255127b1e82219f0bf9f68380d6cff8d8db7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
