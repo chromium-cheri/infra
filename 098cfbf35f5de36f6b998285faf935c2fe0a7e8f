@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bfea61fb_84e3644e",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/App.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-08-10T21:35:14Z",
+      "side": 1,
+      "message": "Might be worth pulling into a series of if elses instead if trying to do it all in one line.\n```\nconst components \u003d [];\nif (params.has(URL_COMPONENT)) {\n  ...\n} else {\n  const local \u003d localStorage.getItem(URL_COMPONENT);\n  if (local !\u003d\u003d undefined \u0026\u0026 local !\u003d\u003d \u0027\u0027) {\n    ...\n  }\n}\n```\nAlso, you need to be careful, because `[].join(\u0027, \u0027) \u003d \u0027\u0027` but `\u0027\u0027.split(\u0027, \u0027) \u003d [\u0027\u0027]`\nProbably worth a test somewhere that `\u0027\u0027` evaluates to `[]`",
+      "parentUuid": "fb4aad3d_7f0b33fb",
+      "revId": "098cfbf35f5de36f6b998285faf935c2fe0a7e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d258674_d8369c8d",
         "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/navbar/NavBar.tsx",
         "patchSetId": 3
