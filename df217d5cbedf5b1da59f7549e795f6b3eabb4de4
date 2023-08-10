@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6463df98_7805342c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-08-10T22:35:32Z",
+      "side": 1,
+      "message": "SGTM % comment",
+      "revId": "df217d5cbedf5b1da59f7549e795f6b3eabb4de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5178ff38_da1d7378",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-08-10T22:35:32Z",
+      "side": 1,
+      "message": "Better to put this before declare `karteQuery`?",
+      "revId": "df217d5cbedf5b1da59f7549e795f6b3eabb4de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
