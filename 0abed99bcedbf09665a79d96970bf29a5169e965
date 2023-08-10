@@ -22,6 +22,30 @@
       },
       "revId": "0abed99bcedbf09665a79d96970bf29a5169e965",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4405f180_7adb2d6b",
+        "filename": "go/src/infra/experimental/golangbuild/tools.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-08-10T16:57:30Z",
+      "side": 0,
+      "message": "I keep waffling back and forth and I guess I\u0027ll stick with ${platform}. The main difference I\u0027ve noticed is that we say \"darwin\" and they say \"mac\". I semi-accidentally uploaded both to CIPD.",
+      "parentUuid": "ce7f39d6_d6e5d1d9",
+      "range": {
+        "startLine": 65,
+        "startChar": 20,
+        "endLine": 65,
+        "endChar": 31
+      },
+      "revId": "0abed99bcedbf09665a79d96970bf29a5169e965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
