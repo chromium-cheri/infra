@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b24a6cfe_d5ca8fa7",
+        "filename": "go/src/infra/cros/recovery/config_tries/labstation_deploy.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-08-10T18:54:48Z",
+      "side": 1,
+      "message": "Nit: The file mode being executable is a tad weird.",
+      "revId": "72a9b0ef3a1c73fb47a6efa2a7ae2ba61a9f9a7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
