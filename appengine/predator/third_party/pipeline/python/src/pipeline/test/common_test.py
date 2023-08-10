@@ -15,26 +15,39 @@
 # limitations under the License.
 
 """Tests for common Pipelines."""
+from __future__ import absolute_import
 
+from builtins import str
 import logging
+import os
 import sys
 import unittest
 
 # Fix up paths for running tests.
-sys.path.insert(0, '../src/')
+sys.path.insert(0, os.path.realpath(
+  os.path.join(os.path.dirname(__file__), "../../")))
 
 
 from pipeline import common
 from pipeline import pipeline
-import test_shared
-from appengine_pipeline.test import testutil
+from . import test_shared
 
+from google.appengine.ext import db
+from google.appengine.ext import testbed
 
 class CommonTest(test_shared.TaskRunningMixin, unittest.TestCase):
-
   def setUp(self):
-    testutil.setup_for_testing()
     super(CommonTest, self).setUp()
+    # First, create an instance of the Testbed class.
+    self.testbed = testbed.Testbed()
+    # Then activate the testbed, which prepares the service stubs for use.
+    self.testbed.activate()
+    # Next, declare which service stubs you want to use.
+    self.testbed.init_datastore_v3_stub()
+    self.testbed.init_taskqueue_stub()
+
+  def tearDown(self):
+    self.testbed.deactivate()
 
   def testReturn(self):
     self.assertEquals(
@@ -69,7 +82,7 @@ class CommonTest(test_shared.TaskRunningMixin, unittest.TestCase):
     try:
       self.run_pipeline(common.AbortIfTrue(True, message='Forced an abort'))
       self.fail('Should have raised')
-    except pipeline.Abort, e:
+    except pipeline.Abort as e:
       self.assertEquals('Forced an abort', str(e))
 
   def testAbortIfTrue_DoNotAbort(self):

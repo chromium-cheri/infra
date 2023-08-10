@@ -16,19 +16,25 @@
 
 """Shared code used by Pipeline API tests."""
 
-import StringIO
+from future import standard_library
+standard_library.install_aliases()
+from builtins import object
+import io
 import base64
-import cgi
 import datetime
 import calendar
 import logging
 import random
 import re
 import sys
+from urllib import parse
 import wsgiref.handlers
 
 from google.appengine.api import apiproxy_stub_map
 from google.appengine.ext import webapp
+
+import flask
+from flask.testing import FlaskClient
 
 import pipeline
 from pipeline import models
@@ -46,7 +52,7 @@ def get_tasks(queue_name='default'):
   """
   taskqueue_stub = apiproxy_stub_map.apiproxy.GetStub('taskqueue')
 
-  stub_globals = taskqueue_stub.GetTasks.func_globals
+  stub_globals = taskqueue_stub.GetTasks.__globals__
   old_format = stub_globals['_FormatEta']
   # Yes-- this is a vicious hack to have the task queue stub return the
   # ETA of tasks as datetime instances instead of text strings.
@@ -62,7 +68,7 @@ def get_tasks(queue_name='default'):
     for header, value in task['headers']:
       if (header == 'content-type' and
           value == 'application/x-www-form-urlencoded'):
-        task['params'] = cgi.parse_qs(base64.b64decode(task['body']))
+        task['params'] = parse.parse_qs(base64.b64decode(task['body']))
         break
     adjusted_task_list.append(task)
   return adjusted_task_list
@@ -81,7 +87,7 @@ def delete_tasks(task_list, queue_name='default'):
 def create_handler(handler_class, method, url, headers={}, input_body=''):
   """Creates a webapp.RequestHandler instance and request/response objects."""
   environ = {
-      'wsgi.input': StringIO.StringIO(input_body),
+      'wsgi.input': io.StringIO(input_body),
       'wsgi.errors': sys.stderr,
       'REQUEST_METHOD': method,
       'SCRIPT_NAME': '',
@@ -92,7 +98,7 @@ def create_handler(handler_class, method, url, headers={}, input_body=''):
   if method == 'GET':
     environ['PATH_INFO'], environ['QUERY_STRING'] = (
         (url.split('?', 1) + [''])[:2])
-  for name, value in headers.iteritems():
+  for name, value in headers.items():
     fixed_name = name.replace('-', '_').upper()
     environ['HTTP_' + fixed_name] = value
 
@@ -136,7 +142,7 @@ class TaskRunningMixin(object):
     headers = dict(task['headers'])
 
     environ = {
-        'wsgi.input': StringIO.StringIO(base64.b64decode(task['body'])),
+        'wsgi.input': str(base64.b64decode(task['body']), 'utf-8'),
         'wsgi.errors': sys.stderr,
         'REQUEST_METHOD': method,
         'SCRIPT_NAME': '',
@@ -153,7 +159,8 @@ class TaskRunningMixin(object):
       match_url = environ['PATH_INFO']
 
     logging.debug('Executing "%s %s" name="%s"', method, url, name)
-    for pattern, handler_class in pipeline.create_handlers_map():
+    app = flask.Flask(__name__)
+    for pattern, handler_class in pipeline.create_handlers_map(app):
       the_match = re.match('^%s$' % pattern, match_url)
       if the_match:
         break

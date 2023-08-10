@@ -3,7 +3,6 @@
 # found in the LICENSE file.
 
 import os
-
 import six
 import sys
 

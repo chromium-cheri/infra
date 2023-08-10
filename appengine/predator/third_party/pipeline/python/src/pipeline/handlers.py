@@ -18,11 +18,13 @@
 
 In a separate file from the core pipeline module to break circular dependencies.
 """
+from __future__ import absolute_import
 
 from google.appengine.ext import webapp
 from google.appengine.ext.webapp import util as webapp_util
 
-import pipeline
+from flask import Flask
+from . import pipeline
 
 
 _APP = webapp.WSGIApplication(pipeline.create_handlers_map(), debug=True)
