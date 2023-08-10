@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a985ff0_0376745b",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/components/dut/add_dut_cmd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-10T16:28:08Z",
+      "side": 1,
+      "message": "clean up imports",
+      "revId": "ce22d496a5cf8201f772dcff69788adee244a530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8641176f_ec890716",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/components/dut/add_dut_cmd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-10T16:28:08Z",
+      "side": 1,
+      "message": "lets store \"/config/recovery_versions/\" as a constant somewhere",
+      "revId": "ce22d496a5cf8201f772dcff69788adee244a530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a924b16d_cb915a3a",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/set_stable_version.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-10T16:28:08Z",
+      "side": 1,
+      "message": "clean imports please",
+      "revId": "ce22d496a5cf8201f772dcff69788adee244a530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40022cf5_776cb85f",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/set_stable_version.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-10T16:28:08Z",
+      "side": 1,
+      "message": "putting a Println here is a bit of a smell to me- its not where i would expect in the codebase. can we move it to somewhere in innerRun, ideally whenever we detect board/model inputs?",
+      "revId": "ce22d496a5cf8201f772dcff69788adee244a530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07fbef26_51b5b19d",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/set_stable_version.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-10T16:28:08Z",
+      "side": 1,
+      "message": "if only one input is set between board/model is set we should throw an error",
+      "revId": "ce22d496a5cf8201f772dcff69788adee244a530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c869575e_bc8b8f54",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/set_stable_version.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-10T16:28:08Z",
+      "side": 1,
+      "message": "if we expect SfP users to pass in board/model now, we can probably remove that and only update the local version when we get board/model inputs. would simplify this code",
+      "revId": "ce22d496a5cf8201f772dcff69788adee244a530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e5e5627_360b67a8",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/set_stable_version.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-10T16:28:08Z",
+      "side": 1,
+      "message": "when would this be the case? should we just throw an error here instead?",
+      "revId": "ce22d496a5cf8201f772dcff69788adee244a530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90085ea4_727c8e1d",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/set_stable_version.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-10T16:28:08Z",
+      "side": 1,
+      "message": "one issue is that if i only pass one of these, the `FindMostStableBuild` will overwrite the rest of my inputs. i feel like we should just expect all three inputs",
+      "revId": "ce22d496a5cf8201f772dcff69788adee244a530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "738ea623_ee44e5e6",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/set_stable_version.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-10T16:28:08Z",
+      "side": 1,
+      "message": "nit: use constant here",
+      "revId": "ce22d496a5cf8201f772dcff69788adee244a530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07d709ca_dbaadb74",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/set_stable_version_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-10T16:28:08Z",
+      "side": 1,
+      "message": "description is for a different test",
+      "revId": "ce22d496a5cf8201f772dcff69788adee244a530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9fe5d35_85fe8293",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/set_stable_version_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-10T16:28:08Z",
+      "side": 1,
+      "message": "just throwing out this article, it helped me write more complex tests: https://dave.cheney.net/2019/05/07/prefer-table-driven-tests",
+      "revId": "ce22d496a5cf8201f772dcff69788adee244a530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edf1ed08_3c92ee19",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/set_stable_version_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-10T16:28:08Z",
+      "side": 1,
+      "message": "we should be checking the output here. as is this test just asserts that when `GetMachineLSE` doesnt error, fetchMetadata doesnt error",
+      "revId": "ce22d496a5cf8201f772dcff69788adee244a530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
