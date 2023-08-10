@@ -22,6 +22,30 @@
       },
       "revId": "e2b07392e57bbf6dc972458563a6239cfd47130a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3a3d48d_22579c38",
+        "filename": "go/src/infra/cmd/crosfleet/internal/dut/dutcommon.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-08-10T22:49:51Z",
+      "side": 1,
+      "message": "ah... interesting. I feel it is still ok because we don\u0027t need all but just one bot. But yeah I totally missed the cursor part. Maybe I\u0027ll add a comment to make it more clear. \n\nWould like @jardloucks@google.com\u0027s input.\n\n```\n\tif len(bots) \u003d\u003d 0 {\n\t\treturn \"\", errors.Reason(fmt.Sprintf(\"Invalid host %s: no associated Swarming bots found\", hostname)).Err()\n\t}\n        return bots[0].BotId, nil\n```",
+      "parentUuid": "59959d16_0ce610b3",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 3
+      },
+      "revId": "e2b07392e57bbf6dc972458563a6239cfd47130a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
