@@ -145,6 +145,30 @@
       },
       "revId": "5f6255127b1e82219f0bf9f68380d6cff8d8db7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10de968d_59d07032",
+        "filename": "go/src/infra/build/siso/build/stats.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-08-10T03:11:20Z",
+      "side": 1,
+      "message": "Why not including it in `Done`? (or expanding the meaning of `Skipped`)",
+      "parentUuid": "463274ca_4a0f1e2d",
+      "range": {
+        "startLine": 120,
+        "startChar": 1,
+        "endLine": 120,
+        "endChar": 8
+      },
+      "revId": "5f6255127b1e82219f0bf9f68380d6cff8d8db7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
