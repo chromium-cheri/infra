@@ -321,6 +321,7 @@ export const ISSUE_WIZARD_QUESTIONS: IssueCategory[] = [
           "Blink>USB",
           "Blink>Vibration",
           "Blink>ViewSource",
+          "Blink>WebAuthentication",
           "Blink>WebAudio",
           "Blink>WebComponents",
           "Blink>WebCrypto",
