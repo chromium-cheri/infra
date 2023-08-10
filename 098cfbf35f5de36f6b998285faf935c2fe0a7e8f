@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eff433f4_dbc9db63",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/App.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-08-10T22:11:51Z",
+      "side": 1,
+      "message": "Done, Adding a comment addressing that the `\u0027\u0027.split(\u0027,\u0027) \u003d [\u0027\u0027]`",
+      "parentUuid": "bfea61fb_84e3644e",
+      "revId": "098cfbf35f5de36f6b998285faf935c2fe0a7e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d258674_d8369c8d",
@@ -66,6 +84,24 @@
       "writtenOn": "2023-08-10T18:54:00Z",
       "side": 1,
       "message": "`maxWidth` not `width`",
+      "revId": "098cfbf35f5de36f6b998285faf935c2fe0a7e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bb24069_1195aebd",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/navbar/NavBar.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-08-10T22:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d258674_d8369c8d",
       "revId": "098cfbf35f5de36f6b998285faf935c2fe0a7e8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
