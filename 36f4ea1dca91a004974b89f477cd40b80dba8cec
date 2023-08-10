@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf493a2d_d871da5b",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-08-10T08:51:32Z",
+      "side": 1,
+      "message": "Where are these parameters come from?",
+      "range": {
+        "startLine": 259,
+        "startChar": 0,
+        "endLine": 260,
+        "endChar": 26
+      },
+      "revId": "36f4ea1dca91a004974b89f477cd40b80dba8cec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4a3c0ce_1e281e65",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-08-10T08:51:32Z",
+      "side": 1,
+      "message": "check error?",
+      "revId": "36f4ea1dca91a004974b89f477cd40b80dba8cec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1d20776_b992d674",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-08-10T08:51:32Z",
+      "side": 1,
+      "message": "check error?",
+      "range": {
+        "startLine": 113,
+        "startChar": 2,
+        "endLine": 113,
+        "endChar": 4
+      },
+      "revId": "36f4ea1dca91a004974b89f477cd40b80dba8cec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e1bd379_4cf8214a",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-08-10T08:51:32Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "36f4ea1dca91a004974b89f477cd40b80dba8cec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
