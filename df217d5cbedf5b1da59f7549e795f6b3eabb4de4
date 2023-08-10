@@ -33,6 +33,24 @@
       "message": "Better to put this before declare `karteQuery`?",
       "revId": "df217d5cbedf5b1da59f7549e795f6b3eabb4de4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1b7c298_cc849b9b",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-10T23:34:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5178ff38_da1d7378",
+      "revId": "df217d5cbedf5b1da59f7549e795f6b3eabb4de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
