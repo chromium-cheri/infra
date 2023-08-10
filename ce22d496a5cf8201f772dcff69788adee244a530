@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87693bde_2b52e2d4",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/components/dut/add_dut_cmd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-08-10T20:16:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8641176f_ec890716",
+      "revId": "ce22d496a5cf8201f772dcff69788adee244a530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a924b16d_cb915a3a",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9be0a379_def9db4e",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/set_stable_version.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-08-10T20:16:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a924b16d_cb915a3a",
+      "revId": "ce22d496a5cf8201f772dcff69788adee244a530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40022cf5_776cb85f",
@@ -65,6 +101,24 @@
       "writtenOn": "2023-08-10T16:28:08Z",
       "side": 1,
       "message": "putting a Println here is a bit of a smell to me- its not where i would expect in the codebase. can we move it to somewhere in innerRun, ideally whenever we detect board/model inputs?",
+      "revId": "ce22d496a5cf8201f772dcff69788adee244a530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40ea6ea1_3dc1455f",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/set_stable_version.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-08-10T20:16:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40022cf5_776cb85f",
       "revId": "ce22d496a5cf8201f772dcff69788adee244a530",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +157,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20c44020_3c0d1b00",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/set_stable_version.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-08-10T20:16:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c869575e_bc8b8f54",
+      "revId": "ce22d496a5cf8201f772dcff69788adee244a530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e5e5627_360b67a8",
@@ -116,6 +188,24 @@
       "writtenOn": "2023-08-10T16:28:08Z",
       "side": 1,
       "message": "when would this be the case? should we just throw an error here instead?",
+      "revId": "ce22d496a5cf8201f772dcff69788adee244a530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bddfd4e8_c0029c8c",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/set_stable_version.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-08-10T20:16:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e5e5627_360b67a8",
       "revId": "ce22d496a5cf8201f772dcff69788adee244a530",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -137,6 +227,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2989ecc0_45ffb54a",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/set_stable_version.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-08-10T20:16:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90085ea4_727c8e1d",
+      "revId": "ce22d496a5cf8201f772dcff69788adee244a530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "738ea623_ee44e5e6",
@@ -154,6 +262,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab5d111c_af2168b8",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/set_stable_version.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-08-10T20:16:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "738ea623_ee44e5e6",
+      "revId": "ce22d496a5cf8201f772dcff69788adee244a530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07d709ca_dbaadb74",
@@ -167,6 +293,24 @@
       "writtenOn": "2023-08-10T16:28:08Z",
       "side": 1,
       "message": "description is for a different test",
+      "revId": "ce22d496a5cf8201f772dcff69788adee244a530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cbdc4ce_52b9e096",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/set_stable_version_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-08-10T20:16:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07d709ca_dbaadb74",
       "revId": "ce22d496a5cf8201f772dcff69788adee244a530",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
