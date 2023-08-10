@@ -434,6 +434,10 @@ func isItTimeToRunBadBlocks(ctx context.Context, metric metrics.Metrics, hostnam
 		ActionKind: metricsKind,
 		Limit:      1,
 	}
+	if metric == nil {
+		log.Debugf(ctx, "Is It Time To Run Badblocks: metrics not provided. Allowed to run!")
+		return nil
+	}
 	queryRes, err := metric.Search(ctx, karteQuery)
 	if err != nil {
 		return errors.Annotate(err, "is it time to run badblocks").Err()
