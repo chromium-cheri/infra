@@ -19,7 +19,7 @@ const App = () => {
   const params = new URLSearchParams(window.location.search);
   const components = params.has(URL_COMPONENT) ?
     params.getAll(URL_COMPONENT) :
-    localStorage.getItem(URL_COMPONENT)?.split(',') || ['Blink'];
+    (localStorage.getItem(URL_COMPONENT) || '').split(',');
 
   return (
     <div className="App">
