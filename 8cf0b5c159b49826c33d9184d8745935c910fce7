@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06864e9d_bbfdb907",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/testmetrics/integration_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-08-10T23:55:04Z",
+      "side": 1,
+      "message": "Move as much utility functions as makes sense into a separate file so that you can have a fairly clean test. The utility functions should have the `//go:build integration` so that they aren\u0027t built as part of the main app",
+      "revId": "8cf0b5c159b49826c33d9184d8745935c910fce7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2281a65_7685ce0b",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/testmetrics/integration_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-08-10T23:55:04Z",
+      "side": 1,
+      "message": "typo",
+      "revId": "8cf0b5c159b49826c33d9184d8745935c910fce7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54f0e450_eb42dd93",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/testmetrics/integration_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-08-10T23:55:04Z",
+      "side": 1,
+      "message": "Colocate the data setup with the actual assertions. It should be clear what data each test case is testing. You can accomplish this via:\n1) Using date partitions to isolate each test case\n2) Deleting the table data between test cases (which means you can\u0027t run this test in parallel mode)",
+      "revId": "8cf0b5c159b49826c33d9184d8745935c910fce7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
