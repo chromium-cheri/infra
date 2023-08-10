@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c910f874_3e9f4482",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-08-10T08:12:56Z",
+      "side": 1,
+      "message": "better to use\nhttps://pkg.go.dev/golang.org/x/sync/errgroup#WithContext\n?",
+      "revId": "1c7ffc593fc5489b5d3a23f9df4c21fb19688344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02a99f0a_6a176c3d",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-08-10T08:12:56Z",
+      "side": 1,
+      "message": "Could you elaborete this more?",
+      "range": {
+        "startLine": 278,
+        "startChar": 13,
+        "endLine": 278,
+        "endChar": 23
+      },
+      "revId": "1c7ffc593fc5489b5d3a23f9df4c21fb19688344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f24c890c_301f0123",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-08-10T08:12:56Z",
+      "side": 1,
+      "message": "Check err?",
+      "range": {
+        "startLine": 314,
+        "startChar": 4,
+        "endLine": 314,
+        "endChar": 9
+      },
+      "revId": "1c7ffc593fc5489b5d3a23f9df4c21fb19688344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6d5bc14_71065ed0",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-08-10T08:12:56Z",
+      "side": 1,
+      "message": "Could you write comment about this function?",
+      "revId": "1c7ffc593fc5489b5d3a23f9df4c21fb19688344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
