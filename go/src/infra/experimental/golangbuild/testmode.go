@@ -448,6 +448,22 @@ func compileOptOut(project string, p Port, modulePath string) bool {
 		optOut                           = true
 		performCompileOnlyTestingAsUsual = false // Long name so that it stands out. It's the rare case here.
 	)
+
+	// Port-specific cases.
+	switch p {
+	case Port{"openbsd", "mips64"}:
+		// The openbsd/mips64 port is marked broken at tip as of 2023-08-10.
+		//
+		// It's not marked as broken in cmd/dist on release-branch.go1.20,
+		// but it still fails to compile a number of golang.org/x repos.
+		// Opt out of compile-only test coverage for it since negative signal is
+		// not actionable until known issues with the port at tip are resolved.
+		//
+		// TODO(go.dev/issue/61546, go.dev/issue/58110): If the port gets fixed, stop opting out.
+		return optOut
+	}
+
+	// Project-specific cases.
 	switch project {
 	case "benchmarks":
 		if p.GOOS == "plan9" {
@@ -529,6 +545,7 @@ func compileOptOut(project string, p Port, modulePath string) bool {
 			return optOut
 		}
 	}
+
 	// The default policy decision is not to opt out.
 	return performCompileOnlyTestingAsUsual
 }
