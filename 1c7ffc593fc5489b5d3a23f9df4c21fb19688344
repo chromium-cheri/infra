@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7295b20_19a49f16",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-08-10T08:39:53Z",
+      "side": 1,
+      "message": "unnecessary because only one goroutine used with the group?",
+      "parentUuid": "c910f874_3e9f4482",
+      "revId": "1c7ffc593fc5489b5d3a23f9df4c21fb19688344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02a99f0a_6a176c3d",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-08-10T08:12:56Z",
       "side": 1,
       "message": "Could you elaborete this more?",
+      "range": {
+        "startLine": 278,
+        "startChar": 13,
+        "endLine": 278,
+        "endChar": 23
+      },
+      "revId": "1c7ffc593fc5489b5d3a23f9df4c21fb19688344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b99a7799_aadeb5ce",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-08-10T08:39:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02a99f0a_6a176c3d",
       "range": {
         "startLine": 278,
         "startChar": 13,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bdfc9d2_c1429c65",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-08-10T08:39:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f24c890c_301f0123",
+      "range": {
+        "startLine": 314,
+        "startChar": 4,
+        "endLine": 314,
+        "endChar": 9
+      },
+      "revId": "1c7ffc593fc5489b5d3a23f9df4c21fb19688344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6d5bc14_71065ed0",
@@ -77,6 +143,24 @@
       "writtenOn": "2023-08-10T08:12:56Z",
       "side": 1,
       "message": "Could you write comment about this function?",
+      "revId": "1c7ffc593fc5489b5d3a23f9df4c21fb19688344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f9c32ab_85702b41",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-08-10T08:39:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6d5bc14_71065ed0",
       "revId": "1c7ffc593fc5489b5d3a23f9df4c21fb19688344",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
