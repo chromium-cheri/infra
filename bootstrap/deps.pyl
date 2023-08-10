@@ -81,6 +81,11 @@
     'repo': 'infra/testing/expect_tests',
     'rev': 'c3766acb62c87bf616b40922f5e3c4857533c37f',
   },
+  'future': {
+    'version': '0.17.1',
+    'build': '0',
+    'gs': '7abd068d09c637f4fa5fb2df3d90cc9607523aee.tar.gz',
+  },
   # Uploaded by running "./ingest_pypi_wheels.py Flask 1.1.2"
   "Flask": {
     "build": "0",
