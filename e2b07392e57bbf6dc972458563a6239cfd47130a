@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59959d16_0ce610b3",
+        "filename": "go/src/infra/cmd/crosfleet/internal/dut/dutcommon.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-08-10T22:19:44Z",
+      "side": 1,
+      "message": "I\u0027m not sure that this will fetch all of the `Bots` for these dimensions. Each `ListBot` request returns a `BotInfoResponse` object with a cursor to use to request more items. \n\nSee https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/client/cmd/swarming/swarmingimpl/common.go;l\u003d239-254",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 3
+      },
+      "revId": "e2b07392e57bbf6dc972458563a6239cfd47130a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
