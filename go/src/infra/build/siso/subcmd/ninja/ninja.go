@@ -885,7 +885,7 @@ func doBuild(ctx context.Context, graph *ninjabuild.Graph, bopts build.Options, 
 		if ui.IsTerminal() {
 			msgPrefix = ui.SGR(ui.Green, msgPrefix)
 		}
-		fmt.Fprintf(os.Stderr, "%s: %d steps in %s\n", msgPrefix, stats.Done, ui.FormatDuration(time.Since(started)))
+		fmt.Fprintf(os.Stderr, "%s: %d steps in %s\n", msgPrefix, stats.Done-stats.Skipped, ui.FormatDuration(time.Since(started)))
 
 	}
 	if bopts.REAPIClient == nil {
