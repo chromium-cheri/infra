@@ -169,6 +169,30 @@
       },
       "revId": "5f6255127b1e82219f0bf9f68380d6cff8d8db7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cf9c07c_d6077ae8",
+        "filename": "go/src/infra/build/siso/build/stats.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-08-10T03:13:47Z",
+      "side": 1,
+      "message": "it is included in Done.\nDone is count of processed steps, including skipped even if skipped did nothing.\n\nHandled does something to modify file state.\n\ninternal?\nbuiltin?\nnoexec ?",
+      "parentUuid": "463274ca_4a0f1e2d",
+      "range": {
+        "startLine": 120,
+        "startChar": 1,
+        "endLine": 120,
+        "endChar": 8
+      },
+      "revId": "5f6255127b1e82219f0bf9f68380d6cff8d8db7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
