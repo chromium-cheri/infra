@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e24b7bad_74879346",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-08-10T20:22:41Z",
+      "side": 1,
+      "message": "No, it was just convenient to since I do want a step to show up.\nIf no command, I need to add a new cmdStepRun-like helper.\nFigured running \"echo\" in the grand scheme of things isn\u0027t a big deal, but of course can still drop it if worthwhile. WDYT?",
+      "parentUuid": "5cfce8ab_daa01bda",
+      "revId": "bad7b9194609f18eee4a6b0a9cc03beeca231dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "35eac99b_68653caf",
         "filename": "go/src/infra/experimental/golangbuild/testmode.go",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2023-08-10T20:16:04Z",
       "side": 1,
       "message": "Probably not worth changing, but when this function returns false, it\u0027s a double negative: do not opt out of testing. I think it\u0027d be slightly less confusing to have it be shouldCompileTest or something.",
+      "revId": "bad7b9194609f18eee4a6b0a9cc03beeca231dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2182d93a_20481211",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-08-10T20:22:41Z",
+      "side": 1,
+      "message": "Yeah, I considered that, as well as returning something like (reason string, skip bool), or giving it named bools so it can say \u0027return optOut\u0027, but didn\u0027t go that far yet.\n\nFor now I want to lean in the direction of making this something we delete, so I\u0027ll keep it the less pleasant \"opt-out\" as opposed to \"should\". Once we think more about unifying policies, can come back and get rid of the double negative.",
+      "parentUuid": "35eac99b_68653caf",
       "revId": "bad7b9194609f18eee4a6b0a9cc03beeca231dd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
