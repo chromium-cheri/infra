@@ -2,11 +2,14 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from future import standard_library
+
+standard_library.install_aliases()
 import json
-import StringIO
+import io
 from testing_utils import testing
 import textwrap
-import urllib2
+import urllib.request, urllib.error, urllib.parse
 
 from libs.gitiles import commit_util
 

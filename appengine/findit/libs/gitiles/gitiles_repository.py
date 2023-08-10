@@ -2,11 +2,15 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from future import standard_library
+
+standard_library.install_aliases()
+from builtins import str
 import base64
 from datetime import datetime
 import json
 import re
-import urllib
+import urllib.request, urllib.parse, urllib.error
 
 from google.appengine.api import app_identity
 
@@ -239,7 +243,7 @@ class GitilesRepository(GitRepository):
 
   def GetSourceAndStatus(self, path, revision):
     """Like GetSource(), but also returns status code of the response."""
-    url = '%s/+/%s/%s' % (self.repo_url, urllib.quote(revision), path)
+    url = '%s/+/%s/%s' % (self.repo_url, urllib.parse.quote(revision), path)
     return self._SendRequestForTextResponse(url)
 
   def GetChangeLogs(self, start_revision, end_revision, **kwargs):
@@ -265,7 +269,7 @@ class GitilesRepository(GitRepository):
           'n': '1000',  # Default value, could be replaced if n is in kwargs.
           'name-status': '1'
       }
-      for k, v in kwargs.iteritems():
+      for k, v in kwargs.items():
         params[k] = v
 
       data = self._SendRequestForJsonResponse(url, params=params)

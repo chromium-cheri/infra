@@ -2,8 +2,12 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from future import standard_library
+
+standard_library.install_aliases()
+from builtins import object
 import time
-import urllib
+import urllib.request, urllib.parse, urllib.error
 
 from libs.http.interceptor import LoggingInterceptor
 
@@ -77,7 +81,7 @@ class RetryHttpClient(object):
              retry_backoff=1.5,
              headers=None):
     if params and method == 'GET':
-      url = '%s?%s' % (url, urllib.urlencode(params))
+      url = '%s?%s' % (url, urllib.parse.urlencode(params))
 
     if self.interceptor:
       request = {'url': url, 'headers': headers or {}}

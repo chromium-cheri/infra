@@ -4,6 +4,9 @@
 """This module is the base class for test results."""
 
 
+from builtins import object
+
+
 class BaseTestResults(object):
 
   def __init__(self, test_results_json, partial_result=False):

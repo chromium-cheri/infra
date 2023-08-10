@@ -33,6 +33,7 @@
       d2.Download('path')  # Returned the cached downloaded data.
 """
 
+from builtins import object
 import functools
 import hashlib
 import logging

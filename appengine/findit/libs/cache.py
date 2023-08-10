@@ -3,6 +3,9 @@
 # found in the LICENSE file.
 
 
+from builtins import object
+
+
 class Cache(object):
   """An interface to cache and retrieve data.
 

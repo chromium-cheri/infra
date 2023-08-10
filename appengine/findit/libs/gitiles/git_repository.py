@@ -4,6 +4,9 @@
 
 
 # pylint: disable=E0711, W0613, R0201
+from builtins import object
+
+
 class GitRepository(object):  # pragma: no cover
   """An interface for access to a Git repository."""
 

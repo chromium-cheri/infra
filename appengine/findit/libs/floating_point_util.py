@@ -2,6 +2,9 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 """Utility functions for processing floating point operations."""
+from __future__ import division
+
+from past.utils import old_div
 
 ABSOLUTE_TOLERANCE = 0.000001
 
@@ -29,7 +32,7 @@ def AlmostEquals(float_a, float_b, tolerance=ABSOLUTE_TOLERANCE):
     return abs(float_a - float_b) <= tolerance
 
   percentage_same = (
-      min(abs(float_a), abs(float_b)) / max(abs(float_a), abs(float_b)))
+      old_div(min(abs(float_a), abs(float_b)), max(abs(float_a), abs(float_b))))
 
   import numpy  # workaround to run locally.
 

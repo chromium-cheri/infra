@@ -3,6 +3,9 @@
 # found in the LICENSE file.
 
 
+from builtins import object
+
+
 class ChangeType(object):
   ADD = 'add'
   DELETE = 'delete'

@@ -3,6 +3,9 @@
 # found in the LICENSE file.
 
 
+from builtins import object
+
+
 class Function(object):
   """Base class for mathematical functions.
 

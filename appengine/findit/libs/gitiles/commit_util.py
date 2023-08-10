@@ -2,8 +2,11 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from future import standard_library
+
+standard_library.install_aliases()
 import re
-import urlparse
+import urllib.parse
 
 RIETVELD_CODE_REVIEW_URL_PATTERN = re.compile(
     '^(?:Review URL|Review-Url): (?P<url>.*/(?P<change_id>\d+)).*$',
@@ -79,12 +82,12 @@ def ExtractChangeInfo(message, ref):
       match = RIETVELD_CODE_REVIEW_URL_PATTERN.match(line)
       if match:
         change_info['code_review_url'] = match.group('url')
-        change_info['host'] = urlparse.urlparse(match.group('url')).netloc
+        change_info['host'] = urllib.parse.urlparse(match.group('url')).netloc
         change_info['change_id'] = match.group('change_id')
       else:
         match = GERRIT_REVIEW_URL_PATTERN.match(line)
         if match:
-          change_info['host'] = urlparse.urlparse(match.group('url')).netloc
+          change_info['host'] = urllib.parse.urlparse(match.group('url')).netloc
 
     if not change_info['change_id']:
       match = GERRIT_CHANGE_ID_PATTERN.match(line)
