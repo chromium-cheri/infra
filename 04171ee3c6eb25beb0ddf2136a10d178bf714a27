@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a480e86_03ecfa72",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-10T20:33:32Z",
+      "side": 1,
+      "message": "please use `AsDuration` to get duration values to avoid following convertions.",
+      "range": {
+        "startLine": 740,
+        "startChar": 28,
+        "endLine": 740,
+        "endChar": 33
+      },
+      "revId": "04171ee3c6eb25beb0ddf2136a10d178bf714a27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd64a340_cf4c15f9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-10T20:33:32Z",
+      "side": 1,
+      "message": "please create servod once and reuse it always.",
+      "range": {
+        "startLine": 749,
+        "startChar": 11,
+        "endLine": 749,
+        "endChar": 27
+      },
+      "revId": "04171ee3c6eb25beb0ddf2136a10d178bf714a27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
