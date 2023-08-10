@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78a8d276_fb7ba6f6",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/components/dut/add_dut_cmd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-08-10T20:18:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a985ff0_0376745b",
+      "revId": "ce22d496a5cf8201f772dcff69788adee244a530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8641176f_ec890716",
@@ -136,6 +154,24 @@
       "writtenOn": "2023-08-10T16:28:08Z",
       "side": 1,
       "message": "if only one input is set between board/model is set we should throw an error",
+      "revId": "ce22d496a5cf8201f772dcff69788adee244a530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59295843_1c39925c",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/set_stable_version.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-08-10T20:18:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07fbef26_51b5b19d",
       "revId": "ce22d496a5cf8201f772dcff69788adee244a530",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -345,6 +381,24 @@
       "writtenOn": "2023-08-10T16:28:08Z",
       "side": 1,
       "message": "we should be checking the output here. as is this test just asserts that when `GetMachineLSE` doesnt error, fetchMetadata doesnt error",
+      "revId": "ce22d496a5cf8201f772dcff69788adee244a530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0af49491_3946b89e",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/set_stable_version_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-08-10T20:18:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edf1ed08_3c92ee19",
       "revId": "ce22d496a5cf8201f772dcff69788adee244a530",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
