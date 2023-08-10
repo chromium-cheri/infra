@@ -16,6 +16,24 @@
       "message": "Nit: The file mode being executable is a tad weird.",
       "revId": "72a9b0ef3a1c73fb47a6efa2a7ae2ba61a9f9a7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daa14ec3_a26d5c2a",
+        "filename": "go/src/infra/cros/recovery/config_tries/labstation_deploy.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-10T19:56:24Z",
+      "side": 1,
+      "message": "not required. i will try to remove that in future cls.",
+      "parentUuid": "b24a6cfe_d5ca8fa7",
+      "revId": "72a9b0ef3a1c73fb47a6efa2a7ae2ba61a9f9a7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
