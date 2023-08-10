@@ -63,6 +63,30 @@
       },
       "revId": "7ebd3ecc22d3fea9bc1c0a550af0d973fce083fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1b9eb9a_d386f151",
+        "filename": "go/src/infra/tools/led/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-08-10T17:22:18Z",
+      "side": 1,
+      "message": "Oh right! Ashish mentioned that on Tuesday.",
+      "parentUuid": "fe405493_383f17ad",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 29
+      },
+      "revId": "7ebd3ecc22d3fea9bc1c0a550af0d973fce083fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
