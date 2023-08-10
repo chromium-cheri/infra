@@ -87,6 +87,24 @@
       "parentUuid": "35eac99b_68653caf",
       "revId": "bad7b9194609f18eee4a6b0a9cc03beeca231dd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5559a19b_60cde4d8",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-08-10T20:31:42Z",
+      "side": 1,
+      "message": "Made it slightly better inside the policy func itself.",
+      "parentUuid": "2182d93a_20481211",
+      "revId": "bad7b9194609f18eee4a6b0a9cc03beeca231dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
