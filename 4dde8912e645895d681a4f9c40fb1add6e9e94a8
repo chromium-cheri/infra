@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "271e2664_28a38953",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-08-10T04:21:35Z",
+      "side": 1,
+      "message": "Ah, this is nice. But I guess this is useful when Siso runs multiple builds in the same BB job.",
+      "range": {
+        "startLine": 720,
+        "startChar": 169,
+        "endLine": 720,
+        "endChar": 194
+      },
+      "revId": "4dde8912e645895d681a4f9c40fb1add6e9e94a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
