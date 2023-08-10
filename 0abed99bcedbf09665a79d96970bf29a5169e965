@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce7f39d6_d6e5d1d9",
+        "filename": "go/src/infra/experimental/golangbuild/tools.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-08-10T16:49:03Z",
+      "side": 0,
+      "message": "What\u0027s the difference between ${platform} and using hostGOOS-hostGOARCH directly as the new code does?",
+      "range": {
+        "startLine": 65,
+        "startChar": 20,
+        "endLine": 65,
+        "endChar": 31
+      },
+      "revId": "0abed99bcedbf09665a79d96970bf29a5169e965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
