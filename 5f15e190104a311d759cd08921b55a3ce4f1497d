@@ -16,6 +16,24 @@
       "message": "better to put duration first?",
       "revId": "5f15e190104a311d759cd08921b55a3ce4f1497d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae37bf12_04ed6853",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-08-10T01:06:17Z",
+      "side": 1,
+      "message": "That would be consistent and what Bruce suggested in http://b/294443556",
+      "parentUuid": "9e4690ab_93effcb7",
+      "revId": "5f15e190104a311d759cd08921b55a3ce4f1497d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
