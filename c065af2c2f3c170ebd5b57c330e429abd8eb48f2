@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cac9668_513ffa07",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/App.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-08-10T17:02:48Z",
+      "side": 1,
+      "message": "Needed to do this because when `localstorage \u003d \u0027\u0027` we would be getting back an empty component.",
+      "revId": "c065af2c2f3c170ebd5b57c330e429abd8eb48f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
