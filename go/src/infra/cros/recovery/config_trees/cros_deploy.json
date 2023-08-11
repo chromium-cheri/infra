@@ -15592,6 +15592,17 @@
                       "exec_name": "cros_ssh",
                       "timeout": "2m30s",
                       "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                      "docs": [
+                        "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                      ],
+                      "exec_name": "dut_remove_repair_requests",
+                      "exec_args": [
+                        "requests:PROVISION,REIMAGE_BY_USBKEY"
+                      ],
+                      "run_control": "ALWAYS_RUN"
                     }
                   ],
                   "exec_name": "sample_pass",
@@ -18902,6 +18913,17 @@
                       "exec_name": "cros_ssh",
                       "timeout": "2m30s",
                       "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                      "docs": [
+                        "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                      ],
+                      "exec_name": "dut_remove_repair_requests",
+                      "exec_args": [
+                        "requests:PROVISION,REIMAGE_BY_USBKEY"
+                      ],
+                      "run_control": "ALWAYS_RUN"
                     }
                   ],
                   "exec_name": "sample_pass",
@@ -20975,6 +20997,17 @@
                       ],
                       "exec_name": "cros_ssh",
                       "timeout": "2m30s",
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                      "docs": [
+                        "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                      ],
+                      "exec_name": "dut_remove_repair_requests",
+                      "exec_args": [
+                        "requests:PROVISION,REIMAGE_BY_USBKEY"
+                      ],
                       "run_control": "ALWAYS_RUN"
                     }
                   ],
@@ -23637,6 +23670,17 @@
                       ],
                       "exec_name": "cros_ssh",
                       "timeout": "2m30s",
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                      "docs": [
+                        "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                      ],
+                      "exec_name": "dut_remove_repair_requests",
+                      "exec_args": [
+                        "requests:PROVISION,REIMAGE_BY_USBKEY"
+                      ],
                       "run_control": "ALWAYS_RUN"
                     }
                   ],
@@ -27414,6 +27458,17 @@
                           "exec_name": "cros_ssh",
                           "timeout": "2m30s",
                           "run_control": "ALWAYS_RUN"
+                        },
+                        {
+                          "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                          "docs": [
+                            "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                          ],
+                          "exec_name": "dut_remove_repair_requests",
+                          "exec_args": [
+                            "requests:PROVISION,REIMAGE_BY_USBKEY"
+                          ],
+                          "run_control": "ALWAYS_RUN"
                         }
                       ],
                       "exec_name": "sample_pass",
@@ -28431,6 +28486,748 @@
                         "ro_badblocks_timeout:3600"
                       ],
                       "timeout": "2h13m20s",
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Wait to be SSHable (normal boot)",
+                      "docs": [
+                        "Try to wait device to be sshable after the device being rebooted.",
+                        "Waiting time 150 seconds."
+                      ],
+                      "exec_name": "cros_ssh",
+                      "timeout": "2m30s",
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                      "docs": [
+                        "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                      ],
+                      "exec_name": "dut_remove_repair_requests",
+                      "exec_args": [
+                        "requests:PROVISION,REIMAGE_BY_USBKEY"
+                      ],
+                      "run_control": "ALWAYS_RUN"
+                    }
+                  ],
+                  "exec_name": "sample_pass",
+                  "run_control": "ALWAYS_RUN"
+                },
+                {
+                  "name": "Install OS in recovery mode by booting from servo USB-drive (Flex)",
+                  "docs": [
+                    "The action design only for Flex devices.",
+                    "This action installs the test image on DUT utilizing the features of servo.",
+                    "When DUT sees USB-key it will always try to boot from it."
+                  ],
+                  "conditions": [
+                    {
+                      "name": "Is Flex device",
+                      "docs": [
+                        "Check that DUT is a Flex board"
+                      ],
+                      "exec_name": "dut_check_board",
+                      "exec_args": [
+                        "string_values:aurora,reven",
+                        "invert_result:false"
+                      ],
+                      "run_control": "RERUN_AFTER_RECOVERY"
+                    },
+                    {
+                      "name": "Is servod running",
+                      "docs": [
+                        "Verify that servo host specified in setup and servod is running."
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Setup has servo info",
+                          "exec_name": "dut_servo_host_present",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        },
+                        {
+                          "name": "Verify servod is responsive",
+                          "conditions": [
+                            {
+                              "name": "Setup has servo info",
+                              "exec_name": "dut_servo_host_present",
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            }
+                          ],
+                          "exec_name": "servod_echo",
+                          "exec_args": [
+                            "ssh_check:false"
+                          ],
+                          "timeout": "10s",
+                          "run_control": "ALWAYS_RUN"
+                        }
+                      ],
+                      "exec_name": "sample_pass",
+                      "run_control": "RERUN_AFTER_RECOVERY"
+                    },
+                    {
+                      "name": "Is servo USB key detected",
+                      "docs": [
+                        "The action used as codiion.",
+                        "The action verify that USB-key is detected and readable."
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Is servod running",
+                          "docs": [
+                            "Verify that servo host specified in setup and servod is running."
+                          ],
+                          "dependencies": [
+                            {
+                              "name": "Setup has servo info",
+                              "exec_name": "dut_servo_host_present",
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            },
+                            {
+                              "name": "Verify servod is responsive",
+                              "conditions": [
+                                {
+                                  "name": "Setup has servo info",
+                                  "exec_name": "dut_servo_host_present",
+                                  "run_control": "RERUN_AFTER_RECOVERY"
+                                }
+                              ],
+                              "exec_name": "servod_echo",
+                              "exec_args": [
+                                "ssh_check:false"
+                              ],
+                              "timeout": "10s",
+                              "run_control": "ALWAYS_RUN"
+                            }
+                          ],
+                          "exec_name": "sample_pass",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "exec_name": "servo_usbkey_is_detected",
+                      "exec_args": [
+                        "file_check:true"
+                      ],
+                      "run_control": "RERUN_AFTER_RECOVERY"
+                    }
+                  ],
+                  "dependencies": [
+                    {
+                      "name": "Servo USB-Key needs to be reflashed",
+                      "docs": [
+                        "Check if it is time to download image to servo usbkey.",
+                        "If so, then download the stable image to usbkey."
+                      ],
+                      "conditions": [
+                        {
+                          "name": "It is time to update USB-drive image",
+                          "docs": [
+                            "Check if it is time to force download image to usbkey",
+                            "from the number of failed recoveries since last successful PARIS repair task."
+                          ],
+                          "exec_name": "cros_is_time_to_force_download_image_to_usbkey",
+                          "exec_args": [
+                            "task_name:recovery",
+                            "repair_failed_count:1",
+                            "repair_failed_interval:10"
+                          ],
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Download stable image to USB-key",
+                          "docs": [
+                            "Download lab stable image on servo USB-key",
+                            "Download the image can take longer if labstation download parallel a few images.",
+                            "This step is allowed to complete successfully even if some",
+                            " errors happen during download because the image can already",
+                            " be present on the USB-drive."
+                          ],
+                          "dependencies": [
+                            {
+                              "name": "Setup has servo info",
+                              "exec_name": "dut_servo_host_present",
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            },
+                            {
+                              "name": "Is servo USB key detected",
+                              "docs": [
+                                "The action used as codiion.",
+                                "The action verify that USB-key is detected and readable."
+                              ],
+                              "dependencies": [
+                                {
+                                  "name": "Is servod running",
+                                  "docs": [
+                                    "Verify that servo host specified in setup and servod is running."
+                                  ],
+                                  "dependencies": [
+                                    {
+                                      "name": "Setup has servo info",
+                                      "exec_name": "dut_servo_host_present",
+                                      "run_control": "RERUN_AFTER_RECOVERY"
+                                    },
+                                    {
+                                      "name": "Verify servod is responsive",
+                                      "conditions": [
+                                        {
+                                          "name": "Setup has servo info",
+                                          "exec_name": "dut_servo_host_present",
+                                          "run_control": "RERUN_AFTER_RECOVERY"
+                                        }
+                                      ],
+                                      "exec_name": "servod_echo",
+                                      "exec_args": [
+                                        "ssh_check:false"
+                                      ],
+                                      "timeout": "10s",
+                                      "run_control": "ALWAYS_RUN"
+                                    }
+                                  ],
+                                  "exec_name": "sample_pass",
+                                  "run_control": "RERUN_AFTER_RECOVERY"
+                                }
+                              ],
+                              "exec_name": "servo_usbkey_is_detected",
+                              "exec_args": [
+                                "file_check:true"
+                              ],
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            },
+                            {
+                              "name": "Call servod to download image to USB-key",
+                              "docs": [
+                                "This action calls servod to download stable version OS image to servo USB-key."
+                              ],
+                              "exec_name": "servo_download_image_to_usb",
+                              "timeout": "50m0s",
+                              "run_control": "ALWAYS_RUN"
+                            },
+                            {
+                              "name": "Remove UPDATE_USBKEY_IMAGE repair-request",
+                              "docs": [
+                                "Remove UPDATE_USBKEY_IMAGE from repair-requests."
+                              ],
+                              "exec_name": "dut_remove_repair_requests",
+                              "exec_args": [
+                                "requests:UPDATE_USBKEY_IMAGE"
+                              ],
+                              "run_control": "ALWAYS_RUN"
+                            }
+                          ],
+                          "exec_name": "sample_pass",
+                          "allow_fail_after_recovery": true,
+                          "run_control": "ALWAYS_RUN"
+                        }
+                      ],
+                      "exec_name": "sample_pass",
+                      "run_control": "RERUN_AFTER_RECOVERY"
+                    },
+                    {
+                      "name": "Download stable version OS image to servo usbkey if necessary (allow fail)",
+                      "docs": [
+                        "This action will download model specific stable version OS image to servo usbkey.",
+                        "The action will be skipped if the required image is already loaded."
+                      ],
+                      "conditions": [
+                        {
+                          "name": "Setup has servo info",
+                          "exec_name": "dut_servo_host_present",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        },
+                        {
+                          "name": "Has a stable-version service",
+                          "docs": [
+                            "Verify if we have access to the service provided access to the stable version"
+                          ],
+                          "exec_name": "has_stable_version_service_path",
+                          "run_control": "RUN_ONCE"
+                        },
+                        {
+                          "name": "Stable version image is missing from servo usbkey",
+                          "docs": [
+                            "This is a reverse action which fails when required image is already cached in servo usbkey.",
+                            "The purpose is to serve as a condition of Download stable image to USB-key action, so that we don't do duplicate download.",
+                            "If this action fails, it means the servo usbkey already have required stable_version OS image cached."
+                          ],
+                          "conditions": [
+                            {
+                              "name": "Servo usbkey has stable image",
+                              "docs": [
+                                "Check if the usbkey has the stable_version OS image.",
+                                "TODO: Collect data on the usual number of retries and tweak the default"
+                              ],
+                              "exec_name": "servo_usbkey_has_stable_image",
+                              "exec_args": [
+                                "retry_count:3",
+                                "retry_interval:1",
+                                "usb_file_check:true"
+                              ],
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            }
+                          ],
+                          "exec_name": "sample_fail",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "servo_servod_echo_host",
+                          "exec_name": "servo_servod_echo_host",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        },
+                        {
+                          "name": "Is servo USB key detected",
+                          "docs": [
+                            "The action used as codiion.",
+                            "The action verify that USB-key is detected and readable."
+                          ],
+                          "dependencies": [
+                            {
+                              "name": "Is servod running",
+                              "docs": [
+                                "Verify that servo host specified in setup and servod is running."
+                              ],
+                              "dependencies": [
+                                {
+                                  "name": "Setup has servo info",
+                                  "exec_name": "dut_servo_host_present",
+                                  "run_control": "RERUN_AFTER_RECOVERY"
+                                },
+                                {
+                                  "name": "Verify servod is responsive",
+                                  "conditions": [
+                                    {
+                                      "name": "Setup has servo info",
+                                      "exec_name": "dut_servo_host_present",
+                                      "run_control": "RERUN_AFTER_RECOVERY"
+                                    }
+                                  ],
+                                  "exec_name": "servod_echo",
+                                  "exec_args": [
+                                    "ssh_check:false"
+                                  ],
+                                  "timeout": "10s",
+                                  "run_control": "ALWAYS_RUN"
+                                }
+                              ],
+                              "exec_name": "sample_pass",
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            }
+                          ],
+                          "exec_name": "servo_usbkey_is_detected",
+                          "exec_args": [
+                            "file_check:true"
+                          ],
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        },
+                        {
+                          "name": "Call servod to download image to USB-key",
+                          "docs": [
+                            "This action calls servod to download stable version OS image to servo USB-key."
+                          ],
+                          "exec_name": "servo_download_image_to_usb",
+                          "timeout": "50m0s",
+                          "run_control": "ALWAYS_RUN"
+                        },
+                        {
+                          "name": "Remove UPDATE_USBKEY_IMAGE repair-request",
+                          "docs": [
+                            "Remove UPDATE_USBKEY_IMAGE from repair-requests."
+                          ],
+                          "exec_name": "dut_remove_repair_requests",
+                          "exec_args": [
+                            "requests:UPDATE_USBKEY_IMAGE"
+                          ],
+                          "run_control": "ALWAYS_RUN"
+                        }
+                      ],
+                      "exec_name": "sample_pass",
+                      "allow_fail_after_recovery": true,
+                      "run_control": "RUN_ONCE"
+                    },
+                    {
+                      "name": "Power OFF DUT by servo",
+                      "docs": [
+                        "Turn DUT OFF by servo and do not wait."
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Is servod running",
+                          "docs": [
+                            "Verify that servo host specified in setup and servod is running."
+                          ],
+                          "dependencies": [
+                            {
+                              "name": "Setup has servo info",
+                              "exec_name": "dut_servo_host_present",
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            },
+                            {
+                              "name": "Verify servod is responsive",
+                              "conditions": [
+                                {
+                                  "name": "Setup has servo info",
+                                  "exec_name": "dut_servo_host_present",
+                                  "run_control": "RERUN_AFTER_RECOVERY"
+                                }
+                              ],
+                              "exec_name": "servod_echo",
+                              "exec_args": [
+                                "ssh_check:false"
+                              ],
+                              "timeout": "10s",
+                              "run_control": "ALWAYS_RUN"
+                            }
+                          ],
+                          "exec_name": "sample_pass",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "exec_name": "servo_set",
+                      "exec_args": [
+                        "command:power_state",
+                        "string_value:off",
+                        "timeout:30"
+                      ],
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Direct USB-drive to DUT",
+                      "docs": [
+                        "Switch servo's USB-drive to point to DUT."
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Is servod running",
+                          "docs": [
+                            "Verify that servo host specified in setup and servod is running."
+                          ],
+                          "dependencies": [
+                            {
+                              "name": "Setup has servo info",
+                              "exec_name": "dut_servo_host_present",
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            },
+                            {
+                              "name": "Verify servod is responsive",
+                              "conditions": [
+                                {
+                                  "name": "Setup has servo info",
+                                  "exec_name": "dut_servo_host_present",
+                                  "run_control": "RERUN_AFTER_RECOVERY"
+                                }
+                              ],
+                              "exec_name": "servod_echo",
+                              "exec_args": [
+                                "ssh_check:false"
+                              ],
+                              "timeout": "10s",
+                              "run_control": "ALWAYS_RUN"
+                            }
+                          ],
+                          "exec_name": "sample_pass",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "exec_name": "servo_set",
+                      "exec_args": [
+                        "command:image_usbkey_direction",
+                        "string_value:dut_sees_usbkey"
+                      ],
+                      "timeout": "20s",
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Sleep 10 seconds",
+                      "exec_name": "sample_sleep",
+                      "exec_args": [
+                        "sleep:10"
+                      ],
+                      "timeout": "11s",
+                      "allow_fail_after_recovery": true,
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Power ON DUT by servo",
+                      "docs": [
+                        "Turn DUT ON by servo and do not wait."
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Is servod running",
+                          "docs": [
+                            "Verify that servo host specified in setup and servod is running."
+                          ],
+                          "dependencies": [
+                            {
+                              "name": "Setup has servo info",
+                              "exec_name": "dut_servo_host_present",
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            },
+                            {
+                              "name": "Verify servod is responsive",
+                              "conditions": [
+                                {
+                                  "name": "Setup has servo info",
+                                  "exec_name": "dut_servo_host_present",
+                                  "run_control": "RERUN_AFTER_RECOVERY"
+                                }
+                              ],
+                              "exec_name": "servod_echo",
+                              "exec_args": [
+                                "ssh_check:false"
+                              ],
+                              "timeout": "10s",
+                              "run_control": "ALWAYS_RUN"
+                            }
+                          ],
+                          "exec_name": "sample_pass",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "exec_name": "servo_set",
+                      "exec_args": [
+                        "command:power_state",
+                        "string_value:on"
+                      ],
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Sleep 10 seconds",
+                      "exec_name": "sample_sleep",
+                      "exec_args": [
+                        "sleep:10"
+                      ],
+                      "timeout": "11s",
+                      "allow_fail_after_recovery": true,
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Wait to be SSHable (normal boot)",
+                      "docs": [
+                        "Try to wait device to be sshable after the device being rebooted.",
+                        "Waiting time 150 seconds."
+                      ],
+                      "exec_name": "cros_ssh",
+                      "timeout": "2m30s",
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Print active devices",
+                      "docs": [
+                        "Print active devices visible for DUT."
+                      ],
+                      "exec_name": "cros_run_command",
+                      "exec_args": [
+                        "host:dut",
+                        "command:lsblk",
+                        "background:false"
+                      ],
+                      "allow_fail_after_recovery": true,
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Is Flex booted from USB-drive",
+                      "docs": [
+                        "Check if device booted from USB in installer mode."
+                      ],
+                      "conditions": [
+                        {
+                          "name": "Is Flex device",
+                          "docs": [
+                            "Check that DUT is a Flex board"
+                          ],
+                          "exec_name": "dut_check_board",
+                          "exec_args": [
+                            "string_values:aurora,reven",
+                            "invert_result:false"
+                          ],
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "exec_name": "cros_run_command",
+                      "exec_args": [
+                        "host:dut",
+                        "command:is_running_from_installer |grep yes",
+                        "background:false"
+                      ],
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Run chromeos-install for Flex",
+                      "docs": [
+                        "Run chromeos-install for Flex DUTs with detecting destination.",
+                        "Flex device does not detect destination as part of chromeos-install script."
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Is Flex device",
+                          "docs": [
+                            "Check that DUT is a Flex board"
+                          ],
+                          "exec_name": "dut_check_board",
+                          "exec_args": [
+                            "string_values:aurora,reven",
+                            "invert_result:false"
+                          ],
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "exec_name": "cros_run_command",
+                      "exec_args": [
+                        "host:dut",
+                        "command:chromeos-install --dst $(lsblk --bytes --output NAME  --paths -I 259 -n -d) --yes",
+                        "background:false"
+                      ],
+                      "timeout": "10m0s",
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Sleep 10 seconds",
+                      "exec_name": "sample_sleep",
+                      "exec_args": [
+                        "sleep:10"
+                      ],
+                      "timeout": "11s",
+                      "allow_fail_after_recovery": true,
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Power OFF DUT by servo",
+                      "docs": [
+                        "Turn DUT OFF by servo and do not wait."
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Is servod running",
+                          "docs": [
+                            "Verify that servo host specified in setup and servod is running."
+                          ],
+                          "dependencies": [
+                            {
+                              "name": "Setup has servo info",
+                              "exec_name": "dut_servo_host_present",
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            },
+                            {
+                              "name": "Verify servod is responsive",
+                              "conditions": [
+                                {
+                                  "name": "Setup has servo info",
+                                  "exec_name": "dut_servo_host_present",
+                                  "run_control": "RERUN_AFTER_RECOVERY"
+                                }
+                              ],
+                              "exec_name": "servod_echo",
+                              "exec_args": [
+                                "ssh_check:false"
+                              ],
+                              "timeout": "10s",
+                              "run_control": "ALWAYS_RUN"
+                            }
+                          ],
+                          "exec_name": "sample_pass",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "exec_name": "servo_set",
+                      "exec_args": [
+                        "command:power_state",
+                        "string_value:off",
+                        "timeout:30"
+                      ],
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Direct USB-drive to servo host",
+                      "docs": [
+                        "Switch servo's USB-drive to point to servo-host."
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Is servod running",
+                          "docs": [
+                            "Verify that servo host specified in setup and servod is running."
+                          ],
+                          "dependencies": [
+                            {
+                              "name": "Setup has servo info",
+                              "exec_name": "dut_servo_host_present",
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            },
+                            {
+                              "name": "Verify servod is responsive",
+                              "conditions": [
+                                {
+                                  "name": "Setup has servo info",
+                                  "exec_name": "dut_servo_host_present",
+                                  "run_control": "RERUN_AFTER_RECOVERY"
+                                }
+                              ],
+                              "exec_name": "servod_echo",
+                              "exec_args": [
+                                "ssh_check:false"
+                              ],
+                              "timeout": "10s",
+                              "run_control": "ALWAYS_RUN"
+                            }
+                          ],
+                          "exec_name": "sample_pass",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "exec_name": "servo_set",
+                      "exec_args": [
+                        "command:image_usbkey_direction",
+                        "string_value:servo_sees_usbkey"
+                      ],
+                      "timeout": "20s",
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Power ON DUT by servo",
+                      "docs": [
+                        "Turn DUT ON by servo and do not wait."
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Is servod running",
+                          "docs": [
+                            "Verify that servo host specified in setup and servod is running."
+                          ],
+                          "dependencies": [
+                            {
+                              "name": "Setup has servo info",
+                              "exec_name": "dut_servo_host_present",
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            },
+                            {
+                              "name": "Verify servod is responsive",
+                              "conditions": [
+                                {
+                                  "name": "Setup has servo info",
+                                  "exec_name": "dut_servo_host_present",
+                                  "run_control": "RERUN_AFTER_RECOVERY"
+                                }
+                              ],
+                              "exec_name": "servod_echo",
+                              "exec_args": [
+                                "ssh_check:false"
+                              ],
+                              "timeout": "10s",
+                              "run_control": "ALWAYS_RUN"
+                            }
+                          ],
+                          "exec_name": "sample_pass",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "exec_name": "servo_set",
+                      "exec_args": [
+                        "command:power_state",
+                        "string_value:on"
+                      ],
                       "run_control": "ALWAYS_RUN"
                     },
                     {
@@ -31102,6 +31899,17 @@
                       "exec_name": "cros_ssh",
                       "timeout": "2m30s",
                       "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                      "docs": [
+                        "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                      ],
+                      "exec_name": "dut_remove_repair_requests",
+                      "exec_args": [
+                        "requests:PROVISION,REIMAGE_BY_USBKEY"
+                      ],
+                      "run_control": "ALWAYS_RUN"
                     }
                   ],
                   "exec_name": "sample_pass",
@@ -33311,6 +34119,17 @@
                       "exec_name": "cros_ssh",
                       "timeout": "2m30s",
                       "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                      "docs": [
+                        "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                      ],
+                      "exec_name": "dut_remove_repair_requests",
+                      "exec_args": [
+                        "requests:PROVISION,REIMAGE_BY_USBKEY"
+                      ],
+                      "run_control": "ALWAYS_RUN"
                     }
                   ],
                   "exec_name": "sample_pass",
@@ -35380,6 +36199,17 @@
                               "exec_name": "cros_ssh",
                               "timeout": "2m30s",
                               "run_control": "ALWAYS_RUN"
+                            },
+                            {
+                              "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                              "docs": [
+                                "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                              ],
+                              "exec_name": "dut_remove_repair_requests",
+                              "exec_args": [
+                                "requests:PROVISION,REIMAGE_BY_USBKEY"
+                              ],
+                              "run_control": "ALWAYS_RUN"
                             }
                           ],
                           "exec_name": "sample_pass",
@@ -37429,6 +38259,17 @@
                                   ],
                                   "exec_name": "cros_ssh",
                                   "timeout": "2m30s",
+                                  "run_control": "ALWAYS_RUN"
+                                },
+                                {
+                                  "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                                  "docs": [
+                                    "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                                  ],
+                                  "exec_name": "dut_remove_repair_requests",
+                                  "exec_args": [
+                                    "requests:PROVISION,REIMAGE_BY_USBKEY"
+                                  ],
                                   "run_control": "ALWAYS_RUN"
                                 }
                               ],
@@ -39495,6 +40336,17 @@
                               "exec_name": "cros_ssh",
                               "timeout": "2m30s",
                               "run_control": "ALWAYS_RUN"
+                            },
+                            {
+                              "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                              "docs": [
+                                "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                              ],
+                              "exec_name": "dut_remove_repair_requests",
+                              "exec_args": [
+                                "requests:PROVISION,REIMAGE_BY_USBKEY"
+                              ],
+                              "run_control": "ALWAYS_RUN"
                             }
                           ],
                           "exec_name": "sample_pass",
@@ -41544,6 +42396,17 @@
                                   ],
                                   "exec_name": "cros_ssh",
                                   "timeout": "2m30s",
+                                  "run_control": "ALWAYS_RUN"
+                                },
+                                {
+                                  "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                                  "docs": [
+                                    "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                                  ],
+                                  "exec_name": "dut_remove_repair_requests",
+                                  "exec_args": [
+                                    "requests:PROVISION,REIMAGE_BY_USBKEY"
+                                  ],
                                   "run_control": "ALWAYS_RUN"
                                 }
                               ],
@@ -43793,6 +44656,17 @@
                               ],
                               "exec_name": "cros_ssh",
                               "timeout": "2m30s",
+                              "run_control": "ALWAYS_RUN"
+                            },
+                            {
+                              "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                              "docs": [
+                                "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                              ],
+                              "exec_name": "dut_remove_repair_requests",
+                              "exec_args": [
+                                "requests:PROVISION,REIMAGE_BY_USBKEY"
+                              ],
                               "run_control": "ALWAYS_RUN"
                             }
                           ],
@@ -46799,6 +47673,17 @@
                               ],
                               "exec_name": "cros_ssh",
                               "timeout": "2m30s",
+                              "run_control": "ALWAYS_RUN"
+                            },
+                            {
+                              "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                              "docs": [
+                                "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                              ],
+                              "exec_name": "dut_remove_repair_requests",
+                              "exec_args": [
+                                "requests:PROVISION,REIMAGE_BY_USBKEY"
+                              ],
                               "run_control": "ALWAYS_RUN"
                             }
                           ],
@@ -52399,6 +53284,17 @@
                           "exec_name": "cros_ssh",
                           "timeout": "2m30s",
                           "run_control": "ALWAYS_RUN"
+                        },
+                        {
+                          "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                          "docs": [
+                            "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                          ],
+                          "exec_name": "dut_remove_repair_requests",
+                          "exec_args": [
+                            "requests:PROVISION,REIMAGE_BY_USBKEY"
+                          ],
+                          "run_control": "ALWAYS_RUN"
                         }
                       ],
                       "exec_name": "sample_pass",
@@ -54654,6 +55550,17 @@
                           "exec_name": "cros_ssh",
                           "timeout": "2m30s",
                           "run_control": "ALWAYS_RUN"
+                        },
+                        {
+                          "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                          "docs": [
+                            "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                          ],
+                          "exec_name": "dut_remove_repair_requests",
+                          "exec_args": [
+                            "requests:PROVISION,REIMAGE_BY_USBKEY"
+                          ],
+                          "run_control": "ALWAYS_RUN"
                         }
                       ],
                       "exec_name": "sample_pass",
@@ -56328,6 +57235,748 @@
                         "ro_badblocks_timeout:3600"
                       ],
                       "timeout": "2h13m20s",
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Wait to be SSHable (normal boot)",
+                      "docs": [
+                        "Try to wait device to be sshable after the device being rebooted.",
+                        "Waiting time 150 seconds."
+                      ],
+                      "exec_name": "cros_ssh",
+                      "timeout": "2m30s",
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                      "docs": [
+                        "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                      ],
+                      "exec_name": "dut_remove_repair_requests",
+                      "exec_args": [
+                        "requests:PROVISION,REIMAGE_BY_USBKEY"
+                      ],
+                      "run_control": "ALWAYS_RUN"
+                    }
+                  ],
+                  "exec_name": "sample_pass",
+                  "run_control": "ALWAYS_RUN"
+                },
+                {
+                  "name": "Install OS in recovery mode by booting from servo USB-drive (Flex)",
+                  "docs": [
+                    "The action design only for Flex devices.",
+                    "This action installs the test image on DUT utilizing the features of servo.",
+                    "When DUT sees USB-key it will always try to boot from it."
+                  ],
+                  "conditions": [
+                    {
+                      "name": "Is Flex device",
+                      "docs": [
+                        "Check that DUT is a Flex board"
+                      ],
+                      "exec_name": "dut_check_board",
+                      "exec_args": [
+                        "string_values:aurora,reven",
+                        "invert_result:false"
+                      ],
+                      "run_control": "RERUN_AFTER_RECOVERY"
+                    },
+                    {
+                      "name": "Is servod running",
+                      "docs": [
+                        "Verify that servo host specified in setup and servod is running."
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Setup has servo info",
+                          "exec_name": "dut_servo_host_present",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        },
+                        {
+                          "name": "Verify servod is responsive",
+                          "conditions": [
+                            {
+                              "name": "Setup has servo info",
+                              "exec_name": "dut_servo_host_present",
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            }
+                          ],
+                          "exec_name": "servod_echo",
+                          "exec_args": [
+                            "ssh_check:false"
+                          ],
+                          "timeout": "10s",
+                          "run_control": "ALWAYS_RUN"
+                        }
+                      ],
+                      "exec_name": "sample_pass",
+                      "run_control": "RERUN_AFTER_RECOVERY"
+                    },
+                    {
+                      "name": "Is servo USB key detected",
+                      "docs": [
+                        "The action used as codiion.",
+                        "The action verify that USB-key is detected and readable."
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Is servod running",
+                          "docs": [
+                            "Verify that servo host specified in setup and servod is running."
+                          ],
+                          "dependencies": [
+                            {
+                              "name": "Setup has servo info",
+                              "exec_name": "dut_servo_host_present",
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            },
+                            {
+                              "name": "Verify servod is responsive",
+                              "conditions": [
+                                {
+                                  "name": "Setup has servo info",
+                                  "exec_name": "dut_servo_host_present",
+                                  "run_control": "RERUN_AFTER_RECOVERY"
+                                }
+                              ],
+                              "exec_name": "servod_echo",
+                              "exec_args": [
+                                "ssh_check:false"
+                              ],
+                              "timeout": "10s",
+                              "run_control": "ALWAYS_RUN"
+                            }
+                          ],
+                          "exec_name": "sample_pass",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "exec_name": "servo_usbkey_is_detected",
+                      "exec_args": [
+                        "file_check:true"
+                      ],
+                      "run_control": "RERUN_AFTER_RECOVERY"
+                    }
+                  ],
+                  "dependencies": [
+                    {
+                      "name": "Servo USB-Key needs to be reflashed",
+                      "docs": [
+                        "Check if it is time to download image to servo usbkey.",
+                        "If so, then download the stable image to usbkey."
+                      ],
+                      "conditions": [
+                        {
+                          "name": "It is time to update USB-drive image",
+                          "docs": [
+                            "Check if it is time to force download image to usbkey",
+                            "from the number of failed recoveries since last successful PARIS repair task."
+                          ],
+                          "exec_name": "cros_is_time_to_force_download_image_to_usbkey",
+                          "exec_args": [
+                            "task_name:recovery",
+                            "repair_failed_count:1",
+                            "repair_failed_interval:10"
+                          ],
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Download stable image to USB-key",
+                          "docs": [
+                            "Download lab stable image on servo USB-key",
+                            "Download the image can take longer if labstation download parallel a few images.",
+                            "This step is allowed to complete successfully even if some",
+                            " errors happen during download because the image can already",
+                            " be present on the USB-drive."
+                          ],
+                          "dependencies": [
+                            {
+                              "name": "Setup has servo info",
+                              "exec_name": "dut_servo_host_present",
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            },
+                            {
+                              "name": "Is servo USB key detected",
+                              "docs": [
+                                "The action used as codiion.",
+                                "The action verify that USB-key is detected and readable."
+                              ],
+                              "dependencies": [
+                                {
+                                  "name": "Is servod running",
+                                  "docs": [
+                                    "Verify that servo host specified in setup and servod is running."
+                                  ],
+                                  "dependencies": [
+                                    {
+                                      "name": "Setup has servo info",
+                                      "exec_name": "dut_servo_host_present",
+                                      "run_control": "RERUN_AFTER_RECOVERY"
+                                    },
+                                    {
+                                      "name": "Verify servod is responsive",
+                                      "conditions": [
+                                        {
+                                          "name": "Setup has servo info",
+                                          "exec_name": "dut_servo_host_present",
+                                          "run_control": "RERUN_AFTER_RECOVERY"
+                                        }
+                                      ],
+                                      "exec_name": "servod_echo",
+                                      "exec_args": [
+                                        "ssh_check:false"
+                                      ],
+                                      "timeout": "10s",
+                                      "run_control": "ALWAYS_RUN"
+                                    }
+                                  ],
+                                  "exec_name": "sample_pass",
+                                  "run_control": "RERUN_AFTER_RECOVERY"
+                                }
+                              ],
+                              "exec_name": "servo_usbkey_is_detected",
+                              "exec_args": [
+                                "file_check:true"
+                              ],
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            },
+                            {
+                              "name": "Call servod to download image to USB-key",
+                              "docs": [
+                                "This action calls servod to download stable version OS image to servo USB-key."
+                              ],
+                              "exec_name": "servo_download_image_to_usb",
+                              "timeout": "50m0s",
+                              "run_control": "ALWAYS_RUN"
+                            },
+                            {
+                              "name": "Remove UPDATE_USBKEY_IMAGE repair-request",
+                              "docs": [
+                                "Remove UPDATE_USBKEY_IMAGE from repair-requests."
+                              ],
+                              "exec_name": "dut_remove_repair_requests",
+                              "exec_args": [
+                                "requests:UPDATE_USBKEY_IMAGE"
+                              ],
+                              "run_control": "ALWAYS_RUN"
+                            }
+                          ],
+                          "exec_name": "sample_pass",
+                          "allow_fail_after_recovery": true,
+                          "run_control": "ALWAYS_RUN"
+                        }
+                      ],
+                      "exec_name": "sample_pass",
+                      "run_control": "RERUN_AFTER_RECOVERY"
+                    },
+                    {
+                      "name": "Download stable version OS image to servo usbkey if necessary (allow fail)",
+                      "docs": [
+                        "This action will download model specific stable version OS image to servo usbkey.",
+                        "The action will be skipped if the required image is already loaded."
+                      ],
+                      "conditions": [
+                        {
+                          "name": "Setup has servo info",
+                          "exec_name": "dut_servo_host_present",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        },
+                        {
+                          "name": "Has a stable-version service",
+                          "docs": [
+                            "Verify if we have access to the service provided access to the stable version"
+                          ],
+                          "exec_name": "has_stable_version_service_path",
+                          "run_control": "RUN_ONCE"
+                        },
+                        {
+                          "name": "Stable version image is missing from servo usbkey",
+                          "docs": [
+                            "This is a reverse action which fails when required image is already cached in servo usbkey.",
+                            "The purpose is to serve as a condition of Download stable image to USB-key action, so that we don't do duplicate download.",
+                            "If this action fails, it means the servo usbkey already have required stable_version OS image cached."
+                          ],
+                          "conditions": [
+                            {
+                              "name": "Servo usbkey has stable image",
+                              "docs": [
+                                "Check if the usbkey has the stable_version OS image.",
+                                "TODO: Collect data on the usual number of retries and tweak the default"
+                              ],
+                              "exec_name": "servo_usbkey_has_stable_image",
+                              "exec_args": [
+                                "retry_count:3",
+                                "retry_interval:1",
+                                "usb_file_check:true"
+                              ],
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            }
+                          ],
+                          "exec_name": "sample_fail",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "servo_servod_echo_host",
+                          "exec_name": "servo_servod_echo_host",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        },
+                        {
+                          "name": "Is servo USB key detected",
+                          "docs": [
+                            "The action used as codiion.",
+                            "The action verify that USB-key is detected and readable."
+                          ],
+                          "dependencies": [
+                            {
+                              "name": "Is servod running",
+                              "docs": [
+                                "Verify that servo host specified in setup and servod is running."
+                              ],
+                              "dependencies": [
+                                {
+                                  "name": "Setup has servo info",
+                                  "exec_name": "dut_servo_host_present",
+                                  "run_control": "RERUN_AFTER_RECOVERY"
+                                },
+                                {
+                                  "name": "Verify servod is responsive",
+                                  "conditions": [
+                                    {
+                                      "name": "Setup has servo info",
+                                      "exec_name": "dut_servo_host_present",
+                                      "run_control": "RERUN_AFTER_RECOVERY"
+                                    }
+                                  ],
+                                  "exec_name": "servod_echo",
+                                  "exec_args": [
+                                    "ssh_check:false"
+                                  ],
+                                  "timeout": "10s",
+                                  "run_control": "ALWAYS_RUN"
+                                }
+                              ],
+                              "exec_name": "sample_pass",
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            }
+                          ],
+                          "exec_name": "servo_usbkey_is_detected",
+                          "exec_args": [
+                            "file_check:true"
+                          ],
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        },
+                        {
+                          "name": "Call servod to download image to USB-key",
+                          "docs": [
+                            "This action calls servod to download stable version OS image to servo USB-key."
+                          ],
+                          "exec_name": "servo_download_image_to_usb",
+                          "timeout": "50m0s",
+                          "run_control": "ALWAYS_RUN"
+                        },
+                        {
+                          "name": "Remove UPDATE_USBKEY_IMAGE repair-request",
+                          "docs": [
+                            "Remove UPDATE_USBKEY_IMAGE from repair-requests."
+                          ],
+                          "exec_name": "dut_remove_repair_requests",
+                          "exec_args": [
+                            "requests:UPDATE_USBKEY_IMAGE"
+                          ],
+                          "run_control": "ALWAYS_RUN"
+                        }
+                      ],
+                      "exec_name": "sample_pass",
+                      "allow_fail_after_recovery": true,
+                      "run_control": "RUN_ONCE"
+                    },
+                    {
+                      "name": "Power OFF DUT by servo",
+                      "docs": [
+                        "Turn DUT OFF by servo and do not wait."
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Is servod running",
+                          "docs": [
+                            "Verify that servo host specified in setup and servod is running."
+                          ],
+                          "dependencies": [
+                            {
+                              "name": "Setup has servo info",
+                              "exec_name": "dut_servo_host_present",
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            },
+                            {
+                              "name": "Verify servod is responsive",
+                              "conditions": [
+                                {
+                                  "name": "Setup has servo info",
+                                  "exec_name": "dut_servo_host_present",
+                                  "run_control": "RERUN_AFTER_RECOVERY"
+                                }
+                              ],
+                              "exec_name": "servod_echo",
+                              "exec_args": [
+                                "ssh_check:false"
+                              ],
+                              "timeout": "10s",
+                              "run_control": "ALWAYS_RUN"
+                            }
+                          ],
+                          "exec_name": "sample_pass",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "exec_name": "servo_set",
+                      "exec_args": [
+                        "command:power_state",
+                        "string_value:off",
+                        "timeout:30"
+                      ],
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Direct USB-drive to DUT",
+                      "docs": [
+                        "Switch servo's USB-drive to point to DUT."
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Is servod running",
+                          "docs": [
+                            "Verify that servo host specified in setup and servod is running."
+                          ],
+                          "dependencies": [
+                            {
+                              "name": "Setup has servo info",
+                              "exec_name": "dut_servo_host_present",
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            },
+                            {
+                              "name": "Verify servod is responsive",
+                              "conditions": [
+                                {
+                                  "name": "Setup has servo info",
+                                  "exec_name": "dut_servo_host_present",
+                                  "run_control": "RERUN_AFTER_RECOVERY"
+                                }
+                              ],
+                              "exec_name": "servod_echo",
+                              "exec_args": [
+                                "ssh_check:false"
+                              ],
+                              "timeout": "10s",
+                              "run_control": "ALWAYS_RUN"
+                            }
+                          ],
+                          "exec_name": "sample_pass",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "exec_name": "servo_set",
+                      "exec_args": [
+                        "command:image_usbkey_direction",
+                        "string_value:dut_sees_usbkey"
+                      ],
+                      "timeout": "20s",
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Sleep 10 seconds",
+                      "exec_name": "sample_sleep",
+                      "exec_args": [
+                        "sleep:10"
+                      ],
+                      "timeout": "11s",
+                      "allow_fail_after_recovery": true,
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Power ON DUT by servo",
+                      "docs": [
+                        "Turn DUT ON by servo and do not wait."
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Is servod running",
+                          "docs": [
+                            "Verify that servo host specified in setup and servod is running."
+                          ],
+                          "dependencies": [
+                            {
+                              "name": "Setup has servo info",
+                              "exec_name": "dut_servo_host_present",
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            },
+                            {
+                              "name": "Verify servod is responsive",
+                              "conditions": [
+                                {
+                                  "name": "Setup has servo info",
+                                  "exec_name": "dut_servo_host_present",
+                                  "run_control": "RERUN_AFTER_RECOVERY"
+                                }
+                              ],
+                              "exec_name": "servod_echo",
+                              "exec_args": [
+                                "ssh_check:false"
+                              ],
+                              "timeout": "10s",
+                              "run_control": "ALWAYS_RUN"
+                            }
+                          ],
+                          "exec_name": "sample_pass",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "exec_name": "servo_set",
+                      "exec_args": [
+                        "command:power_state",
+                        "string_value:on"
+                      ],
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Sleep 10 seconds",
+                      "exec_name": "sample_sleep",
+                      "exec_args": [
+                        "sleep:10"
+                      ],
+                      "timeout": "11s",
+                      "allow_fail_after_recovery": true,
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Wait to be SSHable (normal boot)",
+                      "docs": [
+                        "Try to wait device to be sshable after the device being rebooted.",
+                        "Waiting time 150 seconds."
+                      ],
+                      "exec_name": "cros_ssh",
+                      "timeout": "2m30s",
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Print active devices",
+                      "docs": [
+                        "Print active devices visible for DUT."
+                      ],
+                      "exec_name": "cros_run_command",
+                      "exec_args": [
+                        "host:dut",
+                        "command:lsblk",
+                        "background:false"
+                      ],
+                      "allow_fail_after_recovery": true,
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Is Flex booted from USB-drive",
+                      "docs": [
+                        "Check if device booted from USB in installer mode."
+                      ],
+                      "conditions": [
+                        {
+                          "name": "Is Flex device",
+                          "docs": [
+                            "Check that DUT is a Flex board"
+                          ],
+                          "exec_name": "dut_check_board",
+                          "exec_args": [
+                            "string_values:aurora,reven",
+                            "invert_result:false"
+                          ],
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "exec_name": "cros_run_command",
+                      "exec_args": [
+                        "host:dut",
+                        "command:is_running_from_installer |grep yes",
+                        "background:false"
+                      ],
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Run chromeos-install for Flex",
+                      "docs": [
+                        "Run chromeos-install for Flex DUTs with detecting destination.",
+                        "Flex device does not detect destination as part of chromeos-install script."
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Is Flex device",
+                          "docs": [
+                            "Check that DUT is a Flex board"
+                          ],
+                          "exec_name": "dut_check_board",
+                          "exec_args": [
+                            "string_values:aurora,reven",
+                            "invert_result:false"
+                          ],
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "exec_name": "cros_run_command",
+                      "exec_args": [
+                        "host:dut",
+                        "command:chromeos-install --dst $(lsblk --bytes --output NAME  --paths -I 259 -n -d) --yes",
+                        "background:false"
+                      ],
+                      "timeout": "10m0s",
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Sleep 10 seconds",
+                      "exec_name": "sample_sleep",
+                      "exec_args": [
+                        "sleep:10"
+                      ],
+                      "timeout": "11s",
+                      "allow_fail_after_recovery": true,
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Power OFF DUT by servo",
+                      "docs": [
+                        "Turn DUT OFF by servo and do not wait."
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Is servod running",
+                          "docs": [
+                            "Verify that servo host specified in setup and servod is running."
+                          ],
+                          "dependencies": [
+                            {
+                              "name": "Setup has servo info",
+                              "exec_name": "dut_servo_host_present",
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            },
+                            {
+                              "name": "Verify servod is responsive",
+                              "conditions": [
+                                {
+                                  "name": "Setup has servo info",
+                                  "exec_name": "dut_servo_host_present",
+                                  "run_control": "RERUN_AFTER_RECOVERY"
+                                }
+                              ],
+                              "exec_name": "servod_echo",
+                              "exec_args": [
+                                "ssh_check:false"
+                              ],
+                              "timeout": "10s",
+                              "run_control": "ALWAYS_RUN"
+                            }
+                          ],
+                          "exec_name": "sample_pass",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "exec_name": "servo_set",
+                      "exec_args": [
+                        "command:power_state",
+                        "string_value:off",
+                        "timeout:30"
+                      ],
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Direct USB-drive to servo host",
+                      "docs": [
+                        "Switch servo's USB-drive to point to servo-host."
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Is servod running",
+                          "docs": [
+                            "Verify that servo host specified in setup and servod is running."
+                          ],
+                          "dependencies": [
+                            {
+                              "name": "Setup has servo info",
+                              "exec_name": "dut_servo_host_present",
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            },
+                            {
+                              "name": "Verify servod is responsive",
+                              "conditions": [
+                                {
+                                  "name": "Setup has servo info",
+                                  "exec_name": "dut_servo_host_present",
+                                  "run_control": "RERUN_AFTER_RECOVERY"
+                                }
+                              ],
+                              "exec_name": "servod_echo",
+                              "exec_args": [
+                                "ssh_check:false"
+                              ],
+                              "timeout": "10s",
+                              "run_control": "ALWAYS_RUN"
+                            }
+                          ],
+                          "exec_name": "sample_pass",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "exec_name": "servo_set",
+                      "exec_args": [
+                        "command:image_usbkey_direction",
+                        "string_value:servo_sees_usbkey"
+                      ],
+                      "timeout": "20s",
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Power ON DUT by servo",
+                      "docs": [
+                        "Turn DUT ON by servo and do not wait."
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Is servod running",
+                          "docs": [
+                            "Verify that servo host specified in setup and servod is running."
+                          ],
+                          "dependencies": [
+                            {
+                              "name": "Setup has servo info",
+                              "exec_name": "dut_servo_host_present",
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            },
+                            {
+                              "name": "Verify servod is responsive",
+                              "conditions": [
+                                {
+                                  "name": "Setup has servo info",
+                                  "exec_name": "dut_servo_host_present",
+                                  "run_control": "RERUN_AFTER_RECOVERY"
+                                }
+                              ],
+                              "exec_name": "servod_echo",
+                              "exec_args": [
+                                "ssh_check:false"
+                              ],
+                              "timeout": "10s",
+                              "run_control": "ALWAYS_RUN"
+                            }
+                          ],
+                          "exec_name": "sample_pass",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "exec_name": "servo_set",
+                      "exec_args": [
+                        "command:power_state",
+                        "string_value:on"
+                      ],
                       "run_control": "ALWAYS_RUN"
                     },
                     {
@@ -58406,6 +60055,17 @@
                               ],
                               "exec_name": "cros_ssh",
                               "timeout": "2m30s",
+                              "run_control": "ALWAYS_RUN"
+                            },
+                            {
+                              "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                              "docs": [
+                                "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                              ],
+                              "exec_name": "dut_remove_repair_requests",
+                              "exec_args": [
+                                "requests:PROVISION,REIMAGE_BY_USBKEY"
+                              ],
                               "run_control": "ALWAYS_RUN"
                             }
                           ],
@@ -61418,6 +63078,17 @@
                                   "exec_name": "cros_ssh",
                                   "timeout": "2m30s",
                                   "run_control": "ALWAYS_RUN"
+                                },
+                                {
+                                  "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                                  "docs": [
+                                    "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                                  ],
+                                  "exec_name": "dut_remove_repair_requests",
+                                  "exec_args": [
+                                    "requests:PROVISION,REIMAGE_BY_USBKEY"
+                                  ],
+                                  "run_control": "ALWAYS_RUN"
                                 }
                               ],
                               "exec_name": "sample_pass",
@@ -64203,6 +65874,748 @@
                   "run_control": "ALWAYS_RUN"
                 },
                 {
+                  "name": "Install OS in recovery mode by booting from servo USB-drive (Flex)",
+                  "docs": [
+                    "The action design only for Flex devices.",
+                    "This action installs the test image on DUT utilizing the features of servo.",
+                    "When DUT sees USB-key it will always try to boot from it."
+                  ],
+                  "conditions": [
+                    {
+                      "name": "Is Flex device",
+                      "docs": [
+                        "Check that DUT is a Flex board"
+                      ],
+                      "exec_name": "dut_check_board",
+                      "exec_args": [
+                        "string_values:aurora,reven",
+                        "invert_result:false"
+                      ],
+                      "run_control": "RERUN_AFTER_RECOVERY"
+                    },
+                    {
+                      "name": "Is servod running",
+                      "docs": [
+                        "Verify that servo host specified in setup and servod is running."
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Setup has servo info",
+                          "exec_name": "dut_servo_host_present",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        },
+                        {
+                          "name": "Verify servod is responsive",
+                          "conditions": [
+                            {
+                              "name": "Setup has servo info",
+                              "exec_name": "dut_servo_host_present",
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            }
+                          ],
+                          "exec_name": "servod_echo",
+                          "exec_args": [
+                            "ssh_check:false"
+                          ],
+                          "timeout": "10s",
+                          "run_control": "ALWAYS_RUN"
+                        }
+                      ],
+                      "exec_name": "sample_pass",
+                      "run_control": "RERUN_AFTER_RECOVERY"
+                    },
+                    {
+                      "name": "Is servo USB key detected",
+                      "docs": [
+                        "The action used as codiion.",
+                        "The action verify that USB-key is detected and readable."
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Is servod running",
+                          "docs": [
+                            "Verify that servo host specified in setup and servod is running."
+                          ],
+                          "dependencies": [
+                            {
+                              "name": "Setup has servo info",
+                              "exec_name": "dut_servo_host_present",
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            },
+                            {
+                              "name": "Verify servod is responsive",
+                              "conditions": [
+                                {
+                                  "name": "Setup has servo info",
+                                  "exec_name": "dut_servo_host_present",
+                                  "run_control": "RERUN_AFTER_RECOVERY"
+                                }
+                              ],
+                              "exec_name": "servod_echo",
+                              "exec_args": [
+                                "ssh_check:false"
+                              ],
+                              "timeout": "10s",
+                              "run_control": "ALWAYS_RUN"
+                            }
+                          ],
+                          "exec_name": "sample_pass",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "exec_name": "servo_usbkey_is_detected",
+                      "exec_args": [
+                        "file_check:true"
+                      ],
+                      "run_control": "RERUN_AFTER_RECOVERY"
+                    }
+                  ],
+                  "dependencies": [
+                    {
+                      "name": "Servo USB-Key needs to be reflashed",
+                      "docs": [
+                        "Check if it is time to download image to servo usbkey.",
+                        "If so, then download the stable image to usbkey."
+                      ],
+                      "conditions": [
+                        {
+                          "name": "It is time to update USB-drive image",
+                          "docs": [
+                            "Check if it is time to force download image to usbkey",
+                            "from the number of failed recoveries since last successful PARIS repair task."
+                          ],
+                          "exec_name": "cros_is_time_to_force_download_image_to_usbkey",
+                          "exec_args": [
+                            "task_name:recovery",
+                            "repair_failed_count:1",
+                            "repair_failed_interval:10"
+                          ],
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Download stable image to USB-key",
+                          "docs": [
+                            "Download lab stable image on servo USB-key",
+                            "Download the image can take longer if labstation download parallel a few images.",
+                            "This step is allowed to complete successfully even if some",
+                            " errors happen during download because the image can already",
+                            " be present on the USB-drive."
+                          ],
+                          "dependencies": [
+                            {
+                              "name": "Setup has servo info",
+                              "exec_name": "dut_servo_host_present",
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            },
+                            {
+                              "name": "Is servo USB key detected",
+                              "docs": [
+                                "The action used as codiion.",
+                                "The action verify that USB-key is detected and readable."
+                              ],
+                              "dependencies": [
+                                {
+                                  "name": "Is servod running",
+                                  "docs": [
+                                    "Verify that servo host specified in setup and servod is running."
+                                  ],
+                                  "dependencies": [
+                                    {
+                                      "name": "Setup has servo info",
+                                      "exec_name": "dut_servo_host_present",
+                                      "run_control": "RERUN_AFTER_RECOVERY"
+                                    },
+                                    {
+                                      "name": "Verify servod is responsive",
+                                      "conditions": [
+                                        {
+                                          "name": "Setup has servo info",
+                                          "exec_name": "dut_servo_host_present",
+                                          "run_control": "RERUN_AFTER_RECOVERY"
+                                        }
+                                      ],
+                                      "exec_name": "servod_echo",
+                                      "exec_args": [
+                                        "ssh_check:false"
+                                      ],
+                                      "timeout": "10s",
+                                      "run_control": "ALWAYS_RUN"
+                                    }
+                                  ],
+                                  "exec_name": "sample_pass",
+                                  "run_control": "RERUN_AFTER_RECOVERY"
+                                }
+                              ],
+                              "exec_name": "servo_usbkey_is_detected",
+                              "exec_args": [
+                                "file_check:true"
+                              ],
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            },
+                            {
+                              "name": "Call servod to download image to USB-key",
+                              "docs": [
+                                "This action calls servod to download stable version OS image to servo USB-key."
+                              ],
+                              "exec_name": "servo_download_image_to_usb",
+                              "timeout": "50m0s",
+                              "run_control": "ALWAYS_RUN"
+                            },
+                            {
+                              "name": "Remove UPDATE_USBKEY_IMAGE repair-request",
+                              "docs": [
+                                "Remove UPDATE_USBKEY_IMAGE from repair-requests."
+                              ],
+                              "exec_name": "dut_remove_repair_requests",
+                              "exec_args": [
+                                "requests:UPDATE_USBKEY_IMAGE"
+                              ],
+                              "run_control": "ALWAYS_RUN"
+                            }
+                          ],
+                          "exec_name": "sample_pass",
+                          "allow_fail_after_recovery": true,
+                          "run_control": "ALWAYS_RUN"
+                        }
+                      ],
+                      "exec_name": "sample_pass",
+                      "run_control": "RERUN_AFTER_RECOVERY"
+                    },
+                    {
+                      "name": "Download stable version OS image to servo usbkey if necessary (allow fail)",
+                      "docs": [
+                        "This action will download model specific stable version OS image to servo usbkey.",
+                        "The action will be skipped if the required image is already loaded."
+                      ],
+                      "conditions": [
+                        {
+                          "name": "Setup has servo info",
+                          "exec_name": "dut_servo_host_present",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        },
+                        {
+                          "name": "Has a stable-version service",
+                          "docs": [
+                            "Verify if we have access to the service provided access to the stable version"
+                          ],
+                          "exec_name": "has_stable_version_service_path",
+                          "run_control": "RUN_ONCE"
+                        },
+                        {
+                          "name": "Stable version image is missing from servo usbkey",
+                          "docs": [
+                            "This is a reverse action which fails when required image is already cached in servo usbkey.",
+                            "The purpose is to serve as a condition of Download stable image to USB-key action, so that we don't do duplicate download.",
+                            "If this action fails, it means the servo usbkey already have required stable_version OS image cached."
+                          ],
+                          "conditions": [
+                            {
+                              "name": "Servo usbkey has stable image",
+                              "docs": [
+                                "Check if the usbkey has the stable_version OS image.",
+                                "TODO: Collect data on the usual number of retries and tweak the default"
+                              ],
+                              "exec_name": "servo_usbkey_has_stable_image",
+                              "exec_args": [
+                                "retry_count:3",
+                                "retry_interval:1",
+                                "usb_file_check:true"
+                              ],
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            }
+                          ],
+                          "exec_name": "sample_fail",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "servo_servod_echo_host",
+                          "exec_name": "servo_servod_echo_host",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        },
+                        {
+                          "name": "Is servo USB key detected",
+                          "docs": [
+                            "The action used as codiion.",
+                            "The action verify that USB-key is detected and readable."
+                          ],
+                          "dependencies": [
+                            {
+                              "name": "Is servod running",
+                              "docs": [
+                                "Verify that servo host specified in setup and servod is running."
+                              ],
+                              "dependencies": [
+                                {
+                                  "name": "Setup has servo info",
+                                  "exec_name": "dut_servo_host_present",
+                                  "run_control": "RERUN_AFTER_RECOVERY"
+                                },
+                                {
+                                  "name": "Verify servod is responsive",
+                                  "conditions": [
+                                    {
+                                      "name": "Setup has servo info",
+                                      "exec_name": "dut_servo_host_present",
+                                      "run_control": "RERUN_AFTER_RECOVERY"
+                                    }
+                                  ],
+                                  "exec_name": "servod_echo",
+                                  "exec_args": [
+                                    "ssh_check:false"
+                                  ],
+                                  "timeout": "10s",
+                                  "run_control": "ALWAYS_RUN"
+                                }
+                              ],
+                              "exec_name": "sample_pass",
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            }
+                          ],
+                          "exec_name": "servo_usbkey_is_detected",
+                          "exec_args": [
+                            "file_check:true"
+                          ],
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        },
+                        {
+                          "name": "Call servod to download image to USB-key",
+                          "docs": [
+                            "This action calls servod to download stable version OS image to servo USB-key."
+                          ],
+                          "exec_name": "servo_download_image_to_usb",
+                          "timeout": "50m0s",
+                          "run_control": "ALWAYS_RUN"
+                        },
+                        {
+                          "name": "Remove UPDATE_USBKEY_IMAGE repair-request",
+                          "docs": [
+                            "Remove UPDATE_USBKEY_IMAGE from repair-requests."
+                          ],
+                          "exec_name": "dut_remove_repair_requests",
+                          "exec_args": [
+                            "requests:UPDATE_USBKEY_IMAGE"
+                          ],
+                          "run_control": "ALWAYS_RUN"
+                        }
+                      ],
+                      "exec_name": "sample_pass",
+                      "allow_fail_after_recovery": true,
+                      "run_control": "RUN_ONCE"
+                    },
+                    {
+                      "name": "Power OFF DUT by servo",
+                      "docs": [
+                        "Turn DUT OFF by servo and do not wait."
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Is servod running",
+                          "docs": [
+                            "Verify that servo host specified in setup and servod is running."
+                          ],
+                          "dependencies": [
+                            {
+                              "name": "Setup has servo info",
+                              "exec_name": "dut_servo_host_present",
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            },
+                            {
+                              "name": "Verify servod is responsive",
+                              "conditions": [
+                                {
+                                  "name": "Setup has servo info",
+                                  "exec_name": "dut_servo_host_present",
+                                  "run_control": "RERUN_AFTER_RECOVERY"
+                                }
+                              ],
+                              "exec_name": "servod_echo",
+                              "exec_args": [
+                                "ssh_check:false"
+                              ],
+                              "timeout": "10s",
+                              "run_control": "ALWAYS_RUN"
+                            }
+                          ],
+                          "exec_name": "sample_pass",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "exec_name": "servo_set",
+                      "exec_args": [
+                        "command:power_state",
+                        "string_value:off",
+                        "timeout:30"
+                      ],
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Direct USB-drive to DUT",
+                      "docs": [
+                        "Switch servo's USB-drive to point to DUT."
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Is servod running",
+                          "docs": [
+                            "Verify that servo host specified in setup and servod is running."
+                          ],
+                          "dependencies": [
+                            {
+                              "name": "Setup has servo info",
+                              "exec_name": "dut_servo_host_present",
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            },
+                            {
+                              "name": "Verify servod is responsive",
+                              "conditions": [
+                                {
+                                  "name": "Setup has servo info",
+                                  "exec_name": "dut_servo_host_present",
+                                  "run_control": "RERUN_AFTER_RECOVERY"
+                                }
+                              ],
+                              "exec_name": "servod_echo",
+                              "exec_args": [
+                                "ssh_check:false"
+                              ],
+                              "timeout": "10s",
+                              "run_control": "ALWAYS_RUN"
+                            }
+                          ],
+                          "exec_name": "sample_pass",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "exec_name": "servo_set",
+                      "exec_args": [
+                        "command:image_usbkey_direction",
+                        "string_value:dut_sees_usbkey"
+                      ],
+                      "timeout": "20s",
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Sleep 10 seconds",
+                      "exec_name": "sample_sleep",
+                      "exec_args": [
+                        "sleep:10"
+                      ],
+                      "timeout": "11s",
+                      "allow_fail_after_recovery": true,
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Power ON DUT by servo",
+                      "docs": [
+                        "Turn DUT ON by servo and do not wait."
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Is servod running",
+                          "docs": [
+                            "Verify that servo host specified in setup and servod is running."
+                          ],
+                          "dependencies": [
+                            {
+                              "name": "Setup has servo info",
+                              "exec_name": "dut_servo_host_present",
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            },
+                            {
+                              "name": "Verify servod is responsive",
+                              "conditions": [
+                                {
+                                  "name": "Setup has servo info",
+                                  "exec_name": "dut_servo_host_present",
+                                  "run_control": "RERUN_AFTER_RECOVERY"
+                                }
+                              ],
+                              "exec_name": "servod_echo",
+                              "exec_args": [
+                                "ssh_check:false"
+                              ],
+                              "timeout": "10s",
+                              "run_control": "ALWAYS_RUN"
+                            }
+                          ],
+                          "exec_name": "sample_pass",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "exec_name": "servo_set",
+                      "exec_args": [
+                        "command:power_state",
+                        "string_value:on"
+                      ],
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Sleep 10 seconds",
+                      "exec_name": "sample_sleep",
+                      "exec_args": [
+                        "sleep:10"
+                      ],
+                      "timeout": "11s",
+                      "allow_fail_after_recovery": true,
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Wait to be SSHable (normal boot)",
+                      "docs": [
+                        "Try to wait device to be sshable after the device being rebooted.",
+                        "Waiting time 150 seconds."
+                      ],
+                      "exec_name": "cros_ssh",
+                      "timeout": "2m30s",
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Print active devices",
+                      "docs": [
+                        "Print active devices visible for DUT."
+                      ],
+                      "exec_name": "cros_run_command",
+                      "exec_args": [
+                        "host:dut",
+                        "command:lsblk",
+                        "background:false"
+                      ],
+                      "allow_fail_after_recovery": true,
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Is Flex booted from USB-drive",
+                      "docs": [
+                        "Check if device booted from USB in installer mode."
+                      ],
+                      "conditions": [
+                        {
+                          "name": "Is Flex device",
+                          "docs": [
+                            "Check that DUT is a Flex board"
+                          ],
+                          "exec_name": "dut_check_board",
+                          "exec_args": [
+                            "string_values:aurora,reven",
+                            "invert_result:false"
+                          ],
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "exec_name": "cros_run_command",
+                      "exec_args": [
+                        "host:dut",
+                        "command:is_running_from_installer |grep yes",
+                        "background:false"
+                      ],
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Run chromeos-install for Flex",
+                      "docs": [
+                        "Run chromeos-install for Flex DUTs with detecting destination.",
+                        "Flex device does not detect destination as part of chromeos-install script."
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Is Flex device",
+                          "docs": [
+                            "Check that DUT is a Flex board"
+                          ],
+                          "exec_name": "dut_check_board",
+                          "exec_args": [
+                            "string_values:aurora,reven",
+                            "invert_result:false"
+                          ],
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "exec_name": "cros_run_command",
+                      "exec_args": [
+                        "host:dut",
+                        "command:chromeos-install --dst $(lsblk --bytes --output NAME  --paths -I 259 -n -d) --yes",
+                        "background:false"
+                      ],
+                      "timeout": "10m0s",
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Sleep 10 seconds",
+                      "exec_name": "sample_sleep",
+                      "exec_args": [
+                        "sleep:10"
+                      ],
+                      "timeout": "11s",
+                      "allow_fail_after_recovery": true,
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Power OFF DUT by servo",
+                      "docs": [
+                        "Turn DUT OFF by servo and do not wait."
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Is servod running",
+                          "docs": [
+                            "Verify that servo host specified in setup and servod is running."
+                          ],
+                          "dependencies": [
+                            {
+                              "name": "Setup has servo info",
+                              "exec_name": "dut_servo_host_present",
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            },
+                            {
+                              "name": "Verify servod is responsive",
+                              "conditions": [
+                                {
+                                  "name": "Setup has servo info",
+                                  "exec_name": "dut_servo_host_present",
+                                  "run_control": "RERUN_AFTER_RECOVERY"
+                                }
+                              ],
+                              "exec_name": "servod_echo",
+                              "exec_args": [
+                                "ssh_check:false"
+                              ],
+                              "timeout": "10s",
+                              "run_control": "ALWAYS_RUN"
+                            }
+                          ],
+                          "exec_name": "sample_pass",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "exec_name": "servo_set",
+                      "exec_args": [
+                        "command:power_state",
+                        "string_value:off",
+                        "timeout:30"
+                      ],
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Direct USB-drive to servo host",
+                      "docs": [
+                        "Switch servo's USB-drive to point to servo-host."
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Is servod running",
+                          "docs": [
+                            "Verify that servo host specified in setup and servod is running."
+                          ],
+                          "dependencies": [
+                            {
+                              "name": "Setup has servo info",
+                              "exec_name": "dut_servo_host_present",
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            },
+                            {
+                              "name": "Verify servod is responsive",
+                              "conditions": [
+                                {
+                                  "name": "Setup has servo info",
+                                  "exec_name": "dut_servo_host_present",
+                                  "run_control": "RERUN_AFTER_RECOVERY"
+                                }
+                              ],
+                              "exec_name": "servod_echo",
+                              "exec_args": [
+                                "ssh_check:false"
+                              ],
+                              "timeout": "10s",
+                              "run_control": "ALWAYS_RUN"
+                            }
+                          ],
+                          "exec_name": "sample_pass",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "exec_name": "servo_set",
+                      "exec_args": [
+                        "command:image_usbkey_direction",
+                        "string_value:servo_sees_usbkey"
+                      ],
+                      "timeout": "20s",
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Power ON DUT by servo",
+                      "docs": [
+                        "Turn DUT ON by servo and do not wait."
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Is servod running",
+                          "docs": [
+                            "Verify that servo host specified in setup and servod is running."
+                          ],
+                          "dependencies": [
+                            {
+                              "name": "Setup has servo info",
+                              "exec_name": "dut_servo_host_present",
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            },
+                            {
+                              "name": "Verify servod is responsive",
+                              "conditions": [
+                                {
+                                  "name": "Setup has servo info",
+                                  "exec_name": "dut_servo_host_present",
+                                  "run_control": "RERUN_AFTER_RECOVERY"
+                                }
+                              ],
+                              "exec_name": "servod_echo",
+                              "exec_args": [
+                                "ssh_check:false"
+                              ],
+                              "timeout": "10s",
+                              "run_control": "ALWAYS_RUN"
+                            }
+                          ],
+                          "exec_name": "sample_pass",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "exec_name": "servo_set",
+                      "exec_args": [
+                        "command:power_state",
+                        "string_value:on"
+                      ],
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Wait to be SSHable (normal boot)",
+                      "docs": [
+                        "Try to wait device to be sshable after the device being rebooted.",
+                        "Waiting time 150 seconds."
+                      ],
+                      "exec_name": "cros_ssh",
+                      "timeout": "2m30s",
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                      "docs": [
+                        "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                      ],
+                      "exec_name": "dut_remove_repair_requests",
+                      "exec_args": [
+                        "requests:PROVISION,REIMAGE_BY_USBKEY"
+                      ],
+                      "run_control": "ALWAYS_RUN"
+                    }
+                  ],
+                  "exec_name": "sample_pass",
+                  "run_control": "ALWAYS_RUN"
+                },
+                {
                   "name": "Install OS in DEV mode by USB-drive",
                   "docs": [
                     "This action installs the test image on DUT after booking the DUT in dev mode."
@@ -66151,6 +68564,17 @@
                               ],
                               "exec_name": "cros_ssh",
                               "timeout": "2m30s",
+                              "run_control": "ALWAYS_RUN"
+                            },
+                            {
+                              "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                              "docs": [
+                                "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                              ],
+                              "exec_name": "dut_remove_repair_requests",
+                              "exec_args": [
+                                "requests:PROVISION,REIMAGE_BY_USBKEY"
+                              ],
                               "run_control": "ALWAYS_RUN"
                             }
                           ],
@@ -70014,6 +72438,17 @@
                               ],
                               "exec_name": "cros_ssh",
                               "timeout": "2m30s",
+                              "run_control": "ALWAYS_RUN"
+                            },
+                            {
+                              "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                              "docs": [
+                                "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                              ],
+                              "exec_name": "dut_remove_repair_requests",
+                              "exec_args": [
+                                "requests:PROVISION,REIMAGE_BY_USBKEY"
+                              ],
                               "run_control": "ALWAYS_RUN"
                             }
                           ],
@@ -75916,6 +78351,17 @@
                               "exec_name": "cros_ssh",
                               "timeout": "2m30s",
                               "run_control": "ALWAYS_RUN"
+                            },
+                            {
+                              "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                              "docs": [
+                                "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                              ],
+                              "exec_name": "dut_remove_repair_requests",
+                              "exec_args": [
+                                "requests:PROVISION,REIMAGE_BY_USBKEY"
+                              ],
+                              "run_control": "ALWAYS_RUN"
                             }
                           ],
                           "exec_name": "sample_pass",
@@ -79614,6 +82060,17 @@
                               ],
                               "exec_name": "cros_ssh",
                               "timeout": "2m30s",
+                              "run_control": "ALWAYS_RUN"
+                            },
+                            {
+                              "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                              "docs": [
+                                "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                              ],
+                              "exec_name": "dut_remove_repair_requests",
+                              "exec_args": [
+                                "requests:PROVISION,REIMAGE_BY_USBKEY"
+                              ],
                               "run_control": "ALWAYS_RUN"
                             }
                           ],
@@ -83327,6 +85784,17 @@
                                   ],
                                   "exec_name": "cros_ssh",
                                   "timeout": "2m30s",
+                                  "run_control": "ALWAYS_RUN"
+                                },
+                                {
+                                  "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                                  "docs": [
+                                    "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                                  ],
+                                  "exec_name": "dut_remove_repair_requests",
+                                  "exec_args": [
+                                    "requests:PROVISION,REIMAGE_BY_USBKEY"
+                                  ],
                                   "run_control": "ALWAYS_RUN"
                                 }
                               ],
@@ -88226,6 +90694,17 @@
                           "exec_name": "cros_ssh",
                           "timeout": "2m30s",
                           "run_control": "ALWAYS_RUN"
+                        },
+                        {
+                          "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                          "docs": [
+                            "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                          ],
+                          "exec_name": "dut_remove_repair_requests",
+                          "exec_args": [
+                            "requests:PROVISION,REIMAGE_BY_USBKEY"
+                          ],
+                          "run_control": "ALWAYS_RUN"
                         }
                       ],
                       "exec_name": "sample_pass",
@@ -90382,6 +92861,17 @@
                           ],
                           "exec_name": "cros_ssh",
                           "timeout": "2m30s",
+                          "run_control": "ALWAYS_RUN"
+                        },
+                        {
+                          "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                          "docs": [
+                            "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                          ],
+                          "exec_name": "dut_remove_repair_requests",
+                          "exec_args": [
+                            "requests:PROVISION,REIMAGE_BY_USBKEY"
+                          ],
                           "run_control": "ALWAYS_RUN"
                         }
                       ],
@@ -92591,6 +95081,17 @@
                                   ],
                                   "exec_name": "cros_ssh",
                                   "timeout": "2m30s",
+                                  "run_control": "ALWAYS_RUN"
+                                },
+                                {
+                                  "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                                  "docs": [
+                                    "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                                  ],
+                                  "exec_name": "dut_remove_repair_requests",
+                                  "exec_args": [
+                                    "requests:PROVISION,REIMAGE_BY_USBKEY"
+                                  ],
                                   "run_control": "ALWAYS_RUN"
                                 }
                               ],
@@ -94810,6 +97311,17 @@
                               "exec_name": "cros_ssh",
                               "timeout": "2m30s",
                               "run_control": "ALWAYS_RUN"
+                            },
+                            {
+                              "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                              "docs": [
+                                "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                              ],
+                              "exec_name": "dut_remove_repair_requests",
+                              "exec_args": [
+                                "requests:PROVISION,REIMAGE_BY_USBKEY"
+                              ],
+                              "run_control": "ALWAYS_RUN"
                             }
                           ],
                           "exec_name": "sample_pass",
@@ -96882,6 +99394,17 @@
                                   ],
                                   "exec_name": "cros_ssh",
                                   "timeout": "2m30s",
+                                  "run_control": "ALWAYS_RUN"
+                                },
+                                {
+                                  "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                                  "docs": [
+                                    "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                                  ],
+                                  "exec_name": "dut_remove_repair_requests",
+                                  "exec_args": [
+                                    "requests:PROVISION,REIMAGE_BY_USBKEY"
+                                  ],
                                   "run_control": "ALWAYS_RUN"
                                 }
                               ],
@@ -99065,6 +101588,17 @@
                                   "exec_name": "cros_ssh",
                                   "timeout": "2m30s",
                                   "run_control": "ALWAYS_RUN"
+                                },
+                                {
+                                  "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                                  "docs": [
+                                    "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                                  ],
+                                  "exec_name": "dut_remove_repair_requests",
+                                  "exec_args": [
+                                    "requests:PROVISION,REIMAGE_BY_USBKEY"
+                                  ],
+                                  "run_control": "ALWAYS_RUN"
                                 }
                               ],
                               "exec_name": "sample_pass",
@@ -101137,6 +103671,17 @@
                                       ],
                                       "exec_name": "cros_ssh",
                                       "timeout": "2m30s",
+                                      "run_control": "ALWAYS_RUN"
+                                    },
+                                    {
+                                      "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                                      "docs": [
+                                        "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                                      ],
+                                      "exec_name": "dut_remove_repair_requests",
+                                      "exec_args": [
+                                        "requests:PROVISION,REIMAGE_BY_USBKEY"
+                                      ],
                                       "run_control": "ALWAYS_RUN"
                                     }
                                   ],
@@ -103318,6 +105863,17 @@
                               "exec_name": "cros_ssh",
                               "timeout": "2m30s",
                               "run_control": "ALWAYS_RUN"
+                            },
+                            {
+                              "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                              "docs": [
+                                "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                              ],
+                              "exec_name": "dut_remove_repair_requests",
+                              "exec_args": [
+                                "requests:PROVISION,REIMAGE_BY_USBKEY"
+                              ],
+                              "run_control": "ALWAYS_RUN"
                             }
                           ],
                           "exec_name": "sample_pass",
@@ -105380,6 +107936,17 @@
                               ],
                               "exec_name": "cros_ssh",
                               "timeout": "2m30s",
+                              "run_control": "ALWAYS_RUN"
+                            },
+                            {
+                              "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                              "docs": [
+                                "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                              ],
+                              "exec_name": "dut_remove_repair_requests",
+                              "exec_args": [
+                                "requests:PROVISION,REIMAGE_BY_USBKEY"
+                              ],
                               "run_control": "ALWAYS_RUN"
                             }
                           ],
@@ -107484,6 +110051,17 @@
                                   ],
                                   "exec_name": "cros_ssh",
                                   "timeout": "2m30s",
+                                  "run_control": "ALWAYS_RUN"
+                                },
+                                {
+                                  "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                                  "docs": [
+                                    "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                                  ],
+                                  "exec_name": "dut_remove_repair_requests",
+                                  "exec_args": [
+                                    "requests:PROVISION,REIMAGE_BY_USBKEY"
+                                  ],
                                   "run_control": "ALWAYS_RUN"
                                 }
                               ],
@@ -111058,6 +113636,17 @@
                                   ],
                                   "exec_name": "cros_ssh",
                                   "timeout": "2m30s",
+                                  "run_control": "ALWAYS_RUN"
+                                },
+                                {
+                                  "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                                  "docs": [
+                                    "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                                  ],
+                                  "exec_name": "dut_remove_repair_requests",
+                                  "exec_args": [
+                                    "requests:PROVISION,REIMAGE_BY_USBKEY"
+                                  ],
                                   "run_control": "ALWAYS_RUN"
                                 }
                               ],
@@ -114878,6 +117467,17 @@
                               "exec_name": "cros_ssh",
                               "timeout": "2m30s",
                               "run_control": "ALWAYS_RUN"
+                            },
+                            {
+                              "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                              "docs": [
+                                "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                              ],
+                              "exec_name": "dut_remove_repair_requests",
+                              "exec_args": [
+                                "requests:PROVISION,REIMAGE_BY_USBKEY"
+                              ],
+                              "run_control": "ALWAYS_RUN"
                             }
                           ],
                           "exec_name": "sample_pass",
@@ -117888,6 +120488,17 @@
                                   ],
                                   "exec_name": "cros_ssh",
                                   "timeout": "2m30s",
+                                  "run_control": "ALWAYS_RUN"
+                                },
+                                {
+                                  "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                                  "docs": [
+                                    "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                                  ],
+                                  "exec_name": "dut_remove_repair_requests",
+                                  "exec_args": [
+                                    "requests:PROVISION,REIMAGE_BY_USBKEY"
+                                  ],
                                   "run_control": "ALWAYS_RUN"
                                 }
                               ],
@@ -123647,6 +126258,17 @@
                           "exec_name": "cros_ssh",
                           "timeout": "2m30s",
                           "run_control": "ALWAYS_RUN"
+                        },
+                        {
+                          "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                          "docs": [
+                            "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                          ],
+                          "exec_name": "dut_remove_repair_requests",
+                          "exec_args": [
+                            "requests:PROVISION,REIMAGE_BY_USBKEY"
+                          ],
+                          "run_control": "ALWAYS_RUN"
                         }
                       ],
                       "exec_name": "sample_pass",
@@ -125759,6 +128381,17 @@
                                   ],
                                   "exec_name": "cros_ssh",
                                   "timeout": "2m30s",
+                                  "run_control": "ALWAYS_RUN"
+                                },
+                                {
+                                  "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                                  "docs": [
+                                    "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                                  ],
+                                  "exec_name": "dut_remove_repair_requests",
+                                  "exec_args": [
+                                    "requests:PROVISION,REIMAGE_BY_USBKEY"
+                                  ],
                                   "run_control": "ALWAYS_RUN"
                                 }
                               ],
@@ -129060,6 +131693,17 @@
                                   ],
                                   "exec_name": "cros_ssh",
                                   "timeout": "2m30s",
+                                  "run_control": "ALWAYS_RUN"
+                                },
+                                {
+                                  "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                                  "docs": [
+                                    "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                                  ],
+                                  "exec_name": "dut_remove_repair_requests",
+                                  "exec_args": [
+                                    "requests:PROVISION,REIMAGE_BY_USBKEY"
+                                  ],
                                   "run_control": "ALWAYS_RUN"
                                 }
                               ],
@@ -133376,6 +136020,17 @@
                               "exec_name": "cros_ssh",
                               "timeout": "2m30s",
                               "run_control": "ALWAYS_RUN"
+                            },
+                            {
+                              "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                              "docs": [
+                                "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                              ],
+                              "exec_name": "dut_remove_repair_requests",
+                              "exec_args": [
+                                "requests:PROVISION,REIMAGE_BY_USBKEY"
+                              ],
+                              "run_control": "ALWAYS_RUN"
                             }
                           ],
                           "exec_name": "sample_pass",
@@ -135425,6 +138080,17 @@
                                   ],
                                   "exec_name": "cros_ssh",
                                   "timeout": "2m30s",
+                                  "run_control": "ALWAYS_RUN"
+                                },
+                                {
+                                  "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                                  "docs": [
+                                    "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                                  ],
+                                  "exec_name": "dut_remove_repair_requests",
+                                  "exec_args": [
+                                    "requests:PROVISION,REIMAGE_BY_USBKEY"
+                                  ],
                                   "run_control": "ALWAYS_RUN"
                                 }
                               ],
@@ -137491,6 +140157,17 @@
                               "exec_name": "cros_ssh",
                               "timeout": "2m30s",
                               "run_control": "ALWAYS_RUN"
+                            },
+                            {
+                              "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                              "docs": [
+                                "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                              ],
+                              "exec_name": "dut_remove_repair_requests",
+                              "exec_args": [
+                                "requests:PROVISION,REIMAGE_BY_USBKEY"
+                              ],
+                              "run_control": "ALWAYS_RUN"
                             }
                           ],
                           "exec_name": "sample_pass",
@@ -139540,6 +142217,17 @@
                                   ],
                                   "exec_name": "cros_ssh",
                                   "timeout": "2m30s",
+                                  "run_control": "ALWAYS_RUN"
+                                },
+                                {
+                                  "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                                  "docs": [
+                                    "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                                  ],
+                                  "exec_name": "dut_remove_repair_requests",
+                                  "exec_args": [
+                                    "requests:PROVISION,REIMAGE_BY_USBKEY"
+                                  ],
                                   "run_control": "ALWAYS_RUN"
                                 }
                               ],
@@ -142493,6 +145181,17 @@
                           ],
                           "exec_name": "cros_ssh",
                           "timeout": "2m30s",
+                          "run_control": "ALWAYS_RUN"
+                        },
+                        {
+                          "name": "Remove REIMAGE_BY_USBKEY repair-request",
+                          "docs": [
+                            "Remove REIMAGE_BY_USBKEY and PROVISION repair-requests."
+                          ],
+                          "exec_name": "dut_remove_repair_requests",
+                          "exec_args": [
+                            "requests:PROVISION,REIMAGE_BY_USBKEY"
+                          ],
                           "run_control": "ALWAYS_RUN"
                         }
                       ],
