@@ -1,6 +1,9 @@
 [submodule "bootstrap/virtualenv-ext"]
 	path = bootstrap/virtualenv-ext
 	url = https://chromium.googlesource.com/external/github.com/pypa/virtualenv
+[submodule "exp"]
+	path = exp
+	url = https://chromium.googlesource.com/infra/experimental
 [submodule "luci"]
 	path = luci
 	url = https://chromium.googlesource.com/infra/luci/luci-py
@@ -52,3 +55,4 @@
 [submodule "appengine/third_party/npm_modules"]
 	path = appengine/third_party/npm_modules
 	url = https://chromium.googlesource.com/infra/third_party/npm_modules.git
+	gclient-condition = checkout_linux or checkout_mac

@@ -31,6 +31,10 @@ deps = {
      "{external_github}/pypa/virtualenv@" +
      "fdfec65ff031997503fb409f365ee3aeb4c2c89f",
 
+  "exp":
+     "{chromium_git}/infra/experimental@" +
+     "d4df14697d191ec5f3b2365406a52940800be29e",
+
   "luci":
      "{chromium_git}/infra/luci/luci-py@" +
      "94edb82126fabc945413a324c431b8f8e7d70d9a",
