@@ -16,6 +16,24 @@
       "message": "Josip, I\u0027m not sure why my repo insists on adding the `luci` file but I don\u0027t have owners for it (also asked in the LUCI users chat).",
       "revId": "69062badc9d5a12e5e004e835d54d32f1b9ba11f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07438a6a_35f34421",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1560543
+      },
+      "writtenOn": "2023-08-11T16:43:17Z",
+      "side": 1,
+      "message": "LUCI shouldn\u0027t be added, unless you want to modify DEPS file too. https://chromium.googlesource.com/chromium/src/+/refs/heads/main/docs/dependencies.md goes into details how to undo gitlink update.",
+      "parentUuid": "2203f89e_9067e34a",
+      "revId": "69062badc9d5a12e5e004e835d54d32f1b9ba11f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
