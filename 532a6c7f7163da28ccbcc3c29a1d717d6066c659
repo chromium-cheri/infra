@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30708440_3588e8d7",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-08-11T15:28:34Z",
+      "side": 1,
+      "message": "I think you meant \"since its\"?",
+      "range": {
+        "startLine": 433,
+        "startChar": 52,
+        "endLine": 433,
+        "endChar": 60
+      },
+      "revId": "532a6c7f7163da28ccbcc3c29a1d717d6066c659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
