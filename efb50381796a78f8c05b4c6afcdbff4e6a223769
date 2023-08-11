@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86287d85_cfa631ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1477897
+      },
+      "writtenOn": "2023-08-11T02:31:10Z",
+      "side": 1,
+      "message": "This is the CL you asked for!",
+      "revId": "efb50381796a78f8c05b4c6afcdbff4e6a223769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c08f5c4_6be86947",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1477897
+      },
+      "writtenOn": "2023-08-11T02:31:10Z",
+      "side": 1,
+      "message": "So just adding false here didn\u0027t fix the issue. I added false in provision.go and I think that one made the task succeed. There\u0027s also a buncha other files with NoMetrics set as false, I don\u0027t know if you want me to change all of them.",
+      "revId": "efb50381796a78f8c05b4c6afcdbff4e6a223769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
