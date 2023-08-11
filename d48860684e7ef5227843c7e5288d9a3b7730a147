@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f31a51d_5109a863",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-08-11T15:58:06Z",
+      "side": 1,
+      "message": "Thanks.",
+      "revId": "d48860684e7ef5227843c7e5288d9a3b7730a147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d79c4e12_622fdbfb",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-08-11T15:58:06Z",
+      "side": 1,
+      "message": "I understand GOARCH\u003darm is out scope here despite also being 32-bit.",
+      "range": {
+        "startLine": 204,
+        "startChar": 26,
+        "endLine": 204,
+        "endChar": 31
+      },
+      "revId": "d48860684e7ef5227843c7e5288d9a3b7730a147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
