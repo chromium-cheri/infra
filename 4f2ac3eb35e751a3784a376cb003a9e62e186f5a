@@ -51,6 +51,24 @@
       "parentUuid": "5bddd3b2_ce7e5d3c",
       "revId": "4f2ac3eb35e751a3784a376cb003a9e62e186f5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0f7de74_3a646c17",
+        "filename": "go/src/infra/cmd/mallet/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-11T22:33:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "abb9e200_3186523b",
+      "revId": "4f2ac3eb35e751a3784a376cb003a9e62e186f5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
