@@ -33,6 +33,24 @@
       "message": "please specify what for and how it can be used later.",
       "revId": "4f2ac3eb35e751a3784a376cb003a9e62e186f5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abb9e200_3186523b",
+        "filename": "go/src/infra/cmd/mallet/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1477897
+      },
+      "writtenOn": "2023-08-11T21:54:09Z",
+      "side": 1,
+      "message": "I added as much detail as I know, please correct me on where I am wrong! And if you want more detail, then tell me what to add. Thank you!",
+      "parentUuid": "5bddd3b2_ce7e5d3c",
+      "revId": "4f2ac3eb35e751a3784a376cb003a9e62e186f5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
