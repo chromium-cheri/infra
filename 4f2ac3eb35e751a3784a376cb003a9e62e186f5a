@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24ba76a7_effb0414",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-11T15:56:12Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "4f2ac3eb35e751a3784a376cb003a9e62e186f5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bddd3b2_ce7e5d3c",
+        "filename": "go/src/infra/cmd/mallet/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-11T15:56:12Z",
+      "side": 1,
+      "message": "please specify what for and how it can be used later.",
+      "revId": "4f2ac3eb35e751a3784a376cb003a9e62e186f5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
