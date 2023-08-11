@@ -33,6 +33,24 @@
       "message": "This also depends on Gerrit permissions setup to allow docker-image-builder@chops-service-accounts.iam.gserviceaccount.com to upload CLs to infradata/cloud-run and trigger CR+2.",
       "revId": "14eb83eb0db911977e722d0d2541a29d9e34941c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccc25018_57bae55f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-08-11T22:53:55Z",
+      "side": 1,
+      "message": "Yes. I\u0027ve already set up these:\n\n* https://chrome-internal.googlesource.com/infradata/cloud-run/+/refs/meta/config/project.config#35\n* https://chrome-infra-auth.appspot.com/auth/groups/project-infradata-cloud-run-committers\n* http://shortn/_FzybMPgdE1",
+      "parentUuid": "218b2f99_40a487b4",
+      "revId": "14eb83eb0db911977e722d0d2541a29d9e34941c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
