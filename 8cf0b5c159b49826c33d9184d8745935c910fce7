@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17892c88_73d035f5",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/testmetrics/integration_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-08-11T17:31:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06864e9d_bbfdb907",
+      "revId": "8cf0b5c159b49826c33d9184d8745935c910fce7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2281a65_7685ce0b",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1196312_a251f6e4",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/testmetrics/integration_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-08-11T17:31:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2281a65_7685ce0b",
+      "revId": "8cf0b5c159b49826c33d9184d8745935c910fce7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54f0e450_eb42dd93",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-08-10T23:55:04Z",
       "side": 1,
       "message": "Colocate the data setup with the actual assertions. It should be clear what data each test case is testing. You can accomplish this via:\n1) Using date partitions to isolate each test case\n2) Deleting the table data between test cases (which means you can\u0027t run this test in parallel mode)",
+      "revId": "8cf0b5c159b49826c33d9184d8745935c910fce7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c57e3b6_e42b6f92",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/testmetrics/integration_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-08-11T17:31:03Z",
+      "side": 1,
+      "message": "Unfortunately I wasn\u0027t able to even delete rows with a streaming buffer so I had to go with date partitions. I\u0027m probably going to eventually abandon the inserter to avoid this problem",
+      "parentUuid": "54f0e450_eb42dd93",
       "revId": "8cf0b5c159b49826c33d9184d8745935c910fce7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
