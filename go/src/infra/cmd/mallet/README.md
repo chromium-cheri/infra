@@ -24,4 +24,11 @@ go build
 go run main.go local -dev-jump-host [ip address of dut]
 ```
 
+## Alternative mallet command (Also runs auto-repair locally)
+
+```
+go run main.go config > generated_config.json
+./mallet recovery -config generated_config.json [DUT_NAME]
+```
+
 [Go env setup]: http://go/fleet-creating-work-env
