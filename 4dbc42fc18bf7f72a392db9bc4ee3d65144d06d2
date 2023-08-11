@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65970c2b_3f71cea0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-11T19:20:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02c319e2_4bc25bde",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 16
+      },
+      "revId": "4dbc42fc18bf7f72a392db9bc4ee3d65144d06d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d8ef2f0_ab20e2d2",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-08-11T19:12:30Z",
       "side": 1,
       "message": "Does Paris use a different commit message format?\n\nMaybe this needs to be BUG\u003d and TEST\u003d ?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 5
+      },
+      "revId": "4dbc42fc18bf7f72a392db9bc4ee3d65144d06d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b51790c_887d3a22",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-11T19:20:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d8ef2f0_ab20e2d2",
       "range": {
         "startLine": 11,
         "startChar": 0,
