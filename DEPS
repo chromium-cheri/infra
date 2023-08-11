@@ -31,6 +31,10 @@ deps = {
      "{external_github}/pypa/virtualenv@" +
      "fdfec65ff031997503fb409f365ee3aeb4c2c89f",
 
+  "exp":
+     "{chromium_git}/infra/experimental@" +
+     "d4df14697d191ec5f3b2365406a52940800be29e",
+
   "luci":
      "{chromium_git}/infra/luci/luci-py@" +
      "a7f461b4cf100b47b93141dbd2a88f40b706c3c9",
@@ -105,13 +109,6 @@ deps = {
   "appengine/third_party/dateutil":
      "{chromium_git}/external/code.launchpad.net/dateutil/@" +
      "8c6026ba09716a4e164f5420120bfe2ebb2d9d82",
-
-  "appengine/third_party/npm_modules": {
-     "url":
-        "{chromium_git}/infra/third_party/npm_modules.git@" +
-        "81e9eccce6089f4155fdc1935b1d430bd6411b95",
-     "condition": "checkout_linux or checkout_mac",
-  },
 
   "cipd/gcloud": {
     'packages': [
