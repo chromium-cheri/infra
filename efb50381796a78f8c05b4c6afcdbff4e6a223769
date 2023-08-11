@@ -33,6 +33,24 @@
       "message": "So just adding false here didn\u0027t fix the issue. I added false in provision.go and I think that one made the task succeed. There\u0027s also a buncha other files with NoMetrics set as false, I don\u0027t know if you want me to change all of them.",
       "revId": "efb50381796a78f8c05b4c6afcdbff4e6a223769",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c11ef5b4_f5907777",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-11T15:57:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6c08f5c4_6be86947",
+      "revId": "efb50381796a78f8c05b4c6afcdbff4e6a223769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
