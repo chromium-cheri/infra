@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d187b5a_f850580d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1477897
+      },
+      "writtenOn": "2023-08-12T03:40:37Z",
+      "side": 1,
+      "message": "What do you mean by this?",
+      "parentUuid": "06533965_923de5d1",
+      "revId": "1943f3bcdd6dcb38becdd9df48cdf6d52df7b084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "13f7ed55_75a8acac",
         "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
         "patchSetId": 1
@@ -66,6 +84,24 @@
       "writtenOn": "2023-08-11T15:54:46Z",
       "side": 1,
       "message": "please add also here as recovery action.",
+      "revId": "1943f3bcdd6dcb38becdd9df48cdf6d52df7b084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ca514fb_9ba30035",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1477897
+      },
+      "writtenOn": "2023-08-12T03:40:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f939b9a_2a790220",
       "revId": "1943f3bcdd6dcb38becdd9df48cdf6d52df7b084",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
