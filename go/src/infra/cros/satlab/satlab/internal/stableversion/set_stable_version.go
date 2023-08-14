@@ -192,9 +192,9 @@ func (c *setStableVersionRun) innerRunHostname(ctx context.Context, a subcommand
 func WriteLocalStableVersion(recovery_version *RecoveryVersion, path string) error {
 
 	// Create recovery_versions directory if not yet created
-	err := os.MkdirAll(path, os.ModePerm)
+	_, err := os.Stat(path)
 	if err != nil {
-		return errors.Annotate(err, "mkdir recovery version").Err()
+		return err
 	}
 
 	fname := fmt.Sprintf("%s%s-%s.json", path, recovery_version.Board, recovery_version.Model)
