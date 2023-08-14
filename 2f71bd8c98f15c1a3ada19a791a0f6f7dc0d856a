@@ -16,6 +16,24 @@
       "message": "LGTM.\n\nThanks, Brian! I think `chroot_util.py` is quite new?",
       "revId": "2f71bd8c98f15c1a3ada19a791a0f6f7dc0d856a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87961a18_16c87709",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2023-08-14T17:08:17Z",
+      "side": 1,
+      "message": "\u003e I think `chroot_util.py` is quite new?\n\n(chroot_lib, not chroot_util)\n\nNo, it\u0027s not really new (May 2019). It\u0027s been augmented approx 6 months ago to handle this `out_path` stuff though, as _that_ is a new design feature.\n\nIs there a particular concern you have? For example, are you concerned about release branches, or just ToT? (chroot_lib should support this stuff for the last several months, at least, so I doubt even that should be a problem.)\n\nOr are you just wondering if this was \"broken\" in some sense for a long time? For such a question: debatably, but not really. I think the build team would _like_ many services like this to be abstracted behind the build API, such that entering and exiting the chroot (or, marshalling input/output files in/out of the chroot as needed) can be handled closer to the API boundary, and patches like this don\u0027t need to happen much. But some scripts like this (that handle chroot entry on its own) kinda have to exist in practice.",
+      "parentUuid": "69edfe05_95057172",
+      "revId": "2f71bd8c98f15c1a3ada19a791a0f6f7dc0d856a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
