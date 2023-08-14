@@ -1,0 +1,79 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66956e46_f4f7fd1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-08-14T19:41:46Z",
+      "side": 1,
+      "message": "some small changes requested but overall, looks good!",
+      "revId": "0661c874211aff1973f9438acc0cebb3bba65eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "450ac29d_0cbe5b58",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/testmetrics/integration_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-08-14T19:41:46Z",
+      "side": 1,
+      "message": "\u003e \"partion\" is a possible misspelling of \"partition\".\n\ntypo.",
+      "parentUuid": "4214e578_0171fc18",
+      "range": {
+        "startLine": 46,
+        "startChar": 5,
+        "endLine": 46,
+        "endChar": 12
+      },
+      "revId": "0661c874211aff1973f9438acc0cebb3bba65eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb8941b4_a59abdd1",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/testmetrics/integration_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-08-14T19:41:46Z",
+      "side": 1,
+      "message": "AddTime might not be a great way to handle this, since it requires the user to know what date `createResult()` uses. Maybe `SetTime()` instead?",
+      "revId": "0661c874211aff1973f9438acc0cebb3bba65eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f162a5d_067e2493",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/testmetrics/integration_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-08-14T19:41:46Z",
+      "side": 1,
+      "message": "This row needed?",
+      "revId": "0661c874211aff1973f9438acc0cebb3bba65eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
