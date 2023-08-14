@@ -101,6 +101,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90ac29f3_179cb21c",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/testmetrics/integration_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-08-14T23:26:40Z",
+      "side": 1,
+      "message": "It\u0027s actually not clear to me which rows are included in the 3 that you\u0027re testing below. I assume:\n```\nrf.createResult()\nrf.createResult().Failed()\nrf.createResult().AddTime(time.Hour * 24)\n```\nSo, similar to the comment below, maybe adding comments is all that\u0027s needed.",
+      "parentUuid": "66c69e84_77832a37",
+      "revId": "0661c874211aff1973f9438acc0cebb3bba65eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f162a5d_067e2493",
@@ -132,6 +150,24 @@
       "side": 1,
       "message": "I added it to ensure we don\u0027t accidentally dedupe results at some point in the rolling up. Moved it to make the failed result less confusing",
       "parentUuid": "7f162a5d_067e2493",
+      "revId": "0661c874211aff1973f9438acc0cebb3bba65eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0722f0a_1cd16872",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/testmetrics/integration_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-08-14T23:26:40Z",
+      "side": 1,
+      "message": "Maybe a comment as to why each row is there would help understand what the expected result should be. I thought the duplicate row was already tested in the test case above.",
+      "parentUuid": "f9bd3261_a0b39325",
       "revId": "0661c874211aff1973f9438acc0cebb3bba65eba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
