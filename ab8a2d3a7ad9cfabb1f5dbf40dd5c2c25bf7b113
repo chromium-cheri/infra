@@ -16,6 +16,24 @@
       "message": "better to upgrade to v4\nrather than discarding v3\u0027s data?",
       "revId": "ab8a2d3a7ad9cfabb1f5dbf40dd5c2c25bf7b113",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3695e94_2ea768fe",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-08-14T03:01:17Z",
+      "side": 1,
+      "message": "I don\u0027t think so.",
+      "parentUuid": "eb6ef92b_da1db22e",
+      "revId": "ab8a2d3a7ad9cfabb1f5dbf40dd5c2c25bf7b113",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
