@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1cf93da_0202acfb",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/App.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-08-14T16:03:22Z",
+      "side": 1,
+      "message": "Taken care of in this cl https://chromium-review.googlesource.com/c/infra/infra/+/4775123",
+      "parentUuid": "75e02f3c_9c5fccb1",
+      "revId": "098cfbf35f5de36f6b998285faf935c2fe0a7e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d258674_d8369c8d",
