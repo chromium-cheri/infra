@@ -16,6 +16,24 @@
       "message": "Can you add the code at or just after the v3_quadrant hub commit?  Security guidance is to try to wait at least 3 weeks before using anything published publicly on the internet, even though this is technically from within chrome and the change looks sane, the v3_quadrant code seems to be almost a month old now.",
       "revId": "e32af29eb63e0e63772e1108a0bf886d65fbf63e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b011aef4_c642f374",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2023-08-14T21:43:58Z",
+      "side": 1,
+      "message": "Security here: this looks fine as-is, since the patches being vendored in are all older than 3 weeks (see https://chromium.googlesource.com/catapult/+log/refs/heads/main/devil).",
+      "parentUuid": "b1e2ce95_055d6554",
+      "revId": "e32af29eb63e0e63772e1108a0bf886d65fbf63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
