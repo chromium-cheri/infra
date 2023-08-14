@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4567ad8_82bedc07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-08-14T18:51:32Z",
+      "side": 1,
+      "message": "Some small comments",
+      "revId": "d0a9c1493cbe227741dcf58eb53b3ced6837948d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c755a12_741a611a",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/App.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-08-14T18:51:32Z",
+      "side": 1,
+      "message": "This should be `components \u003d local.split(\u0027,\u0027)` and you don\u0027t need the `||`",
+      "revId": "d0a9c1493cbe227741dcf58eb53b3ced6837948d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "899244fd_618e70e8",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/navbar/NavBar.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-08-14T18:51:32Z",
+      "side": 1,
+      "message": "This might be a little cleaner if you do something like:\n```\nfinalDisplay.push((\n  \u003cp style\u003d...\u003e\n    {x \u003d\u003d\u003d 0 ? \u0027,\u0026nbsp;\u0027 : \u0027\u0027}\n    {components[x]}\n  \u003c/p\u003e\n))\n```\npretty sure you can also do this as a map too if you want.",
+      "revId": "d0a9c1493cbe227741dcf58eb53b3ced6837948d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
