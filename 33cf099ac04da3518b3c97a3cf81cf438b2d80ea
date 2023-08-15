@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2453f89e_5f1503f1",
+        "filename": "appengine/chromium_status/appengine_module/chromium_status/status.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-08-15T08:24:04Z",
+      "side": 1,
+      "message": "Maybe a slightly more descriptive name? What are you fetching?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 11
+      },
+      "revId": "33cf099ac04da3518b3c97a3cf81cf438b2d80ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f0351e2_1fbb83db",
+        "filename": "appengine/chromium_status/appengine_module/chromium_status/status.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-08-15T08:24:04Z",
+      "side": 1,
+      "message": "because the date keeps changing, the offset is unreliable isn\u0027t it?",
+      "revId": "33cf099ac04da3518b3c97a3cf81cf438b2d80ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba767064_5841debd",
+        "filename": "appengine/chromium_status/appengine_module/chromium_status/status.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-08-15T08:24:04Z",
+      "side": 1,
+      "message": "Maybe leave any that are already done alone to reduce write traffic?",
+      "revId": "33cf099ac04da3518b3c97a3cf81cf438b2d80ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aee4bc98_3781f0ef",
+        "filename": "appengine/chromium_status/appengine_module/chromium_status/status.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-08-15T08:24:04Z",
+      "side": 1,
+      "message": "Once you get to the end, you will never go back to the start?  Or did I miss something?",
+      "revId": "33cf099ac04da3518b3c97a3cf81cf438b2d80ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
