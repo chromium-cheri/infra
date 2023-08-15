@@ -16,6 +16,23 @@
       "message": "Still slightly janky, but fairly close to monorail\u0027s behavior",
       "revId": "39e76c7ccc31b5fe94a545bf2cf0c83253547b5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0597034_126587f3",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/navbar/NavBar.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-08-15T06:44:47Z",
+      "side": 1,
+      "message": "This was the key. freeSolo turns the input into a single text field, which could then be manipulated to show what we want.",
+      "revId": "39e76c7ccc31b5fe94a545bf2cf0c83253547b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
