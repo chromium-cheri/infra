@@ -1,2 +1,80 @@
-# Do not modify this file, because it will be overriden by cron_prod.yaml or cron_staging.yaml during deployment.
-# If you need to modify cron jobs, modify cron_prod.yaml and/or cron_staging.yaml instead.
+cron:
+- description: Send ts_mon metrics
+  url: /internal/cron/ts_mon/housekeeping
+  schedule: every 1 minutes
+
+- description: Update bug queues
+  url: /internal/cron/bugqueue
+  schedule: every 24 hours
+
+- description: Update cached annotation metadata
+  url: /internal/cron/annotations_refresh
+  schedule: every 15 minutes
+
+- description: Delete old annotations
+  url: /internal/cron/annotations_flush_old
+  schedule: every 1 hours
+
+- description: Delete old alerts
+  url: /internal/cron/alerts_flush_old
+  schedule: every 24 hours
+
+- description: Update Android alerts
+  url: /_cron/analyze/android
+  schedule: every 30 minutes
+  target: analyzer
+
+- description: Update Chromium alerts
+  url: /_cron/analyze/chromium
+  schedule: every 30 minutes
+  target: analyzer
+
+- description: Update ChromeOS Alerts
+  url: /_cron/analyze/chromeos
+  schedule: every 30 minutes
+  target: analyzer
+
+- description: Update iOS alerts
+  url: /_cron/analyze/ios
+  schedule: every 30 minutes
+  target: analyzer
+
+- description: Update Chromium Perf alerts
+  url: /_cron/analyze/chromium.perf
+  schedule: every 30 minutes
+  target: analyzer
+
+- description: Update Chromium GPU alerts
+  url: /_cron/analyze/chromium.gpu
+  schedule: every  30 minutes
+  target: analyzer
+
+- description: Update Chromium Clang alerts
+  url: /_cron/analyze/chromium.clang
+  schedule: every 30 minutes
+  target: analyzer
+
+- description: Update Fuchsia alerts
+  url: /_cron/analyze/fuchsia
+  schedule: every 30 minutes
+  target: analyzer
+
+- description: Update Release Branch alerts
+  url: /_cron/analyze/chrome_browser_release
+  schedule: every 30 minutes
+  target: analyzer
+
+- description: Update Angle alerts
+  url: /_cron/analyze/angle
+  schedule: every 30 minutes
+  target: analyzer
+
+- description: Query BigQuery Chrome Project
+  url: /_cron/bq_query/chrome
+  schedule: every 30 minutes
+  target: analyzer
+
+- description: Update Dawn alerts
+  url: /_cron/analyze/dawn
+  schedule: every 30 minutes
+  target: analyzer
