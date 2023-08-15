@@ -1645,7 +1645,6 @@ func (x *WifiRouterHost) GetModel() string {
 	}
 	return ""
 }
-
 // Deprecated: Marked as deprecated in infra/cros/recovery/tlw/models.proto.
 func (x *WifiRouterHost) GetBoard() string {
 	if x != nil {
