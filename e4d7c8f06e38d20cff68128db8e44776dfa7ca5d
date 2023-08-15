@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bf77a4c_1af36b38",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-08-15T14:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "344ba4c5_19267c63",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 35
+      },
+      "revId": "e4d7c8f06e38d20cff68128db8e44776dfa7ca5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fca774fd_0a988f3a",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-08-04T05:21:23Z",
       "side": 1,
       "message": "Do we need this one? I didn\u0027t think the old GAEv1 apps exposed it, so I can\u0027t see how the frontend would be dependent on it. Delete?\n\nThis is used in LUCI Analysis/MILO to allow the frontend to exchange cookies for OAuth tokens to then make pRPCs, as pRPCs cannot be authenticated via cookie based auth. This app does not use pRPC, as far as I can see.",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 75,
+        "endChar": 42
+      },
+      "revId": "e4d7c8f06e38d20cff68128db8e44776dfa7ca5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f23a615_d4eef4e6",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-08-15T14:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fca774fd_0a988f3a",
       "range": {
         "startLine": 75,
         "startChar": 2,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3273c63_5d4af374",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-08-15T14:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66df5d2b_78bd0812",
+      "range": {
+        "startLine": 66,
+        "startChar": 1,
+        "endLine": 66,
+        "endChar": 35
+      },
+      "revId": "e4d7c8f06e38d20cff68128db8e44776dfa7ca5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "585aa222_6f939853",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-08-04T05:21:23Z",
       "side": 1,
       "message": "ditto cases here, reducing nesting would improve readability",
+      "range": {
+        "startLine": 197,
+        "startChar": 28,
+        "endLine": 197,
+        "endChar": 46
+      },
+      "revId": "e4d7c8f06e38d20cff68128db8e44776dfa7ca5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8eb243b9_0813ac4e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-08-15T14:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "585aa222_6f939853",
       "range": {
         "startLine": 197,
         "startChar": 28,
@@ -134,6 +230,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72051bfa_72908359",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-08-15T14:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66ecf8d1_4309a6e2",
+      "range": {
+        "startLine": 261,
+        "startChar": 0,
+        "endLine": 261,
+        "endChar": 0
+      },
+      "revId": "e4d7c8f06e38d20cff68128db8e44776dfa7ca5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d9a507f_0a3208a8",
@@ -147,6 +267,30 @@
       "writtenOn": "2023-08-04T05:21:23Z",
       "side": 1,
       "message": "We\u0027re registering this, but not passing an analytics ID via the command line. This old app didn\u0027t seem to be doing this. Delete?",
+      "range": {
+        "startLine": 266,
+        "startChar": 2,
+        "endLine": 266,
+        "endChar": 33
+      },
+      "revId": "e4d7c8f06e38d20cff68128db8e44776dfa7ca5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a203e19_e795a0c5",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-08-15T14:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d9a507f_0a3208a8",
       "range": {
         "startLine": 266,
         "startChar": 2,
@@ -174,6 +318,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20326f4a_c648b9c0",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-08-15T14:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6fb1d6d_81ac8255",
+      "revId": "e4d7c8f06e38d20cff68128db8e44776dfa7ca5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38bd7b35_e185b079",
@@ -187,6 +349,30 @@
       "writtenOn": "2023-08-04T05:21:23Z",
       "side": 1,
       "message": "There are no task queues in this app, delete?",
+      "range": {
+        "startLine": 271,
+        "startChar": 2,
+        "endLine": 271,
+        "endChar": 26
+      },
+      "revId": "e4d7c8f06e38d20cff68128db8e44776dfa7ca5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08935d31_1f86fdd3",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-08-15T14:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38bd7b35_e185b079",
       "range": {
         "startLine": 271,
         "startChar": 2,
@@ -220,6 +406,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f39e245b_7a479c4c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-08-15T14:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0409344a_e8674fcb",
+      "range": {
+        "startLine": 312,
+        "startChar": 3,
+        "endLine": 312,
+        "endChar": 26
+      },
+      "revId": "e4d7c8f06e38d20cff68128db8e44776dfa7ca5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b519327_11ee5af6",
@@ -233,6 +443,30 @@
       "writtenOn": "2023-08-04T05:21:23Z",
       "side": 1,
       "message": "Prefer to migrate these cron job endpoints to LUCI Server framework cron module.\n\nThe new cron module also handles verifying requests come from Cloud Scheduler, so you do not need to worry about that anymore.\n\nSee https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4749862 for example.\n\n1. Update cron.yaml to send requests to /internal/cron/ instead of /_cron/.\n2. Add cron module: `cron.NewModuleFromFlags(),`\n3. Register cron handlers: cron.RegisterHandler(...)\n\nNew cron handler does not support parameterised endpoints, suggest just hardcoding the five that are also in cron.yaml or having one endpoint do all five and move the hardcoding from cron.yaml into the implementation. Cron job IDs should not include slashes [1].\n\n[1] https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/cron/dispatcher.go;l\u003d97?q\u003dRegisterHandler%20cron%20lang:go",
+      "range": {
+        "startLine": 313,
+        "startChar": 2,
+        "endLine": 313,
+        "endChar": 26
+      },
+      "revId": "e4d7c8f06e38d20cff68128db8e44776dfa7ca5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e9c6cea_d6b15342",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-08-15T14:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b519327_11ee5af6",
       "range": {
         "startLine": 313,
         "startChar": 2,
@@ -260,6 +494,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ae123b2_7a13dafe",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-08-15T14:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "238c2a1e_16ed0772",
+      "revId": "e4d7c8f06e38d20cff68128db8e44776dfa7ca5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9627b773_b6c95384",
@@ -274,6 +526,30 @@
       "side": 1,
       "message": "\u003e \"Ingore\" is a possible misspelling of \"Ignore\".\n\nPlease fix.",
       "parentUuid": "19127e8c_42669d8e",
+      "range": {
+        "startLine": 318,
+        "startChar": 5,
+        "endLine": 318,
+        "endChar": 11
+      },
+      "revId": "e4d7c8f06e38d20cff68128db8e44776dfa7ca5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20766d28_c7687f18",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-08-15T14:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9627b773_b6c95384",
       "range": {
         "startLine": 318,
         "startChar": 5,
