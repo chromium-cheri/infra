@@ -63,6 +63,30 @@
       },
       "revId": "e2b07392e57bbf6dc972458563a6239cfd47130a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "028c1651_c535f41f",
+        "filename": "go/src/infra/cmd/crosfleet/internal/dut/dutcommon.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-08-15T16:04:35Z",
+      "side": 1,
+      "message": "Correct that we only need one here 👍\n\nSeems like returning an object with a cursor will result in faster replies too?",
+      "parentUuid": "c3a3d48d_22579c38",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 3
+      },
+      "revId": "e2b07392e57bbf6dc972458563a6239cfd47130a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
