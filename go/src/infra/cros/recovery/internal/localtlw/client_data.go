@@ -7,7 +7,10 @@ package localtlw
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
+	"io"
+	"os"
 
 	"go.chromium.org/luci/common/errors"
 	"google.golang.org/grpc/codes"
@@ -59,7 +62,11 @@ func (c *tlwClient) Version(ctx context.Context, req *tlw.VersionRequest) (*tlw.
 	case tlw.VersionRequest_CROS:
 		sv, err := c.getCrosStableVersion(ctx, dut)
 		if err != nil {
-			return nil, errors.Annotate(err, "version").Err()
+			log.Debugf(ctx, "version: %s", err)
+			sv, err = c.getLocalStableVersion(ctx, dut)
+			if err != nil {
+				return nil, errors.Annotate(err, "local version").Err()
+			}
 		}
 		log.Debugf(ctx, "Received Cros version: %#v", sv)
 		// Cache received version for future usage.
@@ -227,6 +234,38 @@ func (c *tlwClient) getCrosStableVersion(ctx context.Context, dut *tlw.Dut) (*tl
 			"os_image":   fmt.Sprintf("%s-release/%s", dut.GetChromeos().GetBoard(), res.GetCrosVersion()),
 			"fw_image":   res.GetFaftVersion(),
 			"fw_version": res.GetFirmwareVersion(),
+		},
+	}, nil
+}
+
+// getLocalStableVersion receives local stable versions for ChromeOS device.
+func (c *tlwClient) getLocalStableVersion(ctx context.Context, dut *tlw.Dut) (*tlw.VersionResponse, error) {
+
+	stableVersionPath := fmt.Sprintf("%s%s-%s.json", os.Getenv("DRONE_RECOVERY_VERSIONS_DIR"), dut.GetChromeos().GetBoard(), dut.GetChromeos().GetModel())
+
+	svFile, err := os.Open(stableVersionPath)
+	if err != nil {
+		return nil, errors.Annotate(err, "get local stable-version %q: cannot open stable version file", dut.Name).Err()
+	}
+	defer svFile.Close()
+
+	svByteArr, err := io.ReadAll(svFile)
+	if err != nil {
+		return nil, errors.Annotate(err, "get local stable-version %q: cannot read stable version file", dut.Name).Err()
+	}
+
+	recovery_version := tlw.RecoveryVersion{}
+	err = json.Unmarshal(svByteArr, &recovery_version)
+	if err != nil {
+		return nil, errors.Annotate(err, "get local stable-version %q: cannot parse stable version file", dut.Name).Err()
+	}
+	return &tlw.VersionResponse{
+		Value: map[string]string{
+			"board":      recovery_version.GetBoard(),
+			"model":      recovery_version.GetModel(),
+			"os_image":   recovery_version.GetOsImage(),
+			"fw_image":   recovery_version.GetFwImage(),
+			"fw_version": recovery_version.GetFwVersion(),
 		},
 	}, nil
 }

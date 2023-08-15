@@ -662,3 +662,12 @@ message CallServodResponse {
   chromiumos.config.api.test.xmlrpc.Value value = 1;
   bool fault = 2;
 }
+
+// RecoveryVersion represents stable version information to be used for repair
+message RecoveryVersion {
+    string board = 1;
+    string model = 2;
+    string os_image = 3;
+    string fw_version = 4;
+    string fw_image = 5;
+}
