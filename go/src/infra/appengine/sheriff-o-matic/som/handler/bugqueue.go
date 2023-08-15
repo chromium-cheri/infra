@@ -11,12 +11,8 @@ import (
 	"net/http"
 	"strings"
 
-	"infra/appengine/sheriff-o-matic/som/client"
-	"infra/appengine/sheriff-o-matic/som/model"
-	"infra/monorail"
-	monorailv3 "infra/monorailv2/api/v3/api_proto"
-
 	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/metric"
@@ -25,6 +21,11 @@ import (
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/router"
 	"google.golang.org/grpc"
+
+	"infra/appengine/sheriff-o-matic/som/client"
+	"infra/appengine/sheriff-o-matic/som/model"
+	"infra/monorail"
+	monorailv3 "infra/monorailv2/api/v3/api_proto"
 )
 
 const (
@@ -197,18 +198,17 @@ func (bqh *BugQueueHandler) refreshBugQueue(c context.Context, label string, pro
 }
 
 // RefreshBugQueueHandler updates the cached bug queue for current tree.
-func (bqh *BugQueueHandler) RefreshBugQueueHandler(ctx *router.Context) {
-	c, w, p := ctx.Request.Context(), ctx.Writer, ctx.Params
-	label := p.ByName("label")
-	item, err := bqh.refreshBugQueue(c, label, bqh.GetMonorailProjectNameFromLabel(c, label))
-
+func (bqh *BugQueueHandler) RefreshBugQueueHandler(ctx context.Context) error {
+	labels, err := queryAllMonorailLabels(ctx)
 	if err != nil {
-		errStatus(c, w, http.StatusInternalServerError, err.Error())
-		return
+		return errors.Annotate(err, "getting monorail project names").Err()
 	}
-
-	w.Header().Set("Content-Type", "application/json")
-	w.Write(item.Value())
+	errs := errors.NewMultiError()
+	for label, project := range labels {
+		_, err := bqh.refreshBugQueue(ctx, label, project)
+		errs.MaybeAdd(err)
+	}
+	return errs.AsError()
 }
 
 // GetMonorailProjectNameFromLabel returns the default monorail project name
@@ -233,4 +233,17 @@ func (bqh *BugQueueHandler) queryTreeForLabel(c context.Context, label string) s
 		}
 	}
 	return "chromium"
+}
+
+func queryAllMonorailLabels(ctx context.Context) (map[string]string, error) {
+	q := datastore.NewQuery("Tree")
+	trees := []*model.Tree{}
+	if err := datastore.GetAll(ctx, q, &trees); err != nil {
+		return nil, err
+	}
+	labels := map[string]string{}
+	for _, tree := range trees {
+		labels[tree.BugQueueLabel] = tree.DefaultMonorailProjectName
+	}
+	return labels, nil
 }
