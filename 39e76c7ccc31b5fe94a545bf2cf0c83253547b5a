@@ -51,6 +51,24 @@
       "parentUuid": "e0597034_126587f3",
       "revId": "39e76c7ccc31b5fe94a545bf2cf0c83253547b5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72378572_e491f6e7",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/navbar/NavBar.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-08-15T15:45:06Z",
+      "side": 1,
+      "message": "Nvm, this doesn\u0027t work well.",
+      "parentUuid": "06755203_7ee4c838",
+      "revId": "39e76c7ccc31b5fe94a545bf2cf0c83253547b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
