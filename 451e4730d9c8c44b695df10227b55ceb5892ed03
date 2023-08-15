@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d935c7fb_804d14ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2023-08-15T07:27:58Z",
+      "side": 1,
+      "message": "Hi team,\n\nThis CL is for querying the status of HMR with XMLRPC API (GetErrors). In replacement for this CL crrev/c/4664176.\n\nSame as the previous CL, I am using the XMLRPC API GetErrors and expecting the return value of array of string. If the array is empty there is no errors, otherwise the HMR is considered broken.\n\nBest,\nEugene.",
+      "revId": "451e4730d9c8c44b695df10227b55ceb5892ed03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
