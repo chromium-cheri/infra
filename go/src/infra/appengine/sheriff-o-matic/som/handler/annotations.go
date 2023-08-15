@@ -15,23 +15,22 @@ import (
 	"sync"
 	"time"
 
-	"google.golang.org/appengine"
-	"google.golang.org/grpc"
-
-	"infra/appengine/sheriff-o-matic/som/client"
-	"infra/appengine/sheriff-o-matic/som/model"
-	monorailv3 "infra/monorailv2/api/v3/api_proto"
-
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/gae/service/info"
-	"go.chromium.org/luci/gae/service/memcache"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/xsrf"
+	"go.chromium.org/luci/server/caching"
 	"go.chromium.org/luci/server/router"
+	"google.golang.org/appengine"
+	"google.golang.org/grpc"
+
+	"infra/appengine/sheriff-o-matic/som/client"
+	"infra/appengine/sheriff-o-matic/som/model"
+	monorailv3 "infra/monorailv2/api/v3/api_proto"
 )
 
 const (
@@ -67,6 +66,8 @@ type AnnotationResponse struct {
 	model.Annotation
 	BugData map[string]MonorailBugData `json:"bug_data"`
 }
+
+var metadataCache = caching.RegisterLRUCache[string, []*MonorailBugData](5)
 
 func convertAnnotationsNonGroupingToAnnotations(annotationsNonGrouping []*model.AnnotationNonGrouping, annotations *[]*model.Annotation) {
 	*annotations = make([]*model.Annotation, len(annotationsNonGrouping))
@@ -138,18 +139,17 @@ func convertBugData(bugData *monorailv3.Issue) (MonorailBugData, error) {
 }
 
 // Convert data from model.Annotation type to AnnotationResponse type by populating monorail data.
-func makeAnnotationResponse(annotations *model.Annotation, meta map[string]*monorailv3.Issue) (*AnnotationResponse, error) {
+func makeAnnotationResponse(annotations *model.Annotation, meta []*MonorailBugData) *AnnotationResponse {
 	bugs := make(map[string]MonorailBugData)
 	for _, b := range annotations.Bugs {
-		if bugData, ok := meta[b.BugID]; ok {
-			mbd, err := convertBugData(bugData)
-			if err != nil {
-				return nil, err
+		for _, mbd := range meta {
+			if b.BugID == mbd.BugID && b.ProjectID == mbd.ProjectID {
+				bugs[b.BugID] = *mbd
+				break
 			}
-			bugs[b.BugID] = mbd
 		}
 	}
-	return &AnnotationResponse{*annotations, bugs}, nil
+	return &AnnotationResponse{*annotations, bugs}
 }
 
 func filterAnnotations(annotations []*model.Annotation, activeKeys map[string]interface{}) []*model.Annotation {
@@ -200,12 +200,7 @@ func (ah *AnnotationHandler) GetAnnotationsHandler(ctx *router.Context, activeKe
 
 	response := make([]*AnnotationResponse, len(annotations))
 	for i, a := range annotations {
-		resp, err := makeAnnotationResponse(a, meta)
-		if err != nil {
-			errStatus(c, w, http.StatusInternalServerError, err.Error())
-			return
-		}
-		response[i] = resp
+		response[i] = makeAnnotationResponse(a, meta)
 	}
 
 	data, err := json.Marshal(response)
@@ -218,21 +213,14 @@ func (ah *AnnotationHandler) GetAnnotationsHandler(ctx *router.Context, activeKe
 	w.Write(data)
 }
 
-func (ah *AnnotationHandler) getAnnotationsMetaData(ctx *router.Context) (map[string]*monorailv3.Issue, error) {
+func (ah *AnnotationHandler) getAnnotationsMetaData(ctx *router.Context) ([]*MonorailBugData, error) {
 	c := ctx.Request.Context()
-	item, err := memcache.GetKey(c, annotationsCacheKey)
-	val := make(map[string]*monorailv3.Issue)
-
-	if err == memcache.ErrCacheMiss {
-		logging.Warningf(c, "No annotation metadata in memcache, refreshing...")
-		val, err = ah.refreshAnnotations(ctx, nil)
-
+	var err error
+	val, found := metadataCache.LRU(c).Get(c, annotationsCacheKey)
+	if !found {
+		logging.Warningf(c, "No annotation metadata in cache, refreshing...")
+		val, err = ah.refreshAnnotations(ctx.Request.Context(), nil)
 		if err != nil {
-			return nil, err
-		}
-	} else {
-		if err = json.Unmarshal(item.Value(), &val); err != nil {
-			logging.Errorf(c, "while unmarshaling metadata in getAnnotationsMetaData")
 			return nil, err
 		}
 	}
@@ -240,23 +228,9 @@ func (ah *AnnotationHandler) getAnnotationsMetaData(ctx *router.Context) (map[st
 }
 
 // RefreshAnnotationsHandler refreshes the set of annotations.
-func (ah *AnnotationHandler) RefreshAnnotationsHandler(ctx *router.Context) {
-	c, w := ctx.Request.Context(), ctx.Writer
-
-	bugMap, err := ah.refreshAnnotations(ctx, nil)
-	if err != nil {
-		errStatus(c, w, http.StatusInternalServerError, err.Error())
-		return
-	}
-
-	data, err := json.Marshal(bugMap)
-	if err != nil {
-		errStatus(c, w, http.StatusInternalServerError, err.Error())
-		return
-	}
-
-	w.Header().Set("Content-Type", "application/json")
-	w.Write(data)
+func (ah *AnnotationHandler) RefreshAnnotationsHandler(ctx context.Context) error {
+	_, err := ah.refreshAnnotations(ctx, nil)
+	return err
 }
 
 // Builds a map keyed by projectId (i.e "chromium", "fuchsia"), value contains
@@ -335,16 +309,16 @@ func (ah *AnnotationHandler) searchIssues(c context.Context, req *monorailv3.Sea
 	resp, err := ah.MonorailIssueClient.SearchIssues(c, req)
 	if err == nil {
 		logging.Infof(c, "Got %d bugs", len(resp.Issues))
+		logging.Infof(c, "Query Monorail for bugs response: %v", resp.Issues)
 	}
 	return resp, err
 }
 
 // Update the cache for annotation bug data.
-func (ah *AnnotationHandler) refreshAnnotations(ctx *router.Context, a *model.Annotation) (map[string]*monorailv3.Issue, error) {
-	c := ctx.Request.Context()
+func (ah *AnnotationHandler) refreshAnnotations(ctx context.Context, a *model.Annotation) ([]*MonorailBugData, error) {
 	q := datastoreCreateAnnotationQuery()
 	results := []*model.Annotation{}
-	datastoreGetAnnotationsByQuery(c, &results, q)
+	datastoreGetAnnotationsByQuery(ctx, &results, q)
 
 	// Monorail takes queries of the format id:1,2,3 (gets bugs with those ids).
 	if a != nil {
@@ -358,16 +332,16 @@ func (ah *AnnotationHandler) refreshAnnotations(ctx *router.Context, a *model.An
 
 	allBugs = filterDuplicateBugs(allBugs)
 	projectChunkMap := createMonorailProjectChunksMapping(allBugs, maxMonorailQuerySize)
-	reqs := createSearchIssueRequests(c, projectChunkMap)
+	reqs := createSearchIssueRequests(ctx, projectChunkMap)
 	m := make(map[string]*monorailv3.Issue)
 	lock := sync.Mutex{}
 	err := parallel.WorkPool(8, func(taskC chan<- func() error) {
 		for i := 0; i < len(reqs); i++ {
 			req := reqs[i]
 			taskC <- func() error {
-				resp, err := ah.searchIssues(c, req)
+				resp, err := ah.searchIssues(ctx, req)
 				if err != nil {
-					logging.Errorf(c, "error getting bugs from monorail: %v", err)
+					logging.Errorf(ctx, "error getting bugs from monorail: %v", err)
 					return err
 				}
 				for _, b := range resp.Issues {
@@ -390,26 +364,24 @@ func (ah *AnnotationHandler) refreshAnnotations(ctx *router.Context, a *model.An
 	// from Monorail
 	if err != nil {
 		err = errors.Annotate(err, "getting Monorail bugs").Err()
-		logging.Errorf(c, err.Error())
+		logging.Errorf(ctx, err.Error())
 		if len(m) == 0 {
 			return nil, err
 		}
 	}
 
-	bytes, err := json.Marshal(m)
-	if err != nil {
-		return nil, err
+	bugs := []*MonorailBugData{}
+	for _, issue := range m {
+		bug, err := convertBugData(issue)
+		if err != nil {
+			// Just log the error so we can process non-error bugs.
+			err = errors.Annotate(err, "getting Monorail bugs").Err()
+			logging.Errorf(ctx, err.Error())
+		}
+		bugs = append(bugs, &bug)
 	}
-
-	item := memcache.NewItem(c, annotationsCacheKey).SetValue(bytes)
-
-	err = memcache.Set(c, item)
-
-	if err != nil {
-		return nil, err
-	}
-
-	return m, nil
+	metadataCache.LRU(ctx).Put(ctx, annotationsCacheKey, bugs, time.Hour)
+	return bugs, nil
 }
 
 type postRequest struct {
@@ -490,12 +462,12 @@ func (ah *AnnotationHandler) PostAnnotationsHandler(ctx *router.Context) {
 		return
 	}
 
-	var m map[string]*monorailv3.Issue
+	var m []*MonorailBugData
 	// Refresh the annotation cache on a write. Note that we want the rest of the
 	// code to still run even if this fails.
 	if needRefresh {
 		logging.Infof(c, "Refreshing annotation metadata, due to a stateful modification.")
-		m, err = ah.refreshAnnotations(ctx, annotation)
+		m, err = ah.refreshAnnotations(ctx.Request.Context(), annotation)
 		if err != nil {
 			logging.Errorf(c, "while refreshing annotation cache on post: %s", err)
 		}
@@ -506,11 +478,7 @@ func (ah *AnnotationHandler) PostAnnotationsHandler(ctx *router.Context) {
 		}
 	}
 
-	annotationResp, err := makeAnnotationResponse(annotation, m)
-	if err != nil {
-		errStatus(c, w, http.StatusInternalServerError, err.Error())
-		return
-	}
+	annotationResp := makeAnnotationResponse(annotation, m)
 
 	resp, err := json.Marshal(annotationResp)
 	if err != nil {
@@ -524,19 +492,13 @@ func (ah *AnnotationHandler) PostAnnotationsHandler(ctx *router.Context) {
 
 // FlushOldAnnotationsHandler culls obsolete annotations from the datastore.
 // TODO (crbug.com/1079068): Perhaps we want to revisit flush annotation logic.
-func FlushOldAnnotationsHandler(ctx *router.Context) {
-	c, w := ctx.Request.Context(), ctx.Writer
-
-	numDeleted, err := flushOldAnnotations(c)
+func FlushOldAnnotationsHandler(ctx context.Context) error {
+	numDeleted, err := flushOldAnnotations(ctx)
 	if err != nil {
-		errStatus(c, w, http.StatusInternalServerError, err.Error())
-		return
+		return err
 	}
-
-	s := fmt.Sprintf("deleted %d annotations", numDeleted)
-	logging.Debugf(c, s)
-	w.WriteHeader(http.StatusOK)
-	w.Write([]byte(s))
+	logging.Debugf(ctx, "deleted %d annotations", numDeleted)
+	return nil
 }
 
 func flushOldAnnotations(c context.Context) (int, error) {
