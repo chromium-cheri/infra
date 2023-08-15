@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcc4c01e_2e2caf9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-08-15T08:32:12Z",
+      "side": 1,
+      "message": "I thought python 2.7 is something we don\u0027t need to care :/\nAdd a minimal test for python 2.7. Python 3 is covered by tests in vpython3.",
+      "revId": "d45839daffe68867b46d7190a168b4da471117ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
