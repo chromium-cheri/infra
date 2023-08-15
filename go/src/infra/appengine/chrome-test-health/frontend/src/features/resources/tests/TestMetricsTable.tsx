@@ -14,12 +14,24 @@ import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import { Button, LinearProgress, TablePagination } from '@mui/material';
 import { SortType } from '../../../api/resources';
+import DataTable, { Column, Row } from '../../table/DataTable';
 import { TestMetricsContext, convertToSortIndex } from './TestMetricsContext';
 import TestMetricsRow from './TestMetricsRow';
 import styles from './TestMetricsTable.module.css';
 
 function TestMetricsTable() {
   const { data, lastPage, isLoading, api, params, datesToShow } = useContext(TestMetricsContext);
+
+  const row : Row[] = [];
+  data.forEach((element) => {
+    row.push(
+        {
+          isExpandable: element.nodes.length > 0,
+          id: element.id,
+          data: element,
+        },
+    );
+  });
 
   const handleChangePage = (
       _: React.MouseEvent<HTMLButtonElement> | null,
@@ -128,6 +140,98 @@ function TestMetricsTable() {
       </>
     );
   }
+  // function sortableColumnLabel(sortType: SortType, colName: string) {
+  //   return (
+  //     <Button
+  //       className={styles.filterButtonText}
+  //       onClick={() => {
+  //         handleSortType(sortType);
+  //       }
+  //       }
+  //     >
+  //       {colName}
+  //       {
+  //       params.ascending ?
+  //         <ArrowUpwardIcon className={params.sort === sortType ? styles.icon : styles.iconNoShow}/> :
+  //         <ArrowDownwardIcon className={params.sort === sortType ? styles.icon : styles.iconNoShow}/>
+  //       }
+  //     </Button>
+  //   );
+  // }
+
+  function constructColumns() {
+    const cols: Column[] = [];
+    cols.push(
+        {
+          name: 'Test',
+          width: '30%',
+          align: 'left',
+          isSortedBy: params.sort,
+          currentSort: SortType.SORT_NAME,
+          ascending: params.ascending,
+          onclick: () => {
+            if (params.sort === SortType.SORT_NAME) {
+              api.updateAscending(!params.ascending);
+            } else {
+              api.updateSort(SortType.SORT_NAME);
+            }
+          },
+        },
+    );
+    cols.push(
+        {
+          name: 'Test Suite',
+          width: '20%',
+          align: 'left',
+        },
+    );
+    if (params.timelineView) {
+      datesToShow.map((date) => {
+        cols.push(
+            {
+              name: date,
+              width: '120px',
+              align: 'right',
+              onclick: () => {
+                if (date === datesToShow[params.sortIndex]) {
+                  api.updateAscending(!params.ascending);
+                } else {
+                  api.updateSortIndex(convertToSortIndex(datesToShow, new Date(date)));
+                }
+              },
+            },
+        );
+      });
+      return cols;
+    }
+    const columns: [SortType, string][] = [
+      [SortType.SORT_NUM_RUNS, '# Runs'],
+      [SortType.SORT_NUM_FAILURES, '# Failures'],
+      [SortType.SORT_AVG_RUNTIME, 'Avg Runtime'],
+      [SortType.SORT_TOTAL_RUNTIME, 'Total Runtime'],
+      [SortType.SORT_AVG_CORES, 'Avg Cores'],
+    ];
+    {columns.map(([sortType, name]) => (
+      cols.push(
+          {
+            name: name,
+            width: '120px',
+            align: 'right',
+            isSortedBy: params.sort,
+            currentSort: sortType,
+            ascending: params.ascending,
+            onclick: () => {
+              if (params.sort === sortType) {
+                api.updateAscending(!params.ascending);
+              } else {
+                api.updateSort(sortType);
+              }
+            },
+          },
+      )
+    ));}
+    return cols;
+  }
 
   return (
     <Paper>
@@ -169,6 +273,7 @@ function TestMetricsTable() {
             sx={{ borderTop: 1, borderColor: 'grey.300' }}
           />
       )}
+      <DataTable rows={row} columns={constructColumns()}/>
     </Paper>
   );
 }
