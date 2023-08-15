@@ -7,7 +7,10 @@ package localtlw
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
+	"io"
+	"os"
 
 	"go.chromium.org/luci/common/errors"
 	"google.golang.org/grpc/codes"
@@ -57,7 +60,12 @@ func (c *tlwClient) Version(ctx context.Context, req *tlw.VersionRequest) (*tlw.
 	}
 	switch req.GetType() {
 	case tlw.VersionRequest_CROS:
-		sv, err := c.getCrosStableVersion(ctx, dut)
+		sv := &tlw.VersionResponse{}
+		if os.Getenv("SHIVAS_NAMESPACE") == "os-partner" {
+			sv, err = c.getLocalStableVersion(ctx, dut)
+		} else {
+			sv, err = c.getCrosStableVersion(ctx, dut)
+		}
 		if err != nil {
 			return nil, errors.Annotate(err, "version").Err()
 		}
@@ -227,6 +235,37 @@ func (c *tlwClient) getCrosStableVersion(ctx context.Context, dut *tlw.Dut) (*tl
 			"os_image":   fmt.Sprintf("%s-release/%s", dut.GetChromeos().GetBoard(), res.GetCrosVersion()),
 			"fw_image":   res.GetFaftVersion(),
 			"fw_version": res.GetFirmwareVersion(),
+		},
+	}, nil
+}
+
+// getLocalStableVersion receives local stable versions for ChromeOS device.
+func (c *tlwClient) getLocalStableVersion(ctx context.Context, dut *tlw.Dut) (*tlw.VersionResponse, error) {
+
+	stable_version := fmt.Sprintf("%s%s-%s.json", os.Getenv("DRONE_RECOVERY_VERSIONS_DIR"), dut.GetChromeos().GetBoard(), dut.GetChromeos().GetModel())
+
+	svFile, err := os.Open(stable_version)
+	if err != nil {
+		return nil, err
+	}
+	defer svFile.Close()
+
+	svByteArr, err := io.ReadAll(svFile)
+	if err != nil {
+		return nil, err
+	}
+	recovery_version := map[string]string{}
+	err = json.Unmarshal(svByteArr, &recovery_version)
+	if err != nil {
+		return nil, err
+	}
+	return &tlw.VersionResponse{
+		Value: map[string]string{
+			"board":      recovery_version["Board"],
+			"model":      recovery_version["Model"],
+			"os_image":   recovery_version["Os"],
+			"fw_image":   recovery_version["FwImage"],
+			"fw_version": recovery_version["Fw"],
 		},
 	}, nil
 }
