@@ -7,7 +7,10 @@ package localtlw
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
+	"io"
+	"os"
 
 	"go.chromium.org/luci/common/errors"
 	"google.golang.org/grpc/codes"
@@ -208,6 +211,35 @@ func (c *tlwClient) unCacheDevice(dut *tlw.Dut) {
 
 // getCrosStableVersion receives stable versions for ChromeOS device.
 func (c *tlwClient) getCrosStableVersion(ctx context.Context, dut *tlw.Dut) (*tlw.VersionResponse, error) {
+	// if Partner namespace, fetch local Stable Version from Drone
+	if os.Getenv("SHIVAS_NAMESPACE") == "os-partner" {
+		stable_version := fmt.Sprintf("%s%s-%s.json", os.Getenv("DRONE_RECOVERY_VERSIONS_DIR"), dut.GetChromeos().GetBoard(), dut.GetChromeos().GetModel())
+
+		svFile, err := os.Open(stable_version)
+		if err != nil {
+			return nil, err
+		}
+		defer svFile.Close()
+
+		svByteArr, err := io.ReadAll(svFile)
+		if err != nil {
+			return nil, err
+		}
+		recovery_version := map[string]string{}
+		err = json.Unmarshal(svByteArr, &recovery_version)
+		if err != nil {
+			return nil, err
+		}
+		return &tlw.VersionResponse{
+			Value: map[string]string{
+				"board":      recovery_version["Board"],
+				"model":      recovery_version["Model"],
+				"os_image":   recovery_version["Os"],
+				"fw_image":   recovery_version["FwImage"],
+				"fw_version": recovery_version["Fw"],
+			},
+		}, nil
+	}
 	req := &fleet.GetStableVersionRequest{Hostname: dut.Name}
 	if c.csaClient == nil {
 		return nil, errors.Reason("get stable-version %q: service is not specified", dut.Name).Err()
