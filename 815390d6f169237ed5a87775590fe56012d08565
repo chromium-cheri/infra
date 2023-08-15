@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f83c4864_c0a4c7fb",
+        "filename": "go/src/infra/vm_leaser/internal/frontend/frontend.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-08-15T22:45:27Z",
+      "side": 1,
+      "message": "\u003e S1011: should replace loop with `instances \u003d append(instances, zoneIns...)`\n\nPlease fix.",
+      "parentUuid": "34b4d704_764655df",
+      "range": {
+        "startLine": 390,
+        "startChar": 0,
+        "endLine": 390,
+        "endChar": 0
+      },
+      "revId": "815390d6f169237ed5a87775590fe56012d08565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
