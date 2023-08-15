@@ -16,6 +16,201 @@
       "message": "Hi team,\n\nThis CL is for querying the status of HMR with XMLRPC API (GetErrors). In replacement for this CL crrev/c/4664176.\n\nSame as the previous CL, I am using the XMLRPC API GetErrors and expecting the return value of array of string. If the array is empty there is no errors, otherwise the HMR is considered broken.\n\nBest,\nEugene.",
       "revId": "451e4730d9c8c44b695df10227b55ceb5892ed03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0d1c74e_0f6733f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-08-15T14:32:39Z",
+      "side": 1,
+      "message": "Thanks for the quick implementation! Only a few questions with nit and ditto 😊",
+      "revId": "451e4730d9c8c44b695df10227b55ceb5892ed03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6078d7b_8a1aa8e2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/human_motion_robot/human_motion_robot_call.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-08-15T14:32:39Z",
+      "side": 1,
+      "message": "What do you think if we decouple with btpeer and use HMR\u0027s own request and response?",
+      "revId": "451e4730d9c8c44b695df10227b55ceb5892ed03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0310849_30975b60",
+        "filename": "go/src/infra/cros/recovery/internal/execs/human_motion_robot/human_motion_robot_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-08-15T14:32:39Z",
+      "side": 1,
+      "message": "Please correct me if I\u0027m wrong:\n\nFor L21 we\u0027re calling touchhost (which interprets the whole HMR system is working or broken), and there\u0027s something off with this XMLRPC call. what do you think if we just name it `errTouchhostPiBroken`?\n\nSimilariy, I thought L22 should be `errHMRBroken` or `errHMRPiBroken`?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 48
+      },
+      "revId": "451e4730d9c8c44b695df10227b55ceb5892ed03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c48923df_f7f681ae",
+        "filename": "go/src/infra/cros/recovery/internal/execs/human_motion_robot/human_motion_robot_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-08-15T14:32:39Z",
+      "side": 1,
+      "message": "nit: let\u0027s remove these debug logs, and we can add errors in L67 if we want.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 2
+      },
+      "revId": "451e4730d9c8c44b695df10227b55ceb5892ed03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6f2fbf7_a2fdd403",
+        "filename": "go/src/infra/cros/recovery/internal/execs/human_motion_robot/human_motion_robot_execs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-08-15T14:32:39Z",
+      "side": 1,
+      "message": "nit: after `Test utilities` do you want to add more \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d as separation? if not let\u0027s remove this.",
+      "range": {
+        "startLine": 23,
+        "startChar": 3,
+        "endLine": 23,
+        "endChar": 6
+      },
+      "revId": "451e4730d9c8c44b695df10227b55ceb5892ed03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb51b9a9_f85958b0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/human_motion_robot/human_motion_robot_execs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-08-15T14:32:39Z",
+      "side": 1,
+      "message": "ditto: btpeer dependency decoupling",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 1
+      },
+      "revId": "451e4730d9c8c44b695df10227b55ceb5892ed03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2404a4f_09a905aa",
+        "filename": "go/src/infra/cros/recovery/internal/execs/human_motion_robot/human_motion_robot_execs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-08-15T14:32:39Z",
+      "side": 1,
+      "message": "just curious, why \\n \u0026 \\t here?",
+      "range": {
+        "startLine": 156,
+        "startChar": 3,
+        "endLine": 156,
+        "endChar": 69
+      },
+      "revId": "451e4730d9c8c44b695df10227b55ceb5892ed03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "446a8bf9_b7c9f032",
+        "filename": "go/src/infra/cros/recovery/internal/execs/human_motion_robot/human_motion_robot_execs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-08-15T14:32:39Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 200,
+        "startChar": 13,
+        "endLine": 200,
+        "endChar": 53
+      },
+      "revId": "451e4730d9c8c44b695df10227b55ceb5892ed03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a31646b_e1bd804c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/human_motion_robot/human_motion_robot_execs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-08-15T14:32:39Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 282,
+        "startChar": 0,
+        "endLine": 309,
+        "endChar": 12
+      },
+      "revId": "451e4730d9c8c44b695df10227b55ceb5892ed03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
