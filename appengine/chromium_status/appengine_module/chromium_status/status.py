@@ -7,6 +7,7 @@
 
 import datetime
 import json
+import logging
 import re
 
 from google.appengine.api import memcache
@@ -22,6 +23,10 @@ ALLOWED_ORIGINS = [
     'https://chrome-internal-review.googlesource.com',
     'https://chromium-review.googlesource.com',
 ]
+
+
+FETCH_LIMIT = 1000
+DEFAULT_USERNAME = "user"
 
 
 class TextFragment(object):
@@ -169,7 +174,7 @@ class LinkableText(object):
     if is_chromiumos:
       # Match the string '"builder name"-internal/public-buildnumber:'. E.g.,
       #   "Canary master"-i-120:
-      # This applies only to the CrOS instance where the builders may update
+      # This applies only to the CrOS instance where the builders may
       # the tree status directly.
       cls.register_converter(
           r'("([\w\s]+)"-i-(\d+):)',
@@ -256,6 +261,18 @@ class Status(db.Model):
     data['general_state'] = self.general_state
     data['can_commit_freely'] = self.can_commit_freely
     return data
+
+
+class StatusUsernameClearRun(db.Model):
+  """StatusUsernameClearRun holds the information of
+     the last username clearing run.
+     It should only have a single entry that is
+     constantly updated based on the last run.
+  """
+  # The date when the run occured.
+  update_date = db.DateTimeProperty(auto_now_add=True)
+  # Offset of the last entry processed.
+  end_offset = db.IntegerProperty(required=True)
 
 
 def get_status():
@@ -504,6 +521,40 @@ class MainPage(BasePage):
     else:
       put_status(Status(message=new_message, username=self.user.email()))
       self.redirect("/")
+
+
+class CleanupUsernamesCron(BasePage):
+  """ Handler of the cron job that cleans up usernames. """
+
+  @utils.requires_work_queue_login
+  def get(self):
+    """Cleans up usernames after 30 days by setting
+       the username field to 'user'.
+    """
+    logging.info('Cleaning up Status usernames.')
+
+    clear_run = StatusUsernameClearRun.all().get()
+
+    if clear_run == None:
+      clear_run = StatusUsernameClearRun(end_offset=0)
+      clear_run.put()
+
+    threshold_date = datetime.datetime.utcnow() - datetime.timedelta(days=30)
+    statuses = Status.gql('WHERE date < :1 ORDER BY date DESC',
+                          threshold_date).fetch(
+                              limit=FETCH_LIMIT, offset=clear_run.end_offset)
+    for status in statuses:
+      status.username = DEFAULT_USERNAME
+    db.put(statuses)
+
+    logging.info(
+        'Status usernames clean up done, start offset %d and %d rows affected.',
+        clear_run.end_offset, len(statuses))
+
+    clear_run.end_offset = clear_run.end_offset + len(statuses)
+    clear_run.put()
+
+    return self.response.out.write('Usernames cleared.')
 
 
 def bootstrap():
