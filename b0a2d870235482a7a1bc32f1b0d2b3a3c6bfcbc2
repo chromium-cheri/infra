@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c656d394_e3d0d4c4",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/subcmds/prune_cache.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1562797
+      },
+      "writtenOn": "2023-08-16T21:45:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad10e9e6_d59c884c",
+      "range": {
+        "startLine": 66,
+        "startChar": 1,
+        "endLine": 66,
+        "endChar": 35
+      },
+      "revId": "b0a2d870235482a7a1bc32f1b0d2b3a3c6bfcbc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "215e7edb_dd3fc8f6",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-08-16T00:54:34Z",
       "side": 1,
       "message": "docker.io/library/nginx:1.25.2-alpine-slim",
+      "range": {
+        "startLine": 74,
+        "startChar": 10,
+        "endLine": 74,
+        "endChar": 85
+      },
+      "revId": "b0a2d870235482a7a1bc32f1b0d2b3a3c6bfcbc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecf937ba_b1309074",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/subcmds/prune_cache.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1562797
+      },
+      "writtenOn": "2023-08-16T21:45:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "215e7edb_dd3fc8f6",
       "range": {
         "startLine": 74,
         "startChar": 10,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c1cbd3f_d1b109aa",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/subcmds/prune_cache.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1562797
+      },
+      "writtenOn": "2023-08-16T21:45:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc927001_30a47ebc",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 115,
+        "endChar": 59
+      },
+      "revId": "b0a2d870235482a7a1bc32f1b0d2b3a3c6bfcbc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa30d750_5e3b6f67",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-08-16T00:54:34Z",
       "side": 1,
       "message": "Remove",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 31
+      },
+      "revId": "b0a2d870235482a7a1bc32f1b0d2b3a3c6bfcbc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8721339_a9519ac6",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/subcmds/prune_cache.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1562797
+      },
+      "writtenOn": "2023-08-16T21:45:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa30d750_5e3b6f67",
       "range": {
         "startLine": 120,
         "startChar": 2,
