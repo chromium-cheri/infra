@@ -39,7 +39,7 @@ function TestsPage() {
     timelineMetric: params.has(TIMELINE_VIEW_METRIC) ?
       String(params.get(TIMELINE_VIEW_METRIC)) as MetricType : MetricType.AVG_CORES,
     timelineView: params.get(TIMELINE_VIEW) === 'true',
-    directoryView: params.get(DIRECTORY_VIEW) === 'true',
+    directoryView: params.get(DIRECTORY_VIEW) === null ? true : params.get(DIRECTORY_VIEW) === 'true',
   };
   return (
     <TestMetricsContextProvider {...props}>

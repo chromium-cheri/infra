@@ -44,7 +44,7 @@ describe('when rendering the TestsPage', () => {
           ascending: false,
           sortIndex: 0,
           timelineView: false,
-          directoryView: false,
+          directoryView: true,
         }),
     );
     // Adding this check here to verify dates are correct
