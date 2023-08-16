@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f0039fd_ccd6a765",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/subcmds/prune_cache.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2023-08-16T21:49:23Z",
+      "side": 1,
+      "message": "Break this into multiple lines for easier read.",
+      "range": {
+        "startLine": 72,
+        "startChar": 54,
+        "endLine": 72,
+        "endChar": 58
+      },
+      "revId": "595031a47cca1491f1b7f139a092ee871c46242f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "446b85dc_1e441618",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/subcmds/prune_cache.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2023-08-16T21:49:23Z",
+      "side": 1,
+      "message": "new line, indentation",
+      "range": {
+        "startLine": 76,
+        "startChar": 3,
+        "endLine": 76,
+        "endChar": 5
+      },
+      "revId": "595031a47cca1491f1b7f139a092ee871c46242f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e6cb628_0a72ce09",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/subcmds/prune_cache.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2023-08-16T21:49:23Z",
+      "side": 1,
+      "message": "New lines, indentation here too.",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 16
+      },
+      "revId": "595031a47cca1491f1b7f139a092ee871c46242f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7a3b8c2_1012fcda",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/subcmds/prune_cache.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2023-08-16T21:49:23Z",
+      "side": 1,
+      "message": "keep this in one line",
+      "range": {
+        "startLine": 119,
+        "startChar": 7,
+        "endLine": 121,
+        "endChar": 17
+      },
+      "revId": "595031a47cca1491f1b7f139a092ee871c46242f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
