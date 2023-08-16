@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e4a6ea7_dd93164b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2023-08-16T03:19:41Z",
+      "side": 1,
+      "message": "William confirmed with me that GetErrors indeed is the correct API.",
+      "parentUuid": "d935c7fb_804d14ad",
+      "revId": "451e4730d9c8c44b695df10227b55ceb5892ed03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6078d7b_8a1aa8e2",
@@ -54,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0df5f59e_9296b4ea",
+        "filename": "go/src/infra/cros/recovery/internal/execs/human_motion_robot/human_motion_robot_call.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2023-08-16T03:19:41Z",
+      "side": 1,
+      "message": "That would work too. We can also consider making new API for general XMLRPC call. Although the function is called CallBluetoothPeer, this function doesn\u0027t depends on whether the peripheral is a bluetooth peer at all.",
+      "parentUuid": "f6078d7b_8a1aa8e2",
+      "revId": "451e4730d9c8c44b695df10227b55ceb5892ed03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a0310849_30975b60",
         "filename": "go/src/infra/cros/recovery/internal/execs/human_motion_robot/human_motion_robot_execs.go",
         "patchSetId": 2
@@ -65,6 +101,30 @@
       "writtenOn": "2023-08-15T14:32:39Z",
       "side": 1,
       "message": "Please correct me if I\u0027m wrong:\n\nFor L21 we\u0027re calling touchhost (which interprets the whole HMR system is working or broken), and there\u0027s something off with this XMLRPC call. what do you think if we just name it `errTouchhostPiBroken`?\n\nSimilariy, I thought L22 should be `errHMRBroken` or `errHMRPiBroken`?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 48
+      },
+      "revId": "451e4730d9c8c44b695df10227b55ceb5892ed03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c65768fe_3587a929",
+        "filename": "go/src/infra/cros/recovery/internal/execs/human_motion_robot/human_motion_robot_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2023-08-16T03:19:41Z",
+      "side": 1,
+      "message": "I think you are right L22 should be `errHMRBroken \u003d \"HMR is broken\".\n\nwe can also name `errTouchhostXMLRPCFault` to `errTouchhostPiBroken`.",
+      "parentUuid": "a0310849_30975b60",
       "range": {
         "startLine": 21,
         "startChar": 0,
@@ -100,6 +160,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63e945e8_36bba823",
+        "filename": "go/src/infra/cros/recovery/internal/execs/human_motion_robot/human_motion_robot_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2023-08-16T03:19:41Z",
+      "side": 1,
+      "message": "Sure, we can log the errors in L67. Writing these error out is important because it made sure our Touch team to be able to read the output of GetErrors in the case when hmr is broken.",
+      "parentUuid": "c48923df_f7f681ae",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 2
+      },
+      "revId": "451e4730d9c8c44b695df10227b55ceb5892ed03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d6f2fbf7_a2fdd403",
         "filename": "go/src/infra/cros/recovery/internal/execs/human_motion_robot/human_motion_robot_execs_test.go",
         "patchSetId": 2
@@ -111,6 +195,30 @@
       "writtenOn": "2023-08-15T14:32:39Z",
       "side": 1,
       "message": "nit: after `Test utilities` do you want to add more \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d as separation? if not let\u0027s remove this.",
+      "range": {
+        "startLine": 23,
+        "startChar": 3,
+        "endLine": 23,
+        "endChar": 6
+      },
+      "revId": "451e4730d9c8c44b695df10227b55ceb5892ed03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9767f0b3_8999e4c7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/human_motion_robot/human_motion_robot_execs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2023-08-16T03:19:41Z",
+      "side": 1,
+      "message": "Sure, I can add \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d to make the seperation more clear. I avoided the ending part because its very hard to align the \u003d\u003d\u003d for each section.",
+      "parentUuid": "d6f2fbf7_a2fdd403",
       "range": {
         "startLine": 23,
         "startChar": 3,
@@ -157,6 +265,30 @@
       "writtenOn": "2023-08-15T14:32:39Z",
       "side": 1,
       "message": "just curious, why \\n \u0026 \\t here?",
+      "range": {
+        "startLine": 156,
+        "startChar": 3,
+        "endLine": 156,
+        "endChar": 69
+      },
+      "revId": "451e4730d9c8c44b695df10227b55ceb5892ed03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0549056_ece95e57",
+        "filename": "go/src/infra/cros/recovery/internal/execs/human_motion_robot/human_motion_robot_execs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2023-08-16T03:19:41Z",
+      "side": 1,
+      "message": "I read the error logs and its hard to understand without proper line break and tabbing. I think I can find a better way to present this.",
+      "parentUuid": "b2404a4f_09a905aa",
       "range": {
         "startLine": 156,
         "startChar": 3,
