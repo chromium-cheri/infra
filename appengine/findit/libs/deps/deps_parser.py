@@ -108,7 +108,7 @@ def ParseDEPSContent(deps_content, keys=('deps', 'deps_os')):
       'skip_child_includes': [],
       'hooks': [],
   }
-  exec deps_content in global_scope, local_scope
+  exec(deps_content, global_scope, local_scope)
 
   # We assume that the returned values have the same order of input ``keys``.
   # So we used OrderedDict to maintain the order.
