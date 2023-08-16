@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da010e9b_f03330e2",
+        "filename": "appengine/chromium_status/appengine_module/chromium_status/status.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-08-16T01:48:43Z",
+      "side": 1,
+      "message": "removed batching",
+      "parentUuid": "2453f89e_5f1503f1",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 11
+      },
+      "revId": "33cf099ac04da3518b3c97a3cf81cf438b2d80ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f0351e2_1fbb83db",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-08-15T08:24:04Z",
       "side": 1,
       "message": "because the date keeps changing, the offset is unreliable isn\u0027t it?",
+      "revId": "33cf099ac04da3518b3c97a3cf81cf438b2d80ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77b1ce7c_3746cefc",
+        "filename": "appengine/chromium_status/appengine_module/chromium_status/status.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-08-16T01:48:43Z",
+      "side": 1,
+      "message": "removed batching",
+      "parentUuid": "9f0351e2_1fbb83db",
       "revId": "33cf099ac04da3518b3c97a3cf81cf438b2d80ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae76ee7e_051828de",
+        "filename": "appengine/chromium_status/appengine_module/chromium_status/status.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-08-16T01:48:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba767064_5841debd",
+      "revId": "33cf099ac04da3518b3c97a3cf81cf438b2d80ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aee4bc98_3781f0ef",
@@ -71,6 +131,42 @@
       "writtenOn": "2023-08-15T08:24:04Z",
       "side": 1,
       "message": "Once you get to the end, you will never go back to the start?  Or did I miss something?",
+      "revId": "33cf099ac04da3518b3c97a3cf81cf438b2d80ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e913885_5ada50d1",
+        "filename": "appengine/chromium_status/appengine_module/chromium_status/status.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-08-16T01:48:43Z",
+      "side": 1,
+      "message": "yeah the sort order is `DESC` it should have been `ASC`",
+      "parentUuid": "aee4bc98_3781f0ef",
+      "revId": "33cf099ac04da3518b3c97a3cf81cf438b2d80ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51e67db8_67b251ef",
+        "filename": "appengine/chromium_status/appengine_module/chromium_status/status.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-08-16T01:48:43Z",
+      "side": 1,
+      "message": "removed batching",
+      "parentUuid": "aee4bc98_3781f0ef",
       "revId": "33cf099ac04da3518b3c97a3cf81cf438b2d80ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
