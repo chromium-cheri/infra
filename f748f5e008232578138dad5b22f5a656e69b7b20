@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b999a4ba_be751303",
+        "filename": "appengine/chromium_status/appengine_module/chromium_status/status.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-08-16T22:13:32Z",
+      "side": 1,
+      "message": "assuming the TTL is put in, this seems like it should be ok to me.",
+      "revId": "f748f5e008232578138dad5b22f5a656e69b7b20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
