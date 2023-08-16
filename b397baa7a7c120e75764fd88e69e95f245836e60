@@ -1,0 +1,169 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca008331_220c0949",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/Makefile",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-08-16T03:08:53Z",
+      "side": 1,
+      "message": "optional: I think `go run infra/appengine/sheriff-o-matic/frontend` works and avoids the need for the `cd frontend`",
+      "range": {
+        "startLine": 61,
+        "startChar": 23,
+        "endLine": 61,
+        "endChar": 30
+      },
+      "revId": "b397baa7a7c120e75764fd88e69e95f245836e60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "540c5871_36573959",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/Makefile",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-08-16T03:08:53Z",
+      "side": 1,
+      "message": "Do we still need this one? If not, maybe delete and leave only devserver_default as devserver?",
+      "revId": "b397baa7a7c120e75764fd88e69e95f245836e60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b6a9eed_8e0f85c6",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/cron.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-08-16T03:08:53Z",
+      "side": 1,
+      "message": "Revert this one?",
+      "revId": "b397baa7a7c120e75764fd88e69e95f245836e60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f86ca978_cd169412",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-08-16T03:08:53Z",
+      "side": 1,
+      "message": "optional: Found it a little odd to have this in the middle of main.go, consider moving to another file.",
+      "revId": "b397baa7a7c120e75764fd88e69e95f245836e60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47f69d12_230869e1",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/annotations.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-08-16T03:08:53Z",
+      "side": 1,
+      "message": "Having a per-process cache that is going to go back to monorail to refill itself does not sound fantastic, but is the idea that we will see how it goes? (It will probably work and avoid the need to integrate Redis.)",
+      "revId": "b397baa7a7c120e75764fd88e69e95f245836e60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6eda83a_e2004bf0",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/annotations.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-08-16T03:08:53Z",
+      "side": 1,
+      "message": "We have multiple instances, but the (new) cache is only per-process/per-instance.\n\nUsing a cron job to populate the cache (runs on only one instance, randomly) does not make a lot of sense to me, should we be running this as a background job?\n\nSee LUCI Server\u0027s RunInBackground method, and AuthDB\u0027s RefreshPeriodically as an example:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/auth_service/impl/authdb.go?q\u003dRefreshPeriodically\u0026type\u003dcs",
+      "revId": "b397baa7a7c120e75764fd88e69e95f245836e60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "316245fb_481154ea",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/annotations.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-08-16T03:08:53Z",
+      "side": 1,
+      "message": "Do we need a bit of prefix text?",
+      "range": {
+        "startLine": 379,
+        "startChar": 22,
+        "endLine": 379,
+        "endChar": 23
+      },
+      "revId": "b397baa7a7c120e75764fd88e69e95f245836e60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f844b7f_592480c2",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/annotations.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-08-16T03:08:53Z",
+      "side": 1,
+      "message": "clar: Is it correct to still append the bug, even if there was an error? (not sure, just looked odd)",
+      "revId": "b397baa7a7c120e75764fd88e69e95f245836e60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ff0b986_1c1d148f",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/bugqueue.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-08-16T03:08:53Z",
+      "side": 1,
+      "message": "We have multiple instances, but the cache is only per-process.\n\nUsing a cron job to populate the cache (runs on only one instance, randomly) does not make a lot of sense to me, should we be running this as a background job?\n\nSee LUCI Server\u0027s RunInBackground method, and AuthDB\u0027s RefreshPeriodically as an example:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/auth_service/impl/authdb.go?q\u003dRefreshPeriodically\u0026type\u003dcs",
+      "revId": "b397baa7a7c120e75764fd88e69e95f245836e60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
