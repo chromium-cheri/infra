@@ -590,21 +590,21 @@ def fakebuild_builder(name, steps, sleep_min_sec, sleep_max_sec, build_numbers, 
     )
 
 # Finishes in ~1min with 10 steps.
-fakebuild_builder("fake-1m", 10, 2, 10, True, False, schedule = "triggered")
-fakebuild_builder("fake-1m-no-bn", 10, 2, 10, False, False, schedule = "triggered")
-fakebuild_builder("fake-1m-exp-slices", 10, 2, 10, False, True, schedule = "triggered")
+fakebuild_builder("fake-1m", 10, 2, 10, True, False, schedule = "with 5m interval")
+fakebuild_builder("fake-1m-no-bn", 10, 2, 10, False, False, schedule = "with 5m interval")
+fakebuild_builder("fake-1m-exp-slices", 10, 2, 10, False, True, schedule = "with 5m interval")
 
 # Finishes in ~10min with 100 steps.
-fakebuild_builder("fake-10m", 100, 2, 10, True, False, schedule = "triggered")
-fakebuild_builder("fake-10m-no-bn", 100, 2, 10, False, False, schedule = "triggered")
+fakebuild_builder("fake-10m", 100, 2, 10, True, False, schedule = "with 30m interval")
+fakebuild_builder("fake-10m-no-bn", 100, 2, 10, False, False, schedule = "with 30m interval")
 
 # Finishes in ~30min with 300 steps.
-fakebuild_builder("fake-30m", 300, 2, 10, True, False, schedule = "triggered")
-fakebuild_builder("fake-30m-no-bn", 300, 2, 10, False, False, schedule = "triggered")
+fakebuild_builder("fake-30m", 300, 2, 10, True, False, schedule = "with 2h interval")
+fakebuild_builder("fake-30m-no-bn", 300, 2, 10, False, False, schedule = "with 2h interval")
 
 # Finishes in ~1h with 600 steps.
-fakebuild_builder("fake-1h", 600, 2, 10, True, False, schedule = "triggered")
-fakebuild_builder("fake-1h-no-bn", 600, 2, 10, False, False, schedule = "triggered")
+fakebuild_builder("fake-1h", 600, 2, 10, True, False, schedule = "with 6h interval")
+fakebuild_builder("fake-1h-no-bn", 600, 2, 10, False, False, schedule = "with 6h interval")
 
 def fakebuild_tree_builder(name, children, batch_size, builder, sleep_min_sec, sleep_max_sec, build_numbers, schedule = None, wait_for_children = False):
     luci.builder(
@@ -645,11 +645,11 @@ def fakebuild_tree_builder(name, children, batch_size, builder, sleep_min_sec, s
 
 # Total build in one build tree:
 # 1 + 10 + 10*20 + 10*20*20 = 4211
-fakebuild_tree_builder("fake-tree-0", 10, 0, "fake-tree-1", 2, 10, True)
-fakebuild_tree_builder("fake-tree-0-no-bn", 10, 0, "fake-tree-1-no-bn", 2, 10, False)
+fakebuild_tree_builder("fake-tree-0", 10, 0, "fake-tree-1", 2, 10, True, schedule = "triggered")
+fakebuild_tree_builder("fake-tree-0-no-bn", 10, 0, "fake-tree-1-no-bn", 2, 10, False, schedule = "triggered")
 
-fakebuild_tree_builder("fake-tree-1", 20, 0, "fake-tree-2", 2, 10, True)
-fakebuild_tree_builder("fake-tree-1-no-bn", 20, 0, "fake-tree-2-no-bn", 2, 10, False)
+fakebuild_tree_builder("fake-tree-1", 20, 0, "fake-tree-2", 2, 10, True, schedule = "triggered")
+fakebuild_tree_builder("fake-tree-1-no-bn", 20, 0, "fake-tree-2-no-bn", 2, 10, False, schedule = "triggered")
 
 def fakebuild_search_builder(name, steps, search_steps, sleep_min_sec, sleep_max_sec, build_numbers):
     luci.builder(
