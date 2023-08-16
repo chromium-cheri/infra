@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d7979f9_1ca7fc51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-08-16T15:17:36Z",
+      "side": 1,
+      "message": "PTAL. I have the `fakebuild_tree_builder` set right now to `triggered` and not scheduled because those haven\u0027t been tested yet, but a follow up CL will be made to give them a proper schedule.",
+      "revId": "a291209d6da84194786ed1717cfcd374c47a9b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
