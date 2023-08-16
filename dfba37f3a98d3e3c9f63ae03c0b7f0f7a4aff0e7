@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92b7222f_52a8005b",
+        "filename": "appengine/chromium_status/cron.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-08-16T03:34:44Z",
+      "side": 1,
+      "message": "nit: delete trailing whitespace",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 2
+      },
+      "revId": "dfba37f3a98d3e3c9f63ae03c0b7f0f7a4aff0e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
