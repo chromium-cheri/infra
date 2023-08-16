@@ -3,6 +3,8 @@
 # found in the LICENSE file.
 """This module is for processing test results from resultdb"""
 
+from builtins import next
+from builtins import object
 import base64
 import logging
 
@@ -45,13 +47,14 @@ class ResultDBTestResults(BaseTestResults):
   def GetFailedTestsInformation(self):
     failed_test_log = {}
     reliable_failed_tests = {}
-    for test_name, result in self.test_results.items():
+    for test_name, result in list(self.test_results.items()):
       if result["reliable_failure"]:
         test_type = result["test_type"]
         # TODO(crbug.com/981066): Consider running this in parallel
-        real_logs = map(
-            lambda l: ResultDBTestResults.get_detailed_failure_log(
-                test_type, l), result["failure_logs"])
+        real_logs = [
+            ResultDBTestResults.get_detailed_failure_log(test_type, l)
+            for l in result["failure_logs"]
+        ]
         merged_test_log = '\n'.join(real_logs)
         failed_test_log[test_name] = base64.b64encode(merged_test_log)
         reliable_failed_tests[test_name] = test_name
@@ -66,7 +69,7 @@ class ResultDBTestResults(BaseTestResults):
     return not self.partial_result
 
   def test_type(self):
-    for _, result in self.test_results.items():
+    for _, result in list(self.test_results.items()):
       return result["test_type"]
     return ResultDBTestType.OTHER
 
@@ -83,7 +86,7 @@ class ResultDBTestResults(BaseTestResults):
         unknowns, notruns.
     """
     classified_results = ClassifiedTestResults()
-    for test_name, test_info in self.test_results.items():
+    for test_name, test_info in list(self.test_results.items()):
       # We don't care about the tests that were skipped on purpose
       if (test_info["num_passed"] == 0 and test_info["num_failed"] == 0 and
           test_info["num_crashed"] == 0 and test_info["num_aborted"] == 0 and
