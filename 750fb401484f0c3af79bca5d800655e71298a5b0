@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c55a044_f1fb2ebd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-17T22:41:21Z",
+      "side": 1,
+      "message": "+fancl for additional review coverage",
+      "revId": "750fb401484f0c3af79bca5d800655e71298a5b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a6ecf7a_ef73034f",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-17T22:41:21Z",
+      "side": 1,
+      "message": "should we raise an exception if tag_pattern is also specified?",
+      "revId": "750fb401484f0c3af79bca5d800655e71298a5b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "958f5300_4f361b63",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-17T22:41:21Z",
+      "side": 1,
+      "message": "ref is confusing in this context - it looks like specifying \u0027refs/heads/master\u0027 would work with `untagged_revision`, but IIUC that is not the intent here?",
+      "revId": "750fb401484f0c3af79bca5d800655e71298a5b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57d45ad4_64014560",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-17T22:41:21Z",
+      "side": 1,
+      "message": "probably specify that this is mutually exclusive with tag_pattern and similar fields.",
+      "revId": "750fb401484f0c3af79bca5d800655e71298a5b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
