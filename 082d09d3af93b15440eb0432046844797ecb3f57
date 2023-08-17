@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2577258_128e5a5f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-17T23:39:12Z",
+      "side": 1,
+      "message": "Nit: I would drop LUCI here (it could be useful in other contexts)",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 48
+      },
+      "revId": "082d09d3af93b15440eb0432046844797ecb3f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4c9d259e_bb77f280",
@@ -31,6 +54,69 @@
       "writtenOn": "2023-08-13T22:44:57Z",
       "side": 1,
       "message": "friendly ping",
+      "revId": "082d09d3af93b15440eb0432046844797ecb3f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11f97476_9d3c82bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-17T23:39:12Z",
+      "side": 1,
+      "message": "sorry for the delay; this seems like the right amount of investment for now",
+      "revId": "082d09d3af93b15440eb0432046844797ecb3f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bdca577_41a7744b",
+        "filename": "go/src/infra/cmd/firestore_cli/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-17T23:39:12Z",
+      "side": 1,
+      "message": "I\u0027ve never seen this package before 😄",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 25
+      },
+      "revId": "082d09d3af93b15440eb0432046844797ecb3f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ec2bfbb_5d53383a",
+        "filename": "go/src/infra/cmd/firestore_cli/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-17T23:39:12Z",
+      "side": 1,
+      "message": "s/set/upsert everywhere for consistency?",
+      "range": {
+        "startLine": 59,
+        "startChar": 13,
+        "endLine": 59,
+        "endChar": 16
+      },
       "revId": "082d09d3af93b15440eb0432046844797ecb3f57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
