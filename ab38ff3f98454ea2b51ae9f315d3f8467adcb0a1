@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c63b3014_20ef4546",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2023-08-17T17:18:45Z",
+      "side": 1,
+      "message": "Why this action is tied to SERVOD_PROXY_ISSUE error? IIRC, this action tries to read servod serial (`servodGetString(ctx, info.NewServod(), \"serialname\")`).\n\nHowever call to servod might fail for many different reasons:\nhttps://source.corp.google.com/chromium_infra/go/src/infra/cros/recovery/internal/localtlw/servod/servod_call.go;l\u003d42-62;rcl\u003d69cc5a05d7d92ad2de21556e44f3f50feda5a0b9",
+      "range": {
+        "startLine": 421,
+        "startChar": 15,
+        "endLine": 421,
+        "endChar": 26
+      },
+      "revId": "ab38ff3f98454ea2b51ae9f315d3f8467adcb0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
