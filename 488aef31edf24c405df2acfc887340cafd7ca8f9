@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b762dac_9ce0f206",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/client_data.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-08-17T18:34:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66c4f29b_2978cf8c",
+      "range": {
+        "startLine": 215,
+        "startChar": 1,
+        "endLine": 215,
+        "endChar": 51
+      },
+      "revId": "488aef31edf24c405df2acfc887340cafd7ca8f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1ce0e61_135a7d00",
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "https://b.corp.google.com/issues/292557491#comment4\nstructure of JSON file doesn\u0027t map 1:1 with format of tlw.VersionResponse",
       "parentUuid": "e3bd52af_5134cb0d",
+      "range": {
+        "startLine": 228,
+        "startChar": 21,
+        "endLine": 228,
+        "endChar": 41
+      },
+      "revId": "488aef31edf24c405df2acfc887340cafd7ca8f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f919a747_1ec5bcf2",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/client_data.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-08-17T18:34:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59d7de50_2f2d1779",
       "range": {
         "startLine": 228,
         "startChar": 21,
