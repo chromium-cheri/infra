@@ -3,10 +3,9 @@
 # found in the LICENSE file.
 
 import json
-import StringIO
+import io
 from testing_utils import testing
 import textwrap
-import urllib2
 
 from libs.gitiles import commit_util
 
