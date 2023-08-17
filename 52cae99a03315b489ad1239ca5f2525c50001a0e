@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73404bc2_eaf9fad8",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/client_data.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-17T22:42:13Z",
+      "side": 1,
+      "message": "q: can we just try one flow first and if it fail then try second?",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 3
+      },
+      "revId": "52cae99a03315b489ad1239ca5f2525c50001a0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07a6f733_0d3e49de",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/client_data.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-17T22:42:13Z",
+      "side": 1,
+      "message": "please check first that value is present and if not then exit with error.\n\nalso apply the same logic is board or model is missing.",
+      "range": {
+        "startLine": 246,
+        "startChar": 50,
+        "endLine": 246,
+        "endChar": 90
+      },
+      "revId": "52cae99a03315b489ad1239ca5f2525c50001a0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe42f182_68a5fc09",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/client_data.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-17T22:42:13Z",
+      "side": 1,
+      "message": "please annotate error here and other places.",
+      "range": {
+        "startLine": 250,
+        "startChar": 14,
+        "endLine": 250,
+        "endChar": 17
+      },
+      "revId": "52cae99a03315b489ad1239ca5f2525c50001a0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6dd0959_02506905",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/client_data.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-17T22:42:13Z",
+      "side": 1,
+      "message": "nit: please use Getters for all fields if we convert struct to proto",
+      "range": {
+        "startLine": 265,
+        "startChar": 34,
+        "endLine": 265,
+        "endChar": 39
+      },
+      "revId": "52cae99a03315b489ad1239ca5f2525c50001a0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "026885e4_a1b6a138",
+        "filename": "go/src/infra/cros/recovery/models/recovery_version.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-17T22:42:13Z",
+      "side": 1,
+      "message": "nit: can we convert it to the proto?",
+      "revId": "52cae99a03315b489ad1239ca5f2525c50001a0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
