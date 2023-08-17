@@ -98,6 +98,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ae93116_112d6b59",
+        "filename": "go/src/infra/cmd/firestore_cli/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-17T23:40:10Z",
+      "side": 1,
+      "message": "I\u0027m assuming this picks stuff up from the ambient GCE metadata auth stuff? Should be compatible with our emulated GCE metadata service in LUCI.",
+      "revId": "082d09d3af93b15440eb0432046844797ecb3f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ec2bfbb_5d53383a",
