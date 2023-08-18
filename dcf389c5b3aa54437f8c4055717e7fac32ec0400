@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e3ea881_34130297",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/client_data.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-18T17:58:37Z",
+      "side": 1,
+      "message": "please log the err for debugging",
+      "range": {
+        "startLine": 67,
+        "startChar": 6,
+        "endLine": 67,
+        "endChar": 9
+      },
+      "revId": "dcf389c5b3aa54437f8c4055717e7fac32ec0400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12fd3635_0447fffe",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/client_data.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-18T17:58:37Z",
+      "side": 1,
+      "message": "please check if enviroment variable set (like  model/board)",
+      "range": {
+        "startLine": 250,
+        "startChar": 50,
+        "endLine": 250,
+        "endChar": 90
+      },
+      "revId": "dcf389c5b3aa54437f8c4055717e7fac32ec0400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
