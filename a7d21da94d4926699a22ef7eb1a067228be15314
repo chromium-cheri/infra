@@ -16,6 +16,46 @@
       "message": "Hi YJ, \n\nThanks for the comments! I have done making the updates. Now HMR got its own function to make XMLRPC call from infra drone to TouchHost Pi.\n\nBest,\nEugene.",
       "revId": "a7d21da94d4926699a22ef7eb1a067228be15314",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d62a09ae_2d2f1680",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-08-18T08:21:04Z",
+      "side": 1,
+      "message": "Thanks for the quick reply! LGTM 😎",
+      "revId": "a7d21da94d4926699a22ef7eb1a067228be15314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c7fbbf1_3abc3f86",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-08-18T08:21:04Z",
+      "side": 1,
+      "message": "nit: space",
+      "range": {
+        "startLine": 85,
+        "startChar": 12,
+        "endLine": 85,
+        "endChar": 13
+      },
+      "revId": "a7d21da94d4926699a22ef7eb1a067228be15314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
