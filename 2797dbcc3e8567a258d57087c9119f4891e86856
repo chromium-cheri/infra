@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4873efa9_b0dbd2e8",
+        "filename": "go/src/infra/tricium/functions/gosec/gosec_wrapper_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-18T20:54:24Z",
+      "side": 1,
+      "message": "it calculates `sha256(gobEncode(issue))`. Looks like gob encode output has changed. I could not figure out what these hashes are for.",
+      "range": {
+        "startLine": 39,
+        "startChar": 5,
+        "endLine": 39,
+        "endChar": 14
+      },
+      "revId": "2797dbcc3e8567a258d57087c9119f4891e86856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
