@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1577bdc2_b55301d7",
+        "filename": "go/src/infra/appengine/chrome-test-health/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-08-18T23:57:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1f5e5419_a959618b",
+      "revId": "8ae2b3872a8664f7781796b1c389df9438ad6628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15ce5e14_bc825f76",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-08-18T17:43:38Z",
       "side": 1,
       "message": "Given that this will be expanded with additional APIs, I\u0027d suggest extracting this to its own coverage.proto file.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 7
+      },
+      "revId": "8ae2b3872a8664f7781796b1c389df9438ad6628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45301f62_73c5824a",
+        "filename": "go/src/infra/appengine/chrome-test-health/api/service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-08-18T23:57:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "15ce5e14_bc825f76",
       "range": {
         "startLine": 30,
         "startChar": 0,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1554a14a_de281dc1",
+        "filename": "go/src/infra/appengine/chrome-test-health/api/service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-08-18T23:57:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f46efbd1_d02b4374",
+      "revId": "8ae2b3872a8664f7781796b1c389df9438ad6628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "820c57b7_837dd4dd",
@@ -71,6 +131,30 @@
       "writtenOn": "2023-08-18T17:43:38Z",
       "side": 1,
       "message": "Consider what action and resource this API is acting upon. See https://google.aip.dev/122 for resource naming and https://google.aip.dev/131 for actions.",
+      "range": {
+        "startLine": 33,
+        "startChar": 6,
+        "endLine": 33,
+        "endChar": 35
+      },
+      "revId": "8ae2b3872a8664f7781796b1c389df9438ad6628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dbe3651_13e9fbe7",
+        "filename": "go/src/infra/appengine/chrome-test-health/api/service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-08-18T23:57:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "820c57b7_837dd4dd",
       "range": {
         "startLine": 33,
         "startChar": 6,
@@ -104,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e37c8bdf_1e076136",
+        "filename": "go/src/infra/appengine/chrome-test-health/api/service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-08-18T23:57:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "842f3ef2_256946b6",
+      "range": {
+        "startLine": 39,
+        "startChar": 9,
+        "endLine": 39,
+        "endChar": 16
+      },
+      "revId": "8ae2b3872a8664f7781796b1c389df9438ad6628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79f2e80f_cbe1a8cb",
@@ -117,6 +225,30 @@
       "writtenOn": "2023-08-18T17:43:38Z",
       "side": 1,
       "message": "Did you want to try and break this file down into the common and infra layers as we had discussed offline yesterday?\n\nResultDB is a bit more complex, but just for your ref:\n* service example: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/internal/services/baselineupdater/baselineupdater.go\n* spanner client (infra): https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/span/client.go;l\u003d1",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 11
+      },
+      "revId": "8ae2b3872a8664f7781796b1c389df9438ad6628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0db4007_8ff076bb",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-08-18T23:57:11Z",
+      "side": 1,
+      "message": "The idea is to do it in a separate CL once we have the necessary setup done which is the case with this CL and 1 more CL after this which takes care of the necessary APIs needed for the dashboard\u0027s functioning. Doing this would help us figure out better how to do the breakdown.\n\nFiled a bug here: crbug/1474096",
+      "parentUuid": "79f2e80f_cbe1a8cb",
       "range": {
         "startLine": 23,
         "startChar": 5,
@@ -162,6 +294,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7458e5fd_efde4b17",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-08-18T23:57:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ebd4b81e_905d315f",
+      "revId": "8ae2b3872a8664f7781796b1c389df9438ad6628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fcdff00_333162ae",
@@ -175,6 +325,30 @@
       "writtenOn": "2023-08-18T17:43:38Z",
       "side": 1,
       "message": "Are we intentionally hardcoding to -staging?",
+      "range": {
+        "startLine": 32,
+        "startChar": 66,
+        "endLine": 32,
+        "endChar": 73
+      },
+      "revId": "8ae2b3872a8664f7781796b1c389df9438ad6628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52cafe83_205b180d",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-08-18T23:57:11Z",
+      "side": 1,
+      "message": "For now we want to connect to query staging. Move this hardcoding to environment variables so when we want to deploy to production we just change app.yaml.",
+      "parentUuid": "9fcdff00_333162ae",
       "range": {
         "startLine": 32,
         "startChar": 66,
@@ -202,6 +376,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60adb042_68ab35d4",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-08-18T23:57:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "721858b7_7fe9022d",
+      "revId": "8ae2b3872a8664f7781796b1c389df9438ad6628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff02e90f_f670e1ca",
@@ -215,6 +407,30 @@
       "writtenOn": "2023-08-18T17:43:38Z",
       "side": 1,
       "message": "You can nest Convey calls under one so that you don\u0027t have to instantiate a client every single time. \n\nSee https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/internal/services/baselineupdater/baselineupdater_test.go;l\u003d1 as an example.",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 20
+      },
+      "revId": "8ae2b3872a8664f7781796b1c389df9438ad6628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf63dc53_60343c37",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-08-18T23:57:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ff02e90f_f670e1ca",
       "range": {
         "startLine": 60,
         "startChar": 2,
@@ -248,6 +464,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a2cbcb1_03866ab3",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-08-18T23:57:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "44cd9c4b_e8b1eede",
+      "range": {
+        "startLine": 70,
+        "startChar": 9,
+        "endLine": 70,
+        "endChar": 10
+      },
+      "revId": "8ae2b3872a8664f7781796b1c389df9438ad6628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1add11d6_98cd3149",
@@ -261,6 +501,30 @@
       "writtenOn": "2023-08-18T17:43:38Z",
       "side": 1,
       "message": "Are we intending to have all coverage and test health apis serviced in the same backend?",
+      "range": {
+        "startLine": 91,
+        "startChar": 25,
+        "endLine": 91,
+        "endChar": 44
+      },
+      "revId": "8ae2b3872a8664f7781796b1c389df9438ad6628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be12f771_93daa1f8",
+        "filename": "go/src/infra/appengine/chrome-test-health/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-08-18T23:57:11Z",
+      "side": 1,
+      "message": "Not ideal for long-term. I\u0027m planning to work with Struan on this to move both the coverage and test-metrics related apis into separate places (folders). Will do this in a separate CL.",
+      "parentUuid": "1add11d6_98cd3149",
       "range": {
         "startLine": 91,
         "startChar": 25,
@@ -288,6 +552,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3bacc45_b15dd5be",
+        "filename": "go/src/infra/appengine/chrome-test-health/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-08-18T23:57:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b19af5f4_6e339c81",
+      "revId": "8ae2b3872a8664f7781796b1c389df9438ad6628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95d8b008_91418a14",
@@ -311,6 +593,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "312feea8_bd75f4d4",
+        "filename": "go/src/infra/appengine/chrome-test-health/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-08-18T23:57:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "95d8b008_91418a14",
+      "range": {
+        "startLine": 184,
+        "startChar": 11,
+        "endLine": 184,
+        "endChar": 26
+      },
+      "revId": "8ae2b3872a8664f7781796b1c389df9438ad6628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b7174fd_6b2a526f",
@@ -324,6 +630,24 @@
       "writtenOn": "2023-08-18T17:43:38Z",
       "side": 1,
       "message": "We probably want some logging on error here.",
+      "revId": "8ae2b3872a8664f7781796b1c389df9438ad6628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55091b4f_f0a9695e",
+        "filename": "go/src/infra/appengine/chrome-test-health/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-08-18T23:57:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1b7174fd_6b2a526f",
       "revId": "8ae2b3872a8664f7781796b1c389df9438ad6628",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
