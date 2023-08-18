@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60e85d53_dfd9a15e",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1549012
+      },
+      "writtenOn": "2023-08-18T22:11:22Z",
+      "side": 1,
+      "message": "Yep, we can do that to avoid confusion 👍",
+      "parentUuid": "7a6ecf7a_ef73034f",
+      "revId": "750fb401484f0c3af79bca5d800655e71298a5b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "958f5300_4f361b63",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a3c7c75_6f3645b1",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1549012
+      },
+      "writtenOn": "2023-08-18T22:11:22Z",
+      "side": 1,
+      "message": "Good point, I\u0027ll add a check for the validity of the commit string.",
+      "parentUuid": "958f5300_4f361b63",
+      "revId": "750fb401484f0c3af79bca5d800655e71298a5b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57d45ad4_64014560",
@@ -65,6 +101,24 @@
       "writtenOn": "2023-08-17T22:41:21Z",
       "side": 1,
       "message": "probably specify that this is mutually exclusive with tag_pattern and similar fields.",
+      "revId": "750fb401484f0c3af79bca5d800655e71298a5b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d6578d5_0f4f3e72",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1549012
+      },
+      "writtenOn": "2023-08-18T22:11:22Z",
+      "side": 1,
+      "message": "Done!",
+      "parentUuid": "57d45ad4_64014560",
       "revId": "750fb401484f0c3af79bca5d800655e71298a5b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
