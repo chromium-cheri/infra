@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b6d0bcdf_90366f95",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/testmetrics/integration_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-08-18T17:08:29Z",
+      "side": 1,
+      "message": "Like make a separate function for each part of the message that varies? That feels a bit bespoke to me but I\u0027ll keep it in mind and probably eventually come around",
+      "parentUuid": "bf0d8fd8_36fa1a5e",
+      "revId": "2f2ba4995e70aeb0eda1d6f4a55d1b76878b04cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0b229b2_c1dc10b6",
         "filename": "go/src/infra/appengine/chrome-test-health/internal/testmetrics/integration_test.go",
         "patchSetId": 4
@@ -48,6 +66,24 @@
       "writtenOn": "2023-08-18T03:52:06Z",
       "side": 1,
       "message": "It would probably be helpful to have a comment explaining why this should be 5. All of these metric comparisons could probably use a brief statement as to why they are what they are.",
+      "revId": "2f2ba4995e70aeb0eda1d6f4a55d1b76878b04cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1be1d08_b1900029",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/testmetrics/integration_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-08-18T17:08:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0b229b2_c1dc10b6",
       "revId": "2f2ba4995e70aeb0eda1d6f4a55d1b76878b04cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
