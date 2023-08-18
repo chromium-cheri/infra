@@ -27,6 +27,27 @@ service Stats {
   rpc FetchDirectoryMetrics(FetchDirectoryMetricsRequest) returns (FetchDirectoryMetricsResponse);
 }
 
+service Coverage {
+  // Gets the default configuration stored in the datastore 
+  // required to fetch Code Coverage statistics
+  rpc PostsubmitReportDefaultConfig(PostsubmitReportDefaultConfigRequest) returns (PostsubmitReportDefaultConfigResponse);
+}
+
+message PostsubmitReportDefaultConfigRequest {
+  // Project for which the default configuration will be fetched. 
+  // For example: chromium
+  string project = 1 [ (google.api.field_behavior) = REQUIRED ];
+}
+
+message PostsubmitReportDefaultConfigResponse {
+  // Default Configuration values for the specified project
+  // as stored in FinditConfig entity. 
+  string host = 1;
+  string platform = 2;
+  string project = 3;
+  string ref = 4;
+}
+
 message UpdateMetricsTableRequest {
   // Inclusive start date to update
   // Dates should be specified in YYYY-MM-DD format.
