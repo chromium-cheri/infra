@@ -55,8 +55,8 @@ class BaseHandler(webapp2.RequestHandler):
   def IsCorpUserOrAdmin(self):
     """Returns True if the user logged in with corp account or as admin."""
     user_email = auth_util.GetUserEmail()
-    return ((user_email and user_email.endswith('@google.com')) or
-            auth_util.IsCurrentUserAdmin())
+    return (user_email.endswith('@google.com')
+            if user_email else auth_util.IsCurrentUserAdmin())
 
   def _HasPermission(self):
     if self.PERMISSION_LEVEL == Permission.ANYONE:
@@ -185,7 +185,7 @@ class BaseHandler(webapp2.RequestHandler):
 
       # Order the dictionary so that simple and small data comes first.
       ordered_data = collections.OrderedDict(
-          sorted(data.iteritems(), key=lambda (k, v): _Compare(k, v)))
+          sorted(iter(data.items()), key=lambda k_v: _Compare(k_v[0], k_v[1])))
       return json.dumps(ordered_data, indent=2, default=str)
 
     if response_format == 'html' and template is not None:

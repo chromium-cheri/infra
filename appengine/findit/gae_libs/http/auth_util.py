@@ -2,9 +2,16 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+#from future import standard_library
+#standard_library.install_aliases()
+#from builtins import object
 import logging
 import re
-import urlparse
+import six
+if six.PY2:
+  from urlparse import urlparse
+elif six.PY3:
+  from urllib.parse import urlparse
 
 from google.appengine.api import oauth
 from google.appengine.api import users
@@ -41,7 +48,7 @@ class Authenticator(object):
 
   def GetHttpHeadersFor(self, url):
     """Returns a dict with http headers for authentication to the given url."""
-    result = urlparse.urlparse(url)
+    result = urlparse(url)
     if result.scheme != 'https':
       return {}
 
