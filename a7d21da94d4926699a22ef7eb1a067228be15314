@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd18ac61_62c7b7e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2023-08-18T07:02:55Z",
+      "side": 1,
+      "message": "Hi YJ, \n\nThanks for the comments! I have done making the updates. Now HMR got its own function to make XMLRPC call from infra drone to TouchHost Pi.\n\nBest,\nEugene.",
+      "revId": "a7d21da94d4926699a22ef7eb1a067228be15314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ca7f32e_39c2cec9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/human_motion_robot/human_motion_robot_call.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2023-08-18T07:02:55Z",
+      "side": 1,
+      "message": "Thanks, this is completed, added CallTouchHostd for HMR use case. Check [/2..4](./2..4) for changes.",
+      "parentUuid": "0df5f59e_9296b4ea",
+      "revId": "451e4730d9c8c44b695df10227b55ceb5892ed03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0310849_30975b60",
@@ -125,6 +143,30 @@
       "side": 1,
       "message": "I think you are right L22 should be `errHMRBroken \u003d \"HMR is broken\".\n\nwe can also name `errTouchhostXMLRPCFault` to `errTouchhostPiBroken`.",
       "parentUuid": "a0310849_30975b60",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 48
+      },
+      "revId": "451e4730d9c8c44b695df10227b55ceb5892ed03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55d08330_035b0aa4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/human_motion_robot/human_motion_robot_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2023-08-18T07:02:55Z",
+      "side": 1,
+      "message": "Thanks for the comment! The error variable name is changed. Check [/2..4](./2..4) for changes.",
+      "parentUuid": "c65768fe_3587a929",
       "range": {
         "startLine": 21,
         "startChar": 0,
@@ -182,6 +224,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "704bc6ad_8e55fb7a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/human_motion_robot/human_motion_robot_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2023-08-18T07:02:55Z",
+      "side": 1,
+      "message": "The log location is changed. Check [/2..4](./2..4) for changes.",
+      "parentUuid": "63e945e8_36bba823",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 2
+      },
+      "revId": "451e4730d9c8c44b695df10227b55ceb5892ed03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6f2fbf7_a2fdd403",
@@ -229,6 +295,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79b682c7_ac378e2c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/human_motion_robot/human_motion_robot_execs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2023-08-18T07:02:55Z",
+      "side": 1,
+      "message": "Thanks! I added 9 \"\u003d\" sign at the end of the section comment. I think the sections are so far apart its okay that they dont align at the end.",
+      "parentUuid": "9767f0b3_8999e4c7",
+      "range": {
+        "startLine": 23,
+        "startChar": 3,
+        "endLine": 23,
+        "endChar": 6
+      },
+      "revId": "451e4730d9c8c44b695df10227b55ceb5892ed03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb51b9a9_f85958b0",
@@ -242,6 +332,30 @@
       "writtenOn": "2023-08-15T14:32:39Z",
       "side": 1,
       "message": "ditto: btpeer dependency decoupling",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 1
+      },
+      "revId": "451e4730d9c8c44b695df10227b55ceb5892ed03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b2b772c_03aacab1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/human_motion_robot/human_motion_robot_execs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2023-08-18T07:02:55Z",
+      "side": 1,
+      "message": "The arguments are now changed to use CallTouchHostdRequest and CallTouchHostdResponse.",
+      "parentUuid": "eb51b9a9_f85958b0",
       "range": {
         "startLine": 67,
         "startChar": 0,
@@ -299,6 +413,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e4c480d_6ea734cf",
+        "filename": "go/src/infra/cros/recovery/internal/execs/human_motion_robot/human_motion_robot_execs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2023-08-18T07:02:55Z",
+      "side": 1,
+      "message": "Now the templates are placed at the start of the test file. That way things are cleaner here.",
+      "parentUuid": "b0549056_ece95e57",
+      "range": {
+        "startLine": 156,
+        "startChar": 3,
+        "endLine": 156,
+        "endChar": 69
+      },
+      "revId": "451e4730d9c8c44b695df10227b55ceb5892ed03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "446a8bf9_b7c9f032",
@@ -322,6 +460,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd849c19_bbdefd91",
+        "filename": "go/src/infra/cros/recovery/internal/execs/human_motion_robot/human_motion_robot_execs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2023-08-18T07:02:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "446a8bf9_b7c9f032",
+      "range": {
+        "startLine": 200,
+        "startChar": 13,
+        "endLine": 200,
+        "endChar": 53
+      },
+      "revId": "451e4730d9c8c44b695df10227b55ceb5892ed03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a31646b_e1bd804c",
@@ -335,6 +497,30 @@
       "writtenOn": "2023-08-15T14:32:39Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 282,
+        "startChar": 0,
+        "endLine": 309,
+        "endChar": 12
+      },
+      "revId": "451e4730d9c8c44b695df10227b55ceb5892ed03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24cddf12_e3ec695a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/human_motion_robot/human_motion_robot_execs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2023-08-18T07:02:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a31646b_e1bd804c",
       "range": {
         "startLine": 282,
         "startChar": 0,
