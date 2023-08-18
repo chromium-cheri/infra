@@ -146171,6 +146171,15 @@
           "run_control": "RERUN_AFTER_RECOVERY"
         },
         {
+          "name": "Check HMR state",
+          "docs": [
+            "Check the state of Touchhost of HMR with XMLRPC API call."
+          ],
+          "exec_name": "check_hmr_state",
+          "timeout": "1m0s",
+          "run_control": "RERUN_AFTER_RECOVERY"
+        },
+        {
           "name": "Set state:WORKING",
           "exec_name": "set_hmr_state",
           "exec_args": [
