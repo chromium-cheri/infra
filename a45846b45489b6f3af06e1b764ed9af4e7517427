@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64c97a0e_2a950bb1",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/dispatch.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-08-18T07:59:19Z",
+      "side": 1,
+      "message": "analyzer",
+      "range": {
+        "startLine": 17,
+        "startChar": 13,
+        "endLine": 17,
+        "endChar": 21
+      },
+      "revId": "a45846b45489b6f3af06e1b764ed9af4e7517427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1a2b1f6_434be0c9",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/dispatch.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-08-18T07:59:19Z",
+      "side": 1,
+      "message": "analyzer",
+      "range": {
+        "startLine": 20,
+        "startChar": 13,
+        "endLine": 20,
+        "endChar": 21
+      },
+      "revId": "a45846b45489b6f3af06e1b764ed9af4e7517427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
