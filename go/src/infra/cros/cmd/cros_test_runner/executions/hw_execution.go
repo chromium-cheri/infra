@@ -129,7 +129,7 @@ func executeHwTests(
 		StainlessUrl:          common.GetStainlessUrl(gcsurl),
 		TesthausUrl:           common.GetTesthausUrl(gcsurl),
 		ContainerQueue:        containerQueue,
-		Injectables:           common.NewInjectableStorage(),
+		Injectables:           make(map[string]interface{}),
 		ContainerInstances:    make(map[string]interfaces.ContainerInterface),
 		ContainerImages:       containerImagesMap,
 	}
