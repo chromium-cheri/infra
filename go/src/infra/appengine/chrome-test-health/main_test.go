@@ -20,6 +20,10 @@ type clientMock struct {
 	lastFetchDirReq *api.FetchDirectoryMetricsRequest
 }
 
+type coverageClientMock struct {
+	lastPostsubmitReportDefaultConfigReq *api.PostsubmitReportDefaultConfigRequest
+}
+
 func (cm *clientMock) UpdateSummary(_ context.Context, fromDate civil.Date, toDate civil.Date) error {
 	return nil
 }
@@ -37,6 +41,11 @@ func (cm *clientMock) FetchMetrics(ctx context.Context, req *api.FetchTestMetric
 func (cm *clientMock) FetchDirectoryMetrics(ctx context.Context, req *api.FetchDirectoryMetricsRequest) (*api.FetchDirectoryMetricsResponse, error) {
 	cm.lastFetchDirReq = req
 	return &api.FetchDirectoryMetricsResponse{}, nil
+}
+
+func (cm *coverageClientMock) PostsubmitReportDefaultConfig(ctx context.Context, req *api.PostsubmitReportDefaultConfigRequest) (*api.PostsubmitReportDefaultConfigResponse, error) {
+	cm.lastPostsubmitReportDefaultConfigReq = req
+	return &api.PostsubmitReportDefaultConfigResponse{}, nil
 }
 
 func TestUpdateDailySummary(t *testing.T) {
@@ -267,6 +276,37 @@ func TestFetchFileMetrics(t *testing.T) {
 			resp, err := srv.FetchDirectoryMetrics(ctx, request)
 
 			So(err, ShouldErrLike, "metrics")
+			So(resp, ShouldBeNil)
+		})
+	})
+}
+
+func TestPostsubmitReportDefaultConfig(t *testing.T) {
+	t.Parallel()
+
+	ctx := context.Background()
+
+	Convey("PostsubmitReportDefaultConfig", t, func() {
+		mock := &coverageClientMock{}
+
+		srv := &coverageServer{
+			Client: mock,
+		}
+		Convey("Valid request", func() {
+			request := &api.PostsubmitReportDefaultConfigRequest{
+				Project: "chromium",
+			}
+			resp, err := srv.PostsubmitReportDefaultConfig(ctx, request)
+
+			So(err, ShouldBeNil)
+			So(resp, ShouldNotBeNil)
+			So(mock.lastPostsubmitReportDefaultConfigReq, ShouldResemble, request)
+		})
+		Convey("Missing project", func() {
+			request := &api.PostsubmitReportDefaultConfigRequest{}
+			resp, err := srv.PostsubmitReportDefaultConfig(ctx, request)
+
+			So(err, ShouldErrLike, "project")
 			So(resp, ShouldBeNil)
 		})
 	})
