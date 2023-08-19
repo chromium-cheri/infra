@@ -7,6 +7,7 @@ package main
 import (
 	"context"
 	"flag"
+	"regexp"
 	"strings"
 	"time"
 
@@ -32,6 +33,7 @@ import (
 	_ "go.chromium.org/luci/server/encryptedcookies/session/datastore"
 
 	"infra/appengine/chrome-test-health/api"
+	"infra/appengine/chrome-test-health/internal/coverage"
 	"infra/appengine/chrome-test-health/internal/testmetrics"
 )
 
@@ -42,13 +44,15 @@ const (
 
 var (
 	stats *testResourcesServer
+	cov   *coverageServer
 	// RPC-level ACLs.
 	rpcACL = rpcacl.Map{
-		"/discovery.Discovery/*":                      serviceAccessGroup,
-		"/test_resources.Stats/UpdateMetricsTable":    dataOwnersGroup,
-		"/test_resources.Stats/ListComponents":        serviceAccessGroup,
-		"/test_resources.Stats/FetchTestMetrics":      serviceAccessGroup,
-		"/test_resources.Stats/FetchDirectoryMetrics": serviceAccessGroup,
+		"/discovery.Discovery/*":                           serviceAccessGroup,
+		"/test_resources.Stats/UpdateMetricsTable":         dataOwnersGroup,
+		"/test_resources.Stats/ListComponents":             serviceAccessGroup,
+		"/test_resources.Stats/FetchTestMetrics":           serviceAccessGroup,
+		"/test_resources.Stats/FetchDirectoryMetrics":      serviceAccessGroup,
+		"/test_resources.Coverage/GetProjectDefaultConfig": serviceAccessGroup,
 	}
 	// Data set to work with
 	dataSet = flag.String(
@@ -63,6 +67,10 @@ type Client interface {
 	ListComponents(ctx context.Context, req *api.ListComponentsRequest) (*api.ListComponentsResponse, error)
 	FetchMetrics(ctx context.Context, req *api.FetchTestMetricsRequest) (*api.FetchTestMetricsResponse, error)
 	FetchDirectoryMetrics(ctx context.Context, req *api.FetchDirectoryMetricsRequest) (*api.FetchDirectoryMetricsResponse, error)
+}
+
+type CoverageClient interface {
+	GetProjectDefaultConfig(ctx context.Context, req *api.GetProjectDefaultConfigRequest) (*api.GetProjectDefaultConfigResponse, error)
 }
 
 func main() {
@@ -80,10 +88,20 @@ func main() {
 		stats = &testResourcesServer{
 			Client: client,
 		}
+
+		coverageClient, err := setupCoverageClient(srv)
+		if err != nil {
+			return err
+		}
+		cov = &coverageServer{
+			Client: coverageClient,
+		}
+
 		cron.RegisterHandler("update-daily-summary", updateDailySummary)
 
 		// All RPC APIs.
 		api.RegisterStatsServer(srv, stats)
+		api.RegisterCoverageServer(srv, cov)
 
 		// Authentication methods for RPC APIs.
 		srv.SetRPCAuthMethods([]auth.Method{
@@ -147,8 +165,40 @@ func setupClient(srv *server.Server) (*testmetrics.Client, error) {
 	return client, nil
 }
 
+func setupCoverageClient(srv *server.Server) (*coverage.Client, error) {
+	var client = &coverage.Client{}
+	err := client.Init(srv.Context)
+	if err != nil {
+		return nil, err
+	}
+	return client, nil
+}
+
 type testResourcesServer struct {
 	Client Client
+}
+
+type coverageServer struct {
+	Client CoverageClient
+}
+
+func (covServer *coverageServer) GetProjectDefaultConfig(ctx context.Context, req *api.GetProjectDefaultConfigRequest) (*api.GetProjectDefaultConfigResponse, error) {
+	if err := validateRequest(ctx, req); err != nil {
+		return nil, appstatus.Errorf(codes.InvalidArgument, "%s", err.Error())
+	}
+
+	match, _ := regexp.MatchString(`^[a-z0-9-_]+$`, req.Project)
+	if !match {
+		logging.Errorf(ctx, "Argument project did not match required format")
+		return nil, appstatus.Errorf(codes.InvalidArgument, "Argument Project is invalid")
+	}
+
+	resp, err := covServer.Client.GetProjectDefaultConfig(ctx, req)
+	if err != nil {
+		logging.Errorf(ctx, "Error fetching the default Config: %s", err)
+		return nil, err
+	}
+	return resp, nil
 }
 
 func (s *testResourcesServer) UpdateMetricsTable(ctx context.Context, req *api.UpdateMetricsTableRequest) (*api.UpdateMetricsTableResponse, error) {
