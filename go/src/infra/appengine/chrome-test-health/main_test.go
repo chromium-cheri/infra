@@ -20,6 +20,10 @@ type clientMock struct {
 	lastFetchDirReq *api.FetchDirectoryMetricsRequest
 }
 
+type coverageClientMock struct {
+	lastGetProjectDefaultConfigReq *api.GetProjectDefaultConfigRequest
+}
+
 func (cm *clientMock) UpdateSummary(_ context.Context, fromDate civil.Date, toDate civil.Date) error {
 	return nil
 }
@@ -37,6 +41,11 @@ func (cm *clientMock) FetchMetrics(ctx context.Context, req *api.FetchTestMetric
 func (cm *clientMock) FetchDirectoryMetrics(ctx context.Context, req *api.FetchDirectoryMetricsRequest) (*api.FetchDirectoryMetricsResponse, error) {
 	cm.lastFetchDirReq = req
 	return &api.FetchDirectoryMetricsResponse{}, nil
+}
+
+func (cm *coverageClientMock) GetProjectDefaultConfig(ctx context.Context, req *api.GetProjectDefaultConfigRequest) (*api.GetProjectDefaultConfigResponse, error) {
+	cm.lastGetProjectDefaultConfigReq = req
+	return &api.GetProjectDefaultConfigResponse{}, nil
 }
 
 func TestUpdateDailySummary(t *testing.T) {
@@ -267,6 +276,46 @@ func TestFetchFileMetrics(t *testing.T) {
 			resp, err := srv.FetchDirectoryMetrics(ctx, request)
 
 			So(err, ShouldErrLike, "metrics")
+			So(resp, ShouldBeNil)
+		})
+	})
+}
+
+func TestGetProjectDefaultConfig(t *testing.T) {
+	t.Parallel()
+
+	ctx := context.Background()
+
+	Convey("GetProjectDefaultConfig", t, func() {
+		mock := &coverageClientMock{}
+
+		srv := &coverageServer{
+			Client: mock,
+		}
+		Convey("Valid request", func() {
+			request := &api.GetProjectDefaultConfigRequest{
+				Project: "chromium",
+			}
+			resp, err := srv.GetProjectDefaultConfig(ctx, request)
+
+			So(err, ShouldBeNil)
+			So(resp, ShouldNotBeNil)
+			So(mock.lastGetProjectDefaultConfigReq, ShouldResemble, request)
+		})
+		Convey("Invalid argument Project", func() {
+			request := &api.GetProjectDefaultConfigRequest{
+				Project: "chromium src",
+			}
+			resp, err := srv.GetProjectDefaultConfig(ctx, request)
+
+			So(err, ShouldErrLike, "Argument Project is invalid")
+			So(resp, ShouldBeNil)
+		})
+		Convey("Missing project", func() {
+			request := &api.GetProjectDefaultConfigRequest{}
+			resp, err := srv.GetProjectDefaultConfig(ctx, request)
+
+			So(err, ShouldErrLike, "project")
 			So(resp, ShouldBeNil)
 		})
 	})
