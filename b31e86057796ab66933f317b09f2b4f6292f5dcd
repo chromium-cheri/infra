@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21fa88cb_80791dcc",
+        "filename": "go/src/infra/unifiedfleet/app/util/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-08-19T02:31:41Z",
+      "side": 1,
+      "message": "thought we will add more hives for IAD65?",
+      "range": {
+        "startLine": 224,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 32
+      },
+      "revId": "b31e86057796ab66933f317b09f2b4f6292f5dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
