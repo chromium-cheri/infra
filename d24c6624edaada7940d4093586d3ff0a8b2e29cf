@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a47973af_6adb25da",
+        "filename": "go/src/infra/appengine/chrome-test-health/api/coverage_service.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-08-19T00:44:45Z",
+      "side": 1,
+      "message": "s/U/u",
+      "range": {
+        "startLine": 22,
+        "startChar": 44,
+        "endLine": 22,
+        "endChar": 45
+      },
+      "revId": "d24c6624edaada7940d4093586d3ff0a8b2e29cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eae2879d_d732a0da",
+        "filename": "go/src/infra/appengine/chrome-test-health/api/coverage_service.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-08-19T00:44:45Z",
+      "side": 1,
+      "message": "Add\n\n// See go.chromium.org/luci/buildbucket/proto/builder_common.proto for additional details.",
+      "range": {
+        "startLine": 24,
+        "startChar": 41,
+        "endLine": 24,
+        "endChar": 43
+      },
+      "revId": "d24c6624edaada7940d4093586d3ff0a8b2e29cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a1bead3_06373b58",
+        "filename": "go/src/infra/appengine/chrome-test-health/api/coverage_service.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-08-19T00:44:45Z",
+      "side": 1,
+      "message": "Missing documentation for host, platform, project and ref.\n\nie/ what is host?",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 8
+      },
+      "revId": "d24c6624edaada7940d4093586d3ff0a8b2e29cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5967e148_5eba6aec",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-08-19T00:44:45Z",
+      "side": 1,
+      "message": "You might want a doc.go file that has documentation about the coverage package.\n\nSee https://tip.golang.org/doc/comment subheader package and see https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/buildbucket/doc.go;l\u003d15 as an example.",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 16
+      },
+      "revId": "d24c6624edaada7940d4093586d3ff0a8b2e29cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b9e3aa7_8c69b89b",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-08-19T00:44:45Z",
+      "side": 1,
+      "message": "I think gofmt will want the func comment to the format of\n\n// GetProjectDefaultConfig fetches the latest version of ...\n\nSee https://tip.golang.org/doc/comment subheader Funcs. This applies to the rest of the function comments",
+      "range": {
+        "startLine": 78,
+        "startChar": 3,
+        "endLine": 78,
+        "endChar": 10
+      },
+      "revId": "d24c6624edaada7940d4093586d3ff0a8b2e29cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cf9a4f3_932d7c09",
+        "filename": "go/src/infra/appengine/chrome-test-health/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-08-19T00:44:45Z",
+      "side": 1,
+      "message": "I\u0027d suggest pulling this out to its own method for reusability. func validateProject(project string) err {}\n\nAlso iirc I think can be reduced to:\n\n```\nif match, _ :\u003d regexp.MatchString(`^[a-z0-9-_]+$`, req.Project); !match {\n   logging ...\n   return ...\n}\n```",
+      "range": {
+        "startLine": 190,
+        "startChar": 1,
+        "endLine": 194,
+        "endChar": 2
+      },
+      "revId": "d24c6624edaada7940d4093586d3ff0a8b2e29cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08c99a2d_228f602e",
+        "filename": "go/src/infra/appengine/chrome-test-health/main_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-08-19T00:44:45Z",
+      "side": 1,
+      "message": "Should also check return error code (codes.InvalidArgument)",
+      "range": {
+        "startLine": 311,
+        "startChar": 5,
+        "endLine": 311,
+        "endChar": 6
+      },
+      "revId": "d24c6624edaada7940d4093586d3ff0a8b2e29cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
