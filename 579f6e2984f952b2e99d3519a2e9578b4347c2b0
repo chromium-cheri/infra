@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c179a27_94b17ccb",
+        "filename": "go/src/infra/appengine/chrome-test-health/api/coverage_service.pb.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-08-21T21:21:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a39543ac_b578bba9",
+      "revId": "579f6e2984f952b2e99d3519a2e9578b4347c2b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c441f5a_e43738d3",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-08-21T16:46:14Z",
       "side": 1,
       "message": "Trailing whitespaces",
+      "revId": "579f6e2984f952b2e99d3519a2e9578b4347c2b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "700c3aff_68236bf5",
+        "filename": "go/src/infra/appengine/chrome-test-health/api/coverage_service.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-08-21T21:21:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c441f5a_e43738d3",
       "revId": "579f6e2984f952b2e99d3519a2e9578b4347c2b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2097859c_d71de899",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-08-21T21:21:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bedc8d85_09219c2c",
+      "revId": "579f6e2984f952b2e99d3519a2e9578b4347c2b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9c6a77a_23b8c4e4",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e65bb958_ac06b5db",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-08-21T21:21:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9c6a77a_23b8c4e4",
+      "revId": "579f6e2984f952b2e99d3519a2e9578b4347c2b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0bec2d3_2b47c88b",
@@ -82,6 +154,30 @@
       "writtenOn": "2023-08-21T16:46:14Z",
       "side": 1,
       "message": "This should use srv.Options.CloudProject",
+      "range": {
+        "startLine": 39,
+        "startChar": 51,
+        "endLine": 39,
+        "endChar": 96
+      },
+      "revId": "579f6e2984f952b2e99d3519a2e9578b4347c2b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "845fbacf_697c97a4",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-08-21T21:21:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0bec2d3_2b47c88b",
       "range": {
         "startLine": 39,
         "startChar": 51,
