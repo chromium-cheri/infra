@@ -230,6 +230,30 @@
       },
       "revId": "3142bdf6e54ef77e0885726ac7eb6495980990c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18d00ad4_e8937f7d",
+        "filename": "appengine/cr-buildbucket/index.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-08-21T21:49:48Z",
+      "side": 1,
+      "message": "https://screenshot.googleplex.com/C4CtdBdG9zkQKCE. You mean there is a trick to let composite index only apply to new entities and ignore all existing entities?",
+      "parentUuid": "fd090971_3be586e3",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 17
+      },
+      "revId": "3142bdf6e54ef77e0885726ac7eb6495980990c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
