@@ -16,6 +16,29 @@
       "message": "PTAL.\n\nThis index will be needed by https://crrev.com/c/4779811",
       "revId": "3142bdf6e54ef77e0885726ac7eb6495980990c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4a75007_6bbcc911",
+        "filename": "appengine/cr-buildbucket/index.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-08-21T19:12:19Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused why these two are included in the index? The only place which use these fields are the search query in `queryBuildsToSync`. But the search query seems will also work if search by `incomplete` + `next_backend_sync_time`?  Because next_backend_sync_time has already contain backend and project info. Correct me, if my understanding is wrong.",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 17
+      },
+      "revId": "3142bdf6e54ef77e0885726ac7eb6495980990c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
