@@ -33,6 +33,86 @@
       "message": "Adding Otabek as he\u0027s familiar with XMLRPC part of code base for servod.",
       "revId": "16d4b38fbea3f12f268bca28f316c9d636c3dd21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b40ac7d6_e2a8f7a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-21T22:23:58Z",
+      "side": 1,
+      "message": "if possible split to proto and config to separate cls to simplify rollback if requires",
+      "revId": "16d4b38fbea3f12f268bca28f316c9d636c3dd21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2775be77_146d70ed",
+        "filename": "go/src/infra/cros/recovery/config/config_hmr.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-21T22:23:58Z",
+      "side": 1,
+      "message": "nit: please specify that state check if service/XMLRPC call",
+      "range": {
+        "startLine": 45,
+        "startChar": 3,
+        "endLine": 45,
+        "endChar": 20
+      },
+      "revId": "16d4b38fbea3f12f268bca28f316c9d636c3dd21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24fe8022_ae179864",
+        "filename": "go/src/infra/cros/recovery/config/config_hmr.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-21T22:23:58Z",
+      "side": 1,
+      "message": "nit: all actions has default 1 minute call.",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 51
+      },
+      "revId": "16d4b38fbea3f12f268bca28f316c9d636c3dd21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4769b63_1515462d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/human_motion_robot/human_motion_robot_call.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-21T22:23:58Z",
+      "side": 1,
+      "message": "please add add original error to the message if possible",
+      "revId": "16d4b38fbea3f12f268bca28f316c9d636c3dd21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
