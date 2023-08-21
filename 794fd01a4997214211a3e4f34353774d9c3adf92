@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4ae8a99_b27000d5",
+        "filename": "recipes/recipe_modules/buildenv/__init__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-21T18:43:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cd22035_1ded1e1b",
+      "revId": "794fd01a4997214211a3e4f34353774d9c3adf92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c18e68b7_208a865b",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d05d3d5e_75424e3a",
+        "filename": "recipes/recipe_modules/buildenv/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-21T18:43:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c18e68b7_208a865b",
+      "revId": "794fd01a4997214211a3e4f34353774d9c3adf92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b140cfd_f52ed44c",
@@ -48,6 +84,30 @@
       "writtenOn": "2023-08-18T22:16:47Z",
       "side": 1,
       "message": "I would explicitly mention that \u0027.\u0027 is replaced with \u0027_\u0027 (why? to avoid \u0027..\u0027?)",
+      "range": {
+        "startLine": 28,
+        "startChar": 42,
+        "endLine": 28,
+        "endChar": 51
+      },
+      "revId": "794fd01a4997214211a3e4f34353774d9c3adf92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "972c6135_a8e1c2b4",
+        "filename": "recipes/recipe_modules/buildenv/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-21T18:43:19Z",
+      "side": 1,
+      "message": "I think because https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/buildbucket/appengine/internal/config/project.go#77",
+      "parentUuid": "8b140cfd_f52ed44c",
       "range": {
         "startLine": 28,
         "startChar": 42,
