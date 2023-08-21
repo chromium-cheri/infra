@@ -1,5 +1,9 @@
 runtime: go120
 
+env_variables:
+  FINDIT_CLOUD_PROJECT: "findit-for-me-staging"
+  CHROME_TEST_HEALTH_CLOUD_PROJECT: "chrome-test-health-staging"
+
 handlers:
 - url: /prpc/.*
   secure: always
