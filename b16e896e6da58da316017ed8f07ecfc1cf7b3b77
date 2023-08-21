@@ -22,6 +22,30 @@
       },
       "revId": "b16e896e6da58da316017ed8f07ecfc1cf7b3b77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c737ee1_1292143a",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-08-21T08:09:17Z",
+      "side": 1,
+      "message": "yeah\nhttps://chromium-review.googlesource.com/c/infra/infra/+/4767886/5/go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go#318",
+      "parentUuid": "0aa38455_be9d0fed",
+      "range": {
+        "startLine": 311,
+        "startChar": 11,
+        "endLine": 311,
+        "endChar": 42
+      },
+      "revId": "b16e896e6da58da316017ed8f07ecfc1cf7b3b77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
