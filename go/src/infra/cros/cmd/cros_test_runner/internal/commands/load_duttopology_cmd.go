@@ -82,6 +82,10 @@ func (cmd *LoadDutTopologyCmd) updateHwTestStateKeeper(
 
 	if cmd.DutTopology != nil {
 		sk.DutTopology = cmd.DutTopology
+		sk.Injectables.Set("dutTopology", sk.DutTopology)
+		if len(sk.DutTopology.Duts) > 1 {
+			sk.Injectables.Set("cache-server", sk.DutTopology.Duts[0].GetCacheServer().GetAddress())
+		}
 	}
 
 	return nil
