@@ -16,6 +16,23 @@
       "message": "Hi Team, \n\nThis CL makes allows XMLRPC call from infra to HMR pi. Particularly the API \"GetErrors\" which tells if HMR is healthy. \n\nThere is quite a few changes, including adding new functions that creates XMLRPC requests to HMR (`CallTouchHostd`). Let me know if this is applicable, PTAL 😄.\n\nBest,\nEugene.",
       "revId": "16d4b38fbea3f12f268bca28f316c9d636c3dd21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "778cf8c4_455f3f13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-08-21T22:02:54Z",
+      "side": 1,
+      "message": "Adding Otabek as he\u0027s familiar with XMLRPC part of code base for servod.",
+      "revId": "16d4b38fbea3f12f268bca28f316c9d636c3dd21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
