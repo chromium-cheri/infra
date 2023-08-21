@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8d91f9b2_abf9ced6",
+        "filename": "appengine/cr-buildbucket/index.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-08-21T21:26:49Z",
+      "side": 1,
+      "message": "`- name: __key__` needs to be included as well to make that search query works, since that query will return `key`.",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 94,
+        "endChar": 12
+      },
+      "revId": "3142bdf6e54ef77e0885726ac7eb6495980990c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d4a75007_6bbcc911",
         "filename": "appengine/cr-buildbucket/index.yaml",
         "patchSetId": 1
@@ -55,6 +78,30 @@
       "side": 1,
       "message": "These two will quickly narrow down the search range. I think it\u0027ll make the query more efficient. I could be wrong though...",
       "parentUuid": "d4a75007_6bbcc911",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 17
+      },
+      "revId": "3142bdf6e54ef77e0885726ac7eb6495980990c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be3e0e8a_7f20c2f2",
+        "filename": "appengine/cr-buildbucket/index.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-08-21T21:26:49Z",
+      "side": 1,
+      "message": "I\u0027m a bit concerned about this. It may not make it quicker but I can\u0027t find any solid doc for this. I\u0027m a bit worry about the index size. The [doc](https://screenshot.googleplex.com/35HriUbgtktvQZL) says the maximum composite index size limit is 2 MiB. I\u0027m not sure how it\u0027s calculated. Because the composite index size is already reached to **3.11 TB** from our [statistics](https://screenshot.googleplex.com/4ZAe73N5M4yEuKv). Since it\u0027s already so huge, It might be better to not include duplicate info since `next_backend_sync_time` has it. \n\n(BTW, I guess building this composite index will take **HUGE** amount of time in Prod.)",
+      "parentUuid": "39862124_e1cdb318",
       "range": {
         "startLine": 96,
         "startChar": 4,
