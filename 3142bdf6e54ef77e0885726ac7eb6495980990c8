@@ -39,6 +39,30 @@
       },
       "revId": "3142bdf6e54ef77e0885726ac7eb6495980990c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39862124_e1cdb318",
+        "filename": "appengine/cr-buildbucket/index.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-08-21T20:28:50Z",
+      "side": 1,
+      "message": "These two will quickly narrow down the search range. I think it\u0027ll make the query more efficient. I could be wrong though...",
+      "parentUuid": "d4a75007_6bbcc911",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 17
+      },
+      "revId": "3142bdf6e54ef77e0885726ac7eb6495980990c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
