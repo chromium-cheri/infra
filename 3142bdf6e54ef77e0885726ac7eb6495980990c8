@@ -182,6 +182,30 @@
       },
       "revId": "3142bdf6e54ef77e0885726ac7eb6495980990c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29cf44d9_e9033aab",
+        "filename": "appengine/cr-buildbucket/index.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-08-21T21:35:01Z",
+      "side": 1,
+      "message": "\u003eWhy?\n\nIt will go through `48,252,090` build entities to property index them",
+      "parentUuid": "13a9c6b3_e20208cf",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 17
+      },
+      "revId": "3142bdf6e54ef77e0885726ac7eb6495980990c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
