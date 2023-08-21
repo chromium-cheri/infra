@@ -71,8 +71,9 @@ go_build_environ:
   # Note that it is also possible to specify this on per-target GOOS basis, by
   # using a dictionary as a value, e.g. {'darwin': 1, 'windows': 0, 'linux': 0}.
   #
-  # When cross-compiling CGO_ENABLED is taken from the host environment as
-  # usual, defaulting to 0.
+  # If you want CGO enabled, you must explicitly turn it on here, even if you
+  # run the build in an environment where `go build` would allow it to be turned
+  # on by default.
   CGO_ENABLED: 0
 
   # If given, attach the flags to the go build command.
