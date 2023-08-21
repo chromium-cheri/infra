@@ -16,6 +16,24 @@
       "message": "I think this should be a separate convey block with it\u0027s own data setup. Piggybacking too many assertions on a single data setup makes it brittle and hard to understand.",
       "revId": "e4dd033b49f57c09b71e7a2a11771d5c54d56948",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20795fb9_90d43328",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/testmetrics/integration_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-08-21T21:42:09Z",
+      "side": 1,
+      "message": "Done. The tradeoff is that each convey block requires new data to be generated which is an significant runtime increase. But since this test isn\u0027t meant to be run frequently I think it\u0027s okay",
+      "parentUuid": "b5bdb688_29b6525c",
+      "revId": "e4dd033b49f57c09b71e7a2a11771d5c54d56948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
