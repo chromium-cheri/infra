@@ -22,6 +22,30 @@
       },
       "revId": "2797dbcc3e8567a258d57087c9119f4891e86856",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc1c40ce_736927c2",
+        "filename": "go/src/infra/tricium/functions/gosec/gosec_wrapper_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-21T18:53:44Z",
+      "side": 1,
+      "message": "well gob is explicitly not a stable encoding... if something breaks in prod for this then it needs to be done a different way anyhow",
+      "parentUuid": "4873efa9_b0dbd2e8",
+      "range": {
+        "startLine": 39,
+        "startChar": 5,
+        "endLine": 39,
+        "endChar": 14
+      },
+      "revId": "2797dbcc3e8567a258d57087c9119f4891e86856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
