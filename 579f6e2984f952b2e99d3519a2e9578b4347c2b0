@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a39543ac_b578bba9",
+        "filename": "go/src/infra/appengine/chrome-test-health/api/coverage_service.pb.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-08-21T16:46:14Z",
+      "side": 1,
+      "message": "I think this needs regenerating, I checked out the CL and it makes changes when I do a go generate. The comments do get pulled into the generated file",
+      "revId": "579f6e2984f952b2e99d3519a2e9578b4347c2b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c441f5a_e43738d3",
+        "filename": "go/src/infra/appengine/chrome-test-health/api/coverage_service.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-08-21T16:46:14Z",
+      "side": 1,
+      "message": "Trailing whitespaces",
+      "revId": "579f6e2984f952b2e99d3519a2e9578b4347c2b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bedc8d85_09219c2c",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-08-21T16:46:14Z",
+      "side": 1,
+      "message": "Go typically uses camelCase not snake_case. I likely have a few instances of this in my code too",
+      "revId": "579f6e2984f952b2e99d3519a2e9578b4347c2b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9c6a77a_23b8c4e4",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-08-21T16:46:14Z",
+      "side": 1,
+      "message": "Can you add a default dev environment when this isn\u0027t set to simplify getting the dev environment setup? As in, when cov_v1_ds_client is \"\" set it to \"findit-for-me-staging\" and same with below",
+      "revId": "579f6e2984f952b2e99d3519a2e9578b4347c2b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0bec2d3_2b47c88b",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-08-21T16:46:14Z",
+      "side": 1,
+      "message": "This should use srv.Options.CloudProject",
+      "range": {
+        "startLine": 39,
+        "startChar": 51,
+        "endLine": 39,
+        "endChar": 96
+      },
+      "revId": "579f6e2984f952b2e99d3519a2e9578b4347c2b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
