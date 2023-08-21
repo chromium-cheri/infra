@@ -39,6 +39,30 @@
       },
       "revId": "466f554f31329005a2e266efe62bbb13bced7693",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22c4697b_ad5910f1",
+        "filename": "build/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-21T20:55:33Z",
+      "side": 1,
+      "message": "Ping.\n\nAlso update the README.md doc to indicate cgo is disabled by default and regardless of the build environment and should be enabled explicitly.",
+      "parentUuid": "a4dfe4dd_1e65563c",
+      "range": {
+        "startLine": 159,
+        "startChar": 11,
+        "endLine": 159,
+        "endChar": 46
+      },
+      "revId": "466f554f31329005a2e266efe62bbb13bced7693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
