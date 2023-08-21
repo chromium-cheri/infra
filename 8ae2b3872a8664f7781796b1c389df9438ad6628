@@ -283,6 +283,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fef63fd2_3fc106f0",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-08-21T07:17:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cff3782f_36a98023",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 11
+      },
+      "revId": "8ae2b3872a8664f7781796b1c389df9438ad6628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc485430_1403d89f",
