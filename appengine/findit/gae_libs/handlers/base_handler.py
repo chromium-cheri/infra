@@ -185,7 +185,7 @@ class BaseHandler(webapp2.RequestHandler):
 
       # Order the dictionary so that simple and small data comes first.
       ordered_data = collections.OrderedDict(
-          sorted(data.iteritems(), key=lambda (k, v): _Compare(k, v)))
+          sorted(iter(data.items()), key=lambda k_v: _Compare(k_v[0], k_v[1])))
       return json.dumps(ordered_data, indent=2, default=str)
 
     if response_format == 'html' and template is not None:
