@@ -64,11 +64,11 @@ func casInstanceFromEnv() (string, error) {
 	return inst, nil
 }
 
-func checkForPrebuiltGo(ctx context.Context, spec *buildSpec) (digest string, err error) {
+func checkForPrebuiltGo(ctx context.Context, spec *buildSpec, port Port) (digest string, err error) {
 	step, ctx := build.StartStep(ctx, "check for prebuilt go")
 	defer endInfraStep(step, &err) // Any failure in this function is an infrastructure failure.
 
-	id, err := prebuiltID(spec)
+	id, err := prebuiltID(spec, port)
 	if err != nil {
 		return "", err
 	}
@@ -92,7 +92,7 @@ var harmlessBuildIDEnvVars = map[string]bool{
 	"GO_TEST_TIMEOUT_SCALE": true,
 }
 
-func prebuiltID(spec *buildSpec) (string, error) {
+func prebuiltID(spec *buildSpec, port Port) (string, error) {
 	goSrc := spec.goSrc
 	if goSrc.project != "go" {
 		return "", fmt.Errorf("prebuilt Go ID only applies if project is 'go'; project is %q", goSrc.project)
@@ -117,7 +117,7 @@ func prebuiltID(spec *buildSpec) (string, error) {
 	}
 	fmt.Fprintf(details, "xcode=%v", spec.inputs.XcodeVersion)
 
-	return fmt.Sprintf("%s-%s-%s-%x", hostGOOS, hostGOARCH, rev, details.Sum(nil)), nil
+	return fmt.Sprintf("%s-%s-%s-%x", port.GOOS, port.GOARCH, rev, details.Sum(nil)), nil
 }
 
 func fetchGoFromCAS(ctx context.Context, spec *buildSpec, digest, goroot string) (ok bool, err error) {
@@ -206,7 +206,7 @@ func uploadGoToCAS(ctx context.Context, spec *buildSpec, src *sourceSpec, goroot
 	}
 
 	// Get the prebuilt ID.
-	id, err := prebuiltID(spec)
+	id, err := prebuiltID(spec, host)
 	if err != nil {
 		return err
 	}

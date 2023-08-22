@@ -37,7 +37,8 @@ func newCoordRunner(props *golangbuildpb.CoordinatorMode) *coordRunner {
 // Run implements the runner interface for coordRunner.
 func (r *coordRunner) Run(ctx context.Context, spec *buildSpec) error {
 	// Ensure prebuilt Go exists.
-	if err := ensurePrebuiltGoExists(ctx, spec, r.props.BuildBuilder); err != nil {
+	port := Port{GOOS: r.props.TargetGoos, GOARCH: r.props.TargetGoarch}
+	if err := ensurePrebuiltGoExists(ctx, spec, r.props.BuildBuilder, port); err != nil {
 		return err
 	}
 	if spec.inputs.Project == "go" {
@@ -79,12 +80,12 @@ func triggerDownstreamBuilds(ctx context.Context, spec *buildSpec, builders ...s
 
 // ensurePrebuiltGoExists checks if a prebuilt Go exists for the invoked source, and if
 // not, spawns a new build for the provided builder to generate that prebuilt Go.
-func ensurePrebuiltGoExists(ctx context.Context, spec *buildSpec, builder string) (err error) {
+func ensurePrebuiltGoExists(ctx context.Context, spec *buildSpec, builder string, port Port) (err error) {
 	step, ctx := build.StartStep(ctx, "ensure prebuilt go exists")
 	defer endStep(step, &err)
 
 	// Check to see if we might have a prebuilt Go in CAS.
-	digest, err := checkForPrebuiltGo(ctx, spec)
+	digest, err := checkForPrebuiltGo(ctx, spec, port)
 	if err != nil {
 		return err
 	}
