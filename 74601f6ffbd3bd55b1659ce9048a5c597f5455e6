@@ -142,6 +142,30 @@
       },
       "revId": "74601f6ffbd3bd55b1659ce9048a5c597f5455e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ed704e3_70b23d99",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-08-22T23:25:39Z",
+      "side": 1,
+      "message": "1) partner\u0027s builder name is not labpack_runner, but the same for all partners\n2) partner\u0027s builder name is still labpack_runner\n\nIf it\u0027s case 1, we still need to distinguish builder name here I think. If it\u0027s case 2, ok to skip for now.",
+      "parentUuid": "082eeec3_050d32a4",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 30
+      },
+      "revId": "74601f6ffbd3bd55b1659ce9048a5c597f5455e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
