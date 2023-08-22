@@ -71,6 +71,9 @@ peripherals: {
   audio_box: true
   audio_board: true
   trrs_type: 1
+  audio_latency_microphone: true
+  audio_latency_speaker: true
+  audio_latency_state: 1
   router_802_11ax: true
   working_bluetooth_btpeer: 3
   peripheral_wifi_state: 1
@@ -227,6 +230,9 @@ peripherals: {
   audio_box: true
   audio_board: true
   trrs_type: 1
+  audio_latency_microphone: true
+  audio_latency_speaker: true
+  audio_latency_state: 1
   router_802_11ax: true
   working_bluetooth_btpeer: 3
   peripheral_wifi_state: 1
@@ -333,6 +339,9 @@ var fullDimensions = Dimensions{
 	"label-audio_board":                {"True"},
 	"label-audio_box":                  {"True"},
 	"label-audio_cable":                {"True"},
+	"label-audio_latency_microphone":   {"True"},
+	"label-audio_latency_speaker":      {"True"},
+	"label-audio_latency_state":        {"WORKING"},
 	"label-audio_loopback_dongle":      {"True"},
 	"label-audiobox_jackplugger_state": {"WORKING"},
 	"label-bluetooth":                  {"True"},
