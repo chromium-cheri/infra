@@ -16,6 +16,7 @@ import {
   isTestMetricsResponse,
 } from '../../../api/resources';
 import { formatDate } from '../../../utils/formatUtils';
+import { Row } from '../../../features/table/DataTable';
 import { ComponentContext } from '../../components/ComponentContext';
 import {
   dataReducer,
@@ -39,7 +40,7 @@ type TestMetricsContextProviderProps = {
   children?: React.ReactNode,
 }
 
-export interface Node {
+export interface Node extends Row {
   id: string,
   name: string,
   subname?: string,

@@ -2,11 +2,11 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import { fireEvent, screen } from '@testing-library/react';
-import { MetricType } from '../../../api/resources';
-import { Test } from './TestMetricsContext';
-import TestMetricsRow from './TestMetricsRow';
-import { renderWithContext } from './testUtils';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { MetricType } from '../../api/resources';
+import { Test } from '../resources/tests/TestMetricsContext';
+import DataTableRow from './DataTableRow';
+import { Column, Row } from './DataTable';
 
 const mockMetricTypeToNum: Map<MetricType, number> = new Map<MetricType, number>(
     [
@@ -26,7 +26,27 @@ const mockMetrics: Map<string, Map<MetricType, number>> = new Map<string, Map<Me
     ],
 );
 
-describe('when rendering the ResourcesRow', () => {
+const columns: Column[] = [
+  {
+    name: 'Test',
+    width: '1px',
+    align: 'left',
+    renderer: (_: Column, _1: Row) => {
+      return '';
+    },
+  },
+  {
+    name: 'Test2',
+    width: '1px',
+    align: 'left',
+    renderer: (_: Column, _1: Row) => {
+      return '';
+    },
+  },
+];
+
+
+describe('when rendering the DataTableRow', () => {
   it('should render a single row', () => {
     const test: Test = {
       id: 'testId',
@@ -36,11 +56,10 @@ describe('when rendering the ResourcesRow', () => {
       isLeaf: true,
       nodes: [],
     };
-
-    renderWithContext(
+    render(
         <table>
           <tbody>
-            <TestMetricsRow data={test} depth={0}/>
+            <DataTableRow row={test} depth={0} columns={columns}/>
           </tbody>
         </table>,
     );
@@ -74,10 +93,10 @@ describe('when rendering the ResourcesRow', () => {
       ],
     };
 
-    renderWithContext(
+    render(
         <table>
           <tbody>
-            <TestMetricsRow data={test} depth={0}/>
+            <DataTableRow row={test} depth={0} columns={columns}/>
           </tbody>
         </table>,
     );
@@ -94,10 +113,7 @@ describe('when rendering the ResourcesRow', () => {
 
     expect(screen.getByTestId('tablerow-v2')).toBeInTheDocument();
   });
-});
-
-describe('when rendering ResourcesRow', () => {
-  it('should render test snapshot view properly', async () => {
+  it('should render correct number of columns', async () => {
     const test: Test = {
       id: 'testId',
       name: 'testName',
@@ -123,51 +139,13 @@ describe('when rendering ResourcesRow', () => {
         },
       ],
     };
-    renderWithContext(
+    render(
         <table>
           <tbody>
-            <TestMetricsRow data={test} depth={0}/>
+            <DataTableRow row={test} depth={0} columns={columns}/>
           </tbody>
         </table>,
     );
-    expect(screen.getAllByTestId('tableCell')).toHaveLength(5);
-  });
-  it('should render test timeline view properly', async () => {
-    const test: Test = {
-      id: 'testId',
-      name: 'testName',
-      fileName: 'fileName',
-      metrics: mockMetrics,
-      isLeaf: false,
-      nodes: [
-        {
-          id: 'v1',
-          name: 'suite',
-          subname: 'builder',
-          metrics: mockMetrics,
-          isLeaf: true,
-          nodes: [],
-        },
-        {
-          id: 'v2',
-          name: 'suite',
-          subname: 'builder',
-          metrics: mockMetrics,
-          isLeaf: true,
-          nodes: [],
-        },
-      ],
-    };
-    renderWithContext((
-      <table>
-        <tbody>
-          <TestMetricsRow data={test} depth={0}/>
-        </tbody>
-      </table>
-    ), {
-      datesToShow: ['2023-01-01', '2023-01-02', '2023-01-03'],
-      params: { timelineView: true },
-    } );
-    expect(screen.getAllByTestId('timelineTest')).toHaveLength(3);
+    expect(screen.getAllByTestId('tableCell')).toHaveLength(2);
   });
 });
