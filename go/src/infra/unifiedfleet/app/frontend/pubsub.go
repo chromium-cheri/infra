@@ -140,6 +140,9 @@ func updateMachineHelper(ctx context.Context, asset *ufspb.Asset) error {
 		machine.GetChromeosMachine().CostCenter = asset.GetInfo().GetCostCenter()
 		machine.GetChromeosMachine().Gpn = asset.GetInfo().GetGpn()
 		machine.GetChromeosMachine().HwXComplianceVersion = asset.GetInfo().GetHwXComplianceVersion()
+		machine.GetChromeosMachine().IsCbx = asset.GetInfo().GetIsCbx()
+		machine.GetChromeosMachine().CbxFeatureType = asset.GetInfo().GetCbxFeatureType()
+		machine.GetChromeosMachine().IsMixedX = asset.GetInfo().GetIsMixedX()
 		hc.LogMachineChanges(oldMachineCopy, machine)
 		if _, err := registration.BatchUpdateMachines(ctx, []*ufspb.Machine{machine}); err != nil {
 			return errors.Annotate(err, "updateMachineHelper - Failed to update machine %s", machine.GetName()).Err()
