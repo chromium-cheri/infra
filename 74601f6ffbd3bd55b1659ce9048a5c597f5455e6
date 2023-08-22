@@ -22,6 +22,30 @@
       },
       "revId": "74601f6ffbd3bd55b1659ce9048a5c597f5455e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bfe8ed3_a61a1e99",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-08-22T22:59:52Z",
+      "side": 1,
+      "message": "We share the same project \"chromeos\" for partners.\nFor builder it is determined dynamically here based on tasktype https://source.corp.google.com/chromium_infra/go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair.go;l\u003d257?q\u003dCreateRepairTask\u0026ss\u003dpiper%2FGoogle%2Fchromium_infra:go%2Fsrc%2Finfra%2Fappengine%2Fcrosskylabadmin%2F",
+      "parentUuid": "8a5209f3_5cb6e234",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 30
+      },
+      "revId": "74601f6ffbd3bd55b1659ce9048a5c597f5455e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
