@@ -16,6 +16,24 @@
       "message": "Better to have a test for this?",
       "revId": "6859003a4d4a089be7e68d90ac2347de7d0694a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85e0b77d_bf9d0083",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-08-22T05:04:00Z",
+      "side": 1,
+      "message": "yeah, but I don\u0027t have good idea for the test now (to be portable enough)",
+      "parentUuid": "28b27b9e_aa433d81",
+      "revId": "6859003a4d4a089be7e68d90ac2347de7d0694a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
