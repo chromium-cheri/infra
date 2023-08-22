@@ -33,7 +33,7 @@ deps = {
 
   "luci":
      "{chromium_git}/infra/luci/luci-py@" +
-     "aa273bc7e8568e226c37da01a94d4e1091b9ceee",
+     "c3f60ac66971a454ef8292554f61dabf8334d39a",
 
   # TODO(crbug.com/1415507): remove this once infra_superproject is in
   # OSS codesearch. In the meantime, no need to add a gitlink for this.
