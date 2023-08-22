@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a5209f3_5cb6e234",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-08-22T22:49:31Z",
+      "side": 1,
+      "message": "separate? builder\u003d2, bucket\u003d3 (we share the project?)",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 30
+      },
+      "revId": "74601f6ffbd3bd55b1659ce9048a5c597f5455e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
