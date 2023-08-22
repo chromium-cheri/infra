@@ -278,6 +278,30 @@
       },
       "revId": "3142bdf6e54ef77e0885726ac7eb6495980990c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50784eea_346dd72f",
+        "filename": "appengine/cr-buildbucket/index.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-08-22T00:32:12Z",
+      "side": 1,
+      "message": "I\u0027m still not convinced by adding `backend_target` + `project` is necessary, since these info is included in `next_backend_sync_time`. We already have huge size of composite indexes. It may speed up the query a little bit but it\u0027s in a cron job flow where it\u0027s not time-sensitive.  \n\nBut I\u0027ve CR+1, since you insist.\n\n\u003e so backfilling that index should be relatively quick.\n\nNot sure. I still think we should do it on non-peak hour. But it\u0027s your call.",
+      "parentUuid": "f7ec0e83_949f7dbf",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 17
+      },
+      "revId": "3142bdf6e54ef77e0885726ac7eb6495980990c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
