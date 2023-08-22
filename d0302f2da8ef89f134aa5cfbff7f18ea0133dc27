@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d896d98a_8941be67",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-08-22T05:58:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02ab02b4_2ce2b9e0",
+      "revId": "d0302f2da8ef89f134aa5cfbff7f18ea0133dc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16419b04_ecf1dc79",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-08-22T05:42:05Z",
       "side": 1,
       "message": "Can we check success targets?",
+      "revId": "d0302f2da8ef89f134aa5cfbff7f18ea0133dc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dae9d88d_b298b4f0",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-08-22T05:58:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16419b04_ecf1dc79",
       "revId": "d0302f2da8ef89f134aa5cfbff7f18ea0133dc27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
