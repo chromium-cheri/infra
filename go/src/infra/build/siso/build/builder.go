@@ -572,12 +572,15 @@ loop:
 			clog.Infof(ctx, "err from errch: %v", err)
 			done(err)
 			errs = append(errs, err)
+			numServs := b.stepSema.NumServs()
 			hasReady := b.plan.hasReady()
-			if !hasReady {
+			// no active steps and no ready steps?
+			stuck := numServs == 0 && !hasReady
+			if stuck {
 				errs = append([]error{errors.New("cannot make progress due to previous errors")}, errs...)
 			}
 			clog.Infof(ctx, "errs=%d hasReady=%t", len(errs), hasReady)
-			if len(errs) >= b.failuresAllowed || !hasReady {
+			if len(errs) >= b.failuresAllowed || stuck {
 				cancel()
 				break loop
 			}
@@ -674,6 +677,7 @@ loop:
 			if err != nil && b.failureSummaryWriter != nil {
 				var buf bytes.Buffer
 				fmt.Fprintf(&buf, "%s\n", step.cmd.Desc)
+				fmt.Fprintf(&buf, "%s\n", strings.Join(step.cmd.Args, " "))
 				stderr := step.cmd.Stderr()
 				if len(stderr) > 0 {
 					fmt.Fprint(&buf, ui.StripANSIEscapeCodes(string(stderr)))
@@ -702,9 +706,13 @@ loop:
 	clog.Infof(ctx, "all pendings becomes ready")
 	wg.Wait()
 	close(errch)
+	for e := range errch {
+		errs = append(errs, e)
+	}
 	err = errors.Join(errs...)
 	// replace 2 progress lines.
 	ui.Default.PrintLines(fmt.Sprintf("%s finished: %v", name, err), "")
+	clog.Infof(ctx, "%s finished: %v", name, err)
 	return err
 }
 
