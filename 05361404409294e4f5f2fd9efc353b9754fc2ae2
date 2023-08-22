@@ -191,6 +191,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5b3499a2_4904fa84",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 943,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-08-22T10:55:09Z",
+      "side": 1,
+      "message": "add CL:4798817 to call this parameter in another step.",
+      "parentUuid": "bf03a154_25f64e4f",
+      "range": {
+        "startLine": 943,
+        "startChar": 1,
+        "endLine": 943,
+        "endChar": 74
+      },
+      "revId": "05361404409294e4f5f2fd9efc353b9754fc2ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "98f0d387_90a805d9",
         "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder_test.go",
         "patchSetId": 5
