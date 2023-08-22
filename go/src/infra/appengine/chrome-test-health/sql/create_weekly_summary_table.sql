@@ -22,6 +22,7 @@ CREATE OR REPLACE TABLE APP_ID.DATASET.weekly_test_metrics (
   avg_runtime FLOAT64 OPTIONS (description = 'The average runtime for a single run of the test'),
   p50_runtime FLOAT64 OPTIONS (description = 'The p50 runtime for the test from that day. Aggregated as an average of the p50 runtimes of variants that ran this test'),
   p90_runtime FLOAT64 OPTIONS (description = 'The p90 runtime for the test from that day. Aggregated as an average of the p90 runtimes of variants that ran this test'),
+  failure_rate FLOAT64 OPTIONS (description = 'The failure rate ie failures/number of runs'),
   )
 PARTITION BY `date`
 CLUSTER BY component, test_id, builder, test_suite;

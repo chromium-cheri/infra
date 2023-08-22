@@ -239,6 +239,7 @@ var (
 		"sql/update_daily_file_metrics.sql",
 		"sql/update_weekly_file_metrics.sql",
 		"sql/update_average_cores.sql",
+		"sql/update_failure_rates.sql",
 		"sql/update_components.sql",
 	}
 )
