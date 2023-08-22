@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2fedf55_9aa23220",
+        "filename": "go/src/infra/cmd/package_index_cros/lib/cdb.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1560543
+      },
+      "writtenOn": "2023-08-22T23:42:08Z",
+      "side": 1,
+      "message": "we are seeing failures on this line:\n\nhttps://logs.chromium.org/logs/chromeos/buildbucket/cr-buildbucket/8772063219494187057/+/u/run_package_index_cros/stdout?format\u003draw\n\n     TypeError: startswith first arg must be str or a tuple of str, not PosixPath",
+      "range": {
+        "startLine": 177,
+        "startChar": 14,
+        "endLine": 177,
+        "endChar": 65
+      },
+      "revId": "80e66ec103916cea705dce94a8153b010308ad9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
