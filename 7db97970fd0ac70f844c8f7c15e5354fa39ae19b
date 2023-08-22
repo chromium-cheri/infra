@@ -1,0 +1,212 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40438eb5_4ab0d1ac",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2023-08-22T17:16:54Z",
+      "side": 1,
+      "message": "provided from where? in the old arch keyvals was made by phosphorus, in the TRv1 CFT arch, its made by the test driver. which keyvals are we referring to here (and where are they made?)",
+      "range": {
+        "startLine": 111,
+        "startChar": 46,
+        "endLine": 111,
+        "endChar": 62
+      },
+      "revId": "7db97970fd0ac70f844c8f7c15e5354fa39ae19b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5058feaf_094e39c7",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/executions/hw_execution.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2023-08-22T17:16:54Z",
+      "side": 1,
+      "message": "i think you can/should drop the `_ \u003d ` if your not going to check it, eg\n\n`injectables.Set(\"gcs-url\", gcsurl)`",
+      "range": {
+        "startLine": 132,
+        "startChar": 1,
+        "endLine": 132,
+        "endChar": 5
+      },
+      "revId": "7db97970fd0ac70f844c8f7c15e5354fa39ae19b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38239c83_59087000",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/load_duttopology_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2023-08-22T17:16:54Z",
+      "side": 1,
+      "message": "this assumes only the primary dut will get/need a cache-server, correct?",
+      "range": {
+        "startLine": 90,
+        "startChar": 51,
+        "endLine": 90,
+        "endChar": 70
+      },
+      "revId": "7db97970fd0ac70f844c8f7c15e5354fa39ae19b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f4c7bbb_c42a05a7",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/parse_dut_topology_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2023-08-22T17:16:54Z",
+      "side": 1,
+      "message": "topology is guaranteed to be ordered?",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 11
+      },
+      "revId": "7db97970fd0ac70f844c8f7c15e5354fa39ae19b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c244afac_e967e16b",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/parse_dut_topology_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2023-08-22T17:16:54Z",
+      "side": 1,
+      "message": "should this be checked? or is ok to ignore?",
+      "parentUuid": "374f64bd_76d8c757",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 0
+      },
+      "revId": "7db97970fd0ac70f844c8f7c15e5354fa39ae19b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddaf37a0_c4c33845",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/parse_dut_topology_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2023-08-22T17:16:54Z",
+      "side": 1,
+      "message": "this one is kinda odd. the associated hostname is not actually the android duts ssh address; its the ssh addr of the labstation associated with the android device.\n\nIt gets weird because android _provision_ is expecting the associated hostname to provision; but lower level android tests are expected the actual android IP (which is not given by dut topology, it has to be discovered by *something* pre-test).\n\nAnyways in summary, I think this is ok; but we should put some comments here explaining the above ^",
+      "range": {
+        "startLine": 186,
+        "startChar": 2,
+        "endLine": 187,
+        "endChar": 15
+      },
+      "revId": "7db97970fd0ac70f844c8f7c15e5354fa39ae19b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97701db8_4209bd0f",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/parse_dut_topology_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2023-08-22T17:16:54Z",
+      "side": 1,
+      "message": "why are we calling this dutserver? Dutserver is another term used to basically refer to the crosdut addr",
+      "range": {
+        "startLine": 199,
+        "startChar": 2,
+        "endLine": 199,
+        "endChar": 11
+      },
+      "revId": "7db97970fd0ac70f844c8f7c15e5354fa39ae19b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "035a854a_7b6f4ace",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2023-08-22T17:16:54Z",
+      "side": 1,
+      "message": "do the keyvals really provide this? where?",
+      "range": {
+        "startLine": 263,
+        "startChar": 103,
+        "endLine": 263,
+        "endChar": 114
+      },
+      "revId": "7db97970fd0ac70f844c8f7c15e5354fa39ae19b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24cafde9_298eb0d9",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2023-08-22T17:16:54Z",
+      "side": 1,
+      "message": "`... assuming provision was successful and the version did not change during the test`",
+      "range": {
+        "startLine": 494,
+        "startChar": 66,
+        "endLine": 495,
+        "endChar": 19
+      },
+      "revId": "7db97970fd0ac70f844c8f7c15e5354fa39ae19b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
