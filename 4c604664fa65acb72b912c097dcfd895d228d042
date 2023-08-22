@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e6c66fa_f39d3dc1",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-08-22T06:01:22Z",
+      "side": 1,
+      "message": "better to close mw in t.Fatal in L244, L248?",
+      "range": {
+        "startLine": 240,
+        "startChar": 25,
+        "endLine": 240,
+        "endChar": 27
+      },
+      "revId": "4c604664fa65acb72b912c097dcfd895d228d042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
