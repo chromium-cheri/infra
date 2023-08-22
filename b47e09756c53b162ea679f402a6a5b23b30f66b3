@@ -16,6 +16,24 @@
       "message": "I think using host here is confusing -- it works, I guess, because this function is only called on the workers. But it seems like it\u0027d just be clearer to put the target port on buildSpec and use it from there? Here and uploadGoToCAS.",
       "revId": "b47e09756c53b162ea679f402a6a5b23b30f66b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8abf1932_dc830e53",
+        "filename": "go/src/infra/experimental/golangbuild/buildmode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-08-22T18:17:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0df5c5f_9a754204",
+      "revId": "b47e09756c53b162ea679f402a6a5b23b30f66b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
