@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7269e613_f6e91241",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-08-22T10:16:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a493853b_e2eee0fb",
+      "range": {
+        "startLine": 589,
+        "startChar": 29,
+        "endLine": 589,
+        "endChar": 37
+      },
+      "revId": "05361404409294e4f5f2fd9efc353b9754fc2ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7abe353_1be2021f",
@@ -49,6 +73,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "03b866fb_335826a4",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-08-22T10:16:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7abe353_1be2021f",
+      "range": {
+        "startLine": 635,
+        "startChar": 3,
+        "endLine": 635,
+        "endChar": 29
+      },
+      "revId": "05361404409294e4f5f2fd9efc353b9754fc2ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3db3a052_9a56aeca",
         "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
         "patchSetId": 5
@@ -60,6 +108,30 @@
       "writtenOn": "2023-08-21T17:09:58Z",
       "side": 1,
       "message": "Do you want more specific logging to indicate that it\u0027s kernel configs we\u0027re generating here?",
+      "range": {
+        "startLine": 637,
+        "startChar": 1,
+        "endLine": 637,
+        "endChar": 7
+      },
+      "revId": "05361404409294e4f5f2fd9efc353b9754fc2ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4954d1c_f972d997",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-08-22T10:16:11Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "3db3a052_9a56aeca",
       "range": {
         "startLine": 637,
         "startChar": 1,
@@ -95,6 +167,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "bf03a154_25f64e4f",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 943,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-08-22T10:16:11Z",
+      "side": 1,
+      "message": "For older images, no. After R117-15536.0.0, as long as the image was successfully built, yes.\n\nDone. Created a parameter to specify data type.",
+      "parentUuid": "a64a698b_1740c5a7",
+      "range": {
+        "startLine": 943,
+        "startChar": 1,
+        "endLine": 943,
+        "endChar": 74
+      },
+      "revId": "05361404409294e4f5f2fd9efc353b9754fc2ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "98f0d387_90a805d9",
         "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder_test.go",
         "patchSetId": 5
@@ -112,6 +208,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ca6c68e1_5d6dc42c",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-08-22T10:16:11Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "98f0d387_90a805d9",
+      "revId": "05361404409294e4f5f2fd9efc353b9754fc2ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e3069e4e_c4507064",
         "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder_test.go",
         "patchSetId": 5
@@ -123,6 +237,30 @@
       "writtenOn": "2023-08-21T17:09:58Z",
       "side": 1,
       "message": "nit: punctuation",
+      "range": {
+        "startLine": 464,
+        "startChar": 9,
+        "endLine": 464,
+        "endChar": 13
+      },
+      "revId": "05361404409294e4f5f2fd9efc353b9754fc2ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5666bea6_df927494",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-08-22T10:16:11Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "e3069e4e_c4507064",
       "range": {
         "startLine": 464,
         "startChar": 9,
