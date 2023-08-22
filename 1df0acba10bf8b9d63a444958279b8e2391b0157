@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8e12ce1_4e85b156",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2023-08-22T11:19:00Z",
+      "side": 1,
+      "message": "Hi team,\n\nThis CL is about adding AudioLatencyState, Microphone and Speaker states onto skylab. So that these labels are visible in Swarming and Autotest.\n\nBest,\nEugene.",
+      "revId": "1df0acba10bf8b9d63a444958279b8e2391b0157",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
