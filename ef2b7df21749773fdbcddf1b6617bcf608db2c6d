@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26ed5afd_46f49178",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-22T18:10:05Z",
+      "side": 1,
+      "message": "LGTM % nits + question",
+      "revId": "ef2b7df21749773fdbcddf1b6617bcf608db2c6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c5d6249_e5d48635",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/satlabrpc.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-22T18:10:05Z",
+      "side": 1,
+      "message": "nit: extra space",
+      "revId": "ef2b7df21749773fdbcddf1b6617bcf608db2c6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "292ec8a1_2c58d55d",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/satlabrpc.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-22T18:10:05Z",
+      "side": 1,
+      "message": "nit: I understand we are constrained by Moblab API, but is it possible to rename? using a proto keyword (`message`) as the name worries me",
+      "revId": "ef2b7df21749773fdbcddf1b6617bcf608db2c6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "894ad990_027226bd",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-22T18:10:05Z",
+      "side": 1,
+      "message": "how to we display something like the buildbucket URL to a user with this implementation? should we return it via RunSuiteResponse?",
+      "revId": "ef2b7df21749773fdbcddf1b6617bcf608db2c6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9370b03b_370a1693",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-22T18:10:05Z",
+      "side": 1,
+      "message": "nit: prefer naming this `err` to match go conventions. makes it more clear to me that this is an error type return value",
+      "revId": "ef2b7df21749773fdbcddf1b6617bcf608db2c6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
