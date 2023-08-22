@@ -12,6 +12,7 @@ CREATE OR REPLACE TABLE APP_ID.DATASET.weekly_file_metrics (
   avg_cores FLOAT64 OPTIONS (description = 'The total time normalized on time'),
   p50_runtime FLOAT64 OPTIONS (description = 'The p50 runtime for the test from that day in this file or directory'),
   p90_runtime FLOAT64 OPTIONS (description = 'The p90 runtime for the test from that day in this file or directory'),
+  failure_rate FLOAT64 OPTIONS (description = 'The failure rate ie failures/number of runs'),
 )
 PARTITION BY `date`
 CLUSTER BY component;
