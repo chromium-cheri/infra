@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0899c350_b32e3255",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-08-22T20:21:45Z",
+      "side": 1,
+      "message": "It depends on how tasks are constructed. For buildbucket builds, packages in cr-buildbucket/settings.cfg (and CIPD client itself) should be enough. Some swarming pools are configured to pick up a bunch of other packages, but this is used only for raw Swarming tasks (see https://chrome-internal.googlesource.com/infradata/config/+/refs/heads/main/starlark/common/lib/cipd.star)",
+      "range": {
+        "startLine": 9,
+        "startChar": 51,
+        "endLine": 10,
+        "endChar": 5
+      },
+      "revId": "07eb4e6aa1a137488ed6ca273022ff509b2bd49d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
