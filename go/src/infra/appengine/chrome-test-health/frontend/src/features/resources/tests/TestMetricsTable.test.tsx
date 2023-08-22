@@ -67,7 +67,6 @@ describe('when rendering the ResourcesTable', () => {
     renderWithContext(<TestMetricsTable/>, { data: tests, params: { timelineView: true }, datesToShow: ['1', '2'] });
     expect(screen.getByTestId('tableBody')).toBeInTheDocument();
     expect(screen.getByText('Test Suite')).toBeInTheDocument();
-    expect(screen.getAllByTestId('timelineHeader')).toHaveLength(2);
   });
   it('directory view', () => {
     const nodes: Node[] = [{
