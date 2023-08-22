@@ -166,6 +166,30 @@
       },
       "revId": "74601f6ffbd3bd55b1659ce9048a5c597f5455e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fa6f4c8_473250bc",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-08-22T23:27:00Z",
+      "side": 1,
+      "message": "hmm... Got it, then bucket only seems right.",
+      "parentUuid": "9ed704e3_70b23d99",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 30
+      },
+      "revId": "74601f6ffbd3bd55b1659ce9048a5c597f5455e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
