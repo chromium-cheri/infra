@@ -33,6 +33,24 @@
       "message": "Are all these other rows needed? It looks like most of the testing is against the \"other_builder\" row. Seems like you can remove all but 1 of these rows. In fact, maybe even:\n```\nrf.createResult().AddTime(time.Hour * 24 * 6).WithDuration(60 * 60 * 24 * 7).WithBuilder(\"builder\"),\nrf.createResult().AddTime(time.Hour * 24 * 6).WithBuilder(\"other_builder\"),\n```\nAnd then just test against `builder`",
       "revId": "67086a9b652f30fa4e9dcf63f6260d0b6c6b9bb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8eaf8f04_78f02443",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/testmetrics/integration_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-08-22T16:37:29Z",
+      "side": 1,
+      "message": "No, it was just a carry over from being mixed with the unfiltered version. A different test on the same day make sense as being the only necessary extra data",
+      "parentUuid": "8c3ce0ee_dfcd410d",
+      "revId": "67086a9b652f30fa4e9dcf63f6260d0b6c6b9bb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
