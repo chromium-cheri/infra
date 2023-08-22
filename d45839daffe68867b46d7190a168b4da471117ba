@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0b40800_810c24f3",
+        "filename": "go/src/infra/tools/vpython_ng/cmd/vpython/main_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-08-22T06:49:58Z",
+      "side": 1,
+      "message": "It used to be 2.7 \u0026 default (covered both 3.8 and 3.11), but then 3.11 requireing a new version of virtualenv which makes it more like a map of version-\u003eRuntime...",
+      "parentUuid": "15fa16f6_fe3b0ee6",
+      "range": {
+        "startLine": 28,
+        "startChar": 18,
+        "endLine": 28,
+        "endChar": 34
+      },
+      "revId": "d45839daffe68867b46d7190a168b4da471117ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89924ff7_8acee559",
@@ -54,6 +78,24 @@
       "writtenOn": "2023-08-22T00:31:47Z",
       "side": 1,
       "message": "defer?",
+      "revId": "d45839daffe68867b46d7190a168b4da471117ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afb505a1_cb36d847",
+        "filename": "go/src/infra/tools/vpython_ng/cmd/vpython/main_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-08-22T06:49:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89924ff7_8acee559",
       "revId": "d45839daffe68867b46d7190a168b4da471117ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -77,6 +119,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e41cd8a5_a05904d9",
+        "filename": "go/src/infra/tools/vpython_ng/cmd/vpython/main_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-08-22T06:49:58Z",
+      "side": 1,
+      "message": "VPython won\u0027t pick the USER_SITE directory (without this fix) because derivation exec the python with an empty env.\n\nThe bug is caused by, even there is no USER_SITE env, python still lookup the default location.",
+      "parentUuid": "6879da88_48640d18",
+      "revId": "d45839daffe68867b46d7190a168b4da471117ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cce8f5d8_6fdb8d52",
         "filename": "go/src/infra/tools/vpython_ng/cmd/vpython/main_test.go",
         "patchSetId": 2
@@ -88,6 +148,24 @@
       "writtenOn": "2023-08-22T00:31:47Z",
       "side": 1,
       "message": "really? I didn\u0027t know it could extract a spec from \u0027-c\u0027... is that new?",
+      "revId": "d45839daffe68867b46d7190a168b4da471117ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af2d98b6_d1f298f7",
+        "filename": "go/src/infra/tools/vpython_ng/cmd/vpython/main_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-08-22T06:49:58Z",
+      "side": 1,
+      "message": "It won\u0027t work. Good catch. Fixed.",
+      "parentUuid": "cce8f5d8_6fdb8d52",
       "revId": "d45839daffe68867b46d7190a168b4da471117ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
