@@ -46,6 +46,30 @@
       },
       "revId": "74601f6ffbd3bd55b1659ce9048a5c597f5455e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e15e1127_80fbe012",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-22T23:06:00Z",
+      "side": 1,
+      "message": "i think it will be good to specify what is default value is used if that value is not specified and also pointer for possible values which can beprovided. the details why we provide only one value instead 2 also good to specify like it is not changing. or have it to be able to adjust if required.",
+      "parentUuid": "9bfe8ed3_a61a1e99",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 30
+      },
+      "revId": "74601f6ffbd3bd55b1659ce9048a5c597f5455e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
