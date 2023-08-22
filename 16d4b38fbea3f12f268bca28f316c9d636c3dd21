@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e09fbb55_0d1d6266",
+        "filename": "go/src/infra/cros/recovery/config/config_hmr.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2023-08-22T07:15:48Z",
+      "side": 1,
+      "message": "Sure, I added \"with XMLRPC call GetErrors\" in [./5..6](http://crrev/c/4747519/5..6)",
+      "parentUuid": "2775be77_146d70ed",
+      "range": {
+        "startLine": 45,
+        "startChar": 3,
+        "endLine": 45,
+        "endChar": 20
+      },
+      "revId": "16d4b38fbea3f12f268bca28f316c9d636c3dd21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24fe8022_ae179864",
@@ -98,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0603a998_2424865e",
+        "filename": "go/src/infra/cros/recovery/config/config_hmr.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2023-08-22T07:15:48Z",
+      "side": 1,
+      "message": "Sure, I can remove the duration in [./5..6](http://crrev/c/4747519/5..6)",
+      "parentUuid": "24fe8022_ae179864",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 51
+      },
+      "revId": "16d4b38fbea3f12f268bca28f316c9d636c3dd21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4769b63_1515462d",
@@ -111,6 +159,24 @@
       "writtenOn": "2023-08-21T22:23:58Z",
       "side": 1,
       "message": "please add add original error to the message if possible",
+      "revId": "16d4b38fbea3f12f268bca28f316c9d636c3dd21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9fc7498_7bae430b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/human_motion_robot/human_motion_robot_call.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2023-08-22T07:15:48Z",
+      "side": 1,
+      "message": "Sure i added the original message. `res.GetValue()` contains the error from `CallTouchHostd`.",
+      "parentUuid": "b4769b63_1515462d",
       "revId": "16d4b38fbea3f12f268bca28f316c9d636c3dd21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
