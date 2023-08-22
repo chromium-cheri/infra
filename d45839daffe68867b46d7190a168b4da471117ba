@@ -16,6 +16,80 @@
       "message": "I thought python 2.7 is something we don\u0027t need to care :/\nAdd a minimal test for python 2.7. Python 3 is covered by tests in vpython3.",
       "revId": "d45839daffe68867b46d7190a168b4da471117ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15fa16f6_fe3b0ee6",
+        "filename": "go/src/infra/tools/vpython_ng/cmd/vpython/main_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-22T00:31:47Z",
+      "side": 1,
+      "message": "this is a weird function... why not just have a map of version-\u003eRuntime?... anyway...",
+      "range": {
+        "startLine": 28,
+        "startChar": 18,
+        "endLine": 28,
+        "endChar": 34
+      },
+      "revId": "d45839daffe68867b46d7190a168b4da471117ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89924ff7_8acee559",
+        "filename": "go/src/infra/tools/vpython_ng/cmd/vpython/main_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-22T00:31:47Z",
+      "side": 1,
+      "message": "defer?",
+      "revId": "d45839daffe68867b46d7190a168b4da471117ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6879da88_48640d18",
+        "filename": "go/src/infra/tools/vpython_ng/cmd/vpython/main_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-22T00:31:47Z",
+      "side": 1,
+      "message": "this doesn\u0027t seem like it\u0027s testing the isolation stuff?\n\nShould we have two tests, one for 2 and one for 3 which create a temporary directory, set the envvar (?), run raw cipd python w/o vpython to make sure python is picking up the USER_SITE directory, then run vpython to make sure they don\u0027t?",
+      "revId": "d45839daffe68867b46d7190a168b4da471117ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cce8f5d8_6fdb8d52",
+        "filename": "go/src/infra/tools/vpython_ng/cmd/vpython/main_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-08-22T00:31:47Z",
+      "side": 1,
+      "message": "really? I didn\u0027t know it could extract a spec from \u0027-c\u0027... is that new?",
+      "revId": "d45839daffe68867b46d7190a168b4da471117ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
