@@ -22,6 +22,30 @@
       },
       "revId": "07eb4e6aa1a137488ed6ca273022ff509b2bd49d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b25de470_84cf8ce4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-08-22T20:55:54Z",
+      "side": 1,
+      "message": "Thanks. I don\u0027t think we\u0027ll need to worry about that then.",
+      "parentUuid": "0899c350_b32e3255",
+      "range": {
+        "startLine": 9,
+        "startChar": 51,
+        "endLine": 10,
+        "endChar": 5
+      },
+      "revId": "07eb4e6aa1a137488ed6ca273022ff509b2bd49d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
