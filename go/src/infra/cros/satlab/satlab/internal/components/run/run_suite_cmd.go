@@ -68,7 +68,8 @@ func (c *run) innerRun(a subcommands.Application, positionalArgs []string, env s
 		CFT:           c.cft,
 		AddedDims:     c.addedDims,
 	}
-	return r.TriggerRun(ctx)
+	_, err := r.TriggerRun(ctx)
+	return err
 
 }
 

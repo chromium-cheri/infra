@@ -108,7 +108,7 @@ func TestRun(t *testing.T) {
 		fakeMoblabClient := FakeMoblabClient{}
 		fakeBuildbucketClient := FakeBuildbucketClient{badData: false}
 		bucket := "chromeos-distributed-fleet-s4p"
-		err := tc.inputCommand.triggerRunWithClients(context.Background(), &fakeMoblabClient, &fakeBuildbucketClient, bucket)
+		_, err := tc.inputCommand.triggerRunWithClients(context.Background(), &fakeMoblabClient, &fakeBuildbucketClient, bucket)
 		if err != nil {
 			t.Errorf("Unexpected err: %v", err)
 		}
