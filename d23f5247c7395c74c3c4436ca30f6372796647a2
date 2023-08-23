@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "acb5c405_ce4a8f98",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/resources/tests/TestMetricsTable.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-08-23T19:03:49Z",
+      "side": 1,
+      "message": "I thought it\u0027d be clearer and some methods have two empty signatures so I wanted to do _col, _row.",
+      "parentUuid": "a481653c_c1877dac",
+      "revId": "d23f5247c7395c74c3c4436ca30f6372796647a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "194869fe_78408b96",
         "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/table/DataTable.test.tsx",
         "patchSetId": 6
@@ -31,6 +49,24 @@
       "writtenOn": "2023-08-23T17:50:20Z",
       "side": 1,
       "message": "This shouldn\u0027t be using interfaces from resources/tests",
+      "revId": "d23f5247c7395c74c3c4436ca30f6372796647a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e08969b_ea215a35",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/table/DataTable.test.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-08-23T19:03:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "194869fe_78408b96",
       "revId": "d23f5247c7395c74c3c4436ca30f6372796647a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
