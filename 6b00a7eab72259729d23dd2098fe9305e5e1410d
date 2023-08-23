@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6d65ee2_6ea95ed0",
+        "filename": "build/build.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-08-23T08:33:40Z",
+      "side": 1,
+      "message": "With the removal of CGO_ENABLED\u003d0 in the spec. Binaries are not promised to be statically linked anymore. Do we want \"let go decide itself\" or ensure statically linked by default?",
+      "revId": "6b00a7eab72259729d23dd2098fe9305e5e1410d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
