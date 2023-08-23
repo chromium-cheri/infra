@@ -16,6 +16,23 @@
       "message": "Why _col instead of just _?",
       "revId": "d23f5247c7395c74c3c4436ca30f6372796647a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "194869fe_78408b96",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/table/DataTable.test.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-08-23T17:50:20Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be using interfaces from resources/tests",
+      "revId": "d23f5247c7395c74c3c4436ca30f6372796647a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
