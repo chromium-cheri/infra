@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec4315aa_f48f688e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-23T01:17:38Z",
+      "side": 1,
+      "message": "LGTM % please add explanation for the field to avoid double reading in future",
+      "revId": "74601f6ffbd3bd55b1659ce9048a5c597f5455e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a5209f3_5cb6e234",
@@ -182,6 +199,30 @@
       "side": 1,
       "message": "hmm... Got it, then bucket only seems right.",
       "parentUuid": "9ed704e3_70b23d99",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 30
+      },
+      "revId": "74601f6ffbd3bd55b1659ce9048a5c597f5455e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f41b8f55_6462cf14",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-23T01:17:38Z",
+      "side": 1,
+      "message": "i see that bucket is `external-*` for you. i see.",
+      "parentUuid": "9fa6f4c8_473250bc",
       "range": {
         "startLine": 71,
         "startChar": 0,
