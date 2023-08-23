@@ -3,12 +3,18 @@
 # found in the LICENSE file.
 
 import os
+import pkg_resources
 
 import six
 import sys
 
+from google.appengine.ext import vendor
 
 _THIS_DIR = os.path.realpath(os.path.dirname(__file__))
+_LIB = os.path.join(_THIS_DIR, 'lib')
+
+vendor.add(_LIB)
+pkg_resources.working_set.add_entry(_LIB)
 
 # Add all the first-party and third-party libraries.
 sys.path.append(os.path.realpath(os.path.join(_THIS_DIR, 'first_party')))
