@@ -22,6 +22,30 @@
       },
       "revId": "e57d1d52648d69e616b53a8f95580cd0c853a8ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30e73981_9c39ef17",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1541237
+      },
+      "writtenOn": "2023-08-23T12:11:18Z",
+      "side": 1,
+      "message": "This is intentional. We later use this string in `fmt.Sprintf()` below, which requires that we escape the `%`. (https://pkg.go.dev/fmt) I detected this when `make test` failed the build step, and then researched how to fix it. In the test there is a single percent, showing that this escaping worked correctly.",
+      "parentUuid": "9a2f011a_d0d783c6",
+      "range": {
+        "startLine": 76,
+        "startChar": 21,
+        "endLine": 76,
+        "endChar": 23
+      },
+      "revId": "e57d1d52648d69e616b53a8f95580cd0c853a8ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
