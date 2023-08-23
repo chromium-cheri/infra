@@ -36,6 +36,12 @@ func boolPeripheralsConverter(ls *inventory.SchedulableLabels) []string {
 	if p.GetAudioCable() {
 		labels = append(labels, "audio_cable")
 	}
+	if p.GetAudioLatencyToolkitMic() {
+		labels = append(labels, "audio_latency_toolkit_mic")
+	}
+	if p.GetAudioLatencyToolkitSpeaker() {
+		labels = append(labels, "audio_latency_toolkit_speaker")
+	}
 	if p.GetAudioLoopbackDongle() {
 		labels = append(labels, "audio_loopback_dongle")
 	}
@@ -108,6 +114,13 @@ func otherPeripheralsConverter(ls *inventory.SchedulableLabels) []string {
 		labTRRSType := invTRRSType.String() // TRRS_TYPE_{ CTIA, OMTP, ... }
 		const plen = len("TRRS_TYPE_")
 		labels = append(labels, fmt.Sprintf("trrs_type:%s", labTRRSType[plen:]))
+	}
+
+	if invAudioLatencyToolkitState := p.GetAudioLatencyToolkitState(); invAudioLatencyToolkitState != inventory.PeripheralState_UNKNOWN {
+		if labALState, ok := lab.PeripheralState_name[int32(invAudioLatencyToolkitState)]; ok {
+			lv := "audio_latency_toolkit_state:" + labALState
+			labels = append(labels, lv)
+		}
 	}
 
 	if invHmrState := p.GetHmrState(); invHmrState != inventory.PeripheralState_UNKNOWN {
@@ -214,6 +227,10 @@ func boolPeripheralsReverter(ls *inventory.SchedulableLabels, labels []string) [
 			*p.AudioBox = true
 		case "audio_cable":
 			*p.AudioCable = true
+		case "audio_latency_toolkit_mic":
+			*p.AudioLatencyToolkitMic = true
+		case "audio_latency_toolkit_speaker":
+			*p.AudioLatencyToolkitSpeaker = true
 		case "audio_loopback_dongle":
 			*p.AudioLoopbackDongle = true
 		case "camerabox":
@@ -297,6 +314,14 @@ func otherPeripheralsReverter(ls *inventory.SchedulableLabels, labels []string) 
 			if invTRRSVal, ok := inventory.Peripherals_TRRSType_value[labTRRSType]; ok {
 				invTRRSType := inventory.Peripherals_TRRSType(invTRRSVal)
 				p.TrrsType = &invTRRSType
+			}
+		case "audio_latency_toolkit_state":
+			if v == "" {
+				continue
+			}
+			if labALState, ok := lab.PeripheralState_value[strings.ToUpper(v)]; ok {
+				alState := inventory.PeripheralState(labALState)
+				p.AudioLatencyToolkitState = &alState
 			}
 		case "hmr_state":
 			if v == "" {

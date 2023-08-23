@@ -32,6 +32,12 @@ func boolPeripheralsConverter(dims Dimensions, ls *inventory.SchedulableLabels) 
 	if p.GetAudioCable() {
 		dims["label-audio_cable"] = []string{"True"}
 	}
+	if p.GetAudioLatencyToolkitMic() {
+		dims["label-audio_latency_toolkit_mic"] = []string{"True"}
+	}
+	if p.GetAudioLatencyToolkitSpeaker() {
+		dims["label-audio_latency_toolkit_speaker"] = []string{"True"}
+	}
 	if p.GetAudioLoopbackDongle() {
 		dims["label-audio_loopback_dongle"] = []string{"True"}
 	}
@@ -69,6 +75,8 @@ func boolPeripheralsReverter(ls *inventory.SchedulableLabels, d Dimensions) Dime
 	d = assignLastBoolValueAndDropKey(d, p.AudioBoard, "label-audio_board")
 	d = assignLastBoolValueAndDropKey(d, p.AudioBox, "label-audio_box")
 	d = assignLastBoolValueAndDropKey(d, p.AudioCable, "label-audio_cable")
+	d = assignLastBoolValueAndDropKey(d, p.AudioLatencyToolkitMic, "label-audio_latency_toolkit_mic")
+	d = assignLastBoolValueAndDropKey(d, p.AudioLatencyToolkitSpeaker, "label-audio_latency_toolkit_speaker")
 	d = assignLastBoolValueAndDropKey(d, p.AudioLoopbackDongle, "label-audio_loopback_dongle")
 	d = assignLastBoolValueAndDropKey(d, p.Camerabox, "label-camerabox")
 	d = assignLastBoolValueAndDropKey(d, p.Chameleon, "label-chameleon")
@@ -110,6 +118,12 @@ func otherPeripheralsConverter(dims Dimensions, ls *inventory.SchedulableLabels)
 		labTRRSType := invTRRSType.String() // TRRS_TYPE_{ CTIA, OMTP, ... }
 		const plen = len("TRRS_TYPE_")
 		dims["label-trrs_type"] = []string{labTRRSType[plen:]}
+	}
+
+	if invAudioLatencyToolkitState := p.GetAudioLatencyToolkitState(); invAudioLatencyToolkitState != inventory.PeripheralState_UNKNOWN {
+		if labALState, ok := lab.PeripheralState_name[int32(invAudioLatencyToolkitState)]; ok {
+			dims["label-audio_latency_toolkit_state"] = []string{labALState}
+		}
 	}
 
 	if hmrState := p.GetHmrState(); hmrState != inventory.PeripheralState_UNKNOWN {
@@ -212,6 +226,15 @@ func otherPeripheralsReverter(ls *inventory.SchedulableLabels, d Dimensions) Dim
 			p.TrrsType = &invTRRSType
 		}
 		delete(d, "label-trrs_type")
+	}
+
+	if labAudioLatencyToolkitStateName, ok := getLastStringValue(d, "label-audio_latency_toolkit_state"); ok {
+		audioLatencyState := inventory.PeripheralState_UNKNOWN
+		if alsIndex, ok := lab.PeripheralState_value[strings.ToUpper(labAudioLatencyToolkitStateName)]; ok {
+			audioLatencyState = inventory.PeripheralState(alsIndex)
+		}
+		p.AudioLatencyToolkitState = &audioLatencyState
+		delete(d, "label-audio_latency_toolkit_state")
 	}
 
 	if hmrStateName, ok := getLastStringValue(d, "label-hmr_state"); ok {
