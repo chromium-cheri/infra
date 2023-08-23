@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f898d3d9_74efe0bb",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/resources/tests/TestMetricsTable.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-08-23T19:17:14Z",
+      "side": 1,
+      "message": "Changed it back to `_`",
+      "parentUuid": "acb5c405_ce4a8f98",
+      "revId": "d23f5247c7395c74c3c4436ca30f6372796647a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "194869fe_78408b96",
