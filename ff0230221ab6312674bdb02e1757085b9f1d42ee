@@ -16,6 +16,24 @@
       "message": "Can we have test to confirm this?",
       "revId": "ff0230221ab6312674bdb02e1757085b9f1d42ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49a076c2_c3f9e45e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-08-23T04:09:09Z",
+      "side": 1,
+      "message": "+1 \nAdding tests for this kind of edge cases would be useful to avoid regressions.",
+      "parentUuid": "ff016f2c_9e5f0d81",
+      "revId": "ff0230221ab6312674bdb02e1757085b9f1d42ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
