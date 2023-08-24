@@ -124,6 +124,16 @@ func (f *fakeRdbResult) WithFilename(filename string) *fakeRdbResult {
 	return f
 }
 
+func (f *fakeRdbResult) WithId(testId string) *fakeRdbResult {
+	f.testId = testId
+	return f
+}
+
+func (f *fakeRdbResult) WithComponent(component string) *fakeRdbResult {
+	f.component = component
+	return f
+}
+
 func (f *fakeRdbResult) Save() (row map[string]bigquery.Value, insertID string, err error) {
 	return map[string]bigquery.Value{
 		// Required by the schema
