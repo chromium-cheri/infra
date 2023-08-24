@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4d45616_1be754fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-24T22:26:59Z",
+      "side": 1,
+      "message": "How the new values are different for partners or satlab?",
+      "revId": "875907dfb20e7096d28e6f9d669477d9185d3ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aefcd52a_0009325e",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-24T22:26:59Z",
+      "side": 1,
+      "message": "i think that bb_bucket and bb_builder which used only to generate url but not for scheduling. \n\ni think we can remove them newclient and use `https://ci.chromium.org/ui/b/{id}` to generate url as it will simplify the code and reduce data provided to user",
+      "range": {
+        "startLine": 49,
+        "startChar": 34,
+        "endLine": 49,
+        "endChar": 40
+      },
+      "revId": "875907dfb20e7096d28e6f9d669477d9185d3ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
