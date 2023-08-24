@@ -22,6 +22,29 @@
       },
       "revId": "8c9080c4aa52134e700c18fda2aca269842273ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "499c4451_c59b3543",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-08-24T06:57:05Z",
+      "side": 1,
+      "message": "Similar to the above question, why is this ok to ignore this error?",
+      "range": {
+        "startLine": 666,
+        "startChar": 7,
+        "endLine": 666,
+        "endChar": 19
+      },
+      "revId": "8c9080c4aa52134e700c18fda2aca269842273ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
