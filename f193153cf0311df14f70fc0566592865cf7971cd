@@ -164,6 +164,30 @@
       },
       "revId": "f193153cf0311df14f70fc0566592865cf7971cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2fa92b8_173067f5",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-08-24T07:06:34Z",
+      "side": 1,
+      "message": "other methods could not be called during SetState.",
+      "parentUuid": "b8ceaab9_3298aecd",
+      "range": {
+        "startLine": 241,
+        "startChar": 107,
+        "endLine": 241,
+        "endChar": 111
+      },
+      "revId": "f193153cf0311df14f70fc0566592865cf7971cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
