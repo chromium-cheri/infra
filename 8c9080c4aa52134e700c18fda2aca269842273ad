@@ -122,6 +122,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5bd73a89_27a1c6b3",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-08-24T08:44:32Z",
+      "side": 1,
+      "message": "\u003e as if it didn\u0027t exist.\n\nHmm, If I understand the document you added, missing inputs are just ignored and doesn\u0027t return err?\n\nMy concern is that mtime gets updated silently, which I think this CL is trying to address.",
+      "parentUuid": "20064a33_d79f3dde",
+      "range": {
+        "startLine": 658,
+        "startChar": 5,
+        "endLine": 659,
+        "endChar": 54
+      },
+      "revId": "8c9080c4aa52134e700c18fda2aca269842273ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "499c4451_c59b3543",
         "filename": "go/src/infra/build/siso/hashfs/fs.go",
         "patchSetId": 1
