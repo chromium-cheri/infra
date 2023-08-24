@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f564a74f_b9bbd678",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-08-24T05:02:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aae62502_c3177e31",
+      "revId": "57f5f525554d62dc14ed6681bf3c77bf48149442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c27fba2_079a8874",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-08-24T04:22:53Z",
       "side": 1,
       "message": "Is it possible to have explanation like this in clean field too?",
+      "range": {
+        "startLine": 137,
+        "startChar": 11,
+        "endLine": 137,
+        "endChar": 71
+      },
+      "revId": "57f5f525554d62dc14ed6681bf3c77bf48149442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82adac8c_234bd4c4",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-08-24T05:02:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c27fba2_079a8874",
       "range": {
         "startLine": 137,
         "startChar": 11,
