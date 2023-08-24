@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84bb29cf_699ea5f5",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/push_bots_for_admin_tasks.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-24T21:34:47Z",
+      "side": 1,
+      "message": "wonder if we can simplify the function as `cfg.Swarming.BotPool` will be part of  `cfg.Swarming.PoolCfgs` so we can just merge them together always and do big loop of original logic to schedule device for each pool. I think in that ways the logic will look more clear and simple.\n\nalso it will exclude miss understand how merr used in the logic as i think we wanted\n\n```\nbots, err :\u003d sc.ListAliveIdleBotsInPool(ctx, cfg.Swarming.BotPool, dims)\nif err !\u003d nil {\n\tmerr \u003d append(merr, errors.Annotate(err, \"...\").Err())\n} else {\n    repairBOTs :\u003d identifyBotsForRepair(ctx, bots)\n    if tmpBots, err :\u003d sc.ListAliveIdleBotsInPool(ctx, c.PoolName, dims) {\n         merr \u003d append(merr, errors.Annotate(err, \"...\").Err())\n    }\n}\nother pools\n````\n\nbut if we merge then it will be \n```\nfor _,pool :\u003drange pools {\n    //move logic inside and then it will be just regular errors return\n    if err :\u003d schedulePool(pool); err !\u003d nil {\n        merr \u003d append(merr, errors.Annotate(err, \"...\").Err())\n    }\n}\n```",
+      "range": {
+        "startLine": 91,
+        "startChar": 46,
+        "endLine": 91,
+        "endChar": 66
+      },
+      "revId": "9bf0b44d734ff6a36fc7a661f447a4fed3722678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
