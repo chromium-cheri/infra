@@ -39,6 +39,75 @@
       },
       "revId": "875907dfb20e7096d28e6f9d669477d9185d3ab8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6717e224_dda0bde7",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-08-24T22:31:33Z",
+      "side": 1,
+      "message": "Can we also pass bbBucket in here.",
+      "range": {
+        "startLine": 83,
+        "startChar": 18,
+        "endLine": 83,
+        "endChar": 39
+      },
+      "revId": "875907dfb20e7096d28e6f9d669477d9185d3ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4c6013f_1558d4ba",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-08-24T22:31:33Z",
+      "side": 1,
+      "message": "Add condition to check if Client is already set?",
+      "range": {
+        "startLine": 96,
+        "startChar": 6,
+        "endLine": 96,
+        "endChar": 17
+      },
+      "revId": "875907dfb20e7096d28e6f9d669477d9185d3ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59fff162_9c40fc0d",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-08-24T22:31:33Z",
+      "side": 1,
+      "message": "Can we also set BuilderBucket information here, that way it will be cleaner by setting everything together.",
+      "range": {
+        "startLine": 110,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 29
+      },
+      "revId": "875907dfb20e7096d28e6f9d669477d9185d3ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
