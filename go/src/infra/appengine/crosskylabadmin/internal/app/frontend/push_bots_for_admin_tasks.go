@@ -81,28 +81,51 @@ func pushBotsForAdminTasksImpl(ctx context.Context, sc clients.SwarmingClient, u
 		return nil, fmt.Errorf("DutState=%#v does not map to swarming value", req.GetTargetDutState())
 	}
 
+	var merr errors.MultiError
 	// Schedule admin tasks to idle DUTs.
 	dims := make(strpair.Map)
 	dims[clients.DutStateDimensionKey] = []string{dutState}
+
+	//TODO (prasadv): Create PoolCfg for ChromeOSSkylab and push admin tasks similar to other pool configs.
+	// Once the Config is updated, remove the below code to push repair DUTs for admin task for Swarming.BotPool
 	bots, err := sc.ListAliveIdleBotsInPool(ctx, cfg.Swarming.BotPool, dims)
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to list alive idle bots with dut_state %q in pool %q", dutState, cfg.Swarming.BotPool).Err()
+		merr = append(merr, errors.Annotate(err, "failed to list alive idle bots with dut_state %q in pool %q", dutState, cfg.Swarming.BotPool).Err())
+	} else {
+		logging.Infof(ctx, "successfully get %d alive idle cros bots with dut_state %q in pool %q.", len(bots), dutState, cfg.Swarming.BotPool)
+		//Parse BOT id to schedule tasks for readability.
+		repairBOTs := identifyBotsForRepair(ctx, bots)
+		err = clients.PushRepairDUTs(ctx, repairBOTs, dutState, "")
+		if err != nil {
+			logging.Infof(ctx, "push repair bots in pool %q: %v", cfg.Swarming.BotPool, err)
+			merr = append(merr, errors.Annotate(err, "failed to push repair duts in pool %q", cfg.Swarming.BotPool).Err())
+		}
 	}
+
+	// Loop through all the Swarming Pool configs and push duts for repair.
 	for _, c := range cfg.Swarming.PoolCfgs {
+
+		if cfg.Swarming.BotPool == c.PoolName {
+			continue
+		}
 		tmpBots, err := sc.ListAliveIdleBotsInPool(ctx, c.PoolName, dims)
 		if err != nil {
-			return nil, errors.Annotate(err, "failed to list alive idle bots with dut_state %q in pool %q", dutState, c.PoolName).Err()
+			merr = append(merr, errors.Annotate(err, "failed to list alive idle bots with dut_state %q in pool %q", dutState, c.PoolName).Err())
+			continue
 		}
-		bots = append(bots, tmpBots...)
+		logging.Infof(ctx, "successfully get %d alive idle cros bots with dut_state %q in pool %q.", len(tmpBots), dutState, c.PoolName)
+		// Parse BOT id to schedule tasks for readability.
+		repairBOTs := identifyBotsForRepair(ctx, tmpBots)
+		err = clients.PushRepairDUTs(ctx, repairBOTs, dutState, c.BuilderBucket)
+		if err != nil {
+			logging.Infof(ctx, "push repair bots in pool %q: %v", c.PoolName, err)
+			merr = append(merr, errors.Annotate(err, "failed to push repair duts in pool %q", c.PoolName).Err())
+			continue
+		}
 	}
-	logging.Infof(ctx, "successfully get %d alive idle cros bots with dut_state %q.", len(bots), dutState)
 
-	// Parse BOT id to schedule tasks for readability.
-	repairBOTs := identifyBotsForRepair(ctx, bots)
-	err = clients.PushRepairDUTs(ctx, repairBOTs, dutState)
-	if err != nil {
-		logging.Infof(ctx, "push repair bots: %v", err)
-		return nil, errors.New("failed to push repair duts")
+	if len(merr) > 0 {
+		return nil, merr
 	}
 	return &fleet.PushBotsForAdminTasksResponse{}, nil
 }
