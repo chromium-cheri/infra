@@ -39,6 +39,14 @@ const Satlab = "satlab"
 const RecoveryVersionDirectory = "/home/satlab/keys/recovery_versions/"
 
 const (
+	// RepairBuilderBucketEnv is the env var used to determine what bucket the
+	// repair task should run in.
+	RepairBuilderBucketEnv = "REPAIR_BUILDER_BUCKET"
+	// RepairBuilderNameEnv is the env var used to determine what Repair builder
+	// name be used to schedule Repair builds.
+	RepairBuilderNameEnv = "REPAIR_BUILDER_NAME"
+	// DeployBuilderBucketEnv is the env var used to determine what bucket the
+	// deploy task should run in.
 	// CTPBuilderBucketEnv is the env var used to determine what bucket the
 	// ctp task should run in.
 	CTPBuilderBucketEnv = "CTP_BUILDER_BUCKET"
@@ -70,7 +78,13 @@ const (
 	// DefaultDeployBuilderBucket is the bb bucket to specify if
 	// `DeployBuilderBucketEnv` is not specified.
 	DefaultDeployBuilderBucket = "labpack_runner"
-	// DefaultDeployBuilderBucket is the bb bucket to specify if
+	// DefaultRepairBuilderBucket is the bb bucket to specify if
+	// `RepairBuilderBucketEnv` is not specified.
+	DefaultRepairBuilderBucket = "labpack"
+	// DefaultRepairBuilderName is the bb bucket to specify if
+	// `RepairBuilderNameEnv` is not specified.
+	DefaultRepairBuilderName = "labpack"
+	// DefaultCTPBuilderBucket is the bb bucket to specify if
 	// `CTPBuilderBucketEnv` is not specified.
 	DefaultCTPBuilderBucket = "cros_test_platform"
 	// DefaultCTPBuilderName is the bb bucket to specify if
@@ -197,6 +211,26 @@ func GetDeployBucket() string {
 		return DefaultDeployBuilderBucket
 	}
 	return bucket
+}
+
+// GetRepairBucket determines which bucket we expect any ctp tasks
+// to run in, based on the environment.
+func GetRepairBucket() string {
+	bucket := os.Getenv(RepairBuilderBucketEnv)
+	if bucket == "" {
+		return DefaultRepairBuilderBucket
+	}
+	return bucket
+}
+
+// GetRepairBuilder determines which builder we expect any ctp build
+// to run in, based on the environment.
+func GetRepairBuilder() string {
+	builder := os.Getenv(RepairBuilderNameEnv)
+	if builder == "" {
+		return DefaultRepairBuilderName
+	}
+	return builder
 }
 
 // GetCTPBucket determines which bucket we expect any ctp tasks
