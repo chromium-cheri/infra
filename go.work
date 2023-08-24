@@ -1,0 +1,6 @@
+go 1.20
+
+use (
+	./go/src/go.chromium.org/luci
+	./go/src/infra
+)
