@@ -21,7 +21,7 @@ func TestScheduleRepairBuilder(t *testing.T) {
 	t.Parallel()
 	ctx := context.Background()
 	client := &fakeClient{}
-	taskURL, err := scheduleRepairBuilder(ctx, client, site.Environment{}, "fake-labstation1", true, true, true, "admin-session:bla bla")
+	taskURL, err := scheduleRepairBuilder(ctx, client, site.Environment{}, "fake-labstation1", true, true, true, "labpack", "labpack", "admin-session:bla bla")
 	if err != nil {
 		t.Errorf("unexpected error: %s", err)
 	}
@@ -38,9 +38,4 @@ type fakeClient struct{}
 // ScheduleLabpackTask is a fake method that returns a fixed buildbucket ID of 1.
 func (c *fakeClient) ScheduleLabpackTask(ctx context.Context, _ *buildbucket.ScheduleLabpackTaskParams, _ string) (string, int64, error) {
 	return fmt.Sprintf(buildbucket.BuildURLFmt, "chromeos", "labpack", "labpack", 1), 1, nil
-}
-
-// BuildURL returns the build URL.
-func (c *fakeClient) BuildURL(buildID int64) string {
-	return fmt.Sprintf(buildbucket.BuildURLFmt, "chromeos", "labpack", "labpack", buildID)
 }
