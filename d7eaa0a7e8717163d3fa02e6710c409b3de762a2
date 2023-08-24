@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "44f9d549_a5779429",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-08-24T21:48:39Z",
+      "side": 1,
+      "message": "We are not calling verify task",
+      "parentUuid": "393a6110_b3493f93",
+      "range": {
+        "startLine": 46,
+        "startChar": 34,
+        "endLine": 46,
+        "endChar": 40
+      },
+      "revId": "d7eaa0a7e8717163d3fa02e6710c409b3de762a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c4ed42d1_15a59aa0",
         "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
         "patchSetId": 4
@@ -37,6 +61,24 @@
       "writtenOn": "2023-08-24T20:59:54Z",
       "side": 1,
       "message": "maybe do this logic IF c.bbBuilder is \"\", and have c.bbBuilder default to be empty. otherwise it overwrites user input always AFAICT",
+      "revId": "d7eaa0a7e8717163d3fa02e6710c409b3de762a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f24717f_4551ada3",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-08-24T21:48:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4ed42d1_15a59aa0",
       "revId": "d7eaa0a7e8717163d3fa02e6710c409b3de762a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
