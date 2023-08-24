@@ -4,6 +4,9 @@
 [submodule "luci"]
 	path = luci
 	url = https://chromium.googlesource.com/infra/luci/luci-py
+[submodule "recipes-py"]
+	path = recipes-py
+	url = https://chromium.googlesource.com/infra/luci/recipes-py
 [submodule "go/src/go.chromium.org/luci"]
 	path = go/src/go.chromium.org/luci
 	url = https://chromium.googlesource.com/infra/luci/luci-go
@@ -52,3 +55,4 @@
 [submodule "appengine/third_party/npm_modules"]
 	path = appengine/third_party/npm_modules
 	url = https://chromium.googlesource.com/infra/third_party/npm_modules.git
+	gclient-condition = checkout_linux or checkout_mac
