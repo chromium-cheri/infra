@@ -49,7 +49,16 @@ func (r *coordRunner) Run(ctx context.Context, spec *buildSpec) error {
 		}
 	}
 	// Launch and wait on test shards.
-	return runTestShards(ctx, spec, r.props.NumTestShards, r.props.TestBuilder)
+	testBuilders := r.props.TestBuilders
+	if r.props.TestBuilder != "" {
+		// For a smoother transition, keep handling the previous fields
+		// until they're deleted.
+		testBuilders = append(testBuilders, &golangbuildpb.ShardedTestBuilder{
+			Builder:   r.props.TestBuilder,
+			NumShards: r.props.NumTestShards,
+		})
+	}
+	return runTestShards(ctx, spec, testBuilders)
 }
 
 // triggerDownstreamBuilds triggers a single build for each of a bunch of builders,
@@ -117,16 +126,16 @@ func ensurePrebuiltGoExists(ctx context.Context, spec *buildSpec, builder string
 	return waitOnBuilds(ctx, spec, "wait for make.bash", build.Id)
 }
 
-// runTestShards spawns `shards` builds from the provided `builder` and waits on them to complete.
+// runTestShards spawns sharded test builders and waits on them to complete.
 //
 // It passes the current build's source information to the child builds and includes the child builds'
 // ResultDB invocations in the current invocation.
-func runTestShards(ctx context.Context, spec *buildSpec, shards uint32, builder string) (err error) {
+func runTestShards(ctx context.Context, spec *buildSpec, builders []*golangbuildpb.ShardedTestBuilder) (err error) {
 	step, ctx := build.StartStep(ctx, "run tests")
 	defer endStep(step, &err)
 
 	// Trigger test shards.
-	buildIDs, err := triggerTestShards(ctx, spec, shards, builder)
+	buildIDs, err := triggerTestShards(ctx, spec, builders)
 	if err != nil {
 		return err
 	}
@@ -135,24 +144,26 @@ func runTestShards(ctx context.Context, spec *buildSpec, shards uint32, builder 
 	return waitOnBuilds(ctx, spec, "wait for test shards", buildIDs...)
 }
 
-// triggerTestShards spawns `shards` builds from the provided `builder`.
+// triggerTestShards spawns sharded test builders.
 //
 // It passes the current build's source information to the child builds and includes the child builds'
 // ResultDB invocations in the current invocation.
-func triggerTestShards(ctx context.Context, spec *buildSpec, shards uint32, builder string) (ids []int64, err error) {
+func triggerTestShards(ctx context.Context, spec *buildSpec, builders []*golangbuildpb.ShardedTestBuilder) (ids []int64, err error) {
 	step, ctx := build.StartStep(ctx, "trigger test shards")
 	defer endStep(step, &err)
 
-	// Start N shards and collect their build IDs and invocation IDs.
-	buildIDs := make([]int64, 0, shards)
-	invocationIDs := make([]string, 0, shards)
-	for i := uint32(0); i < shards; i++ {
-		shardBuild, err := triggerBuild(ctx, spec, testShard{shardID: i, nShards: shards}, builder)
-		if err != nil {
-			return nil, err
+	var buildIDs []int64
+	var invocationIDs []string
+	for _, b := range builders {
+		// Start N shards and collect their build IDs and invocation IDs.
+		for i := uint32(0); i < b.NumShards; i++ {
+			shardBuild, err := triggerBuild(ctx, spec, testShard{shardID: i, nShards: b.NumShards}, b.Builder)
+			if err != nil {
+				return nil, err
+			}
+			buildIDs = append(buildIDs, shardBuild.Id)
+			invocationIDs = append(invocationIDs, shardBuild.GetInfra().GetResultdb().GetInvocation())
 		}
-		buildIDs = append(buildIDs, shardBuild.Id)
-		invocationIDs = append(invocationIDs, shardBuild.GetInfra().GetResultdb().GetInvocation())
 	}
 	// Include the ResultDB invocations in ours.
 	if err := includeResultDBInvocations(ctx, spec, invocationIDs...); err != nil {

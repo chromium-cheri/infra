@@ -71,7 +71,7 @@ func (r *testRunner) Run(ctx context.Context, spec *buildSpec) error {
 	if spec.inputs.Project == "go" {
 		return runGoTests(ctx, spec, r.shard, ports)
 	}
-	return fetchSubrepoAndRunTests(ctx, spec, ports)
+	return fetchSubrepoAndRunTests(ctx, spec, r.shard, ports)
 }
 
 // testShard is a test shard identity that can be used to deterministically filter tests.
@@ -151,7 +151,7 @@ func runGoTests(ctx context.Context, spec *buildSpec, shard testShard, ports []P
 	hasDistTestJSON := spec.inputs.GoBranch != "release-branch.go1.20" && spec.inputs.GoBranch != "release-branch.go1.19"
 	if !hasDistTestJSON {
 		if shard != noSharding {
-			return fmt.Errorf("test sharding is not supported for Go version 1.20 and earlier")
+			return infraErrorf("test sharding is not supported for Go version 1.20 and earlier")
 		}
 		// TODO(when Go 1.20 stops being supported): Delete this path.
 		//
@@ -225,12 +225,15 @@ func goDistTestList(ctx context.Context, spec *buildSpec, shard testShard) (test
 	return tests, nil
 }
 
-func fetchSubrepoAndRunTests(ctx context.Context, spec *buildSpec, ports []Port) (err error) {
+func fetchSubrepoAndRunTests(ctx context.Context, spec *buildSpec, shard testShard, ports []Port) (err error) {
 	step, ctx := build.StartStep(ctx, "run tests")
 	defer endStep(step, &err)
 
 	if spec.inputs.Project == "go" {
 		return infraErrorf("fetchSubrepoAndRunTests called for a main Go repo builder")
+	}
+	if shard != noSharding {
+		return infraErrorf("test sharding for golang.org/x repos is not supported yet")
 	}
 
 	// Fetch the target repository.

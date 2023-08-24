@@ -43,5 +43,5 @@ func (r *allRunner) Run(ctx context.Context, spec *buildSpec) error {
 	if spec.inputs.Project == "go" {
 		return runGoTests(ctx, spec, noSharding, ports)
 	}
-	return fetchSubrepoAndRunTests(ctx, spec, ports)
+	return fetchSubrepoAndRunTests(ctx, spec, noSharding, ports)
 }
