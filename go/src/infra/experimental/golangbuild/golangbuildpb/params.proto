@@ -125,10 +125,16 @@ message CoordinatorMode {
   // Name of the builder to create a build for for building Go.
   string build_builder = 1;
 
-  // Name of the builder to create a build for to run tests.
+  // A set of builders to create builds for to run tests.
+  repeated ShardedTestBuilder test_builders = 7;
+
+  // Name of an extra builder to create a build for to run tests.
+  // Deprecated: Use test_builders instead.
   string test_builder = 2;
 
   // Number of separate builds to spawn to run tests in shards.
+  // Applies to TestBuilder.
+  // Deprecated: Use test_builders instead.
   uint32 num_test_shards = 3;
 
   // Names of other builders to trigger for testing when the
@@ -142,6 +148,14 @@ message CoordinatorMode {
 
   // TargetGoarch is the CPU architecture we're building for.
   string target_goarch = 6;
+}
+
+message ShardedTestBuilder {
+  // Name of the builder to create a build for to run tests.
+  string builder = 2;
+
+  // Number of separate builds to spawn to run tests in shards.
+  uint32 num_shards = 3;
 }
 
 // BuildMode contains properties specific to MODE_BUILD.
