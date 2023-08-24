@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9b20bb8_57492ae8",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-08-24T05:27:37Z",
+      "side": 1,
+      "message": "file state was modified in the hashfs.",
+      "parentUuid": "5a3c4ffa_981a6ba4",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 28
+      },
+      "revId": "f193153cf0311df14f70fc0566592865cf7971cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9dde3df5_ce38483b",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7417e402_0b2052e7",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-08-24T05:27:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dde3df5_ce38483b",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 6
+      },
+      "revId": "f193153cf0311df14f70fc0566592865cf7971cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5d6b46b_eab69ddb",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-08-24T05:21:09Z",
       "side": 1,
       "message": "Is it fine here if clean is changed between L240 and L241?",
+      "range": {
+        "startLine": 241,
+        "startChar": 107,
+        "endLine": 241,
+        "endChar": 111
+      },
+      "revId": "f193153cf0311df14f70fc0566592865cf7971cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c079bdea_025919ed",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-08-24T05:27:37Z",
+      "side": 1,
+      "message": "in practical,it won\u0027t change at this point.",
+      "parentUuid": "f5d6b46b_eab69ddb",
       "range": {
         "startLine": 241,
         "startChar": 107,
