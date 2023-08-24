@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54a89f3c_5ddc1b36",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-08-24T07:49:26Z",
+      "side": 1,
+      "message": "It\u0027s better to have a doc for `Entries` when it can return err. \nAn appropriate error handling depends on it.\n\nIf it fails for exceptional case, I guess it\u0027s better to let it fail?",
+      "parentUuid": "785b61e5_21408c82",
+      "range": {
+        "startLine": 658,
+        "startChar": 5,
+        "endLine": 659,
+        "endChar": 54
+      },
+      "revId": "8c9080c4aa52134e700c18fda2aca269842273ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "499c4451_c59b3543",
         "filename": "go/src/infra/build/siso/hashfs/fs.go",
         "patchSetId": 1
@@ -109,6 +133,30 @@
       "side": 1,
       "message": "it would probably not fail (when Entries returns entry, it should exist),\nbut would be safe to update mtime rather than failing update.",
       "parentUuid": "499c4451_c59b3543",
+      "range": {
+        "startLine": 666,
+        "startChar": 7,
+        "endLine": 666,
+        "endChar": 19
+      },
+      "revId": "8c9080c4aa52134e700c18fda2aca269842273ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07b1f594_7a37a839",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-08-24T07:49:26Z",
+      "side": 1,
+      "message": "Hmm, could you elaborate why it\u0027s safe to continue for unexpected error here?\nSimilar to Entries above, it\u0027s better to have a document for `Stat()` when it can return err.",
+      "parentUuid": "8342c01f_6f11fced",
       "range": {
         "startLine": 666,
         "startChar": 7,
