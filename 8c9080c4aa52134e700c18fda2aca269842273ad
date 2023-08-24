@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20064a33_d79f3dde",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-08-24T08:27:55Z",
+      "side": 1,
+      "message": "I think it just ignore as if it didn\u0027t exist.\n\nIf it is critical error, it will fail when store later.",
+      "parentUuid": "54a89f3c_5ddc1b36",
+      "range": {
+        "startLine": 658,
+        "startChar": 5,
+        "endLine": 659,
+        "endChar": 54
+      },
+      "revId": "8c9080c4aa52134e700c18fda2aca269842273ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "499c4451_c59b3543",
@@ -157,6 +181,30 @@
       "side": 1,
       "message": "Hmm, could you elaborate why it\u0027s safe to continue for unexpected error here?\nSimilar to Entries above, it\u0027s better to have a document for `Stat()` when it can return err.",
       "parentUuid": "8342c01f_6f11fced",
+      "range": {
+        "startLine": 666,
+        "startChar": 7,
+        "endLine": 666,
+        "endChar": 19
+      },
+      "revId": "8c9080c4aa52134e700c18fda2aca269842273ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f57db7c_42d3a460",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-08-24T08:27:55Z",
+      "side": 1,
+      "message": "because it will overwrite existing file, so if existing file is somehow broken state, we\u0027ll discard that.",
+      "parentUuid": "07b1f594_7a37a839",
       "range": {
         "startLine": 666,
         "startChar": 7,
