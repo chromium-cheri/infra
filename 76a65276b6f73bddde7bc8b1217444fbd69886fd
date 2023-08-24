@@ -22,6 +22,30 @@
       },
       "revId": "76a65276b6f73bddde7bc8b1217444fbd69886fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bfe08a4_14a83588",
+        "filename": "build/packages/bb.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-08-24T18:47:21Z",
+      "side": 1,
+      "message": "Sloppy, sorry. Thanks.",
+      "parentUuid": "ed6c0b8e_7b291851",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 16
+      },
+      "revId": "76a65276b6f73bddde7bc8b1217444fbd69886fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
