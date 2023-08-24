@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02c718ec_09fd0688",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-08-24T17:43:07Z",
+      "side": 1,
+      "message": "For reference, here is a led job with `cipd_ref` explicitly set to a version that does not contain the CL that was reverted here:\nhttps://luci-milo.appspot.com/raw/build/logs.chromium.org/chromeos/led/jackneus_google.com/964ed2d1c21bcbc2ab8fcb835c1bd8c95f609299d5c38a3daed48196752821b4/+/build.proto?server\u003dchromeos-swarming.appspot.com\n\nIt passed.",
+      "revId": "4048b9ea62a536b32ed9e6da86d3524a68a2aed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
