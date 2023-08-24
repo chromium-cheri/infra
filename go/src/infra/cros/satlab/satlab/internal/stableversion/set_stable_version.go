@@ -221,6 +221,15 @@ func WriteLocalStableVersion(recovery_version *models.RecoveryVersion, path stri
 	fmt.Println("Recovery Version written locally: ", string(rv))
 
 	return nil
+
+	// // Alternate with SatlabConfig
+	// cfgService := satlabutils.FilesystemConfig{
+	// 	ConfigRoot: "/home/satlab/keys",
+	// }
+
+	// rvNamespace := fmt.Sprintf("recovery_versions/%s%s-%s", recovery_version.Board, recovery_version.Model)
+
+	// return cfgService.WriteAllConfigs(rvNamespace, recovery_version)
 }
 
 // Fetch a stable recovery version for a given board model
