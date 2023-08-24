@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b050c88a_1eaac6c1",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-08-24T07:32:55Z",
+      "side": 1,
+      "message": "it\u0027s ok if these files don\u0027t exist before update (i.e. clean build)",
+      "parentUuid": "379dc2e6_93d3f9c6",
+      "range": {
+        "startLine": 658,
+        "startChar": 5,
+        "endLine": 659,
+        "endChar": 54
+      },
+      "revId": "8c9080c4aa52134e700c18fda2aca269842273ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "499c4451_c59b3543",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-08-24T06:57:05Z",
       "side": 1,
       "message": "Similar to the above question, why is this ok to ignore this error?",
+      "range": {
+        "startLine": 666,
+        "startChar": 7,
+        "endLine": 666,
+        "endChar": 19
+      },
+      "revId": "8c9080c4aa52134e700c18fda2aca269842273ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8342c01f_6f11fced",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-08-24T07:32:55Z",
+      "side": 1,
+      "message": "it would probably not fail (when Entries returns entry, it should exist),\nbut would be safe to update mtime rather than failing update.",
+      "parentUuid": "499c4451_c59b3543",
       "range": {
         "startLine": 666,
         "startChar": 7,
