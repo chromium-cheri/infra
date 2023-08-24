@@ -168,6 +168,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "237d756b_ad173a58",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-08-24T08:53:28Z",
+      "side": 1,
+      "message": "My interpretation is that if Entries/Stats fail for whatever reason, they will be caught by other places, anyway. \nMy concern doesn\u0027t seem applied. \n\nI still think it\u0027s fine to return err for such case. But it may be just my preference.",
+      "parentUuid": "d75d2e3b_88456fb5",
+      "range": {
+        "startLine": 658,
+        "startChar": 5,
+        "endLine": 659,
+        "endChar": 54
+      },
+      "revId": "8c9080c4aa52134e700c18fda2aca269842273ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "499c4451_c59b3543",
