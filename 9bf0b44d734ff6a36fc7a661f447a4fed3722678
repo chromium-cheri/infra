@@ -22,6 +22,30 @@
       },
       "revId": "9bf0b44d734ff6a36fc7a661f447a4fed3722678",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff0020dd_f6e027aa",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/push_bots_for_admin_tasks.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-08-24T21:41:16Z",
+      "side": 1,
+      "message": "Yes, that is my current plan to process all pools in a single loop. that is why I added a TODO, we cannot make this change unless we make changes to Config files to include Swarming.BotPool as PoolCfg.",
+      "parentUuid": "84bb29cf_699ea5f5",
+      "range": {
+        "startLine": 91,
+        "startChar": 46,
+        "endLine": 91,
+        "endChar": 66
+      },
+      "revId": "9bf0b44d734ff6a36fc7a661f447a4fed3722678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
