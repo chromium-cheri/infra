@@ -144,6 +144,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d75d2e3b_88456fb5",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-08-24T08:46:05Z",
+      "side": 1,
+      "message": "for such case, Entries/Stat won\u0027t fail?",
+      "parentUuid": "5bd73a89_27a1c6b3",
+      "range": {
+        "startLine": 658,
+        "startChar": 5,
+        "endLine": 659,
+        "endChar": 54
+      },
+      "revId": "8c9080c4aa52134e700c18fda2aca269842273ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "499c4451_c59b3543",
