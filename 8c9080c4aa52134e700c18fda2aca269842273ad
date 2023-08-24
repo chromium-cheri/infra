@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "785b61e5_21408c82",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-08-24T07:43:40Z",
+      "side": 1,
+      "message": "ah, no.\nEntries rarely fails. it only returns err if store fails for too many symlinks, store race or wrong name (ending /?) ?",
+      "parentUuid": "b050c88a_1eaac6c1",
+      "range": {
+        "startLine": 658,
+        "startChar": 5,
+        "endLine": 659,
+        "endChar": 54
+      },
+      "revId": "8c9080c4aa52134e700c18fda2aca269842273ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "499c4451_c59b3543",
