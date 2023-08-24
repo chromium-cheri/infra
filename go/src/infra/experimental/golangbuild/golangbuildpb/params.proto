@@ -128,16 +128,6 @@ message CoordinatorMode {
   // TestBuilders are the builders to create builds for to run tests.
   repeated ShardedTestBuilder test_builders = 7;
 
-  // Name of an extra builder to create a build for to run tests.
-  //
-  // Deprecated: Use TestBuilders instead.
-  string test_builder = 2;
-  // Number of separate builds to spawn to run tests in shards.
-  // Applies to TestBuilder.
-  //
-  // Deprecated: Use TestBuilders instead.
-  uint32 num_test_shards = 3;
-
   // Names of other builders to trigger for testing when the
   // build_builder completes successfully.
   //

@@ -49,16 +49,7 @@ func (r *coordRunner) Run(ctx context.Context, spec *buildSpec) error {
 		}
 	}
 	// Launch and wait on test shards.
-	testBuilders := r.props.TestBuilders
-	if r.props.TestBuilder != "" {
-		// For a smoother transition, keep handling the previous fields
-		// until they're deleted.
-		testBuilders = append(testBuilders, &golangbuildpb.ShardedTestBuilder{
-			Builder:   r.props.TestBuilder,
-			NumShards: r.props.NumTestShards,
-		})
-	}
-	return runTestShards(ctx, spec, testBuilders)
+	return runTestShards(ctx, spec, r.props.TestBuilders)
 }
 
 // triggerDownstreamBuilds triggers a single build for each of a bunch of builders,
