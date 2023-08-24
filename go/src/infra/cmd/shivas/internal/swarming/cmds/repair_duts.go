@@ -28,6 +28,8 @@ type repairDuts struct {
 	onlyVerify    bool
 	latestVersion bool
 	deepRepair    bool
+	bbBucket      string
+	bbBuilder     string
 }
 
 // RepairDutsCmd contains repair-duts command specification
@@ -44,6 +46,8 @@ var RepairDutsCmd = &subcommands.Command{
 		c.Flags.BoolVar(&c.onlyVerify, "verify", false, "Run only verify actions.")
 		c.Flags.BoolVar(&c.latestVersion, "latest", false, "Use latest version of CIPD when scheduling. By default use prod.")
 		c.Flags.BoolVar(&c.deepRepair, "deep", false, "Use deep-repair task when scheduling a task.")
+		c.Flags.StringVar(&c.bbBucket, "bucket", "labpack", "Buildbucket bucket to use. Defaults to 'labpack'")
+		c.Flags.StringVar(&c.bbBuilder, "builder", "labpack", "Buildbucket builder to use. Defaults to 'labpack'")
 		return c
 	},
 }
@@ -69,7 +73,7 @@ func (c *repairDuts) innerRun(a subcommands.Application, args []string, env subc
 	if err != nil {
 		return err
 	}
-	bc, err := buildbucket.NewClient(ctx, hc, site.DefaultPRPCOptions, "chromeos", "labpack", "labpack")
+	bc, err := buildbucket.NewClient(ctx, hc, site.DefaultPRPCOptions, "chromeos", c.bbBucket, c.bbBuilder)
 	if err != nil {
 		return err
 	}
