@@ -49,7 +49,8 @@ function TestMetricsTable() {
           name: date,
           renderer: (col: Column, row: Row<Node>) => {
             const node = row as Node;
-            return formatNumber(Number(node.metrics.get(col.name)?.get(params.timelineMetric)));
+            const value = Number(node.metrics.get(col.name)?.get(params.timelineMetric));
+            return params.timelineMetric === MetricType.TOTAL_RUNTIME ? formatTime(value) : formatNumber(value);
           },
           isSortedBy: params.sortIndex === index,
           isSortAscending: params.sortIndex === index ? params.ascending : undefined,
