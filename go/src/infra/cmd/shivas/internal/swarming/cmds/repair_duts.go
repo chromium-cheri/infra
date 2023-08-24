@@ -28,6 +28,8 @@ type repairDuts struct {
 	onlyVerify    bool
 	latestVersion bool
 	deepRepair    bool
+	bbBucket      string
+	bbBuilder     string
 }
 
 // RepairDutsCmd contains repair-duts command specification
@@ -44,6 +46,8 @@ var RepairDutsCmd = &subcommands.Command{
 		c.Flags.BoolVar(&c.onlyVerify, "verify", false, "Run only verify actions.")
 		c.Flags.BoolVar(&c.latestVersion, "latest", false, "Use latest version of CIPD when scheduling. By default use prod.")
 		c.Flags.BoolVar(&c.deepRepair, "deep", false, "Use deep-repair task when scheduling a task.")
+		c.Flags.StringVar(&c.bbBucket, "bucket", "labpack_runner", "Buildbucket bucket to use. Defaults to 'labpack_runner'")
+		c.Flags.StringVar(&c.bbBuilder, "builder", "repair", "Buildbucket builder to use. Defaults to 'repair'")
 		return c
 	},
 }
@@ -76,7 +80,7 @@ func (c *repairDuts) innerRun(a subcommands.Application, args []string, env subc
 	sessionTag := fmt.Sprintf("admin-session:%s", uuid.New().String())
 	for _, host := range args {
 		host = heuristics.NormalizeBotNameToDeviceName(host)
-		taskURL, err := scheduleRepairBuilder(ctx, bc, e, host, !c.onlyVerify, c.latestVersion, c.deepRepair, sessionTag)
+		taskURL, err := scheduleRepairBuilder(ctx, bc, e, host, !c.onlyVerify, c.latestVersion, c.deepRepair, c.bbBuilder, c.bbBucket, sessionTag)
 		if err != nil {
 			fmt.Fprintf(a.GetOut(), "%s: %s\n", host, err.Error())
 		} else {
@@ -88,14 +92,13 @@ func (c *repairDuts) innerRun(a subcommands.Application, args []string, env subc
 }
 
 // ScheduleRepairBuilder schedules a labpack Buildbucket builder/recipe with the necessary arguments to run repair.
-func scheduleRepairBuilder(ctx context.Context, bc buildbucket.Client, e site.Environment, host string, runRepair, latestVersion, deepRepair bool, adminSession string) (string, error) {
+func scheduleRepairBuilder(ctx context.Context, bc buildbucket.Client, e site.Environment, host string, runRepair, latestVersion, deepRepair bool, builder string, bucket string, adminSession string) (string, error) {
 	v := buildbucket.CIPDProd
 	if latestVersion {
 		v = buildbucket.CIPDLatest
 	}
-	builderName := "repair"
 	if !runRepair {
-		builderName = "verify"
+		builder = "verify"
 	}
 	task := buildbucket.Recovery
 	if deepRepair {
@@ -104,7 +107,8 @@ func scheduleRepairBuilder(ctx context.Context, bc buildbucket.Client, e site.En
 	p := &buildbucket.Params{
 		UnitName:       host,
 		TaskName:       string(task),
-		BuilderName:    builderName,
+		BuilderBucket:  bucket,
+		BuilderName:    builder,
 		EnableRecovery: runRepair,
 		AdminService:   e.AdminService,
 		// Note: UFS service is inventory service for fleet.
