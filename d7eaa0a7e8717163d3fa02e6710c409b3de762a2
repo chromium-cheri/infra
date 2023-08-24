@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9833df0e_4b4a6995",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-08-24T22:11:22Z",
+      "side": 1,
+      "message": "ah OK, my bad, I though by default we are running only verify.\nPlease ignore my comment.",
+      "parentUuid": "d73634ef_89c636b1",
+      "range": {
+        "startLine": 46,
+        "startChar": 34,
+        "endLine": 46,
+        "endChar": 40
+      },
+      "revId": "d7eaa0a7e8717163d3fa02e6710c409b3de762a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c4ed42d1_15a59aa0",
         "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
         "patchSetId": 4
