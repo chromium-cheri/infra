@@ -145991,6 +145991,15 @@
           ],
           "dependencies": [
             {
+              "name": "Set Gale WifiRouter model and features",
+              "docs": [
+                "All ChromeOS Gale devices are expected to have the same model and ",
+                "features, so we can set these as hardcoded values."
+              ],
+              "exec_name": "wifi_router_update_model_and_features",
+              "run_control": "RERUN_AFTER_RECOVERY"
+            },
+            {
               "name": "Device is on stable-version",
               "docs": [
                 "Checks the ChromeOS image on the Gale device to see if it is on the stable-version."
@@ -146124,15 +146133,6 @@
                   "run_control": "RERUN_AFTER_RECOVERY"
                 }
               ],
-              "run_control": "RERUN_AFTER_RECOVERY"
-            },
-            {
-              "name": "Set Gale WifiRouter model and features",
-              "docs": [
-                "All ChromeOS Gale devices are expected to have the same model and ",
-                "features, so we can set these as hardcoded values."
-              ],
-              "exec_name": "wifi_router_update_model_and_features",
               "run_control": "RERUN_AFTER_RECOVERY"
             }
           ],
