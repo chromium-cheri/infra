@@ -22,6 +22,30 @@
       },
       "revId": "0340e4b1c0ba793a3d33de7166d1c413d5d3acb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cdc37ee_342c6bfc",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-08-25T01:24:19Z",
+      "side": 1,
+      "message": "It\u0027s a field that crash server takes: https://sites.google.com/a/google.com/crash/users/how-to/upload-symbols\n\nShould be `symbol_upload_type` not `symbol_type`, maybe I\u0027m not sure why this typo happened :( and it didn\u0027t be tested with --dry-run.",
+      "parentUuid": "9a6da545_0600f593",
+      "range": {
+        "startLine": 260,
+        "startChar": 0,
+        "endLine": 260,
+        "endChar": 18
+      },
+      "revId": "0340e4b1c0ba793a3d33de7166d1c413d5d3acb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
