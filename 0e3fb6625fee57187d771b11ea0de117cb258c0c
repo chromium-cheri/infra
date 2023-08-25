@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "639baed8_acb5a696",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-08-25T22:52:23Z",
+      "side": 1,
+      "message": "lgtm. Some small comments.",
+      "revId": "0e3fb6625fee57187d771b11ea0de117cb258c0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "deaedbc8_cc5bed81",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/testmetrics/integration_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-08-25T22:52:23Z",
+      "side": 1,
+      "message": "Is this a file aggregation or a component aggregation?",
+      "revId": "0e3fb6625fee57187d771b11ea0de117cb258c0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14718af8_4053263a",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/testmetrics/integration_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-08-25T22:52:23Z",
+      "side": 1,
+      "message": "Should WithDuration just take a duration?",
+      "revId": "0e3fb6625fee57187d771b11ea0de117cb258c0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fae71081_5daf61ef",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/testmetrics/integration_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-08-25T22:52:23Z",
+      "side": 1,
+      "message": "line width should be \u003c\u003d 80",
+      "revId": "0e3fb6625fee57187d771b11ea0de117cb258c0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfa8c543_d163e001",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/testmetrics/integration_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-08-25T22:52:23Z",
+      "side": 1,
+      "message": "Is it worth testing the components independently here? or at least 1 component independently?",
+      "revId": "0e3fb6625fee57187d771b11ea0de117cb258c0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
