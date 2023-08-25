@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "446cfd89_b4aabf0b",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2023-08-25T19:57:20Z",
+      "side": 1,
+      "message": "lets add a comment why:\n\n\"If there is an error its either a non-chromeos type device which we cannot build a provision request for; thus should not attempt a chromeos provision (ie Android)\"",
+      "range": {
+        "startLine": 683,
+        "startChar": 0,
+        "endLine": 684,
+        "endChar": 11
+      },
+      "revId": "a768d39d3ade8d9165284917c3d0b591a0d1dadf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
