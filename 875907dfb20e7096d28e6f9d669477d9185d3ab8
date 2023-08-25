@@ -183,6 +183,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fa13e69_bc383cb8",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-08-25T18:35:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6717e224_dda0bde7",
+      "range": {
+        "startLine": 83,
+        "startChar": 18,
+        "endLine": 83,
+        "endChar": 39
+      },
+      "revId": "875907dfb20e7096d28e6f9d669477d9185d3ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4c6013f_1558d4ba",
@@ -196,6 +220,30 @@
       "writtenOn": "2023-08-24T22:31:33Z",
       "side": 1,
       "message": "Add condition to check if Client is already set?",
+      "range": {
+        "startLine": 96,
+        "startChar": 6,
+        "endLine": 96,
+        "endChar": 17
+      },
+      "revId": "875907dfb20e7096d28e6f9d669477d9185d3ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2586e0c5_c27da839",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-08-25T18:35:11Z",
+      "side": 1,
+      "message": "Is that not redundant if they already check for err when calling buildbucket.NewClient()",
+      "parentUuid": "d4c6013f_1558d4ba",
       "range": {
         "startLine": 96,
         "startChar": 6,
@@ -223,6 +271,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0283d76_5010741a",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-08-25T18:35:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a38f6a4_4c49b8b9",
+      "revId": "875907dfb20e7096d28e6f9d669477d9185d3ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59fff162_9c40fc0d",
@@ -236,6 +302,30 @@
       "writtenOn": "2023-08-24T22:31:33Z",
       "side": 1,
       "message": "Can we also set BuilderBucket information here, that way it will be cleaner by setting everything together.",
+      "range": {
+        "startLine": 110,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 29
+      },
+      "revId": "875907dfb20e7096d28e6f9d669477d9185d3ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06d99d7d_82961e3a",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-08-25T18:35:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59fff162_9c40fc0d",
       "range": {
         "startLine": 110,
         "startChar": 2,
