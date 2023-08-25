@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a79c7cdd_99f23ffc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-25T14:26:20Z",
+      "side": 1,
+      "message": "LGTM with comments",
+      "revId": "b22430732f7a71980b33a9f866a5c87a9217ffb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af4a217e_17b35183",
+        "filename": "go/src/infra/cros/satlab/common/run/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-25T14:26:20Z",
+      "side": 1,
+      "message": "thank you for the cleanups and additional comments",
+      "revId": "b22430732f7a71980b33a9f866a5c87a9217ffb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9400193_fa024ce5",
+        "filename": "go/src/infra/cros/satlab/common/run/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-25T14:26:20Z",
+      "side": 1,
+      "message": "nonblocking since this CL didnt introduce this:\n\nconsidering moving this print statement from the common library to `run_suite_cmd.go`. since this is now common code it is probably better to just return the string and let the downstream users (RPC server, CLI tool) do what they want to do with the string",
+      "revId": "b22430732f7a71980b33a9f866a5c87a9217ffb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e232284f_bac6bf95",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/satlabrpc.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-25T14:26:20Z",
+      "side": 1,
+      "message": "nit: this is generic, would prefer something like `build_url` to give a bit more context",
+      "revId": "b22430732f7a71980b33a9f866a5c87a9217ffb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6490d1db_9eceacd0",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/satlabrpc_grpc.pb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-25T14:26:20Z",
+      "side": 1,
+      "message": "dont have to resolve right now but i suspect there is some environment issue here- we shouldnt be downgrading our `protoc` version.",
+      "revId": "b22430732f7a71980b33a9f866a5c87a9217ffb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
