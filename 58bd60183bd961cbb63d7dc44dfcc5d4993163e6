@@ -39,6 +39,30 @@
       },
       "revId": "58bd60183bd961cbb63d7dc44dfcc5d4993163e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2876c0e4_2ee9172b",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/pubsub.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-08-25T18:17:27Z",
+      "side": 1,
+      "message": "I think that should be fine. This will only affect scheduling, and we\u0027ll probably treat this like a `non-cbx` value. If it\u0027s inconsistent with `IsCbx`, UFS gives us a surface to expose/log it as its primary consumer.",
+      "parentUuid": "80747687_3892fc23",
+      "range": {
+        "startLine": 253,
+        "startChar": 54,
+        "endLine": 253,
+        "endChar": 71
+      },
+      "revId": "58bd60183bd961cbb63d7dc44dfcc5d4993163e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
