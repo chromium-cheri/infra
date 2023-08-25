@@ -138,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0349fc72_0af815f5",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-08-25T17:59:19Z",
+      "side": 1,
+      "message": "ack",
+      "parentUuid": "be64468e_c10da4d6",
+      "range": {
+        "startLine": 49,
+        "startChar": 34,
+        "endLine": 49,
+        "endChar": 40
+      },
+      "revId": "875907dfb20e7096d28e6f9d669477d9185d3ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6717e224_dda0bde7",
         "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
         "patchSetId": 7
