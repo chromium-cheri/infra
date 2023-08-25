@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0423bb00_61d75fd6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-08-25T19:29:50Z",
+      "side": 1,
+      "message": "Yes partially",
+      "parentUuid": "3096e3a7_5a4dd1d4",
+      "range": {
+        "startLine": 8,
+        "startChar": 7,
+        "endLine": 8,
+        "endChar": 67
+      },
+      "revId": "875907dfb20e7096d28e6f9d669477d9185d3ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b4d45616_1be754fc",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 7
@@ -37,6 +61,24 @@
       "writtenOn": "2023-08-24T22:26:59Z",
       "side": 1,
       "message": "How the new values are different for partners or satlab?",
+      "revId": "875907dfb20e7096d28e6f9d669477d9185d3ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f3ba508_50a56a4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-08-25T19:29:50Z",
+      "side": 1,
+      "message": "I believe the main concern is passing different buckets, for the security boundary between partners",
+      "parentUuid": "b4d45616_1be754fc",
       "revId": "875907dfb20e7096d28e6f9d669477d9185d3ab8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -160,6 +202,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1653bea7_11b643ec",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-08-25T19:29:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0349fc72_0af815f5",
+      "range": {
+        "startLine": 49,
+        "startChar": 34,
+        "endLine": 49,
+        "endChar": 40
+      },
+      "revId": "875907dfb20e7096d28e6f9d669477d9185d3ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6717e224_dda0bde7",
@@ -244,6 +310,30 @@
       "side": 1,
       "message": "Is that not redundant if they already check for err when calling buildbucket.NewClient()",
       "parentUuid": "d4c6013f_1558d4ba",
+      "range": {
+        "startLine": 96,
+        "startChar": 6,
+        "endLine": 96,
+        "endChar": 17
+      },
+      "revId": "875907dfb20e7096d28e6f9d669477d9185d3ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f94690ed_cb608796",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-08-25T19:29:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2586e0c5_c27da839",
       "range": {
         "startLine": 96,
         "startChar": 6,
