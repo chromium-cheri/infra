@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73f3b89d_b09f30c9",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/resources/tests/TestMetricsTable.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-08-25T23:02:24Z",
+      "side": 1,
+      "message": "I think you probably want a getFormatter function that will take the metric type, and return the correct formatter to use for that metric. That way, you can do this:\n```\nreturn getFormatter(params.timelineMetric)(value);\n```\nAnd you can use this in all the column definitions.",
+      "revId": "8f9b65906ade3634948a5b916a4d01d0484b42a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
