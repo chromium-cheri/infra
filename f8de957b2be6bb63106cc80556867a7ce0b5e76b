@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfa5850d_8e77d44c",
+        "filename": "go/src/infra/libs/skylab/buildbucket/bb.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-25T19:41:45Z",
+      "side": 0,
+      "message": "IMO, keep the blank line to separate package docs from Copyright",
+      "revId": "f8de957b2be6bb63106cc80556867a7ce0b5e76b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daf8069d_01d5f35c",
+        "filename": "go/src/infra/libs/skylab/buildbucket/bb.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-25T19:41:45Z",
+      "side": 0,
+      "message": "this duplicates Otabek\u0027s CL: https://chromium-review.googlesource.com/c/infra/infra/+/4814169\n\nare you planning to merge this afterwards?",
+      "revId": "f8de957b2be6bb63106cc80556867a7ce0b5e76b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

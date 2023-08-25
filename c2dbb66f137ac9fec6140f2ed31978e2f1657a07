@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19eb3f9d_53001182",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-25T19:41:45Z",
+      "side": 1,
+      "message": "seems like this hsould default to labpack_runner: https://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra/go/src/infra/libs/skylab/buildbucket/labpack.go;l\u003d23\n\nhttps://luci-milo.appspot.com/ui/p/chromeos/builders/labpack_runner/repair",
+      "revId": "c2dbb66f137ac9fec6140f2ed31978e2f1657a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
