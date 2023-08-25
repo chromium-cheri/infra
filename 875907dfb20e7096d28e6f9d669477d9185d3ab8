@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "be64468e_c10da4d6",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-25T17:31:16Z",
+      "side": 1,
+      "message": "here is the cl to simplify it https://crrev.com/c/4814169 please review",
+      "parentUuid": "1d7c7207_3cd11f71",
+      "range": {
+        "startLine": 49,
+        "startChar": 34,
+        "endLine": 49,
+        "endChar": 40
+      },
+      "revId": "875907dfb20e7096d28e6f9d669477d9185d3ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6717e224_dda0bde7",
         "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
         "patchSetId": 7
