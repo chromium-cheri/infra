@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5fedf1d_73df987d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-08-26T08:57:51Z",
+      "side": 1,
+      "message": "note: It\u0027s verified that the blob can be uploaded to crashsymbolstore:\n\nhttps://pantheon.corp.google.com/storage/browser/crashsymbolstore/BRYA-R118-15583.0.0",
+      "revId": "00c855272a9ef4cffa3ca3715f8fc1a763c1e74e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
