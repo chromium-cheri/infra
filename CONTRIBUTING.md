@@ -1,8 +1,8 @@
 Want to contribute? Great! First, read this page (including the small print at
-the end).
+the end)...
 
 ### Before you contribute
-Before we can use your code, you must sign the
+Before we can use your code, you must sign thelkjl
 [Google Individual Contributor License Agreement][1]
 (CLA), which you can do online. The CLA is necessary mainly because you own the
 copyright to your changes, even after your contribution becomes part of our
