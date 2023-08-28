@@ -16,6 +16,24 @@
       "message": "How the output will be like with this flag?",
       "revId": "783eb2b17a7199d5c4a28bee0c660cc3b9d689cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a894a6d6_152389fa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-08-28T04:26:49Z",
+      "side": 1,
+      "message": "87.02% 1m40.98s rm -f obj/third_party/perfetto/protos/perfetto/ipc/libipc.a \u0026\u0026 \"../../third_party/llvm-build/Release+Asserts/bin/llvm-ar\" -T -r -c -s -D obj/third_party/perfetto/protos/perfetto/ipc/libipc.a @\"obj/third_party/perfetto/protos/perfetto/ipc/libipc.a.rsp\"\n87.46% 1m41.81s touch obj/third_party/perfetto/src/tracing/ipc/producer/producer.stamp\n87.80% 1m42.31s touch obj/third_party/perfetto/src/trace_processor/importers/proto/minimal.stamp\n87.83% 1m42.31s touch obj/third_party/perfetto/src/trace_processor/storage_minimal.stamp\n87.87% 1m42.32s touch obj/third_party/perfetto/src/trace_processor/export_json.stamp\n89.76% 1m45.18s touch obj/third_party/perfetto/src/tracing/ipc/consumer/consumer.stamp\n99.32% 1m56.85s touch obj/third_party/perfetto/src/tracing/ipc/service/service.stamp\n99.36% 1m56.86s touch obj/third_party/perfetto/src/tracing/system_backend.stamp\n99.39% 1m56.86s touch obj/third_party/perfetto/src/tracing/client_api.stamp",
+      "parentUuid": "8ab24816_ab873bc8",
+      "revId": "783eb2b17a7199d5c4a28bee0c660cc3b9d689cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
