@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91109d9d_86883bcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-08-28T21:42:58Z",
+      "side": 1,
+      "message": "LGTM overall but do we also want to allow the list operation across all available zones?",
+      "revId": "e664d20518fc3dfa51ef6fce3d159eecbe280895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
