@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a38235c_c13e3d2c",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-28T18:53:30Z",
+      "side": 1,
+      "message": "if we extend search for all files do we want to set some filter for the data we read to avoid duplication metrics?",
+      "revId": "5bd76d7961e66ddc63e565eb9e8dbb9e6ce389ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71ed31ae_2e94d3fa",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-28T18:53:30Z",
+      "side": 1,
+      "message": "i think `len(logs) \u003d\u003d 0` is more clear compare for slices as it can provide empty slice also.",
+      "range": {
+        "startLine": 90,
+        "startChar": 3,
+        "endLine": 90,
+        "endChar": 15
+      },
+      "revId": "5bd76d7961e66ddc63e565eb9e8dbb9e6ce389ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79af0a7e_eff81524",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-28T18:53:30Z",
+      "side": 1,
+      "message": "i think this has a few issues\n1) resources hold longer as defer will wait till all files opened\n2) go func create possibility to print data in mix of other files.",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 5
+      },
+      "revId": "5bd76d7961e66ddc63e565eb9e8dbb9e6ce389ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
