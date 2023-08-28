@@ -22,6 +22,30 @@
       },
       "revId": "39084f3a3678f25fd02259bebcce1eba44989f38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5cd7bd5_10c166c0",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-08-28T18:41:41Z",
+      "side": 1,
+      "message": "\"content_length\" is a general term for HTTP protocol. In caching, I renamed it to \"ExpectedSize\" as I think it is much more specific.",
+      "parentUuid": "0fdd36bb_7750faa9",
+      "range": {
+        "startLine": 37,
+        "startChar": 30,
+        "endLine": 37,
+        "endChar": 44
+      },
+      "revId": "39084f3a3678f25fd02259bebcce1eba44989f38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
