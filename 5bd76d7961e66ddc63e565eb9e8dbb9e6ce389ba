@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e997c8d3_9995fd0e",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-28T21:36:40Z",
+      "side": 1,
+      "message": "resolved offline.",
+      "parentUuid": "89023426_80af2003",
+      "revId": "5bd76d7961e66ddc63e565eb9e8dbb9e6ce389ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71ed31ae_2e94d3fa",
@@ -120,6 +138,30 @@
       "side": 1,
       "message": "1) defer() is only called when we terminate the parser which is a long running process. During the parser run, we keep reading from the log files.\n\n2) Not quite understand \"print data\" as we don\u0027t print anything in any files. Can you elaborate more on your comments?",
       "parentUuid": "79af0a7e_eff81524",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 5
+      },
+      "revId": "5bd76d7961e66ddc63e565eb9e8dbb9e6ce389ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d3b833c_63e7d5d3",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-28T21:36:40Z",
+      "side": 1,
+      "message": "resolved offline.",
+      "parentUuid": "00f120ee_0b2dc307",
       "range": {
         "startLine": 94,
         "startChar": 2,
