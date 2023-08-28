@@ -33,6 +33,24 @@
       "message": "Hi Team,\n\nThis CL needs to be held off for a while. The Touch team is looking for changes in XMLRPC server. \n\nWill be resolving this comment when things are ready.\n\nBest,\nEugene.",
       "revId": "ad0b355d9e67f1e2334b3aaaeac095604a7bfe36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4322bac7_e9fa71f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2023-08-28T03:13:52Z",
+      "side": 1,
+      "message": "Hi Team,\n\nThey have resolved their changes, there is no changes needed for this CL. \n\nMerging this CL.\n\nMany Thanks,\nEugene.",
+      "parentUuid": "308509af_d9790c6f",
+      "revId": "ad0b355d9e67f1e2334b3aaaeac095604a7bfe36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
