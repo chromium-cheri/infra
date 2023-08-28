@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "89023426_80af2003",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-08-28T19:06:51Z",
+      "side": 1,
+      "message": "First, we don\u0027t search and parse all files. Instead, we tail of them.\n\nSecond, K8s only allow one container to write to one log file, i.e. there\u0027s no cases of duplicated log lines.",
+      "parentUuid": "1a38235c_c13e3d2c",
+      "revId": "5bd76d7961e66ddc63e565eb9e8dbb9e6ce389ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71ed31ae_2e94d3fa",
         "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
         "patchSetId": 2
@@ -31,6 +49,30 @@
       "writtenOn": "2023-08-28T18:53:30Z",
       "side": 1,
       "message": "i think `len(logs) \u003d\u003d 0` is more clear compare for slices as it can provide empty slice also.",
+      "range": {
+        "startLine": 90,
+        "startChar": 3,
+        "endLine": 90,
+        "endChar": 15
+      },
+      "revId": "5bd76d7961e66ddc63e565eb9e8dbb9e6ce389ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45997773_d6260808",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-08-28T19:06:51Z",
+      "side": 1,
+      "message": "Per https://pkg.go.dev/path/filepath#Glob, \"Glob returns .... nil if there is no matching file\". Because we cannot len(nil), so I think this is the way to check.",
+      "parentUuid": "71ed31ae_2e94d3fa",
       "range": {
         "startLine": 90,
         "startChar": 3,
@@ -54,6 +96,30 @@
       "writtenOn": "2023-08-28T18:53:30Z",
       "side": 1,
       "message": "i think this has a few issues\n1) resources hold longer as defer will wait till all files opened\n2) go func create possibility to print data in mix of other files.",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 5
+      },
+      "revId": "5bd76d7961e66ddc63e565eb9e8dbb9e6ce389ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00f120ee_0b2dc307",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-08-28T19:06:51Z",
+      "side": 1,
+      "message": "1) defer() is only called when we terminate the parser which is a long running process. During the parser run, we keep reading from the log files.\n\n2) Not quite understand \"print data\" as we don\u0027t print anything in any files. Can you elaborate more on your comments?",
+      "parentUuid": "79af0a7e_eff81524",
       "range": {
         "startLine": 94,
         "startChar": 2,
