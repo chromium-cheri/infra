@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b767bcda_1a651150",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/satlabrpc.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1525454
+      },
+      "writtenOn": "2023-08-28T08:32:04Z",
+      "side": 1,
+      "message": "is there a possibility that test args is going to be repeated?",
+      "revId": "918a72ea969fa3ed0fcf4388d5827996138e5ba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
