@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f112983a_6661558c",
+        "filename": "go/src/infra/vm_leaser/internal/frontend/frontend.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-08-28T21:47:18Z",
+      "side": 1,
+      "message": "This check seems to be important enough to add a unit test.",
+      "revId": "24f0821ead80a79b079e840f50a42641d10bcc01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
