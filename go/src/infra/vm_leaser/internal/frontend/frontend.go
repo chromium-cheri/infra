@@ -9,6 +9,7 @@ import (
 	"errors"
 	"fmt"
 	"strconv"
+	"strings"
 	"time"
 
 	compute "cloud.google.com/go/compute/apiv1"
@@ -100,14 +101,30 @@ func (s *Server) LeaseVM(ctx context.Context, r *api.LeaseVMRequest) (*api.Lease
 
 	// Appending "vm-" to satisfy GCE regex
 	leaseID := fmt.Sprintf("vm-%s", uuid.New().String())
+	quotaExceededZones := map[string]bool{}
 	retry := 0
 	for {
 		err = createInstance(ctx, instancesClient, s.Env, leaseID, r)
 		if err == nil {
 			break
 		}
-
 		logging.Errorf(ctx, "retry #%d - error when creating instance: %s", retry, err)
+
+		if strings.Contains(err.Error(), "QUOTA_EXCEEDED") {
+			logging.Debugf(ctx, "LeaseVM: quota exceeded for zone %s; reselecting zone", r.HostReqs.GceRegion)
+			quotaExceededZones[r.HostReqs.GceRegion] = true
+			r.HostReqs.GceRegion = ""
+			for {
+				retryZone := zone_selector.SelectZone(ctx, r, time.Now().UnixNano())
+				logging.Debugf(ctx, "LeaseVM: selected new zone %s", retryZone)
+				logging.Debugf(ctx, "LeaseVM: quota exceeded in %v", quotaExceededZones)
+				if !quotaExceededZones[retryZone] {
+					r.HostReqs.GceRegion = retryZone
+					break
+				}
+			}
+		}
+
 		if retry >= s.maxRetries {
 			return nil, status.Errorf(codes.Internal, "failed to create instance after %d retries: %s", s.maxRetries, err)
 		}
