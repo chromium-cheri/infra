@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbd12844_e18ebae6",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1183,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-08-28T23:59:24Z",
+      "side": 1,
+      "message": "Typo:debug",
+      "range": {
+        "startLine": 1183,
+        "startChar": 15,
+        "endLine": 1183,
+        "endChar": 21
+      },
+      "revId": "9918fb8bfc2a315d2ae797fcf204555b08688807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55d1bed2_1790f4b6",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-08-28T23:59:24Z",
+      "side": 1,
+      "message": "started",
+      "range": {
+        "startLine": 1185,
+        "startChar": 53,
+        "endLine": 1185,
+        "endChar": 58
+      },
+      "revId": "9918fb8bfc2a315d2ae797fcf204555b08688807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dca10e84_afc6c844",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1191,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-08-28T23:59:24Z",
+      "side": 1,
+      "message": "header",
+      "range": {
+        "startLine": 1191,
+        "startChar": 37,
+        "endLine": 1191,
+        "endChar": 42
+      },
+      "revId": "9918fb8bfc2a315d2ae797fcf204555b08688807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e6c80d2_0c6912d3",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1195,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2023-08-28T23:59:24Z",
+      "side": 1,
+      "message": "debug",
+      "range": {
+        "startLine": 1195,
+        "startChar": 17,
+        "endLine": 1195,
+        "endChar": 23
+      },
+      "revId": "9918fb8bfc2a315d2ae797fcf204555b08688807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
