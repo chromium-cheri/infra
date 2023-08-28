@@ -34,6 +34,24 @@
       "parentUuid": "8ab24816_ab873bc8",
       "revId": "783eb2b17a7199d5c4a28bee0c660cc3b9d689cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c461f58e_2ae15259",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-08-28T04:28:28Z",
+      "side": 1,
+      "message": "Better to include that explanation in description?",
+      "parentUuid": "a894a6d6_152389fa",
+      "revId": "783eb2b17a7199d5c4a28bee0c660cc3b9d689cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
