@@ -114,6 +114,11 @@ func (depsMSVC) DepsAfterRun(ctx context.Context, b *Builder, step *Step) ([]str
 		default:
 			continue
 		}
+		_, err := b.hashFS.Stat(ctx, b.path.ExecRoot, in)
+		if err != nil {
+			clog.Warningf(ctx, "missing inputs after deps? %s: %v", in, err)
+			continue
+		}
 		in = b.path.MustToWD(in)
 		if m[in] {
 			continue
