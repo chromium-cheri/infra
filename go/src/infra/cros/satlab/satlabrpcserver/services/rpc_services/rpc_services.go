@@ -59,7 +59,10 @@ func New(
 // ListBuildTargetsRequest _ we don't need use any parameter from the request, but we need to
 // define it as a parameter to satisfy the compiler.
 // To see more, we can look at the `src/satlab_rpcserver/satlabrpc.proto`
-func (s *SatlabRpcServiceServer) ListBuildTargets(ctx context.Context, _ *pb.ListBuildTargetsRequest) (*pb.ListBuildTargetsResponse, error) {
+func (s *SatlabRpcServiceServer) ListBuildTargets(
+	ctx context.Context,
+	_ *pb.ListBuildTargetsRequest,
+) (*pb.ListBuildTargetsResponse, error) {
 	res, err := s.buildService.ListBuildTargets(ctx)
 	if err != nil {
 		return nil, err
@@ -74,7 +77,10 @@ func (s *SatlabRpcServiceServer) ListBuildTargets(ctx context.Context, _ *pb.Lis
 // TODO Add a cache for listing milestones
 //
 // pb.ListMilestonesRequest in the request from the client we use it as a filter to list the milestones.
-func (s *SatlabRpcServiceServer) ListMilestones(ctx context.Context, in *pb.ListMilestonesRequest) (*pb.ListMilestonesResponse, error) {
+func (s *SatlabRpcServiceServer) ListMilestones(
+	ctx context.Context,
+	in *pb.ListMilestonesRequest,
+) (*pb.ListMilestonesResponse, error) {
 	// Get the milestones from the partner bucket
 	// If the milestones are in the partner bucket. they are staged.
 	bucketMilestones, err := s.bucketService.GetMilestones(ctx, in.GetBoard())
@@ -90,7 +96,11 @@ func (s *SatlabRpcServiceServer) ListMilestones(ctx context.Context, in *pb.List
 	}
 
 	if !isBucketInAsia {
-		remoteMilestones, err = s.buildService.ListAvailableMilestones(ctx, in.GetBoard(), in.GetModel())
+		remoteMilestones, err = s.buildService.ListAvailableMilestones(
+			ctx,
+			in.GetBoard(),
+			in.GetModel(),
+		)
 		if err != nil {
 			return nil, err
 		}
@@ -137,7 +147,10 @@ func (s *SatlabRpcServiceServer) ListMilestones(ctx context.Context, in *pb.List
 // ListAccessibleModels the gRPC server entry point to list all models for a given board
 //
 // pb.ListAccessibleModelsRequest in the request from the client we use it as a filter to list the models.
-func (s *SatlabRpcServiceServer) ListAccessibleModels(ctx context.Context, in *pb.ListAccessibleModelsRequest) (*pb.ListAccessibleModelsResponse, error) {
+func (s *SatlabRpcServiceServer) ListAccessibleModels(
+	ctx context.Context,
+	in *pb.ListAccessibleModelsRequest,
+) (*pb.ListAccessibleModelsResponse, error) {
 	rawData, err := s.buildService.ListModels(ctx, in.GetBoard())
 	if err != nil {
 		return nil, err
@@ -148,7 +161,10 @@ func (s *SatlabRpcServiceServer) ListAccessibleModels(ctx context.Context, in *p
 	for _, item := range rawData {
 		boardAndModelPair, err := s.labelParser.ExtractBoardAndModelFrom(item)
 		if err == utils.NotMatch {
-			log.Printf("The model name (%s) doesn't match `buildTargets/{board}/models/{model}`", item)
+			log.Printf(
+				"The model name (%s) doesn't match `buildTargets/{board}/models/{model}`",
+				item,
+			)
 		} else {
 			data[boardAndModelPair.Model] = append(data[boardAndModelPair.Model], boardAndModelPair.Board)
 		}
@@ -172,7 +188,10 @@ func (s *SatlabRpcServiceServer) ListAccessibleModels(ctx context.Context, in *p
 // TODO Add a cache for listing build versions
 //
 // pb.ListBuildVersionsRequest in the request from the client we use to it as a filter to list the build versions.
-func (s *SatlabRpcServiceServer) ListBuildVersions(ctx context.Context, in *pb.ListBuildVersionsRequest) (*pb.ListBuildVersionsResponse, error) {
+func (s *SatlabRpcServiceServer) ListBuildVersions(
+	ctx context.Context,
+	in *pb.ListBuildVersionsRequest,
+) (*pb.ListBuildVersionsResponse, error) {
 	// Get the builds from the partner bucket
 	// If the builds are in the partner bucket. they are staged.
 	bucketBuilds, err := s.bucketService.GetBuilds(ctx, in.GetBoard(), in.GetMilestone())
@@ -188,7 +207,12 @@ func (s *SatlabRpcServiceServer) ListBuildVersions(ctx context.Context, in *pb.L
 	}
 
 	if !isBucketInAsia {
-		remoteBuilds, err = s.buildService.ListBuildsForMilestone(ctx, in.GetBoard(), in.GetModel(), in.GetMilestone())
+		remoteBuilds, err = s.buildService.ListBuildsForMilestone(
+			ctx,
+			in.GetBoard(),
+			in.GetModel(),
+			in.GetMilestone(),
+		)
 		if err != nil {
 			return nil, err
 		}
@@ -235,8 +259,17 @@ func (s *SatlabRpcServiceServer) ListBuildVersions(ctx context.Context, in *pb.L
 // StageBuild stage a build version in bucket.
 //
 // pb.StageBuildRequest in the request from client which we want to stage the artifact in the partner bucket.
-func (s *SatlabRpcServiceServer) StageBuild(ctx context.Context, in *pb.StageBuildRequest) (*pb.StageBuildResponse, error) {
-	res, err := s.buildService.StageBuild(ctx, in.GetBoard(), in.GetModel(), in.GetBuildVersion(), site.GetGCSImageBucket())
+func (s *SatlabRpcServiceServer) StageBuild(
+	ctx context.Context,
+	in *pb.StageBuildRequest,
+) (*pb.StageBuildResponse, error) {
+	res, err := s.buildService.StageBuild(
+		ctx,
+		in.GetBoard(),
+		in.GetModel(),
+		in.GetBuildVersion(),
+		site.GetGCSImageBucket(),
+	)
 	if err != nil {
 		return nil, err
 	}
@@ -248,7 +281,10 @@ func (s *SatlabRpcServiceServer) StageBuild(ctx context.Context, in *pb.StageBui
 }
 
 // ListConnectedDutsFirmware get current and firmware update on each DUT
-func (s *SatlabRpcServiceServer) ListConnectedDutsFirmware(ctx context.Context, _ *pb.ListConnectedDutsFirmwareRequest) (*pb.ListConnectedDutsFirmwareResponse, error) {
+func (s *SatlabRpcServiceServer) ListConnectedDutsFirmware(
+	ctx context.Context,
+	_ *pb.ListConnectedDutsFirmwareRequest,
+) (*pb.ListConnectedDutsFirmwareResponse, error) {
 	IPs, err := utils.GetConnectedDUTIPs()
 	if err != nil {
 		return nil, err
@@ -283,7 +319,10 @@ func (s *SatlabRpcServiceServer) ListConnectedDutsFirmware(ctx context.Context, 
 }
 
 // GetSystemInfo get the system information
-func (s *SatlabRpcServiceServer) GetSystemInfo(_ context.Context, _ *pb.GetSystemInfoRequest) (*pb.GetSystemInfoResponse, error) {
+func (s *SatlabRpcServiceServer) GetSystemInfo(
+	_ context.Context,
+	_ *pb.GetSystemInfoRequest,
+) (*pb.GetSystemInfoResponse, error) {
 	var averageTemperature float32 = -1.0
 	if s.cpuTemperatureOrchestrator == nil {
 		log.Println("This platform doesn't support getting the temperature")
@@ -297,8 +336,15 @@ func (s *SatlabRpcServiceServer) GetSystemInfo(_ context.Context, _ *pb.GetSyste
 }
 
 // GetPeripheralInformation get peripheral inforamtion by given DUT IP.
-func (s *SatlabRpcServiceServer) GetPeripheralInformation(ctx context.Context, in *pb.GetPeripheralInformationRequest) (*pb.GetPeripheralInformationResponse, error) {
-	res, err := s.dutService.RunCommandOnIP(ctx, in.GetDutHostname(), constants.GetPeripheralInfoCommand)
+func (s *SatlabRpcServiceServer) GetPeripheralInformation(
+	ctx context.Context,
+	in *pb.GetPeripheralInformationRequest,
+) (*pb.GetPeripheralInformationResponse, error) {
+	res, err := s.dutService.RunCommandOnIP(
+		ctx,
+		in.GetDutHostname(),
+		constants.GetPeripheralInfoCommand,
+	)
 	if err != nil {
 		return nil, err
 	}
@@ -313,7 +359,10 @@ func (s *SatlabRpcServiceServer) GetPeripheralInformation(ctx context.Context, i
 }
 
 // UpdateDutsFirmware update Duts by given IPs
-func (s *SatlabRpcServiceServer) UpdateDutsFirmware(ctx context.Context, in *pb.UpdateDutsFirmwareRequest) (*pb.UpdateDutsFirmwareResponse, error) {
+func (s *SatlabRpcServiceServer) UpdateDutsFirmware(
+	ctx context.Context,
+	in *pb.UpdateDutsFirmwareRequest,
+) (*pb.UpdateDutsFirmwareResponse, error) {
 	// Run command on given IPs
 	rawData := s.dutService.RunCommandOnIPs(ctx, in.GetIps(), constants.UpdateFirmwareCommand)
 
@@ -356,7 +405,10 @@ func (s *SatlabRpcServiceServer) Close() {
 }
 
 // Run suite triggers the test suite on the satlab. Right now, this is implemented using CTPBuildRequest
-func (s *SatlabRpcServiceServer) RunSuite(ctx context.Context, in *pb.RunSuiteRequest) (*pb.RunSuiteResponse, error) {
+func (s *SatlabRpcServiceServer) RunSuite(
+	ctx context.Context,
+	in *pb.RunSuiteRequest,
+) (*pb.RunSuiteResponse, error) {
 	r := &run_pkg.Run{
 		Suite:     in.Suite,
 		Model:     in.Model,
@@ -370,4 +422,26 @@ func (s *SatlabRpcServiceServer) RunSuite(ctx context.Context, in *pb.RunSuiteRe
 		return nil, err
 	}
 	return &pb.RunSuiteResponse{BuildLink: buildLink}, nil
+}
+
+func (s *SatlabRpcServiceServer) RunTest(
+	ctx context.Context,
+	in *pb.RunTestRequest,
+) (*pb.RunTestResponse, error) {
+	r := &run_pkg.Run{
+		Tests:     in.GetTests(),
+		TestArgs:  in.GetTestArgs(),
+		Board:     in.GetBoard(),
+		Model:     in.GetModel(),
+		Milestone: in.GetMilestone(),
+		Build:     in.GetBuild(),
+		Pool:      in.GetPool(),
+	}
+
+	buildLink, err := r.TriggerRun(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	return &pb.RunTestResponse{BuildLink: buildLink}, nil
 }

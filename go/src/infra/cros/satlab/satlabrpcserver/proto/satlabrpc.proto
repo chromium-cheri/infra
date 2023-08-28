@@ -19,7 +19,8 @@ service SatlabRpcService {
   rpc update_duts_firmware (UpdateDutsFirmwareRequest)  returns (UpdateDutsFirmwareResponse);
 
   // services to run different types of test suites
-  rpc run_suite (RunSuiteRequest) returns (RunSuiteResponse) {}
+  rpc run_suite (RunSuiteRequest) returns (RunSuiteResponse);
+  rpc run_test (RunTestRequest) returns (RunTestResponse);
 }
 
 message ListBuildTargetsRequest {
@@ -160,4 +161,20 @@ message RunSuiteRequest {
 // NEXT_TAG = 2
 message RunSuiteResponse {
   string build_link= 1;
+}
+
+// NEXT_TAG = 8
+message RunTestRequest {
+  repeated string tests = 1;
+  string test_args = 2;
+  string board = 3;
+  string model = 4;
+  string milestone = 5;
+  string build = 6;
+  string pool = 7;
+}
+
+// NEXT_TAG = 2
+message RunTestResponse {
+  string build_link = 1;
 }
