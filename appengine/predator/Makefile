@@ -18,6 +18,8 @@ help:
 	@echo "Available commands:"
 	@sed -n '/^[a-zA-Z0-9_.]*:/s/:.*//p' <Makefile
 
+pydeps:
+	python -m pip install -t app/lib -r requirements.txt
 test:
 	../../test.py test appengine/predator
 
