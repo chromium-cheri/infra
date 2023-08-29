@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f4ecaec_3e2b6dd2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-08-29T06:26:15Z",
+      "side": 1,
+      "message": "no. this is version for next rollout.\n\ncurrent rollout version is 0.0.9 and next is 0.0.10.\nwe\u0027ll update 0.0.11 when 0.0.10 was rolled out.",
+      "parentUuid": "398b02bc_fb47ff51",
+      "revId": "49465cdb56d0d11426dd24f3c74569386a987a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c93c606b_c1aad095",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
