@@ -5,7 +5,14 @@
 package entities
 
 import (
+	"context"
+	"errors"
+	"fmt"
+
+	// "strconv"
 	"time"
+
+	"cloud.google.com/go/datastore"
 )
 
 type DependencyRepository struct {
@@ -29,4 +36,16 @@ type PostsubmitReport struct {
 	ModifierId              int64                  `datastore:"modifier_id"`
 	SummaryMetrics          []byte                 `datastore:"summary_metrics"`
 	Visible                 bool                   `datastore:"visible"`
+}
+
+func (p *PostsubmitReport) Get(ctx context.Context, client *datastore.Client, host string, project string, ref string, revision string, bucket string, builder string, modifierId string) error {
+	keyStr := fmt.Sprintf("%s$%s$%s$%s$%s$%s$%s", host, project, ref, revision, bucket, builder, modifierId)
+	keyLiteral := datastore.NameKey("PostsubmitReport", keyStr, nil)
+	err := client.Get(ctx, keyLiteral, p)
+
+	if err != nil {
+		return errors.New("Unable to fetch record with the given arguments")
+	}
+
+	return nil
 }
