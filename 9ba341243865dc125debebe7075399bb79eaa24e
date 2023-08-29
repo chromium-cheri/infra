@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00d81cfb_efd15d5b",
+        "filename": "go/src/infra/appengine/chrome-test-health/api/coverage.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-08-29T22:06:16Z",
+      "side": 1,
+      "message": "I think you want to change this and coverage_service.proto to something like code_coverage",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 22
+      },
+      "revId": "9ba341243865dc125debebe7075399bb79eaa24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "612b59c3_d2a80697",
+        "filename": "go/src/infra/appengine/chrome-test-health/api/coverage_service.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-08-29T22:06:16Z",
+      "side": 1,
+      "message": "Are none of these REQUIRED?",
+      "revId": "9ba341243865dc125debebe7075399bb79eaa24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcdcf052_e6c47c88",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-08-29T22:06:16Z",
+      "side": 1,
+      "message": "nit: The standard library imports should be grouped",
+      "revId": "9ba341243865dc125debebe7075399bb79eaa24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "252598c8_a09e0385",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-08-29T22:06:16Z",
+      "side": 1,
+      "message": "nit: Suit -\u003e Suite",
+      "revId": "9ba341243865dc125debebe7075399bb79eaa24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43b6ef1a_be7bf82d",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/util.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-08-29T22:06:16Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 30,
+        "startChar": 54,
+        "endLine": 30,
+        "endChar": 55
+      },
+      "revId": "9ba341243865dc125debebe7075399bb79eaa24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bf141e4_65cc262b",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/util.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-08-29T22:06:16Z",
+      "side": 1,
+      "message": "Probably worth checking this error even if it\u0027s unlikely to be anything",
+      "range": {
+        "startLine": 98,
+        "startChar": 22,
+        "endLine": 98,
+        "endChar": 23
+      },
+      "revId": "9ba341243865dc125debebe7075399bb79eaa24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08ca0920_b6269e7e",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/util.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-08-29T22:06:16Z",
+      "side": 1,
+      "message": "This is a bit odd. I would just do a for i :\u003d2; i \u003c len(parts); i++ or take a slice of parts[2:]",
+      "revId": "9ba341243865dc125debebe7075399bb79eaa24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
