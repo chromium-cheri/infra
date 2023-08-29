@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf3c3c27_45ccafd8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-08-29T16:59:03Z",
+      "side": 1,
+      "message": "lgtm % nit",
+      "revId": "7beaefd9f143ee6e23b783bebe1f80b6590e0af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b520c542_9ada3103",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/entities/postsubmit_report.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-08-29T16:59:03Z",
+      "side": 1,
+      "message": "I don\u0027t think I saw a doc.go file, or a description of this package under the folder. Could you add one as part of this change?",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 16
+      },
+      "revId": "7beaefd9f143ee6e23b783bebe1f80b6590e0af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
