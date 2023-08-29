@@ -8,12 +8,16 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+
+	"fmt"
 	"infra/appengine/chrome-test-health/internal/coverage/entities"
 
+	"infra/appengine/chrome-test-health/api"
+
 	"cloud.google.com/go/datastore"
+	structpb "github.com/golang/protobuf/ptypes/struct"
 	"go.chromium.org/luci/common/logging"
 	"google.golang.org/api/iterator"
-	"infra/appengine/chrome-test-health/api"
 )
 
 var (
@@ -109,4 +113,70 @@ func (c *Client) GetProjectDefaultConfig(ctx context.Context, req *api.GetProjec
 	}
 
 	return c.getProjectConfig(ctx, &finditConfig, project)
+}
+
+// GetCoverageSummary fetches the code coverage metrics/percentages for the specified
+// configuration including the path. The path here can be a dir/file path like
+// //foo/foo1/foo2/ or a component like C1>C2>C3.
+func (c *Client) GetCoverageSummary(ctx context.Context, req *api.GetCoverageSummaryRequest) (*api.GetCoverageSummaryResponse, error) {
+	host := req.Host
+	project := req.Project
+	ref := req.Ref
+	revision := req.Revision
+	path := req.Path
+	testSuitType := req.TestSuiteType
+	modifierId := req.ModifierId
+	dataType := req.DataType
+	bucket := req.Bucket
+	builder := req.Builder
+	coverageTool := req.CoverageTool
+
+	if testSuitType == "Unit" {
+		builder = fmt.Sprintf("%s_unit", builder)
+	}
+
+	// Fetch the SummaryCoverageReport entity for the given configuration.
+	summary := entities.SummaryCoverageData{}
+	err := summary.Get(ctx, c.coverageV1DsClient, host, project, ref, revision, dataType, path, bucket, builder, modifierId)
+	if err != nil {
+		logging.Errorf(ctx, "Error fetching SummaryCoverageData: %s", err)
+		return nil, ErrInternalServerError
+	}
+
+	// Take the Data field out of the summary. The data field is compressed using
+	// zlib, the following code decompresses that data and puts it into a struct.
+	coverageDetailsStruct := structpb.Struct{}
+	err = getStructFromCompressedData(summary.Data, &coverageDetailsStruct)
+	if err != nil {
+		logging.Errorf(ctx, "Zlib error: %s", err)
+		return nil, ErrInternalServerError
+	}
+
+	// The root path for the dataType.
+	pathRoot, _, err := getPathRootAndSeparatorFromDataType(dataType)
+	if err != nil {
+		logging.Errorf(ctx, "Error fetching path root and separator: %s", err)
+		return nil, ErrInternalServerError
+	}
+
+	// Fetch the metric types that we want to display based on coverage tool
+	metrics, err := getMetricsBasedOnCoverageTool(coverageTool)
+	if err != nil {
+		logging.Errorf(ctx, "Error fetching metrics from coverage tool: %s", err)
+		return nil, ErrInternalServerError
+	}
+
+	// Split the path
+	pathParts, err := getNameToPathSeparator(path, dataType)
+	if err != nil {
+		logging.Errorf(ctx, "Error fetching path parts: %s", err)
+		return nil, ErrInternalServerError
+	}
+
+	return &api.GetCoverageSummaryResponse{
+		Summary:   &coverageDetailsStruct,
+		PathRoot:  pathRoot,
+		Metrics:   metrics,
+		PathParts: pathParts,
+	}, nil
 }

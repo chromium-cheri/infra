@@ -53,6 +53,7 @@ var (
 		"/test_resources.Stats/FetchTestMetrics":           serviceAccessGroup,
 		"/test_resources.Stats/FetchDirectoryMetrics":      serviceAccessGroup,
 		"/test_resources.Coverage/GetProjectDefaultConfig": serviceAccessGroup,
+		"/test_resources.Coverage/GetCoverageSummary":      serviceAccessGroup,
 	}
 	// Data set to work with
 	dataSet = flag.String(
@@ -77,6 +78,7 @@ type Client interface {
 
 type CoverageClient interface {
 	GetProjectDefaultConfig(ctx context.Context, req *api.GetProjectDefaultConfigRequest) (*api.GetProjectDefaultConfigResponse, error)
+	GetCoverageSummary(ctx context.Context, req *api.GetCoverageSummaryRequest) (*api.GetCoverageSummaryResponse, error)
 }
 
 func main() {
@@ -204,6 +206,19 @@ func (covServer *coverageServer) GetProjectDefaultConfig(ctx context.Context, re
 	resp, err := covServer.Client.GetProjectDefaultConfig(ctx, req)
 	if err != nil {
 		logging.Errorf(ctx, "Error fetching the default Config: %s", err)
+		return nil, err
+	}
+	return resp, nil
+}
+
+func (covServer *coverageServer) GetCoverageSummary(ctx context.Context, req *api.GetCoverageSummaryRequest) (*api.GetCoverageSummaryResponse, error) {
+	if err := validateRequest(ctx, req); err != nil {
+		return nil, appstatus.Errorf(codes.InvalidArgument, "%s", err.Error())
+	}
+
+	resp, err := covServer.Client.GetCoverageSummary(ctx, req)
+	if err != nil {
+		logging.Errorf(ctx, "Error fetching the coverage summary: %s", err)
 		return nil, err
 	}
 	return resp, nil
