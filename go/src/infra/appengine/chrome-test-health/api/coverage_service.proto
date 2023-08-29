@@ -10,11 +10,15 @@ option go_package = "infra/appengine/chrome-test-health/api";
 
 import "google/protobuf/descriptor.proto";
 import "google/api/field_behavior.proto";
+import "google/protobuf/struct.proto";
+
+import "infra/appengine/chrome-test-health/api/coverage.proto";
 
 service Coverage {
   // Gets the default configuration stored in the datastore
   // required to fetch Code Coverage statistics
   rpc GetProjectDefaultConfig(GetProjectDefaultConfigRequest) returns (GetProjectDefaultConfigResponse);
+  rpc GetCoverageSummary(GetCoverageSummaryRequest) returns (GetCoverageSummaryResponse);
 }
 
 message GetProjectDefaultConfigRequest {
@@ -41,4 +45,60 @@ message GetProjectDefaultConfigResponse {
   string project = 3;
   // Ref is the git branch within the project. E.g: refs/heads/main:
   string ref = 4;
+}
+
+message GetCoverageSummaryRequest {
+  // The GetCoverageSummaryRequest protobuf message takes in the following
+  // params which are required to get the code cov
+  // lines/percentages along with the directory structure
+  // of the project.
+
+  // The Gitiles hostname, e.g. "chromium.googlesource.com"
+  string host = 1;
+  // The Gitiles project name, e.g. "chromium/src"
+  string project = 2;
+  // The Gitiles ref, e.g. "refs/heads/main"
+  string ref = 3;
+  // The commit hash of the revision
+  string revision = 4;
+  // Source absolute path to the file or path to the components. E.g:
+  // // or /media/cast/net/rtp/frame_buffer.cc for directories.
+  // >> or Blink>Fonts for components.
+  string path = 5;
+  // The test suite type could be either 'any' or 'unit'.
+  // Used to filter ci builder on basis of the test type.
+  string test_suite_type = 6;
+  // Id of the associated coverage report modifier, 0 otherwise
+  // For e.g. a summary entity corresponding to usual full codebase
+  // PostSubmitReport would have modifier_id as 0.
+  // CoverageReportModifer represents a filter setting
+  // used to generate custom code coverage reports.
+  string modifier_id = 7;
+  // DataType of the path. Could be dirs, files or components
+  string data_type = 8;
+  // A container of builds, belongs to a LUCI project. 
+  string bucket = 9;
+  // a named build configuration. Belongs to a bucket. 
+  // A client scheduling a build specifies the target 
+  // build configuration. Eg: linux-code-coverage
+  string builder = 10;
+  // Coverage tool used to compute coverage. Eg: clang, v8, jacoco
+  string coverage_tool = 11;
+}
+
+message GetCoverageSummaryResponse {
+  // The GetCoverageSummaryResponse protobuf message
+  // returns code coverage summary which basically comprises
+  // of lines/percentage of code covered along with the 
+  // directories and files which is used to create a
+  // directory view for the path. 
+
+  // Code Coverage summary containing lines/percentage of code covered. 
+  google.protobuf.Struct summary = 1;
+  // The root path for the given datatype. Eg: // for dirs
+  string path_root = 2;
+  // Code coverage metrics supported by the given coverage tool.
+  repeated Metric metrics = 3;
+  // List of [name, sub_path] for the given path.
+  repeated PathPart path_parts = 4;
 }
