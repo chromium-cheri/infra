@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58e228eb_b03f4522",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-08-29T08:29:42Z",
+      "side": 1,
+      "message": "I updated the CL. PTAL.",
+      "parentUuid": "3f4ecaec_3e2b6dd2",
+      "revId": "49465cdb56d0d11426dd24f3c74569386a987a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c93c606b_c1aad095",
