@@ -16,6 +16,24 @@
       "message": "lgtm. A test would be nice but not required.",
       "revId": "8201d60652b87c6a1da153f6f1d4201f6adbe734",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aafd175_e6cdc5af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-08-29T02:48:22Z",
+      "side": 1,
+      "message": "Added test case",
+      "parentUuid": "d41d502c_e55c605d",
+      "revId": "8201d60652b87c6a1da153f6f1d4201f6adbe734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
